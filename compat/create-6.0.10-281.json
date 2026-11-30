@@ -1,1 +1,6 @@
-{"schemaVersion":1,"label":"Create 6.0.10-281","message":"86.6% (13/15)","color":"yellow"}
+{
+  "schemaVersion": 1,
+  "label": "Create 6.0.10-281",
+  "message": "did not run",
+  "color": "red"
+}

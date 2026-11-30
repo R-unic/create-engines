@@ -1,1 +1,6 @@
-{"schemaVersion":1,"label":"Curios 9.5.1","message":"85.7% (6/7)","color":"yellow"}
+{
+  "schemaVersion": 1,
+  "label": "Curios 9.5.1",
+  "message": "did not run",
+  "color": "red"
+}

@@ -1,1 +1,6 @@
-{"schemaVersion":1,"label":"Jade 15.10.6","message":"58.3% (7/12)","color":"orange"}
+{
+  "schemaVersion": 1,
+  "label": "Jade 15.10.6",
+  "message": "did not run",
+  "color": "red"
+}
