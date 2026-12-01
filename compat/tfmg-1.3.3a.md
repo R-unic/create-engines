@@ -4,10 +4,10 @@
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/46563140772), with its logs and reports.
+[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/46581391885), with its logs and reports.
 
 ## Failed GameTests
 
 ~~~text
-theenginesalternatortakesandmakesthesameatanyscale failed at 12188039, -60, -2808426! half the stress per RPM at twice the speed: 2.0
+acoldbiomegivesanenginemoreandahotoneless failed at -2702901, -60, -7873694! still reading the air: EngineSummary[state=RUNNING, rpm=191.51807, availableTorque=51.14022, loadTorque=0.0, fuelPerMinute=28.88677, ripple=0.027546065, firing=1, cylinders=1, inertia=0.65, lubrication=1.0, starterEngaged=false, firingAngles=[F@7b447d6d, lines=1, thinning=0.0, roughness=0.4, condition=0.9674643, temperatu ...
 ~~~
