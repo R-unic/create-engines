@@ -4,7 +4,7 @@
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/46581391885), with its logs and reports.
+[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/46586690269), with its logs and reports.
 
 ## Failed checks
 
@@ -16,5 +16,5 @@ An engine shrunk to the smallest size and left to gravity stays on the ground: i
 ## Failed GameTests
 
 ~~~text
-withvolatilityoffgasolineanddieselburnalike failed at 276507, -60, 10374283! both pools burn off within the same time: gasoline 0, diesel 2
+readingredstoneattheedgeloadsnochunk failed at -14834148, -60, 10526938! reading the redstone at 0,0 loaded the chunk at offset -1,0
 ~~~
