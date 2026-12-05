@@ -1,3 +1,9 @@
-# Flywheel 1.0.6 off: did not run
+# Flywheel 1.0.6 off: 100% (15/15)
 
-The row gave no result. See the logs of the Compatibility run.
+**A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
+something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
+covers only what its checks try, not every way of playing the two together.
+
+[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/47579469121), with its logs and reports.
+
+Every check passed.
