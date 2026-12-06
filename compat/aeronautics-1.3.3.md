@@ -1,13 +1,9 @@
-# Aeronautics 1.3.3: 94.7% (18/19)
+# Aeronautics 1.3.3: 100% (19/19)
 
 **A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/47579469121), with its logs and reports.
+[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/47615420883), with its logs and reports.
 
-## Failed in the client audit
-
-~~~text
-[threads] the server thread kept ticking through the churn - 425 server ticks in 1000 client ticks
-~~~
+Every check passed.
