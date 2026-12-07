@@ -38,7 +38,20 @@ public class PortLoadGameTests {
 
 	private static final int PER_ROW = 10;
 
-	/** Its own batch: it places the fuels' fluid blocks too, which flow out into a neighbouring test and drown its engine. */
+	/**
+	 * The mod's GameTests are written for the flat world vanilla's GameTest server makes. Forge 1.20.1 makes the test world
+	 * from server.properties instead (build.gradle sets it flat): in a normal world the tests sit underground, beside caves
+	 * of water and lava in a random biome, and engines drown and batteries go cold at random.
+	 */
+	@GameTest(template = "port_empty", batch = "port-world")
+	public static void theTestWorldIsFlat(GameTestHelper helper) {
+		helper.assertTrue(helper.getLevel()
+			.getChunkSource()
+			.getGenerator() instanceof net.minecraft.world.level.levelgen.FlatLevelSource, "the GameTest world is not flat");
+		helper.succeed();
+	}
+
+	/** Its own batch, so its many blocks share no batch with an engine test. */
 	@GameTest(template = "port_empty", timeoutTicks = 300, batch = "port-every-block")
 	public static void everyBlockTicksSavesAndLoads(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();

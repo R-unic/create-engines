@@ -39,7 +39,8 @@ NO_REGISTRIES = [
     # the same, as the GameTests write it
     (r'\b(saveWithFullMetadata|saveWithoutMetadata|saveCustomOnly)\((?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)',
      r'\1()'),
-    (r'\bloadWithComponents\((\w+),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)', r'load(\1)'),
+    (r'\bloadWithComponents\((\w+(?:\.copy\(\))?),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)', r'load(\1)'),
+    (r'\bhandleUpdateTag\((\w+),\s*helper\.getLevel\(\)\s*\.registryAccess\(\)\)', r'handleUpdateTag(\1)'),
     (r'\bprotected void loadAdditional\(CompoundTag', 'public void load(CompoundTag'),
     (r'\bsuper\.loadAdditional\(', 'super.load('),
 ]
@@ -80,7 +81,7 @@ VERSION_RULES = NO_REGISTRIES + [
 
     # GameTests: 1.21's helper reads a typed block entity, and makes a mock player of a given game mode
     (r'\bhelper\.getBlockEntity\(', SHIM + 'GameTestBlocks.at(helper, '),
-    (r'\.makeMockPlayer\(GameType\.\w+\)', '.makeMockPlayer()'),
+    (r'\b(\w+)\.makeMockPlayer\(((?:net\.minecraft\.world\.level\.)?GameType\.\w+)\)', SHIM + r'GameTestPlayers.mock(\1, \2)'),
     (r'\.loadWithComponents\((\w+)\)', r'.load(\1)'),
 
     (r'\.hurtAndBreak\((\w+), (\w+), LivingEntity\.getSlotForHand\((\w+)\)\)', r'.hurtAndBreak(\1, \2, wielder -> wielder.broadcastBreakEvent(\3))'),
@@ -115,7 +116,7 @@ RULES = [(pattern, SHIM + r'\1') for pattern in SHIMMED] + [
 
     # ids
     (r'ResourceLocation\.fromNamespaceAndPath\(', 'new ResourceLocation('),
-    (r'ResourceLocation\.parse\(', 'new ResourceLocation('),
+    (r'(?:net\.minecraft\.resources\.)?ResourceLocation\.parse\(', 'new net.minecraft.resources.ResourceLocation('),
     (r'ResourceLocation\.withDefaultNamespace\(', 'new ResourceLocation("minecraft", '),
 
     # data maps: the holder is asked on NeoForge, the map on the port
@@ -138,6 +139,16 @@ GAMETEST_RULES = [
     # Java 21's List.getFirst. Elsewhere getFirst is Create's Couple, so this stays here; a Deque's getFirst would turn
     # into a compile error, never a quiet change.
     (r'\.getFirst\(\)', '.get(0)'),
+    # Java 19's Thread.threadId; getId is the same number for the platform threads a test runs on
+    (r'\.threadId\(\)', '.getId()'),
+    # the same item with the same changes: components on 1.21, the tag on 1.20.1
+    (r'\bItemStack\.isSameItemSameComponents\(', 'ItemStack.isSameItemSameTags('),
+    # 1.20.1's DataFixerUpper has no plain getOrThrow; this one throws on an error too
+    (r'\.getOrThrow\(\)', '.getOrThrow(false, message -> {})'),
+    # an item's changes from its defaults: 1.20.1 keeps them all in its tag
+    (r'\.getComponentsPatch\(\)', '.getTag()'),
+    (r'net\.minecraft\.nbt\.NbtIo\.readCompressed\(([^,]+), net\.minecraft\.nbt\.NbtAccounter\.unlimitedHeap\(\)\)',
+     r'net.minecraft.nbt.NbtIo.readCompressed(\1.toFile())'),
 ]
 
 # (file, pattern, replacement) for the few places that are one of a kind

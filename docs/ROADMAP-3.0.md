@@ -3321,13 +3321,34 @@ branch as a record of what worked.
   test beside it; fixed on master too (its own batch, and the setting put back after it). The port's test server now starts
   from a new world each run, as 1.20.1 keeps the old one. Still to carry for "every engine": turbo, supercharger,
   opposed-piston and the battery, wear and blueprint classes, which go with wave 7.
+- **Progress, 2026-12-07, more of wave 2:** 16 more test classes carried (turbo port and stack, induction with the
+  superchargers, offset vee, radial, rotary, battery tiers, depth and priority, wear, wear rate, break and toggle,
+  blueprints, blueprint build and apply), with `StressRigs`, `WhenTicking` and `BlueprintRigs`. **All 245 required
+  GameTests pass, three runs in a row** (the port's own two included). On the way:
+  - **The test world was not flat.** Forge 1.20.1 makes the GameTest world from `server.properties` (a normal world by
+    default), not the flat one vanilla's GameTest server and 1.21's make, so the tests ran underground beside caves of water
+    and lava in whatever biome was there: engines read as underwater and batteries went cold, at random. The run now sets
+    the world flat, and `theTestWorldIsFlat` fails if it is not. The earlier note that fluid blocks from the port's smoke
+    test drowned a neighbour was most likely this too.
+  - **Forge 1.20.1 has no `disableConfigWatcher`**, which the main build's runs use: it read a saved config back on
+    another thread and could put back a setting a test had just flipped. The port's `GameTestConfigWatch` stops watching
+    the mod's config on the GameTest server only.
+  - The blocks' loot tables come from the main build's generated ones through `forge1201/loot.py` (1.20.1's
+    `loot_tables` folder; `copy_components` of wear and failure becomes `create_engines:copy_carried_data`; any other
+    1.21-only function fails the build rather than leave a block that drops nothing). The break-and-place wear tests
+    needed them.
+  - The main build's `GameTestStartMixin` (a test waits until its chunks tick block entities) is ported to 1.20.1's
+    `GameTestInfo`. A survival mock player stays survival (`GameTestPlayers`; 1.20.1 makes only creative ones).
+  - Left for later, each with a reason: `CrossoverGameTests` (needs the advancements, wave 3), `WearRepairGameTests`
+    (Create's deployer recipes and the item capability, waves 3 and 2), the advancement reward loot table (`set_name` is
+    1.21's, wave 3).
 - **The waves.** Each ends with the port compiling and its checks passing before the next starts.
 
 | Wave | Work | Done when |
 | --- | --- | --- |
 | 0 | The simulation as its own module; no Java 21-only language or library use in what the port takes. **Done** | Main build and `compat/` baselines untouched; `forge1201` has no language-level error |
 | 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server. **Done** |
-| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Started:** 63 GameTests in 9 classes pass |
+| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Started:** 245 GameTests pass: 25 of the mod's classes and the port's own |
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips |
 | 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads |
 | 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks |

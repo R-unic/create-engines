@@ -30,15 +30,17 @@ KEEP = [BASE + 'content/flywheel/SpringPackLag.java']
 KEEP += [BASE + 'gametest/' + name + '.java' for name in
          ['TestEngine', 'EngineRigs', 'GameTestConfig', 'EveryTick','EngineGameTests', 'EngineReloadGameTests', 'RebuildKeepsSpeedGameTests',
           'FuelSparkGameTests', 'TripleRotaryGameTests', 'CrankLineGameTests', 'StarterLoopGameTests',
-          'ThrottleResponseGameTests', 'EngineUpkeepGameTests']]
+          'ThrottleResponseGameTests', 'EngineUpkeepGameTests',
+          'WhenTicking', 'TurboPortGameTests', 'TurboStackGameTests', 'InductionGameTests', 'StressRigs', 'OffsetVeeGameTests',
+          'RadialGameTests', 'RotaryGameTests', 'BatteryTierGameTests', 'BatteryDepthGameTests', 'BatteryPriorityGameTests',
+          'WearGameTests', 'WearRateGameTests', 'WearBreakGameTests', 'WearToggleGameTests',
+          'BlueprintGameTests', 'BlueprintRigs', 'BlueprintBuildGameTests', 'BlueprintApplyGameTests']]
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
                 # Optional-mod compatibility (each needs its own 1.20.1 API) and the test harnesses
                 BASE + 'compat/', BASE + 'client/compat/', BASE + 'gametest/', BASE + 'smoke/', BASE + 'client/smoke/']
 # The picture-taking runs, which the main build's jar also leaves out
-EXCLUDE_PREFIXES = [BASE + 'client/ShowcaseRun', BASE + 'client/VisualSmokeTest',
-                    # patches 1.21's GameTestInfo, for tests the port does not run yet
-                    BASE + 'mixin/GameTestStartMixin']
+EXCLUDE_PREFIXES = [BASE + 'client/ShowcaseRun', BASE + 'client/VisualSmokeTest']
 
 COMPILED = [(re.compile(p, re.S), r) for p, r in rules.RULES]
 

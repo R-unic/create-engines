@@ -114,13 +114,32 @@ if (project.hasProperty('generated')) {
         dependsOn 'portSources'
         options.compilerArgs << '-Xmaxerrs' << '100000'
     }
+    // The blocks' loot tables, from the main build's generated ones by loot.py (1.20.1's folder, the port's copy function);
+    // the loot function they name is the mod's, so they go in only with the generated tree
+    tasks.register('portLootTables', Exec) {
+        inputs.dir('../src/generated/resources/data/create_engines/loot_table/blocks')
+        inputs.file('loot.py')
+        outputs.dir('build/ported/data/data/create_engines/loot_tables/blocks')
+        commandLine 'python', 'loot.py', '../src/generated/resources/data/create_engines/loot_table/blocks',
+            'build/ported/data/data/create_engines/loot_tables/blocks'
+    }
+    tasks.named('processResources') {
+        dependsOn 'portLootTables'
+        from('build/ported/data')
+    }
 }
 
 // 1.20.1's GameTest server keeps its world between runs, so a block or fluid left by one run is under the next one's
 // tests (the 1.21 server starts from a new world each time). Start every run from a new world, as the main build does.
+// Forge 1.20.1 also makes that world from server.properties, a normal one by default, where the tests sit underground
+// beside caves of water and lava in whatever biome is there; vanilla's GameTest server, and 1.21's, make a flat one.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst {
         project.file('run/gametest/world').deleteDir()
         project.file('run/gametest/logs/latest.log').delete()
+        def properties = project.file('run/gametest/server.properties')
+        def lines = properties.exists() ? properties.readLines().findAll { !it.startsWith('level-type=') && !it.startsWith('generator-settings=') } : []
+        properties.parentFile.mkdirs()
+        properties.text = (lines + ['level-type=minecraft\\:flat', 'generator-settings={}']).join('\n') + '\n'
     }
 }
