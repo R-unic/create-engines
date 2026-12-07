@@ -64,14 +64,14 @@ public final class BatteryWear {
 
 	/** How much harder a draw wears a battery that holds {@code share} (0 to 1) of what it can: 1 above {@link #DEEP_BELOW}, rising to {@code deepStress} when empty. */
 	public static double depthFactor(BatteryTier tier, double share) {
-		double s = Double.isNaN(share) ? 1 : Math.clamp(share, 0, 1);
-		double deep = Math.clamp((DEEP_BELOW - s) / DEEP_BELOW, 0, 1);
+		double s = Double.isNaN(share) ? 1 : SimMath.clamp(share, 0, 1);
+		double deep = SimMath.clamp((DEEP_BELOW - s) / DEEP_BELOW, 0, 1);
 		return 1 + (profile(tier).deepStress() - 1) * deep;
 	}
 
 	/** How much harder a draw wears a battery {@code cold} (0 warm, 1 as cold as it gets): 1 warm, rising to {@code 1 + coldStress}. */
 	public static double coldFactor(BatteryTier tier, double cold) {
-		double c = Double.isNaN(cold) ? 0 : Math.clamp(cold, 0, 1);
+		double c = Double.isNaN(cold) ? 0 : SimMath.clamp(cold, 0, 1);
 		return 1 + profile(tier).coldStress() * c;
 	}
 

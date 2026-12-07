@@ -167,7 +167,7 @@ public final class Wear {
 
 		/** How much harder this rod works for the load on the engine, 0 to 1; nonsense is half. */
 		public double loadFactor(double load) {
-			return free + (full - free) * Math.clamp(finite(load, REFERENCE_LOAD), 0, 1);
+			return free + (full - free) * SimMath.clamp(finite(load, REFERENCE_LOAD), 0, 1);
 		}
 	}
 
@@ -305,7 +305,7 @@ public final class Wear {
 
 	/** How far past {@link #CRITICAL} a block is, 0 at it or below to 1 at {@link #CRITICAL_SPAN} over and beyond. */
 	public static double pastCritical(double temperature) {
-		return Math.clamp((finite(temperature, Thermal.NORMAL) - CRITICAL) / CRITICAL_SPAN, 0, 1);
+		return SimMath.clamp((finite(temperature, Thermal.NORMAL) - CRITICAL) / CRITICAL_SPAN, 0, 1);
 	}
 
 	/** Whether the block is hot enough to break things by heat alone. */
@@ -329,7 +329,7 @@ public final class Wear {
 	 * and nonsense in leaves it unchanged. Deterministic, so the goggles' overheating reading is the warning.
 	 */
 	public static double heatSoak(double before, double temperature, double dt) {
-		double was = Double.isFinite(before) ? Math.clamp(before, 0, WARP_AFTER) : 0;
+		double was = Double.isFinite(before) ? SimMath.clamp(before, 0, WARP_AFTER) : 0;
 		if (!Double.isFinite(dt))
 			return was;
 		double span = Math.max(0, dt);
@@ -350,7 +350,7 @@ public final class Wear {
 
 	/** How much worse running without oil is: 1 with the parts fully filmed, 5 with none. */
 	public static double dryFactor(double film) {
-		return 1 + 4 * (1 - Math.clamp(finite(film, 1), 0, 1));
+		return 1 + 4 * (1 - SimMath.clamp(finite(film, 1), 0, 1));
 	}
 
 	/** How much worse a boosted cylinder is on its gasket: nothing at ambient pressure, rising with the pressure the gasket has to hold. */
@@ -420,7 +420,7 @@ public final class Wear {
 		double span = Math.max(0, dt);
 		double scoring = (finite(film, 1) < SEIZE_FILM ? 1 : 0) + (critical(temperature) ? HEAT_SEIZE_SHARE : 0);
 		if (scoring > 0) {
-			double rate = scoring * Math.clamp(rpm / REFERENCE_RPM, SEIZE_SLOWEST, SEIZE_FASTEST) / (precision ? PRECISION_LIFE : 1);
+			double rate = scoring * SimMath.clamp(rpm / REFERENCE_RPM, SEIZE_SLOWEST, SEIZE_FASTEST) / (precision ? PRECISION_LIFE : 1);
 			return Math.min(SEIZE_AFTER, was + span * rate * Balance.seizeRate);
 		}
 		return Math.max(0, was - SEIZE_RECOVERY * span);
@@ -481,14 +481,14 @@ public final class Wear {
 			return 0;
 		// Below the threshold there is nothing past it, and so no chance; a span of time below nothing is none
 		double past = Math.max(0, (clamp(wear) - FAILURE_FROM) / (1 - FAILURE_FROM));
-		double speed = Math.clamp(finite(rpm, 0) / REFERENCE_RPM, 1, SPEED_CAP);
+		double speed = SimMath.clamp(finite(rpm, 0) / REFERENCE_RPM, 1, SPEED_CAP);
 		double chance = PART_FAILURE_RATE * past * past * past * speed * heatRisk(temperature) * Math.max(0, dt);
 		return Math.min(1, chance * Balance.failureChance);
 	}
 
 	/** How many times likelier heat makes a worn part fail: 1 up to {@link #HOT}, 3 at {@link #CRITICAL}, 6 at {@link #CRITICAL_SPAN} past it. */
 	public static double heatRisk(double temperature) {
-		double warm = Math.clamp((finite(temperature, Thermal.NORMAL) - HOT) / (CRITICAL - HOT), 0, 1);
+		double warm = SimMath.clamp((finite(temperature, Thermal.NORMAL) - HOT) / (CRITICAL - HOT), 0, 1);
 		return 1 + 2 * warm + 3 * pastCritical(temperature);
 	}
 

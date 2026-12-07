@@ -40,21 +40,21 @@ public final class BiomeAir {
 		// How far outside the temperate band, each way: nothing inside it
 		double colder = Math.max(0, TEMPERATE_LOW - biomeTemperature);
 		double hotter = Math.max(0, biomeTemperature - TEMPERATE_HIGH);
-		return Math.clamp(REFERENCE_CELSIUS - colder * DEGREES_PER_COLD_UNIT + hotter * DEGREES_PER_HOT_UNIT, COLDEST, HOTTEST);
+		return SimMath.clamp(REFERENCE_CELSIUS - colder * DEGREES_PER_COLD_UNIT + hotter * DEGREES_PER_HOT_UNIT, COLDEST, HOTTEST);
 	}
 
 	/** The charge's temperature for air this many degrees, as a share of ambient: exactly 1 at {@link #REFERENCE_CELSIUS}. */
 	public static double chargeTemperature(double celsius) {
 		if (Double.isNaN(celsius))
 			return 1;
-		return (Math.clamp(celsius, COLDEST, HOTTEST) - ZERO_KELVIN_CELSIUS) / (REFERENCE_CELSIUS - ZERO_KELVIN_CELSIUS);
+		return (SimMath.clamp(celsius, COLDEST, HOTTEST) - ZERO_KELVIN_CELSIUS) / (REFERENCE_CELSIUS - ZERO_KELVIN_CELSIUS);
 	}
 
 	/** A charge temperature held to what a biome can give; not a number is 1, no change. */
 	public static double clamp(double chargeTemperature) {
 		if (Double.isNaN(chargeTemperature))
 			return 1;
-		return Math.clamp(chargeTemperature, chargeTemperature(COLDEST), chargeTemperature(HOTTEST));
+		return SimMath.clamp(chargeTemperature, chargeTemperature(COLDEST), chargeTemperature(HOTTEST));
 	}
 
 	/** How much charge fits a cylinder compared with temperate air, from its temperature alone. */

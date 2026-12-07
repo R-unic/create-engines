@@ -42,6 +42,6 @@ public final class WearFailures {
 	}
 
 	private static int clamp(int count) {
-		return Math.clamp(count, 0, 127);
+		return SimMath.clamp(count, 0, 127);
 	}
 }

@@ -84,7 +84,7 @@ public final class Radiator {
 	}
 
 	private static double share(double value) {
-		return Double.isNaN(value) ? 0 : Math.clamp(value, 0, 1);
+		return Double.isNaN(value) ? 0 : SimMath.clamp(value, 0, 1);
 	}
 
 	/**

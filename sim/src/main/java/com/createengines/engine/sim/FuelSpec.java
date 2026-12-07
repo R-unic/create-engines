@@ -146,7 +146,7 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 		double air = Double.isNaN(airPerMb) || airPerMb == 0 || airPerMb == Double.NEGATIVE_INFINITY ? MIN_USABLE_AIR : airPerMb;
 		double cold = Double.isFinite(coldSensitivity) ? coldSensitivity : 0;
 		double cooling = Double.isFinite(chargeCooling) ? chargeCooling : 0;
-		double heat = Double.isFinite(heatFactor) ? Math.clamp(heatFactor, 0, MAX_HEAT_FACTOR) : 1;
+		double heat = Double.isFinite(heatFactor) ? SimMath.clamp(heatFactor, 0, MAX_HEAT_FACTOR) : 1;
 		if (energy == energyPerMb && air == airPerMb && cold == coldSensitivity && cooling == chargeCooling && heat == heatFactor)
 			return this;
 		return new FuelSpec(energy, autoignitionTemp, air, cold, cooling, sootFactor, preignitionTemp, sulfur, flammability, heat,

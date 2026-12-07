@@ -63,7 +63,7 @@ public final class PlateClass {
 			return 0;
 		double scaled = MIN_RATING + (MAX_RATING - MIN_RATING) * (blend(power, torque) - LOW) / (HIGH - LOW);
 		// A hair over, so the engine pinned at the top is not put one under it by the last bit of a double
-		return (int) Math.clamp(Math.floor(scaled + 1e-9), MIN_RATING, MAX_RATING);
+		return (int) SimMath.clamp(Math.floor(scaled + 1e-9), MIN_RATING, MAX_RATING);
 	}
 
 	/**

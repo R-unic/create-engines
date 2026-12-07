@@ -672,7 +672,7 @@ public final class EngineController {
 				.get(i);
 			Camshaft camshaft = camshafts.get(i);
 			if (!(LoadedBlocks.blockEntity(level, line.segments()
-				.getFirst()) instanceof CamshaftBlockEntity cam)) {
+				.get(0)) instanceof CamshaftBlockEntity cam)) {
 				camshaft.ratio = 0;
 				continue;
 			}

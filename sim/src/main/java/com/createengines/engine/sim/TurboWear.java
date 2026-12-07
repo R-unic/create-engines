@@ -29,7 +29,7 @@ public final class TurboWear {
 	public static double wear(double boost, double temperature, double film, double dt) {
 		if (!Double.isFinite(dt))
 			return 0;
-		double load = Double.isFinite(boost) ? Math.clamp(boost, 0, MAX_BOOST) / REFERENCE_BOOST : 0;
+		double load = Double.isFinite(boost) ? SimMath.clamp(boost, 0, MAX_BOOST) / REFERENCE_BOOST : 0;
 		double factor = Math.max(IDLE_FLOOR, load * load) * Wear.heatFactor(temperature) * Wear.dryFactor(film);
 		return Math.min(1, Math.max(0, dt) / LIFE * factor * Balance.turboWear);
 	}
@@ -45,7 +45,7 @@ public final class TurboWear {
 		if (!Double.isFinite(dt))
 			return 0;
 		double past = Math.max(0, (Wear.clamp(wear) - Wear.FAILURE_FROM) / (1 - Wear.FAILURE_FROM));
-		double b = Double.isFinite(boost) ? Math.clamp(boost, 0, MAX_BOOST) : 0;
+		double b = Double.isFinite(boost) ? SimMath.clamp(boost, 0, MAX_BOOST) : 0;
 		double over = Math.pow(2, Math.min(20, Math.max(0, b - OVERSPEED)));
 		double load = Math.max(1, b / REFERENCE_BOOST);
 		return Math.min(1, FAILURE_RATE * past * past * past * load * over * Math.max(0, dt) * Balance.failureChance);

@@ -25,7 +25,7 @@ public final class Knock {
 	public static double intensity(double preignitionLoss) {
 		if (!Double.isFinite(preignitionLoss))
 			return 0;
-		return Math.clamp((preignitionLoss - FROM) / (FuelSpec.PREIGNITION_MAX_LOSS - FROM), 0, 1);
+		return SimMath.clamp((preignitionLoss - FROM) / (FuelSpec.PREIGNITION_MAX_LOSS - FROM), 0, 1);
 	}
 
 	/** The extra piston wear in {@code dt} seconds: nothing without knock, growing with the square of how hard and with speed. */

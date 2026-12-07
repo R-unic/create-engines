@@ -50,7 +50,7 @@ public final class ApexSeals {
 
 	/** How much worse running without oil is for the seals: 1 with the film whole. */
 	public static double dryFactor(double film) {
-		double f = Double.isFinite(film) ? Math.clamp(film, 0, 1) : 1;
+		double f = Double.isFinite(film) ? SimMath.clamp(film, 0, 1) : 1;
 		return 1 + DRY_STRESS * (1 - f);
 	}
 

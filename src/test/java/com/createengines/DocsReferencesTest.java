@@ -116,7 +116,7 @@ class DocsReferencesTest {
 	@Test
 	void everyTestClassNamedInBackticksIsInTheSource() throws IOException {
 		Set<String> classes = new HashSet<>();
-		for (String root : new String[] { "src/test/java", "src/main/java" })
+		for (String root : new String[] { "src/test/java", "src/main/java", "sim/src/main/java" })
 			try (Stream<Path> paths = Files.walk(Path.of(root))) {
 				paths.map(p -> p.getFileName()
 					.toString())

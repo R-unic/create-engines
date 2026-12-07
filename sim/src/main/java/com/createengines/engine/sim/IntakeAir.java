@@ -36,13 +36,13 @@ public final class IntakeAir {
 	public static double dirt(long held, long full) {
 		if (full <= 0)
 			return 0;
-		return Math.clamp((double) held / full, 0, 1);
+		return SimMath.clamp((double) held / full, 0, 1);
 	}
 
 	/** The share of air density an intake line loses when the air at its mouths averages this {@code dirt}. */
 	public static double loss(double dirt, Filter filter) {
 		if (Double.isNaN(dirt))
 			return 0;
-		return MAX_LOSS * Math.clamp(dirt, 0, 1) * filter.passes;
+		return MAX_LOSS * SimMath.clamp(dirt, 0, 1) * filter.passes;
 	}
 }
