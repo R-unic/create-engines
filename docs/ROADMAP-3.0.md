@@ -3294,6 +3294,26 @@ branch as a record of what worked.
   2.9 is written.
 - **Then re-measure** what `port.py` makes of the current tree (the first count was 301 generated files and 1,175 errors on the old
   one) and put the number here, so the size of the job is known before the waves are committed to.
+- **Progress (2026-12-07):** wave 0 is done, and `forge1201/` is back, taken from the branch onto the current tree. `port.py` now
+  generates **504 files with 1,369 compile errors in 163 of them** (content 707, client 271, registry 208, advancements 114,
+  engine 32, config 19, the rest 18). That is the first layer only: more will show once it compiles. Some errors are there only
+  because JEI, EMI, Curios, the optional-mod packages and the flywheel parts are not in the port's build yet.
+- **The waves.** Each ends with the port compiling and its checks passing before the next starts.
+
+| Wave | Work | Done when |
+| --- | --- | --- |
+| 0 | The simulation as its own module; no Java 21-only language or library use in what the port takes. **Done** | Main build and `compat/` baselines untouched; `forge1201` has no language-level error |
+| 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server |
+| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass |
+| 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips |
+| 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads |
+| 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks |
+| 6 | Optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | Each row green, red with its cause, or not run |
+| 7 | The GameTests carried to the 1.20.1 API and run on the port, then the smoke audits, property, stress and config matrix tests | A "Must pass" row in PORTS.md is green |
+| 8 | Release: its own record in `docs/releases/`, the author's Part 3 boxes, listings, changelog from the real diff, jar named with the Minecraft version | Signed record; the tag is the author's |
+
+- **Excluded until the author says:** the engine flywheel parts (cast, data and dual-mass flywheels, `FlywheelSpec`, the flywheel
+  data map and `SpringPackLag`). They would need `FlywheelSpec` moved into `sim/` first. Create's Flywheel library itself is in.
 - **Not in the port without a decision (1.21 only):** Sable and Aeronautics (whether a 1.20.1 build of either exists was never
   checked), and anything added since the branch that leans on a NeoForge or Create 6.0.10 feature the 1.20.1 build lacks. Each one
   dropped is named in the port's changelog.

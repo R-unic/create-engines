@@ -12,6 +12,8 @@ An addon for [Create](https://github.com/Creators-of-Create/Create) that lets yo
 engines out of individual parts and turn them into Create rotational force. Start with a crude single cylinder, finish
 with a boosted, precision-built V12.
 
+Other versions and loaders: none is released yet. [docs/PORTS.md](docs/PORTS.md) says what is planned and what to expect from a port.
+
 Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or newer, not 6.1)
 
 > [!NOTE]
