@@ -36,6 +36,10 @@ NO_REGISTRIES = [
     (r'\(registries\)', '()'),
     (r'\bsaveWithoutMetadata\(level\.registryAccess\(\)\)', 'saveWithoutMetadata()'),
     (r'\bloadWithComponents\((\w+), level\.registryAccess\(\)\)', r'load(\1)'),
+    # the same, as the GameTests write it
+    (r'\b(saveWithFullMetadata|saveWithoutMetadata|saveCustomOnly)\((?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)',
+     r'\1()'),
+    (r'\bloadWithComponents\((\w+),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)', r'load(\1)'),
     (r'\bprotected void loadAdditional\(CompoundTag', 'public void load(CompoundTag'),
     (r'\bsuper\.loadAdditional\(', 'super.load('),
 ]
@@ -74,6 +78,11 @@ VERSION_RULES = NO_REGISTRIES + [
     (r'\b(\w+)\.has\(DataComponents\.CUSTOM_NAME\)', r'\1.hasCustomHoverName()'),
     (r'\.getGameTimeDeltaPartialTick\((?:false|true)\)', ''),
 
+    # GameTests: 1.21's helper reads a typed block entity, and makes a mock player of a given game mode
+    (r'\bhelper\.getBlockEntity\(', SHIM + 'GameTestBlocks.at(helper, '),
+    (r'\.makeMockPlayer\(GameType\.\w+\)', '.makeMockPlayer()'),
+    (r'\.loadWithComponents\((\w+)\)', r'.load(\1)'),
+
     (r'\.hurtAndBreak\((\w+), (\w+), LivingEntity\.getSlotForHand\((\w+)\)\)', r'.hurtAndBreak(\1, \2, wielder -> wielder.broadcastBreakEvent(\3))'),
 ]
 
@@ -92,7 +101,7 @@ RULES = [(pattern, SHIM + r'\1') for pattern in SHIMMED] + [
     (r'\bNeoForge\.EVENT_BUS', 'MinecraftForge.EVENT_BUS'),
 
     # Create 6.0.8 and 1.20.1 signatures
-    (r'\bRegistryEntry<DisplaySource,\s*', 'RegistryEntry<'),
+    (r'\bRegistryEntry<[\w.]+(?:<\?>)?,\s*', 'RegistryEntry<'),
     (r'\bcontext\.get\(\)\.content\b', 'context.get().getFluid()'),
     (r'\bgetServerDirectory\(\)(?=\s*\.resolve\()', 'getServerDirectory().toPath()'),
     (r'\bmodContainer\.registerConfig\(', 'net.minecraftforge.fml.ModLoadingContext.get().registerConfig('),
@@ -124,8 +133,25 @@ RULES = [(pattern, SHIM + r'\1') for pattern in SHIMMED] + [
     (r'\bimplements ParticleOptions\b', 'implements ' + SHIM + 'StreamedParticleOptions'),
 ] + VERSION_RULES
 
+# Only in the GameTests (gametest/), which wave 0 did not make Java 17 clean
+GAMETEST_RULES = [
+    # Java 21's List.getFirst. Elsewhere getFirst is Create's Couple, so this stays here; a Deque's getFirst would turn
+    # into a compile error, never a quiet change.
+    (r'\.getFirst\(\)', '.get(0)'),
+]
+
 # (file, pattern, replacement) for the few places that are one of a kind
 FILE_RULES = [
+    # Forge 1.20.1 builds a creative tab's contents through ForgeHooksClient, so only a client can: this test moves to
+    # the port's client checks (wave 5) and is not a GameTest on the dedicated test server
+    ('com/createengines/gametest/EngineGameTests.java',
+     r'@GameTest\(template = "empty"\)\s*(?=public static void creativeTabListsEachItemOnce\()', ''),
+    # The port has no tag files yet (waves 3 and 4), and 1.20.1's common tags are forge:, not c:. Runs and reports, but
+    # does not fail the run until the tags are ported
+    ('com/createengines/gametest/FuelSparkGameTests.java',
+     r'@GameTest\(template = "empty"\)(?=\s*public static void fuelsFromOtherModsRunByTheirCommonTags\()',
+     '@GameTest(template = "empty", required = false)'),
+
     # advancements: 1.20.1 has no holder, and its criteria are the trigger instances themselves
     ('com/createengines/advancement/CEAdvancements.java', r'\bAdvancementHolder\b', 'Advancement'),
     ('com/createengines/advancement/CEAdvancements.java', r'\bCriterion<\?>', 'net.minecraft.advancements.CriterionTriggerInstance'),

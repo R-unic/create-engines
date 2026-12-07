@@ -3309,13 +3309,25 @@ branch as a record of what worked.
     sounds and tooltips are unseen (5); the packets have never run against a client, and data maps are not sent to clients of
     a dedicated server (3); the loot tables' `minecraft:copy_components` must become `create_engines:copy_carried_data` (4);
     the built jar and its mixin refmap are untested on a real server (8).
+- **Progress, 2026-12-07, wave 2's check:** the first of the mod's own GameTests run on the port: 9 classes taken from the
+  main source by `port.py` (engine, reload, rebuild, fuel and spark, triple rotary, crank lines, starter loop, throttle
+  response, upkeep), with their helpers `TestEngine`, `EngineRigs`, `GameTestConfig` and `EveryTick`. **All 63 required
+  GameTests pass on Forge 1.20.1** with Create 6.0.8: diesel and spark single cylinders, single and triple rotaries, coupled
+  crank lines, an engine saved and loaded while running, starter, throttle and upkeep. Two are not required on the port, each
+  for a stated reason: `creativeTabListsEachItemOnce` is not a GameTest there, since Forge 1.20.1 builds a creative tab only
+  through `ForgeHooksClient`, so it moves to the client checks (5); `fuelsFromOtherModsRunByTheirCommonTags` runs but is
+  optional until the tags are ported (3, 4; 1.20.1's common tags are `forge:`, not `c:`). Found on the way: a crank-line test
+  that switches coupling off for the whole server had no batch of its own, so it could turn coupling off under any coupled
+  test beside it; fixed on master too (its own batch, and the setting put back after it). The port's test server now starts
+  from a new world each run, as 1.20.1 keeps the old one. Still to carry for "every engine": turbo, supercharger,
+  opposed-piston and the battery, wear and blueprint classes, which go with wave 7.
 - **The waves.** Each ends with the port compiling and its checks passing before the next starts.
 
 | Wave | Work | Done when |
 | --- | --- | --- |
 | 0 | The simulation as its own module; no Java 21-only language or library use in what the port takes. **Done** | Main build and `compat/` baselines untouched; `forge1201` has no language-level error |
 | 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server. **Done** |
-| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass |
+| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Started:** 63 GameTests in 9 classes pass |
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips |
 | 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads |
 | 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks |

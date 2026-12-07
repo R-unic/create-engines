@@ -18,6 +18,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -37,17 +38,25 @@ public class PortLoadGameTests {
 
 	private static final int PER_ROW = 10;
 
-	@GameTest(template = "port_empty", timeoutTicks = 300)
+	/** Its own batch: it places the fuels' fluid blocks too, which flow out into a neighbouring test and drown its engine. */
+	@GameTest(template = "port_empty", timeoutTicks = 300, batch = "port-every-block")
 	public static void everyBlockTicksSavesAndLoads(GameTestHelper helper) {
 		List<String> failures = new ArrayList<>();
 		List<BlockPos> placed = new ArrayList<>();
 		int n = 0;
+		int fluids = 0;
 		for (Map.Entry<net.minecraft.resources.ResourceKey<Block>, Block> entry : ForgeRegistries.BLOCKS.getEntries()) {
 			ResourceLocation id = entry.getKey()
 				.location();
 			if (!id.getNamespace()
 				.equals("create_engines"))
 				continue;
+			// The fuels' fluid blocks are the game's own LiquidBlock, with none of the mod's code in them; placed, they flow
+			// out of the test and stay in the ground later batches are built on
+			if (entry.getValue() instanceof LiquidBlock) {
+				fluids++;
+				continue;
+			}
 			BlockPos pos = new BlockPos(1 + 3 * (n % PER_ROW), 2, 1 + 3 * (n / PER_ROW));
 			n++;
 			try {
@@ -60,6 +69,9 @@ public class PortLoadGameTests {
 		}
 		if (n < 20 || n > PER_ROW * PER_ROW)
 			failures.add("expected the mod's blocks to fit the test, found " + n);
+		if (fluids == 0)
+			failures.add("expected the fuels' fluid blocks to be registered, found none");
+		System.out.println("PORT smoke: " + fluids + " fluid blocks registered, not placed");
 
 		helper.runAfterDelay(100, () -> {
 			Player player = helper.makeMockPlayer();

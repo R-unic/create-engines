@@ -26,6 +26,11 @@ BASE = 'com/createengines/'
 
 # Pure data and maths that live beside the flywheel blocks, which the rest of the mod reads
 KEEP = [BASE + 'content/flywheel/SpringPackLag.java']
+# The mod's GameTests carried to the port so far (wave 2 on: an engine builds, runs and saves); the rest wait for wave 7
+KEEP += [BASE + 'gametest/' + name + '.java' for name in
+         ['TestEngine', 'EngineRigs', 'GameTestConfig', 'EveryTick','EngineGameTests', 'EngineReloadGameTests', 'RebuildKeepsSpeedGameTests',
+          'FuelSparkGameTests', 'TripleRotaryGameTests', 'CrankLineGameTests', 'StarterLoopGameTests',
+          'ThrottleResponseGameTests', 'EngineUpkeepGameTests']]
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
                 # Optional-mod compatibility (each needs its own 1.20.1 API) and the test harnesses
@@ -65,6 +70,9 @@ def write(rel, text):
 def rewrite(rel, text):
     for pattern, replacement in COMPILED:
         text = pattern.sub(replacement, text)
+    if rel.startswith(BASE + 'gametest/'):
+        for pattern, replacement in rules.GAMETEST_RULES:
+            text = re.sub(pattern, replacement, text)
     for path, pattern, replacement in rules.FILE_RULES:
         if rel == path:
             text, count = re.subn(pattern, lambda m: replacement, text)

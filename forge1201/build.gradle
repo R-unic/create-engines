@@ -33,6 +33,8 @@ legacyForge {
         }
         gameTestServer {
             type = 'gameTestServer'
+            // A folder of its own: its world is deleted before every run (below)
+            gameDirectory = project.file('run/gametest')
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
     }
@@ -65,6 +67,11 @@ dependencies {
 // The mod's data files are the main build's, not copies: one fuel file, one set of numbers.
 tasks.named('processResources') {
     from('../src/main/resources/data/create_engines/data_maps') { into 'data/create_engines/data_maps' }
+    // The GameTests' empty templates: plain air, so the 1.21 files load as they are; 1.20.1 wants the folder plural
+    from('../src/main/resources/data/create_engines/structure') {
+        include 'empty.nbt', 'empty_large.nbt'
+        into 'data/create_engines/structures'
+    }
 }
 
 test {
@@ -106,5 +113,14 @@ if (project.hasProperty('generated')) {
     tasks.named('compileJava') {
         dependsOn 'portSources'
         options.compilerArgs << '-Xmaxerrs' << '100000'
+    }
+}
+
+// 1.20.1's GameTest server keeps its world between runs, so a block or fluid left by one run is under the next one's
+// tests (the 1.21 server starts from a new world each time). Start every run from a new world, as the main build does.
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    doFirst {
+        project.file('run/gametest/world').deleteDir()
+        project.file('run/gametest/logs/latest.log').delete()
     }
 }
