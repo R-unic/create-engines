@@ -95,3 +95,35 @@ def block_use(text, classes):
                   '\t\treturn net.minecraft.world.InteractionResult.PASS;', '\t}']
     end = text.rstrip().rfind('}')
     return text[:end] + '\n'.join(added) + '\n}\n'
+
+
+def hover_text(rel, text):
+    """1.21 gives a tooltip a context; 1.20.1 gives an item the level and a block's item the block getter, either maybe null."""
+    kind = 'net.minecraft.world.level.Level' if rel.endswith('Item.java') else 'net.minecraft.world.level.BlockGetter'
+    return re.sub(r'\b(appendHoverText\(\s*ItemStack \w+,\s*)(?:[\w.]*\.)?TooltipContext\b', r'\g<1>' + kind, text)
+
+
+def carried_data(text):
+    """Marks the block entities whose items carry state, for the loot function and the placement hook."""
+    if 'void collectImplicitComponents(' not in text:
+        return text
+    marker = 'com.createengines.forge.shim.CarriesItemData'
+
+    def declare(match):
+        head = match.group(1).rstrip()
+        return head + (', ' if re.search(r'\bimplements\b', head) else ' implements ') + marker + ' {'
+
+    return re.sub(r'^(public (?:abstract |final )?class [^{]+)\{', declare, text, count=1, flags=re.M)
+
+
+def vertices(text):
+    """1.21's addVertex(..).setColor(..); becomes 1.20.1's vertex(..).color(..).endVertex();"""
+    def statement(match):
+        chain = match.group(0)[:-1]
+        chain = re.sub(r'\b(\w+)\.addVertex\(', r'com.createengines.forge.shim.Vertices.at(\1, ', chain, count=1)
+        for new, old in (('setColor', 'color'), ('setUv', 'uv'), ('setOverlay', 'overlayCoords'), ('setLight', 'uv2')):
+            chain = chain.replace('.' + new + '(', '.' + old + '(')
+        chain = re.sub(r'\.setNormal\((\w+), ', r'.normal(\1.normal(), ', chain)
+        return chain + '.endVertex();'
+
+    return re.sub(r'\b\w+\.addVertex\([^;]*;', statement, text)

@@ -3,10 +3,12 @@ package com.createengines.registry;
 import com.createengines.CreateEngines;
 import com.createengines.content.NewPartIngredient;
 import com.createengines.content.refinery.RefiningRecipe;
+import com.createengines.forge.shim.CopyCarriedData;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -28,12 +30,20 @@ public final class CERecipes {
 	public static final RegistryObject<RecipeSerializer<RefiningRecipe>> REFINING_SERIALIZER =
 		SERIALIZERS.register("refining", RefiningRecipe.Serializer::new);
 
+	private static final DeferredRegister<LootItemFunctionType> LOOT_FUNCTIONS =
+		DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, CreateEngines.MOD_ID);
+
+	static {
+		LOOT_FUNCTIONS.register("copy_carried_data", () -> CopyCarriedData.TYPE);
+	}
+
 	private CERecipes() {
 	}
 
 	public static void register(IEventBus modEventBus) {
 		TYPES.register(modEventBus);
 		SERIALIZERS.register(modEventBus);
+		LOOT_FUNCTIONS.register(modEventBus);
 		modEventBus.addListener((RegisterEvent event) -> {
 			if (event.getRegistryKey()
 				.equals(Registries.RECIPE_SERIALIZER))

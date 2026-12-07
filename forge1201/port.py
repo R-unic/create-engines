@@ -24,6 +24,8 @@ OUT = os.path.join(HERE, 'build', 'ported', 'java')
 OVERLAY = os.path.join(HERE, 'overlay')
 BASE = 'com/createengines/'
 
+# Pure data and maths that live beside the flywheel blocks, which the rest of the mod reads
+KEEP = [BASE + 'content/flywheel/SpringPackLag.java']
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
                 # Optional-mod compatibility (each needs its own 1.20.1 API) and the test harnesses
@@ -37,7 +39,7 @@ COMPILED = [(re.compile(p, re.S), r) for p, r in rules.RULES]
 
 
 def excluded(rel):
-    return any(rel.startswith(d) for d in EXCLUDE_DIRS + EXCLUDE_PREFIXES)
+    return rel not in KEEP and any(rel.startswith(d) for d in EXCLUDE_DIRS + EXCLUDE_PREFIXES)
 
 
 def java_files(root):
@@ -68,6 +70,7 @@ def rewrite(rel, text):
             text, count = re.subn(pattern, lambda m: replacement, text)
             if not count:
                 sys.exit(f'port.py: a rule for {rel} no longer matches: {pattern}')
+    text = transforms.vertices(transforms.carried_data(transforms.hover_text(rel, text)))
     return transforms.drop_left_out(text, rules.LEFT_OUT_NAMES)
 
 

@@ -88,8 +88,12 @@ tasks.register('portSources', Exec) {
 // Opt in with -Pgenerated until the generated tree compiles (ROADMAP, Forge 1.20.1 port): the spike builds without it.
 if (project.hasProperty('generated')) {
     sourceSets.main.java.srcDir 'build/ported/java'
+    // The whole mod's smoke GameTest (porttest/), which needs the generated tree
+    sourceSets.main.java.srcDir 'porttest/java'
+    sourceSets.main.resources.srcDir 'porttest/resources'
     // The mixins name classes of the generated tree, so their config goes in only with it
     sourceSets.main.resources.srcDir 'resources'
+    legacyForge.accessTransformers.from('resources/META-INF/accesstransformer.cfg')
     mixin {
         add sourceSets.main, "${mod_id}.refmap.json"
         config "${mod_id}.mixins.json"

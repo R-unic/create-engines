@@ -12,7 +12,7 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) holds a spike that runs one simulated cylinder on a Create 6.0.8 network; the mod itself does not compile for it yet. First port to try |
+| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken. It has no recipes, models or text yet, no client has been run and no engine has been run on it, so it is not playable. First port to try |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
@@ -80,10 +80,12 @@ A port that fails a "Must pass" row is a test build, not a release.
   The root build packs it into the mod's jar and counts it in the coverage and mutation tasks as before.
 - The root project: the NeoForge 1.21.1 mod.
 - `forge1201/`: the Forge 1.20.1 build, a Gradle build of its own that includes `sim/`. `port.py` there generates its
-  source from the main build's by rewrite rules, and a file ported by hand under `forge1201/src` replaces the generated one
-  of the same path, so the engines, fuels, parts and numbers are never written twice. Run it from `forge1201/` with
-  `../gradlew --project-dir . test` (add `-Pgenerated` to `compileJava` for the generated tree, which does not compile yet;
-  `errors.py` summarises the log).
+  source from the main build's by rewrite rules (`rules.py`, `transforms.py`), so the engines, fuels, parts and numbers are
+  never written twice. A file ported by hand under `forge1201/overlay/` replaces the generated one of the same path;
+  `forge1201/src/` is the port's own code, with the stand-ins for NeoForge and 1.21 types. A rule that stops matching the
+  main build's text stops `port.py`.
+- To run it, from `forge1201/`: `../gradlew --project-dir . test runGameTestServer` builds the spike alone; add
+  `-Pgenerated` for the whole mod and the load test in `forge1201/porttest/`. `errors.py` summarises a compile log.
 
 Guards that pin behaviour (`compat/behaviour.txt`, `compat/trajectories.txt`, the manifest, the world fixtures) stay
 single and shared. A port may add entries for itself and never edits an existing one.

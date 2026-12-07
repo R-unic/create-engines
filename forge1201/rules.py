@@ -17,9 +17,65 @@ SHIMMED = [
     r'net\.minecraft\.network\.codec\.(StreamCodec|ByteBufCodecs)',
     r'net\.minecraft\.network\.protocol\.common\.custom\.(CustomPacketPayload)',
     r'net\.minecraft\.world\.(ItemInteractionResult)',
+    r'net\.minecraft\.world\.item\.crafting\.(RecipeHolder)',
+    r'net\.neoforged\.neoforge\.capabilities\.(BlockCapabilityCache)',
 ]
 
 DATA_MAPS = r'(?:CEDataMaps\.)?(?:FUEL|PART_STATS|PART_EFFECT|FLYWHEEL)'
+
+BLOCK_METHODS = ('canSurvive|getAnalogOutputSignal|getBlockSupportShape|getDrops|getRenderShape|getShape|getSignal|'
+                 'hasAnalogOutputSignal|isSignalSource|mirror|neighborChanged|onPlace|onRemove|rotate|tick|updateShape')
+
+# 1.21 hands the registries to everything that saves; 1.20.1 has no such argument anywhere
+NO_REGISTRIES = [
+    (r'(?:net\.minecraft\.core\.)?HolderLookup\.Provider registries,\s*', ''),
+    (r',\s*(?:net\.minecraft\.core\.)?HolderLookup\.Provider registries\b', ''),
+    (r'\((?:net\.minecraft\.core\.)?HolderLookup\.Provider registries\)', '()'),
+    (r'\(registries,\s*', '('),
+    (r',\s*registries(?=\s*[,)])', ''),
+    (r'\(registries\)', '()'),
+    (r'\bsaveWithoutMetadata\(level\.registryAccess\(\)\)', 'saveWithoutMetadata()'),
+    (r'\bloadWithComponents\((\w+), level\.registryAccess\(\)\)', r'load(\1)'),
+    (r'\bprotected void loadAdditional\(CompoundTag', 'public void load(CompoundTag'),
+    (r'\bsuper\.loadAdditional\(', 'super.load('),
+]
+
+# Block behaviour is public on 1.20.1 and protected since 1.20.5
+VERSION_RULES = NO_REGISTRIES + [
+    (r'\bprotected(?=\s+[\w.<>?]+\s+(?:' + BLOCK_METHODS + r')\()', 'public'),
+    (r'\bNbtUtils\.readBlockPos\((?=\w+,)', SHIM + 'NbtCompat.readBlockPos('),
+
+    # an item's custom data
+    (r'import net\.minecraft\.world\.item\.component\.CustomData;', 'import ' + SHIM + 'CustomData;'),
+    (r'import net\.minecraft\.core\.component\.DataComponents;\n', ''),
+    (r'\b(\w+)\.get\(DataComponents\.CUSTOM_DATA\)', r'CustomData.of(\1)'),
+    (r'\bCustomData\.update\(DataComponents\.CUSTOM_DATA,\s*', 'CustomData.update('),
+
+    # a block entity's implicit components (see the shim)
+    (r'net\.minecraft\.core\.component\.DataComponentMap\.Builder\b', SHIM + 'CarriedData'),
+    (r'\bDataComponentInput\b', SHIM + 'CarriedData'),
+    (r'@Override\s+protected void (?=(?:collect|apply)ImplicitComponents\()', 'public void '),
+    (r'[ \t]*super\.(?:collect|apply)ImplicitComponents\(components\);\n', ''),
+    (r'@Override\s+(?=@SuppressWarnings\("deprecation"\)\s+public void removeComponentsFromTag\()', ''),
+    (r'[ \t]*super\.removeComponentsFromTag\(tag\);\n', ''),
+
+    # capabilities
+    (r'import net\.minecraftforge\.capabilities\.Capabilities;\n', ''),
+    (r'\bCapabilities\.EnergyStorage\.BLOCK\b', 'net.minecraftforge.common.capabilities.ForgeCapabilities.ENERGY'),
+
+    # 1.20.1 has no block codecs
+    (r'\s*@Override\s+protected (?:com\.mojang\.serialization\.)?MapCodec<\? extends [\w.]+> codec\(\) \{[^{}]*\}', ''),
+    (r'[ \t]*(?:public|private) static final (?:com\.mojang\.serialization\.)?MapCodec<\w+> \w+ = simpleCodec\([^;]*;\n', ''),
+
+    (r'FluidUtil\.getFluidHandler\((\w+)\)(\s*)\.isEmpty\(\)', r'!FluidUtil.getFluidHandler(\1)\2.isPresent()'),
+    (r'\bFluidStack\.(?=isSameFluid(?:SameComponents)?\()', SHIM + 'FluidStacks.'),
+    (r'\bCodec\.string\(', SHIM + 'Codecs.string('),
+    (r'\b(\w+)\.get\(DataComponents\.CUSTOM_NAME\)', r'(\1.hasCustomHoverName() ? \1.getHoverName() : null)'),
+    (r'\b(\w+)\.has\(DataComponents\.CUSTOM_NAME\)', r'\1.hasCustomHoverName()'),
+    (r'\.getGameTimeDeltaPartialTick\((?:false|true)\)', ''),
+
+    (r'\.hurtAndBreak\((\w+), (\w+), LivingEntity\.getSlotForHand\((\w+)\)\)', r'.hurtAndBreak(\1, \2, wielder -> wielder.broadcastBreakEvent(\3))'),
+]
 
 RULES = [(pattern, SHIM + r'\1') for pattern in SHIMMED] + [
     # Java 21 on the main build, 17 here: the simulation keeps the JDK's own definition
@@ -66,10 +122,135 @@ RULES = [(pattern, SHIM + r'\1') for pattern in SHIMMED] + [
     (r'new ParticleType<>\((\w+)\) \{.*?return ([\w.]+)\.CODEC;.*?return [\w.]+\.STREAM_CODEC;\s*\}\s*\}',
      r'new ' + SHIM + r'CodecParticleType<>(\1, \2.CODEC, \2.STREAM_CODEC)'),
     (r'\bimplements ParticleOptions\b', 'implements ' + SHIM + 'StreamedParticleOptions'),
-]
+] + VERSION_RULES
 
 # (file, pattern, replacement) for the few places that are one of a kind
 FILE_RULES = [
+    # advancements: 1.20.1 has no holder, and its criteria are the trigger instances themselves
+    ('com/createengines/advancement/CEAdvancements.java', r'\bAdvancementHolder\b', 'Advancement'),
+    ('com/createengines/advancement/CEAdvancements.java', r'\bCriterion<\?>', 'net.minecraft.advancements.CriterionTriggerInstance'),
+    ('com/createengines/advancement/CEAdvancements.java',
+     r'CriteriaTriggers\.TICK\.createCriterion\(new PlayerTrigger\.TriggerInstance\(Optional\.empty\(\)\)\)',
+     'PlayerTrigger.TriggerInstance.tick()'),
+    ('com/createengines/advancement/CEAdvancements.java',
+     r'ResourceKey<LootTable> CHIEF_ENGINEER_REWARD =\s*ResourceKey\.create\(Registries\.LOOT_TABLE, (?=CreateEngines)',
+     'ResourceLocation CHIEF_ENGINEER_REWARD = java.util.Objects.requireNonNull('),
+    ('com/createengines/advancement/CEAdvancements.java', r', SetNameFunction\.Target\.CUSTOM_NAME', ''),
+    ('com/createengines/advancement/CEAdvancements.java', r'CEBlocks\.CAST_FLYWHEEL\.get\(\)', 'AllBlocks.FLYWHEEL.get()'),
+
+    ('com/createengines/advancement/LegacyProgress.java', r'\bAdvancementHolder\b', 'Advancement'),
+    ('com/createengines/advancement/LegacyProgress.java', r'import net\.minecraft\.advancements\.Advancement;',
+     'import net.minecraft.advancements.Advancement;'),
+    ('com/createengines/advancement/LegacyProgress.java', r'manager\.get\(', 'manager.getAdvancement('),
+    ('com/createengines/advancement/LegacyProgress.java', r'holder\.value\(\)\s*\.criteria\(\)', 'holder.getCriteria()'),
+
+    ('com/createengines/advancement/AdvancementSting.java', r'holder\.id\(\)', 'holder.getId()'),
+    ('com/createengines/advancement/AdvancementSting.java', r'holder\.value\(\)\s*\.display\(\)\s*\.orElse\(null\)',
+     'holder.getDisplay()'),
+    ('com/createengines/advancement/AdvancementSting.java', r'display\.getType\(\)', 'display.getFrame()'),
+
+    ('com/createengines/advancement/Operators.java', r'[ \t]*private static final SavedData\.Factory<Operators> FACTORY[^\n]*\n', ''),
+    ('com/createengines/advancement/Operators.java', r'computeIfAbsent\(FACTORY, NAME\)',
+     'computeIfAbsent(Operators::load, Operators::new, NAME)'),
+    ('com/createengines/content/vaporiser/NitrousVaporiserBlockEntity.java',
+     r'(?<=containedFluidTooltip\(tooltip, isPlayerSneaking, liquid\.getCapability\(\))(?=\))', '.cast()'),
+    ('com/createengines/content/refinery/ColumnPortBlockEntity.java', r'recipe\.product\(\)\s*\.copyWithAmount\(',
+     'new FluidStack(recipe.product(), '),
+    ('com/createengines/content/refinery/BasinHints.java', r'(?<=\.product\(\))\s*\.getHoverName\(\)', '.getDisplayName()'),
+    ('com/createengines/content/refinery/BasinHints.java', r'(?<=\.getRequiredHeat\(\))\s*\.getSerializedName\(\)', '.serialize()'),
+    ('com/createengines/ponder/CEPonderPlugin.java', r'ItemProviderEntry<\?, \?>', 'ItemProviderEntry<?>'),
+    ('com/createengines/content/refinery/BasinHints.java',
+     r'level\.getRecipeManager\(\)\s*\.getAllRecipesFor\(com\.createengines\.registry\.CERecipes\.REFINING\.get\(\)\)',
+     'RefiningRecipe.all(level)'),
+    ('com/createengines/content/refinery/BasinHints.java',
+     r'for \(RecipeHolder<\?> holder : level\.getRecipeManager\(\)\s*\.getRecipes\(\)\) \{\s*Recipe<\?> recipe = holder\.value\(\);',
+     'for (Recipe<?> recipe : level.getRecipeManager()\n\t\t\t.getRecipes()) {'),
+    ('com/createengines/content/refinery/BasinHints.java', r'ProcessingRecipe<\?, \?>', 'ProcessingRecipe<?>'),
+    ('com/createengines/content/refinery/BasinHints.java', r'import [\w.]*SizedFluidIngredient;\n', ''),
+    ('com/createengines/content/refinery/BasinHints.java', r'List<SizedFluidIngredient>',
+     'List<com.simibubi.create.foundation.fluid.FluidIngredient>'),
+    ('com/createengines/content/refinery/BasinHints.java', r'in\.get\(0\)\s*\.ingredient\(\)\s*\.test', 'in.get(0)\n\t\t\t\t\t.test'),
+    ('com/createengines/content/refinery/BasinHints.java', r'in\.get\(0\)\s*\.amount\(\)', 'in.get(0)\n\t\t\t\t.getRequiredAmount()'),
+
+    # the deployer's recipe, which 1.20.1 takes without a holder
+    ('com/createengines/content/WearRepairRecipes.java', r'RecipeHolder<DeployerApplicationRecipe> repair\(', 'DeployerApplicationRecipe repair('),
+    ('com/createengines/content/WearRepairRecipes.java', r'return new RecipeHolder<>\(id, recipe\);', 'return recipe;'),
+    ('com/createengines/content/WearRepairRecipes.java', r'new ItemApplicationRecipe\.Builder<DeployerApplicationRecipe>',
+     'new com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder<DeployerApplicationRecipe>'),
+    ('com/createengines/content/WearRepairRecipes.java', r'import [\w.]*\.ItemApplicationRecipe;\n', ''),
+    ('com/createengines/CreateEngines.java', r'modEventBus\.addListener\(CEBlockEntities::registerCapabilities\);',
+     'net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(\n'
+     '\t\t\tnet.minecraft.world.level.block.entity.BlockEntity.class, com.createengines.registry.CECapabilities::attach);'),
+    ('com/createengines/registry/CEBlockEntities.java', r'(?s)\s*public static void registerCapabilities\(.*?\n\t\}', ''),
+    ('com/createengines/registry/CEBlockEntities.java', r'import net\.minecraftforge\.capabilities\.RegisterCapabilitiesEvent;\n', ''),
+    ('com/createengines/content/alternator/AlternatorBlockEntity.java', r'level\.getCapability\(',
+     SHIM + 'BlockCapabilityCache.get(level, '),
+    ('com/createengines/content/head/CylinderHeadBlockEntity.java',
+     r'new CombinedTankWrapper\(tank\.getCapability\(\), oil\.getCapability\(\)\)',
+     'new CombinedTankWrapper(tank.getCapability().orElse(null), oil.getCapability().orElse(null))'),
+    ('com/createengines/content/rotor/RotorHousingBlockEntity.java',
+     r'new CombinedTankWrapper\(tank\.getCapability\(\), oil\.getCapability\(\)\)',
+     'new CombinedTankWrapper(tank.getCapability().orElse(null), oil.getCapability().orElse(null))'),
+    ('com/createengines/content/radiator/RadiatorBlockEntity.java', r'return coolant\.getCapability\(\);',
+     'return coolant.getCapability().orElse(null);'),
+    ('com/createengines/content/vaporiser/NitrousVaporiserBlockEntity.java', r'return liquid\.getCapability\(\);',
+     'return liquid.getCapability().orElse(null);'),
+] + [(f'com/createengines/content/{path}.java', r'containedFluidTooltip\(tooltip, isPlayerSneaking, fluidCapability\(\)\)',
+      'containedFluidTooltip(tooltip, isPlayerSneaking, net.minecraftforge.common.util.LazyOptional.of(() -> fluidCapability()))')
+     for path in ('head/CylinderHeadBlockEntity', 'rotor/RotorHousingBlockEntity', 'radiator/RadiatorBlockEntity',
+                  'refinery/ColumnPortBlockEntity', 'sump/SumpBlockEntity')] + [
+
+    # the loot table keeps a worn part's state through the port's own function
+    ('com/createengines/registry/CEBlockstates.java',
+     r'(?s)\.apply\(net\.minecraft\.world\.level\.storage\.loot\.functions\.CopyComponentsFunction.*?FAILED\.get\(\)\)\)',
+     '.apply(' + SHIM + 'CopyCarriedData.builder())'),
+
+    # the jerry can
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'new FluidHandlerItemStack\(CEComponents\.CAN_FLUID, ',
+     'new ' + SHIM + 'ComponentFluidHandler(CEComponents.CAN_FLUID.get(), '),
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'SimpleFluidContent content = stack\.get\(CEComponents\.CAN_FLUID\);',
+     'FluidStack content = CEComponents.CAN_FLUID.get().get(stack);'),
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'held\.copyWithAmount\(BUCKET\)', 'new FluidStack(held, BUCKET)'),
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'handler\.isEmpty\(\)', '!handler.isPresent()'),
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'handler\.get\(\), bucket', 'handler.orElse(null), bucket'),
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'held\.getHoverName\(\)', 'held.getDisplayName()'),
+    ('com/createengines/content/jerrycan/JerryCanItem.java', r'(?=\t/\*\* What a can holds, capped)',
+     '\t@Override\n\tpublic net.minecraftforge.common.capabilities.ICapabilityProvider initCapabilities(ItemStack stack,\n'
+     '\t\tnet.minecraft.nbt.CompoundTag nbt) {\n\t\treturn handler(stack);\n\t}\n\n'),
+    ('com/createengines/ponder/RefineryScenes.java', r'import net\.minecraftforge\.fluids\.SimpleFluidContent;\n', ''),
+    ('com/createengines/ponder/RefineryScenes.java', r'SimpleFluidContent\.copyOf\(', 'java.util.Objects.requireNonNull('),
+
+    # Java 17 will not pattern match a value to the type it already has
+    ('com/createengines/engine/WearKeeper.java', r'\b(?=(?:rotor|turbo)\(level, [\w.()]+\) instanceof)', '(Object) '),
+
+    # the engine flywheel parts are left out
+    ('com/createengines/engine/topology/EngineDriveline.java', r' \|\| state\.getBlock\(\) instanceof CastFlywheelBlock', ''),
+    ('com/createengines/engine/topology/EngineDriveline.java',
+     r'(?s)else if \(state\.getBlock\(\) instanceof DualMassFlywheelBlock\).*?CAST_FLYWHEEL_INERTIA\.get\(\);\n\t\t', ''),
+    ('com/createengines/engine/topology/EngineDriveline.java', r'import com\.createengines\.content\.flywheel\.\w+;\n', ''),
+    ('com/createengines/content/blueprint/EngineAttachments.java', r'\|\| state\.getBlock\(\) instanceof CastFlywheelBlock ', ''),
+    ('com/createengines/content/blueprint/EngineDials.java', r'(?s)[ \t]*add\(t, CEBlocks\.DUAL_MASS_FLYWHEEL.*?\.springPack\)\);\n', ''),
+    ('com/createengines/content/EnginePartRenderers.java',
+     r"(?s)/\*\* The cast flywheel's wheel and shaft.*?(?=/\*\* The blower's rotor)", ''),
+    ('com/createengines/ponder/CEPonderPlugin.java',
+     r'[ \t]*scenes\.forComponents\(CEBlocks\.CAST_FLYWHEEL, CEBlocks\.DUAL_MASS_FLYWHEEL\)\n[^\n]*\n', ''),
+    ('com/createengines/ponder/CEPonderPlugin.java', r'CEBlocks\.CAST_FLYWHEEL, CEBlocks\.DUAL_MASS_FLYWHEEL, ', ''),
+    ('com/createengines/ponder/DrivelineScenes.java', r'CEBlocks\.DUAL_MASS_FLYWHEEL\.getDefaultState\(\)',
+     'com.simibubi.create.AllBlocks.FLYWHEEL.getDefaultState()'),
+
+    ('com/createengines/content/blueprint/BlueprintSchematic.java', r'directory\.resolve\(file\)\);', 'directory.resolve(file).toFile());'),
+    ('com/createengines/content/headphones/HeadphonesItem.java', r'public Holder<SoundEvent> getEquipSound', 'public SoundEvent getEquipSound'),
+    ('com/createengines/content/plate/PlateFinish.java', r'import net\.minecraftforge\.common\.util\.TriState;\n', ''),
+    ('com/createengines/content/plate/PlateFinish.java', r'TriState\.TRUE', 'net.minecraftforge.eventbus.api.Event.Result.ALLOW'),
+
+    # client
+    ('com/createengines/client/SharedCasingModels.java', r'Map<ModelResourceLocation, BakedModel>', 'Map<net.minecraft.resources.ResourceLocation, BakedModel>'),
+    ('com/createengines/client/particle/ParticleLayer.java', r'public BufferBuilder begin\(Tesselator tesselator, TextureManager textures\)',
+     'public void begin(BufferBuilder buffer, TextureManager textures)'),
+    ('com/createengines/client/particle/ParticleLayer.java', r'return tesselator\.begin\(VertexFormat\.Mode\.QUADS, DefaultVertexFormat\.PARTICLE\);\n\t\}',
+     'buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.PARTICLE);\n\t}\n\n'
+     '\t@Override\n\tpublic void end(Tesselator tesselator) {\n\t\ttesselator.end();\n\t}'),
     ('com/createengines/CreateEngines.java',
      r'public CreateEngines\(IEventBus modEventBus, ModContainer modContainer\) \{',
      'public CreateEngines() {\n'
@@ -84,8 +265,6 @@ FILE_RULES = [
      r'public CreateEnginesClient\(IEventBus modEventBus, ModContainer modContainer\) \{',
      'static void init(IEventBus modEventBus) {'),
     ('com/createengines/CreateEnginesClient.java', r'import net\.minecraftforge\.fml\.ModContainer;\n', ''),
-    ('com/createengines/registry/CEBlockEntities.java',
-     r'[ \t]*// Only named when ComputerCraft is loaded[^\n]*\n[^;]*ComputerCraftCompat\.register\(event\);\n', ''),
     # Forge 47's LiquidBlock takes the fluid later, as Registrate hands it over
     ('com/createengines/content/fuel/FuelLiquidBlock.java', r'\(FlowingFluid fluid, Properties properties\)',
      '(java.util.function.Supplier<? extends FlowingFluid> fluid, Properties properties)'),

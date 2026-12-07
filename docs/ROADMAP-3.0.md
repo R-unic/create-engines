@@ -3298,12 +3298,23 @@ branch as a record of what worked.
   generates **504 files with 1,369 compile errors in 163 of them** (content 707, client 271, registry 208, advancements 114,
   engine 32, config 19, the rest 18). That is the first layer only: more will show once it compiles. Some errors are there only
   because JEI, EMI, Curios, the optional-mod packages and the flywheel parts are not in the port's build yet.
+- **Progress, later on 2026-12-07:** the generated tree **compiles with no errors** (499 Java files, 12 of them ported by hand
+  in `forge1201/overlay/`) and the mod **loads on a Forge GameTest server**, so wave 1 is done. A port-only smoke test
+  (`forge1201/porttest/`) places every block (85, with 59 block entities), ticks them 100 times, saves and loads them, moves
+  their data through the item, asks for their capabilities, right-clicks and breaks them: nothing threw. The 8 unit tests and
+  the 3 spike GameTests pass. This is **not** a working mod: it has no assets or data yet beyond the data maps, no client has
+  been started, and no engine has been built or run on it. Most of the code for waves 2 and 3 compiles but their "done when"
+  checks have not been run.
+  - Left for later waves: renderers, particles, the vertex rewrite (1.20.1 wants vertex calls in the format's order), Ponder,
+    sounds and tooltips are unseen (5); the packets have never run against a client, and data maps are not sent to clients of
+    a dedicated server (3); the loot tables' `minecraft:copy_components` must become `create_engines:copy_carried_data` (4);
+    the built jar and its mixin refmap are untested on a real server (8).
 - **The waves.** Each ends with the port compiling and its checks passing before the next starts.
 
 | Wave | Work | Done when |
 | --- | --- | --- |
 | 0 | The simulation as its own module; no Java 21-only language or library use in what the port takes. **Done** | Main build and `compat/` baselines untouched; `forge1201` has no language-level error |
-| 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server |
+| 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server. **Done** |
 | 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass |
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips |
 | 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads |
