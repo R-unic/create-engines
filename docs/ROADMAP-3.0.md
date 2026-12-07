@@ -3331,7 +3331,7 @@ branch as a record of what worked.
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips |
 | 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads |
 | 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks |
-| 6 | Optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | Each row green, red with its cause, or not run |
+| 6 | First the built jar (moved up from wave 8, author, 2026-12-07): it and its mixin refmap run in a normal Forge install, client and server, giving a release candidate jar to test. Then optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | The jar loads on both and an engine runs; each row green, red with its cause, or not run |
 | 7 | The GameTests carried to the 1.20.1 API and run on the port, then the smoke audits, property, stress and config matrix tests | A "Must pass" row in PORTS.md is green |
 | 8 | Release: its own record in `docs/releases/`, the author's Part 3 boxes, listings, changelog from the real diff, jar named with the Minecraft version | Signed record; the tag is the author's |
 
@@ -3341,7 +3341,7 @@ branch as a record of what worked.
   checked), and anything added since the branch that leans on a NeoForge or Create 6.0.10 feature the 1.20.1 build lacks. Each one
   dropped is named in the port's changelog.
 - **Open for the author:** (1) whether wave 0 alone lands in the 2.9 jar's source and the rest follows, or the whole port waits;
-  (2) whether Create 6.0.8 is the floor; (3) the first port release's smallest honest scope (proposed: waves 0 to 5 and 7, so
+  (2) whether Create 6.0.8 is the floor; (3) the first port release's smallest honest scope (proposed: waves 0 to 5, wave 6's jar check and wave 7, so
   every engine builds, runs, saves and its GameTests pass, with the optional-mod rows written "not run" where there is no
   1.20.1 build); (4) the port's version number and jar name (proposed: built from a 2.9.x tag's source, named with the Minecraft
   version, with a record of its own in `docs/releases/`); (5) whether a Fabric port is dropped for good (the plan says so).
