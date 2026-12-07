@@ -75,11 +75,12 @@ tasks.named('jar', Jar) {
     from project(':sim').sourceSets.main.output
 }
 
-// The mod's source is the main build's, rewritten for 1.20.1 by port.py; src/main/java here holds only the files ported by hand.
+// The mod's source is the main build's, rewritten for 1.20.1 by port.py; overlay/ holds the files ported by hand, and
+// src/main/java the port's own code (the stand-ins for 1.21 types, and the spike until the whole mod runs).
 tasks.register('portSources', Exec) {
     inputs.dir('../src/main/java')
-    inputs.dir('src/main/java')
-    inputs.file('port.py')
+    inputs.dir('overlay')
+    inputs.files('port.py', 'rules.py', 'transforms.py')
     outputs.dir('build/ported/java')
     commandLine 'python', 'port.py'
 }
@@ -87,6 +88,17 @@ tasks.register('portSources', Exec) {
 // Opt in with -Pgenerated until the generated tree compiles (ROADMAP, Forge 1.20.1 port): the spike builds without it.
 if (project.hasProperty('generated')) {
     sourceSets.main.java.srcDir 'build/ported/java'
+    // The mixins name classes of the generated tree, so their config goes in only with it
+    sourceSets.main.resources.srcDir 'resources'
+    mixin {
+        add sourceSets.main, "${mod_id}.refmap.json"
+        config "${mod_id}.mixins.json"
+    }
+    dependencies { annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' }
+    // The spike has an @Mod class and blocks of its own; the whole mod replaces it
+    sourceSets.main.java.exclude 'com/createengines/forge/*Spike*', 'com/createengines/forge/CreateEnginesForge.java',
+        'com/createengines/forge/TankFuel.java', 'com/createengines/forge/PackData.java', 'com/createengines/forge/FuelData.java',
+        'com/createengines/forge/gametest/**'
     tasks.named('compileJava') {
         dependsOn 'portSources'
         options.compilerArgs << '-Xmaxerrs' << '100000'
