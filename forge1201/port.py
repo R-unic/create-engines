@@ -52,7 +52,11 @@ KEEP += [BASE + 'gametest/' + name + '.java' for name in
           'StaleReadingGameTests', 'PlantOilGameTests', 'InjectorHintGameTests', 'InjectorAssistGameTests', 'ExampleAssist',
           'IdleSource', 'BreathingSource', 'NormalPace', 'TestEnergySinks', 'EngineTuningGameTests',
           'StarterCasingGameTests', 'NeutralTransmissionGameTests', 'TransmissionSpeedGameTests', 'PlateJoinGameTests',
-          'PlateFinishGameTests', 'PlateStampGameTests']]
+          'PlateFinishGameTests', 'PlateStampGameTests',
+          # Wave 3: recipes, advancements, commands and the packets' codecs
+          'CrossoverGameTests', 'FuelRecipeGameTests', 'GasketRecipeGameTests',
+          'MethanolSynthesisGameTests', 'PackCommandGameTests', 'RefiningRecipeGameTests', 'RefiningColumnGameTests',
+          'WearNoFreeRepairGameTests', 'WearRepairGameTests']]
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
                 # Optional-mod compatibility (each needs its own 1.20.1 API) and the test harnesses
@@ -109,7 +113,22 @@ def rewrite(rel, text):
     return transforms.drop_left_out(text, rules.LEFT_OUT_NAMES)
 
 
+def check_mixins():
+    """Every mixin of the main build's config is in the port's: one added on master and not here would load nowhere, and
+    the first call through it would crash the game (as KineticFlickerAccess did)."""
+    import json
+    with open(os.path.join(HERE, '..', 'src', 'main', 'resources', 'create_engines.mixins.json'), encoding='utf-8') as f:
+        main_config = json.load(f)
+    with open(os.path.join(HERE, 'resources', 'create_engines.mixins.json'), encoding='utf-8') as f:
+        port_config = json.load(f)
+    for side in ('mixins', 'client', 'server'):
+        missing = set(main_config.get(side, [])) - set(port_config.get(side, []))
+        if missing:
+            sys.exit(f'port.py: the main build\'s {side} mixins {sorted(missing)} are not in resources/create_engines.mixins.json')
+
+
 def main():
+    check_mixins()
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     overlay = dict(java_files(OVERLAY))

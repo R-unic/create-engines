@@ -20,7 +20,10 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - `KEEP` in `port.py` lists the main build's GameTest classes carried so far; every other `gametest/` file is left out.
 - `OPTIONAL_UNTIL` in `rules.py` marks a carried test `required = false` until the wave that ports what it needs, with
   the wave named. Only for a cause that is understood; an unexplained failure stays required and red.
-- `loot.py` ports the block loot tables; `errors.py LOG [PATH...]` summarises a javac log.
+- `data.py OUT` ports the data files: recipes, advancements, tags and loot tables (through `loot.py`) to 1.20.1's folders
+  and JSON, `c:` tags to `forge:`, and leaves out what names the flywheel parts. Anything it has not checked against
+  1.20.1 fails the build. `errors.py LOG [PATH...]` summarises a javac log.
+- `port.py` also fails when a mixin of the main build's config is missing from `resources/create_engines.mixins.json`.
 
 ## Checks
 
@@ -30,26 +33,28 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 ## State (2026-12-08)
 
-- Waves 0 and 1 done. Wave 2's server side is done: 91 of the main build's GameTest classes are carried (`KEEP` in
-  `port.py`): every one that names no optional mod, Sable, the engine flywheel parts or the client.
+- Waves 0 to 3 done (wave 2's server side; its client part is wave 5). 100 of the main build's GameTest classes are
+  carried (`KEEP` in `port.py`): every one that names no optional mod, Sable, the engine flywheel parts or the client,
+  and wave 3's recipe, advancement and command classes.
+- Wave 3: packets go on one `SimpleChannel` (`shim/PayloadRegistrar`); `PacketRoundTripGameTests` sends every registered
+  payload through its encoder and decoder. `DataLoadGameTests` checks every shipped recipe, advancement and loot table
+  loaded (1.20.1 skips a bad file with only a log line). `CodecFuzzGameTests` is not carried: its subjects are 1.21 codecs
+  (stream codecs of recipes, `SimpleFluidContent`) the port does not have.
 - The port's only change to another mod (approved by the author, 2026-12-08): `overlay/.../mixin/CreateSpeedToleranceMixin.java` gives Create 6.0.8 the 1e-4
   speed tolerance 6.0.10 has, only where one side is the mod's block (a transmission broke itself without it; see
   `docs/PORTS.md`, "What may differ").
 
 ## Last run (2026-12-08)
 
-- **All 664 required GameTests pass.** 12 optional ones fail, each listed with its wave in `OPTIONAL_UNTIL` (`rules.py`)
-  or as a one-off `FILE_RULES` line: 8 need recipes (wave 3), 4 need the common tags (waves 3 and 4). Kerosene,
-  methanol and *flowing* fuel are fuels only through the tags, so a falling stream of fuel does not catch fire on the
-  port yet.
-- A full run takes about 14 minutes.
+- **All 749 required GameTests pass.** 3 optional ones fail, each listed with its wave in `OPTIONAL_UNTIL` (`rules.py`):
+  `PackCommandGameTests` needs the part_effects files and the config presets, which wave 4 ships.
+- A full run takes about 6 minutes.
 
 ## Next
 
-1. Wave 3: networking on a `SimpleChannel`, commands, advancements, recipes, tags (`forge:` and `c:`; 1.20.1's common
-   tags are `forge:`). When recipes and tags load, delete their lines from `OPTIONAL_UNTIL` so those 12 tests are
-   required again, and carry `CrossoverGameTests`, `WearRepairGameTests`, `WearNoFreeRepairGameTests` and the recipe
-   classes.
+1. Wave 4: the rest of the data (structures, cam_profiles, part_effects, config presets, NeoForge's furnace fuel map for
+   soot), the assets (lang, models, blockstates, textures, sounds; NeoForge model extensions under Forge names) and a
+   check that every structure file reads. Then drop wave 4's lines from `OPTIONAL_UNTIL`.
 2. Classes still left out for good reasons: the Sable ones (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
    `MovedBlockDropGameTests`; no 1.20.1 Sable), `OwnPartGameTests` (`FlywheelSpec`, excluded flywheel parts), the
    compat, Pocket, tutorial, smoke and stress-world classes (waves 6 and 7).

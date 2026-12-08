@@ -123,4 +123,33 @@ public final class PayloadRegistrar {
 	public static List<ResourceLocation> registered() {
 		return new ArrayList<>(ENTRIES.keySet());
 	}
+
+	/** Whether a registered payload goes to the server (true) or to a client (false), for tests. */
+	public static boolean toServer(ResourceLocation id) {
+		return ENTRIES.get(id)
+			.toServer();
+	}
+
+	/** Whether the channel was made, for tests. */
+	public static boolean hasChannel() {
+		return channel != null;
+	}
+
+	/**
+	 * A payload written and read back by the channel's own encoder and decoder, for tests. Bytes left unread are an error,
+	 * as they would put the next payload out of step.
+	 */
+	public static CustomPacketPayload roundTrip(CustomPacketPayload payload) {
+		FriendlyByteBuf buf = new FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+		try {
+			encode(new Message(payload), buf);
+			Message back = decode(buf);
+			if (buf.isReadable())
+				throw new IllegalStateException(buf.readableBytes() + " bytes left unread after " + payload.type()
+					.id());
+			return back.payload();
+		} finally {
+			buf.release();
+		}
+	}
 }

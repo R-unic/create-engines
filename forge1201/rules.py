@@ -166,27 +166,27 @@ GAMETEST_RULES = [
     # a bucket's fluid is private on 1.20.1, behind a getter; a fluid stack's type is its fluid's
     (r'\(\(BucketItem\) (\w+)\)\.content\b', r'((BucketItem) \1).getFluid()'),
     (r'\b(stack|water)\.getFluidType\(\)', r'\1.getFluid().getFluidType()'),
+    # 1.21 hands a recipe out with its name (RecipeHolder); 1.20.1 hands out the recipe, so the shim adds the name
+    (r'(\.(?:byKey|getRecipeFor)\((?:[^()]|\([^()]*\))*\))', r'\1.map(com.createengines.forge.shim.GameTestRecipes::holder)'),
+    # (only a for loop over every recipe: WearCreativeKitGameTests streams them, and its own file rule drops the .value())
+    (r'\.getRecipeManager\(\)(\s*)\.getRecipes\(\)(?=\))',
+     r'.getRecipeManager()\1.getRecipes().stream().map(com.createengines.forge.shim.GameTestRecipes::holder).toList()'),
+    # a crafting grid with no menu
+    (r'import net\.minecraft\.world\.item\.crafting\.CraftingInput;', 'import com.createengines.forge.shim.CraftingInput;'),
+    # Registrate 1.20's item entry has one type argument
+    (r'\bItemProviderEntry<\?, \?>', 'ItemProviderEntry<?>'),
+    # Create 6.0.8's processing recipe has one type argument (its container), 6.0.10's two
+    (r'\bProcessingRecipe<\?, \?>', 'ProcessingRecipe<?>'),
 ]
 
 # (class, test method, why): GameTests that run and report on the port but do not fail the run until the wave that ports
 # what they need. Each names its wave; when that wave lands its lines go, so the tests are required again. Never a place for
 # a test that fails for a reason not understood.
 OPTIONAL_UNTIL = [
-    # wave 3: the port loads no recipes yet (the reboiler and column ports take only a fluid a refining recipe names)
-    ('PistonVariantGameTests', 'everyNewPartHasARecipeTheGameCanRead', 'recipes, wave 3'),
-    ('NitrousChainGameTests', 'everyStepOfTheChainHasARecipe', 'recipes, wave 3'),
-    ('NitrousChainGameTests', 'nitreSolutionRefinesToLiquidNitrousOnlyWithCompression', 'recipes, wave 3'),
-    ('NitrousChainGameTests', 'aColumnWithATurningCondenserMakesLiquidNitrousAndLoadsItsShaft', 'recipes, wave 3'),
-    ('NitrousChainGameTests', 'aColumnWithNoTurningCondenserMakesNothingAndKeepsItsSolution', 'recipes, wave 3'),
-    ('LeaningColumnGameTests', 'aLeaningColumnRefinesAndLightsItsWindowsOnTheLeanedLayers', 'recipes, wave 3'),
-    ('SootAndCanGameTests', 'sootGrindsIntoBlackDye', 'recipes, wave 3'),
-    ('SootAndCanGameTests', 'aJerryCanFillsAndEmptiesATankByTheFluidUtilPath', 'recipes, wave 3'),
-    # waves 3 and 4: kerosene and methanol are fuels by their common tags, which the port does not ship yet (forge:, not c:)
-    ('BoostFuelGameTests', 'aSparkEngineRunsOnKeroseneAndItNeverPreignitesUnboosted', 'common tags, waves 3 and 4'),
-    ('BoostFuelGameTests', 'aSparkEngineRunsOnMethanolAndItNeverPreignitesUnboosted', 'common tags, waves 3 and 4'),
-    # flowing fuel is a fuel only through the common tags (c:gasoline lists flowing_gasoline; the data map names the source
-    # alone), so a falling stream of it never catches on the port yet
-    ('FuelFireGameTests', 'aSourceOnATowerBurnsOutAboveAFlame', 'common tags, waves 3 and 4'),
+    # wave 4: the port does not ship the part_effects files or the config presets yet
+    ('PackCommandGameTests', 'withNoPackTheCylinderPartsAreBuiltInAndNothingIsScaled', 'the part_effects files, wave 4'),
+    ('PackCommandGameTests', 'aPresetMovesExactlyTheSettingsItNamesAndCanBeUndone', 'the config presets, wave 4'),
+    ('PackCommandGameTests', 'theCommandAppliesAPresetAndSaysWhatItChanged', 'the config presets, wave 4'),
 ]
 
 # (file, pattern, replacement) for the few places that are one of a kind
@@ -195,11 +195,29 @@ FILE_RULES = [
     # the port's client checks (wave 5) and is not a GameTest on the dedicated test server
     ('com/createengines/gametest/EngineGameTests.java',
      r'@GameTest\(template = "empty"\)\s*(?=public static void creativeTabListsEachItemOnce\()', ''),
-    # The port has no tag files yet (waves 3 and 4), and 1.20.1's common tags are forge:, not c:. Runs and reports, but
-    # does not fail the run until the tags are ported
-    ('com/createengines/gametest/FuelSparkGameTests.java',
-     r'@GameTest\(template = "empty"\)(?=\s*public static void fuelsFromOtherModsRunByTheirCommonTags\()',
-     '@GameTest(template = "empty", required = false)'),
+    # 1.20.1 has no advancement holder: an advancement carries its own id, and the manager names the lookup
+    ('com/createengines/gametest/CrossoverGameTests.java', r'import net\.minecraft\.advancements\.AdvancementHolder;\n', ''),
+    ('com/createengines/gametest/CrossoverGameTests.java', r'\bAdvancementHolder\b', 'net.minecraft.advancements.Advancement'),
+    ('com/createengines/gametest/CrossoverGameTests.java', r'\.get\((?=CreateEngines\.asResource\(path\)\);)', '.getAdvancement('),
+    # night-config 3.6 (Forge 1.20.1's) has no SynchronizedConfig; the same ordered TOML config by its factory
+    ('com/createengines/gametest/CrossoverGameTests.java',
+     r'import com\.electronwill\.nightconfig\.core\.concurrent\.SynchronizedConfig;\n', ''),
+    ('com/createengines/gametest/CrossoverGameTests.java', r'new SynchronizedConfig\(TomlFormat\.instance\(\), LinkedHashMap::new\)',
+     'CommentedConfig.of(LinkedHashMap::new, TomlFormat.instance())'),
+    # a data map read with its full name, which the general rule (short names) does not see
+    ('com/createengines/gametest/CrossoverGameTests.java',
+     r'fluid\.builtInRegistryHolder\(\)\s*\.getData\(com\.createengines\.registry\.CEDataMaps\.FUEL\)',
+     'com.createengines.registry.CEDataMaps.FUEL.get(fluid.builtInRegistryHolder())'),
+    # Create 6.0.8's deployer hands out the recipe alone
+    ('com/createengines/gametest/WearRepairGameTests.java', r'= deployer\.getRecipe\(worn\);',
+     '= com.createengines.forge.shim.GameTestRecipes.holder(deployer.getRecipe(worn));'),
+    # The fuel report names the common tags, which are forge: on 1.20.1, and its test looks for them by name
+    ('com/createengines/command/PackReport.java',
+     r'c:gasoline, c:diesel, c:biodiesel, c:ethanol, c:kerosene, c:methanol, c:naphtha or c:plantoil',
+     'forge:gasoline, forge:diesel, forge:biodiesel, forge:ethanol, forge:kerosene, forge:methanol, forge:naphtha or forge:plantoil'),
+    ('com/createengines/gametest/PackCommandGameTests.java', r'(?<=["#])c:(?=gasoline"|kerosene"|methanol")', 'forge:'),
+    # 1.20.1's common tags are forge:, not c: (data.py moves the tag files the same way)
+    ('com/createengines/registry/CEDataMaps.java', r'(?<=ResourceLocation)\("c", name\)', '("forge", name)'),
     # 1.20.1's right-click hook is ForgeHooks', and its event answers with an Event.Result, not a TriState
     ('com/createengines/gametest/PlateFinishGameTests.java', r'import [\w.]+\.(?:CommonHooks|TriState);\n', ''),
     ('com/createengines/gametest/PlateFinishGameTests.java', r'\bCommonHooks\.onRightClickBlock\b',

@@ -12,7 +12,7 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save. It has no recipes, tags, models or text yet and no client has been run, so it is not playable. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
+| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save, and its recipes, advancements, tags, loot tables, commands and packets load and work. It has no models or text yet and no client has been run, so it is not playable. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
@@ -45,6 +45,11 @@ These follow from the Minecraft and loader version, not from the engines:
   attempt to convert it. Blueprints shared as text are the one thing meant to cross, and only between builds that say so.
 - **Items and recipes** use each version's own formats. Recipes, advancements and Ponder pages should match the main
   build, but anything that cannot be done on the older version is dropped, and the port's changelog lists each one.
+- **Common tags.** 1.21's common tags are `c:` (`c:diesel`, `c:seeds`), 1.20.1's are `forge:`. The port reads and ships
+  the `forge:` ones, so another 1.20.1 mod's fuel in `forge:diesel` runs as diesel. True on the port's build now.
+- **The engine flywheel parts** (Cast and Dual-Mass Flywheel) are not in the port. Their recipes, loot tables and the
+  advancement for a smooth flywheel go with them; Full Driveline and Chief Engineer no longer wait on that advancement
+  there, so they can still be earned. True on the port's build now.
 - **Mod IDs and config files** stay the same, so a pack can use the same config files.
 - **Sounds and models** are the same files, redrawn only where the older renderer needs it.
 - **Create's version.** 1.20.1 has Create 6.0.8, the main build 6.0.10. Where the mod leans on something 6.0.10 fixed, the

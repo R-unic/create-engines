@@ -114,17 +114,17 @@ if (project.hasProperty('generated')) {
         dependsOn 'portSources'
         options.compilerArgs << '-Xmaxerrs' << '100000'
     }
-    // The blocks' loot tables, from the main build's generated ones by loot.py (1.20.1's folder, the port's copy function);
-    // the loot function they name is the mod's, so they go in only with the generated tree
-    tasks.register('portLootTables', Exec) {
-        inputs.dir('../src/generated/resources/data/create_engines/loot_table/blocks')
-        inputs.file('loot.py')
-        outputs.dir('build/ported/data/data/create_engines/loot_tables/blocks')
-        commandLine 'python', 'loot.py', '../src/generated/resources/data/create_engines/loot_table/blocks',
-            'build/ported/data/data/create_engines/loot_tables/blocks'
+    // The mod's recipes, advancements, tags and loot tables, from the main build's by data.py (1.20.1's folders and JSON,
+    // forge: for c:); the loot function and ingredient they name are the mod's, so they go in only with the generated tree
+    tasks.register('portData', Exec) {
+        inputs.dir('../src/main/resources/data')
+        inputs.dir('../src/generated/resources/data')
+        inputs.files('data.py', 'loot.py')
+        outputs.dir('build/ported/data/data')
+        commandLine 'python', 'data.py', 'build/ported/data'
     }
     tasks.named('processResources') {
-        dependsOn 'portLootTables'
+        dependsOn 'portData'
         from('build/ported/data')
     }
 }
