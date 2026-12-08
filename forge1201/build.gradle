@@ -74,6 +74,10 @@ dependencies {
 
 // The mod's data files are the main build's, not copies: one fuel file, one set of numbers.
 tasks.named('processResources') {
+    def props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version, mod_license: mod_license]
+    inputs.properties(props)
+    filesMatching('META-INF/mods.toml') { expand(props) }
+    from('../src/main/resources/logo.png')
     from('../src/main/resources/data/create_engines/data_maps') { into 'data/create_engines/data_maps' }
     // The balance presets /ce preset applies, read from the jar
     from('../src/main/resources/config_presets') { into 'config_presets' }
@@ -97,6 +101,10 @@ tasks.named('jar', Jar) {
     // CreateEnginesClient registers the client ones by name so a jar without them starts
     exclude 'com/createengines/gametest/**', 'com/createengines/smoke/**', 'com/createengines/client/smoke/**',
         'com/createengines/client/VisualSmokeTest*', 'com/createengines/client/ShowcaseRun*', 'com/createengines/forge/porttest/**'
+    // Forge 47 finds a mod's mixin configs only through this attribute (the dev runs pass them on the command line, so they
+    // work without it; a real install would load none of the mixins)
+    if (project.hasProperty('generated'))
+        manifest.attributes('MixinConfigs': "${mod_id}.mixins.json,${mod_id}.client.mixins.json")
 }
 
 // The mod's source is the main build's, rewritten for 1.20.1 by port.py; overlay/ holds the files ported by hand, and
@@ -194,6 +202,58 @@ if (project.hasProperty('generated')) {
             new File(smokeClientDir, 'smoke').deleteDir()
             new File(smokeClientDir, 'crash-reports').deleteDir()
             new File(smokeClientDir, 'logs/latest.log').delete()
+        }
+    }
+}
+
+// Wave 6's server check: the main build's JarServer against a Forge 1.20.1 server install (the same layout as NeoForge's),
+// with the built jar and Create's released jar (the -all one players install, which carries Flywheel, Ponder and
+// Registrate). Make the install once with Forge's installer (--installServer), put Create's jar in its mods folder and accept
+// the EULA there yourself; nothing is downloaded here. -PserverInstall=DIR, default ../../ce-server-test/forge1201-server.
+if (project.hasProperty('generated')) {
+    tasks.register('jarServer', JavaExec) {
+        group = 'verification'
+        description = 'Boots a Forge 1.20.1 server from the built jar, builds engines on it, restarts it and checks them.'
+        classpath = sourceSets.main.output + project(':sim').sourceSets.main.output
+        mainClass = 'com.createengines.smoke.JarServer'
+        // The server runs on the JVM this task runs on: Forge 47 wants 17
+        javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        args '--install', file(providers.gradleProperty('serverInstall').getOrElse('../../ce-server-test/forge1201-server')).path,
+                // reobfJar's, in the names a real install runs (the jar task's, in build/devlibs, is in Mojang's)
+                '--jar', file("build/libs/${base.archivesName.get()}-${version}.jar").path,
+                '--create', create_version,
+                '--loader', 'net/minecraftforge/forge',
+                '--minecraft', minecraft_version,
+                // An injector whose target the refmap does not resolve says so (the configs' defaultRequire 0 would hide it)
+                '--jvm', '-Dmixin.debug.countInjections=true',
+                '--work', file('run/jar-server').path,
+                '--fixtures', file('../src/test/resources/compat/world').path,
+                '--allow', file('../src/smoke/log-allowlist.txt').path
+        timeout = java.time.Duration.ofMinutes(20)
+        dependsOn 'classes', 'reobfJar'
+    }
+}
+
+// Wave 6's client check (jar_client.py): the built jar in a real Forge client made by Forge's installer (--installClient into
+// -PclientInstall=DIR, default ../../ce-server-test/forge1201-client), offline, opening the world jarServer built. It fails
+// unless the game reaches the world, every mixin applies from the refmap's names and the log is clean.
+if (project.hasProperty('generated')) {
+    tasks.register('jarClient', Exec) {
+        group = 'verification'
+        description = 'Opens the jar server world in a real Forge 1.20.1 client with the built jar; checks mixins and the log.'
+        dependsOn 'reobfJar'
+        mustRunAfter 'jarServer'
+        def install = file(providers.gradleProperty('clientInstall').getOrElse('../../ce-server-test/forge1201-client'))
+        def serverInstall = file(providers.gradleProperty('serverInstall').getOrElse('../../ce-server-test/forge1201-server'))
+        def java17 = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        commandLine 'python', 'jar_client.py', '--install', install.path,
+                '--jar', file("build/libs/${base.archivesName.get()}-${version}.jar").path,
+                '--create', new File(serverInstall, "mods/create-${minecraft_version}-${create_version}.jar").path,
+                '--world', file('run/jar-server/server/world').path, '--work', file('run/jar-client').path
+        doFirst {
+            if (!file('run/jar-server/server/world').isDirectory())
+                throw new GradleException('no jar server world: run jarServer first')
+            args '--java', java17.get().executablePath.asFile.path
         }
     }
 }

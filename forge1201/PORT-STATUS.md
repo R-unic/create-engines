@@ -42,10 +42,20 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   3 minutes). `verifyClientSmoke` runs after it and prints the verdict; the full report, by category, is
   `run/smoke-client/smoke/client/report.txt` (the verdict lumps the game's checks under one `game` row).
 - Library lookups for 1.20.1: `python tools/ce_lib.py --port ...` (Create's jar there is in SRG names).
+- The built jar (wave 6): `../gradlew --project-dir . jarServer jarClient -Pgenerated` (in the background, about 6
+  minutes). The jar to test or hand out is `build/libs/create_engines-<version>-1.20.1.jar` (reobfJar's; the one in
+  `build/devlibs` is in Mojang's names and runs nowhere but the dev runs). `jarServer` is the main build's `JarServer`
+  against a Forge 47 server install (`../../ce-server-test/forge1201-server`, `-PserverInstall`; made with Forge's
+  installer `--installServer`, Create's `-all` jar from maven.createmod.net in its `mods`, the EULA accepted there by the
+  author on 2026-12-08). `jarClient` (`jar_client.py`) launches a real client from Forge's `--installClient` folder
+  (`../../ce-server-test/forge1201-client`, `-PclientInstall`; vanilla's libraries are fetched once, the assets read from
+  the Gradle cache) offline, opens the world `jarServer` left, closes the window, and checks every mixin applied.
+  Both run with `-Dmixin.debug.countInjections=true`: the configs' `defaultRequire 0` would otherwise hide an injector
+  whose SRG target the refmap does not resolve. Reports: `run/jar-server/report/report.txt`, `run/jar-client/report/report.txt`.
 
 ## State (2026-12-08)
 
-- Waves 0 to 5 done. 100 of the main build's GameTest classes are carried (`KEEP` in `port.py`): every one that names no
+- Waves 0 to 5 done; wave 6's jar half done (below), its compat rows not started. 100 of the main build's GameTest classes are carried (`KEEP` in `port.py`): every one that names no
   optional mod, Sable, the engine flywheel parts or the client, and wave 3's recipe, advancement and command classes.
 - Wave 3: packets go on one `SimpleChannel` (`shim/PayloadRegistrar`); `PacketRoundTripGameTests` sends every registered
   payload through its encoder and decoder. `DataLoadGameTests` checks every shipped recipe, advancement and loot table
@@ -60,6 +70,11 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - The port's only change to another mod (approved by the author, 2026-12-08): `overlay/.../mixin/CreateSpeedToleranceMixin.java` gives Create 6.0.8 the 1e-4
   speed tolerance 6.0.10 has, only where one side is the mod's block (a transmission broke itself without it; see
   `docs/PORTS.md`, "What may differ").
+- Wave 6, the jar: `mods.toml` carries the main build's name, logo, authors and description; the version is
+  `mod_version` in `gradle.properties` (`2.9.0-rc` for now, a test build: the release number is the author's, roadmap open
+  question 4). The jar's manifest names both mixin configs (`MixinConfigs`), without which Forge 47 loads none of them
+  outside the dev runs. `assets.py` also leaves out the two flywheels' blockstates and item models (the jar named blocks it
+  does not register); their block models stay, as `CEPartialModels` still declares the flywheel partials.
 
 ## Last run (2026-12-08)
 
@@ -72,12 +87,20 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   Two log warnings, both Forge 47's "Correcting" as it writes a new config file (it does so for every mod's new file).
   The fourth thread churn break took 48 ticks to bring its note back (main build: 2); inside the audit's limit, one run.
 - A plain `runClient` reaches the title screen with no error and no model, blockstate or texture warning.
+- **The jar runs on a real Forge 1.20.1 server and client.** `jarServer`: every block with a blockstate placed and
+  ticking, the diesel, spark and rotary fixtures built from console commands turn on both boots, `/ce api` answers, no
+  failure; one warning, Forge's "Correcting" as it writes the new server config. `jarClient`: the client opens that world
+  and closes cleanly with no crash and no mixin, refmap, model or mod error; 11 of the 12 mixins applied, the twelfth
+  (`GameTestStartMixin`) is for GameTests only (`NOT_IN_PLAY`). Not checked: how it looks (no screenshot is judged), a
+  client joining the dedicated server, and any optional mod.
 
 ## Next
 
-1. Wave 6: the built jar first: build it, run it in a normal Forge install (client and server) with its refmap (the
-   client mixins' remapped targets are in the refmap; nothing has run from SRG names yet). `mods.toml` still names the mod
-   "Forge 1.20.1 spike" and has no logo. Then the optional mods, one compat row at a time; replace the two stand-in audits.
+1. Wave 6's second half: the optional mods, one compat row at a time (PORTS.md lists them), replacing the two stand-in
+   audits. Each row needs its compat package ported to that mod's 1.20.1 API (`compat/` and `client/compat/` are in
+   `EXCLUDE_DIRS`) and a run with that mod in the port's build. Suggested order, cheapest API gap first: JEI (Create pins
+   it), CC: Tweaked, Jade, Curios, EMI, KubeJS (its 1.20.1 API differs most); then Diesel Generators, TFMG and Pollution
+   of the Realms, which need only a run.
 2. Not yet run: the visual smoke test (`-Dcreate_engines.visualSmokeTest`; compiles, no run config on the port), pitest,
    the compat rows, `SmokeAuditGameTests` (its `ServerAudit` now compiles on the port, the class is not in `KEEP`).
 3. Classes still left out for good reasons: the Sable ones (`EngineHealthGameTests`, `LoadedEdgeGameTests`,

@@ -52,6 +52,12 @@ with `--installServer` into a folder, and accept the EULA in that folder yoursel
 a free local port, so the install's own world and mods are not touched. The report is `run/jar-server/report/report.txt`,
 and each boot's log is kept in `run/jar-server/server/logs`. A server that does not stop within 120 seconds fails the run,
 and its thread dump is saved. CI has no install, so this does not run there. No client joins and no player is simulated.
+Each boot must answer `/ce api` (or name the mod in its console) to show the mod loaded, and a boot log that reports a
+mixin injector finding fewer targets than it expects fails the run (it says so only when the JVM is given
+`-Dmixin.debug.countInjections=true`, through `--jvm`).
+
+The Forge 1.20.1 port runs the same check on its own jar, against a Forge 47 install (`--loader` and `--minecraft`), and
+adds a client check of its own; see `forge1201/PORT-STATUS.md`.
 
 ## Reading a result
 

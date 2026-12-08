@@ -99,6 +99,8 @@ A port that fails a "Must pass" row is a test build, not a release.
   main build's text stops `port.py`.
 - To run it, from `forge1201/`: `../gradlew --project-dir . test runGameTestServer` builds the spike alone; add
   `-Pgenerated` for the whole mod and the load test in `forge1201/porttest/`. `errors.py` summarises a compile log.
+- The jar a player installs is checked in a real Forge 1.20.1 install, server and client: `jarServer jarClient
+  -Pgenerated` from `forge1201/` (how to make the installs is in `forge1201/PORT-STATUS.md`).
 
 Guards that pin behaviour (`compat/behaviour.txt`, `compat/trajectories.txt`, the manifest, the world fixtures) stay
 single and shared. A port may add entries for itself and never edits an existing one.

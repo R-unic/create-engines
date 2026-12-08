@@ -10,7 +10,7 @@ neoforge:item/bucket is forge:item/bucket, and an element's neoforge_data (its o
 NeoForge name in a JSON asset fails the build rather than leave a model that renders as the missing texture.
 The Ponder scenes (.nbt) go as they are; StructureFilesGameTests checks that each one reads on 1.20.1. The flywheel
 scene is left out (LEFT_OUT): it shows the Cast Flywheel, an engine flywheel part the port does not have, and its page is
-not registered (rules.py).
+not registered (rules.py). So are the flywheel parts' blockstates and item models.
 No client runs on the test server, so the build also checks what it can without one: every create_engines model a
 blockstate or model names, and every create_engines texture a model names, is a file it ships.
 """
@@ -27,8 +27,13 @@ LOADERS = {'neoforge:fluid_container': 'forge:fluid_container', 'neoforge:compos
 PARENTS = {'neoforge:item/bucket': 'forge:item/bucket', 'neoforge:item/bucket_drip': 'forge:item/bucket_drip'}
 KEYS = {'neoforge_data': 'forge_data'}
 
-# Assets of the left-out engine flywheel parts; each must still exist in the main build, so a rename fails here
-LEFT_OUT = {'create_engines/ponder/flywheel.nbt'}
+# Assets of the left-out engine flywheel parts; each must still exist in the main build, so a rename fails here. The blocks'
+# blockstates and item models go too, so the jar names no block or item it does not register (the jar server places a block
+# for every blockstate). Their block models stay: CEPartialModels still declares the flywheel partials, and a partial with
+# no model is an error on the client.
+LEFT_OUT = {'create_engines/ponder/flywheel.nbt',
+            'create_engines/blockstates/cast_flywheel.json', 'create_engines/blockstates/dual_mass_flywheel.json',
+            'create_engines/models/item/cast_flywheel.json', 'create_engines/models/item/dual_mass_flywheel.json'}
 
 
 class Unported(Exception):

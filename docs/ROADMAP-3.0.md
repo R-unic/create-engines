@@ -3422,6 +3422,21 @@ branch as a record of what worked.
   - Not yet: the visual smoke test compiles but has not run, the jar and its refmap are untested (wave 6), and the audit
     has run once. In that run, the fourth thread churn break took 48 ticks to bring its note back (main: 2), inside the
     audit's limit.
+- **Progress, 2026-12-08, wave 6's jar:** the jar a player would install (`reobfJar`'s, in SRG names) **runs on a real
+  Forge 1.20.1 server and client** made by Forge's own installer, with Create 6.0.8's released jar and nothing else. On
+  the server (the main build's `JarServer`, now able to take a Forge install), every block is placed and ticks, and the
+  diesel, spark and rotary fixture engines built from console commands turn, before and after a restart. A real client
+  (`forge1201/jar_client.py`, offline) opens that world and closes cleanly, with every mixin applied from the refmap's
+  names but the GameTest-only one, and no mixin, model or mod error in its log. Found on the way:
+  - **The jar would have loaded none of its mixins.** Forge 47 finds a mod's mixin configs only through the jar
+    manifest's `MixinConfigs`, which the build did not write; the dev runs pass them on the command line, so every
+    earlier check passed without it.
+  - The jar shipped the two flywheels' blockstates, so it named blocks it does not register.
+  - Both checks run with Mixin's injection counting, since the mod's configs let an injector that finds no target pass
+    silently, which is just how a wrong refmap entry would look.
+  - `mods.toml` now carries the mod's real name, logo and description; the jar is versioned `2.9.0-rc` as a test build
+    until the author picks the port's number (open question 4).
+  - Not yet: the compat rows (wave 6's second half), how the client looks, and a client joining the dedicated server.
 - **The waves.** Each ends with the port compiling and its checks passing before the next starts.
 
 | Wave | Work | Done when |
@@ -3432,7 +3447,7 @@ branch as a record of what worked.
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips. **Done (2026-12-08):** 749 required GameTests pass |
 | 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads. **Done (2026-12-08):** 751 required GameTests pass; the world fixtures go with their tests in wave 7 |
 | 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks. **Done (2026-12-08):** 2,274 checks pass, none fail |
-| 6 | First the built jar (moved up from wave 8, author, 2026-12-07): it and its mixin refmap run in a normal Forge install, client and server, giving a release candidate jar to test. Then optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | The jar loads on both and an engine runs; each row green, red with its cause, or not run |
+| 6 | First the built jar (moved up from wave 8, author, 2026-12-07): it and its mixin refmap run in a normal Forge install, client and server, giving a release candidate jar to test. Then optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | The jar loads on both and an engine runs; each row green, red with its cause, or not run  **Jar done (2026-12-08):** `jarServer` and `jarClient` pass on Forge 47.1.33 with Create 6.0.8; rows not started |
 | 7 | The GameTests carried to the 1.20.1 API and run on the port, then the smoke audits, property, stress and config matrix tests | A "Must pass" row in PORTS.md is green |
 | 8 | Release: its own record in `docs/releases/`, the author's Part 3 boxes, listings, changelog from the real diff, jar named with the Minecraft version | Signed record; the tag is the author's |
 
