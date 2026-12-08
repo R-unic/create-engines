@@ -52,7 +52,7 @@ These follow from the Minecraft and loader version, not from the engines:
   1e-4 as equal when a new speed spreads, 6.0.8 needs them exactly equal, and a transmission's gear ratio there and back
   is not always exact in float, so on plain 6.0.8 a transmission could break itself at some speeds. The port compares
   with 6.0.10's tolerance wherever one side is the mod's block (`CreateSpeedToleranceMixin`); Create's own networks
-  are left as 6.0.8 has them.
+  are left as 6.0.8 has them. Approved by the author on 2026-12-08.
 
 ## Compatibility rows (what a player should expect)
 

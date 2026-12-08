@@ -32,7 +32,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 - Waves 0 and 1 done. Wave 2's server side is done: 91 of the main build's GameTest classes are carried (`KEEP` in
   `port.py`): every one that names no optional mod, Sable, the engine flywheel parts or the client.
-- The port's only change to another mod: `overlay/.../mixin/CreateSpeedToleranceMixin.java` gives Create 6.0.8 the 1e-4
+- The port's only change to another mod (approved by the author, 2026-12-08): `overlay/.../mixin/CreateSpeedToleranceMixin.java` gives Create 6.0.8 the 1e-4
   speed tolerance 6.0.10 has, only where one side is the mod's block (a transmission broke itself without it; see
   `docs/PORTS.md`, "What may differ").
 

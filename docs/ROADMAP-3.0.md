@@ -3356,7 +3356,7 @@ branch as a record of what worked.
     always exact in float (256 through gear 4 comes back 255.99998), so on 6.0.8 the box's own output read as a second
     source and Create broke the box. Found by a probe, after Create's propagation code was compared method by method
     between the two jars. The port's `CreateSpeedToleranceMixin` brings 6.0.10's tolerance back only where one side of
-    the comparison is the mod's block, so Create's own networks are as 6.0.8 has them. Recorded in
+    the comparison is the mod's block, so Create's own networks are as 6.0.8 has them (approved by the author, 2026-12-08). Recorded in
     [PORTS.md](PORTS.md), "What may differ".
   - The GameTests' 1.21 calls on a whole chain (a block state's two uses, a level's block capabilities, an item's data
     components) are moved by a new transform (`gametest_calls`), with small shims (`GameTestUse`, `GameTestCaps`,
