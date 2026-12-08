@@ -5,8 +5,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
 import java.util.stream.Stream;
 
 import net.minecraft.core.registries.Registries;
@@ -27,14 +25,11 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Wave 4's check for the structure files, which are saved by 1.21 (data version 3955) and read by 1.20.1 as they are:
  * every Ponder scene and GameTest template the port ships reads, and every block it names is a block on the port, so
- * none comes back as air. The one exception is named: the flywheel scene shows the Cast Flywheel, which the port leaves
- * out, and goes with the Ponder pages in wave 5.
+ * none comes back as air. The flywheel scene, which shows the left-out Cast Flywheel, is not shipped (assets.py).
  */
 @GameTestHolder("create_engines")
 @PrefixGameTestTemplate(false)
 public class StructureFilesGameTests {
-
-	private static final Map<String, Set<String>> LEFT_OUT = Map.of("flywheel.nbt", Set.of("create_engines:cast_flywheel"));
 
 	private static List<Path> files(String folder) throws Exception {
 		Path root = ModList.get()
@@ -72,8 +67,7 @@ public class StructureFilesGameTests {
 				.getString("Name");
 			ResourceLocation id = ResourceLocation.tryParse(block);
 			boolean known = id != null && (ForgeRegistries.BLOCKS.containsKey(id) || id.equals(ForgeRegistries.BLOCKS.getKey(Blocks.AIR)));
-			if (!known && !LEFT_OUT.getOrDefault(name, Set.of())
-				.contains(block))
+			if (!known)
 				problems.add(name + " names " + block + ", not a block on the port");
 		}
 	}

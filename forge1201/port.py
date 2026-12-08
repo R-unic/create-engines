@@ -114,17 +114,20 @@ def rewrite(rel, text):
 
 
 def check_mixins():
-    """Every mixin of the main build's config is in the port's: one added on master and not here would load nowhere, and
-    the first call through it would crash the game (as KineticFlickerAccess did)."""
+    """Every mixin of the main build's configs is in the port's config of the same name: one added on master and not here
+    would load nowhere, and the first call through it would crash the game (as KineticFlickerAccess did)."""
     import json
-    with open(os.path.join(HERE, '..', 'src', 'main', 'resources', 'create_engines.mixins.json'), encoding='utf-8') as f:
-        main_config = json.load(f)
-    with open(os.path.join(HERE, 'resources', 'create_engines.mixins.json'), encoding='utf-8') as f:
-        port_config = json.load(f)
-    for side in ('mixins', 'client', 'server'):
-        missing = set(main_config.get(side, [])) - set(port_config.get(side, []))
-        if missing:
-            sys.exit(f'port.py: the main build\'s {side} mixins {sorted(missing)} are not in resources/create_engines.mixins.json')
+    for config in ('create_engines.mixins.json', 'create_engines.client.mixins.json'):
+        with open(os.path.join(HERE, '..', 'src', 'main', 'resources', config), encoding='utf-8') as f:
+            main_config = json.load(f)
+        with open(os.path.join(HERE, 'resources', config), encoding='utf-8') as f:
+            port_config = json.load(f)
+        if main_config['package'] != port_config['package']:
+            sys.exit(f'port.py: resources/{config} names package {port_config["package"]}, the main build\'s {main_config["package"]}')
+        for side in ('mixins', 'client', 'server'):
+            missing = set(main_config.get(side, [])) - set(port_config.get(side, []))
+            if missing:
+                sys.exit(f'port.py: the main build\'s {side} mixins {sorted(missing)} are not in resources/{config}')
 
 
 def main():
