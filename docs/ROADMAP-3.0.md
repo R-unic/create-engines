@@ -3342,13 +3342,35 @@ branch as a record of what worked.
   - Left for later, each with a reason: `CrossoverGameTests` (needs the advancements, wave 3), `WearRepairGameTests`
     (Create's deployer recipes and the item capability, waves 3 and 2), the advancement reward loot table (`set_name` is
     1.21's, wave 3).
+- **Progress, 2026-12-08, the rest of wave 2's server-side tests:** 66 more test classes carried (and 6 helpers), every main GameTest class
+  that names no optional mod, Sable, the engine flywheel parts or the client (brakes, clutch, differentials, governors,
+  radiator, water, nitrous, soot and the can, plates, signals, readouts, the alternator, bank layout, part depth, more
+  wear and blueprint classes, transmission speed, starter casing and more; the list is `KEEP` in `forge1201/port.py`).
+  **All 664 required GameTests pass.** 12 run as optional, each named with the wave that ports what it needs
+  (`OPTIONAL_UNTIL` in `forge1201/rules.py`): 8 need recipes (the reboiler and column take only a fluid a refining
+  recipe names), 4 need the common tags (kerosene and methanol are fuels only through them, and so is flowing fuel:
+  `c:gasoline` lists `flowing_gasoline` while the data map names the source alone, so a falling stream of fuel does not
+  catch yet). On the way:
+  - **Create 6.0.8 broke a transmission at some speeds.** When a new speed spreads, Create 6.0.10 skips a neighbour already
+    within 1e-4 of the speed it would get; 6.0.8 skips it only when exactly equal. A gear ratio there and back is not
+    always exact in float (256 through gear 4 comes back 255.99998), so on 6.0.8 the box's own output read as a second
+    source and Create broke the box. Found by a probe, after Create's propagation code was compared method by method
+    between the two jars. The port's `CreateSpeedToleranceMixin` brings 6.0.10's tolerance back only where one side of
+    the comparison is the mod's block, so Create's own networks are as 6.0.8 has them. Recorded in
+    [PORTS.md](PORTS.md), "What may differ".
+  - The GameTests' 1.21 calls on a whole chain (a block state's two uses, a level's block capabilities, an item's data
+    components) are moved by a new transform (`gametest_calls`), with small shims (`GameTestUse`, `GameTestCaps`,
+    `GameTestBiomes`); `TestEnergySinks` and the pollution stand-in are ported by hand.
+  - Still left out, each with its reason: the Sable classes (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
+    `MovedBlockDropGameTests`), `OwnPartGameTests` (`FlywheelSpec`), `CrossoverGameTests` (wave 3), the recipe and
+    deployer classes (wave 3), and the compat, Pocket, tutorial, smoke and stress-world classes (waves 6 and 7).
 - **The waves.** Each ends with the port compiling and its checks passing before the next starts.
 
 | Wave | Work | Done when |
 | --- | --- | --- |
 | 0 | The simulation as its own module; no Java 21-only language or library use in what the port takes. **Done** | Main build and `compat/` baselines untouched; `forge1201` has no language-level error |
 | 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server. **Done** |
-| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Started:** 245 GameTests pass: 25 of the mod's classes and the port's own |
+| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Server side done (2026-12-08):** 664 required GameTests pass: 91 of the mod's classes and the port's own; 12 more are optional until waves 3 and 4 |
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips |
 | 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads |
 | 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks |

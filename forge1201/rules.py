@@ -39,8 +39,10 @@ NO_REGISTRIES = [
     # the same, as the GameTests write it
     (r'\b(saveWithFullMetadata|saveWithoutMetadata|saveCustomOnly)\((?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)',
      r'\1()'),
-    (r'\bloadWithComponents\((\w+(?:\.copy\(\))?),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)', r'load(\1)'),
-    (r'\bhandleUpdateTag\((\w+),\s*helper\.getLevel\(\)\s*\.registryAccess\(\)\)', r'handleUpdateTag(\1)'),
+    (r'\bloadWithComponents\((\w+(?:\.copy\(\))?|new CompoundTag\(\)),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)',
+     r'load(\1)'),
+    (r'\bgetUpdateTag\(helper\.getLevel\(\)\s*\.registryAccess\(\)\)', 'getUpdateTag()'),
+    (r'\bhandleUpdateTag\(([^;]*?),\s*helper\.getLevel\(\)\s*\.registryAccess\(\)\)', r'handleUpdateTag(\1)'),
     (r'\bprotected void loadAdditional\(CompoundTag', 'public void load(CompoundTag'),
     (r'\bsuper\.loadAdditional\(', 'super.load('),
 ]
@@ -77,12 +79,15 @@ VERSION_RULES = NO_REGISTRIES + [
     (r'\bCodec\.string\(', SHIM + 'Codecs.string('),
     (r'\b(\w+)\.get\(DataComponents\.CUSTOM_NAME\)', r'(\1.hasCustomHoverName() ? \1.getHoverName() : null)'),
     (r'\b(\w+)\.has\(DataComponents\.CUSTOM_NAME\)', r'\1.hasCustomHoverName()'),
+    (r'\b(\w+)\.set\((?:net\.minecraft\.core\.component\.)?DataComponents\.CUSTOM_NAME,\s*', r'\1.setHoverName('),
     (r'\.getGameTimeDeltaPartialTick\((?:false|true)\)', ''),
 
     # GameTests: 1.21's helper reads a typed block entity, and makes a mock player of a given game mode
     (r'\bhelper\.getBlockEntity\(', SHIM + 'GameTestBlocks.at(helper, '),
-    (r'\b(\w+)\.makeMockPlayer\(((?:net\.minecraft\.world\.level\.)?GameType\.\w+)\)', SHIM + r'GameTestPlayers.mock(\1, \2)'),
-    (r'\.loadWithComponents\((\w+)\)', r'.load(\1)'),
+    (r'\bhelper\.<([\w.]+)>getBlockEntity\(', SHIM + r'GameTestBlocks.<\1>at(helper, '),
+    (r'\b(\w+)\.makeMockPlayer\(([\w.]+)\)', SHIM + r'GameTestPlayers.mock(\1, \2)'),
+    # the one-argument form, whatever the argument; a two-argument one left over is a compile error, never a quiet change
+    (r'\.loadWithComponents\(', '.load('),
 
     (r'\.hurtAndBreak\((\w+), (\w+), LivingEntity\.getSlotForHand\((\w+)\)\)', r'.hurtAndBreak(\1, \2, wielder -> wielder.broadcastBreakEvent(\3))'),
 ]
@@ -149,6 +154,39 @@ GAMETEST_RULES = [
     (r'\.getComponentsPatch\(\)', '.getTag()'),
     (r'net\.minecraft\.nbt\.NbtIo\.readCompressed\(([^,]+), net\.minecraft\.nbt\.NbtAccounter\.unlimitedHeap\(\)\)',
      r'net.minecraft.nbt.NbtIo.readCompressed(\1.toFile())'),
+    # Java 21's List.getLast; a Deque's would turn into a compile error, never a quiet change
+    (r'\b(\w+)\.getLast\(\)', r'\1.get(\1.size() - 1)'),
+    # 1.20.1 averages a tick in milliseconds already
+    (r'\.getAverageTickTimeNanos\(\)\s*/\s*1e6\b', '.getAverageTickTime()'),
+    # 1.20.3 renamed the short plant
+    (r'\bBlocks\.SHORT_GRASS\b', 'Blocks.GRASS'),
+    # an item saved and read back: 1.20.1 reads a broken tag as the empty stack, which the tests' checks then fail on
+    (r'\bItemStack\.parse\((\w+), (\w+)\.save\(\1\)\)\s*\.(?:orElse\(ItemStack\.EMPTY\)|orElseThrow\(\))',
+     r'ItemStack.of(\2.save(new net.minecraft.nbt.CompoundTag()))'),
+    # a bucket's fluid is private on 1.20.1, behind a getter; a fluid stack's type is its fluid's
+    (r'\(\(BucketItem\) (\w+)\)\.content\b', r'((BucketItem) \1).getFluid()'),
+    (r'\b(stack|water)\.getFluidType\(\)', r'\1.getFluid().getFluidType()'),
+]
+
+# (class, test method, why): GameTests that run and report on the port but do not fail the run until the wave that ports
+# what they need. Each names its wave; when that wave lands its lines go, so the tests are required again. Never a place for
+# a test that fails for a reason not understood.
+OPTIONAL_UNTIL = [
+    # wave 3: the port loads no recipes yet (the reboiler and column ports take only a fluid a refining recipe names)
+    ('PistonVariantGameTests', 'everyNewPartHasARecipeTheGameCanRead', 'recipes, wave 3'),
+    ('NitrousChainGameTests', 'everyStepOfTheChainHasARecipe', 'recipes, wave 3'),
+    ('NitrousChainGameTests', 'nitreSolutionRefinesToLiquidNitrousOnlyWithCompression', 'recipes, wave 3'),
+    ('NitrousChainGameTests', 'aColumnWithATurningCondenserMakesLiquidNitrousAndLoadsItsShaft', 'recipes, wave 3'),
+    ('NitrousChainGameTests', 'aColumnWithNoTurningCondenserMakesNothingAndKeepsItsSolution', 'recipes, wave 3'),
+    ('LeaningColumnGameTests', 'aLeaningColumnRefinesAndLightsItsWindowsOnTheLeanedLayers', 'recipes, wave 3'),
+    ('SootAndCanGameTests', 'sootGrindsIntoBlackDye', 'recipes, wave 3'),
+    ('SootAndCanGameTests', 'aJerryCanFillsAndEmptiesATankByTheFluidUtilPath', 'recipes, wave 3'),
+    # waves 3 and 4: kerosene and methanol are fuels by their common tags, which the port does not ship yet (forge:, not c:)
+    ('BoostFuelGameTests', 'aSparkEngineRunsOnKeroseneAndItNeverPreignitesUnboosted', 'common tags, waves 3 and 4'),
+    ('BoostFuelGameTests', 'aSparkEngineRunsOnMethanolAndItNeverPreignitesUnboosted', 'common tags, waves 3 and 4'),
+    # flowing fuel is a fuel only through the common tags (c:gasoline lists flowing_gasoline; the data map names the source
+    # alone), so a falling stream of it never catches on the port yet
+    ('FuelFireGameTests', 'aSourceOnATowerBurnsOutAboveAFlame', 'common tags, waves 3 and 4'),
 ]
 
 # (file, pattern, replacement) for the few places that are one of a kind
@@ -162,6 +200,29 @@ FILE_RULES = [
     ('com/createengines/gametest/FuelSparkGameTests.java',
      r'@GameTest\(template = "empty"\)(?=\s*public static void fuelsFromOtherModsRunByTheirCommonTags\()',
      '@GameTest(template = "empty", required = false)'),
+    # 1.20.1's right-click hook is ForgeHooks', and its event answers with an Event.Result, not a TriState
+    ('com/createengines/gametest/PlateFinishGameTests.java', r'import [\w.]+\.(?:CommonHooks|TriState);\n', ''),
+    ('com/createengines/gametest/PlateFinishGameTests.java', r'\bCommonHooks\.onRightClickBlock\b',
+     'net.minecraftforge.common.ForgeHooks.onRightClickBlock'),
+    ('com/createengines/gametest/PlateFinishGameTests.java', r'\bTriState\.TRUE\b',
+     'net.minecraftforge.eventbus.api.Event.Result.ALLOW'),
+    # 1.20.1's fluid types are a Forge registry behind a supplier
+    ('com/createengines/gametest/SumpOilGameTests.java', r'import [\w.]+\.NeoForgeRegistries;\n', ''),
+    ('com/createengines/gametest/SumpOilGameTests.java', r'\bNeoForgeRegistries\.FLUID_TYPES\.entrySet\(\)',
+     'net.minecraftforge.registries.ForgeRegistries.FLUID_TYPES.get().getEntries()'),
+    # 1.20.1's fill is private and takes a command source: the shim runs the same command
+    ('com/createengines/gametest/BiomeAirGameTests.java', r'\bFillBiomeCommand\.fill\(level,',
+     'com.createengines.forge.shim.GameTestBiomes.fill(level,'),
+    # an over-full can: the component holds a plain fluid stack on the port
+    ('com/createengines/gametest/SootAndCanGameTests.java',
+     r'stack\.set\(com\.createengines\.registry\.CEComponents\.CAN_FLUID,\s*net\.minecraftforge\.fluids\.SimpleFluidContent\.copyOf\('
+     r'fs\(CEFluids\.DIESEL\.getSource\(\), 90_000\)\)\)',
+     'com.createengines.registry.CEComponents.CAN_FLUID.get().set(stack, fs(CEFluids.DIESEL.getSource(), 90_000))'),
+    # 1.20.1's recipes are not held: the repair recipe and the recipe manager's entries are the recipes themselves
+    ('com/createengines/gametest/WearCreativeKitGameTests.java', r'(?<=WearRepairRecipes\.repair\(worn, kit\(\)\))\s*\.value\(\)',
+     ''),
+    ('com/createengines/gametest/WearCreativeKitGameTests.java', r'holder -> CreativeService\.isKit\(holder\.value\(\)',
+     'holder -> CreativeService.isKit(holder'),
 
     # advancements: 1.20.1 has no holder, and its criteria are the trigger instances themselves
     ('com/createengines/advancement/CEAdvancements.java', r'\bAdvancementHolder\b', 'Advancement'),

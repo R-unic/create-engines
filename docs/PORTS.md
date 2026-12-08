@@ -12,7 +12,7 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken. It has no recipes, models or text yet, no client has been run and no engine has been run on it, so it is not playable. First port to try |
+| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save. It has no recipes, tags, models or text yet and no client has been run, so it is not playable. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
@@ -47,6 +47,12 @@ These follow from the Minecraft and loader version, not from the engines:
   build, but anything that cannot be done on the older version is dropped, and the port's changelog lists each one.
 - **Mod IDs and config files** stay the same, so a pack can use the same config files.
 - **Sounds and models** are the same files, redrawn only where the older renderer needs it.
+- **Create's version.** 1.20.1 has Create 6.0.8, the main build 6.0.10. Where the mod leans on something 6.0.10 fixed, the
+  port brings that fix back for the mod's own blocks only, and says so here. So far: 6.0.10 treats two speeds within
+  1e-4 as equal when a new speed spreads, 6.0.8 needs them exactly equal, and a transmission's gear ratio there and back
+  is not always exact in float, so on plain 6.0.8 a transmission could break itself at some speeds. The port compares
+  with 6.0.10's tolerance wherever one side is the mod's block (`CreateSpeedToleranceMixin`); Create's own networks
+  are left as 6.0.8 has them.
 
 ## Compatibility rows (what a player should expect)
 

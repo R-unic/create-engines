@@ -34,7 +34,25 @@ KEEP += [BASE + 'gametest/' + name + '.java' for name in
           'WhenTicking', 'TurboPortGameTests', 'TurboStackGameTests', 'InductionGameTests', 'StressRigs', 'OffsetVeeGameTests',
           'RadialGameTests', 'RotaryGameTests', 'BatteryTierGameTests', 'BatteryDepthGameTests', 'BatteryPriorityGameTests',
           'WearGameTests', 'WearRateGameTests', 'WearBreakGameTests', 'WearToggleGameTests',
-          'BlueprintGameTests', 'BlueprintRigs', 'BlueprintBuildGameTests', 'BlueprintApplyGameTests']]
+          'BlueprintGameTests', 'BlueprintRigs', 'BlueprintBuildGameTests', 'BlueprintApplyGameTests',
+          # Wave 2, third batch: every class that names no optional mod, Sable, the flywheel parts or the client
+          'EngineWaterGameTests', 'RadiatorGameTests', 'ExhaustBrakeGameTests', 'CompressionBrakeGameTests', 'BrakeRigs',
+          'ClutchGameTests', 'DifferentialGameTests', 'SummingDifferentialGameTests', 'OffroadDifferentialGameTests',
+          'VariableGovernorGameTests', 'GovernorSettingGameTests', 'SteadySpeedGameTests', 'SpeedScaleGameTests',
+          'StressScaleGameTests', 'SourceRatingGameTests', 'CrankTypeGameTests', 'DryCarryGameTests', 'PartBlocksGameTests',
+          'PartDepthGameTests', 'PistonVariantGameTests', 'IgnitionCoilGameTests', 'AirFilterGameTests',
+          'HiFlowManifoldGameTests', 'BiomeAirGameTests', 'FuelCutGameTests', 'FuelFireGameTests', 'BoostFuelGameTests',
+          'NitrousEngineGameTests', 'NitrousChainGameTests', 'NitrousFluidGameTests', 'NitrousVaporiserGameTests',
+          'SumpOilGameTests', 'SootAndCanGameTests', 'EngineReadoutGameTests', 'AlternatorGameTests', 'SignalsGameTests',
+          'DrivelineGameTests', 'LeaningColumnGameTests', 'BlockTurnGameTests', 'DialIdentityGameTests',
+          'CrankRepublishGameTests', 'FlameKindGameTests', 'SmallBlockEdgeGameTests', 'WearBatteryRotaryGameTests',
+          'WearRunningHotGameTests', 'WearHandEdgeGameTests', 'WearCreativeKitGameTests', 'BatteryBankLookGameTests',
+          'BatteryTierBlocksGameTests', 'BankLayoutGameTests', 'BlueprintTurnGameTests', 'BlueprintPartsGameTests',
+          'BlueprintFrameGameTests', 'MeteringFollowGameTests', 'EveryTickGameTests', 'ThrottleAttachGameTests',
+          'StaleReadingGameTests', 'PlantOilGameTests', 'InjectorHintGameTests', 'InjectorAssistGameTests', 'ExampleAssist',
+          'IdleSource', 'BreathingSource', 'NormalPace', 'TestEnergySinks', 'EngineTuningGameTests',
+          'StarterCasingGameTests', 'NeutralTransmissionGameTests', 'TransmissionSpeedGameTests', 'PlateJoinGameTests',
+          'PlateFinishGameTests', 'PlateStampGameTests']]
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
                 # Optional-mod compatibility (each needs its own 1.20.1 API) and the test harnesses
@@ -75,11 +93,18 @@ def rewrite(rel, text):
     if rel.startswith(BASE + 'gametest/'):
         for pattern, replacement in rules.GAMETEST_RULES:
             text = re.sub(pattern, replacement, text)
+        text = transforms.gametest_calls(text)
     for path, pattern, replacement in rules.FILE_RULES:
         if rel == path:
             text, count = re.subn(pattern, lambda m: replacement, text)
             if not count:
                 sys.exit(f'port.py: a rule for {rel} no longer matches: {pattern}')
+    for name, method, why in rules.OPTIONAL_UNTIL:
+        if rel == BASE + 'gametest/' + name + '.java':
+            text, count = re.subn(r'@GameTest\(([^()]*)\)(?=\s*public static void ' + method + r'\()',
+                                  lambda m: f'@GameTest({m.group(1)}, required = false) // port: optional until {why}', text)
+            if count != 1:
+                sys.exit(f'port.py: optional test {name}.{method} not found once')
     text = transforms.vertices(transforms.carried_data(transforms.hover_text(rel, text)))
     return transforms.drop_left_out(text, rules.LEFT_OUT_NAMES)
 

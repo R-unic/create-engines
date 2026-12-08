@@ -127,3 +127,106 @@ def vertices(text):
         return chain + '.endVertex();'
 
     return re.sub(r'\b\w+\.addVertex\([^;]*;', statement, text)
+
+
+def _skip_string(text, i, step):
+    """From a quote at i, the index of its closing quote walking by step (1 or -1)."""
+    quote, i = text[i], i + step
+    while 0 <= i < len(text) and text[i] != quote:
+        i += step
+    return i
+
+
+def _match(text, i, step):
+    """The bracket that closes the one at i, walking forward (step 1) or back (step -1)."""
+    pairs = {'(': ')', '<': '>', ')': '(', '>': '<'}
+    here, there, depth = text[i], pairs[text[i]], 0
+    while 0 <= i < len(text):
+        c = text[i]
+        if c in '"\'':
+            i = _skip_string(text, i, step)
+        elif c == here:
+            depth += 1
+        elif c == there:
+            depth -= 1
+            if depth == 0:
+                return i
+        i += step
+    raise ValueError('unbalanced ' + here)
+
+
+def _receiver_start(text, dot):
+    """Where the expression whose member is selected by the '.' at dot begins: a chain of names, calls and generics."""
+    while True:
+        j = dot - 1
+        while text[j].isspace():
+            j -= 1
+        if text[j] == ')':
+            j = _match(text, j, -1) - 1
+        while text[j].isalnum() or text[j] == '_':
+            j -= 1
+        if text[j] == '>':
+            j = _match(text, j, -1) - 1
+        start, k = j + 1, j
+        while text[k].isspace():
+            k -= 1
+        if text[k] != '.':
+            return start
+        dot = k
+
+
+def rewrite_calls(text, method, build):
+    """
+    Each `receiver.method(args)`, the receiver a whole chain, replaced by build(receiver, args), or left alone where build
+    answers None.
+    """
+    call = re.compile(r'\.' + method + r'\(')
+    pos = 0
+    while True:
+        m = call.search(text, pos)
+        if not m:
+            return text
+        start, close = _receiver_start(text, m.start()), _match(text, m.end() - 1, 1)
+        new = build(text[start:m.start()].rstrip(), text[m.end():close])
+        if new is None:
+            pos = m.end()
+            continue
+        text = text[:start] + new + text[close + 1:]
+        pos = start
+
+
+GAMETEST_SHIM = 'com.createengines.forge.shim.'
+_BLOCK_CAPABILITY = re.compile(r'^\s*(?:net\.minecraftforge\.capabilities\.)?Capabilities\.(FluidHandler|ItemHandler)\.BLOCK\s*,')
+_ITEM_FLUID_CAPABILITY = re.compile(r'^\s*(?:net\.minecraftforge\.capabilities\.)?Capabilities\.FluidHandler\.ITEM\s*$')
+_COMPONENT = re.compile(r'^\s*((?:com\.createengines\.registry\.)?CEComponents\.\w+\.get\(\))\s*$')
+_FORGE_CAPABILITY = {'FluidHandler': 'FLUID_HANDLER', 'ItemHandler': 'ITEM_HANDLER'}
+
+
+def _block_capability(receiver, args):
+    m = _BLOCK_CAPABILITY.match(args)
+    if m:
+        return (f'{GAMETEST_SHIM}GameTestCaps.block({receiver}, net.minecraftforge.common.capabilities.ForgeCapabilities.'
+                f'{_FORGE_CAPABILITY[m.group(1)]},{args[m.end():]})')
+    if _ITEM_FLUID_CAPABILITY.match(args):
+        return f'{receiver}.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER_ITEM).orElse(null)'
+    return None
+
+
+def _component(verb):
+    def build(receiver, args):
+        m = _COMPONENT.match(args)
+        return f'{m.group(1)}.{verb}({receiver})' if m else None
+    return build
+
+
+def gametest_calls(text):
+    """
+    The GameTests' 1.21 calls on a receiver that is a whole chain, which a pattern cannot move: a block state's two uses, a
+    level's block capabilities, and an item's data components (the component is asked on the port; see rules.py).
+    """
+    text = rewrite_calls(text, 'useItemOn', lambda r, a: f'{GAMETEST_SHIM}GameTestUse.itemOn({r}, {a})')
+    text = rewrite_calls(text, 'useWithoutItem', lambda r, a: f'{GAMETEST_SHIM}GameTestUse.withoutItem({r}, {a})')
+    text = rewrite_calls(text, 'getCapability', _block_capability)
+    for verb in ('get', 'has', 'remove'):
+        text = rewrite_calls(text, verb, _component(verb))
+    return text
