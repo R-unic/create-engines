@@ -3,6 +3,7 @@ The mechanical rewrites port.py applies, in order. Most of them only swap an imp
 1.20.1 lacks are written once, in src/main/java/com/createengines/forge/shim, under the same simple names.
 """
 import audit_rules
+import compat_rules
 
 SHIM = 'com.createengines.forge.shim.'
 
@@ -395,6 +396,7 @@ FILE_RULES = [
     ('com/createengines/CreateEnginesClient.java',
      r'[ \t]*if \(com\.createengines\.compat\.curios\.CuriosCompat\.installed\(\)\)\n\s*event\.enqueueWork\(com\.createengines\.client\.compat\.CuriosClient::register\);\n', ''),
 ] + audit_rules.FILE_RULES  # the client audit's and visual smoke test's own (wave 5), in a file of their own
+FILE_RULES += compat_rules.FILE_RULES  # the optional mods' compatibility (wave 6), likewise
 
 # Parts the port leaves out: a registration that names one of these is dropped, and so is its import
 LEFT_OUT_NAMES = ['CastFlywheelBlock', 'CastFlywheelBlockEntity', 'CastFlywheelVisual', 'DataFlywheelVisual',

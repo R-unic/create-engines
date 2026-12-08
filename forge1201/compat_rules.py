@@ -1,0 +1,38 @@
+"""
+The rewrites for the optional-mod compatibility carried to the port (wave 6's second half), one mod at a time, kept apart
+from rules.py so that file does not grow. Same form as rules.FILE_RULES, which takes these in: (file, pattern,
+replacement), each of which must match. As there, a replacement is literal (no group references) and a pattern spanning
+lines says (?s) itself.
+
+KEEP lists the compat sources port.py carries (compat/ and client/compat/ are otherwise left out): a mod's package goes in
+with its row.
+
+JEI: the port builds against JEI 15.75 for 1.20.1, whose API has the pages' calls (slot backgrounds, rich tooltips, recipe
+extras, width and height) as JEI 19 does. What differs: Forge's fluid ingredient type is ForgeTypes, and 1.20.1 hands out a
+recipe without a holder, so the refining page keeps the port's RecipeHolder (its id and the recipe) and its recipe type is
+made from that class under the same id JEI 19 gives it (the recipe type's name, create_engines:refining).
+"""
+
+BASE = 'com/createengines/'
+SHIM = 'com.createengines.forge.shim.'
+JEI = BASE + 'client/compat/jei/'
+
+KEEP = [BASE + 'client/compat/CompatStatus.java'] + [JEI + name + '.java' for name in
+                                                     ['CEJeiPlugin', 'FuelCategory', 'PartCategory', 'RefiningCategory']]
+
+FILE_RULES = [
+    (JEI + 'FuelCategory.java', r'import mezz\.jei\.api\.neoforge\.NeoForgeTypes;', 'import mezz.jei.api.forge.ForgeTypes;'),
+    (JEI + 'FuelCategory.java', r'\bNeoForgeTypes\.FLUID_STACK\b', 'ForgeTypes.FLUID_STACK'),
+    (JEI + 'RefiningCategory.java', r'import mezz\.jei\.api\.neoforge\.NeoForgeTypes;', 'import mezz.jei.api.forge.ForgeTypes;'),
+    (JEI + 'RefiningCategory.java', r'\bNeoForgeTypes\.FLUID_STACK\b', 'ForgeTypes.FLUID_STACK'),
+    (JEI + 'RefiningCategory.java', r'RecipeType\.createFromVanilla\(CERecipes\.REFINING\.get\(\)\);',
+     'new RecipeType<>(com.createengines.CreateEngines.asResource("refining"), refiningClass());\n\n'
+     '\t@SuppressWarnings("unchecked")\n'
+     '\tprivate static Class<? extends RecipeHolder<RefiningRecipe>> refiningClass() {\n'
+     '\t\treturn (Class<? extends RecipeHolder<RefiningRecipe>>) (Class<?>) RecipeHolder.class;\n'
+     '\t}'),
+    # 1.20.1's recipe manager hands out the recipes; each is given its id, as 1.21's holders carry it
+    (JEI + 'CEJeiPlugin.java', r'\.getAllRecipesFor\(CERecipes\.REFINING\.get\(\)\);',
+     '.getAllRecipesFor(CERecipes.REFINING.get()).stream()\n'
+     '\t\t\t.map(route -> new RecipeHolder<>(route.getId(), route))\n\t\t\t.toList();'),
+]

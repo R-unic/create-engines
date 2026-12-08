@@ -79,6 +79,9 @@ never written as "works".
 
 A port that fails a "Must pass" row is a test build, not a release.
 
+On Forge 1.20.1 so far (2026-12-08): JEI 15.75 is green (it needs `mezz_config`, JEI's own library). Every other optional
+mod is not run yet. The port's progress is in `forge1201/PORT-STATUS.md`.
+
 ## What a port does not promise
 
 - That its release dates follow the main build's. The main build comes first.

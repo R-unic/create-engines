@@ -38,7 +38,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - Compile: `../gradlew --project-dir . compileJava -Pgenerated`, then `python errors.py LOG`.
 - GameTests: `../gradlew --project-dir . runGameTestServer -Pgenerated` (in the background), then grep the log for
   "required tests". The task can say BUILD SUCCESSFUL with failures; trust the count.
-- Client audit: `../gradlew --project-dir . runSmokeAudit -Pgenerated` (in the background; opens a game window for about
+- Client audit: `../gradlew --project-dir . runSmokeAudit -Pgenerated` (a compat row: `runSmokeAuditJei -Pgenerated -Pjei`) (in the background; opens a game window for about
   3 minutes). `verifyClientSmoke` runs after it and prints the verdict; the full report, by category, is
   `run/smoke-client/smoke/client/report.txt` (the verdict lumps the game's checks under one `game` row).
 - Library lookups for 1.20.1: `python tools/ce_lib.py --port ...` (Create's jar there is in SRG names).
@@ -55,7 +55,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 ## State (2026-12-08)
 
-- Waves 0 to 5 done; wave 6's jar half done (below), its compat rows not started. 100 of the main build's GameTest classes are carried (`KEEP` in `port.py`): every one that names no
+- Waves 0 to 5 done; wave 6's jar half done (below), and of its compat rows, JEI's. 100 of the main build's GameTest classes are carried (`KEEP` in `port.py`): every one that names no
   optional mod, Sable, the engine flywheel parts or the client, and wave 3's recipe, advancement and command classes.
 - Wave 3: packets go on one `SimpleChannel` (`shim/PayloadRegistrar`); `PacketRoundTripGameTests` sends every registered
   payload through its encoder and decoder. `DataLoadGameTests` checks every shipped recipe, advancement and loot table
@@ -70,6 +70,11 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - The port's only change to another mod (approved by the author, 2026-12-08): `overlay/.../mixin/CreateSpeedToleranceMixin.java` gives Create 6.0.8 the 1e-4
   speed tolerance 6.0.10 has, only where one side is the mod's block (a transmission broke itself without it; see
   `docs/PORTS.md`, "What may differ").
+- Wave 6, the JEI row: `compat_rules.py` holds the compat rewrites and `KEEP` (compat sources are otherwise left out);
+  JEI's plugin is carried, built against JEI 15.75.0.244 for 1.20.1 (`jei_version`), whose API has nearly all of JEI 19's
+  page calls: only `ForgeTypes` for `NeoForgeTypes` and the refining page's recipe type (the shim `RecipeHolder`, under
+  the same id) differ. The main build's `RecipeViewerAudit` replaces the stand-in. JEI 15.75 requires `mezz_config`
+  (0.7.1), which the row loads with it. `IntegrationAudit` is still the stand-in (KubeJS, CC: Tweaked, Jade, Curios).
 - Wave 6, the jar: `mods.toml` carries the main build's name, logo, authors and description; the version is
   `mod_version` in `gradle.properties` (`2.9.0-rc` for now, a test build: the release number is the author's, roadmap open
   question 4). The jar's manifest names both mixin configs (`MixinConfigs`), without which Forge 47 loads none of them
@@ -87,6 +92,8 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   Two log warnings, both Forge 47's "Correcting" as it writes a new config file (it does so for every mod's new file).
   The fourth thread churn break took 48 ticks to bring its note back (main build: 2); inside the audit's limit, one run.
 - A plain `runClient` reaches the title screen with no error and no model, blockstate or texture warning.
+- **The JEI row passes** (`runSmokeAuditJei -Pgenerated -Pjei`, report in `run/smoke-client-jei`): 2,277 checks, none
+  failed; JEI was given every page (8 refining routes, 7 fuels, 17 parts). EMI not run yet.
 - **The jar runs on a real Forge 1.20.1 server and client.** `jarServer`: every block with a blockstate placed and
   ticking, the diesel, spark and rotary fixtures built from console commands turn on both boots, `/ce api` answers, no
   failure; one warning, Forge's "Correcting" as it writes the new server config. `jarClient`: the client opens that world
@@ -98,9 +105,10 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 1. Wave 6's second half: the optional mods, one compat row at a time (PORTS.md lists them), replacing the two stand-in
    audits. Each row needs its compat package ported to that mod's 1.20.1 API (`compat/` and `client/compat/` are in
-   `EXCLUDE_DIRS`) and a run with that mod in the port's build. Suggested order, cheapest API gap first: JEI (Create pins
-   it), CC: Tweaked, Jade, Curios, EMI, KubeJS (its 1.20.1 API differs most); then Diesel Generators, TFMG and Pollution
-   of the Realms, which need only a run.
+   `EXCLUDE_DIRS`; add each to `compat_rules.py`) and a run with that mod in the port's build (as `-Pjei` does). JEI is
+   done. Suggested order for the rest, cheapest API gap first: EMI (a second `RecipeViewerAudit` row), CC: Tweaked, Jade,
+   Curios, KubeJS (its 1.20.1 API differs most); `IntegrationAudit`'s stand-in goes when its four are carried. Then
+   Diesel Generators, TFMG and Pollution of the Realms, which need only a run.
 2. Not yet run: the visual smoke test (`-Dcreate_engines.visualSmokeTest`; compiles, no run config on the port), pitest,
    the compat rows, `SmokeAuditGameTests` (its `ServerAudit` now compiles on the port, the class is not in `KEEP`).
 3. Classes still left out for good reasons: the Sable ones (`EngineHealthGameTests`, `LoadedEdgeGameTests`,

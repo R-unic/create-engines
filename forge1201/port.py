@@ -16,6 +16,7 @@ import shutil
 import sys
 
 import audit_rules
+import compat_rules
 import rules
 import transforms
 
@@ -29,6 +30,8 @@ BASE = 'com/createengines/'
 KEEP = [BASE + 'content/flywheel/SpringPackLag.java']
 # The fuel and part pages the recipe viewers show, which the client audit checks with or without a viewer
 KEEP += [BASE + 'client/compat/ViewerEntries.java']
+# The optional mods' compatibility carried so far, one row at a time (compat_rules.py)
+KEEP += compat_rules.KEEP
 # The mod's GameTests carried to the port so far (wave 2 on: an engine builds, runs and saves); the rest wait for wave 7
 KEEP += [BASE + 'gametest/' + name + '.java' for name in
          ['TestEngine', 'EngineRigs', 'GameTestConfig', 'EveryTick','EngineGameTests', 'EngineReloadGameTests', 'RebuildKeepsSpeedGameTests',
