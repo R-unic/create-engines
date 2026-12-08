@@ -29,40 +29,57 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   maps and `config_presets`. `assets.py OUT` ships the assets, NeoForge model extensions under Forge names, and fails when a
   blockstate or model names a `create_engines` model or texture that is not shipped.
 
+- `audit_rules.py` holds the client audit's and visual smoke test's rewrites (added to `rules.FILE_RULES`); `HARNESS`
+  there names the harness sources that also get `transforms.gametest_calls`. `resources/create_engines.client.mixins.json`
+  is the client mixin config; `port.py` checks both configs against the main build's.
+
 ## Checks
 
 - Compile: `../gradlew --project-dir . compileJava -Pgenerated`, then `python errors.py LOG`.
 - GameTests: `../gradlew --project-dir . runGameTestServer -Pgenerated` (in the background), then grep the log for
   "required tests". The task can say BUILD SUCCESSFUL with failures; trust the count.
+- Client audit: `../gradlew --project-dir . runSmokeAudit -Pgenerated` (in the background; opens a game window for about
+  3 minutes). `verifyClientSmoke` runs after it and prints the verdict; the full report, by category, is
+  `run/smoke-client/smoke/client/report.txt` (the verdict lumps the game's checks under one `game` row).
+- Library lookups for 1.20.1: `python tools/ce_lib.py --port ...` (Create's jar there is in SRG names).
 
 ## State (2026-12-08)
 
-- Waves 0 to 4 done (wave 2's server side; its client part is wave 5). 100 of the main build's GameTest classes are
-  carried (`KEEP` in `port.py`): every one that names no optional mod, Sable, the engine flywheel parts or the client,
-  and wave 3's recipe, advancement and command classes.
+- Waves 0 to 5 done. 100 of the main build's GameTest classes are carried (`KEEP` in `port.py`): every one that names no
+  optional mod, Sable, the engine flywheel parts or the client, and wave 3's recipe, advancement and command classes.
 - Wave 3: packets go on one `SimpleChannel` (`shim/PayloadRegistrar`); `PacketRoundTripGameTests` sends every registered
   payload through its encoder and decoder. `DataLoadGameTests` checks every shipped recipe, advancement and loot table
   loaded (1.20.1 skips a bad file with only a log line). `CodecFuzzGameTests` is not carried: its subjects are 1.21 codecs
   (stream codecs of recipes, `SimpleFluidContent`) the port does not have.
+- Wave 5: the client audit (`client/smoke/`, `smoke/`) and the visual smoke test are carried; `ShowcaseRun*` is not.
+  `overlay/.../client/smoke/IntegrationAudit.java` and `RecipeViewerAudit.java` are its no-mod path until wave 6 carries
+  the integrations. `creativeTabListsEachItemOnce` is not a GameTest on the port (1.20.1 builds tab contents only on a
+  client): `porttest/.../CreativeTabOnce` runs its checks inside the audit. `GoggleOverlayMixin` is ported by hand (Create
+  6.0.8 hands `renderOverlay` the screen size). `assets.py` leaves out `ponder/flywheel.nbt`. The port's jar leaves out
+  the harnesses, as the main build's does.
 - The port's only change to another mod (approved by the author, 2026-12-08): `overlay/.../mixin/CreateSpeedToleranceMixin.java` gives Create 6.0.8 the 1e-4
   speed tolerance 6.0.10 has, only where one side is the mod's block (a transmission broke itself without it; see
   `docs/PORTS.md`, "What may differ").
 
 ## Last run (2026-12-08)
 
-- **All 751 required GameTests pass**, none optional (`OPTIONAL_UNTIL` is empty). `StructureFilesGameTests` reads every
-  Ponder scene and template (1.21 NBT, data version 3955) and finds every block they name on the port, but for the Cast
-  Flywheel in `flywheel.nbt`. The log has no data load error. It ends with Forge's "Failed to remove config
-  create-server.toml from tracker" at shutdown: Create's config, not the mod's; cause not looked into.
-- A full run takes about 6 minutes.
+- **All 751 required GameTests pass**, none optional (`OPTIONAL_UNTIL` is empty), with the harness classes now in the
+  server's tree. `StructureFilesGameTests` reads every shipped Ponder scene and template and finds every block they name.
+  The log's two ERROR lines are not the mod's: the flat world's empty `generator-settings` ("No key layers") and Create's
+  "Failed to remove config create-server.toml from tracker" at shutdown (cause not looked into). A run takes about 6 minutes.
+- **The client audit passes**: 2,274 checks, none failed, 175 Ponder storyboards played, 71 gallery blocks (the main
+  build's 73 less the two flywheels). Skips: no battery near the player (the main build skips it too), flywheel goggles.
+  Two log warnings, both Forge 47's "Correcting" as it writes a new config file (it does so for every mod's new file).
+  The fourth thread churn break took 48 ticks to bring its note back (main build: 2); inside the audit's limit, one run.
+- A plain `runClient` reaches the title screen with no error and no model, blockstate or texture warning.
 
 ## Next
 
-1. Wave 5, the client: start one. Its mixin config (`create_engines.client.mixins.json` on the main build, 5 mixins) is
-   not in the port yet, and `port.py`'s mixin check does not cover it until it is. The flywheel Ponder scene
-   (`flywheel.nbt`) shows a left-out part, so its page goes. Move `creativeTabListsEachItemOnce` to the client checks.
-2. Wave 6: `mods.toml` still names the mod "Forge 1.20.1 spike" and has no logo.
-2. Classes still left out for good reasons: the Sable ones (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
+1. Wave 6: the built jar first: build it, run it in a normal Forge install (client and server) with its refmap (the
+   client mixins' remapped targets are in the refmap; nothing has run from SRG names yet). `mods.toml` still names the mod
+   "Forge 1.20.1 spike" and has no logo. Then the optional mods, one compat row at a time; replace the two stand-in audits.
+2. Not yet run: the visual smoke test (`-Dcreate_engines.visualSmokeTest`; compiles, no run config on the port), pitest,
+   the compat rows, `SmokeAuditGameTests` (its `ServerAudit` now compiles on the port, the class is not in `KEEP`).
+3. Classes still left out for good reasons: the Sable ones (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
    `MovedBlockDropGameTests`; no 1.20.1 Sable), `OwnPartGameTests` (`FlywheelSpec`, excluded flywheel parts), the
    compat, Pocket, tutorial, smoke and stress-world classes (waves 6 and 7).
-3. Not yet run on the port at all: pitest, the client audit, compat rows, the built jar (wave 6 starts with it).

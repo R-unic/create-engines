@@ -3407,6 +3407,21 @@ branch as a record of what worked.
   texture. `StructureFilesGameTests` reads every structure file as 1.20.1 does: all read and name only blocks the port
   has, but the Cast Flywheel in the flywheel scene (wave 5 drops that page). **All 751 required GameTests pass**, none
   optional. No client has been started yet (wave 5).
+- **Progress, 2026-12-08, wave 5 done:** a development client runs the port, and **the main build's client audit passes
+  on it**: 2,274 checks, none failed (models of every block state and item, every partial model, names, sounds, particle
+  sheets, every one of the 175 Ponder storyboards played to its end, the running fleet with heap, direct memory, frame
+  times and sound voices tracked, the headphones, the thread churn). Two skips: no battery near the player (the main
+  build skips it too) and the flywheel goggles (left-out parts). Two log warnings, both Forge 47 saying "Correcting" as
+  it writes a new config file, which it does for every mod's.
+  - The client mixins have their own config on the port. Four target 1.20.1 code that is the same; the goggle overlay's
+    is ported by hand, as Create 6.0.8 is handed the screen size rather than asking for it.
+  - The audit is carried by `port.py`, with its rewrites in `forge1201/audit_rules.py`. Its KubeJS, CC: Tweaked, Jade,
+    Curios, JEI and EMI checks stand in as their no-mod path until wave 6. `creativeTabListsEachItemOnce` needs a client
+    on 1.20.1, so the audit runs the same checks (`CreativeTabOnce`).
+  - The flywheel Ponder scene is not shipped. The harnesses are left out of the port's jar, as on the main build.
+  - Not yet: the visual smoke test compiles but has not run, the jar and its refmap are untested (wave 6), and the audit
+    has run once. In that run, the fourth thread churn break took 48 ticks to bring its note back (main: 2), inside the
+    audit's limit.
 - **The waves.** Each ends with the port compiling and its checks passing before the next starts.
 
 | Wave | Work | Done when |
@@ -3416,7 +3431,7 @@ branch as a record of what worked.
 | 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Server side done (2026-12-08):** 664 required GameTests pass: 91 of the mod's classes and the port's own; 12 more are optional until waves 3 and 4 |
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips. **Done (2026-12-08):** 749 required GameTests pass |
 | 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads. **Done (2026-12-08):** 751 required GameTests pass; the world fixtures go with their tests in wave 7 |
-| 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks |
+| 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks. **Done (2026-12-08):** 2,274 checks pass, none fail |
 | 6 | First the built jar (moved up from wave 8, author, 2026-12-07): it and its mixin refmap run in a normal Forge install, client and server, giving a release candidate jar to test. Then optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | The jar loads on both and an engine runs; each row green, red with its cause, or not run |
 | 7 | The GameTests carried to the 1.20.1 API and run on the port, then the smoke audits, property, stress and config matrix tests | A "Must pass" row in PORTS.md is green |
 | 8 | Release: its own record in `docs/releases/`, the author's Part 3 boxes, listings, changelog from the real diff, jar named with the Minecraft version | Signed record; the tag is the author's |

@@ -42,8 +42,8 @@ public final class ShimEvents {
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event) -> MinecraftForge.EVENT_BUS
 			.post(event.phase == TickEvent.Phase.START ? new ClientTickEvent.Pre() : new ClientTickEvent.Post()));
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.RenderTickEvent event) -> {
-			if (event.phase == TickEvent.Phase.START)
-				MinecraftForge.EVENT_BUS.post(new RenderFrameEvent.Pre(event.renderTickTime));
+			MinecraftForge.EVENT_BUS.post(event.phase == TickEvent.Phase.START ? new RenderFrameEvent.Pre(event.renderTickTime)
+				: new RenderFrameEvent.Post(event.renderTickTime));
 		});
 	}
 }

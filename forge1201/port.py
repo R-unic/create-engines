@@ -15,6 +15,7 @@ import re
 import shutil
 import sys
 
+import audit_rules
 import rules
 import transforms
 
@@ -26,6 +27,8 @@ BASE = 'com/createengines/'
 
 # Pure data and maths that live beside the flywheel blocks, which the rest of the mod reads
 KEEP = [BASE + 'content/flywheel/SpringPackLag.java']
+# The fuel and part pages the recipe viewers show, which the client audit checks with or without a viewer
+KEEP += [BASE + 'client/compat/ViewerEntries.java']
 # The mod's GameTests carried to the port so far (wave 2 on: an engine builds, runs and saves); the rest wait for wave 7
 KEEP += [BASE + 'gametest/' + name + '.java' for name in
          ['TestEngine', 'EngineRigs', 'GameTestConfig', 'EveryTick','EngineGameTests', 'EngineReloadGameTests', 'RebuildKeepsSpeedGameTests',
@@ -59,10 +62,11 @@ KEEP += [BASE + 'gametest/' + name + '.java' for name in
           'WearNoFreeRepairGameTests', 'WearRepairGameTests']]
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
-                # Optional-mod compatibility (each needs its own 1.20.1 API) and the test harnesses
-                BASE + 'compat/', BASE + 'client/compat/', BASE + 'gametest/', BASE + 'smoke/', BASE + 'client/smoke/']
-# The picture-taking runs, which the main build's jar also leaves out
-EXCLUDE_PREFIXES = [BASE + 'client/ShowcaseRun', BASE + 'client/VisualSmokeTest']
+                # Optional-mod compatibility (each needs its own 1.20.1 API) and the GameTests not carried yet
+                BASE + 'compat/', BASE + 'client/compat/', BASE + 'gametest/']
+# The picture-taking runs, which the main build's jar also leaves out (VisualSmokeTest and the client audit, client/smoke/,
+# are carried from wave 5: the audit is that wave's check)
+EXCLUDE_PREFIXES = [BASE + 'client/ShowcaseRun']
 
 COMPILED = [(re.compile(p, re.S), r) for p, r in rules.RULES]
 
@@ -97,6 +101,8 @@ def rewrite(rel, text):
     if rel.startswith(BASE + 'gametest/'):
         for pattern, replacement in rules.GAMETEST_RULES:
             text = re.sub(pattern, replacement, text)
+        text = transforms.gametest_calls(text)
+    elif rel.startswith(audit_rules.HARNESS):
         text = transforms.gametest_calls(text)
     for path, pattern, replacement in rules.FILE_RULES:
         if rel == path:

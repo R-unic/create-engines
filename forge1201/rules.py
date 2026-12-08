@@ -2,6 +2,7 @@
 The mechanical rewrites port.py applies, in order. Most of them only swap an import: the 1.21 types the mod uses that
 1.20.1 lacks are written once, in src/main/java/com/createengines/forge/shim, under the same simple names.
 """
+import audit_rules
 
 SHIM = 'com.createengines.forge.shim.'
 
@@ -187,8 +188,8 @@ OPTIONAL_UNTIL = [
 
 # (file, pattern, replacement) for the few places that are one of a kind
 FILE_RULES = [
-    # Forge 1.20.1 builds a creative tab's contents through ForgeHooksClient, so only a client can: this test moves to
-    # the port's client checks (wave 5) and is not a GameTest on the dedicated test server
+    # Forge 1.20.1 builds a creative tab's contents through ForgeHooksClient, so only a client can: this test is not a
+    # GameTest on the dedicated test server, and the client audit runs the same checks (porttest/.../CreativeTabOnce)
     ('com/createengines/gametest/EngineGameTests.java',
      r'@GameTest\(template = "empty"\)\s*(?=public static void creativeTabListsEachItemOnce\()', ''),
     # 1.20.1 has no advancement holder: an advancement carries its own id, and the manager names the lookup
@@ -393,7 +394,7 @@ FILE_RULES = [
     # optional-mod client code is left out with the rest of the compatibility
     ('com/createengines/CreateEnginesClient.java',
      r'[ \t]*if \(com\.createengines\.compat\.curios\.CuriosCompat\.installed\(\)\)\n\s*event\.enqueueWork\(com\.createengines\.client\.compat\.CuriosClient::register\);\n', ''),
-]
+] + audit_rules.FILE_RULES  # the client audit's and visual smoke test's own (wave 5), in a file of their own
 
 # Parts the port leaves out: a registration that names one of these is dropped, and so is its import
 LEFT_OUT_NAMES = ['CastFlywheelBlock', 'CastFlywheelBlockEntity', 'CastFlywheelVisual', 'DataFlywheelVisual',

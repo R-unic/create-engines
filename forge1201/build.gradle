@@ -37,6 +37,14 @@ legacyForge {
             gameDirectory = project.file('run/gametest')
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
+        // The unattended client audit (docs/SMOKE.md), wave 5's check: the main build's, carried by port.py. A game folder
+        // of its own, so it starts from default settings. Needs -Pgenerated.
+        smokeAudit {
+            client()
+            gameDirectory = project.file('run/smoke-client')
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            systemProperty 'create_engines.smokeAudit', 'true'
+        }
     }
     mods {
         "${mod_id}" {
@@ -85,6 +93,10 @@ test {
 
 tasks.named('jar', Jar) {
     from project(':sim').sourceSets.main.output
+    // As the main build's jar: the harnesses (GameTests, smoke audits, the port's own tests) are for development only, and
+    // CreateEnginesClient registers the client ones by name so a jar without them starts
+    exclude 'com/createengines/gametest/**', 'com/createengines/smoke/**', 'com/createengines/client/smoke/**',
+        'com/createengines/client/VisualSmokeTest*', 'com/createengines/client/ShowcaseRun*', 'com/createengines/forge/porttest/**'
 }
 
 // The mod's source is the main build's, rewritten for 1.20.1 by port.py; overlay/ holds the files ported by hand, and
@@ -92,7 +104,7 @@ tasks.named('jar', Jar) {
 tasks.register('portSources', Exec) {
     inputs.dir('../src/main/java')
     inputs.dir('overlay')
-    inputs.files('port.py', 'rules.py', 'transforms.py')
+    inputs.files('port.py', 'rules.py', 'audit_rules.py', 'transforms.py')
     outputs.dir('build/ported/java')
     commandLine 'python', 'port.py'
 }
@@ -157,5 +169,31 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
         def lines = properties.exists() ? properties.readLines().findAll { !it.startsWith('level-type=') && !it.startsWith('generator-settings=') } : []
         properties.parentFile.mkdirs()
         properties.text = (lines + ['level-type=minecraft\\:flat', 'generator-settings={}']).join('\n') + '\n'
+    }
+}
+
+// The client audit's verdict, as the main build's verifyClientSmoke: the game cannot judge its own run (it does not see
+// errors printed while it shuts down, and a crash leaves no report), so SmokeVerify, plain Java, reads what the run left.
+// The log is held to the main build's allow-list; a line only the port logs goes in a list of the port's own, with its cause.
+if (project.hasProperty('generated')) {
+    tasks.register('verifyClientSmoke', JavaExec) {
+        group = 'verification'
+        description = 'Fails unless the last runSmokeAudit completed with no failed checks and a clean log.'
+        classpath = sourceSets.main.output + project(':sim').sourceSets.main.output
+        mainClass = 'com.createengines.smoke.SmokeVerify'
+        args '--run', 'client', '--dir', file('run/smoke-client/smoke/client').path,
+                '--log', file('run/smoke-client/logs/latest.log').path, '--allow', file('../src/smoke/log-allowlist.txt').path
+        dependsOn 'classes'
+    }
+    // A run that dies before it writes anything must not be judged by the last run's report, so each starts without it
+    def smokeClientDir = file('run/smoke-client')
+    tasks.matching { it.name == 'runSmokeAudit' }.configureEach {
+        timeout = java.time.Duration.ofMinutes(30)
+        finalizedBy 'verifyClientSmoke'
+        doFirst {
+            new File(smokeClientDir, 'smoke').deleteDir()
+            new File(smokeClientDir, 'crash-reports').deleteDir()
+            new File(smokeClientDir, 'logs/latest.log').delete()
+        }
     }
 }
