@@ -3400,6 +3400,13 @@ branch as a record of what worked.
   - A mixin added on master (`KineticFlickerAccess`) was missing from the port's mixin config and crashed the test server
     on first use; `port.py` now fails when the two configs differ.
   - `CodecFuzzGameTests` is not carried: its subjects are 1.21 codecs the port does not have.
+- **Progress, 2026-12-08, wave 4 done:** the port ships the rest of the data and the assets: structures, cam profiles,
+  part effects and the config presets (the 3 tests waiting on them are required again), NeoForge's furnace fuel map read
+  through Forge's burn time event (soot burns 200 ticks), and lang, models, blockstates, textures, sounds and Ponder scenes
+  through `forge1201/assets.py`, which moves NeoForge's model extensions to Forge's names and fails on a missing model or
+  texture. `StructureFilesGameTests` reads every structure file as 1.20.1 does: all read and name only blocks the port
+  has, but the Cast Flywheel in the flywheel scene (wave 5 drops that page). **All 751 required GameTests pass**, none
+  optional. No client has been started yet (wave 5).
 - **The waves.** Each ends with the port compiling and its checks passing before the next starts.
 
 | Wave | Work | Done when |
@@ -3408,7 +3415,7 @@ branch as a record of what worked.
 | 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server. **Done** |
 | 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Server side done (2026-12-08):** 664 required GameTests pass: 91 of the mod's classes and the port's own; 12 more are optional until waves 3 and 4 |
 | 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips. **Done (2026-12-08):** 749 required GameTests pass |
-| 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads |
+| 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads. **Done (2026-12-08):** 751 required GameTests pass; the world fixtures go with their tests in wave 7 |
 | 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks |
 | 6 | First the built jar (moved up from wave 8, author, 2026-12-07): it and its mixin refmap run in a normal Forge install, client and server, giving a release candidate jar to test. Then optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | The jar loads on both and an engine runs; each row green, red with its cause, or not run |
 | 7 | The GameTests carried to the 1.20.1 API and run on the port, then the smoke audits, property, stress and config matrix tests | A "Must pass" row in PORTS.md is green |

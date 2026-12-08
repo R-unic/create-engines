@@ -12,7 +12,7 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save, and its recipes, advancements, tags, loot tables, commands and packets load and work. It has no models or text yet and no client has been run, so it is not playable. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
+| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save, and its recipes, advancements, tags, loot tables, commands and packets load and work. It ships the models, textures, sounds, text and Ponder scenes, but no client has been run, so it is not playable yet. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
@@ -50,6 +50,8 @@ These follow from the Minecraft and loader version, not from the engines:
 - **The engine flywheel parts** (Cast and Dual-Mass Flywheel) are not in the port. Their recipes, loot tables and the
   advancement for a smooth flywheel go with them; Full Driveline and Chief Engineer no longer wait on that advancement
   there, so they can still be earned. True on the port's build now.
+- **Models.** The same files, with NeoForge's model extensions under Forge's names (the buckets' fluid model, composite
+  models, an element's own light level). True on the port's build now; not yet seen in a client.
 - **Mod IDs and config files** stay the same, so a pack can use the same config files.
 - **Sounds and models** are the same files, redrawn only where the older renderer needs it.
 - **Create's version.** 1.20.1 has Create 6.0.8, the main build 6.0.10. Where the mod leans on something 6.0.10 fixed, the

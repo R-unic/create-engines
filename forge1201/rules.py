@@ -183,10 +183,6 @@ GAMETEST_RULES = [
 # what they need. Each names its wave; when that wave lands its lines go, so the tests are required again. Never a place for
 # a test that fails for a reason not understood.
 OPTIONAL_UNTIL = [
-    # wave 4: the port does not ship the part_effects files or the config presets yet
-    ('PackCommandGameTests', 'withNoPackTheCylinderPartsAreBuiltInAndNothingIsScaled', 'the part_effects files, wave 4'),
-    ('PackCommandGameTests', 'aPresetMovesExactlyTheSettingsItNamesAndCanBeUndone', 'the config presets, wave 4'),
-    ('PackCommandGameTests', 'theCommandAppliesAPresetAndSaysWhatItChanged', 'the config presets, wave 4'),
 ]
 
 # (file, pattern, replacement) for the few places that are one of a kind

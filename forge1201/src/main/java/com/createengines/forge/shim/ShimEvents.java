@@ -21,7 +21,10 @@ public final class ShimEvents {
 				.postEvent(new RegisterPayloadHandlersEvent());
 			ModLoader.get()
 				.postEvent(new RegisterDataMapTypesEvent());
+			// NeoForge's own map, which the mod's data uses (soot) and Forge 1.20.1 does not read
+			DataMapType.register(FurnaceFuels.MAP);
 		}));
+		MinecraftForge.EVENT_BUS.addListener(FurnaceFuels::onBurnTime);
 		MinecraftForge.EVENT_BUS.addListener((AddReloadListenerEvent event) -> event.addListener(DataMapType.loader(event.getConditionContext())));
 		MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event) -> {
 			if (event.phase == TickEvent.Phase.END)

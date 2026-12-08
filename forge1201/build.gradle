@@ -67,10 +67,15 @@ dependencies {
 // The mod's data files are the main build's, not copies: one fuel file, one set of numbers.
 tasks.named('processResources') {
     from('../src/main/resources/data/create_engines/data_maps') { into 'data/create_engines/data_maps' }
-    // The GameTests' empty templates: plain air, so the 1.21 files load as they are; 1.20.1 wants the folder plural
-    from('../src/main/resources/data/create_engines/structure') {
-        include 'empty.nbt', 'empty_large.nbt'
-        into 'data/create_engines/structures'
+    // The balance presets /ce preset applies, read from the jar
+    from('../src/main/resources/config_presets') { into 'config_presets' }
+    // The spike's GameTests' empty templates (with the generated tree, data.py ships every structure): plain air, so the
+    // 1.21 files load as they are; 1.20.1 wants the folder plural
+    if (!project.hasProperty('generated')) {
+        from('../src/main/resources/data/create_engines/structure') {
+            include 'empty.nbt', 'empty_large.nbt'
+            into 'data/create_engines/structures'
+        }
     }
 }
 
@@ -123,9 +128,19 @@ if (project.hasProperty('generated')) {
         outputs.dir('build/ported/data/data')
         commandLine 'python', 'data.py', 'build/ported/data'
     }
+    // The client assets (lang, models, blockstates, textures, sounds, Ponder scenes), from the main build's by assets.py
+    // (NeoForge's model extensions under Forge's names)
+    tasks.register('portAssets', Exec) {
+        inputs.dir('../src/main/resources/assets')
+        inputs.dir('../src/generated/resources/assets')
+        inputs.file('assets.py')
+        outputs.dir('build/ported/assets/assets')
+        commandLine 'python', 'assets.py', 'build/ported/assets'
+    }
     tasks.named('processResources') {
-        dependsOn 'portData'
+        dependsOn 'portData', 'portAssets'
         from('build/ported/data')
+        from('build/ported/assets')
     }
 }
 

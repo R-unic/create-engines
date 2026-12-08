@@ -5,8 +5,12 @@ The mod's data files for 1.20.1, from the main build's (one set of files, not a 
   data.py OUT     writes OUT/data/... from ../src/main/resources and ../src/generated/resources
 
 What differs on 1.20.1, and so what this does:
-  - folders: recipe, advancement, loot_table and tags/block|item|fluid are plural there (recipes, advancements, loot_tables,
-    tags/blocks|items|fluids);
+  - folders: recipe, advancement, loot_table, structure and tags/block|item|fluid are plural there (recipes, advancements,
+    loot_tables, structures, tags/blocks|items|fluids); the mod's own folders (cam_profiles, part_effects) and NeoForge's
+    furnace fuel map (read by the port's shim FurnaceFuels) go as they are, and the structure files (1.21 NBT) go byte for
+    byte, checked by StructureFilesGameTests;
+  - the fluid data maps (data/create_engines/data_maps) are copied by build.gradle, which the spike build without the
+    generated tree needs too; Sable's files are left out, as Sable has no 1.20.1 build;
   - common tags: 1.21's c: are 1.20.1's forge:, in a file's place and in every reference to one;
   - recipes: a result names its item with "item", not "id"; Create 6.0.8 keys are camelCase (heatRequirement) and a fluid
     ingredient is {"fluid", "amount"} or {"fluidTag", "amount"}, a fluid result {"fluid", "amount"}; NeoForge's load
@@ -293,10 +297,25 @@ def names_left_out(value):
     return value in LEFT_OUT_ITEMS
 
 
+def as_it_is(value, where):
+    return value
+
+
+# Folders the build copies itself, or that belong to a mod with no 1.20.1 build: (namespace, folder) -> why
+NOT_HERE = {('create_engines', 'data_maps'): 'build.gradle copies it',
+            ('sable', 'physics_block_properties'): 'Sable has no 1.20.1 build'}
+
+
 def ported_path(rel):
-    """Where a main build data file goes on 1.20.1, and how it is converted; None for what wave 3 does not carry."""
+    """Where a main build data file goes on 1.20.1, and how it is converted; None for what is not carried here."""
     parts = rel.split('/')
     namespace, folder = parts[0], parts[1]
+    if (namespace, folder) in NOT_HERE:
+        return None, None
+    if folder in ('cam_profiles', 'part_effects') and namespace == 'create_engines':
+        return rel, as_it_is
+    if rel == 'neoforge/data_maps/item/furnace_fuels.json':
+        return rel, as_it_is
     if folder == 'recipe':
         return '/'.join([namespace, 'recipes'] + parts[2:]), recipe_file
     if folder == 'advancement':
@@ -305,7 +324,26 @@ def ported_path(rel):
         return '/'.join(['forge' if namespace == 'c' else namespace, 'tags', TAG_FOLDERS[parts[2]]] + parts[3:]), tag_file
     if folder == 'loot_table':
         return '/'.join([namespace, 'loot_tables'] + parts[2:]), lambda t, w: loot.port_table(t, w)
-    return None, None
+    raise Unported(f'{rel}: a data folder data.py has not checked against 1.20.1')
+
+
+def structures(root, out):
+    """The structure files, byte for byte into 1.20.1's plural folder."""
+    count = 0
+    for folder, _, files in os.walk(root):
+        for name in sorted(files):
+            path = os.path.join(folder, name)
+            rel = os.path.relpath(path, root).replace(os.sep, '/')
+            parts = rel.split('/')
+            if len(parts) < 3 or parts[1] != 'structure':
+                continue
+            if not name.endswith('.nbt'):
+                sys.exit(f'data.py: {rel} is not a structure file')
+            target = os.path.join(out, 'data', parts[0], 'structures', *parts[2:])
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            shutil.copyfile(path, target)
+            count += 1
+    return count
 
 
 def main(out):
@@ -316,8 +354,15 @@ def main(out):
     problems = []
     left_out = []
     for root in (MAIN, GENERATED):
+        structure_count = structures(root, out)
+        if structure_count:
+            counts['structures'] = counts.get('structures', 0) + structure_count
         for rel, path in json_files(root):
-            target, convert = ported_path(rel)
+            try:
+                target, convert = ported_path(rel)
+            except Unported as e:
+                problems.append(str(e))
+                continue
             if target is None:
                 continue
             value = read(path)
@@ -337,7 +382,8 @@ def main(out):
             counts[kind] = counts.get(kind, 0) + 1
     if problems:
         sys.exit('data.py: not checked against 1.20.1:\n  ' + '\n  '.join(problems))
-    for kind in ('recipes', 'advancements', 'tags', 'loot_tables'):
+    for kind in ('recipes', 'advancements', 'tags', 'loot_tables', 'structures', 'cam_profiles', 'part_effects',
+                 'data_maps'):
         if not counts.get(kind):
             sys.exit(f'data.py: no {kind} ported')
     print('data.py: ' + ', '.join(f'{n} {k}' for k, n in sorted(counts.items())) + f'; {len(left_out)} left out with the '

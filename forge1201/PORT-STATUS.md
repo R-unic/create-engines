@@ -24,6 +24,10 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   and JSON, `c:` tags to `forge:`, and leaves out what names the flywheel parts. Anything it has not checked against
   1.20.1 fails the build. `errors.py LOG [PATH...]` summarises a javac log.
 - `port.py` also fails when a mixin of the main build's config is missing from `resources/create_engines.mixins.json`.
+- `data.py` also ships the structures, `cam_profiles`, `part_effects` and NeoForge's furnace fuel map (read by
+  `shim/FurnaceFuels`: soot burns); a data folder it does not know fails the build. `build.gradle` copies the fluid data
+  maps and `config_presets`. `assets.py OUT` ships the assets, NeoForge model extensions under Forge names, and fails when a
+  blockstate or model names a `create_engines` model or texture that is not shipped.
 
 ## Checks
 
@@ -33,7 +37,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 ## State (2026-12-08)
 
-- Waves 0 to 3 done (wave 2's server side; its client part is wave 5). 100 of the main build's GameTest classes are
+- Waves 0 to 4 done (wave 2's server side; its client part is wave 5). 100 of the main build's GameTest classes are
   carried (`KEEP` in `port.py`): every one that names no optional mod, Sable, the engine flywheel parts or the client,
   and wave 3's recipe, advancement and command classes.
 - Wave 3: packets go on one `SimpleChannel` (`shim/PayloadRegistrar`); `PacketRoundTripGameTests` sends every registered
@@ -46,15 +50,18 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 ## Last run (2026-12-08)
 
-- **All 749 required GameTests pass.** 3 optional ones fail, each listed with its wave in `OPTIONAL_UNTIL` (`rules.py`):
-  `PackCommandGameTests` needs the part_effects files and the config presets, which wave 4 ships.
+- **All 751 required GameTests pass**, none optional (`OPTIONAL_UNTIL` is empty). `StructureFilesGameTests` reads every
+  Ponder scene and template (1.21 NBT, data version 3955) and finds every block they name on the port, but for the Cast
+  Flywheel in `flywheel.nbt`. The log has no data load error. It ends with Forge's "Failed to remove config
+  create-server.toml from tracker" at shutdown: Create's config, not the mod's; cause not looked into.
 - A full run takes about 6 minutes.
 
 ## Next
 
-1. Wave 4: the rest of the data (structures, cam_profiles, part_effects, config presets, NeoForge's furnace fuel map for
-   soot), the assets (lang, models, blockstates, textures, sounds; NeoForge model extensions under Forge names) and a
-   check that every structure file reads. Then drop wave 4's lines from `OPTIONAL_UNTIL`.
+1. Wave 5, the client: start one. Its mixin config (`create_engines.client.mixins.json` on the main build, 5 mixins) is
+   not in the port yet, and `port.py`'s mixin check does not cover it until it is. The flywheel Ponder scene
+   (`flywheel.nbt`) shows a left-out part, so its page goes. Move `creativeTabListsEachItemOnce` to the client checks.
+2. Wave 6: `mods.toml` still names the mod "Forge 1.20.1 spike" and has no logo.
 2. Classes still left out for good reasons: the Sable ones (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
    `MovedBlockDropGameTests`; no 1.20.1 Sable), `OwnPartGameTests` (`FlywheelSpec`, excluded flywheel parts), the
    compat, Pocket, tutorial, smoke and stress-world classes (waves 6 and 7).

@@ -107,4 +107,13 @@ public class DataLoadGameTests {
 		}
 		conclude(helper, "loot tables", seen, missing);
 	}
+
+	/** Soot burns in a furnace for 200 ticks, as NeoForge's furnace fuel map gives it on the main build. */
+	@GameTest(template = "port_empty")
+	public static void sootBurnsByTheFurnaceFuelMap(GameTestHelper helper) {
+		int ticks = net.minecraftforge.common.ForgeHooks.getBurnTime(com.createengines.registry.CEItems.SOOT.asStack(),
+			net.minecraft.world.item.crafting.RecipeType.SMELTING);
+		helper.assertTrue(ticks == 200, "soot burns for " + ticks + " ticks, not 200");
+		helper.succeed();
+	}
 }
