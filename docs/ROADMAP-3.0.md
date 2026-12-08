@@ -2183,6 +2183,20 @@ after a throttle change, since used always it sent more speeds from a governed e
 about the throttle itself is sent, so the note's load answers no sooner than before. The Variable Governor is not built, so
 its test is still owed.
 
+**Step 4 revisited (2026-12-07), built for 2.8.2:** Create's flicker cost for a running engine's own speed is handed back
+(`FlickerBudget.Restart`, at most 10 a block), so for those 3 seconds the shaft gets a speed every 5 ticks on networks of up to
+100 blocks. Fuel rack 21 to 13 ticks, throttle body 41 to 13, governor unchanged at 21. Within the 2026-11-30 approval: it
+changes when existing builds react, not torque, capacity or steady speed. Not seen in game.
+
+**Step 3 revisited (2026-12-08), built for 2.8.2, asked for by the author:** traced tick by tick, the 13 ticks left on the test
+engine were the engine's next power stroke (4 to 5 ticks) and then the whole-cycle mean catching up, with the crank already 11%
+faster at tick 8. The quicker mean now uses the shortest share of the cycle that still cancels the crank's own ripple, worked out
+from the crank (a half on an even twin, a quarter on an even four); a single, an uneven or a misfiring engine keeps the whole
+cycle. Even twin 23 to 20 ticks; simulated even four, shown speed 9 ticks behind the crank to 2. Details in
+[DESIGN.md](DESIGN.md). Within the 2026-11-30 approval. Not seen in game. Still open from the same trace: cancelling the ripple
+by subtracting last cycle's at the same crank angle (almost no lag on any engine, but spikes when a firing grows), then a gap
+under 5 ticks.
+
 ### Intake air from the biome and dimension (author, 2026-11-29; proposed; an option, off by default in 2.x)
 
 **Moved to 2.5.1 and built (the author, 2026-11-30)** as `altitude.biomeIntakeAir`, off by default. Measured peak torque
@@ -3104,7 +3118,7 @@ lowest priority.
 
 | Tier | Item | Size | Touches `engine/sim`? |
 | --- | --- | --- | --- |
-| 1 | Dry-engine capacity: close the last case | Small | No (tests; a fix only if a test finds one) |
+| 1 | Dry-engine capacity: close the last case (**done 2026-12-07**, tests only) | Small | No (tests; a fix only if a test finds one) |
 | 1 | Temperature unit toggle (Fahrenheit) | Small | No |
 | 1 | Subtitles for every sound | Small | No |
 | 1 | Used oil into the Flare Stack | Small | No |
@@ -3140,6 +3154,13 @@ turns it; the line is still carried once the drive lets go). What nothing tests 
   a behaviour change to be shown to the author before it lands ([COMPATIBILITY.md](COMPATIBILITY.md)), with the exception owed in
   the record. Reproduce first; nothing is changed by reading alone.
 - **Not needed:** a new setting or a dial.
+- **Done (2026-12-07): all four pass, so the bug is closed with no change to the code.** The tests, in `DryCarryGameTests`:
+  (1) `aWeakSourceTurningADryEngineIsStillOverstressed` (a hand crank and four presses: overstressed, nothing lent);
+  (2) `aDryEngineCrankedFromItsBatteriesLendsOnlyItsStartersStress` (a battery-cranked spark engine with two presses lends no
+  more than twice its own starters' stress on its line, here nothing); (3) `twoDryEnginesOnOneLineLendOnlyAsTheyCoast` (neither
+  lends while a motor turns them, both carry once it lets go); (4) `aLineIsCarriedWhenItsFiringEngineStops` (the dry engine lends
+  nothing while the other fires; when that one's fuel runs out the line is not overstressed on any tick of the coast). The two
+  engine tests run in `CrankLineGameTests`' coupling-off batch.
 
 #### Temperature unit toggle
 
@@ -3535,6 +3556,8 @@ afresh ([SMOKE.md](SMOKE.md), "The trailer"). Behaviour changes in wear mode onl
 moved. Any change to an existing number needs the author's explicit say-so and goes in the release record's Exceptions.
 
 ## Known bug, not placed: a dry engine lends capacity while driven (found 2026-12-01)
+
+**Closed (2026-12-07).** The four cases the 2.9 plan listed are tested and pass with the 2.8.0 fix as it is; see the 2.9 entry, "The dry engine's last case".
 
 **Partly fixed (2026-12-02, author said "fix both", after a CurseForge report of a starter and crank that ran for ever with
 stress of 25 digits).** The units are mended: the capacity is lent per RPM, as a network reads it, with twice the stress asked
