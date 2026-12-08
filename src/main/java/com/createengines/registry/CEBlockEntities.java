@@ -300,12 +300,14 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<com.createengines.content.airflow.ManifoldBlockEntity> MANIFOLD = REGISTRATE
 		.blockEntity("manifold", com.createengines.content.airflow.ManifoldBlockEntity::new)
 		.validBlocks(CEBlocks.INTAKE_MANIFOLD, CEBlocks.EXHAUST_MANIFOLD)
+		.renderer(() -> com.createengines.client.ExhaustGlowRenderer::new)
 		.register();
 
 	/** A Hi-flow pipe: the dye of its casing and what its run is doing, for goggles (2.8). */
 	public static final BlockEntityEntry<com.createengines.content.airflow.HiFlowManifoldBlockEntity> HI_FLOW_MANIFOLD = REGISTRATE
 		.blockEntity("hi_flow_manifold", com.createengines.content.airflow.HiFlowManifoldBlockEntity::new)
 		.validBlocks(CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD, CEAirflowBlocks.HI_FLOW_EXHAUST_MANIFOLD)
+		.renderer(() -> com.createengines.client.ExhaustGlowRenderer::new)
 		.register();
 
 	private CEBlockEntities() {

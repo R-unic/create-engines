@@ -294,6 +294,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   engine answered a fuel rack in 20 ticks where it took 23; on a simulated even four the shown speed trailed the crank by 2
   ticks where it trailed by 9. Single-cylinder engines, uneven firing orders and engines with a dead cylinder keep the whole
   cycle and answer as before. Torque, stress capacity and steady speed are unchanged.
+- **Changed, hot exhaust glow (looks only):** the glow on an exhaust run hotter than its pipes take now fades in over 3
+  seconds instead of appearing at once. A pipe already hot when you come across it shows its full glow, and it still goes
+  out at once. The glow is no longer drawn more than 192 blocks away.
 
 ## Changelog for 2.8.1
 
