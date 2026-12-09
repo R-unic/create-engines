@@ -307,23 +307,33 @@ if (project.hasProperty('generated')) {
 // with the built jar and Create's released jar (the -all one players install, which carries Flywheel, Ponder and
 // Registrate). Make the install once with Forge's installer (--installServer), put Create's jar in its mods folder and accept
 // the EULA there yourself; nothing is downloaded here. -PserverInstall=DIR, default ../../ce-server-test/forge1201-server.
+//
+// The NeoForge 1.20.1 row (-Pneoforge): the same jar against NeoForge 47's installs (its installer's --installServer and
+// --installClient into ../../ce-server-test/neoforge1201-server and neoforge1201-client; -PserverInstall and -PclientInstall
+// still override). NeoForge 47 keeps Forge's packages, so the jar is the same one; only the loader folder and the client's
+// version folder differ. It writes to run/jar-server-neo and run/jar-client-neo, so Forge's reports stay.
+def neoRow = project.hasProperty('neoforge')
+def rowSuffix = neoRow ? '-neo' : ''
+def rowLoaderName = neoRow ? "NeoForge ${neoforge_1201_version}" : "Forge ${forge_version}"
+def rowServerInstall = neoRow ? '../../ce-server-test/neoforge1201-server' : '../../ce-server-test/forge1201-server'
+def rowClientInstall = neoRow ? '../../ce-server-test/neoforge1201-client' : '../../ce-server-test/forge1201-client'
 if (project.hasProperty('generated')) {
     tasks.register('jarServer', JavaExec) {
         group = 'verification'
-        description = 'Boots a Forge 1.20.1 server from the built jar, builds engines on it, restarts it and checks them.'
+        description = "Boots a ${rowLoaderName} 1.20.1 server from the built jar, builds engines on it, restarts it and checks them."
         classpath = sourceSets.main.output + project(':sim').sourceSets.main.output
         mainClass = 'com.createengines.smoke.JarServer'
         // The server runs on the JVM this task runs on: Forge 47 wants 17
         javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
-        args '--install', file(providers.gradleProperty('serverInstall').getOrElse('../../ce-server-test/forge1201-server')).path,
+        args '--install', file(providers.gradleProperty('serverInstall').getOrElse(rowServerInstall)).path,
                 // reobfJar's, in the names a real install runs (the jar task's, in build/devlibs, is in Mojang's)
                 '--jar', file("build/libs/${base.archivesName.get()}-${version}.jar").path,
                 '--create', create_version,
-                '--loader', 'net/minecraftforge/forge',
+                '--loader', neoRow ? 'net/neoforged/forge' : 'net/minecraftforge/forge',
                 '--minecraft', minecraft_version,
                 // An injector whose target the refmap does not resolve says so (the configs' defaultRequire 0 would hide it)
                 '--jvm', '-Dmixin.debug.countInjections=true',
-                '--work', file('run/jar-server').path,
+                '--work', file("run/jar-server${rowSuffix}").path,
                 '--fixtures', file('../src/test/resources/compat/world').path,
                 '--allow', layout.buildDirectory.file('log-allowlist.txt').get().asFile.path
         timeout = java.time.Duration.ofMinutes(20)
@@ -337,18 +347,21 @@ if (project.hasProperty('generated')) {
 if (project.hasProperty('generated')) {
     tasks.register('jarClient', Exec) {
         group = 'verification'
-        description = 'Opens the jar server world in a real Forge 1.20.1 client with the built jar; checks mixins and the log.'
+        description = "Opens the jar server world in a real ${rowLoaderName} 1.20.1 client with the built jar; checks mixins and the log."
         dependsOn 'reobfJar'
         mustRunAfter 'jarServer'
-        def install = file(providers.gradleProperty('clientInstall').getOrElse('../../ce-server-test/forge1201-client'))
-        def serverInstall = file(providers.gradleProperty('serverInstall').getOrElse('../../ce-server-test/forge1201-server'))
+        def install = file(providers.gradleProperty('clientInstall').getOrElse(rowClientInstall))
+        def serverInstall = file(providers.gradleProperty('serverInstall').getOrElse(rowServerInstall))
         def java17 = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+        // The installer names the loader's version folder 1.20.1-forge-<version> for NeoForge 47 too
+        def loaderVersion = "${minecraft_version}-forge-${neoRow ? neoforge_1201_version : forge_version}"
         commandLine 'python', 'jar_client.py', '--install', install.path,
                 '--jar', file("build/libs/${base.archivesName.get()}-${version}.jar").path,
                 '--create', new File(serverInstall, "mods/create-${minecraft_version}-${create_version}.jar").path,
-                '--world', file('run/jar-server/server/world').path, '--work', file('run/jar-client').path
+                '--world', file("run/jar-server${rowSuffix}/server/world").path, '--work', file("run/jar-client${rowSuffix}").path,
+                '--loader-version', loaderVersion
         doFirst {
-            if (!file('run/jar-server/server/world').isDirectory())
+            if (!file("run/jar-server${rowSuffix}/server/world").isDirectory())
                 throw new GradleException('no jar server world: run jarServer first')
             args '--java', java17.get().executablePath.asFile.path
         }
