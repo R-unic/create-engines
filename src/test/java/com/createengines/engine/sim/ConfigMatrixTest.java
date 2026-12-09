@@ -169,6 +169,8 @@ class ConfigMatrixTest {
 		java.util.Map.entry("dualMassSecondaryInertia", "sim: dualMassSettingsAtTheirExtremesLeaveAnEngineSound"),
 		java.util.Map.entry("dualMassResonance", "sim: dualMassSettingsAtTheirExtremesLeaveAnEngineSound"),
 		java.util.Map.entry("bearingFriction", "sim: inertiaAndFrictionAtTheConfigExtremesLeaveAnEngineSound"),
+		java.util.Map.entry("firstGearRatio", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane (the gear table is Gears, tested in GearsTest)"),
+		java.util.Map.entry("reverseRatio", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane (the gear table is Gears, tested in GearsTest)"),
 		java.util.Map.entry("stressPerTorque", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane"),
 		java.util.Map.entry("maxCrankSegments", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane"),
 		java.util.Map.entry("maxManifoldBlocks", "GameTest: SmokeAuditGameTests.everyConfigSettingAtItsExtremesLeavesAnEngineSane"),
