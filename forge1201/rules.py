@@ -39,12 +39,15 @@ NO_REGISTRIES = [
     (r'\bsaveWithoutMetadata\(level\.registryAccess\(\)\)', 'saveWithoutMetadata()'),
     (r'\bloadWithComponents\((\w+), level\.registryAccess\(\)\)', r'load(\1)'),
     # the same, as the GameTests write it
-    (r'\b(saveWithFullMetadata|saveWithoutMetadata|saveCustomOnly)\((?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)',
+    (r'\b(saveWithFullMetadata|saveWithoutMetadata|saveCustomOnly)\((?:helper\.getLevel\(\)\s*\.registryAccess\(\)|level\.registryAccess\(\)|access)\)',
      r'\1()'),
     (r'\bloadWithComponents\((\w+(?:\.copy\(\))?|new CompoundTag\(\)),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|access)\)',
      r'load(\1)'),
-    (r'\bgetUpdateTag\(helper\.getLevel\(\)\s*\.registryAccess\(\)\)', 'getUpdateTag()'),
-    (r'\bhandleUpdateTag\(([^;]*?),\s*helper\.getLevel\(\)\s*\.registryAccess\(\)\)', r'handleUpdateTag(\1)'),
+    (r'\bgetUpdateTag\((?:helper\.getLevel\(\)\s*\.registryAccess\(\)|level\.registryAccess\(\)|access)\)', 'getUpdateTag()'),
+    (r'\bhandleUpdateTag\(([^;]*?),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|level\.registryAccess\(\)|access)\)', r'handleUpdateTag(\1)'),
+    (r'\b(\w+)\.loadWithComponents\(([^;]*?),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|level\.registryAccess\(\)|access)\)', r'\1.load(\2)'),
+    (r'\b(\w+)\.load\(([^;]*?),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|level\.registryAccess\(\)|access)\)', r'\1.load(\2)'),
+    (r'\bBlockEntity\.loadStatic\((\w+, [^;]*?),\s*(?:helper\.getLevel\(\)\s*\.registryAccess\(\)|level\.registryAccess\(\)|access)\)', r'BlockEntity.loadStatic(\1)'),
     (r'\bprotected void loadAdditional\(CompoundTag', 'public void load(CompoundTag'),
     (r'\bsuper\.loadAdditional\(', 'super.load('),
 ]

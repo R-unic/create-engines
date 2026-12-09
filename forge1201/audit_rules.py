@@ -69,11 +69,4 @@ FILE_RULES = [
     (BASE + 'smoke/audit/ServerAudit.java', r'!advancement\.criteria\(\)', '!advancement.getCriteria()'),
     (BASE + 'smoke/audit/ServerAudit.java', r'server\.getAdvancements\(\)\s*\.get\(parent\)',
      'server.getAdvancements()\n\t\t\t\t\t\t.getAdvancement(parent)'),
-    # block entities save and load without a registry lookup on 1.20.1
-    (BASE + 'smoke/audit/ServerAudit.java', r'(?<=entity\.load\(HostileSaves\.poison\(entity\.saveWithFullMetadata\(\), poison\)), access\);',
-     ');'),
-    (BASE + 'smoke/audit/ServerAudit.java', r'BlockEntity\.loadStatic\(pos, level\.getBlockState\(pos\), saved, access\)',
-     'BlockEntity.loadStatic(pos, level.getBlockState(pos), saved)'),
-    # (both of the file's update tags)
-    (BASE + 'smoke/audit/ServerAudit.java', r'entity\.getUpdateTag\(access\);', 'entity.getUpdateTag();'),
 ]
