@@ -103,7 +103,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 ## Wave 7 so far (2026-12-09)
 
-- 14 more GameTest classes carried (`KEEP`): **all 815 required tests pass** (a run is about 15 minutes now).
+- 12 more GameTest classes carried (`KEEP`): **all 815 required tests pass** (a run is about 15 minutes now).
 - `shim/StrictFields` (applied to `CEDataMaps` by a `rules.FILE_RULES` entry): 1.20.1's `optionalFieldOf` reads a bad value as
   absent and takes the default, so `PartStatsProperties` accepted `inertia: 0`; 1.21 refuses the entry.
 - **Left out, open: `StressGameTests` and `StressWorldGameTests`.** With them in, the test server stopped logging for 16+
