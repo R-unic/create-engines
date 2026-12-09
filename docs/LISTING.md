@@ -282,6 +282,8 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.2
 
+- **Added, subtitles for the mod's sounds (looks only):** with Subtitles on in Accessibility settings, every sound the mod makes now
+  shows a caption, such as "Engine catches", "Starter whirs", "Turbo whistles" or "Gasket blows". Sounds themselves are unchanged.
 - **Changed, `power.rpmScale` goes up to 12 (existing builds are not affected):** the top of the range was 8. Values from 0.25 to 8
   behave as before, and the alternator and supercharger gearing saved in a world now keeps scales up to 12 too. Create's
   `maxRotationSpeed` still has to be raised to match (3072 for 12 from the default 256).
