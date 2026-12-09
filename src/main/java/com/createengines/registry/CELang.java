@@ -162,7 +162,7 @@ public final class CELang {
 		raw("goggles.recorder.span", "The last %1$s, oldest first");
 		raw("goggles.recorder.speed", "Speed   %1$s  up to %2$s RPM");
 		raw("goggles.recorder.load", "Load    %1$s  up to %2$s%% of what it could give");
-		raw("goggles.recorder.warmth", "Temperature  %1$s  now %2$s°C");
+		raw("goggles.recorder.warmth", "Temperature  %1$s  now %2$s");
 		raw("goggles.recorder.states", "State   %1$s");
 		raw("goggles.recorder.event", "%1$s ago: %2$s to %3$s");
 		raw("goggles.recorder.event_cause", "%1$s ago: %2$s to %3$s, %4$s");
@@ -171,7 +171,7 @@ public final class CELang {
 		raw("value.replay.live", "Live");
 		raw("value.replay.back", "%1$s back");
 		raw("goggles.recorder.replay", "Replaying %1$s ago");
-		raw("goggles.recorder.replay.figures", "Then: %1$s, %2$s RPM, load %3$s%%, %4$s°C");
+		raw("goggles.recorder.replay.figures", "Then: %1$s, %2$s RPM, load %3$s%%, %4$s");
 		raw("goggles.recorder.replay.fault", "The engine's fault then: %1$s");
 		raw("goggles.recorder.replay.hint", "Turn the dial on the box to replay an earlier moment: what the engine was doing then, and what was wrong with it. Live shows the latest");
 		raw("goggles.recorder.state.stalled", "stalled");
@@ -306,7 +306,7 @@ public final class CELang {
 		raw("goggles.injector_limit.metering_top", "Metering is at its top: a MAF Sensor lets a Precision Injector or an Injector Assist pass more fuel");
 		raw("goggles.mixture.suggest", "Try about %1$s%% fuel metering at this speed, or tune it with a Timing Tool");
 		raw("goggles.ignition.spark", "Spark ignition");
-		raw("goggles.compression", "Charge temperature: %1$s°C (fuel ignites at %2$s°C)");
+		raw("goggles.compression", "Charge temperature: %1$s (fuel ignites at %2$s)");
 		raw("goggles.timing", "Valve timing: %1$s");
 		raw("goggles.timing.on_time", "on time");
 		raw("goggles.timing.early", "%1$s° early");
@@ -550,8 +550,8 @@ public final class CELang {
 		// Recipe viewer pages (JEI and EMI) for the column's routes. EMI names a category by its own key.
 		raw("recipe.fuels.title", "Engine Fuels");
 		raw("recipe.parts.title", "Engine Parts");
-		raw("recipe.fuel.boost.takes", "Takes hard boost: it lights early only past a charge temperature of %1$s°C");
-		raw("recipe.fuel.boost.limited", "Lights early under boost, past a charge temperature of %1$s°C");
+		raw("recipe.fuel.boost.takes", "Takes hard boost: it lights early only past a charge temperature of %1$s");
+		raw("recipe.fuel.boost.limited", "Lights early under boost, past a charge temperature of %1$s");
 		raw("recipe.part.install", "Right-click it into the block. Sneak with an empty hand to take it out");
 		raw("recipe.part.precision", "A precision part fills the same slot as the plain one and improves it");
 		raw("recipe.part.fits", "Goes into:");
@@ -700,13 +700,13 @@ public final class CELang {
 			"Spent oil drags the engine a little. Set an oil pan's Oil Exchange to change it as the engine turns");
 		raw("goggles.oil_filtered", "Oil filter fitted");
 		raw("goggles.oil_use", "Oil used: %1$s mB a minute");
-		raw("goggles.temperature.cold", "%1$s°C  Cold: drags until warm");
-		raw("goggles.temperature.cool", "%1$s°C  Cool: breathes better");
-		raw("goggles.temperature.warm", "%1$s°C  Warm");
-		raw("goggles.temperature.hot", "%1$s°C  Hot");
-		raw("goggles.temperature.overheating", "%1$s°C  Overheating: losing power");
-		raw("goggles.temperature.critical", "%1$s°C  Critical: cool it down");
-		raw("goggles.temperature.cooling", "%1$s°C  Cooling down");
+		raw("goggles.temperature.cold", "%1$s  Cold: drags until warm");
+		raw("goggles.temperature.cool", "%1$s  Cool: breathes better");
+		raw("goggles.temperature.warm", "%1$s  Warm");
+		raw("goggles.temperature.hot", "%1$s  Hot");
+		raw("goggles.temperature.overheating", "%1$s  Overheating: losing power");
+		raw("goggles.temperature.critical", "%1$s  Critical: cool it down");
+		raw("goggles.temperature.cooling", "%1$s  Cooling down");
 		raw("goggles.temperature.cooling.hint", "Running a cold engine drags and burns fuel poorly, and pressed oil and ethanol are the worst at it. Gasoline copes best");
 		raw("goggles.temperature.preheated", "Warmed by a heat source against the exchanger");
 		raw("goggles.health.healthy", "Healthy");
@@ -740,7 +740,7 @@ public final class CELang {
 			"Coolant, or water, piped into an oil pan would cool it, and a cool engine earns a power bonus. A hot engine is never harmed");
 		raw("goggles.coolant_use", "Coolant spent: %1$s mB a second");
 		raw("goggles.pilot_lit", "A pilot shot is lighting the charge");
-		raw("goggles.intake_temperature", "Intake air: %1$s°C");
+		raw("goggles.intake_temperature", "Intake air: %1$s");
 		raw("goggles.flex", "Torsional flex: -%1$s%% of rating (%2$s throws)");
 		raw("goggles.flex.hint",
 			"A long crank twists under load. Past %1$s throws on one unbroken crankshaft it costs rating. A vee or a flat puts two cylinders on a throw, and cranks geared together one to one are separate lines. A lightweight throw counts as one and a half, a heavy-duty one as half");

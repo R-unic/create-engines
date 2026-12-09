@@ -282,6 +282,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.2
 
+- **Added, config for the transmission's gear ratios (existing builds are not affected):** `transmission.firstGearRatio` (12 by default)
+  sets the ratio of first gear, with the thirteen forward gears spaced evenly down to the direct thirteenth, and `transmission.reverseRatio`
+  (3 by default) sets reverse. The defaults are the ratios as they were, so nothing moves until you change them.
+- **Added, a temperature unit setting (looks only):** the client setting `units.temperature` (`CELSIUS` by default, or `FAHRENHEIT`)
+  changes the unit of the temperatures goggles show on an engine, a cylinder's charge and ignition temperatures, the intake air,
+  the Black Box's warmth and replay figures, and the fuel pre-ignition lines in the recipe viewers. Nothing changes for anyone who
+  leaves it alone. Display Link boards, the Ponder text, the API and saved data stay in Celsius.
 - **Added, subtitles for the mod's sounds (looks only):** with Subtitles on in Accessibility settings, every sound the mod makes now
   shows a caption, such as "Engine catches", "Starter whirs", "Turbo whistles" or "Gasket blows". Sounds themselves are unchanged.
 - **Changed, `power.rpmScale` goes up to 12 (existing builds are not affected):** the top of the range was 8. Values from 0.25 to 8

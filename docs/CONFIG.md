@@ -10,7 +10,7 @@ modpack, presets, checking what the game is really using) see [PACKS.md](PACKS.m
 | File | Where | What it is |
 |---|---|---|
 | `create_engines-v2-server.toml` | `config/`, or `serverconfig/` inside a **world** | How engines behave. The file in `config/` serves every world; a copy of it in a world's `serverconfig/` takes its place for that world, so one world can differ. |
-| `create_engines-v2-client.toml` | `config/` | A player's own effects: particles and sound volumes. Costs one player's frame rate and nobody else's. |
+| `create_engines-v2-client.toml` | `config/` | A player's own effects, sound volumes and the temperature unit. Costs one player's frame rate and nobody else's. |
 
 A modpack that wants its own starting values puts a copy of the server file in the game folder's **`defaultconfigs/`** (the
 same file name). NeoForge copies it into `config/` when there is no file there yet, so it never overwrites one that already
@@ -41,6 +41,7 @@ just stop doing that job.
 | [`[altitude]`](#altitude) | The thinner air high up. | `altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `biomeIntakeAir` |
 | [`[wear]`](#wear) | The opt-in wear and tear mode (wearMode). Nothing else in this section does anything while the mode is off. | `wearMode`, `wearRate`, `pistonWear`, `rodWear`, `gasketWear`, `sealWear`, `turboWear`, `plugWear`, `knockWear`, `batteryWear`, `failureChance`, `seizeRate` |
 | [`[limits]`](#limits) | How far the engine scanner looks, and what a Throttle Body's dials offer. Bigger builds need bigger limits and cost more to scan. | `maxCrankSegments`, `maxManifoldBlocks`, `maxCoupledLines`, `maxCouplingWalk`, `maxBankBatteries`, `throttleIdleMin`, `throttleIdleMax`, `throttleWideMin`, `throttleWideMax` |
+| [`[transmission]`](#transmission) | The transmission block's gear ratios: input turns per output turn. | `firstGearRatio`, `reverseRatio` |
 <!-- /generated:server-index -->
 
 <!-- generated:server-settings -->
@@ -213,6 +214,15 @@ How far the engine scanner looks, and what a Throttle Body's dials offer. Bigger
 | `throttleIdleMax` | `100` | 5 to 100 | Largest idle stop a Throttle Body's value box offers, as a percent open (a multiple of 5). Never below throttleIdleMin: if it is, the minimum is used. |
 | `throttleWideMin` | `100` | 5 to 100 | Smallest wide-open bore a Throttle Body's value box offers, as a percent of the plain intake (a multiple of 5). 100 is the plain intake; lower lets a throttle body pinch the intake even at full signal. |
 | `throttleWideMax` | `150` | 100 to 150 | Largest wide-open bore a Throttle Body's value box offers, as a percent of the plain intake (a multiple of 5). 150 is the most the simulation allows; lower it to forbid oversized bores. Never below throttleWideMin. |
+
+### `[transmission]`
+
+The transmission block's gear ratios: input turns per output turn.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `firstGearRatio` | `12.0` | 1.5 to 40.0 | Input turns per output turn in first gear. The thirteen forward gears are spaced evenly in ratio from this down to a direct drive (1) in thirteenth, so a larger number makes a lower first gear and a wider spread. Auto mode follows. |
+| `reverseRatio` | `3.0` | 0.5 to 40.0 | Input turns per output turn in reverse (the output turns the other way). |
 <!-- /generated:server-settings -->
 
 ### `[meta]`
@@ -309,6 +319,14 @@ How loud each part of an engine is. Looks are in [effects].
 | `engineNote` | `1.0` | 0.0 to 2.0 | Volume of the engine's exhaust note, made up from its speed and firing order as it runs. 0 mutes it, and each cylinder's bang plays at full volume instead. |
 | `mechanical` | `1.0` | 0.0 to 2.0 | Volume of an engine's own noises besides its exhaust: the squeal of dry bearings, the cough as it catches and dies, and hot metal ticking as it cools. 0 mutes them. |
 | `boost` | `1.0` | 0.0 to 2.0 | Volume of turbocharger whistle and blow-off and the supercharger whine. 0 mutes them. |
+
+### `[units]`
+
+How numbers are shown to you.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `temperature` | `CELSIUS` | one of the names in the description | The unit temperatures are shown in: goggles, the Black Box and the recipe viewers. CELSIUS or FAHRENHEIT. Only the text changes; Display Link boards, the API and saved data stay in Celsius. |
 <!-- /generated:client-settings -->
 
 ## From older versions

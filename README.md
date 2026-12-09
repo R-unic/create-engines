@@ -202,7 +202,7 @@ section as the numbers that tune it, and every setting with its default and rang
 modpack can rebalance without code. Turning a feature off never removes blocks; they stop doing that job. A file from an
 earlier version keeps all its values: they move to the new sections the first time it loads, and a 1.x file is read once and
 carried over. The log says what happened. The client config (`create_engines-v2-client.toml`: `[effects]` `particles`,
-`density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and `boost`) thins out engine sound and particles
+`density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and `boost`, `[units]` `temperature`) thins out engine sound and particles
 on a big engine. `photosensitive` takes out everything that flashes or flickers (firing flashes, flame and sparks, the glowing
 gas inside the cylinders).
 Fuel properties are a datapack data map (`data_maps/fluid/fuel.json`), so other mods' fluids can be made into fuels.

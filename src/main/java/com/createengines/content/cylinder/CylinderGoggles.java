@@ -82,8 +82,8 @@ final class CylinderGoggles {
 				.style(ChatFormatting.GRAY), tooltip, 1);
 			ChargeReadout.addFouling(tooltip, status.fouling(), sneaking);
 		} else if (!Float.isNaN(status.chargeTemp()) && !Float.isNaN(status.ignitionTemp()))
-			GoggleLines.add(CELang.translate("goggles.compression", Thermal.chargeDegrees(status.chargeTemp()),
-					Thermal.chargeDegrees(status.ignitionTemp()))
+			GoggleLines.add(CELang.translate("goggles.compression", com.createengines.config.Temperatures.format(Thermal.chargeDegrees(status.chargeTemp())),
+					com.createengines.config.Temperatures.format(Thermal.chargeDegrees(status.ignitionTemp())))
 				.style(status.chargeTemp() >= status.ignitionTemp() ? ChatFormatting.GRAY : ChatFormatting.GOLD), tooltip, 1);
 		if (!Float.isNaN(status.timingError()))
 			GoggleLines.add(CELang.translate("goggles.timing", CamshaftBlockEntity.timingText(status.timingError()))
