@@ -22,6 +22,11 @@ repositories {
         url = 'https://maven.terraformersmc.com/'
         content { includeGroup 'dev.emi' }
     }
+    maven { // The integrations' mods, by Modrinth version id
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
     maven { // JEI, for the recipe viewer plugin and its compatibility row
         url = 'https://maven.blamejared.com/'
         content {
@@ -66,6 +71,18 @@ legacyForge {
             systemProperty 'create_engines.smokeAudit', 'true'
             systemProperty 'create_engines.smokeAudit.requireViewer', 'emi'
         }
+        // The integration rows (Jade, Curios, CC: Tweaked, KubeJS), each the same audit with that mod loaded (-Pjade, -Pcurios,
+        // -Pcc, -Pkubejs) and IntegrationAudit told which mod the row is for
+        [[name: 'Jade', mod: 'jade'], [name: 'Curios', mod: 'curios'], [name: 'Cc', mod: 'computercraft'],
+         [name: 'Kubejs', mod: 'kubejs']].each { row ->
+            create('smokeAudit' + row.name) {
+                client()
+                gameDirectory = project.file('run/smoke-client-' + row.name.toLowerCase())
+                systemProperty 'forge.enabledGameTestNamespaces', mod_id
+                systemProperty 'create_engines.smokeAudit', 'true'
+                systemProperty 'create_engines.smokeAudit.requireIntegration', row.mod
+            }
+        }
         smokeAuditJei {
             client()
             gameDirectory = project.file('run/smoke-client-jei')
@@ -104,6 +121,24 @@ dependencies {
     modCompileOnly("dev.emi:emi-forge:${emi_version}:api") { transitive = false }
     if (project.hasProperty('emi'))
         modRuntimeOnly("dev.emi:emi-forge:${emi_version}") { transitive = false }
+    // The integrations (compat/): compiled against, each loaded only with its own flag for its row
+    modCompileOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:curios:${curios_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:cc-tweaked:${cc_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:kubejs:${kubejs_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:rhino:${rhino_version}") { transitive = false }
+    modCompileOnly("maven.modrinth:architectury-api:${architectury_version}") { transitive = false }
+    if (project.hasProperty('jade'))
+        modRuntimeOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
+    if (project.hasProperty('curios'))
+        modRuntimeOnly("maven.modrinth:curios:${curios_version}") { transitive = false }
+    if (project.hasProperty('cc'))
+        modRuntimeOnly("maven.modrinth:cc-tweaked:${cc_version}") { transitive = false }
+    if (project.hasProperty('kubejs')) {
+        modRuntimeOnly("maven.modrinth:kubejs:${kubejs_version}") { transitive = false }
+        modRuntimeOnly("maven.modrinth:rhino:${rhino_version}") { transitive = false }
+        modRuntimeOnly("maven.modrinth:architectury-api:${architectury_version}") { transitive = false }
+    }
     modImplementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
@@ -117,6 +152,7 @@ tasks.named('processResources') {
     inputs.properties(props)
     filesMatching('META-INF/mods.toml') { expand(props) }
     from('../src/main/resources/logo.png')
+    from('../src/main/resources/kubejs.plugins.txt') // KubeJS finds the mod's plugin by this file
     from('../src/main/resources/data/create_engines/data_maps') { into 'data/create_engines/data_maps' }
     // The balance presets /ce preset applies, read from the jar
     from('../src/main/resources/config_presets') { into 'config_presets' }
@@ -234,7 +270,9 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
 if (project.hasProperty('generated')) {
     // The plain audit and each compatibility row's (the same audit with one optional mod loaded)
     [[run: 'SmokeAudit', dir: 'run/smoke-client'], [run: 'SmokeAuditJei', dir: 'run/smoke-client-jei'],
-     [run: 'SmokeAuditEmi', dir: 'run/smoke-client-emi']].each { row ->
+     [run: 'SmokeAuditEmi', dir: 'run/smoke-client-emi'],
+     [run: 'SmokeAuditJade', dir: 'run/smoke-client-jade', flag: 'jade'], [run: 'SmokeAuditCurios', dir: 'run/smoke-client-curios', flag: 'curios'],
+     [run: 'SmokeAuditCc', dir: 'run/smoke-client-cc', flag: 'cc'], [run: 'SmokeAuditKubejs', dir: 'run/smoke-client-kubejs', flag: 'kubejs']].each { row ->
         def verify = 'verify' + row.run.replace('SmokeAudit', 'ClientSmoke')
         tasks.register(verify, JavaExec) {
             group = 'verification'
@@ -254,6 +292,8 @@ if (project.hasProperty('generated')) {
                 doFirst { throw new GradleException('the JEI row needs -Pjei, which loads JEI') }
             if (row.run == 'SmokeAuditEmi' && !project.hasProperty('emi'))
                 doFirst { throw new GradleException('the EMI row needs -Pemi, which loads EMI') }
+            if (row.flag && !project.hasProperty(row.flag))
+                doFirst { throw new GradleException("the ${row.run} row needs -P${row.flag}, which loads the mod") }
             doFirst {
                 new File(smokeClientDir, 'smoke').deleteDir()
                 new File(smokeClientDir, 'crash-reports').deleteDir()

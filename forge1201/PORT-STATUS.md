@@ -74,7 +74,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   JEI's plugin is carried, built against JEI 15.75.0.244 for 1.20.1 (`jei_version`), whose API has nearly all of JEI 19's
   page calls: only `ForgeTypes` for `NeoForgeTypes` and the refining page's recipe type (the shim `RecipeHolder`, under
   the same id) differ. The main build's `RecipeViewerAudit` replaces the stand-in. JEI 15.75 requires `mezz_config`
-  (0.7.1), which the row loads with it. `IntegrationAudit` is still the stand-in (KubeJS, CC: Tweaked, Jade, Curios).
+  (0.7.1), which the row loads with it. `IntegrationAudit` is the main build's (see the integration rows below).
 - Wave 6, the jar: `mods.toml` carries the main build's name, logo, authors and description; the version is
   `mod_version` in `gradle.properties` (`2.9.0-rc` for now, a test build: the release number is the author's, roadmap open
   question 4). The jar's manifest names both mixin configs (`MixinConfigs`), without which Forge 47 loads none of them
@@ -106,6 +106,18 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   (`GameTestStartMixin`) is for GameTests only (`NOT_IN_PLAY`). Not checked: how it looks (no screenshot is judged), a
   client joining the dedicated server, and any optional mod.
 
+## Wave 6, the integration rows (2026-12-09)
+
+- **Jade, Curios, CC: Tweaked and KubeJS are carried** and each row passes (`runSmokeAuditJade -Pjade`, `...Curios -Pcurios`, `...Cc -Pcc`,
+  `...Kubejs -Pkubejs`; mods by Modrinth version id in `gradle.properties`: Jade 11.13.3, Curios 5.14.1, CC: Tweaked 1.122.0, KubeJS
+  2001.6.5-build.26 with Rhino and Architectury). The main build's own `IntegrationAudit` now runs (the stand-in is gone);
+  `compat_rules.py` holds the rewrites: KubeJS 6's `EventJS`, a `KubeJSPlugin` class and `BindingsEvent`; CC asks a registered
+  peripheral provider (`overlay/.../ComputerCraftCompat`, registered from `CreateEngines` when CC is loaded, and the audit asks
+  `Peripherals.getPeripheral`); Curios' inventory is a `LazyOptional`. `kubejs.plugins.txt` ships. The Curios stub overlay is deleted.
+- The CC row failed twice on the audit's timing checks (server 410 and 491 ticks in 1000 client ticks during the churn; once also
+  the note gap), then passed with the code unchanged, and a run with the provider switched off passed those checks too. Cause not
+  found; the limits are untouched. If it comes back, look at the machine's load first.
+
 ## Wave 7 so far (2026-12-09)
 
 - 12 more GameTest classes carried (`KEEP`): **all 815 (before the Stress classes) required tests pass** (a run is about 15 minutes now).
@@ -122,8 +134,8 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 1. Wave 6's second half: the optional mods, one compat row at a time (PORTS.md lists them), replacing the two stand-in
    audits. Each row needs its compat package ported to that mod's 1.20.1 API (`compat/` and `client/compat/` are in
    `EXCLUDE_DIRS`; add each to `compat_rules.py`) and a run with that mod in the port's build (as `-Pjei` does). JEI is
-   done. Suggested order for the rest, cheapest API gap first: CC: Tweaked, Jade,
-   Curios, KubeJS (its 1.20.1 API differs most); `IntegrationAudit`'s stand-in goes when its four are carried. Then
+   done. Suggested order for the rest, cheapest API gap first: done (EMI, Jade, Curios,
+   CC: Tweaked, KubeJS). Then
    Diesel Generators, TFMG and Pollution of the Realms, which need only a run.
 2. Not yet run: the visual smoke test (`-Dcreate_engines.visualSmokeTest`; compiles, no run config on the port), pitest,
    the compat rows, `SmokeAuditGameTests` (its `ServerAudit` now compiles on the port, the class is not in `KEEP`).

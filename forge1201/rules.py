@@ -316,7 +316,10 @@ FILE_RULES = [
     ('com/createengines/content/WearRepairRecipes.java', r'import [\w.]*\.ItemApplicationRecipe;\n', ''),
     ('com/createengines/CreateEngines.java', r'modEventBus\.addListener\(CEBlockEntities::registerCapabilities\);',
      'net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(\n'
-     '\t\t\tnet.minecraft.world.level.block.entity.BlockEntity.class, com.createengines.registry.CECapabilities::attach);'),
+     '\t\t\tnet.minecraft.world.level.block.entity.BlockEntity.class, com.createengines.registry.CECapabilities::attach);\n'
+     '\t\tif (net.minecraftforge.fml.ModList.get().isLoaded("computercraft"))\n'
+     '\t\t\tmodEventBus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent setup) ->\n'
+     '\t\t\t\tsetup.enqueueWork(com.createengines.compat.computercraft.ComputerCraftCompat::register));'),
     ('com/createengines/registry/CEBlockEntities.java', r'(?s)\s*public static void registerCapabilities\(.*?\n\t\}', ''),
     ('com/createengines/registry/CEBlockEntities.java', r'import net\.minecraftforge\.capabilities\.RegisterCapabilitiesEvent;\n', ''),
     ('com/createengines/content/alternator/AlternatorBlockEntity.java', r'level\.getCapability\(',
@@ -414,9 +417,6 @@ FILE_RULES = [
     ('com/createengines/mixin/ModConfigSpecMixin.java', r'CommentedConfig;\)V', 'CommentedConfig;)I'),
     ('com/createengines/mixin/ModConfigSpecMixin.java', r'CallbackInfo ci\)',
      'org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> ci)'),
-    # optional-mod client code is left out with the rest of the compatibility
-    ('com/createengines/CreateEnginesClient.java',
-     r'[ \t]*if \(com\.createengines\.compat\.curios\.CuriosCompat\.installed\(\)\)\n\s*event\.enqueueWork\(com\.createengines\.client\.compat\.CuriosClient::register\);\n', ''),
 ] + audit_rules.FILE_RULES  # the client audit's and visual smoke test's own (wave 5), in a file of their own
 FILE_RULES += compat_rules.FILE_RULES  # the optional mods' compatibility (wave 6), likewise
 

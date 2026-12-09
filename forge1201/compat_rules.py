@@ -18,9 +18,16 @@ SHIM = 'com.createengines.forge.shim.'
 JEI = BASE + 'client/compat/jei/'
 
 EMI = BASE + 'client/compat/emi/'
+KUBE = BASE + 'compat/kubejs/'
+AUDIT = BASE + 'client/smoke/'
 
 KEEP = [BASE + 'client/compat/CompatStatus.java'] + [JEI + name + '.java' for name in
                                                      ['CEJeiPlugin', 'FuelCategory', 'PartCategory', 'RefiningCategory']] + \
+    [BASE + 'compat/jade/' + n + '.java' for n in ['CreateEnginesJadePlugin', 'EngineJadeProvider', 'EngineTooltip']] + \
+    [BASE + 'compat/curios/' + n + '.java' for n in ['CuriosBridge', 'CuriosCompat']] + [BASE + 'client/compat/CuriosClient.java'] + \
+    [BASE + 'compat/computercraft/' + n + '.java' for n in ['EnginePeripheral']] + \
+    [BASE + 'compat/kubejs/' + n + '.java' for n in ['CreateEnginesBinding', 'CreateEnginesEvents', 'CreateEnginesKubePlugin',
+                                                     'EngineMilestoneKubeEvent', 'EngineStateKubeEvent']] + \
     [EMI + name + '.java' for name in ['CEEmiPlugin', 'FuelEmiRecipe', 'PartEmiRecipe', 'RefiningEmiRecipe']]
 
 FILE_RULES = [
@@ -53,4 +60,27 @@ FILE_RULES = [
     (EMI + 'CEEmiPlugin.java', r'\.getAllRecipesFor\(CERecipes\.REFINING\.get\(\)\);',
      '.getAllRecipesFor(CERecipes.REFINING.get()).stream()\n'
      '\t\t\t.map(route -> new RecipeHolder<>(route.getId(), route))\n\t\t\t.toList();'),
+    # KubeJS 6 (1.20.1): an event is an EventJS, the plugin is a class, and the global is added to a bindings event
+    *[(KUBE + f, r'import dev\.latvian\.mods\.kubejs\.event\.KubeEvent;', 'import dev.latvian.mods.kubejs.event.EventJS;')
+      for f in ['EngineMilestoneKubeEvent.java', 'EngineStateKubeEvent.java']],
+    *[(KUBE + f, r'implements KubeEvent', 'extends EventJS') for f in ['EngineMilestoneKubeEvent.java', 'EngineStateKubeEvent.java']],
+    (KUBE + 'CreateEnginesKubePlugin.java', r'import dev\.latvian\.mods\.kubejs\.event\.EventGroupRegistry;\n', ''),
+    (KUBE + 'CreateEnginesKubePlugin.java', r'import dev\.latvian\.mods\.kubejs\.plugin\.KubeJSPlugin;',
+     'import dev.latvian.mods.kubejs.KubeJSPlugin;'),
+    (KUBE + 'CreateEnginesKubePlugin.java', r'import dev\.latvian\.mods\.kubejs\.script\.BindingRegistry;',
+     'import dev.latvian.mods.kubejs.script.BindingsEvent;'),
+    (KUBE + 'CreateEnginesKubePlugin.java', r'implements KubeJSPlugin', 'extends KubeJSPlugin'),
+    (KUBE + 'CreateEnginesKubePlugin.java',
+     r'public void registerEvents\(EventGroupRegistry registry\) \{\n\t\tregistry\.register\(CreateEnginesEvents\.GROUP\);',
+     'public void registerEvents() {\n\t\tCreateEnginesEvents.GROUP.register();'),
+    (KUBE + 'CreateEnginesKubePlugin.java', r'public void registerBindings\(BindingRegistry bindings\)',
+     'public void registerBindings(BindingsEvent bindings)'),
+    # the integration audit (carried as the main build's own): CC 1.20.1 is asked through its provider list, and Curios hands
+    # its inventory out in a LazyOptional
+    (AUDIT + 'IntegrationAudit.java',
+     r'level\.getCapability\(dan200\.computercraft\.api\.peripheral\.PeripheralCapability\.get\(\), engine, null\);',
+     'dan200.computercraft.impl.Peripherals.getPeripheral(level, engine, net.minecraft.core.Direction.UP,\n'
+     '\t\t\t\t\t\t(dan200.computercraft.shared.platform.InvalidateCallback) () -> {\n\t\t\t\t\t\t});'),
+    (AUDIT + 'IntegrationAudit.java', r'top\.theillusivec4\.curios\.api\.CuriosApi\.getCuriosInventory\(player\);',
+     'top.theillusivec4.curios.api.CuriosApi.getCuriosInventory(player)\n\t\t\t\t\t\t\t\t.resolve();'),
 ]
