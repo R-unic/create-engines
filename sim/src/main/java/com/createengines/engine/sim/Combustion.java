@@ -146,16 +146,35 @@ final class Combustion {
 		current.fuelInjected += delivered;
 		current.freshAirAtInjection = air;
 		current.compressionTemp = Math.max(current.compressionTemp, charge.temperature);
+		// Oil past a turbo's seal: nothing that meters the shot has a say in it, so it comes even when the shot is nothing
+		double oil = inputs.drawSealOil();
 		if (delivered <= 0) {
 			evaporativeCooling = 0;
-			return;
+			if (oil <= 0)
+				return;
+		} else {
+			if (air >= CylinderModel.MIN_FRESH_AIR)
+				current.equivalence = delivered * fuel.airPerMb() / air;
+			evaporativeCooling = fuel.chargeCooling() * Math.min(current.equivalence, MAX_COOLED_EQUIVALENCE);
+			fuelPending += delivered;
+			burningFuel = fuel;
 		}
-		if (air >= CylinderModel.MIN_FRESH_AIR)
-			current.equivalence = delivered * fuel.airPerMb() / air;
-		evaporativeCooling = fuel.chargeCooling() * Math.min(current.equivalence, MAX_COOLED_EQUIVALENCE);
-		fuelPending += delivered;
+		if (oil > 0)
+			addSealOil(usable(inputs.sealFuel()), oil, delivered, air);
 		timeSinceInjection = 0;
-		burningFuel = fuel;
+	}
+
+	/** Mixes {@code oil} mB into the charge: with a shot, as that much of its fuel as holds the same energy; alone, as itself. */
+	private void addSealOil(FuelSpec spec, double oil, double delivered, double air) {
+		double worth = oil;
+		if (delivered > 0)
+			worth = burningFuel.energyPerMb() > 0 ? oil * spec.energyPerMb() / burningFuel.energyPerMb() : 0;
+		else
+			burningFuel = spec;
+		current.oilBled += worth;
+		fuelPending += worth;
+		if (air >= CylinderModel.MIN_FRESH_AIR)
+			current.equivalence = (delivered + worth) * burningFuel.airPerMb() / air;
 	}
 
 	/**

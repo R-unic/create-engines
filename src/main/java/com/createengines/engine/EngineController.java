@@ -102,7 +102,7 @@ public final class EngineController {
 	final List<Turbocharger> turbos = new ArrayList<>();
 	/** Parallel to {@link EngineLayout#superchargers()}. */
 	final List<Supercharger> blowers = new ArrayList<>();
-	private final OilSupply oilSupply;
+	final OilSupply oilSupply;
 	/** How many moving parts need oil: crank blocks, plus every piston and rod turning with the crank. */
 	private final double oilParts;
 	/** The wear mode's reader and writer for this engine's cylinders (see {@link WearKeeper}); idle with the mode off. */
@@ -571,8 +571,8 @@ public final class EngineController {
 			: Math.max(0, primary.networkStress() - brakes.stress() - starters.ownStress(primary)) / Math.abs(crankSpeed) / torqueScale;
 		smoothedLoad += (load - smoothedLoad) * 0.1;
 		double maxOmega = EngineSimulation.rpmToOmega(engineLimit());
-		sim.tickCranked(load, maxOmega, floor, floorDirection);
 		oilDrawn = 0;
+		sim.tickCranked(load, maxOmega, floor, floorDirection);
 		sim.lubrication()
 			.update(sim.revolutionsLastTick(), EngineSimulation.TICK, oilParts, oilSupply);
 		oilRate += (oilDrawn / EngineSimulation.TICK * 60 - oilRate) * 0.05;

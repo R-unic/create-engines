@@ -374,6 +374,8 @@ public final class CELang {
 		raw("goggles.wear.turbo", "Turbocharger wear: %1$s%%");
 		raw("goggles.wear.turbo_failed", "Turbocharger failed: it makes no boost until it is replaced");
 		raw("goggles.wear.heavy_turbo", "Heavy wear: only a new turbocharger cures it, and one this worn can fail");
+		raw("goggles.wear.turbo_leak", "Turbo seal leaking: oil is being burned");
+		raw("goggles.wear.turbo_leak_stop", "Starve it of air: shut a Throttle to its lowest idle stop or break the intake");
 		raw("goggles.wear.rod.light", "Light connecting rod: less drag, revs up sooner, runs rougher");
 		raw("goggles.wear.rod.heavy", "Heavy connecting rod: runs smoother, revs up slower, drags more");
 		raw("tooltip.rod.light", "Less friction at speed and quicker to rev, but rougher. In wear mode: wears fast under load");

@@ -40,7 +40,8 @@ public final class WearService {
 
 	/** Whether a stack is as new: no wear on it, and not a block broken while failed. Anything that does not wear is. */
 	public static boolean isNew(ItemStack stack) {
-		return wearOf(stack) <= 0 && !Boolean.TRUE.equals(stack.get(CEComponents.FAILED.get()));
+		return wearOf(stack) <= 0 && !Boolean.TRUE.equals(stack.get(CEComponents.FAILED.get()))
+			&& !Boolean.TRUE.equals(stack.get(CEComponents.SEAL_LEAK.get()));
 	}
 
 	/** Puts wear on a part; none at all leaves the stack with no wear data, so it stacks with every other new part. Returns the stack. */

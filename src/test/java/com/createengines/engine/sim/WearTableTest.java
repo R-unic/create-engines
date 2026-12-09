@@ -137,6 +137,10 @@ class WearTableTest {
 		out.append("A turbocharger lasts " + f(TurboWear.LIFE / 3600, 0) + " hours at " + f(TurboWear.REFERENCE_BOOST, 1)
 			+ " bar of boost on warm, clean oil, loses up to " + f(TurboWear.MAX_BOOST_LOSS * 100, 0)
 			+ "% of its boost, and past half worn can fail,\nafter which it makes none until it is replaced.\n\n");
+		out.append("On an engine with no spark plug it can instead lose an oil seal, " + f(TurboWear.LEAK_ODDS, 1) + " times as likely as failing. Each injection then also\n"
+			+ "takes up to " + f(TurboWear.LEAK_FLOW * TurboWear.LEAK_CEILING * 100, 0) + "% of the largest shot in the engine's own oil (" + f(TurboWear.LEAK_FLOW * 100, 0)
+			+ "% on a spent turbo at up to " + f(TurboWear.REFERENCE_BOOST, 1) + " bar), which nothing meters:\n"
+			+ "the engine runs away until it is starved of air or oil. Only a new turbocharger cures it.\n\n");
 
 		out.append("## Knock\n\n");
 		out.append("A spark engine whose boost lights the charge early wears its pistons on top of the ordinary wear above, from " + f(Knock.FROM * 100, 0)

@@ -3126,7 +3126,7 @@ lowest priority.
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
 | 2 | Split crank pins | Small if the planner already does it, otherwise medium | Maybe |
-| 2 | Turbo damage runaway (wear mode, diesels) | Medium | Yes: `TurboWear`, `Wear` |
+| 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
 | 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
 | 3 | Two-strokes | No design, on purpose | |
@@ -3493,6 +3493,11 @@ angle so the engine fires evenly. The request is the Ford Essex and Taunus V4s.
   for a throw at a new angle.
 
 #### Diesel runaway when the turbo is damaged (CoalDusty, 2026-12-07; wear mode only)
+
+**Done (2026-12-09; the author's go-ahead: "work on diesel runaways").** Built as below with these settled: replacing the turbo is the
+only repair; no separate fuel cut-off; a Throttle's idle stop cannot close fully (5% at least), so on a leaking engine that lowest
+stop with no signal counts as shut. The flow is not proportional to boost below half a bar: it holds there, or an idling engine
+with its fuel shut could not run away. Figures are in [WEAR.md](WEAR.md). Not looked at or listened to in a client.
 
 The post gives only the title. On a real diesel a failing turbo seal lets oil into the intake, the engine burns it as extra fuel
 and the governor cannot stop it, since it does not control that fuel. This is a failure mode, so it exists in wear mode only; with

@@ -70,10 +70,11 @@ final class Soiling {
 	 * @param burningFuel the fuel the cycle burned, null if it burned none
 	 */
 	void endCycle(CycleStats current, boolean sparkPlug, @Nullable FuelSpec burningFuel) {
-		if (current.result.fired() && current.fuelInjected > 0) {
+		double fuel = current.fuelInjected + current.oilBled;
+		if (current.result.fired() && fuel > 0) {
 			double unburnedShare = current.unburnedFraction();
 			if (unburnedShare > Mixture.RICH_UNBURNED)
-				sootPending = Math.min(SOOT_CAP, sootPending + SootCollector.sootFrom(current.fuelInjected,
+				sootPending = Math.min(SOOT_CAP, sootPending + SootCollector.sootFrom(fuel,
 					unburnedShare, burningFuel == null ? 1 : burningFuel.sootFactor()));
 		}
 

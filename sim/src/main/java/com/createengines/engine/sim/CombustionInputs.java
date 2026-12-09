@@ -28,6 +28,12 @@ interface CombustionInputs {
 
 	InjectorAssist assist();
 
+	/** Draws the oil a leaking turbo seal passes into this injection and returns it, mB; 0 with no leak. */
+	double drawSealOil();
+
+	/** What that oil burns as. */
+	FuelSpec sealFuel();
+
 	// Lighting the charge
 	IgnitionSource ignition();
 

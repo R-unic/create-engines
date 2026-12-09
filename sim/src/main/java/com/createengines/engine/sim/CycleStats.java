@@ -6,6 +6,8 @@ public final class CycleStats {
 	public double work;
 	public double fuelInjected;
 	public double fuelBurned;
+	/** Oil a leaking turbo seal added to the charge, in the mB of the burning fuel that holds the same energy; not drawn from any fuel tank. */
+	public double oilBled;
 	/** Charge temperature from injection until ignition: what compression achieved, compared with autoignition. */
 	public double compressionTemp;
 	public double peakPressure;
@@ -40,7 +42,8 @@ public final class CycleStats {
 	public CycleResult result = CycleResult.NONE;
 
 	public double unburnedFraction() {
-		return fuelInjected <= 0 ? 0 : Math.max(0, 1 - fuelBurned / fuelInjected);
+		double fuel = fuelInjected + oilBled;
+		return fuel <= 0 ? 0 : Math.max(0, 1 - fuelBurned / fuel);
 	}
 
 	public boolean rich() {
@@ -56,6 +59,7 @@ public final class CycleStats {
 		work = other.work;
 		fuelInjected = other.fuelInjected;
 		fuelBurned = other.fuelBurned;
+		oilBled = other.oilBled;
 		compressionTemp = other.compressionTemp;
 		peakPressure = other.peakPressure;
 		freshAirAtInjection = other.freshAirAtInjection;
@@ -79,6 +83,7 @@ public final class CycleStats {
 		work = 0;
 		fuelInjected = 0;
 		fuelBurned = 0;
+		oilBled = 0;
 		compressionTemp = 0;
 		peakPressure = 0;
 		freshAirAtInjection = 0;

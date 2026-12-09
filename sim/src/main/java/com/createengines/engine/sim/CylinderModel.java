@@ -311,6 +311,15 @@ public final class CylinderModel implements Breather {
 		return true;
 	}
 
+	/**
+	 * The wear mode's leaking turbo seal (see {@link TurboWear#leakShare}): oil passed into each injection as a share of the largest
+	 * shot, 0 for none, with where it is drawn from and what it burns as. The engine sets the share each tick; a copy for the
+	 * dynamometer has none, so a leak is never part of a rating.
+	 */
+	public double sealLeak;
+	public OilSupply sealOil = OilSupply.NONE;
+	public FuelSpec sealFuel;
+
 	/** A fresh cylinder built the same way on {@code camshaft}, to test apart from the engine. */
 	public CylinderModel copyOnto(@Nullable Camshaft camshaft) {
 		CylinderModel copy =
@@ -474,7 +483,7 @@ public final class CylinderModel implements Breather {
 
 	@Override
 	public double unburnedFraction() {
-		return last.fuelInjected <= 0 ? -1 : last.unburnedFraction();
+		return last.fuelInjected + last.oilBled <= 0 ? -1 : last.unburnedFraction();
 	}
 
 	@Override
@@ -630,7 +639,7 @@ public final class CylinderModel implements Breather {
 	}
 
 	private void finishCycle() {
-		if (current.fuelInjected <= 0)
+		if (current.fuelInjected <= 0 && current.oilBled <= 0)
 			// A MAF sensor that cut the shot to nothing did so because there was nothing to burn it with
 			current.result = current.mafCut > 0 && current.freshAirAtInjection < MIN_FRESH_AIR ? CycleResult.NO_AIR
 				: CycleResult.NO_FUEL;

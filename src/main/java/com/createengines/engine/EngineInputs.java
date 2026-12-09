@@ -130,6 +130,7 @@ final class EngineInputs {
 				turbo.offThrottle = !engine.sim.isStopped() && offThrottle(turbo);
 			}
 		}
+		SealLeaks.apply(level, engine);
 	}
 
 	/**

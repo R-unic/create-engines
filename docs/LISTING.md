@@ -282,6 +282,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.2
 
+- **Added, diesel runaway (wear mode only; with it off nothing changes):** a turbocharger worn past half on a diesel, or any engine
+  without a spark plug, can lose an oil seal instead of failing outright (half as likely as a failure, on the same wear and boost).
+  The engine then burns its own oil, from the sump first, as fuel that no governor, redstone rack or sensor meters, and runs away
+  past its governor, trailing thick blue-black smoke with a higher whine. Stop it by starving it of air (a Throttle at its lowest
+  idle stop with no signal, or a broken or blocked intake); it also stops when the oil runs out. Only a new turbocharger cures it;
+  a broken-off turbo's item keeps the leak. Spark engines and rotors are never affected. The goggles on the turbo say so, and the
+  wear Ponder page covers it. New: item component `seal_leak`, saved key `WearSealLeak` on turbochargers.
 - **Added, used oil into the Flare Stack (existing builds are not affected):** a Flare Stack now takes used oil by pipe on its sides and
   foot (not its top; nothing else goes in and nothing can be drawn out), holds up to 1000 mB and burns it off at 50 mB a second, lit
   whether or not it stands on a column. The oil is simply gone, no engine oil comes back. While it burns the flame is bigger and the

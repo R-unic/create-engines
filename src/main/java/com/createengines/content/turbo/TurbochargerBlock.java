@@ -46,6 +46,21 @@ public class TurbochargerBlock extends DirectionalBlock implements InlineDuct, I
 		return com.createengines.content.NewPartRequirement.block(state);
 	}
 
+	/**
+	 * A leaking seal goes with the item. Added here rather than in the loot table, which is shipped data: the table stays as it was.
+	 */
+	@Override
+	protected java.util.List<net.minecraft.world.item.ItemStack> getDrops(BlockState state,
+		net.minecraft.world.level.storage.loot.LootParams.Builder params) {
+		java.util.List<net.minecraft.world.item.ItemStack> drops = super.getDrops(state, params);
+		if (params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY)
+			instanceof TurbochargerBlockEntity turbo && turbo.sealLeaking())
+			for (net.minecraft.world.item.ItemStack drop : drops)
+				if (drop.is(asItem()))
+					drop.set(com.createengines.registry.CEComponents.SEAL_LEAK.get(), true);
+		return drops;
+	}
+
 	public static final DirectionProperty FACING = DirectionalBlock.FACING;
 
 	public TurbochargerBlock(Properties properties) {
