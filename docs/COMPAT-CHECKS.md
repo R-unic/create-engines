@@ -202,7 +202,7 @@ No known gap.
 
 ## Pollution of the Realms
 
-1 known gap.
+No known gap.
 
 | | Check | Why not |
 |---|---|---|
@@ -214,7 +214,7 @@ No known gap.
 | ✅ | A Soot Trap cuts the carbon of a rich engine |  |
 | ✅ | A blocked or flooded outlet releases nothing |  |
 | ✅ | An air intake reads the pollution beside it |  |
-| ❌ | A burning Flare Stack puts pollution into the air | the Flare Stack is scenery, and nothing releases gas from it (no automated test) |
+| ✅ | A burning Flare Stack puts pollution into the air |  |
 
 ## Create Aeronautics, with Sable
 

@@ -282,6 +282,13 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.2
 
+- **Added, used oil into the Flare Stack (existing builds are not affected):** a Flare Stack now takes used oil by pipe on its sides and
+  foot (not its top; nothing else goes in and nothing can be drawn out), holds up to 1000 mB and burns it off at 50 mB a second, lit
+  whether or not it stands on a column. The oil is simply gone, no engine oil comes back. While it burns the flame is bigger and the
+  smoke thick and black. With Pollution of the Realms installed, burning used oil puts carbon and sulfur into the air above the stack
+  (two times an engine's figures for the same oil, under the same area cap and the same off switch as an engine's outlet); under
+  water, or with fluid on top, it releases none. A stack on a Condenser still burns the column's gas as before. New: block entity
+  `flare_stack`, saved key `OilFlame` (and the tank's own) on it.
 - **Added, config for the transmission's gear ratios (existing builds are not affected):** `transmission.firstGearRatio` (12 by default)
   sets the ratio of first gear, with the thirteen forward gears spaced evenly down to the direct thirteenth, and `transmission.reverseRatio`
   (3 by default) sets reverse. The defaults are the ratios as they were, so nothing moves until you change them.

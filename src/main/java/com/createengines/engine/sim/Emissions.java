@@ -23,6 +23,12 @@ public final class Emissions {
 	/** How many times as much carbon a mB of unburned, soot-forming fuel makes as a mB burned. */
 	public static final double SOOT_CARBON = 4;
 
+	/**
+	 * How many times an engine's figures a Flare Stack puts out for each mB of used oil it burns: an open flame burns less
+	 * cleanly than a cylinder. A recommended figure, the author's to change.
+	 */
+	public static final double FLARE_DIRT = 2;
+
 	/** The most that is held back, in steps, so an engine with nowhere to put its gas never stores up a flood. */
 	public static final double MAX_HELD = 64;
 
