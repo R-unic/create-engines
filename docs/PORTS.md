@@ -76,6 +76,7 @@ never written as "works".
 | Pollution of the Realms, Create: Diesel Generators, Create: The Factory Must Grow | **Run if a build for the port's version exists.** Listed as "not run" otherwise |
 | JEI, EMI, KubeJS, CC: Tweaked, Jade, Curios | **Run if a build for the port's version exists.** A red row is listed with its cause |
 | Sodium, Iris, Sound Physics, AmbientSounds | Same. A red row is listed, not hidden |
+| NeoForge 1.20.1 (47.x) | **Run on the port's jar.** The same jar, no separate port: `jarServer jarClient -Pgenerated -Pneoforge` |
 
 A port that fails a "Must pass" row is a test build, not a release.
 
@@ -103,7 +104,9 @@ mod is not run yet. The port's progress is in `forge1201/PORT-STATUS.md`.
 - To run it, from `forge1201/`: `../gradlew --project-dir . test runGameTestServer` builds the spike alone; add
   `-Pgenerated` for the whole mod and the load test in `forge1201/porttest/`. `errors.py` summarises a compile log.
 - The jar a player installs is checked in a real Forge 1.20.1 install, server and client: `jarServer jarClient
-  -Pgenerated` from `forge1201/` (how to make the installs is in `forge1201/PORT-STATUS.md`).
+  -Pgenerated` from `forge1201/` (how to make the installs is in `forge1201/PORT-STATUS.md`). Add `-Pneoforge` for the
+  NeoForge 1.20.1 row: the same jar on a NeoForge 47.1.106 install. Green 2026-12-09 (server 14 pass, client 11 of 12 mixins,
+  the twelfth being the expected `GameTestStartMixin`); the GameTests, client audit and optional-mod rows are not run on it.
 
 Guards that pin behaviour (`compat/behaviour.txt`, `compat/trajectories.txt`, the manifest, the world fixtures) stay
 single and shared. A port may add entries for itself and never edits an existing one.

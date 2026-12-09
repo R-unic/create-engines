@@ -137,11 +137,9 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - Installs: `../../ce-server-test/neoforge1201-server` and `neoforge1201-client` (NeoForge's installer, `--installServer` and
   `--installClient`; the EULA accepted by the author on 2026-12-09). The `java` on PATH here is a 32-bit Java 8 that cannot start
   it; use Java 17 (Gradle's copy in `~/.gradle/jdks`).
-- How to run it: `jarServer` has the loader fixed to Forge in `build.gradle`, so run `com.createengines.smoke.JarServer` directly
-  with `--loader net/neoforged/forge --create 6.0.8-291` (classpath `build/classes/java/main`, `build/resources/main`,
-  `../sim/build/classes/java/main`), then `python jar_client.py ... --loader-version 1.20.1-forge-47.1.106`.
+- A regular row: `../gradlew --project-dir . jarServer jarClient -Pgenerated -Pneoforge` (`neoforge_1201_version` in
+  `gradle.properties`; reports in `run/jar-server-neo` and `run/jar-client-neo`). Passed through Gradle, 3m49s.
 - Not run on NeoForge: the GameTests, the client audit and the compat rows (the jar check is a boot, engine and mixin check).
-  A `jarServer`/`jarClient` property for the loader is not added yet.
 
 ## Next
 
