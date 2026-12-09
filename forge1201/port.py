@@ -67,7 +67,14 @@ KEEP += [BASE + 'gametest/' + name + '.java' for name in
           'AddonExampleGameTests', 'AnimationDiagnosticGameTests', 'BalanceGameTests', 'FlickerBudgetGameTests',
           'HeadphonesGameTests', 'MonkeyGameTests', 'PaintMigrationGameTests', 'RecorderGameTests',
           'RefiningDisplayGameTests', 'SoundSyncGameTests',
-          'TransmissionGameTests', 'PackToolsGameTests']]
+          'TransmissionGameTests', 'PackToolsGameTests', 'StressGameTests', 'StressWorldGameTests']]
+# Debugging aid: CE_PORT_ONLY=StressGameTests,StressWorldGameTests carries only those test classes (and the helpers, which
+# are the classes not named ...GameTests), so one class runs alone
+_only = [n for n in os.environ.get('CE_PORT_ONLY', '').split(',') if n]
+if _only:
+    KEEP = [k for k in KEEP if not (k.startswith(BASE + 'gametest/') and k.endswith('GameTests.java'))
+            or os.path.basename(k)[:-5] in _only]
+    KEEP += [BASE + 'gametest/' + n + '.java' for n in _only if BASE + 'gametest/' + n + '.java' not in KEEP]
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
                 # Optional-mod compatibility (each needs its own 1.20.1 API) and the GameTests not carried yet

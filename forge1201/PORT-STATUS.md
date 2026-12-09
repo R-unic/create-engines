@@ -103,13 +103,14 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 ## Wave 7 so far (2026-12-09)
 
-- 12 more GameTest classes carried (`KEEP`): **all 815 required tests pass** (a run is about 15 minutes now).
+- 12 more GameTest classes carried (`KEEP`): **all 815 (before the Stress classes) required tests pass** (a run is about 15 minutes now).
 - `shim/StrictFields` (applied to `CEDataMaps` by a `rules.FILE_RULES` entry): 1.20.1's `optionalFieldOf` reads a bad value as
   absent and takes the default, so `PartStatsProperties` accepted `inertia: 0`; 1.21 refuses the entry.
-- **Left out, open: `StressGameTests` and `StressWorldGameTests`.** With them in, the test server stopped logging for 16+
-  minutes in `defaultBatch:3`, right after "Stress test walked ... block states" (so inside `StressGameTests` after
-  `everyBlockStateAnswersTheWholeBlockApi`, or the next test). Not yet found which test hangs; find it (run them alone) before
-  adding them back to `KEEP`. It may be a 1.20.1 difference the hostile inputs hit, so it needs looking at, not a longer timeout.
+- `StressGameTests` and `StressWorldGameTests` carried: **all 831 required tests pass** (11m44s). The earlier "hang" was not one: the
+  block-state walk makes blocks drop themselves (~72,000 items, never ticked there), and on 1.20.1 each later `ItemEntity` tick
+  checked collisions against all of them, so the server fell 17,000 ticks behind. A `rules.FILE_RULES` entry sweeps the drops
+  after each state. `CE_PORT_ONLY=ClassA,ClassB` (env var) carries only those test classes so one runs alone; delete
+  `build/ported` first, Gradle does not see the variable.
 
 ## Next
 

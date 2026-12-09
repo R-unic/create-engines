@@ -201,6 +201,13 @@ FILE_RULES = [
      r'new net\.minecraft\.world\.level\.chunk\.storage\.RegionStorageInfo\("test", level\.dimension\(\), "chunk"\), pos, tag',
      'pos, tag'),
     ('com/createengines/gametest/StressGameTests.java', r'\.handleNeighborChanged\(', '.neighborChanged('),
+    # The block-state walk makes blocks break themselves and drop (~72,000 items over 39,000 states). They are never
+    # ticked in the walk, so on 1.20.1 they pile up and every later tick of ItemEntity checks collisions against all of
+    # them (the server fell 17,000 ticks behind): the walk sweeps up what it dropped.
+    ('com/createengines/gametest/StressGameTests.java',
+     r'(?<=\n)(\t+)level\.setBlock\(pos, Blocks\.AIR\.defaultBlockState\(\), Block\.UPDATE_ALL\);\n(?=\t+\}\n\t+\}\n\t+CreateEngines\.LOGGER\.info\("Stress test walked)',
+     'level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);\n'
+     'level.getEntities(net.minecraft.world.entity.EntityType.ITEM, e -> true).forEach(net.minecraft.world.entity.Entity::discard);\n'),
     # 1.20.1's optionalFieldOf swallows an out-of-range value and takes the default; 1.21 refuses the entry
     ('com/createengines/registry/CEDataMaps.java', r'scale\(\)\.optionalFieldOf\(',
      'com.createengines.forge.shim.StrictFields.optionalFieldOf(scale(), '),
