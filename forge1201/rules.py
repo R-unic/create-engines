@@ -192,6 +192,15 @@ OPTIONAL_UNTIL = [
 
 # (file, pattern, replacement) for the few places that are one of a kind
 FILE_RULES = [
+    # wave 7: the GameTests that read recipes, chunks and fluids
+    ('com/createengines/gametest/RefiningDisplayGameTests.java',
+     r'helper\.getLevel\(\)\.getRecipeManager\(\)\.getAllRecipesFor\(CERecipes\.REFINING\.get\(\)\)',
+     'RefiningRecipe.all(helper.getLevel())'),
+    ('com/createengines/gametest/RefiningDisplayGameTests.java', r'feed\.getHoverName\(\)', 'feed.getDisplayName()'),
+    ('com/createengines/gametest/PaintMigrationGameTests.java',
+     r'new net\.minecraft\.world\.level\.chunk\.storage\.RegionStorageInfo\("test", level\.dimension\(\), "chunk"\), pos, tag',
+     'pos, tag'),
+    ('com/createengines/gametest/StressGameTests.java', r'\.handleNeighborChanged\(', '.neighborChanged('),
     # Forge 1.20.1 builds a creative tab's contents through ForgeHooksClient, so only a client can: this test is not a
     # GameTest on the dedicated test server, and the client audit runs the same checks (porttest/.../CreativeTabOnce)
     ('com/createengines/gametest/EngineGameTests.java',

@@ -62,7 +62,12 @@ KEEP += [BASE + 'gametest/' + name + '.java' for name in
           # Wave 3: recipes, advancements, commands and the packets' codecs
           'CrossoverGameTests', 'FuelRecipeGameTests', 'GasketRecipeGameTests',
           'MethanolSynthesisGameTests', 'PackCommandGameTests', 'RefiningRecipeGameTests', 'RefiningColumnGameTests',
-          'WearNoFreeRepairGameTests', 'WearRepairGameTests']]
+          'WearNoFreeRepairGameTests', 'WearRepairGameTests',
+          # Wave 7: the rest that name no optional mod, Sable or the flywheel parts
+          'AddonExampleGameTests', 'AnimationDiagnosticGameTests', 'BalanceGameTests', 'FlickerBudgetGameTests',
+          'HeadphonesGameTests', 'MonkeyGameTests', 'PaintMigrationGameTests', 'RecorderGameTests',
+          'RefiningDisplayGameTests', 'SoundSyncGameTests',
+          'TransmissionGameTests', 'PackToolsGameTests']]
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
                 # Optional-mod compatibility (each needs its own 1.20.1 API) and the GameTests not carried yet
