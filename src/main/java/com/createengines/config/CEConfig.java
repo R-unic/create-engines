@@ -131,7 +131,7 @@ public final class CEConfig {
 				"Above 1, Create's maxRotationSpeed needs raising to match (512 for 2 from the default 256): the scale only goes",
 				"as far as that limit divided by 256, and at 256 it does nothing. Machines on the shaft turn faster and so ask",
 				"for more SU, as behind any gearing. The engine's own alternators and superchargers are geared with it instead.")
-			.defineInRange("rpmScale", 1.0, 0.25, 8.0));
+			.defineInRange("rpmScale", 1.0, 0.25, 12.0));
 		ROTARY_ENGINES = value("power.rotaryEngines", builder.comment("Rotor housings run. Off, they sit inert and say so in the goggles.")
 			.define("rotaryEngines", true));
 		ROTARY_POWER = value("power.rotaryPower", builder.comment(
