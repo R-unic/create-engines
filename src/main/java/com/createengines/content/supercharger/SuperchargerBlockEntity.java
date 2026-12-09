@@ -231,7 +231,7 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 		drag = com.createengines.content.SavedNumbers.read(tag, "Drag", 0);
 		// No key, or a damaged one, reads as ungeared
 		double saved = tag.getDouble("Gearing");
-		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 8) : 1;
+		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 12) : 1;
 		primaryPos = NbtUtils.readBlockPos(tag, "Primary")
 			.orElse(null);
 	}

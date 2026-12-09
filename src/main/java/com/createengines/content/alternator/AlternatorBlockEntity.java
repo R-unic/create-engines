@@ -452,7 +452,7 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		supplying = tag.getBoolean("Supplying");
 		// No key, or a damaged one, reads as ungeared
 		double saved = tag.getDouble("Gearing");
-		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 8) : 1;
+		gearing = saved > 0 && Double.isFinite(saved) ? Math.clamp(saved, 0.25, 12) : 1;
 		batteriesFound = tag.getInt("Batteries");
 		if (clientPacket) {
 			chargeRate = finite(tag.getFloat("ChargeRate"));

@@ -282,6 +282,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.2
 
+- **Changed, `power.rpmScale` goes up to 12 (existing builds are not affected):** the top of the range was 8. Values from 0.25 to 8
+  behave as before, and the alternator and supercharger gearing saved in a world now keeps scales up to 12 too. Create's
+  `maxRotationSpeed` still has to be raised to match (3072 for 12 from the default 256).
 - **Changed, throttle response (existing builds are affected):** for 3 seconds after a throttle, fuel rack or governor signal
   changes, an engine now sends its shaft a new speed every quarter second instead of every half second, on a network of up to
   100 blocks. On the one-cylinder test engine the shaft started to climb 13 ticks after a fuel rack or Throttle Body change,
