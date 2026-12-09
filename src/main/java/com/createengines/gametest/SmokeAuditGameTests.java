@@ -479,6 +479,8 @@ public class SmokeAuditGameTests {
 			new ConfigKnob("throttleWideMin", com.createengines.config.CEConfig.THROTTLE_WIDE_MIN, 5, 100, false),
 			new ConfigKnob("throttleWideMax", com.createengines.config.CEConfig.THROTTLE_WIDE_MAX, 100, 150, false),
 			new ConfigKnob("alternatorEnergy", com.createengines.config.CEConfig.ALTERNATOR_ENERGY, 0, 100, false),
+			new ConfigKnob("firstGearRatio", com.createengines.config.CEConfig.FIRST_GEAR_RATIO, 1.5, 40, false),
+			new ConfigKnob("reverseRatio", com.createengines.config.CEConfig.REVERSE_RATIO, 0.5, 40, false),
 			new ConfigKnob("rpmScale", com.createengines.config.CEConfig.RPM_SCALE, 0.25, 12, false),
 			new ConfigKnob("wearRate", com.createengines.config.CEConfig.WEAR_RATE, 0, 10, false),
 			new ConfigKnob("pollutionRate", com.createengines.config.CEConfig.POLLUTION_RATE, 0, 10, false),

@@ -3119,7 +3119,7 @@ lowest priority.
 | Tier | Item | Size | Touches `engine/sim`? |
 | --- | --- | --- | --- |
 | 1 | Dry-engine capacity: close the last case (**done 2026-12-07**, tests only) | Small | No (tests; a fix only if a test finds one) |
-| 1 | Temperature unit toggle (Fahrenheit) | Small | No |
+| 1 | Temperature unit toggle (Fahrenheit) (**done 2026-12-09**, client lines; the Display Link stays Celsius) | Small | No |
 | 1 | Subtitles for every sound | Small | No |
 | 1 | Used oil into the Flare Stack | Small | No |
 | 1 | Balanced crank throw block | Medium | Yes: `CrankType`, so pitest |
@@ -3163,6 +3163,9 @@ turns it; the line is still carried once the drive lets go). What nothing tests 
   engine tests run in `CrankLineGameTests`' coupling-off batch.
 
 #### Temperature unit toggle
+
+**Done 2026-12-09 for the client lines** (`units.temperature`, `Temperatures`, the lang lines take one finished string). Not done: the Display Link
+unit choice (the board stays Celsius) and the guard test against a bare `°C` after a `%s`.
 
 Open since 2.4 ("Running Hot"): temperatures are shown in degrees Celsius everywhere; a player who thinks in Fahrenheit has no way
 to change it.

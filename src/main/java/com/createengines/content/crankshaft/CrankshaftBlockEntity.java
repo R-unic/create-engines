@@ -514,7 +514,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 					.style(ChatFormatting.GRAY), tooltip, 2);
 			addTemperature(tooltip, engine, isPlayerSneaking);
 			if (engine.intakeCelsius() != EngineSummary.NO_AIR_READING)
-				GoggleLines.add(CELang.translate("goggles.intake_temperature", Math.round(engine.intakeCelsius()))
+				GoggleLines.add(CELang.translate("goggles.intake_temperature", com.createengines.config.Temperatures.format(Math.round(engine.intakeCelsius())))
 					.style(ChatFormatting.GRAY), tooltip, 1);
 			int dirty = Math.round(engine.intakeDirt() * 100);
 			if (dirty >= 1) {
@@ -635,7 +635,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	private static void addTemperature(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {
 		float temperature = engine.temperature();
 		if (engine.cooling()) {
-			GoggleLines.add(CELang.translate("goggles.temperature.cooling", Thermal.degrees(temperature))
+			GoggleLines.add(CELang.translate("goggles.temperature.cooling", com.createengines.config.Temperatures.format(Thermal.degrees(temperature)))
 				.style(ChatFormatting.AQUA), tooltip, 1);
 			if (isPlayerSneaking)
 				GoggleLines.add(CELang.translate("goggles.temperature.cooling.hint")
@@ -652,7 +652,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			// A critical block's line flashes, a second red and a second dark red
 			case CRITICAL -> System.currentTimeMillis() / 500 % 2 == 0 ? ChatFormatting.RED : ChatFormatting.DARK_RED;
 		};
-		GoggleLines.add(CELang.translate(band.langKey(), Thermal.degrees(temperature))
+		GoggleLines.add(CELang.translate(band.langKey(), com.createengines.config.Temperatures.format(Thermal.degrees(temperature)))
 			.style(colour), tooltip, 1);
 		if (engine.coolantRate() > 0)
 			GoggleLines.add(CELang.translate("goggles.coolant_use", format(engine.coolantRate()))
