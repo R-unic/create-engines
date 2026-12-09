@@ -119,6 +119,7 @@ def mixin_names(jar):
 
 
 def main():
+    global FORGE
     p = argparse.ArgumentParser()
     p.add_argument('--install', required=True)
     p.add_argument('--jar', required=True)
@@ -127,7 +128,10 @@ def main():
     p.add_argument('--work', required=True)
     p.add_argument('--java', default='java')
     p.add_argument('--seconds', type=int, default=60)
+    # The loader's folder under versions/: NeoForge 47 installs as 1.20.1-forge-47.1.106
+    p.add_argument('--loader-version', default=FORGE)
     a = p.parse_args()
+    FORGE = a.loader_version
 
     install = os.path.abspath(a.install)
     library_dir = os.path.join(install, 'libraries')

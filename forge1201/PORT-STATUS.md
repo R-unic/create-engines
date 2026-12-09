@@ -129,6 +129,20 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   after each state. `CE_PORT_ONLY=ClassA,ClassB` (env var) carries only those test classes so one runs alone; delete
   `build/ported` first, Gradle does not see the variable.
 
+## NeoForge 1.20.1 (47.1.106), 2026-12-09
+
+- The unchanged `2.9.0-rc` jar runs on NeoForge 47.1.106 (it keeps Forge's `net.minecraftforge` packages and `mods.toml`). Both
+  halves of the jar check passed: `JarServer` (14 pass, 1 warn: Forge's first-run "config corrected" line, 0 fail) and
+  `jar_client.py` (reached the world, 11 of 12 mixins applied, the twelfth is the expected `GameTestStartMixin`).
+- Installs: `../../ce-server-test/neoforge1201-server` and `neoforge1201-client` (NeoForge's installer, `--installServer` and
+  `--installClient`; the EULA accepted by the author on 2026-12-09). The `java` on PATH here is a 32-bit Java 8 that cannot start
+  it; use Java 17 (Gradle's copy in `~/.gradle/jdks`).
+- How to run it: `jarServer` has the loader fixed to Forge in `build.gradle`, so run `com.createengines.smoke.JarServer` directly
+  with `--loader net/neoforged/forge --create 6.0.8-291` (classpath `build/classes/java/main`, `build/resources/main`,
+  `../sim/build/classes/java/main`), then `python jar_client.py ... --loader-version 1.20.1-forge-47.1.106`.
+- Not run on NeoForge: the GameTests, the client audit and the compat rows (the jar check is a boot, engine and mixin check).
+  A `jarServer`/`jarClient` property for the loader is not added yet.
+
 ## Next
 
 1. Wave 6's second half: the optional mods, one compat row at a time (PORTS.md lists them), replacing the two stand-in
