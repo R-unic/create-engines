@@ -38,8 +38,14 @@ repositories {
 
 evaluationDependsOn(':sim')
 
+// -Pneoforge runs the dev environment (GameTests, client audit, compat rows) on NeoForge 47.1.x instead of Forge; each has
+// run folders of its own (suffix -neo), so the Forge reports stay.
+def devSuffix = project.hasProperty('neoforge') ? '-neo' : ''
 legacyForge {
-    version = "${minecraft_version}-${forge_version}"
+    if (project.hasProperty('neoforge'))
+        enable { neoForgeVersion = "${minecraft_version}-${neoforge_1201_version}" }
+    else
+        version = "${minecraft_version}-${forge_version}"
     runs {
         client {
             client()
@@ -50,14 +56,14 @@ legacyForge {
         gameTestServer {
             type = 'gameTestServer'
             // A folder of its own: its world is deleted before every run (below)
-            gameDirectory = project.file('run/gametest')
+            gameDirectory = project.file('run/gametest' + devSuffix)
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
         }
         // The unattended client audit (docs/SMOKE.md), wave 5's check: the main build's, carried by port.py. A game folder
         // of its own, so it starts from default settings. Needs -Pgenerated.
         smokeAudit {
             client()
-            gameDirectory = project.file('run/smoke-client')
+            gameDirectory = project.file('run/smoke-client' + devSuffix)
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
             systemProperty 'create_engines.smokeAudit', 'true'
         }
@@ -66,7 +72,7 @@ legacyForge {
         // The EMI row, the same with EMI loaded (-Pemi)
         smokeAuditEmi {
             client()
-            gameDirectory = project.file('run/smoke-client-emi')
+            gameDirectory = project.file('run/smoke-client-emi' + devSuffix)
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
             systemProperty 'create_engines.smokeAudit', 'true'
             systemProperty 'create_engines.smokeAudit.requireViewer', 'emi'
@@ -77,7 +83,7 @@ legacyForge {
          [name: 'Kubejs', mod: 'kubejs']].each { row ->
             create('smokeAudit' + row.name) {
                 client()
-                gameDirectory = project.file('run/smoke-client-' + row.name.toLowerCase())
+                gameDirectory = project.file('run/smoke-client-' + row.name.toLowerCase() + devSuffix)
                 systemProperty 'forge.enabledGameTestNamespaces', mod_id
                 systemProperty 'create_engines.smokeAudit', 'true'
                 systemProperty 'create_engines.smokeAudit.requireIntegration', row.mod
@@ -85,7 +91,7 @@ legacyForge {
         }
         smokeAuditJei {
             client()
-            gameDirectory = project.file('run/smoke-client-jei')
+            gameDirectory = project.file('run/smoke-client-jei' + devSuffix)
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
             systemProperty 'create_engines.smokeAudit', 'true'
             systemProperty 'create_engines.smokeAudit.requireViewer', 'jei'
@@ -255,9 +261,9 @@ if (project.hasProperty('generated')) {
 // beside caves of water and lava in whatever biome is there; vanilla's GameTest server, and 1.21's, make a flat one.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     doFirst {
-        project.file('run/gametest/world').deleteDir()
-        project.file('run/gametest/logs/latest.log').delete()
-        def properties = project.file('run/gametest/server.properties')
+        project.file("run/gametest${devSuffix}/world").deleteDir()
+        project.file("run/gametest${devSuffix}/logs/latest.log").delete()
+        def properties = project.file("run/gametest${devSuffix}/server.properties")
         def lines = properties.exists() ? properties.readLines().findAll { !it.startsWith('level-type=') && !it.startsWith('generator-settings=') } : []
         properties.parentFile.mkdirs()
         properties.text = (lines + ['level-type=minecraft\\:flat', 'generator-settings={}']).join('\n') + '\n'
@@ -269,10 +275,10 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
 // The log is held to the main build's allow-list; a line only the port logs goes in a list of the port's own, with its cause.
 if (project.hasProperty('generated')) {
     // The plain audit and each compatibility row's (the same audit with one optional mod loaded)
-    [[run: 'SmokeAudit', dir: 'run/smoke-client'], [run: 'SmokeAuditJei', dir: 'run/smoke-client-jei'],
-     [run: 'SmokeAuditEmi', dir: 'run/smoke-client-emi'],
-     [run: 'SmokeAuditJade', dir: 'run/smoke-client-jade', flag: 'jade'], [run: 'SmokeAuditCurios', dir: 'run/smoke-client-curios', flag: 'curios'],
-     [run: 'SmokeAuditCc', dir: 'run/smoke-client-cc', flag: 'cc'], [run: 'SmokeAuditKubejs', dir: 'run/smoke-client-kubejs', flag: 'kubejs']].each { row ->
+    [[run: 'SmokeAudit', dir: 'run/smoke-client' + devSuffix], [run: 'SmokeAuditJei', dir: 'run/smoke-client-jei' + devSuffix],
+     [run: 'SmokeAuditEmi', dir: 'run/smoke-client-emi' + devSuffix],
+     [run: 'SmokeAuditJade', dir: 'run/smoke-client-jade' + devSuffix, flag: 'jade'], [run: 'SmokeAuditCurios', dir: 'run/smoke-client-curios' + devSuffix, flag: 'curios'],
+     [run: 'SmokeAuditCc', dir: 'run/smoke-client-cc' + devSuffix, flag: 'cc'], [run: 'SmokeAuditKubejs', dir: 'run/smoke-client-kubejs' + devSuffix, flag: 'kubejs']].each { row ->
         def verify = 'verify' + row.run.replace('SmokeAudit', 'ClientSmoke')
         tasks.register(verify, JavaExec) {
             group = 'verification'

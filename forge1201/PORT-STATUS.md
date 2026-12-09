@@ -139,7 +139,15 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   it; use Java 17 (Gradle's copy in `~/.gradle/jdks`).
 - A regular row: `../gradlew --project-dir . jarServer jarClient -Pgenerated -Pneoforge` (`neoforge_1201_version` in
   `gradle.properties`; reports in `run/jar-server-neo` and `run/jar-client-neo`). Passed through Gradle, 3m49s.
-- Not run on NeoForge: the GameTests, the client audit and the compat rows (the jar check is a boot, engine and mixin check).
+- The dev environment runs on NeoForge too: `-Pneoforge` on `runGameTestServer`, `runSmokeAudit*` etc. sets `neoForgeVersion` (artifact
+  `1.20.1-47.1.106`) instead of Forge's; run folders get a `-neo` suffix (`run/gametest-neo`, `run/smoke-client-neo`), so Forge's
+  reports stay. Only `runGameTestServer` has been run so far (2026-12-09, ~12 min): 2 required failures in each of two full runs,
+  and none is the loader's. (1) `aServerFileFromBeforeTheTopicSectionsKeepsItsValuesWhenCorrected`: master's committed test
+  lacks `transmission` in its expected sections (499419ca added the section; the fix is uncommitted in the main checkout), red on
+  Forge too. (2) `aRunningAlternatorWithNothingToChargeAllocatesNothingATick`: 64 bytes a tick on Forge and on NeoForge alone
+  (a new test since the last Forge run; likely 1.20.1's `LazyOptional` capability lookups; not looked into). (3) `aSourceOnATowerBurnsOutAboveAFlame`
+  failed in the first full NeoForge run only; passes alone on both loaders and in the second full run, so flaky (cause not looked into).
+- Not run on NeoForge: the client audit and the compat rows.
 
 ## Next
 
