@@ -131,7 +131,7 @@ class Reruns(unittest.TestCase):
 
     def test_a_code_fix_runs_pitest_only_for_the_simulation(self):
         self.assertEqual(set(g.CORE) - {'pitest'}, self.rerun(CONTENT + 'A.java'))
-        self.assertEqual(set(g.CORE), self.rerun(g.JAVA + 'engine/sim/A.java'))
+        self.assertEqual(set(g.CORE), self.rerun(g.SIM + 'java/com/createengines/engine/sim/A.java'))
 
     def test_an_unplaced_file_runs_the_whole_core(self):
         self.assertTrue(set(g.CORE) <= self.rerun('compat/behaviour.txt'))

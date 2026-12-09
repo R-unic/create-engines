@@ -180,7 +180,7 @@ public final class EngineScanner {
 		if (limit <= 1)
 			return;
 		Set<BlockPos> known = new HashSet<>();
-		for (Segment segment : lines.getFirst().segments)
+		for (Segment segment : lines.get(0).segments)
 			known.add(segment.pos());
 		Map<BlockPos, Integer> coupled = CrankCoupling.find(level, known, CEConfig.MAX_COUPLING_WALK.get());
 		List<BlockPos> found = new ArrayList<>(coupled.keySet());
@@ -208,7 +208,7 @@ public final class EngineScanner {
 		addCoupledLines(lines);
 		lines.sort(BY_POSITION);
 		// The first line sets the engine's direction: the others are +1 where they turn the way it does
-		int base = lines.getFirst().sense;
+		int base = lines.get(0).sense;
 		List<Segment> segments = new ArrayList<>();
 		double flywheelInertia = 0;
 		double isolatedInertia = 0;
@@ -300,7 +300,7 @@ public final class EngineScanner {
 			cylinders.add(draft.build());
 		}
 
-		Line first = lines.getFirst();
+		Line first = lines.get(0);
 		return new EngineLayout(first.start, first.axis, List.copyOf(segments), List.copyOf(cylinders),
 			List.copyOf(ports), List.copyOf(camLines), List.copyOf(starters), List.copyOf(batteries),
 			List.copyOf(alternators), List.copyOf(sumps),
@@ -707,7 +707,7 @@ public final class EngineScanner {
 
 		Direction forward = back.getOpposite();
 		boolean broken = shaftBeyond(start.relative(back), back, axis)
-			|| shaftBeyond(segments.getLast()
+			|| shaftBeyond(segments.get(segments.size() - 1)
 				.relative(forward), forward, axis);
 		int index = camLines.size();
 		camLines.add(new CamLine(axis, List.copyOf(segments), broken));

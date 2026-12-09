@@ -39,7 +39,7 @@ dependencies {
     lowHeatedRuntime('maven.modrinth:create-low-heated:JiqRu1dV') { transitive = false }
 }
 
-def verifyOutput = sourceSets.main.output
+def verifyOutput = sourceSets.main.output + project(':sim').sourceSets.main.output
 def allowlist = file('src/smoke/log-allowlist.txt')
 def kubeScripts = fileTree('src/smoke/kubejs')
 def kubeScriptsDir = file('src/smoke/kubejs')

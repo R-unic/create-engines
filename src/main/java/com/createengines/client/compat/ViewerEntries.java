@@ -102,7 +102,7 @@ public final class ViewerEntries {
 		// decides how much boost it takes
 		if (spec.autoignitionTemp() > com.createengines.registry.CEDataMaps.PILOT_IGNITION_LIMIT)
 			lines.add(CELang.translate(spec.preignitionTemp() >= TAKES_BOOST ? "recipe.fuel.boost.takes" : "recipe.fuel.boost.limited",
-				com.createengines.engine.sim.Thermal.chargeDegrees(spec.preignitionTemp()))
+				com.createengines.config.Temperatures.format(com.createengines.engine.sim.Thermal.chargeDegrees(spec.preignitionTemp())))
 				.component()
 				.copy()
 				.withStyle(ChatFormatting.GRAY));

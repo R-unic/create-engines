@@ -22,6 +22,7 @@ CLIENT_ROWS = ['FlywheelOff', 'Sodium', 'Emi', 'Kubejs', 'Cc', 'Curios', 'Jade',
 MUTATION_SETS = ['server', 'client', 'threads', 'jar', 'crash']
 
 MAIN = 'src/main/'
+SIM = 'sim/src/main/'  # the simulation module: game code for the gate's purposes, and the part pitest mutates
 JAVA = 'src/main/java/com/createengines/'
 # Test harness and picture-taking code: not shipped, so no integration or Create-facing change
 HARNESS = re.compile(r'^' + JAVA + r'(smoke/|client/smoke/|client/ShowcaseRun|client/VisualSmokeTest)')
@@ -103,7 +104,7 @@ def row_reason(diff, row):
     for path in diff.paths:
         if EVERY_ROW_FILE.match(path):
             return f'{path} changed'
-        if not path.startswith((MAIN, 'src/generated/')) or HARNESS.match(path):
+        if not path.startswith((MAIN, SIM, 'src/generated/')) or HARNESS.match(path):
             continue
         if re.search(path_rule, path):
             return f'{path} changed'
@@ -121,7 +122,7 @@ def create_reason(diff):
         if path in ('build.gradle', 'settings.gradle') and any(
                 re.search(CREATE_PACKAGES + r'|create_version|neo_version|ponder|flywheel', l) for l in diff.changed(path)):
             return f'{path} changes how Create or NeoForge is built against'
-        if not path.startswith(MAIN) or HARNESS.match(path) or path.startswith(JAVA + 'gametest/'):
+        if not path.startswith((MAIN, SIM)) or HARNESS.match(path) or path.startswith(JAVA + 'gametest/'):
             continue
         if re.search(r'(?i)mixin|neoforge\.mods\.toml|src/main/templates/', path):
             return f'{path} changed'
@@ -184,7 +185,7 @@ def core_reasons(diff, since):
     found = {}
     for path in diff.paths:
         why = f'{path} changed'
-        sim = '/engine/sim/' in path
+        sim = '/engine/sim/' in path or path.startswith('sim/')
         if is_docs(path):
             steps = ['check']
         elif path.startswith('src/test/'):
@@ -193,7 +194,7 @@ def core_reasons(diff, since):
             steps = ['check']
         elif path.startswith(JAVA + 'gametest/'):
             steps = ['smoke', 'check', 'build', 'jarServer']
-        elif path.startswith((MAIN, 'src/generated/')):
+        elif path.startswith((MAIN, SIM, 'src/generated/')):
             steps = ['smoke', 'check', 'build', 'jarServer', 'data'] + (['pitest'] if sim else [])
         elif path == 'src/smoke/mutation-ratchet.txt':
             steps = ['pitest']

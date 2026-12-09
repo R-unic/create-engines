@@ -46,6 +46,7 @@ import com.createengines.content.plate.MakerPlateBlockEntity;
 import com.createengines.content.plate.MakerPlateRenderer;
 import com.createengines.content.raincap.RainCapBlockEntity;
 import com.createengines.content.muffler.SootTrapBlockEntity;
+import com.createengines.content.refinery.FlareStackBlockEntity;
 import com.createengines.content.jerrycan.JerryCanItem;
 import com.createengines.content.raincap.RainCapRenderer;
 import com.createengines.content.turbo.TurbochargerRenderer;
@@ -222,6 +223,12 @@ public final class CEBlockEntities {
 		.validBlocks(CEBlocks.SOOT_TRAP)
 		.register();
 
+	/** The used oil a Flare Stack holds to burn off. */
+	public static final BlockEntityEntry<FlareStackBlockEntity> FLARE_STACK = REGISTRATE
+		.blockEntity("flare_stack", FlareStackBlockEntity::new)
+		.validBlocks(CEBlocks.FLARE_STACK)
+		.register();
+
 	public static final BlockEntityEntry<RainCapBlockEntity> RAIN_CAP = REGISTRATE
 		.blockEntity("rain_cap", RainCapBlockEntity::new)
 		.validBlocks(CEBlocks.RAIN_CAP)
@@ -300,12 +307,14 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<com.createengines.content.airflow.ManifoldBlockEntity> MANIFOLD = REGISTRATE
 		.blockEntity("manifold", com.createengines.content.airflow.ManifoldBlockEntity::new)
 		.validBlocks(CEBlocks.INTAKE_MANIFOLD, CEBlocks.EXHAUST_MANIFOLD)
+		.renderer(() -> com.createengines.client.ExhaustGlowRenderer::new)
 		.register();
 
 	/** A Hi-flow pipe: the dye of its casing and what its run is doing, for goggles (2.8). */
 	public static final BlockEntityEntry<com.createengines.content.airflow.HiFlowManifoldBlockEntity> HI_FLOW_MANIFOLD = REGISTRATE
 		.blockEntity("hi_flow_manifold", com.createengines.content.airflow.HiFlowManifoldBlockEntity::new)
 		.validBlocks(CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD, CEAirflowBlocks.HI_FLOW_EXHAUST_MANIFOLD)
+		.renderer(() -> com.createengines.client.ExhaustGlowRenderer::new)
 		.register();
 
 	private CEBlockEntities() {
@@ -326,6 +335,7 @@ public final class CEBlockEntities {
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, COLUMN_PORT.get(), (be, side) -> be.itemCapability());
 		event.registerItem(Capabilities.FluidHandler.ITEM, (stack, context) -> JerryCanItem.handler(stack),
 			CEItems.JERRY_CAN.get());
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, FLARE_STACK.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, SOOT_TRAP.get(), (be, side) -> be.itemCapability());
 		event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, ALTERNATOR.get(), (be, side) -> be.energyOutput());
 		event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, BATTERY.get(), (be, side) -> be.energyOutput());

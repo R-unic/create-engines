@@ -52,6 +52,8 @@ public final class CEConfig {
 	public static final ModConfigSpec.DoubleValue REV_RESPONSE;
 	public static final ModConfigSpec.DoubleValue ALTERNATOR_ENERGY;
 	public static final ModConfigSpec.DoubleValue RPM_SCALE;
+	public static final ModConfigSpec.DoubleValue FIRST_GEAR_RATIO;
+	public static final ModConfigSpec.DoubleValue REVERSE_RATIO;
 
 	public static final ModConfigSpec.BooleanValue FORCED_INDUCTION;
 	public static final ModConfigSpec.BooleanValue SPARK_FOULING;
@@ -102,6 +104,7 @@ public final class CEConfig {
 				"  [altitude]   thin air high up",
 				"  [wear]       the opt-in wear mode and every wear rate",
 				"  [limits]     largest builds, throttle dial ranges",
+				"  [transmission] first gear and reverse ratios",
 				"A switch turned off never destroys blocks: the machines just stop doing that job.",
 				"carriedOver below is set once the older file has been read. Leave it alone.")
 			.push("meta");
@@ -131,7 +134,7 @@ public final class CEConfig {
 				"Above 1, Create's maxRotationSpeed needs raising to match (512 for 2 from the default 256): the scale only goes",
 				"as far as that limit divided by 256, and at 256 it does nothing. Machines on the shaft turn faster and so ask",
 				"for more SU, as behind any gearing. The engine's own alternators and superchargers are geared with it instead.")
-			.defineInRange("rpmScale", 1.0, 0.25, 8.0));
+			.defineInRange("rpmScale", 1.0, 0.25, 12.0));
 		ROTARY_ENGINES = value("power.rotaryEngines", builder.comment("Rotor housings run. Off, they sit inert and say so in the goggles.")
 			.define("rotaryEngines", true));
 		ROTARY_POWER = value("power.rotaryPower", builder.comment(
@@ -503,6 +506,17 @@ public final class CEConfig {
 			.defineInRange("throttleWideMax", 150, 100, 150));
 		builder.pop();
 
+		builder.comment("The transmission block's gear ratios: input turns per output turn.")
+			.push("transmission");
+		FIRST_GEAR_RATIO = value("transmission.firstGearRatio", builder.comment(
+				"Input turns per output turn in first gear. The thirteen forward gears are spaced evenly in ratio from this down to a",
+				"direct drive (1) in thirteenth, so a larger number makes a lower first gear and a wider spread. Auto mode follows.")
+			.defineInRange("firstGearRatio", 12.0, 1.5, 40.0));
+		REVERSE_RATIO = value("transmission.reverseRatio", builder.comment(
+				"Input turns per output turn in reverse (the output turns the other way).")
+			.defineInRange("reverseRatio", 3.0, 0.5, 40.0));
+		builder.pop();
+
 		CEBalanceConfig.collect(BY_PATH);
 		SPEC = builder.build();
 		Map<String, Object> defaults = new LinkedHashMap<>();
@@ -571,6 +585,7 @@ public final class CEConfig {
 		Tuning.altitudeStart = ALTITUDE_START.get();
 		Tuning.altitudeScale = ALTITUDE_SCALE.get();
 		Tuning.altitudeFloor = ALTITUDE_FLOOR.get();
+		com.createengines.content.transmission.Gears.configure(FIRST_GEAR_RATIO.get(), REVERSE_RATIO.get());
 		CEBalanceConfig.apply();
 		// The throttle dial ranges come from the config, so the blueprint table is rebuilt on the next read
 		com.createengines.content.blueprint.EngineDials.invalidate();

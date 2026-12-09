@@ -282,6 +282,25 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.8.2
 
+- **Added, used oil into the Flare Stack (existing builds are not affected):** a Flare Stack now takes used oil by pipe on its sides and
+  foot (not its top; nothing else goes in and nothing can be drawn out), holds up to 1000 mB and burns it off at 50 mB a second, lit
+  whether or not it stands on a column. The oil is simply gone, no engine oil comes back. While it burns the flame is bigger and the
+  smoke thick and black. With Pollution of the Realms installed, burning used oil puts carbon and sulfur into the air above the stack
+  (two times an engine's figures for the same oil, under the same area cap and the same off switch as an engine's outlet); under
+  water, or with fluid on top, it releases none. A stack on a Condenser still burns the column's gas as before. New: block entity
+  `flare_stack`, saved key `OilFlame` (and the tank's own) on it.
+- **Added, config for the transmission's gear ratios (existing builds are not affected):** `transmission.firstGearRatio` (12 by default)
+  sets the ratio of first gear, with the thirteen forward gears spaced evenly down to the direct thirteenth, and `transmission.reverseRatio`
+  (3 by default) sets reverse. The defaults are the ratios as they were, so nothing moves until you change them.
+- **Added, a temperature unit setting (looks only):** the client setting `units.temperature` (`CELSIUS` by default, or `FAHRENHEIT`)
+  changes the unit of the temperatures goggles show on an engine, a cylinder's charge and ignition temperatures, the intake air,
+  the Black Box's warmth and replay figures, and the fuel pre-ignition lines in the recipe viewers. Nothing changes for anyone who
+  leaves it alone. Display Link boards, the Ponder text, the API and saved data stay in Celsius.
+- **Added, subtitles for the mod's sounds (looks only):** with Subtitles on in Accessibility settings, every sound the mod makes now
+  shows a caption, such as "Engine catches", "Starter whirs", "Turbo whistles" or "Gasket blows". Sounds themselves are unchanged.
+- **Changed, `power.rpmScale` goes up to 12 (existing builds are not affected):** the top of the range was 8. Values from 0.25 to 8
+  behave as before, and the alternator and supercharger gearing saved in a world now keeps scales up to 12 too. Create's
+  `maxRotationSpeed` still has to be raised to match (3072 for 12 from the default 256).
 - **Changed, throttle response (existing builds are affected):** for 3 seconds after a throttle, fuel rack or governor signal
   changes, an engine now sends its shaft a new speed every quarter second instead of every half second, on a network of up to
   100 blocks. On the one-cylinder test engine the shaft started to climb 13 ticks after a fuel rack or Throttle Body change,
@@ -294,6 +313,9 @@ that changes how an existing engine behaves says so in its changelog. More on
   engine answered a fuel rack in 20 ticks where it took 23; on a simulated even four the shown speed trailed the crank by 2
   ticks where it trailed by 9. Single-cylinder engines, uneven firing orders and engines with a dead cylinder keep the whole
   cycle and answer as before. Torque, stress capacity and steady speed are unchanged.
+- **Changed, hot exhaust glow (looks only):** the glow on an exhaust run hotter than its pipes take now fades in over 3
+  seconds instead of appearing at once. A pipe already hot when you come across it shows its full glow, and it still goes
+  out at once. The glow is no longer drawn more than 192 blocks away.
 
 ## Changelog for 2.8.1
 

@@ -6,6 +6,7 @@ import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.engine.sim.Wear;
 
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.state.BlockState;
 
 import dev.engine_room.flywheel.lib.model.baked.PartialModel;
@@ -119,6 +120,18 @@ public final class CEPartialModels {
 				case LOW -> 2;
 			};
 		};
+	}
+
+	/** A hot exhaust pipe's glow along each open end, by {@link Direction#ordinal()}: on a thin pipe and on a Hi-flow one. */
+	public static final PartialModel[] EXHAUST_GLOW = glow("exhaust_manifold");
+	public static final PartialModel[] HI_FLOW_EXHAUST_GLOW = glow("hi_flow_exhaust_manifold");
+
+	private static PartialModel[] glow(String pipe) {
+		Direction[] directions = Direction.values();
+		PartialModel[] models = new PartialModel[directions.length];
+		for (int i = 0; i < directions.length; i++)
+			models[i] = block(pipe + "/glow_" + directions[i].getName());
+		return models;
 	}
 
 	private static PartialModel block(String path) {

@@ -13,6 +13,8 @@ An addon for [Create](https://github.com/Creators-of-Create/Create) that lets yo
 engines out of individual parts and turn them into Create rotational force. Start with a crude single cylinder, finish
 with a boosted, precision-built V12.
 
+Other versions and loaders: none is released yet. [docs/PORTS.md](docs/PORTS.md) says what is planned and what to expect from a port.
+
 Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or newer, not 6.1)
 
 > [!NOTE]
@@ -80,7 +82,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   the fluid inside), and Condensers on top. Plant oil to diesel, diesel to gasoline or kerosene, sugar mash to ethanol and
   water to methanol (or wood liquor to methanol through a Catalyst Section), using a little catalyst (coal, blaze powder or glowstone dust, nether wart, a log) a funnel can feed in. Routes are the data recipe type
   `create_engines:refining`, so a pack can add its own, and JEI and EMI list them. A **Flare Stack** on a working
-  Condenser burns a flame, a **Soot Trap** on a rich engine's exhaust catches soot for dye, gunpowder and coal, and a
+  Condenser burns a flame (and burns off used oil piped into it), a **Soot Trap** on a rich engine's exhaust catches soot for dye, gunpowder and coal, and a
   **Jerry Can** carries four buckets of a fluid. Basin ethanol is weaker than it was, since the column is the way to make it
 - An **Exhaust Heat Exchanger** that turns engine exhaust into basin heat, so an engine can cook its own fuel, and
   into boiler heat, so the exhaust can make steam for Create steam engines on top of the engine's own power
@@ -202,7 +204,7 @@ section as the numbers that tune it, and every setting with its default and rang
 modpack can rebalance without code. Turning a feature off never removes blocks; they stop doing that job. A file from an
 earlier version keeps all its values: they move to the new sections the first time it loads, and a 1.x file is read once and
 carried over. The log says what happened. The client config (`create_engines-v2-client.toml`: `[effects]` `particles`,
-`density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and `boost`) thins out engine sound and particles
+`density` and `photosensitive`, `[volume]` `bang`, `engineNote`, `mechanical` and `boost`, `[units]` `temperature`) thins out engine sound and particles
 on a big engine. `photosensitive` takes out everything that flashes or flickers (firing flashes, flame and sparks, the glowing
 gas inside the cylinders).
 Fuel properties are a datapack data map (`data_maps/fluid/fuel.json`), so other mods' fluids can be made into fuels.

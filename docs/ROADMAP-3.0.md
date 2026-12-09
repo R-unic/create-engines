@@ -3119,9 +3119,9 @@ lowest priority.
 | Tier | Item | Size | Touches `engine/sim`? |
 | --- | --- | --- | --- |
 | 1 | Dry-engine capacity: close the last case (**done 2026-12-07**, tests only) | Small | No (tests; a fix only if a test finds one) |
-| 1 | Temperature unit toggle (Fahrenheit) | Small | No |
+| 1 | Temperature unit toggle (Fahrenheit) (**done 2026-12-09**, client lines; the Display Link stays Celsius) | Small | No |
 | 1 | Subtitles for every sound | Small | No |
-| 1 | Used oil into the Flare Stack | Small | No |
+| 1 | Used oil into the Flare Stack (**done 2026-12-09**; no Ponder page or goggle line yet) | Small | No |
 | 1 | Balanced crank throw block | Medium | Yes: `CrankType`, so pitest |
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
@@ -3163,6 +3163,9 @@ turns it; the line is still carried once the drive lets go). What nothing tests 
   engine tests run in `CrankLineGameTests`' coupling-off batch.
 
 #### Temperature unit toggle
+
+**Done 2026-12-09 for the client lines** (`units.temperature`, `Temperatures`, the lang lines take one finished string). Not done: the Display Link
+unit choice (the board stays Celsius) and the guard test against a bare `°C` after a `%s`.
 
 Open since 2.4 ("Running Hot"): temperatures are shown in degrees Celsius everywhere; a player who thinks in Fahrenheit has no way
 to change it.
@@ -3315,11 +3318,154 @@ branch as a record of what worked.
   2.9 is written.
 - **Then re-measure** what `port.py` makes of the current tree (the first count was 301 generated files and 1,175 errors on the old
   one) and put the number here, so the size of the job is known before the waves are committed to.
+- **Progress (2026-12-07):** wave 0 is done, and `forge1201/` is back, taken from the branch onto the current tree. `port.py` now
+  generates **504 files with 1,369 compile errors in 163 of them** (content 707, client 271, registry 208, advancements 114,
+  engine 32, config 19, the rest 18). That is the first layer only: more will show once it compiles. Some errors are there only
+  because JEI, EMI, Curios, the optional-mod packages and the flywheel parts are not in the port's build yet.
+- **Progress, later on 2026-12-07:** the generated tree **compiles with no errors** (499 Java files, 12 of them ported by hand
+  in `forge1201/overlay/`) and the mod **loads on a Forge GameTest server**, so wave 1 is done. A port-only smoke test
+  (`forge1201/porttest/`) places every block (85, with 59 block entities), ticks them 100 times, saves and loads them, moves
+  their data through the item, asks for their capabilities, right-clicks and breaks them: nothing threw. The 8 unit tests and
+  the 3 spike GameTests pass. This is **not** a working mod: it has no assets or data yet beyond the data maps, no client has
+  been started, and no engine has been built or run on it. Most of the code for waves 2 and 3 compiles but their "done when"
+  checks have not been run.
+  - Left for later waves: renderers, particles, the vertex rewrite (1.20.1 wants vertex calls in the format's order), Ponder,
+    sounds and tooltips are unseen (5); the packets have never run against a client, and data maps are not sent to clients of
+    a dedicated server (3); the loot tables' `minecraft:copy_components` must become `create_engines:copy_carried_data` (4);
+    the built jar and its mixin refmap are untested on a real server (8).
+- **Progress, 2026-12-07, wave 2's check:** the first of the mod's own GameTests run on the port: 9 classes taken from the
+  main source by `port.py` (engine, reload, rebuild, fuel and spark, triple rotary, crank lines, starter loop, throttle
+  response, upkeep), with their helpers `TestEngine`, `EngineRigs`, `GameTestConfig` and `EveryTick`. **All 63 required
+  GameTests pass on Forge 1.20.1** with Create 6.0.8: diesel and spark single cylinders, single and triple rotaries, coupled
+  crank lines, an engine saved and loaded while running, starter, throttle and upkeep. Two are not required on the port, each
+  for a stated reason: `creativeTabListsEachItemOnce` is not a GameTest there, since Forge 1.20.1 builds a creative tab only
+  through `ForgeHooksClient`, so it moves to the client checks (5); `fuelsFromOtherModsRunByTheirCommonTags` runs but is
+  optional until the tags are ported (3, 4; 1.20.1's common tags are `forge:`, not `c:`). Found on the way: a crank-line test
+  that switches coupling off for the whole server had no batch of its own, so it could turn coupling off under any coupled
+  test beside it; fixed on master too (its own batch, and the setting put back after it). The port's test server now starts
+  from a new world each run, as 1.20.1 keeps the old one. Still to carry for "every engine": turbo, supercharger,
+  opposed-piston and the battery, wear and blueprint classes, which go with wave 7.
+- **Progress, 2026-12-07, more of wave 2:** 16 more test classes carried (turbo port and stack, induction with the
+  superchargers, offset vee, radial, rotary, battery tiers, depth and priority, wear, wear rate, break and toggle,
+  blueprints, blueprint build and apply), with `StressRigs`, `WhenTicking` and `BlueprintRigs`. **All 245 required
+  GameTests pass, three runs in a row** (the port's own two included). On the way:
+  - **The test world was not flat.** Forge 1.20.1 makes the GameTest world from `server.properties` (a normal world by
+    default), not the flat one vanilla's GameTest server and 1.21's make, so the tests ran underground beside caves of water
+    and lava in whatever biome was there: engines read as underwater and batteries went cold, at random. The run now sets
+    the world flat, and `theTestWorldIsFlat` fails if it is not. The earlier note that fluid blocks from the port's smoke
+    test drowned a neighbour was most likely this too.
+  - **Forge 1.20.1 has no `disableConfigWatcher`**, which the main build's runs use: it read a saved config back on
+    another thread and could put back a setting a test had just flipped. The port's `GameTestConfigWatch` stops watching
+    the mod's config on the GameTest server only.
+  - The blocks' loot tables come from the main build's generated ones through `forge1201/loot.py` (1.20.1's
+    `loot_tables` folder; `copy_components` of wear and failure becomes `create_engines:copy_carried_data`; any other
+    1.21-only function fails the build rather than leave a block that drops nothing). The break-and-place wear tests
+    needed them.
+  - The main build's `GameTestStartMixin` (a test waits until its chunks tick block entities) is ported to 1.20.1's
+    `GameTestInfo`. A survival mock player stays survival (`GameTestPlayers`; 1.20.1 makes only creative ones).
+  - Left for later, each with a reason: `CrossoverGameTests` (needs the advancements, wave 3), `WearRepairGameTests`
+    (Create's deployer recipes and the item capability, waves 3 and 2), the advancement reward loot table (`set_name` is
+    1.21's, wave 3).
+- **Progress, 2026-12-08, the rest of wave 2's server-side tests:** 66 more test classes carried (and 6 helpers), every main GameTest class
+  that names no optional mod, Sable, the engine flywheel parts or the client (brakes, clutch, differentials, governors,
+  radiator, water, nitrous, soot and the can, plates, signals, readouts, the alternator, bank layout, part depth, more
+  wear and blueprint classes, transmission speed, starter casing and more; the list is `KEEP` in `forge1201/port.py`).
+  **All 664 required GameTests pass.** 12 run as optional, each named with the wave that ports what it needs
+  (`OPTIONAL_UNTIL` in `forge1201/rules.py`): 8 need recipes (the reboiler and column take only a fluid a refining
+  recipe names), 4 need the common tags (kerosene and methanol are fuels only through them, and so is flowing fuel:
+  `c:gasoline` lists `flowing_gasoline` while the data map names the source alone, so a falling stream of fuel does not
+  catch yet). On the way:
+  - **Create 6.0.8 broke a transmission at some speeds.** When a new speed spreads, Create 6.0.10 skips a neighbour already
+    within 1e-4 of the speed it would get; 6.0.8 skips it only when exactly equal. A gear ratio there and back is not
+    always exact in float (256 through gear 4 comes back 255.99998), so on 6.0.8 the box's own output read as a second
+    source and Create broke the box. Found by a probe, after Create's propagation code was compared method by method
+    between the two jars. The port's `CreateSpeedToleranceMixin` brings 6.0.10's tolerance back only where one side of
+    the comparison is the mod's block, so Create's own networks are as 6.0.8 has them (approved by the author, 2026-12-08). Recorded in
+    [PORTS.md](PORTS.md), "What may differ".
+  - The GameTests' 1.21 calls on a whole chain (a block state's two uses, a level's block capabilities, an item's data
+    components) are moved by a new transform (`gametest_calls`), with small shims (`GameTestUse`, `GameTestCaps`,
+    `GameTestBiomes`); `TestEnergySinks` and the pollution stand-in are ported by hand.
+  - Still left out, each with its reason: the Sable classes (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
+    `MovedBlockDropGameTests`), `OwnPartGameTests` (`FlywheelSpec`), `CrossoverGameTests` (wave 3), the recipe and
+    deployer classes (wave 3), and the compat, Pocket, tutorial, smoke and stress-world classes (waves 6 and 7).
+- **Progress, 2026-12-08, wave 3 done:** the port ships the mod's recipes (131), advancements (64), tags and loot tables,
+  made from the main build's files by `forge1201/data.py`: 1.20.1's plural folders, a result's `item` for 1.21's `id`,
+  Create 6.0.8's camelCase keys and fluid ingredients, Forge's load conditions, an icon's `item`, and `c:` tags as `forge:`
+  (in the files and in the code that names them). A file in a shape it has not checked fails the build. 9 more test classes
+  carried (crossover, wear repair, gasket, fuel, refining and methanol recipes, the refining column, `/ce` pack commands).
+  **All 749 required GameTests pass**; the 12 that waited on recipes and tags are required again. 3 are optional until wave 4
+  (part_effects files and config presets). On the way:
+  - The port's packets were already on one `SimpleChannel`; `PacketRoundTripGameTests` now sends every registered payload
+    through its encoder and decoder, and fails for a payload with no sample. `DataLoadGameTests` checks every shipped
+    recipe, advancement and loot table loaded, since 1.20.1 skips a bad file with only a log line.
+  - The flywheel parts are left out, so their recipes, loot tables and the smooth-flywheel advancement are too; Full
+    Driveline and Chief Engineer drop that criterion on the port so they can still be earned ([PORTS.md](PORTS.md)).
+  - A mixin added on master (`KineticFlickerAccess`) was missing from the port's mixin config and crashed the test server
+    on first use; `port.py` now fails when the two configs differ.
+  - `CodecFuzzGameTests` is not carried: its subjects are 1.21 codecs the port does not have.
+- **Progress, 2026-12-08, wave 4 done:** the port ships the rest of the data and the assets: structures, cam profiles,
+  part effects and the config presets (the 3 tests waiting on them are required again), NeoForge's furnace fuel map read
+  through Forge's burn time event (soot burns 200 ticks), and lang, models, blockstates, textures, sounds and Ponder scenes
+  through `forge1201/assets.py`, which moves NeoForge's model extensions to Forge's names and fails on a missing model or
+  texture. `StructureFilesGameTests` reads every structure file as 1.20.1 does: all read and name only blocks the port
+  has, but the Cast Flywheel in the flywheel scene (wave 5 drops that page). **All 751 required GameTests pass**, none
+  optional. No client has been started yet (wave 5).
+- **Progress, 2026-12-08, wave 5 done:** a development client runs the port, and **the main build's client audit passes
+  on it**: 2,274 checks, none failed (models of every block state and item, every partial model, names, sounds, particle
+  sheets, every one of the 175 Ponder storyboards played to its end, the running fleet with heap, direct memory, frame
+  times and sound voices tracked, the headphones, the thread churn). Two skips: no battery near the player (the main
+  build skips it too) and the flywheel goggles (left-out parts). Two log warnings, both Forge 47 saying "Correcting" as
+  it writes a new config file, which it does for every mod's.
+  - The client mixins have their own config on the port. Four target 1.20.1 code that is the same; the goggle overlay's
+    is ported by hand, as Create 6.0.8 is handed the screen size rather than asking for it.
+  - The audit is carried by `port.py`, with its rewrites in `forge1201/audit_rules.py`. Its KubeJS, CC: Tweaked, Jade,
+    Curios, JEI and EMI checks stand in as their no-mod path until wave 6. `creativeTabListsEachItemOnce` needs a client
+    on 1.20.1, so the audit runs the same checks (`CreativeTabOnce`).
+  - The flywheel Ponder scene is not shipped. The harnesses are left out of the port's jar, as on the main build.
+  - Not yet: the visual smoke test compiles but has not run, the jar and its refmap are untested (wave 6), and the audit
+    has run once. In that run, the fourth thread churn break took 48 ticks to bring its note back (main: 2), inside the
+    audit's limit.
+- **Progress, 2026-12-08, wave 6's jar:** the jar a player would install (`reobfJar`'s, in SRG names) **runs on a real
+  Forge 1.20.1 server and client** made by Forge's own installer, with Create 6.0.8's released jar and nothing else. On
+  the server (the main build's `JarServer`, now able to take a Forge install), every block is placed and ticks, and the
+  diesel, spark and rotary fixture engines built from console commands turn, before and after a restart. A real client
+  (`forge1201/jar_client.py`, offline) opens that world and closes cleanly, with every mixin applied from the refmap's
+  names but the GameTest-only one, and no mixin, model or mod error in its log. Found on the way:
+  - **The jar would have loaded none of its mixins.** Forge 47 finds a mod's mixin configs only through the jar
+    manifest's `MixinConfigs`, which the build did not write; the dev runs pass them on the command line, so every
+    earlier check passed without it.
+  - The jar shipped the two flywheels' blockstates, so it named blocks it does not register.
+  - Both checks run with Mixin's injection counting, since the mod's configs let an injector that finds no target pass
+    silently, which is just how a wrong refmap entry would look.
+  - `mods.toml` now carries the mod's real name, logo and description; the jar is versioned `2.9.0-rc` as a test build
+    until the author picks the port's number (open question 4).
+  - Not yet: the compat rows (wave 6's second half), how the client looks, and a client joining the dedicated server.
+- **Progress, 2026-12-08, wave 6's first compat row: JEI passes on the port.** The mod's JEI plugin is carried
+  (`forge1201/compat_rules.py`), built against JEI 15.75 for 1.20.1, whose API has nearly all the calls JEI 19's pages
+  use; only Forge's fluid type class and the refining page's recipe type differ. The client audit with JEI loaded passes
+  (2,277 checks), and JEI was given every refining route, fuel and part page. JEI 15.75 needs its config library
+  (`mezz_config`), which a player installs with it. The other rows are still to do.
+- **The waves.** Each ends with the port compiling and its checks passing before the next starts.
+
+| Wave | Work | Done when |
+| --- | --- | --- |
+| 0 | The simulation as its own module; no Java 21-only language or library use in what the port takes. **Done** | Main build and `compat/` baselines untouched; `forge1201` has no language-level error |
+| 1 | Rewrite rules and registry: `DeferredHolder` to `RegistryObject`, `ForgeConfigSpec` and the config bridge, event bus and mod loading, fluids (fluid type and bucket per fuel), the access transformer and the mixin files against 1.20.1 names. One `@Mod` class (the spike's collides with `CreateEngines`) | Registry, config and fluids compile; the mod loads in the GameTest server. **Done** |
+| 2 | Blocks and block entities: `use` in place of `useItemOn` and `useWithoutItem`, no `MapCodec`, save and load without registry lookups, capabilities with `getCapability` and `LazyOptional`, item data components as item NBT, the engine scanner and controller | Every engine builds, runs and saves; the engine GameTests that need nothing client side pass. **Server side done (2026-12-08):** 664 required GameTests pass: 91 of the mod's classes and the port's own; 12 more are optional until waves 3 and 4 |
+| 3 | Networking on a `SimpleChannel`, commands, advancements (1.20.1 classes and JSON), recipes (serializers and JSON), loot tables and tags | Recipes, advancements and loot load; every packet round trips. **Done (2026-12-08):** 749 required GameTests pass |
+| 4 | Data folders renamed by the build to the plural names 1.20.1 wants, `pack.mcmeta`, lang and models as they are. Structure files (Ponder scenes, world fixtures) are 1.21 NBT: regenerate or check each | Data loads with no log error; every structure loads. **Done (2026-12-08):** 751 required GameTests pass; the world fixtures go with their tests in wave 7 |
+| 5 | Client: Flywheel 1.0.6 visuals, partial models, renderers, particles, the engine note and machinery sounds, mixins, tick and frame events, Ponder 1.0.91 pages and tooltips | Client audit on the port passes: models, Ponder sweep, the running fleet, leaks. **Done (2026-12-08):** 2,274 checks pass, none fail |
+| 6 | First the built jar (moved up from wave 8, author, 2026-12-07): it and its mixin refmap run in a normal Forge install, client and server, giving a release candidate jar to test. Then optional mods that exist for 1.20.1, one compat row at a time, as in [PORTS.md](PORTS.md) | The jar loads on both and an engine runs; each row green, red with its cause, or not run  **Jar done (2026-12-08):** `jarServer` and `jarClient` pass on Forge 47.1.33 with Create 6.0.8. Rows: JEI green; the rest not run  **NeoForge 1.20.1 row (2026-12-09):** the same jar passes `jarServer jarClient -Pneoforge` on NeoForge 47.1.106 |
+| 7 | The GameTests carried to the 1.20.1 API and run on the port, then the smoke audits, property, stress and config matrix tests | A "Must pass" row in PORTS.md is green |
+| 8 | Release: its own record in `docs/releases/`, the author's Part 3 boxes, listings, changelog from the real diff, jar named with the Minecraft version | Signed record; the tag is the author's |
+
+- **Excluded until the author says:** the engine flywheel parts (cast, data and dual-mass flywheels, `FlywheelSpec`, the flywheel
+  data map and `SpringPackLag`). They would need `FlywheelSpec` moved into `sim/` first. Create's Flywheel library itself is in.
 - **Not in the port without a decision (1.21 only):** Sable and Aeronautics (whether a 1.20.1 build of either exists was never
   checked), and anything added since the branch that leans on a NeoForge or Create 6.0.10 feature the 1.20.1 build lacks. Each one
   dropped is named in the port's changelog.
 - **Open for the author:** (1) whether wave 0 alone lands in the 2.9 jar's source and the rest follows, or the whole port waits;
-  (2) whether Create 6.0.8 is the floor; (3) the first port release's smallest honest scope (proposed: waves 0 to 5 and 7, so
+  (2) whether Create 6.0.8 is the floor; (3) the first port release's smallest honest scope (proposed: waves 0 to 5, wave 6's jar check and wave 7, so
   every engine builds, runs, saves and its GameTests pass, with the optional-mod rows written "not run" where there is no
   1.20.1 build); (4) the port's version number and jar name (proposed: built from a 2.9.x tag's source, named with the Minecraft
   version, with a record of its own in `docs/releases/`); (5) whether a Fabric port is dropped for good (the plan says so).

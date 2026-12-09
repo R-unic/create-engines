@@ -144,7 +144,7 @@ adpother.area-cap | An outlet stops releasing into air at the cap
 adpother.soot-trap | A Soot Trap cuts the carbon of a rich engine
 adpother.shut-outlet | A blocked or flooded outlet releases nothing
 adpother.intake | An air intake reads the pollution beside it
-adpother.flare-stack | A burning Flare Stack puts pollution into the air | known: the Flare Stack is scenery, and nothing releases gas from it
+adpother.flare-stack | A burning Flare Stack puts pollution into the air
 
 [aeronautics] Create Aeronautics, with Sable
 aeronautics.intact | An engine taken onto a moving structure keeps its parts and fuel and drops nothing
