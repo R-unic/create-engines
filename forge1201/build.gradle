@@ -18,6 +18,10 @@ repositories {
     maven { url = 'https://maven.ithundxr.dev/snapshots' } // Registrate
     maven { url = 'https://maven.minecraftforge.net' }
     maven { url = 'https://maven.tterrag.com' } // Registrate for 1.20.1
+    maven { // EMI, for the recipe viewer plugin and its compatibility row
+        url = 'https://maven.terraformersmc.com/'
+        content { includeGroup 'dev.emi' }
+    }
     maven { // JEI, for the recipe viewer plugin and its compatibility row
         url = 'https://maven.blamejared.com/'
         content {
@@ -54,6 +58,14 @@ legacyForge {
         }
         // The JEI row: the same audit with JEI loaded (-Pjei puts it on the run's classpath), which also checks JEI found
         // the mod's plugin and was given every fuel, part and refining page (RecipeViewerAudit). Needs -Pgenerated -Pjei.
+        // The EMI row, the same with EMI loaded (-Pemi)
+        smokeAuditEmi {
+            client()
+            gameDirectory = project.file('run/smoke-client-emi')
+            systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            systemProperty 'create_engines.smokeAudit', 'true'
+            systemProperty 'create_engines.smokeAudit.requireViewer', 'emi'
+        }
         smokeAuditJei {
             client()
             gameDirectory = project.file('run/smoke-client-jei')
@@ -88,6 +100,10 @@ dependencies {
         modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}") { transitive = false }
         modRuntimeOnly("net.mezzdev.config:mezz_config-${minecraft_version}-forge:${mezz_config_version}") { transitive = false }
     }
+    // EMI's API for the recipe viewer plugin (client/compat/emi); EMI itself is loaded only with -Pemi, for its row
+    modCompileOnly("dev.emi:emi-forge:${emi_version}:api") { transitive = false }
+    if (project.hasProperty('emi'))
+        modRuntimeOnly("dev.emi:emi-forge:${emi_version}") { transitive = false }
     modImplementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
@@ -141,6 +157,15 @@ tasks.register('portSources', Exec) {
 }
 
 // Opt in with -Pgenerated until the generated tree compiles (ROADMAP, Forge 1.20.1 port): the spike builds without it.
+tasks.register('portAllowlist') {
+    description = "The main build's log allow-list plus the port's own (log-allowlist-port.txt)."
+    def out = layout.buildDirectory.file('log-allowlist.txt')
+    inputs.files('../src/smoke/log-allowlist.txt', 'log-allowlist-port.txt')
+    outputs.file(out)
+    doLast {
+        out.get().asFile.text = file('../src/smoke/log-allowlist.txt').text + '\n' + file('log-allowlist-port.txt').text
+    }
+}
 if (project.hasProperty('generated')) {
     sourceSets.main.java.srcDir 'build/ported/java'
     // The whole mod's smoke GameTest (porttest/), which needs the generated tree
@@ -208,7 +233,8 @@ tasks.matching { it.name == 'runGameTestServer' }.configureEach {
 // The log is held to the main build's allow-list; a line only the port logs goes in a list of the port's own, with its cause.
 if (project.hasProperty('generated')) {
     // The plain audit and each compatibility row's (the same audit with one optional mod loaded)
-    [[run: 'SmokeAudit', dir: 'run/smoke-client'], [run: 'SmokeAuditJei', dir: 'run/smoke-client-jei']].each { row ->
+    [[run: 'SmokeAudit', dir: 'run/smoke-client'], [run: 'SmokeAuditJei', dir: 'run/smoke-client-jei'],
+     [run: 'SmokeAuditEmi', dir: 'run/smoke-client-emi']].each { row ->
         def verify = 'verify' + row.run.replace('SmokeAudit', 'ClientSmoke')
         tasks.register(verify, JavaExec) {
             group = 'verification'
@@ -216,8 +242,8 @@ if (project.hasProperty('generated')) {
             classpath = sourceSets.main.output + project(':sim').sourceSets.main.output
             mainClass = 'com.createengines.smoke.SmokeVerify'
             args '--run', 'client', '--dir', file("${row.dir}/smoke/client").path,
-                    '--log', file("${row.dir}/logs/latest.log").path, '--allow', file('../src/smoke/log-allowlist.txt').path
-            dependsOn 'classes'
+                    '--log', file("${row.dir}/logs/latest.log").path, '--allow', layout.buildDirectory.file('log-allowlist.txt').get().asFile.path
+            dependsOn 'classes', 'portAllowlist'
         }
         // A run that dies before it writes anything must not be judged by the last run's report, so each starts without it
         def smokeClientDir = file(row.dir)
@@ -226,6 +252,8 @@ if (project.hasProperty('generated')) {
             finalizedBy verify
             if (row.run == 'SmokeAuditJei' && !project.hasProperty('jei'))
                 doFirst { throw new GradleException('the JEI row needs -Pjei, which loads JEI') }
+            if (row.run == 'SmokeAuditEmi' && !project.hasProperty('emi'))
+                doFirst { throw new GradleException('the EMI row needs -Pemi, which loads EMI') }
             doFirst {
                 new File(smokeClientDir, 'smoke').deleteDir()
                 new File(smokeClientDir, 'crash-reports').deleteDir()
@@ -257,9 +285,9 @@ if (project.hasProperty('generated')) {
                 '--jvm', '-Dmixin.debug.countInjections=true',
                 '--work', file('run/jar-server').path,
                 '--fixtures', file('../src/test/resources/compat/world').path,
-                '--allow', file('../src/smoke/log-allowlist.txt').path
+                '--allow', layout.buildDirectory.file('log-allowlist.txt').get().asFile.path
         timeout = java.time.Duration.ofMinutes(20)
-        dependsOn 'classes', 'reobfJar'
+        dependsOn 'classes', 'reobfJar', 'portAllowlist'
     }
 }
 

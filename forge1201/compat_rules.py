@@ -17,8 +17,11 @@ BASE = 'com/createengines/'
 SHIM = 'com.createengines.forge.shim.'
 JEI = BASE + 'client/compat/jei/'
 
+EMI = BASE + 'client/compat/emi/'
+
 KEEP = [BASE + 'client/compat/CompatStatus.java'] + [JEI + name + '.java' for name in
-                                                     ['CEJeiPlugin', 'FuelCategory', 'PartCategory', 'RefiningCategory']]
+                                                     ['CEJeiPlugin', 'FuelCategory', 'PartCategory', 'RefiningCategory']] + \
+    [EMI + name + '.java' for name in ['CEEmiPlugin', 'FuelEmiRecipe', 'PartEmiRecipe', 'RefiningEmiRecipe']]
 
 FILE_RULES = [
     (JEI + 'FuelCategory.java', r'import mezz\.jei\.api\.neoforge\.NeoForgeTypes;', 'import mezz.jei.api.forge.ForgeTypes;'),
@@ -33,6 +36,21 @@ FILE_RULES = [
      '\t}'),
     # 1.20.1's recipe manager hands out the recipes; each is given its id, as 1.21's holders carry it
     (JEI + 'CEJeiPlugin.java', r'\.getAllRecipesFor\(CERecipes\.REFINING\.get\(\)\);',
+     '.getAllRecipesFor(CERecipes.REFINING.get()).stream()\n'
+     '\t\t\t.map(route -> new RecipeHolder<>(route.getId(), route))\n\t\t\t.toList();'),
+    # EMI 1.1.24 for 1.20.1: Forge's ingredient helpers are ForgeEmiStack and ForgeEmiIngredient
+    (EMI + 'FuelEmiRecipe.java', r'dev\.emi\.emi\.api\.neoforge\.NeoForgeEmiStack', 'dev.emi.emi.api.forge.ForgeEmiStack'),
+    (EMI + 'FuelEmiRecipe.java', r'\bNeoForgeEmiStack\.of\(', 'ForgeEmiStack.of('),
+    (EMI + 'RefiningEmiRecipe.java', r'dev\.emi\.emi\.api\.neoforge\.NeoForgeEmiStack', 'dev.emi.emi.api.forge.ForgeEmiStack'),
+    (EMI + 'RefiningEmiRecipe.java', r'import dev\.emi\.emi\.api\.neoforge\.NeoForgeEmiIngredient;\n', ''),
+    (EMI + 'RefiningEmiRecipe.java', r'\bNeoForgeEmiStack\.of\(', 'ForgeEmiStack.of('),
+    # 1.20.1's EMI has no fluid ingredient helper: a tag's fluids go in as the list of stacks the display already makes
+    (EMI + 'RefiningEmiRecipe.java', r'NeoForgeEmiIngredient\.of\(route\.feed\(\)\)',
+     'EmiIngredient.of(RefiningDisplay.feeds(route).stream().map(ForgeEmiStack::of).toList())'),
+    # 1.20.1's EMI backs a page with the vanilla recipe, not a holder
+    (EMI + 'RefiningEmiRecipe.java', r'public RecipeHolder<\?> getBackingRecipe\(\) \{\n\t\treturn holder;',
+     'public net.minecraft.world.item.crafting.Recipe<?> getBackingRecipe() {\n\t\treturn holder.value();'),
+    (EMI + 'CEEmiPlugin.java', r'\.getAllRecipesFor\(CERecipes\.REFINING\.get\(\)\);',
      '.getAllRecipesFor(CERecipes.REFINING.get()).stream()\n'
      '\t\t\t.map(route -> new RecipeHolder<>(route.getId(), route))\n\t\t\t.toList();'),
 ]

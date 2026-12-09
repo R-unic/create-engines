@@ -93,7 +93,12 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   The fourth thread churn break took 48 ticks to bring its note back (main build: 2); inside the audit's limit, one run.
 - A plain `runClient` reaches the title screen with no error and no model, blockstate or texture warning.
 - **The JEI row passes** (`runSmokeAuditJei -Pgenerated -Pjei`, report in `run/smoke-client-jei`): 2,277 checks, none
-  failed; JEI was given every page (8 refining routes, 7 fuels, 17 parts). EMI not run yet.
+  failed; JEI was given every page (8 refining routes, 7 fuels, 17 parts). 
+- **The EMI row passes** (`runSmokeAuditEmi -Pgenerated -Pemi`, EMI 1.1.24+1.20.1, report in `run/smoke-client-emi`): 2,311 game checks, none
+  failed; 8 refining routes shown. 1.20.1's EMI has `ForgeEmiStack` only (no ingredient helper: a tag's fluids go in as a list of
+  stacks) and backs a page with the recipe, not a holder (`compat_rules.py`). EMI itself logs 800 ERRORs for its own vanilla brewing
+  pages (ids with no leading `/`); they are allowed in `forge1201/log-allowlist-port.txt`, the port's own list, which the `portAllowlist`
+  task joins to the main build's for the port's verify tasks.
 - **The jar runs on a real Forge 1.20.1 server and client.** `jarServer`: every block with a blockstate placed and
   ticking, the diesel, spark and rotary fixtures built from console commands turn on both boots, `/ce api` answers, no
   failure; one warning, Forge's "Correcting" as it writes the new server config. `jarClient`: the client opens that world
@@ -117,7 +122,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 1. Wave 6's second half: the optional mods, one compat row at a time (PORTS.md lists them), replacing the two stand-in
    audits. Each row needs its compat package ported to that mod's 1.20.1 API (`compat/` and `client/compat/` are in
    `EXCLUDE_DIRS`; add each to `compat_rules.py`) and a run with that mod in the port's build (as `-Pjei` does). JEI is
-   done. Suggested order for the rest, cheapest API gap first: EMI (a second `RecipeViewerAudit` row), CC: Tweaked, Jade,
+   done. Suggested order for the rest, cheapest API gap first: CC: Tweaked, Jade,
    Curios, KubeJS (its 1.20.1 API differs most); `IntegrationAudit`'s stand-in goes when its four are carried. Then
    Diesel Generators, TFMG and Pollution of the Realms, which need only a run.
 2. Not yet run: the visual smoke test (`-Dcreate_engines.visualSmokeTest`; compiles, no run config on the port), pitest,
