@@ -162,3 +162,16 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 3. Classes still left out for good reasons: the Sable ones (`EngineHealthGameTests`, `LoadedEdgeGameTests`,
    `MovedBlockDropGameTests`; no 1.20.1 Sable), `OwnPartGameTests` (`FlywheelSpec`, excluded flywheel parts), the
    compat, Pocket, tutorial, smoke and stress-world classes (waves 6 and 7).
+
+## Master merged in (2026-12-09)
+
+- `master` (through the used-oil Flare Stack) is merged into `port-wave0`. The stub `PollutionCompat` gained `releaseAbove`
+  (the Flare Stack's call; nothing on the port, as `release`). `FlareStackOilGameTests` is not carried yet (it needs the pollution
+  mod's air, which the port does not wire up).
+- `aServerFileFromBeforeTheTopicSectionsKeepsItsValuesWhenCorrected` had master's stale list (no `transmission`); the same
+  one-line fix is in this branch's `CrossoverGameTests`.
+- `shim/BlockCapabilityCache` keeps the last present capability and uses `getChunkNow` in place of `Level.isLoaded` (which
+  allocates 24 bytes a call on 1.20.1, measured), and a `rules.FILE_RULES` entry does the same in `TouchingBatteries`.
+- `aRunningAlternatorWithNothingToChargeAllocatesNothingATick`: passes in a full Forge run, but run alone (`CE_PORT_ONLY`) it
+  reads 64 bytes a tick, and with the measuring code added it read 3. The allocation is not in the capability lookups, the
+  ghost check, Create's tick or the config reads (each measured); it is JIT-dependent on Java 17. Cause not found; the limit is untouched.

@@ -6,6 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.util.LazyOptional;
 
 /** A neighbour's capability. NeoForge caches it; here it is looked up each time, from a loaded chunk only. */
 public final class BlockCapabilityCache<T, C> {
@@ -14,6 +15,10 @@ public final class BlockCapabilityCache<T, C> {
 	private final ServerLevel level;
 	private final BlockPos pos;
 	private final Direction side;
+
+	/** The last present answer and the block entity it came from: asking again each tick would allocate a LazyOptional a time. */
+	private BlockEntity held;
+	private LazyOptional<T> heldOptional;
 
 	private BlockCapabilityCache(Capability<T> capability, ServerLevel level, BlockPos pos, Direction side) {
 		this.capability = capability;
@@ -40,6 +45,23 @@ public final class BlockCapabilityCache<T, C> {
 	}
 
 	public T getCapability() {
-		return get(level, capability, pos, side);
+		// Not Level.isLoaded: on 1.20.1 it allocates a little on every call
+		if (level.getChunkSource()
+			.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) == null)
+			return null;
+		BlockEntity be = level.getBlockEntity(pos);
+		if (be == null)
+			return null;
+		if (be != held || heldOptional == null || !heldOptional.isPresent()) {
+			LazyOptional<T> found = be.getCapability(capability, side);
+			if (!found.isPresent()) {
+				held = null;
+				heldOptional = null;
+				return null;
+			}
+			held = be;
+			heldOptional = found;
+		}
+		return heldOptional.orElse(null);
 	}
 }

@@ -57,4 +57,8 @@ public final class PollutionCompat {
 
 	public static void release(Level level, BlockPos outlet, int carbon, int sulfur) {
 	}
+
+	/** A Flare Stack's gas into the air above it: nothing on the port, as {@link #release}. */
+	public static void releaseAbove(Level level, BlockPos stack, int carbon, int sulfur) {
+	}
 }
