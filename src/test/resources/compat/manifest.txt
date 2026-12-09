@@ -465,6 +465,7 @@ nbt:EngineTooltip:Rpm
 nbt:EngineTooltip:Status
 nbt:ExhaustBrakeBlockEntity:BrakeOnEngine
 nbt:ExhaustBrakeBlockEntity:BrakeRotors
+nbt:FlareStackBlockEntity:OilFlame
 nbt:FramedBlueprintBlockEntity:Plan
 nbt:FramedBlueprintBlockEntity:Turn
 nbt:GovernorBlockEntity:Held
@@ -806,6 +807,7 @@ reg:blockEntity:engine_cased_cogwheel
 reg:blockEntity:engine_cased_large_cogwheel
 reg:blockEntity:engine_cased_shaft
 reg:blockEntity:exhaust_brake
+reg:blockEntity:flare_stack
 reg:blockEntity:framed_blueprint
 reg:blockEntity:governor
 reg:blockEntity:heat_exchanger

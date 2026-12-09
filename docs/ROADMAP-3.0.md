@@ -3121,7 +3121,7 @@ lowest priority.
 | 1 | Dry-engine capacity: close the last case (**done 2026-12-07**, tests only) | Small | No (tests; a fix only if a test finds one) |
 | 1 | Temperature unit toggle (Fahrenheit) (**done 2026-12-09**, client lines; the Display Link stays Celsius) | Small | No |
 | 1 | Subtitles for every sound | Small | No |
-| 1 | Used oil into the Flare Stack | Small | No |
+| 1 | Used oil into the Flare Stack (**done 2026-12-09**; no Ponder page or goggle line yet) | Small | No |
 | 1 | Balanced crank throw block | Medium | Yes: `CrankType`, so pitest |
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |

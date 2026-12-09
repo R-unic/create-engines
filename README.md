@@ -82,7 +82,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   the fluid inside), and Condensers on top. Plant oil to diesel, diesel to gasoline or kerosene, sugar mash to ethanol and
   water to methanol (or wood liquor to methanol through a Catalyst Section), using a little catalyst (coal, blaze powder or glowstone dust, nether wart, a log) a funnel can feed in. Routes are the data recipe type
   `create_engines:refining`, so a pack can add its own, and JEI and EMI list them. A **Flare Stack** on a working
-  Condenser burns a flame, a **Soot Trap** on a rich engine's exhaust catches soot for dye, gunpowder and coal, and a
+  Condenser burns a flame (and burns off used oil piped into it), a **Soot Trap** on a rich engine's exhaust catches soot for dye, gunpowder and coal, and a
   **Jerry Can** carries four buckets of a fluid. Basin ethanol is weaker than it was, since the column is the way to make it
 - An **Exhaust Heat Exchanger** that turns engine exhaust into basin heat, so an engine can cook its own fuel, and
   into boiler heat, so the exhaust can make steam for Create steam engines on top of the engine's own power
