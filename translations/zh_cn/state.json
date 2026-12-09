@@ -1,5 +1,194 @@
 {
-  "human_seen": {},
+  "human_seen": {
+    "create_engines.goggles.compression": {
+      "h": "6f276f8631ba",
+      "t": "60182f95e2d7"
+    },
+    "create_engines.goggles.intake_temperature": {
+      "h": "9490234e758f",
+      "t": "b0d937019521"
+    },
+    "create_engines.goggles.recorder.replay.figures": {
+      "h": "69ecfbbbe217",
+      "t": "75d9fde9c41d"
+    },
+    "create_engines.goggles.recorder.warmth": {
+      "h": "867b0e636116",
+      "t": "c1360fa2ab1d"
+    },
+    "create_engines.goggles.temperature.cold": {
+      "h": "f5c51adc7674",
+      "t": "2d688f3cf11c"
+    },
+    "create_engines.goggles.temperature.cool": {
+      "h": "d15b080f305c",
+      "t": "6b29b384063a"
+    },
+    "create_engines.goggles.temperature.cooling": {
+      "h": "4aacba904272",
+      "t": "aaed60f26f00"
+    },
+    "create_engines.goggles.temperature.critical": {
+      "h": "b06b2fdf751e",
+      "t": "27c9611f3f47"
+    },
+    "create_engines.goggles.temperature.hot": {
+      "h": "8d256848e5fb",
+      "t": "2a00f44c7a91"
+    },
+    "create_engines.goggles.temperature.overheating": {
+      "h": "8d4da857a82d",
+      "t": "20c36faa90a5"
+    },
+    "create_engines.goggles.temperature.warm": {
+      "h": "d07253924416",
+      "t": "ac7808fa312d"
+    },
+    "create_engines.recipe.fuel.boost.limited": {
+      "h": "c7fef7193a7b",
+      "t": "ba9c844335db"
+    },
+    "create_engines.recipe.fuel.boost.takes": {
+      "h": "a5aef2b471f4",
+      "t": "9a8da0f3c547"
+    },
+    "subtitles.create_engines.advancement_sting": {
+      "h": "576a6565b90e",
+      "t": "26eed4174957"
+    },
+    "subtitles.create_engines.apex_fail": {
+      "h": "e35c4638173a",
+      "t": "0fad1c2a3e65"
+    },
+    "subtitles.create_engines.bearing_squeal": {
+      "h": "77fb049b6a90",
+      "t": "3997f33b2006"
+    },
+    "subtitles.create_engines.cylinder_fire": {
+      "h": "4fc98642ee48",
+      "t": "ee0d710c8fe7"
+    },
+    "subtitles.create_engines.engine_catch": {
+      "h": "5220e939c91a",
+      "t": "78edaa1db52e"
+    },
+    "subtitles.create_engines.engine_catch_hard": {
+      "h": "15d2fd1e1e7b",
+      "t": "eb7523f8d2a1"
+    },
+    "subtitles.create_engines.engine_clatter": {
+      "h": "019bfcaf8bf4",
+      "t": "aee44f344c8b"
+    },
+    "subtitles.create_engines.engine_note": {
+      "h": "613781c7c822",
+      "t": "6abb29a4f3d5"
+    },
+    "subtitles.create_engines.engine_settle": {
+      "h": "3fb4bd6d0402",
+      "t": "7e11eb95523b"
+    },
+    "subtitles.create_engines.engine_stall": {
+      "h": "5b7e5a5600fa",
+      "t": "c5d3ae5af9a8"
+    },
+    "subtitles.create_engines.engine_stall_lugged": {
+      "h": "cb32aba61923",
+      "t": "58a08d9acce4"
+    },
+    "subtitles.create_engines.engine_stall_starved": {
+      "h": "129c70a6f08b",
+      "t": "313ce45170ad"
+    },
+    "subtitles.create_engines.exhaust_pop": {
+      "h": "2e2328b5df28",
+      "t": "b34d19d8b351"
+    },
+    "subtitles.create_engines.exhaust_spit": {
+      "h": "6f80a3995fd0",
+      "t": "0c9749530a02"
+    },
+    "subtitles.create_engines.flare_whoosh": {
+      "h": "0f5e9374c888",
+      "t": "9a2c3d26b85d"
+    },
+    "subtitles.create_engines.gasket_blow": {
+      "h": "0bdc4f9f8c89",
+      "t": "858584ee3186"
+    },
+    "subtitles.create_engines.head_warp": {
+      "h": "508e12c83141",
+      "t": "e25e9e25d56d"
+    },
+    "subtitles.create_engines.intake_roar": {
+      "h": "f86769ae782b",
+      "t": "a2750b9b23f4"
+    },
+    "subtitles.create_engines.metal_tick": {
+      "h": "ffbdde3579ef",
+      "t": "51eef38e9706"
+    },
+    "subtitles.create_engines.nitrous_cutoff": {
+      "h": "4dca53c86f91",
+      "t": "3e744cf6f336"
+    },
+    "subtitles.create_engines.nitrous_flow": {
+      "h": "9001aa6a3b76",
+      "t": "1b25980b4c96"
+    },
+    "subtitles.create_engines.nitrous_spray": {
+      "h": "3b841f96f4f3",
+      "t": "fcbdbd4d1cd7"
+    },
+    "subtitles.create_engines.piston_seize": {
+      "h": "49e0dc61ba56",
+      "t": "ce1b40f8783d"
+    },
+    "subtitles.create_engines.preignition_knock": {
+      "h": "c1cbe5261a17",
+      "t": "50a5a1be6b9e"
+    },
+    "subtitles.create_engines.rod_thrown": {
+      "h": "96d0b46524d0",
+      "t": "500c28a2505e"
+    },
+    "subtitles.create_engines.seize_warning": {
+      "h": "4ef5104320fc",
+      "t": "3e646a53e227"
+    },
+    "subtitles.create_engines.soot_catch": {
+      "h": "50cdc9b3e974",
+      "t": "b7d537472b17"
+    },
+    "subtitles.create_engines.starter_engage": {
+      "h": "1c909aec15fd",
+      "t": "be0e49d1d53c"
+    },
+    "subtitles.create_engines.starter_release": {
+      "h": "75b7121109ee",
+      "t": "e238599e8397"
+    },
+    "subtitles.create_engines.starter_whir": {
+      "h": "7008fe7457c6",
+      "t": "a8bc03bc424e"
+    },
+    "subtitles.create_engines.supercharger_whine": {
+      "h": "329f2d369cb2",
+      "t": "6d779be40f1a"
+    },
+    "subtitles.create_engines.turbo_blowoff": {
+      "h": "1b47f1bf12cc",
+      "t": "0fc6f51644e0"
+    },
+    "subtitles.create_engines.turbo_fail": {
+      "h": "518bbfe7e17c",
+      "t": "43c3b6b0913b"
+    },
+    "subtitles.create_engines.turbo_whistle": {
+      "h": "33557e227baf",
+      "t": "2b5377b3e183"
+    }
+  },
   "machine": {
     "advancement.create_engines.builder.bank_builder": {
       "h": "a1798fa3a044",
