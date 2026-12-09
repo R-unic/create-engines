@@ -101,6 +101,16 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   (`GameTestStartMixin`) is for GameTests only (`NOT_IN_PLAY`). Not checked: how it looks (no screenshot is judged), a
   client joining the dedicated server, and any optional mod.
 
+## Wave 7 so far (2026-12-09)
+
+- 14 more GameTest classes carried (`KEEP`): **all 815 required tests pass** (a run is about 15 minutes now).
+- `shim/StrictFields` (applied to `CEDataMaps` by a `rules.FILE_RULES` entry): 1.20.1's `optionalFieldOf` reads a bad value as
+  absent and takes the default, so `PartStatsProperties` accepted `inertia: 0`; 1.21 refuses the entry.
+- **Left out, open: `StressGameTests` and `StressWorldGameTests`.** With them in, the test server stopped logging for 16+
+  minutes in `defaultBatch:3`, right after "Stress test walked ... block states" (so inside `StressGameTests` after
+  `everyBlockStateAnswersTheWholeBlockApi`, or the next test). Not yet found which test hangs; find it (run them alone) before
+  adding them back to `KEEP`. It may be a 1.20.1 difference the hostile inputs hit, so it needs looking at, not a longer timeout.
+
 ## Next
 
 1. Wave 6's second half: the optional mods, one compat row at a time (PORTS.md lists them), replacing the two stand-in

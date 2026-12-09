@@ -201,6 +201,9 @@ FILE_RULES = [
      r'new net\.minecraft\.world\.level\.chunk\.storage\.RegionStorageInfo\("test", level\.dimension\(\), "chunk"\), pos, tag',
      'pos, tag'),
     ('com/createengines/gametest/StressGameTests.java', r'\.handleNeighborChanged\(', '.neighborChanged('),
+    # 1.20.1's optionalFieldOf swallows an out-of-range value and takes the default; 1.21 refuses the entry
+    ('com/createengines/registry/CEDataMaps.java', r'scale\(\)\.optionalFieldOf\(',
+     'com.createengines.forge.shim.StrictFields.optionalFieldOf(scale(), '),
     # Forge 1.20.1 builds a creative tab's contents through ForgeHooksClient, so only a client can: this test is not a
     # GameTest on the dedicated test server, and the client audit runs the same checks (porttest/.../CreativeTabOnce)
     ('com/createengines/gametest/EngineGameTests.java',
