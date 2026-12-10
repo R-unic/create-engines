@@ -17,7 +17,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   chain: a block state's two uses, a level's block capabilities, an item's data components).
 - `overlay/` replaces a generated file by path (hand-ported files). `src/main/java/com/createengines/forge/shim/` holds the
   1.21 types and helpers the rewrites point at. `porttest/` is the port-only smoke test.
-- `KEEP` in `port.py` lists the main build's GameTest classes carried; every other `gametest/` file is left out.
+- Every file in the main build's `gametest/` is carried but those `gametest_skip.py` names, each with its reason.
 - `port.py` also fails when a block entity the main build gives a capability is missing from the overlay `CECapabilities`.
 - `OPTIONAL_UNTIL` in `rules.py` marks a carried test `required = false` until the wave that ports what it needs, with
   the wave named. Only for a cause that is understood; an unexplained failure stays required and red.

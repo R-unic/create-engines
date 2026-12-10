@@ -198,7 +198,7 @@ tasks.named('jar', Jar) {
 tasks.register('portSources', Exec) {
     inputs.dir('../src/main/java')
     inputs.dir('overlay')
-    inputs.files('port.py', 'rules.py', 'audit_rules.py', 'compat_rules.py', 'transforms.py')
+    inputs.files('port.py', 'rules.py', 'audit_rules.py', 'compat_rules.py', 'transforms.py', 'gametest_skip.py')
     outputs.dir('build/ported/java')
     commandLine 'python', 'port.py'
 }

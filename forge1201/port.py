@@ -17,6 +17,7 @@ import sys
 
 import audit_rules
 import compat_rules
+import gametest_skip
 import rules
 import transforms
 
@@ -32,55 +33,27 @@ KEEP = [BASE + 'content/flywheel/SpringPackLag.java']
 KEEP += [BASE + 'client/compat/ViewerEntries.java']
 # The optional mods' compatibility carried so far, one row at a time (compat_rules.py)
 KEEP += compat_rules.KEEP
-# The mod's GameTests carried to the port so far (wave 2 on: an engine builds, runs and saves); the rest wait for wave 7
-KEEP += [BASE + 'gametest/' + name + '.java' for name in
-         ['TestEngine', 'EngineRigs', 'GameTestConfig', 'EveryTick','EngineGameTests', 'EngineReloadGameTests', 'RebuildKeepsSpeedGameTests',
-          'FuelSparkGameTests', 'TripleRotaryGameTests', 'CrankLineGameTests', 'StarterLoopGameTests',
-          'ThrottleResponseGameTests', 'EngineUpkeepGameTests',
-          'WhenTicking', 'TurboPortGameTests', 'TurboStackGameTests', 'InductionGameTests', 'StressRigs', 'OffsetVeeGameTests',
-          'RadialGameTests', 'RotaryGameTests', 'BatteryTierGameTests', 'BatteryDepthGameTests', 'BatteryPriorityGameTests',
-          'WearGameTests', 'WearRateGameTests', 'WearBreakGameTests', 'WearToggleGameTests',
-          'BlueprintGameTests', 'BlueprintRigs', 'BlueprintBuildGameTests', 'BlueprintApplyGameTests',
-          # Wave 2, third batch: every class that names no optional mod, Sable, the flywheel parts or the client
-          'EngineWaterGameTests', 'RadiatorGameTests', 'ExhaustBrakeGameTests', 'CompressionBrakeGameTests', 'BrakeRigs',
-          'ClutchGameTests', 'DifferentialGameTests', 'SummingDifferentialGameTests', 'OffroadDifferentialGameTests',
-          'VariableGovernorGameTests', 'GovernorSettingGameTests', 'SteadySpeedGameTests', 'SpeedScaleGameTests',
-          'StressScaleGameTests', 'SourceRatingGameTests', 'CrankTypeGameTests', 'DryCarryGameTests', 'PartBlocksGameTests',
-          'PartDepthGameTests', 'PistonVariantGameTests', 'IgnitionCoilGameTests', 'AirFilterGameTests',
-          'HiFlowManifoldGameTests', 'BiomeAirGameTests', 'FuelCutGameTests', 'FuelFireGameTests', 'BoostFuelGameTests',
-          'NitrousEngineGameTests', 'NitrousChainGameTests', 'NitrousFluidGameTests', 'NitrousVaporiserGameTests',
-          'SumpOilGameTests', 'SootAndCanGameTests', 'EngineReadoutGameTests', 'AlternatorGameTests', 'SignalsGameTests',
-          'DrivelineGameTests', 'LeaningColumnGameTests', 'BlockTurnGameTests', 'DialIdentityGameTests',
-          'CrankRepublishGameTests', 'FlameKindGameTests', 'SmallBlockEdgeGameTests', 'WearBatteryRotaryGameTests',
-          'WearRunningHotGameTests', 'WearHandEdgeGameTests', 'WearCreativeKitGameTests', 'BatteryBankLookGameTests',
-          'BatteryTierBlocksGameTests', 'BankLayoutGameTests', 'BlueprintTurnGameTests', 'BlueprintPartsGameTests',
-          'BlueprintFrameGameTests', 'MeteringFollowGameTests', 'EveryTickGameTests', 'ThrottleAttachGameTests',
-          'StaleReadingGameTests', 'PlantOilGameTests', 'InjectorHintGameTests', 'InjectorAssistGameTests', 'ExampleAssist',
-          'IdleSource', 'BreathingSource', 'NormalPace', 'TestEnergySinks', 'EngineTuningGameTests',
-          'StarterCasingGameTests', 'NeutralTransmissionGameTests', 'TransmissionSpeedGameTests', 'PlateJoinGameTests',
-          'PlateFinishGameTests', 'PlateStampGameTests',
-          # Wave 3: recipes, advancements, commands and the packets' codecs
-          'CrossoverGameTests', 'FuelRecipeGameTests', 'GasketRecipeGameTests',
-          'MethanolSynthesisGameTests', 'PackCommandGameTests', 'RefiningRecipeGameTests', 'RefiningColumnGameTests',
-          'WearNoFreeRepairGameTests', 'WearRepairGameTests',
-          # Wave 7: the rest that name no optional mod, Sable or the flywheel parts
-          'AddonExampleGameTests', 'AnimationDiagnosticGameTests', 'BalanceGameTests', 'FlickerBudgetGameTests',
-          'HeadphonesGameTests', 'MonkeyGameTests', 'PaintMigrationGameTests', 'RecorderGameTests',
-          'RefiningDisplayGameTests', 'SoundSyncGameTests',
-          'TransmissionGameTests', 'PackToolsGameTests', 'StressGameTests', 'StressWorldGameTests',
-          'SealLeakGameTests', 'HarnessGameTests', 'SmokeAuditGameTests', 'ConfigKnob', 'ConfigSweepBudget',
-          'WatchingPlayer', 'SmokeChunkGameTests', 'ServerBudgetGameTests', 'CompatCreateGameTests', 'CompatChecks',
-          'CompatRigs', 'FlareStackOilGameTests', 'JadeTooltipGameTests', 'LegacyWorldGameTests']]
+# The mod's GameTests: every file in gametest/ but those gametest_skip.py names, so a new one is carried by itself.
 # Debugging aid: CE_PORT_ONLY=StressGameTests,StressWorldGameTests carries only those test classes (and the helpers, which
 # are the classes not named ...GameTests), so one class runs alone
 _only = [n for n in os.environ.get('CE_PORT_ONLY', '').split(',') if n]
-if _only:
-    KEEP = [k for k in KEEP if not (k.startswith(BASE + 'gametest/') and k.endswith('GameTests.java'))
-            or os.path.basename(k)[:-5] in _only]
-    KEEP += [BASE + 'gametest/' + n + '.java' for n in _only if BASE + 'gametest/' + n + '.java' not in KEEP]
+
+
+def carried_tests():
+    names = {f[:-5] for f in os.listdir(os.path.join(MAIN, BASE, 'gametest')) if f.endswith('.java')}
+    gone = sorted(set(gametest_skip.SKIP) - names)
+    if gone:
+        sys.exit(f'port.py: gametest_skip.py names {gone}, which the main build no longer has')
+    names -= set(gametest_skip.SKIP)
+    if _only:
+        names = {n for n in names if not n.endswith('GameTests')} | set(_only)
+    return [BASE + 'gametest/' + n + '.java' for n in sorted(names)]
+
+
+KEEP += carried_tests()
 # Left out of the port: the engine flywheel parts (asked), and what needs porting on its own
 EXCLUDE_DIRS = [BASE + 'content/flywheel/',
-                # Optional-mod compatibility (each needs its own 1.20.1 API) and the GameTests not carried yet
+                # Optional-mod compatibility (each needs its own 1.20.1 API) and the GameTests gametest_skip.py names
                 BASE + 'compat/', BASE + 'client/compat/', BASE + 'gametest/']
 # The picture-taking runs, which the main build's jar also leaves out (VisualSmokeTest and the client audit, client/smoke/,
 # are carried from wave 5: the audit is that wave's check)
