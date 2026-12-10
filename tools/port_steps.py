@@ -12,7 +12,8 @@ ROWS = ['jei', 'emi', 'jade', 'curios', 'cc', 'kubejs']
 STEPS = {
     # The quick one after a change: every rewrite rule still matches, it compiles, the data and assets port
     'port-compile': ['compileJava', 'processResources'],
-    'port-build': ['build'],
+    # simTest: the main build's tests of the shared simulation, on the port's Java 17
+    'port-build': ['build', 'simTest'],
     'port-gametest': ['runGameTestServer'],
     'port-audit': ['runSmokeAudit'],
     **{f'port-{row}': [f'runSmokeAudit{row.capitalize()}', f'-P{row}'] for row in ROWS},
