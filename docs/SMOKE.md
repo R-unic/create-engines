@@ -645,7 +645,8 @@ a test holds it to the lines it names. Adding one is the author's decision.
 * New block, item, fluid, recipe, sound or particle: nothing to do. The audits walk the registries, so new content is
   covered the moment it registers; a gap (no loot table, no translation, no item model) fails on its own. A block that is
   *meant* to have no item or no Ponder page (or an item meant to have no page) goes in `ServerAudit.NO_ITEM` / `PonderAudit.NO_PAGE_NEEDED` with a reason.
-* New setting: add it to the tuning or config sweep in `SmokeAuditGameTests`; the sweep fails and names it until you do.
+* New setting: add it to the tuning sweep in `SmokeAuditGameTests` or the config sweep's list in `ConfigKnob`; the sweep
+  fails and names it until you do.
 * New goggle readout or item tooltip: nothing to do. A readout that only appears in a state the fleet and gallery never
   reach (a failed part, say) is not read; put that state in the fleet or give it its own GameTest.
 * New block entity: it is swept automatically. If its save is legitimately not stable across a load, add the changing key

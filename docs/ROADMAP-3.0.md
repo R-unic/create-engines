@@ -1222,6 +1222,8 @@ went to `WearReadout` and `ChargeReadout`, which the rotor housing, battery and 
 audits to `SmokeChunkGameTests` (855 to 633). Both are capped in `FileSizeRatchetTest`. Still over 800: `EngineNoteSynth` (893),
 `client/smoke/SmokeAudit` (820) and `sound_audit.py` (1004).
 
+On 2026-12-10 `SmokeAuditGameTests` gave the config sweep's settings list and helpers to `ConfigKnob` (635 to 553).
+
 Close behind (600 to 800 lines, to watch, not to split yet): `WearGameTests` 794, `CELang` 739, `EngineSimulation` 720,
 `ShowcaseRunSoundBench` 708, `BankBuilderItem` 631, `RotorHousingBlockEntity` 628, `EngineNoteSound` 619, `CylinderModel` 614,
 `CrankshaftBlockEntity` 613, `ColumnPortBlockEntity` 603, `PackToolsGameTests` 601.
