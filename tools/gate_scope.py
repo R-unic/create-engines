@@ -141,6 +141,17 @@ def create_reason(diff):
     return None
 
 
+def port_reason(diff, since):
+    """Why the Forge 1.20.1 build is checked (tools/port_steps.py), or None. Every release publishes it."""
+    if not since:
+        return 'every release'
+    for path in diff.paths:
+        if path.startswith((MAIN, SIM, 'src/generated/', 'forge1201/', 'tools/port_', 'build.gradle', 'settings.gradle',
+                            'gradle')) and not is_docs(path):
+            return f'{path} changed'
+    return None
+
+
 def mutation_reasons(diff):
     """set -> why it must be re-run: only the sets whose checkers changed."""
     found = {}
@@ -213,6 +224,7 @@ def plan(diff, kind, since=False, failed=(), full=False):
     for row in GAMETEST_ROWS + CLIENT_ROWS:
         result[row] = ('full gate' if full else 'not a patch release') if every_row else row_reason(diff, row)
     result['create-range'] = 'full gate' if full else create_reason(diff)
+    result['port'] = 'full gate' if full else port_reason(diff, since)
     mutations = mutation_reasons(diff)
     for name in MUTATION_SETS:
         result['mutations:' + name] = 'full gate' if full else mutations.get(name)

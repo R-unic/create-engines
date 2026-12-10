@@ -89,6 +89,10 @@ Every release runs `smoke`, `check`, `build`, `jarServer`, `pitest`, `runData`, 
 checks. The checks below run only when the diff since the last release can break them. Approved by the author on
 2026-11-29, so that a small release does not wait hours.
 
+Every release also runs the Forge 1.20.1 build, since the tag publishes it: build, GameTests, client audit, optional-mod
+rows and the jar on Forge and NeoForge (the `port` words in `tools/port_steps.py`, added to the gate on 2026-12-10).
+CI's `port.yml` runs all but the jar checks on every push.
+
 | Check | Runs when |
 |---|---|
 | Compatibility rows (`compatMatrix`, and the Pollution and Sable GameTests) | every row on a major or minor release; on a patch release, a row only if the diff touches that integration (the sound mods: sound code; Flywheel off, Sodium, Iris: client rendering). A change to the build, Create, NeoForge, the log allow-list or the log checking runs every row |

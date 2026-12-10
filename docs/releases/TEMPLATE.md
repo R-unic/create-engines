@@ -49,7 +49,7 @@ Plan (`python tools/gate_scope.py`, STABILITY.md 2.0; paste it, and again for ea
 
 ## Part 2, ports: Forge 1.20.1 (Claude)
 
-Run from `forge1201/` on the same commit, with `-Pgenerated` (commands in `forge1201/PORT-STATUS.md`).
+The gate runs these on the same commit (`tools/port_steps.py`); one alone: `python tools/ce_run.py port-gametest --copy NAME`.
 
 - [ ] Compiles: every rewrite rule matches the main build's source, `build` green
 - [ ] Unit tests and the shared simulation: N passed
