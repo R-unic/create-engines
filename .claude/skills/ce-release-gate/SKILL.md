@@ -27,6 +27,8 @@ description: Run the Create Engines release gate and fill in the sign-off record
      code, no TODO or debug left, docs numbers updated
    - 2.6: only if the diff changes the sound system somewhat significantly (STABILITY.md says what counts): the sound
      bench, at a time agreed with the author; otherwise `n/a` with the reason
+   - The Forge 1.20.1 section (the script does not run it): from `forge1201/`, the commands in `PORT-STATUS.md`, on the
+     same commit. The `Forge 1.20.1 channel:` line is the author's call: ask, do not pick it.
 4. Record what actually ran, with numbers. List every exception with who approved it.
 5. Write the Part 3 hands-on list from the changelog. Never tick Part 3 or sign for the author.
 6. Never tag, or ask for a tag, while a box is open or unexplained. Push and publish only when asked (committing follows CLAUDE.md).

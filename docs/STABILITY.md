@@ -260,10 +260,11 @@ too big or a check is missing, and Claude says so.
 - [ ] The author merges the PR (it is the author's merge, not an agent's).
 - [ ] `python tools/release_art.py --apply` run before the tag (docs/SMOKE.md, "The gallery pictures"): the gallery, Ponder and listing
       pictures retaken, the diff of `docs/images` looked at and committed.
-- [ ] Tag `vX.Y.Z` on the merged commit. The tag runs `publish.yml` (Modrinth and CurseForge) and `gallery.yml`.
-- [ ] Confirm the workflow succeeded on **both** sites. **Do not rerun a partial success**: `fail-mode: skip` would upload
+- [ ] Tag `vX.Y.Z` on the merged commit. The tag runs `publish.yml` (Modrinth and CurseForge, the 1.21.1 jar and
+      the Forge 1.20.1 one) and `gallery.yml`.
+- [ ] Confirm the workflow succeeded on **both** sites, for **both** jars. **Do not rerun a partial success**: `fail-mode: skip` would upload
       twice to the site that worked.
-- [ ] `gh release create` with the jar from the run's artifacts and the changelog section.
+- [ ] The GitHub release (made by the workflow) holds both jars and the changelog section.
 - [ ] CurseForge gallery images replaced by hand if the screenshots changed. CurseForge holds new files for review, so
       a file not yet public is not a failed upload.
 - [ ] Download the **published** jar from the site and check it is the file that was tested (same size, same hash as
@@ -328,6 +329,9 @@ How the contract is kept to:
 - **The publish workflow refuses a release tag** (`vX.Y.Z`, not alpha, beta or rc) unless that file exists, has no
   unticked `[ ]` box, and has a name under "Signed off". A skipped box is either ticked, marked `n/a` with a reason, or
   listed under Exceptions with a reason. Prototype and pre-release builds are not gated.
+- **The record covers the Forge 1.20.1 build too**, with its own boxes, and names its channel (`release`, `beta`, `alpha`
+  or `skip`); the workflow refuses a release tag whose record names none. A port with a red "Must pass" row
+  ([PORTS.md](PORTS.md)) is never `release`.
 - **Claude starts every release by copying the template**, works down Part 2, writes the Part 3 list for the author from
   the changelog, and does not tag, or ask the author to merge for a tag, with boxes open. The project's `CLAUDE.md`
   tells every session this.

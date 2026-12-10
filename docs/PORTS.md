@@ -12,13 +12,14 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save, and its recipes, advancements, tags, loot tables, commands and packets load and work. It ships the models, textures, sounds, text and Ponder scenes, and a development client passes the main build's client audit on it (models, every Ponder page, a running fleet, sounds and leaks). It has not yet run from a built jar or in a normal Forge install, so it is not ready to play. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
+| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save, and its recipes, advancements, tags, loot tables, commands and packets load and work. It ships the models, textures, sounds, text and Ponder scenes, and a development client passes the main build's client audit on it (models, every Ponder page, a running fleet, sounds and leaks). Its built jar runs on a real Forge 1.20.1 server and client. It has not been released. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
 
-A row moves to "Released" only when its record in `docs/releases/` is complete and signed, like any release
-([STABILITY.md](STABILITY.md)). A port that is not on that list is a test build and says so on its page.
+A release tag publishes the port beside the main build, on the channel the release record names
+([STABILITY.md](STABILITY.md)). A row moves to "Released" only when a signed record in `docs/releases/` has its port boxes
+complete and names the `release` channel. A port that is not on that list is a test build and says so on its page.
 
 ## What is the same on every build (true now)
 
