@@ -42,10 +42,15 @@ evaluationDependsOn(':sim')
 // run folders of its own (suffix -neo), so the Forge reports stay.
 def devSuffix = project.hasProperty('neoforge') ? '-neo' : ''
 legacyForge {
-    if (project.hasProperty('neoforge'))
-        enable { neoForgeVersion = "${minecraft_version}-${neoforge_1201_version}" }
-    else
-        version = "${minecraft_version}-${forge_version}"
+    enable {
+        if (project.hasProperty('neoforge'))
+            neoForgeVersion = "${minecraft_version}-${neoforge_1201_version}"
+        else
+            forgeVersion = "${minecraft_version}-${forge_version}"
+        // The plugin skips recompiling Minecraft when CI is set, and that jar's parameter names differ: an anonymous
+        // subclass of a player then fails to compile ("variable o is already defined"). CI compiles what we compile.
+        disableRecompilation = false
+    }
     runs {
         client {
             client()
