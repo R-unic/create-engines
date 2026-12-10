@@ -67,7 +67,10 @@ KEEP += [BASE + 'gametest/' + name + '.java' for name in
           'AddonExampleGameTests', 'AnimationDiagnosticGameTests', 'BalanceGameTests', 'FlickerBudgetGameTests',
           'HeadphonesGameTests', 'MonkeyGameTests', 'PaintMigrationGameTests', 'RecorderGameTests',
           'RefiningDisplayGameTests', 'SoundSyncGameTests',
-          'TransmissionGameTests', 'PackToolsGameTests', 'StressGameTests', 'StressWorldGameTests']]
+          'TransmissionGameTests', 'PackToolsGameTests', 'StressGameTests', 'StressWorldGameTests',
+          'SealLeakGameTests', 'HarnessGameTests', 'SmokeAuditGameTests', 'ConfigKnob', 'ConfigSweepBudget',
+          'WatchingPlayer', 'SmokeChunkGameTests', 'ServerBudgetGameTests', 'CompatCreateGameTests', 'CompatChecks',
+          'CompatRigs', 'FlareStackOilGameTests', 'JadeTooltipGameTests', 'LegacyWorldGameTests']]
 # Debugging aid: CE_PORT_ONLY=StressGameTests,StressWorldGameTests carries only those test classes (and the helpers, which
 # are the classes not named ...GameTests), so one class runs alone
 _only = [n for n in os.environ.get('CE_PORT_ONLY', '').split(',') if n]
@@ -151,8 +154,20 @@ def check_mixins():
                 sys.exit(f'port.py: the main build\'s {side} mixins {sorted(missing)} are not in resources/{config}')
 
 
+def check_capabilities():
+    """Every block entity the main build gives a capability is in the port's hand-written list: one added on master and not
+    here would take no pipe, funnel or wire (as the Flare Stack did)."""
+    registry = read(os.path.join(MAIN, BASE, 'registry', 'CEBlockEntities.java'))
+    attached = read(os.path.join(OVERLAY, BASE, 'registry', 'CECapabilities.java'))
+    classes = {name: cls for cls, name in re.findall(r'BlockEntityEntry<(\w+)>\s+(\w+)\s*=', registry)}
+    for name in re.findall(r'registerBlockEntity\(Capabilities\.\w+\.BLOCK,\s*(\w+)\.get\(\)', registry):
+        if not re.search(r'instanceof ' + classes[name] + r'\b', attached):
+            sys.exit(f'port.py: the main build gives {classes[name]} a capability, overlay CECapabilities does not')
+
+
 def main():
     check_mixins()
+    check_capabilities()
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     overlay = dict(java_files(OVERLAY))

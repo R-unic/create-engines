@@ -10,6 +10,7 @@
   "mixins": [
     "BlockItemCarriedDataMixin",
     "CreateSpeedToleranceMixin",
+    "GameTestBatchMixin",
     "GameTestStartMixin",
     "KineticFlickerAccess",
     "ModConfigSpecMixin",

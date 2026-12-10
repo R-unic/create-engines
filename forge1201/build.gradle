@@ -58,6 +58,11 @@ legacyForge {
             // A folder of its own: its world is deleted before every run (below)
             gameDirectory = project.file('run/gametest' + devSuffix)
             systemProperty 'forge.enabledGameTestNamespaces', mod_id
+            // Where the compatibility checks are listed (CompatChecks), as every run of the main build is told
+            systemProperty 'create_engines.compatChecks', file('../src/smoke/compat-checks.txt').absolutePath
+            // -Pjfr records the run, with where it allocates, to run/gametest/profile.jfr (for `jfr print`)
+            if (project.hasProperty('jfr'))
+                jvmArgument '-XX:StartFlightRecording=settings=profile,dumponexit=true,filename=profile.jfr'
         }
         // The unattended client audit (docs/SMOKE.md), wave 5's check: the main build's, carried by port.py. A game folder
         // of its own, so it starts from default settings. Needs -Pgenerated.
@@ -252,6 +257,45 @@ if (project.hasProperty('generated')) {
         dependsOn 'portData', 'portAssets'
         from('build/ported/data')
         from('build/ported/assets')
+    }
+}
+
+// Wave 7's property, config matrix, stress, performance budget and baseline tests: the main build's tests of the shared
+// simulation, run on the port's Java 17, from the repository root as the main build runs them. Only the Java 21 calls in
+// them are rewritten. SimMathTest is left out: it compares SimMath.clamp with Java 21's Math.clamp.
+if (project.hasProperty('generated')) {
+    tasks.register('portSimTests', Sync) {
+        from('../src/test/java') {
+            include 'com/createengines/engine/sim/**'
+            exclude '**/SimMathTest.java'
+        }
+        into layout.buildDirectory.dir('ported/test')
+        filteringCharset = 'UTF-8'
+        filter { String line ->
+            line.replace('.getFirst()', '.get(0)').replace('.threadId()', '.getId()')
+                    .replaceAll(/\bMath\.clamp\(/, 'com.createengines.engine.sim.SimMath.clamp(')
+        }
+    }
+    sourceSets {
+        simTest {
+            java.srcDir layout.buildDirectory.dir('ported/test')
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    configurations.simTestImplementation.extendsFrom configurations.testImplementation
+    configurations.simTestRuntimeOnly.extendsFrom configurations.testRuntimeOnly
+    tasks.named('compileSimTestJava') {
+        dependsOn 'portSimTests'
+        options.encoding = 'UTF-8'
+    }
+    tasks.register('simTest', Test) {
+        group = 'verification'
+        description = "The main build's tests of the shared simulation, on Java 17."
+        testClassesDirs = sourceSets.simTest.output.classesDirs
+        classpath = sourceSets.simTest.runtimeClasspath
+        useJUnitPlatform()
+        workingDir = file('..')
     }
 }
 

@@ -420,6 +420,63 @@ FILE_RULES = [
     ('com/createengines/mixin/ModConfigSpecMixin.java', r'CommentedConfig;\)V', 'CommentedConfig;)I'),
     ('com/createengines/mixin/ModConfigSpecMixin.java', r'CallbackInfo ci\)',
      'org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Integer> ci)'),
+    # a bad fluid name in the Flare Stack's save must not throw (the hostile-data smoke audit)
+    ('com/createengines/content/refinery/FlareStackBlockEntity.java', r'tank\.readFromNBT\(tag\);',
+     SHIM + 'NbtCompat.readTank(tank, tag);'),
+    # a port opens no world an older main build saved (docs/PORTS.md), so only the empty-save check of this class runs
+    ('com/createengines/gametest/LegacyWorldGameTests.java',
+     r'(?s)\t/\*\* Writes the fixture.*?(?=\t@GameTest\(template = "empty"\)\n)', ''),
+    # 1.20.1's own bytes for the same packets (its NBT and block positions are written longer), measured on this build
+    # 2026-12-10; the packet counts and block counts stay the main build's
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'Traffic\(26, 7618\)', 'Traffic(26, 7904)'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'Traffic\(13, 7999 \+', 'Traffic(13, 8160 +'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'Traffic\(2, 578\)', 'Traffic(2, 618)'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'Traffic\(9, 1378 \+', 'Traffic(9, 1513 +'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'Traffic\(96, 28128\)', 'Traffic(95, 28880)'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'Traffic\(4, 3212\)', 'Traffic(4, 3256)'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'Traffic\(12, 3468\)', 'Traffic(12, 3708)'),
+    # wave 7: Create 6.0.8's processing recipes take fluids as its own FluidIngredient
+    ('com/createengines/gametest/CompatRigs.java', r'import net\.minecraftforge\.fluids\.crafting\.SizedFluidIngredient;',
+     'import com.simibubi.create.foundation.fluid.FluidIngredient;'),
+    ('com/createengines/gametest/CompatRigs.java', r'\bSizedFluidIngredient\b', 'FluidIngredient'),
+    ('com/createengines/gametest/CompatRigs.java',
+     r'FluidStack\[\] stacks = wanted\.getFluids\(\);\s*if \(stacks\.length == 0 \|\| !takeOne\(fluids, ingredient -> ingredient\.ingredient\(\)\s*\.test\(stacks\[0\]\)\)\)',
+     'List<FluidStack> stacks = wanted.getMatchingFluidStacks();\n'
+     '\t\t\t\tif (stacks.isEmpty() || !takeOne(fluids, ingredient -> ingredient.test(stacks.get(0))))'),
+    ('com/createengines/gametest/CompatRigs.java', r'\.getRecipes\(\);',
+     '.getRecipes().stream().map(com.createengines.forge.shim.GameTestRecipes::holder).toList();'),
+    # the shim's holder takes any value, so a recipe's type is asked of the recipe
+    ('com/createengines/gametest/CompatRigs.java', r'theirs\.value\(\)\s*\.getType\(\)',
+     '((net.minecraft.world.item.crafting.Recipe<?>) theirs.value()).getType()'),
+    ('com/createengines/gametest/CompatRigs.java', r'ours\.value\(\)\s*\.getType\(\)',
+     '((net.minecraft.world.item.crafting.Recipe<?>) ours.value()).getType()'),
+    # wave 7: 1.20.1 saves a block entity for a schematic without the level, and has no whole-block box of two corners
+    ('com/createengines/gametest/CompatCreateGameTests.java', r'prepareBlockEntityData\(helper\.getLevel\(\), ',
+     'prepareBlockEntityData('),
+    ('com/createengines/gametest/CompatCreateGameTests.java', r'AABB\.encapsulatingFullBlocks\(origin, origin\.offset\(6, 4, 3\)\)',
+     'new AABB(origin, origin.offset(7, 5, 4))'),
+    # Forge 47 has no disableConfigWatcher: porttest's GameTestConfigWatch removes the watch, and fails the run if it cannot
+    ('com/createengines/gametest/HarnessGameTests.java',
+     r'(?s)\t/\*\*\n\t \* With NeoForge\'s file watcher on.*?(?=\t/\*\* The chunks are often)', ''),
+    ('com/createengines/gametest/HarnessGameTests.java', r'import net\.minecraftforge\.fml\.loading\.FMLConfig;\n', ''),
+    ('com/createengines/gametest/SmokeChunkGameTests.java', r'\bLoadedEdgeGameTests\.ticking\(', 'ChunkTicking.ticking('),
+    # 1.20.1 keeps a chunk's holder and a test's bounds to itself; both are read in the dev run only, by their own names
+    ('com/createengines/gametest/ServerBudgetGameTests.java',
+     r'level\.getChunkSource\(\)\.chunkMap\.getVisibleChunkIfPresent\(ChunkPos\.asLong\(cx, cz\)\)',
+     'visibleChunk(level, ChunkPos.asLong(cx, cz))'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java',
+     r'\t/\*\* The positions the chunks over',
+     '\tprivate static ChunkHolder visibleChunk(ServerLevel level, long pos) throws ReflectiveOperationException {\n'
+     '\t\tvar method = net.minecraft.server.level.ChunkMap.class.getDeclaredMethod("getVisibleChunkIfPresent", long.class);\n'
+     '\t\tmethod.setAccessible(true);\n'
+     '\t\treturn (ChunkHolder) method.invoke(level.getChunkSource().chunkMap, pos);\n'
+     '\t}\n\n'
+     '\t/** The positions the chunks over'),
+    # every test with a watcher uses empty_large, 48 x 20 x 48, unturned
+    ('com/createengines/gametest/ServerBudgetGameTests.java', r'AABB bounds = helper\.getBounds\(\);',
+     'AABB bounds = new AABB(helper.absolutePos(BlockPos.ZERO), helper.absolutePos(new BlockPos(48, 20, 48)));'),
+    ('com/createengines/gametest/ServerBudgetGameTests.java',
+     r'head\.getFluid\(\)\s*\.copyWithAmount\(now - last\)', 'new FluidStack(head.getFluid(), now - last)'),
 ] + audit_rules.FILE_RULES  # the client audit's and visual smoke test's own (wave 5), in a file of their own
 FILE_RULES += compat_rules.FILE_RULES  # the optional mods' compatibility (wave 6), likewise
 

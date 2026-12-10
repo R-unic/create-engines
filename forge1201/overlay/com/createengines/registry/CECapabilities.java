@@ -11,6 +11,7 @@ import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.muffler.SootTrapBlockEntity;
 import com.createengines.content.radiator.RadiatorBlockEntity;
 import com.createengines.content.refinery.ColumnPortBlockEntity;
+import com.createengines.content.refinery.FlareStackBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
@@ -25,7 +26,7 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 
 /**
  * Port only: what the main build registers in {@code CEBlockEntities.registerCapabilities}, attached to each block entity
- * as it is made. Keep the two lists in step.
+ * as it is made. port.py fails when a block entity the main build registers is missing here.
  */
 public final class CECapabilities {
 
@@ -48,7 +49,9 @@ public final class CECapabilities {
 		else if (be instanceof ColumnPortBlockEntity port) {
 			provider.add(ForgeCapabilities.FLUID_HANDLER, side -> port.fluidCapability());
 			provider.add(ForgeCapabilities.ITEM_HANDLER, side -> port.itemCapability());
-		} else if (be instanceof SootTrapBlockEntity trap)
+		} else if (be instanceof FlareStackBlockEntity flare)
+			provider.add(ForgeCapabilities.FLUID_HANDLER, flare::fluidCapability);
+		else if (be instanceof SootTrapBlockEntity trap)
 			provider.add(ForgeCapabilities.ITEM_HANDLER, side -> trap.itemCapability());
 		else if (be instanceof AlternatorBlockEntity alternator)
 			provider.add(ForgeCapabilities.ENERGY, side -> alternator.energyOutput());
