@@ -302,15 +302,15 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		boolean turning = getSpeed() != 0 && !isOverStressed();
 		List<BatteryBlockEntity> batteries = batteries(turning);
 		float budget = turning && !batteryCranked ? (float) (gearedSpeed() * CHARGE_PER_RPM * outputShare() * Balance.alternatorCharge) : 0;
-		// A bank this alternator feeds takes nothing from a wire, full or not
-		for (BatteryBlockEntity battery : batteries)
-			battery.feedByAlternator();
+		// A bank this alternator feeds takes nothing from a wire, full or not. Indexed loops, here as above: an iterator is
+		// an allocation each tick unless the JIT happens to remove it
+		for (int i = 0; i < batteries.size(); i++)
+			batteries.get(i)
+				.feedByAlternator();
 		boolean wanted = false;
-		for (BatteryBlockEntity battery : batteries)
-			if (!battery.isFull()) {
-				wanted = true;
-				break;
-			}
+		for (int i = 0; i < batteries.size() && !wanted; i++)
+			wanted = !batteries.get(i)
+				.isFull();
 		// The charge is shared out in proportion to the room each has, so a bank fills evenly
 		float put = wanted ? BatteryBank.fill(batteries, budget) : 0;
 		chargeRate += (put - chargeRate) * RATE_SMOOTHING;
