@@ -12,7 +12,7 @@ links here and says which row of the status table it is. The plan itself (waves,
 | Build | State |
 |---|---|
 | 1.21.1, NeoForge, Create 6.0.10 | **Released.** The main build |
-| 1.20.1, Forge, Create 6.0.8 | **Started.** Wave 0 is done: the simulation is its own module and compiles for Java 17. The Forge build (`forge1201/`) compiles the mod and loads it on a test server, where every block can be placed, saved and broken, and the mod's own GameTests run there: engines build, run and save, and its recipes, advancements, tags, loot tables, commands and packets load and work. It ships the models, textures, sounds, text and Ponder scenes, and a development client passes the main build's client audit on it (models, every Ponder page, a running fleet, sounds and leaks). Its built jar runs on a real Forge 1.20.1 server and client. It has not been released. The current count is in `forge1201/PORT-STATUS.md`. First port to try |
+| 1.20.1, Forge, Create 6.0.8 (the same jar on NeoForge 47) | **Test build, to release with 2.9.0.** Not released yet. The mod's GameTests, the simulation's own tests, the client audit (models, every Ponder page, a running fleet, sounds and leaks) and the built jar in a real server and client pass. It has not been played by hand. The current figures are in `forge1201/PORT-STATUS.md` |
 | 1.20.1, Fabric, Create Fabric 6.0.8.1 | **Dropped.** Not planned |
 | 1.21.1, Fabric | **Not planned.** No official Create 6 for it |
 | Newer Minecraft versions | **Not planned yet** |
@@ -55,7 +55,7 @@ These follow from the Minecraft and loader version, not from the engines:
   models, an element's own light level). True on the port's build now, and checked in a client by the client audit.
 - **Mod IDs and config files** stay the same, so a pack can use the same config files.
 - **Sounds and models** are the same files, redrawn only where the older renderer needs it.
-- **Create's version.** 1.20.1 has Create 6.0.8, the main build 6.0.10. Where the mod leans on something 6.0.10 fixed, the
+- **Create's version.** 6.0.8 is the lowest the port takes, being the only one tested; the main build has 6.0.10. Where the mod leans on something 6.0.10 fixed, the
   port brings that fix back for the mod's own blocks only, and says so here. So far: 6.0.10 treats two speeds within
   1e-4 as equal when a new speed spreads, 6.0.8 needs them exactly equal, and a transmission's gear ratio there and back
   is not always exact in float, so on plain 6.0.8 a transmission could break itself at some speeds. The port compares
@@ -81,8 +81,9 @@ never written as "works".
 
 A port that fails a "Must pass" row is a test build, not a release.
 
-On Forge 1.20.1 so far (2026-12-08): JEI 15.75 is green (it needs `mezz_config`, JEI's own library). Every other optional
-mod is not run yet. The port's progress is in `forge1201/PORT-STATUS.md`.
+On Forge 1.20.1 (2026-12-10): green with JEI (it needs `mezz_config`, JEI's own library), EMI, Jade, Curios, CC: Tweaked
+and KubeJS. Not run: every other optional mod. Pollution of the Realms is not wired up on the port yet, so the port does
+nothing with it. These six rows have not been run on NeoForge 47.
 
 ## What a port does not promise
 
@@ -106,8 +107,8 @@ mod is not run yet. The port's progress is in `forge1201/PORT-STATUS.md`.
   `-Pgenerated` for the whole mod and the load test in `forge1201/porttest/`. `errors.py` summarises a compile log.
 - The jar a player installs is checked in a real Forge 1.20.1 install, server and client: `jarServer jarClient
   -Pgenerated` from `forge1201/` (how to make the installs is in `forge1201/PORT-STATUS.md`). Add `-Pneoforge` for the
-  NeoForge 1.20.1 row: the same jar on a NeoForge 47.1.106 install. Green 2026-12-09 (server 14 pass, client 11 of 12 mixins,
-  the twelfth being the expected `GameTestStartMixin`); the GameTests, client audit and optional-mod rows are not run on it.
+  NeoForge 1.20.1 row: the same jar on a NeoForge 47.1.106 install. Green 2026-12-10, as are the GameTests and the client
+  audit there; the optional-mod rows are not run on it.
 
 Guards that pin behaviour (`compat/behaviour.txt`, `compat/trajectories.txt`, the manifest, the world fixtures) stay
 single and shared. A port may add entries for itself and never edits an existing one.

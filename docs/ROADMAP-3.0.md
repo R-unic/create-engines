@@ -3476,6 +3476,12 @@ branch as a record of what worked.
 - **2026-12-10, asked by the author:** the port publishes from the same tag as the main build, under the same version
   number (answers open question 4: `X.Y.Z-1.20.1`). Its gate and Part 3 boxes are a section of that release's record, not
   a record of its own, and the record names its channel.
+- **2026-12-10, the author:** the ports release with 2.9.0, and Create 6.0.8 is the lowest version supported, being the only
+  one tested (answers open question 2; `mods.toml` already asks for `[6.0.8,6.1)`).
+- **2026-12-10, wave 7 done.** The remaining GameTest classes are carried, except those about Sable, the flywheel parts,
+  optional mods not wired up, the tutorial video and 1.21's own codecs; the simulation's tests run on Java 17 (`simTest`).
+  It found two port bugs, both fixed: pipes could not feed the Flare Stack, and a corrupted Flare Stack save threw. The
+  figures of the last run are in `forge1201/PORT-STATUS.md`.
 
 ### Tier 2: a design written, waiting for the author
 
