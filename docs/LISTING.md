@@ -1942,6 +1942,10 @@ Uploads are automatic, from `.github/workflows/publish.yml`. It builds with the 
 Modrinth and CurseForge. The changelog is the `## Changelog for X.Y.Z` section of this file when one matches the tag,
 otherwise the commit subjects since the last tag.
 
+The same run then builds the Forge 1.20.1 jar ([PORTS.md](PORTS.md)) and uploads it as `X.Y.Z-1.20.1` (loaders Forge and
+NeoForge), with a link to PORTS.md above the same changelog. On a release tag its channel is the `Forge 1.20.1 channel:`
+line of the release record (`skip` uploads none); beta, alpha and prototype builds use their own channel.
+
 | Do this | You get |
 |---|---|
 | `git tag v0.2.0 && git push origin v0.2.0` | a release |
@@ -1968,4 +1972,5 @@ public, and Modrinth may not accept uploads until its first review passes. While
 cannot be looked up without the token's "Read projects" scope: add that scope, or set `MODRINTH_ID` to the project's ID.
 
 A failed upload does not stop the other site, but the run still fails. Rerunning it uploads again to any site that
-succeeded, so when one site worked, upload to the other by hand with the jar from the run's artifacts.
+succeeded, so when one site worked, upload to the other by hand with the jar from the run's artifacts. The 1.20.1 jar is
+a separate job (`port`): if only it fails to build, rerun that job alone.

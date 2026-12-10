@@ -107,5 +107,10 @@ is free to, because the Forge 1.20.1 build is generated from it.
 
 ## Forge port
 
-The Forge 1.20.1 port lives in `../create-engines-port/forge1201`. Keep progress and next steps in `forge1201/PORT-STATUS.md`
-and update it before you stop. For "continue the forge port", read it first.
+Work on the mod only: `forge1201/` generates the 1.20.1 build from `src/main/java`, and CI (`port.yml`) builds and tests it on
+every push. A red port run is part of the change: check with `python tools/ce_run.py port-compile --copy NAME` and fix the
+rewrite rule or overlay, not the main code. After changing a file that has an overlay, carry the change over, then
+`python tools/port_overlays.py --accept PATH`.
+
+For port work itself ("continue the forge port"), read `forge1201/PORT-STATUS.md` first and update it before you stop; the
+worktree is `../create-engines-port`.

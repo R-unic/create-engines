@@ -3473,6 +3473,9 @@ branch as a record of what worked.
   version, with a record of its own in `docs/releases/`); (5) whether a Fabric port is dropped for good (the plan says so).
 - **The port is its own release** under [STABILITY.md](STABILITY.md): its own signed record, its own gate run on the port, the
   author's Part 3, and a status row that says what it is. The main build's promises stay about the main build.
+- **2026-12-10, asked by the author:** the port publishes from the same tag as the main build, under the same version
+  number (answers open question 4: `X.Y.Z-1.20.1`). Its gate and Part 3 boxes are a section of that release's record, not
+  a record of its own, and the record names its channel.
 
 ### Tier 2: a design written, waiting for the author
 
