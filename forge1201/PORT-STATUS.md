@@ -175,3 +175,10 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - `aRunningAlternatorWithNothingToChargeAllocatesNothingATick`: passes in a full Forge run, but run alone (`CE_PORT_ONLY`) it
   reads 64 bytes a tick, and with the measuring code added it read 3. The allocation is not in the capability lookups, the
   ghost check, Create's tick or the config reads (each measured); it is JIT-dependent on Java 17. Cause not found; the limit is untouched.
+
+## Publishing (2026-12-10)
+
+- `publish.yml` builds and uploads this jar beside the main one on every tag (job `port`, `-Pmod_version` from the tag; channel
+  from the release record). The `2.9.0-rc` in `gradle.properties` is for local builds only. CI runs `build` and nothing else here.
+- `overlay/.../CEComponents.java` gained `SEAL_LEAK` (the port did not compile after the diesel runaway). `build -Pgenerated` is
+  green from a clean export; GameTests and the client audit have not been run since.

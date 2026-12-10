@@ -11,8 +11,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
- * Hand-ported: 1.20.1 has no data components to register, so each one is an entry of the item's NBT under its id. Keep the
- * four in step with the main build's file; the names and the codecs are the same.
+ * Hand-ported: 1.20.1 has no data components to register, so each one is an entry of the item's NBT under its id. Keep them
+ * in step with the main build's file; the names and the codecs are the same.
  */
 public final class CEComponents {
 
@@ -24,6 +24,9 @@ public final class CEComponents {
 
 	/** How worn a part is, 0 new to 1 spent. Absent on a new part. */
 	public static final Supplier<DataComponentType<Double>> WEAR = component("wear", Codec.doubleRange(0, 1));
+
+	/** Carried by the item of a turbocharger broken while its oil seal was leaking. */
+	public static final Supplier<DataComponentType<Boolean>> SEAL_LEAK = component("seal_leak", Codec.BOOL);
 
 	/** Carried by the item of a block that was broken while failed. Absent on every other stack. */
 	public static final Supplier<DataComponentType<Boolean>> FAILED = component("failed", Codec.BOOL);
