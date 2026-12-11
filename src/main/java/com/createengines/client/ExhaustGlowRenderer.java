@@ -27,6 +27,8 @@ public class ExhaustGlowRenderer<T extends ManifoldBlockEntity> extends SafeBloc
 
 	/** The least light the ember is drawn in, block and sky. */
 	private static final int EMBER_LIGHT = 6;
+	/** The six sides once: {@code Direction.values()} makes a new array on every call, and this draws every hot pipe every frame. */
+	private static final Direction[] SIDES = Direction.values();
 
 	public ExhaustGlowRenderer(BlockEntityRendererProvider.Context context) {
 	}
@@ -44,7 +46,7 @@ public class ExhaustGlowRenderer<T extends ManifoldBlockEntity> extends SafeBloc
 		int lit = LightTexture.pack(Math.max(LightTexture.block(light), EMBER_LIGHT), Math.max(LightTexture.sky(light), EMBER_LIGHT));
 		// See-through only while it is coming up, so a settled glow needs no sorting
 		VertexConsumer vertices = buffer.getBuffer(alpha < 255 ? RenderType.translucent() : RenderType.solid());
-		for (Direction direction : Direction.values())
+		for (Direction direction : SIDES)
 			if (state.getValue(ManifoldBlock.CONNECTIONS.get(direction)))
 				CachedBuffers.partial(models[direction.ordinal()], state)
 					.light(lit)
