@@ -1,12 +1,12 @@
-# Brazilian Portuguese (`pt_br`): 0% translated
+# Brazilian Portuguese (`pt_br`): 32% translated
 
 | | Lines |
 |---|---|
-| In the English | 1534 |
-| Translated and shipped | 0 |
+| In the English | 1539 |
+| Translated and shipped | 504 |
 | of which written by people | 0 |
-| of which made by the machine | 0 |
-| Still English | 1534 |
+| of which made by the machine | 504 |
+| Still English | 1035 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
