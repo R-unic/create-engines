@@ -475,6 +475,16 @@ public class BlueprintGameTests {
 			var read = net.minecraft.nbt.NbtIo.readCompressed(dir.resolve(first), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
 			if (!read.equals(tag))
 				helper.fail("the file does not hold what was written");
+			// With every name up to the limit taken, a write is refused and no earlier schematic is touched
+			byte[] sentinel = {1, 2, 3};
+			for (int copy = 2; copy < 1000; copy++)
+				java.nio.file.Files.write(dir.resolve("engine_site_" + copy + ".nbt"), sentinel);
+			java.nio.file.Files.write(dir.resolve("engine_site.nbt"), sentinel);
+			if (BlueprintSchematic.write(blueprint, dir) != null)
+				helper.fail("a write went ahead with every name taken");
+			for (int copy = 2; copy < 1000; copy++)
+				if (!java.util.Arrays.equals(sentinel, java.nio.file.Files.readAllBytes(dir.resolve("engine_site_" + copy + ".nbt"))))
+					helper.fail("engine_site_" + copy + ".nbt was overwritten");
 		} finally {
 			try (var files = java.nio.file.Files.list(dir)) {
 				for (var file : files.toList())
