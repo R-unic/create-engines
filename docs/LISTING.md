@@ -241,7 +241,7 @@ covers only what its checks try, not every way of playing the two together.
 
 ## 🌍 Translations
 
-The mod ships in English, Russian, Simplified Chinese and Turkish, with part of Brazilian Portuguese. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
+The mod ships in English, Russian, Simplified Chinese, Turkish and Brazilian Portuguese. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
 
 | Language | Lines translated |
 |---|---|

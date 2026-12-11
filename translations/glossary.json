@@ -48,7 +48,11 @@
     "join": "Pipes join a face means they connect to it.",
     "against": "Means touching or beside the column, not above it.",
     "Wood Liquor": "The glossary spells it without ё.",
-    "Catalyst Section": "Always the same one name for the part, not a longer variant."
+    "Catalyst Section": "Always the same one name for the part, not a longer variant.",
+    "coolant": "The cooling fluid for engines and radiators.",
+    "nitre": "Saltpetre, the ingredient of nitre solution; not nitrous oxide.",
+    "crank throw": "One crank arm of a crankshaft that cylinders mount on; not the whole crankshaft and not Create's Hand Crank.",
+    "throttle body": "The Throttle block; Butterfly Valve is a separate item."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},
@@ -94,7 +98,7 @@
     "steam engine": {"tr_tr": "buhar motoru"},
     "stress units": {"tr_tr": "stres birimi"},
     "drive": {"tr_tr": "tahrik"},
-    "fuel metering": {"tr_tr": "Yakıt Dozajı"},
+    "fuel metering": {"tr_tr": "Yakıt Dozajı", "pt_br": "dosagem de combustível"},
     "sneak": {"tr_tr": "çömel"},
     "valve": {"tr_tr": "supap", "pt_br": "válvula"},
     "drag": {"tr_tr": "sürtünme"},
@@ -125,7 +129,10 @@
     "head": {"pt_br": "cabeçote"},
     "engine oil": {"pt_br": "óleo de motor"},
     "alternator": {"pt_br": "alternador"},
-    "rotor": {"pt_br": "rotor"}
+    "rotor": {"pt_br": "rotor"},
+    "used oil": {"pt_br": "óleo usado"},
+    "nitre": {"pt_br": "salitre"},
+    "throttle body": {"pt_br": "corpo de borboleta"}
   },
   "skip": {
     "bank": [
