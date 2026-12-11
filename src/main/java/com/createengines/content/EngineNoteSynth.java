@@ -39,7 +39,13 @@ public final class EngineNoteSynth {
 		 * @param sharpness    how hard each firing cracks, 0 to 1: boost, a hot engine and a hard-worked one crack harder
 	 */
 	public record Params(float rpm, float[] firingAngles, float firingShare, float load, float combustion, float size,
-							 float sharpness, float roughness, Voice voice) {
+							 float sharpness, float roughness, Voice voice, float voiceRpm) {
+
+				/** A voice that rises with the same speed the firings keep. */
+				public Params(float rpm, float[] firingAngles, float firingShare, float load, float combustion, float size,
+							  float sharpness, float roughness, Voice voice) {
+					this(rpm, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice, rpm);
+				}
 
 			/** An engine of middling size and sharpness. */
 			public Params(float rpm, float[] firingAngles, float firingShare, float load, float combustion) {
@@ -56,12 +62,21 @@ public final class EngineNoteSynth {
 
 		/** The same engine at another speed. */
 		Params atRpm(float speed) {
-			return new Params(speed, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice);
+			return new Params(speed, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice, voiceRpm);
+		}
+
+		/**
+		 * The same engine whose voice rises with {@code speed} while its firings keep their own. The firings follow the drawn
+		 * crank, which the engine sends a new speed to only now and then, in steps; the voice follows the engine's own
+		 * speed, which moves smoothly.
+		 */
+		Params voicedAt(float speed) {
+			return new Params(rpm, firingAngles, firingShare, load, combustion, size, sharpness, roughness, voice, speed);
 		}
 
 		/** The same engine working harder or less hard. */
 		Params atLoad(float worked) {
-			return new Params(rpm, firingAngles, firingShare, worked, combustion, size, sharpness, roughness, voice);
+			return new Params(rpm, firingAngles, firingShare, worked, combustion, size, sharpness, roughness, voice, voiceRpm);
 		}
 	}
 
@@ -225,6 +240,8 @@ public final class EngineNoteSynth {
 	private double phase;
 	private int nextEvent;
 	private float rpm;
+	/** The speed the voice's pitch rises with: smoothed as {@link #rpm} is, but from {@link Params#voiceRpm}. */
+	private float voiceRpm;
 	private float load;
 	private float combustion;
 	private final NoteUndertone under = new NoteUndertone();
@@ -546,7 +563,7 @@ public final class EngineNoteSynth {
 				if (playing.kind.dies()) {
 					// The crank has stopped: quiet at once, and not back up to speed before the game thread next says so
 					prepared = NotePrepared.of(Params.SILENT, null);
-					rpm = combustion = 0;
+					rpm = voiceRpm = combustion = 0;
 					locked = false;
 					correction = 0;
 					bangs.rest(playing.kind.slam, playing.kind.sigh);
@@ -559,10 +576,11 @@ public final class EngineNoteSynth {
 		NotePrepared state = prepared;
 		Params p = state.params();
 		rpm += (p.rpm - rpm) * FOLLOW;
+		voiceRpm += (p.voiceRpm - voiceRpm) * FOLLOW;
 		load += (p.load - load) * FOLLOW;
 		combustion += (p.combustion - combustion) * FOLLOW;
 		if (playing != null && playing.kind.dies()) {
-			rpm = playing.rpm();
+			rpm = voiceRpm = playing.rpm();
 			combustion = DYING_COMBUSTION;
 		}
 		if (state != taken) {
@@ -683,7 +701,7 @@ public final class EngineNoteSynth {
 	private float boomShare;
 
 	private void refreshSlow() {
-		rev(NoteRev.of(rpm, topRpm));
+		rev(NoteRev.of(voiceRpm, topRpm));
 		float eventsPerSecond = angles.length * rpm / 120f;
 		firingsASecond = eventsPerSecond;
 		float stretch = Math.clamp(RINGS_ON_BELOW / (eventsPerSecond + 0.01f), 1f, MOST_STRETCH);
@@ -789,7 +807,7 @@ public final class EngineNoteSynth {
 		gesture = null;
 		locked = false;
 		correction = 0;
-		rpm = load = combustion = 0;
+		rpm = voiceRpm = load = combustion = 0;
 		under.clear();
 		bed.clear();
 		flow.clear();

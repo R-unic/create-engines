@@ -39,7 +39,10 @@ final class EngineNoteDrive {
 		float drawn = crank.getTheoreticalSpeed();
 		synth.setTopRpm((float) OutputGearing.shaftLimit(CEConfig.RPM_SCALE.get(),
 			AllConfigs.server().kinetics.maxRotationSpeed.get()));
-		synth.set(ahead(wanted.atRpm(EngineChorus.noteRpm(summary.rpm(), drawn)), System.nanoTime()));
+		// The firings follow the drawn crank, whose speed the engine sends only every half second or so and in steps of a
+		// few percent (ShaftPublisher): heard as the pitch, those were stairs. The voice rises with the engine's own speed.
+		synth.set(ahead(wanted.atRpm(EngineChorus.noteRpm(summary.rpm(), drawn)).voicedAt(Math.abs(summary.rpm())),
+			System.nanoTime()));
 		synth.setMuffling(summary.muffling());
 		if (!Double.isNaN(phase) && EngineChorus.followsDrawing(summary.rpm(), drawn))
 			synth.sight(phase, seenAt);

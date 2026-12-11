@@ -865,7 +865,8 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - *The rise* (`NoteRev`). Pipes, booms, both resonances, the roar's band, the top rolloff and the thump move together,
     4 semitones for each doubling of speed from 64 to 256 RPM (about 6.7 from 80), and, as the author then asked, 2 for
     each doubling from 256 to 2048. Past 256 the boom and thump stay, as the engine's weight. Catches and stalls follow
-    it too.
+    it too. The rise follows the engine's own speed, not the drawn crank's: that is sent to the shaft only every half
+    second and in steps of 1% to 4%, which was heard as stairs in the pitch (the author, 2026-12-11).
     Firing times, crack, knock, casing, mufflers and distance do not move. This supersedes the resonances standing still
     in *Resonances* above.
   - *Anchored at 256.* There the voice is exactly as tuned before. Anchored at idle instead, so that it only rose above
