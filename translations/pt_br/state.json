@@ -1,5 +1,2072 @@
 {
   "human_seen": {},
-  "machine": {},
-  "rejected": {}
+  "machine": {
+    "advancement.create_engines.builder.bank_builder": {
+      "h": "a1798fa3a044",
+      "t": "Linha de Montagem"
+    },
+    "advancement.create_engines.builder.bank_builder.desc": {
+      "h": "b3b9ddac5167",
+      "t": "Use um Construtor de Bancada em um Virabrequim para posicionar seus cilindros e cabeçotes com um clique."
+    },
+    "advancement.create_engines.builder.camshaft": {
+      "h": "589e6e45b04c",
+      "t": "A Sincronização é Tudo"
+    },
+    "advancement.create_engines.builder.camshaft.desc": {
+      "h": "3078e3e939ac",
+      "t": "Faça um motor funcionar cujas válvulas são abertas por um Comando de Válvulas, engrenadas à metade da velocidade do virabrequim."
+    },
+    "advancement.create_engines.builder.coupled_cranks": {
+      "h": "3b8bf648c47a",
+      "t": "Em Sintonia"
+    },
+    "advancement.create_engines.builder.coupled_cranks.desc": {
+      "h": "63bcaa7863cd",
+      "t": "Faça um motor com quatro ou mais cilindros cujos virabrequins estão engrenados juntos, para que girem como um só."
+    },
+    "advancement.create_engines.builder.eight_cylinders": {
+      "h": "95e825c115c9",
+      "t": "Oito é Suficiente"
+    },
+    "advancement.create_engines.builder.eight_cylinders.desc": {
+      "h": "80977627a719",
+      "t": "Faça um motor com oito cilindros de ignição."
+    },
+    "advancement.create_engines.builder.engine_casing": {
+      "h": "a4e9adeec68f",
+      "t": "Sob o Capô"
+    },
+    "advancement.create_engines.builder.engine_casing.desc": {
+      "h": "7919a0e2afab",
+      "t": "Faça um motor com quatro ou mais blocos de Casing para Motor construídos ao redor de seus cilindros."
+    },
+    "advancement.create_engines.builder.flat_engine": {
+      "h": "27bee26a273d",
+      "t": "Rebelião Boxer"
+    },
+    "advancement.create_engines.builder.flat_engine.desc": {
+      "h": "19beb4bf8749",
+      "t": "Faça um motor com quatro ou mais cilindros com bancos opostos nos mesmos virabrequins."
+    },
+    "advancement.create_engines.builder.four_cylinders": {
+      "h": "fc56eb7c597a",
+      "t": "Quatro no Chão"
+    },
+    "advancement.create_engines.builder.four_cylinders.desc": {
+      "h": "06ff11e39b01",
+      "t": "Faça um motor com quatro cilindros em funcionamento."
+    },
+    "advancement.create_engines.builder.master_builder": {
+      "h": "4ef8cd18cc94",
+      "t": "Mestre Construtor"
+    },
+    "advancement.create_engines.builder.master_builder.desc": {
+      "h": "438ee4469457",
+      "t": "Complete a pista do construtor: um motor de doze cilindros com virabrequim rígido, virabrequins acoplados, um motor em V, um motor plano, ignição uniforme, um comando de válvulas tipo 'valley' e um Wankel."
+    },
+    "advancement.create_engines.builder.pipework": {
+      "h": "b399a4dc3c86",
+      "t": "Espaço para Respirar"
+    },
+    "advancement.create_engines.builder.pipework.desc": {
+      "h": "5d4251989fc2",
+      "t": "Faça um motor que aspira ar e libera o escape através de coletores tubulares."
+    },
+    "advancement.create_engines.builder.rotary_engine": {
+      "h": "5813eccbed38",
+      "t": "Válvula? Que Válvula?"
+    },
+    "advancement.create_engines.builder.rotary_engine.desc": {
+      "h": "58e1f29e7608",
+      "t": "Faça um motor com um Rotor do Motor, que gira em seu eixo excêntrico a um terço da velocidade do eixo e não possui válvulas nem comando de válvulas. Ele precisa de uma vela."
+    },
+    "advancement.create_engines.builder.sixteen_cylinders": {
+      "h": "533f441434ee",
+      "t": "Dinheiro de Hipercarro"
+    },
+    "advancement.create_engines.builder.sixteen_cylinders.desc": {
+      "h": "9ca73487cf1c",
+      "t": "Faça um motor com dezesseis cilindros em funcionamento."
+    },
+    "advancement.create_engines.builder.twelve_cylinders": {
+      "h": "8ed335d21578",
+      "t": "Doze Pistões Furiosos"
+    },
+    "advancement.create_engines.builder.twelve_cylinders.desc": {
+      "h": "19752324254a",
+      "t": "Faça um motor com doze cilindros em funcionamento."
+    },
+    "advancement.create_engines.builder.valley_cam": {
+      "h": "67ce973c870a",
+      "t": "Comando no Vale"
+    },
+    "advancement.create_engines.builder.valley_cam.desc": {
+      "h": "948860e1d3eb",
+      "t": "Faça um motor onde um `Câmbio` controla cilindros em diferentes bancos do mesmo `Virabrequim`."
+    },
+    "advancement.create_engines.builder.vee_engine": {
+      "h": "c909329616ac",
+      "t": "Vee para a Vitória"
+    },
+    "advancement.create_engines.builder.vee_engine.desc": {
+      "h": "2eac749dec06",
+      "t": "Faça um motor com quatro ou mais cilindros, com dois bancos no mesmo `Virabrequim`, separados por um quarto de volta."
+    },
+    "advancement.create_engines.chief_engineer": {
+      "h": "a6548c898b82",
+      "t": "Engenheiro-Chefe"
+    },
+    "advancement.create_engines.chief_engineer.desc": {
+      "h": "b297e99aa54d",
+      "t": "Complete todas as etapas: construção, potência, ajuste, transmissão, combustível e manutenção."
+    },
+    "advancement.create_engines.driveline.alternator": {
+      "h": "eb13105aa8ac",
+      "t": "Mantendo as Luzes Acessas"
+    },
+    "advancement.create_engines.driveline.alternator.desc": {
+      "h": "1e012a2c730f",
+      "t": "Gire o `Eixo` de um `Alternador` para colocar carga de volta em uma `Bateria`."
+    },
+    "advancement.create_engines.driveline.every_gear": {
+      "h": "2c09104cfcee",
+      "t": "Mestre das Marchas"
+    },
+    "advancement.create_engines.driveline.every_gear.desc": {
+      "h": "5332914dba8d",
+      "t": "Mude uma `Transmissão` carregada por todas as treze marchas e a marcha ré."
+    },
+    "advancement.create_engines.driveline.flywheel": {
+      "h": "2f1e2a22db4d",
+      "t": "Superando Desafios"
+    },
+    "advancement.create_engines.driveline.flywheel.desc": {
+      "h": "16e994cd56d2",
+      "t": "Faça um motor com um `Volante de Inércia` no `Virabrequim` que gire suavemente o suficiente para manter sua potência máxima."
+    },
+    "advancement.create_engines.driveline.full_driveline": {
+      "h": "2531d256893d",
+      "t": "Transmissão Completa"
+    },
+    "advancement.create_engines.driveline.full_driveline.desc": {
+      "h": "5b6cd9bb1dbc",
+      "t": "Complete a etapa de transmissão: todas as marchas, uma `Bateria` carregada, um `Volante de Inércia` suavizando o motor e um `Regulador` controlado por `Redstone`."
+    },
+    "advancement.create_engines.driveline.transmission": {
+      "h": "0b7df8f356f3",
+      "t": "Mudando de Marcha"
+    },
+    "advancement.create_engines.driveline.transmission.desc": {
+      "h": "7635834a8a9a",
+      "t": "Mude a marcha de uma `Transmissão` que está transmitindo força."
+    },
+    "advancement.create_engines.first_light.alive": {
+      "h": "508d8e17842a",
+      "t": "Está Vivo!"
+    },
+    "advancement.create_engines.first_light.alive.desc": {
+      "h": "dc9b3e0ed396",
+      "t": "Faça um motor funcionar com sua própria energia."
+    },
+    "advancement.create_engines.first_light.crankshaft": {
+      "h": "6b40594d2db3",
+      "t": "Base do Motor"
+    },
+    "advancement.create_engines.first_light.crankshaft.desc": {
+      "h": "8003206db28c",
+      "t": "Crie um Virabrequim, a base sobre a qual todo motor é construído."
+    },
+    "advancement.create_engines.first_light.cylinder": {
+      "h": "5d7877453709",
+      "t": "Ambição do Cilindro"
+    },
+    "advancement.create_engines.first_light.cylinder.desc": {
+      "h": "0f606ba2ee0d",
+      "t": "Crie um Cilindro, e adicione um pistão e uma Biela."
+    },
+    "advancement.create_engines.first_light.flooded": {
+      "h": "8e4701e4e952",
+      "t": "Não é Ar"
+    },
+    "advancement.create_engines.first_light.flooded.desc": {
+      "h": "5a3542daff89",
+      "t": "Faça um motor funcionar submerso, ou abra sua admissão de ar ou Saída de Escape ali. Nada pega fogo lá embaixo."
+    },
+    "advancement.create_engines.first_light.stalled": {
+      "h": "233f380004f8",
+      "t": "Parar"
+    },
+    "advancement.create_engines.first_light.stalled.desc": {
+      "h": "02f401ac2f9a",
+      "t": "Deixe um motor em funcionamento parar sozinho."
+    },
+    "advancement.create_engines.first_light.starter": {
+      "h": "9cd02781940f",
+      "t": "Ligue a Chave"
+    },
+    "advancement.create_engines.first_light.starter.desc": {
+      "h": "5b9ad998b7d6",
+      "t": "Faça um motor funcionar com um Motor de Partida."
+    },
+    "advancement.create_engines.first_light.sump": {
+      "h": "99361b04cd95",
+      "t": "Cárter de Óleo"
+    },
+    "advancement.create_engines.first_light.sump.desc": {
+      "h": "0a7d962662c5",
+      "t": "Faça um motor funcionar com óleo fornecido por um Cárter de Óleo posicionado contra seu virabrequim ou cabeçote."
+    },
+    "advancement.create_engines.first_light.warmed_up": {
+      "h": "f4d73cf13c63",
+      "t": "Temperatura de Operação"
+    },
+    "advancement.create_engines.first_light.warmed_up.desc": {
+      "h": "9f40d5eb936f",
+      "t": "Mantenha um motor funcionando até que o bloco aqueça completamente. Um motor frio causa atrito até atingir a temperatura ideal."
+    },
+    "advancement.create_engines.fuel.closed_loop": {
+      "h": "e3f5ddc38dd3",
+      "t": "Ciclo Fechado"
+    },
+    "advancement.create_engines.fuel.closed_loop.desc": {
+      "h": "713a70da9da2",
+      "t": "Complete a linha de combustível: queime gasolina, etanol e óleo usado, superaqueça com o escape e acenda um motor de combustível duplo."
+    },
+    "advancement.create_engines.fuel.combined_cycle": {
+      "h": "c672fcf7f3a3",
+      "t": "Ciclo Combinado"
+    },
+    "advancement.create_engines.fuel.combined_cycle.desc": {
+      "h": "7f034e1ca898",
+      "t": "Aqueça um boiler com o escape de um motor: coloque um Tanque de Fluidos sobre um Trocador de Calor de Escape quente e utilize um Motor a Vapor da Create para aquecê-lo."
+    },
+    "advancement.create_engines.fuel.diesel": {
+      "h": "10f7fcaa7c70",
+      "t": "Receita do Rudolf"
+    },
+    "advancement.create_engines.fuel.diesel.desc": {
+      "h": "b3ea9651fb67",
+      "t": "Faça um motor funcionar com Diesel, que inflama facilmente sob compressão."
+    },
+    "advancement.create_engines.fuel.dual_fuel": {
+      "h": "1996b7140f8e",
+      "t": "Luz Piloto"
+    },
+    "advancement.create_engines.fuel.dual_fuel.desc": {
+      "h": "a32c4b8bd281",
+      "t": "Direcione o diesel para o tanque piloto de uma bacia de óleo e acenda gasolina ou etanol em um motor sem vela."
+    },
+    "advancement.create_engines.fuel.ethanol": {
+      "h": "72947a4fab66",
+      "t": "Destilado Caseiro"
+    },
+    "advancement.create_engines.fuel.ethanol.desc": {
+      "h": "555dbb3859a2",
+      "t": "Faça um motor a gasolina funcionar com Etanol, fermentado a partir de colheitas e destilado em uma bacia aquecida. Seu ponto de autoignição é tão alto que o aumento de pressão não o acenderá prematuramente."
+    },
+    "advancement.create_engines.fuel.ethanol_boost": {
+      "h": "e1015bb4e792",
+      "t": "Frio Sob Pressão"
+    },
+    "advancement.create_engines.fuel.ethanol_boost.desc": {
+      "h": "f248d6277ad4",
+      "t": "Faça um motor com aumento de pressão funcionar com Etanol, com a mistura comprimida passando pelo calor onde a gasolina se inflamaria prematuramente e perderia potência. O Etanol espera pela vela e seu ponto de ebulição resfria a mistura."
+    },
+    "advancement.create_engines.fuel.fouled_plug": {
+      "h": "50c655dceb19",
+      "t": "Sujeira Total"
+    },
+    "advancement.create_engines.fuel.fouled_plug.desc": {
+      "h": "cb55484c1e3e",
+      "t": "Faça um motor a gasolina funcionar com uma mistura tão rica que a fuligem se acumula em sua vela."
+    },
+    "advancement.create_engines.fuel.gasoline": {
+      "h": "1d4dc2224e8a",
+      "t": "Gosto Refinado"
+    },
+    "advancement.create_engines.fuel.gasoline.desc": {
+      "h": "891078f256b5",
+      "t": "Faça um motor funcionar com Gasolina. Ele não acende por compressão, então precisa de uma faísca."
+    },
+    "advancement.create_engines.fuel.heat_exchanger": {
+      "h": "6dc07745aff4",
+      "t": "Nada a Perder"
+    },
+    "advancement.create_engines.fuel.heat_exchanger.desc": {
+      "h": "a252ec5b7e34",
+      "t": "Faça um motor cujo escape passa por um Trocador de Calor de Escape quente o suficiente para cozinhar receitas de bacia aquecida, com a bacia em cima."
+    },
+    "advancement.create_engines.fuel.smoke_signals": {
+      "h": "2d512bbba0c2",
+      "t": "Sinais de Fumaça"
+    },
+    "advancement.create_engines.fuel.smoke_signals.desc": {
+      "h": "2247cba2b817",
+      "t": "Faça o motor funcionar com tanta riqueza que o combustível sai do escape como fumaça preta."
+    },
+    "advancement.create_engines.fuel.spark_plug": {
+      "h": "a7e72e6c246c",
+      "t": "Faísca de Gênio"
+    },
+    "advancement.create_engines.fuel.spark_plug.desc": {
+      "h": "11fe5f76fec4",
+      "t": "Faça um motor cujo combustível é aceso por uma Vela, com uma Bateria para fornecer as faíscas."
+    },
+    "advancement.create_engines.fuel.thinned_oil": {
+      "h": "48f0ba23457d",
+      "t": "Combustível no Óleo"
+    },
+    "advancement.create_engines.fuel.thinned_oil.desc": {
+      "h": "00997e822d8b",
+      "t": "Faça o motor funcionar com uma mistura rica por tanto tempo que o combustível não queimado dilui o Óleo de Motor."
+    },
+    "advancement.create_engines.power.anti_lag": {
+      "h": "6df7f8ca612a",
+      "t": "Bang Bang"
+    },
+    "advancement.create_engines.power.anti_lag.desc": {
+      "h": "2a6eb4f07afc",
+      "t": "Configure o sistema anti-lag de um Turbocompressor e mantenha-o ativo sem o Tubo de Aceleração, queimando combustível no escapamento."
+    },
+    "advancement.create_engines.power.big_boost": {
+      "h": "360708c67f47",
+      "t": "Big Boost"
+    },
+    "advancement.create_engines.power.big_boost.desc": {
+      "h": "9a7d924f4210",
+      "t": "Aumente a pressão de um Turbocompressor até atingir uma barra completa de pressão."
+    },
+    "advancement.create_engines.power.blow_off": {
+      "h": "3035f942d7f0",
+      "t": "Psssht"
+    },
+    "advancement.create_engines.power.blow_off.desc": {
+      "h": "edf72904b379",
+      "t": "Descarregue o aumento de um turbocompressor com um sinal de redstone."
+    },
+    "advancement.create_engines.power.heavy_duty": {
+      "h": "c30a45605d61",
+      "t": "Robusto"
+    },
+    "advancement.create_engines.power.heavy_duty.desc": {
+      "h": "30b49fad3eee",
+      "t": "Faça um motor com uma classificação de 16384 Stres Birimi ou mais: o equivalente a um Motor a Vapor do Create."
+    },
+    "advancement.create_engines.power.overloaded": {
+      "h": "e0e104cbf1f0",
+      "t": "Sobrecarga"
+    },
+    "advancement.create_engines.power.overloaded.desc": {
+      "h": "254c3e4bf45a",
+      "t": "Faça um motor solicitar mais torque do que sua classificação permite."
+    },
+    "advancement.create_engines.power.power_plant": {
+      "h": "96d21700ecc1",
+      "t": "Usina de Energia"
+    },
+    "advancement.create_engines.power.power_plant.desc": {
+      "h": "d6d4d24b71e4",
+      "t": "Complete a linha de energia: o equivalente a oito Motores a Vapor, com rotação máxima, alto aumento, duplo compressor, peças de precisão, anti-lag e um Compressor de Transmissão Variável em overdrive."
+    },
+    "advancement.create_engines.power.precision_engine": {
+      "h": "6479f1272faa",
+      "t": "Projetado"
+    },
+    "advancement.create_engines.power.precision_engine.desc": {
+      "h": "dca18ae9e93f",
+      "t": "Faça um motor com quatro ou mais cilindros construído inteiramente com peças de precisão."
+    },
+    "advancement.create_engines.power.redline": {
+      "h": "4cdc68082e02",
+      "t": "Rotação Máxima"
+    },
+    "advancement.create_engines.power.redline.desc": {
+      "h": "0197d8293a17",
+      "t": "Faça um motor girar mais rápido que 240 RPM, próximo ao limite que o Create permite."
+    },
+    "advancement.create_engines.power.steam_beater": {
+      "h": "e5094a78f856",
+      "t": "Vapor é para Bules"
+    },
+    "advancement.create_engines.power.steam_beater.desc": {
+      "h": "14b688a722e9",
+      "t": "Faça um motor com uma classificação de 65536 Stres Birimi ou mais: o equivalente a quatro Motores a Vapor do Create, tudo em um único virabrequim."
+    },
+    "advancement.create_engines.power.steam_titan": {
+      "h": "6b07aeb52f16",
+      "t": "Titã da Indústria"
+    },
+    "advancement.create_engines.power.steam_titan.desc": {
+      "h": "15d0eaf17827",
+      "t": "Classifique um motor para uma quantidade de Stres Birimi equivalente a dezesseis Motores a Vapor."
+    },
+    "advancement.create_engines.power.supercharger": {
+      "h": "8ed4425a3fde",
+      "t": "Superalimentação"
+    },
+    "advancement.create_engines.power.supercharger.desc": {
+      "h": "52574452420e",
+      "t": "Execute um Compressor com 0,3 bar de pressão de sobrealimentação em um motor em funcionamento: acione seu eixo e coloque-o na tubulação de admissão para obter sobrealimentação sem atraso."
+    },
+    "advancement.create_engines.power.turbocharger": {
+      "h": "0ad69b2b0957",
+      "t": "Indução Forçada"
+    },
+    "advancement.create_engines.power.turbocharger.desc": {
+      "h": "87e3e63ec54f",
+      "t": "Acione um Turbocompressor até 0,3 bar de pressão de sobrealimentação. Coloque-o tanto na tubulação de escape quanto na tubulação de admissão."
+    },
+    "advancement.create_engines.power.twin_turbo": {
+      "h": "1c38096d12d9",
+      "t": "Dois Pulmões"
+    },
+    "advancement.create_engines.power.twin_turbo.desc": {
+      "h": "4fcdc7bd35f7",
+      "t": "Execute dois turbocompressores lado a lado nos mesmos cilindros, cada um gerando pelo menos 0,2 bar, para que compartilhem o ar."
+    },
+    "advancement.create_engines.power.twincharged": {
+      "h": "5437e271078d",
+      "t": "Biturboalimentado"
+    },
+    "advancement.create_engines.power.twincharged.desc": {
+      "h": "ecd7f4a8d717",
+      "t": "Utilize um turbocompressor e um compressor nos mesmos cilindros, cada um gerando pelo menos 0,2 bar."
+    },
+    "advancement.create_engines.root": {
+      "h": "a8ba83051549",
+      "t": "Create: Engine Engineer"
+    },
+    "advancement.create_engines.root.desc": {
+      "h": "8ee212305d21",
+      "t": "Queime algo intencionalmente e coloque o torque para trabalhar."
+    },
+    "advancement.create_engines.service.cool_running": {
+      "h": "ee55eeb5e0f8",
+      "t": "Cool Running"
+    },
+    "advancement.create_engines.service.cool_running.desc": {
+      "h": "bfa5e2a501c4",
+      "t": "Mantenha um motor funcionando em alta velocidade, com resfriamento suficiente para obter todo o bônus de resfriamento."
+    },
+    "advancement.create_engines.service.oil_kept_fresh": {
+      "h": "bf21296f99b3",
+      "t": "Always Fresh"
+    },
+    "advancement.create_engines.service.oil_kept_fresh.desc": {
+      "h": "1409217c41ee",
+      "t": "Mantenha um motor funcionando em alta velocidade enquanto uma troca de óleo mantém o óleo quase novo."
+    },
+    "advancement.create_engines.service.preheated": {
+      "h": "a0d31a51e4fd",
+      "t": "Block Heater"
+    },
+    "advancement.create_engines.service.preheated.desc": {
+      "h": "4c308f8d974d",
+      "t": "Inicie um motor cujo bloco já foi aquecido por uma fonte de calor: coloque um Queimador de Blaze contra seu trocador de calor e espere um pouco."
+    },
+    "advancement.create_engines.service.service_record": {
+      "h": "41a6fe9444a5",
+      "t": "Registro de Manutenção"
+    },
+    "advancement.create_engines.service.service_record.desc": {
+      "h": "bf1b511e1619",
+      "t": "Finalize a trilha de manutenção: uma bandeja de óleo para manter o óleo fresco, um filtro, um bloco aquecido, um motor funcionando em temperatura ideal, um aquecedor de bloco e uma partida em um ambiente frio com combustível de baixa velocidade."
+    },
+    "advancement.create_engines.tuning.dialed_in": {
+      "h": "228ce168cf09",
+      "t": "Ajustado"
+    },
+    "advancement.create_engines.tuning.dialed_in.desc": {
+      "h": "1bde9bbb5729",
+      "t": "Faça um motor girar acima de 100 RPM com todos os cilindros em funcionamento com uma mistura ar-combustível equilibrada."
+    },
+    "advancement.create_engines.tuning.dyno_run": {
+      "h": "e56c524af51f",
+      "t": "No Dinamômetro"
+    },
+    "advancement.create_engines.tuning.dyno_run.desc": {
+      "h": "ac305a98793c",
+      "t": "Leia as curvas de torque e potência de um motor em funcionamento com um Dinamômetro."
+    },
+    "advancement.create_engines.tuning.engine_display": {
+      "h": "6fd9c50e37af",
+      "t": "Painel de Instrumentos"
+    },
+    "advancement.create_engines.tuning.engine_display.desc": {
+      "h": "98246932f264",
+      "t": "Aponte um Transmissor de Exibição para o virabrequim de um motor em funcionamento e mostre seus valores em uma Placa de Exibição ou tubos de Nixie."
+    },
+    "advancement.create_engines.tuning.fine_tuner": {
+      "h": "81029f38d4fc",
+      "t": "Afinador"
+    },
+    "advancement.create_engines.tuning.fine_tuner.desc": {
+      "h": "4c8c336d94bd",
+      "t": "Finalize a trilha de ajuste: uma mistura equilibrada, ajuste e enriquecimento do MAF, um regulador mantendo a velocidade, um ajuste de combustível e um motor sincronizado."
+    },
+    "advancement.create_engines.tuning.governed": {
+      "h": "86b14712ca5a",
+      "t": "Controle de Cruzeiro"
+    },
+    "advancement.create_engines.tuning.governed.desc": {
+      "h": "cf6f7cbc7488",
+      "t": "Faça com que um regulador mantenha um motor carregado em sua configuração por dez segundos."
+    },
+    "advancement.create_engines.tuning.stampede": {
+      "h": "08d676e5b85e",
+      "t": "Fúria"
+    },
+    "advancement.create_engines.tuning.stampede.desc": {
+      "h": "7b0ff0841bf6",
+      "t": "Mostre um motor entregando 1.600 cavalos de potência ou mais em um Transmissor de Exibição."
+    },
+    "block.create_engines.air_filter": {
+      "h": "a4d85899b047",
+      "t": "Filtro de Ar"
+    },
+    "block.create_engines.alternator": {
+      "h": "7d559d572d9e",
+      "t": "Alternador"
+    },
+    "block.create_engines.battery": {
+      "h": "dfcb7c1619d5",
+      "t": "Bateria"
+    },
+    "block.create_engines.black_box": {
+      "h": "c73f7473e1e4",
+      "t": "Caixa Preta"
+    },
+    "block.create_engines.cam_lobe": {
+      "h": "10d6359c9711",
+      "t": "Câmbio (Engrenagem)"
+    },
+    "block.create_engines.camshaft": {
+      "h": "6606eca6093f",
+      "t": "Comando de Válvulas"
+    },
+    "block.create_engines.cast_flywheel": {
+      "h": "a0ebcd9a8f9e",
+      "t": "Volante de Ferro Fundido"
+    },
+    "block.create_engines.catalyst_section": {
+      "h": "7080c17e4331",
+      "t": "Seção Catalítica"
+    },
+    "block.create_engines.column_section": {
+      "h": "d61092d57616",
+      "t": "Seção de Coluna"
+    },
+    "block.create_engines.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Freio de Compressão"
+    },
+    "block.create_engines.compression_condenser": {
+      "h": "be66a144c9fa",
+      "t": "Condensador de Compressão"
+    },
+    "block.create_engines.condenser": {
+      "h": "5b257270f1d7",
+      "t": "Condensador"
+    },
+    "block.create_engines.coolant": {
+      "h": "46115858c93d",
+      "t": "Líquido de Arrefecimento"
+    },
+    "block.create_engines.crank_throw": {
+      "h": "04fdea7b0a93",
+      "t": "Virabrequim"
+    },
+    "block.create_engines.crankshaft": {
+      "h": "78fd63879acf",
+      "t": "Virabrequim"
+    },
+    "block.create_engines.cylinder": {
+      "h": "4a103f5fd80c",
+      "t": "Cilindro"
+    },
+    "block.create_engines.diesel": {
+      "h": "0a3408c47c37",
+      "t": "Diesel"
+    },
+    "block.create_engines.differential": {
+      "h": "ba142112330e",
+      "t": "Diferencial"
+    },
+    "block.create_engines.dry_cell": {
+      "h": "2d227dacf36f",
+      "t": "Célula Seca"
+    },
+    "block.create_engines.dual_mass_flywheel": {
+      "h": "3353e8255056",
+      "t": "Volante de Inércia Duplo"
+    },
+    "block.create_engines.dyno": {
+      "h": "3a3e57f9f6ae",
+      "t": "Dinamômetro"
+    },
+    "block.create_engines.engine_cased_cogwheel": {
+      "h": "a735abd4b76a",
+      "t": "Engrenagem Cased para Motor"
+    },
+    "block.create_engines.engine_cased_large_cogwheel": {
+      "h": "ad787a6a1515",
+      "t": "Engrenagem Grande Cased para Motor"
+    },
+    "block.create_engines.engine_cased_shaft": {
+      "h": "9469d1247fdc",
+      "t": "Eixo Cased para Motor"
+    },
+    "block.create_engines.engine_casing": {
+      "h": "f1f8e6154a5e",
+      "t": "Casing para Motor"
+    },
+    "block.create_engines.engine_louvred_cased_cogwheel": {
+      "h": "39f98ff1fdab",
+      "t": "Engrenagem Louvred Cased para Motor"
+    },
+    "block.create_engines.engine_louvred_cased_large_cogwheel": {
+      "h": "caaac797b965",
+      "t": "Engrenagem Grande Louvred Cased para Motor"
+    },
+    "block.create_engines.engine_louvred_cased_shaft": {
+      "h": "9462eaf5929d",
+      "t": "Eixo Louvred Cased para Motor"
+    },
+    "block.create_engines.engine_louvred_casing": {
+      "h": "f8cd510ca1f6",
+      "t": "Casing para Motor com Aberturas"
+    },
+    "block.create_engines.engine_oil": {
+      "h": "3db8b5bd360a",
+      "t": "Óleo de Motor"
+    },
+    "block.create_engines.engine_riveted_cased_cogwheel": {
+      "h": "d5ef0975695a",
+      "t": "Engrenagem com Casing Rivetada para Motor"
+    },
+    "block.create_engines.engine_riveted_cased_large_cogwheel": {
+      "h": "094124480b7b",
+      "t": "Engrenagem Grande com Casing Rivetada para Motor"
+    },
+    "block.create_engines.engine_riveted_cased_shaft": {
+      "h": "9b15c83fc636",
+      "t": "Eixo com Casing Rivetada para Motor"
+    },
+    "block.create_engines.engine_riveted_casing": {
+      "h": "561fe2f60c8f",
+      "t": "Casing Rivetada para Motor"
+    },
+    "block.create_engines.engine_window_cased_cogwheel": {
+      "h": "f877613aa0ff",
+      "t": "Engrenagem com Casing de Vidro para Motor"
+    },
+    "block.create_engines.engine_window_cased_large_cogwheel": {
+      "h": "4634ac91836b",
+      "t": "Engrenagem Grande com Casing de Vidro para Motor"
+    },
+    "block.create_engines.engine_window_cased_shaft": {
+      "h": "a939a4574891",
+      "t": "Eixo com Casing de Vidro para Motor"
+    },
+    "block.create_engines.engine_window_casing": {
+      "h": "53e22e9eafee",
+      "t": "Casing de Vidro para Motor"
+    },
+    "block.create_engines.ethanol": {
+      "h": "cc7cf711a7d6",
+      "t": "Etanol"
+    },
+    "block.create_engines.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Freio de Escape"
+    },
+    "block.create_engines.exhaust_manifold": {
+      "h": "7052024ee500",
+      "t": "Coletor de Escape"
+    },
+    "block.create_engines.exhaust_outlet": {
+      "h": "3a432cbc6311",
+      "t": "Saída de Escape"
+    },
+    "block.create_engines.flare_stack": {
+      "h": "0a0bc977473f",
+      "t": "Chaminé"
+    },
+    "block.create_engines.gasoline": {
+      "h": "3023b176e3ba",
+      "t": "Gasolina"
+    },
+    "block.create_engines.glycerin": {
+      "h": "ab5c27fb9075",
+      "t": "Glicerina"
+    },
+    "block.create_engines.governor": {
+      "h": "061a401b2dc9",
+      "t": "Regulador"
+    },
+    "block.create_engines.heat_exchanger": {
+      "h": "080c2d491fce",
+      "t": "Trocador de Calor de Escape"
+    },
+    "block.create_engines.heavy_crank_throw": {
+      "h": "d3e47f5de9d1",
+      "t": "Virabrequim Pesado"
+    },
+    "block.create_engines.heavy_starter": {
+      "h": "b8d4a886d152",
+      "t": "Motor de Partida Pesado"
+    },
+    "block.create_engines.hi_flow_exhaust_manifold": {
+      "h": "c261ac6e5756",
+      "t": "Coletor de Escape de Alto Desempenho"
+    },
+    "block.create_engines.hi_flow_intake_manifold": {
+      "h": "e0e74028e81d",
+      "t": "Coletor de Admissão de Alto Desempenho"
+    },
+    "block.create_engines.intake_manifold": {
+      "h": "fbf6ed4849a7",
+      "t": "Coletor de Admissão"
+    },
+    "block.create_engines.intercooler": {
+      "h": "3ca10d94f52a",
+      "t": "Intercooler"
+    },
+    "block.create_engines.kerosene": {
+      "h": "1d58e770b71c",
+      "t": "Querosene"
+    },
+    "block.create_engines.large_battery": {
+      "h": "5c2cf4fff400",
+      "t": "Bateria Grande"
+    },
+    "block.create_engines.light_crank_throw": {
+      "h": "269aa49a3701",
+      "t": "Virabrequim Leve"
+    },
+    "block.create_engines.maf_sensor": {
+      "h": "58b978fb12f2",
+      "t": "Sensor MAF"
+    },
+    "block.create_engines.maker_plate": {
+      "h": "4e9eaf1b033a",
+      "t": "Placa de Identificação"
+    },
+    "block.create_engines.methanol": {
+      "h": "a090ced204c5",
+      "t": "Metanol"
+    },
+    "block.create_engines.muffler": {
+      "h": "91666d6d2091",
+      "t": "Silenciador"
+    },
+    "block.create_engines.nitre_solution": {
+      "h": "247470db3351",
+      "t": "Solução de Nitrato"
+    },
+    "block.create_engines.nitrous_oxide": {
+      "h": "11370debc073",
+      "t": "Óxido Nitroso Líquido"
+    },
+    "block.create_engines.nitrous_vaporiser": {
+      "h": "e75f468e6ad4",
+      "t": "Vaporizador de Óxido Nitroso"
+    },
+    "block.create_engines.plant_oil": {
+      "h": "950a80e214a2",
+      "t": "Óleo Vegetal"
+    },
+    "block.create_engines.precision_cylinder": {
+      "h": "51db395eadae",
+      "t": "Cilindro de Precisão"
+    },
+    "block.create_engines.radiator": {
+      "h": "e15f88dcd76f",
+      "t": "Radiador"
+    },
+    "block.create_engines.rain_cap": {
+      "h": "f1a6dee9c108",
+      "t": "Tampa de Escape"
+    },
+    "block.create_engines.reboiler": {
+      "h": "d1552785fdce",
+      "t": "Reboqueiro"
+    },
+    "block.create_engines.rotor_housing": {
+      "h": "d9fdbc4214e6",
+      "t": "Alojamento do Rotor"
+    },
+    "block.create_engines.soot_trap": {
+      "h": "dd1be083b5e5",
+      "t": "Coletor de Fuligem"
+    },
+    "block.create_engines.starter": {
+      "h": "262b4ff6afdd",
+      "t": "Motor de Partida"
+    },
+    "block.create_engines.sugar_mash": {
+      "h": "9365c2e7b0ab",
+      "t": "Purê de Cana"
+    },
+    "block.create_engines.summing_differential": {
+      "h": "8be9fb8cf02e",
+      "t": "Diferencial de Soma"
+    },
+    "block.create_engines.sump": {
+      "h": "ce491dd5f5a9",
+      "t": "Cárter"
+    },
+    "block.create_engines.supercharger": {
+      "h": "6e21ba6f0b35",
+      "t": "Compressor"
+    },
+    "block.create_engines.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Tubo de Aceleração"
+    },
+    "block.create_engines.transmission": {
+      "h": "3e10134259ab",
+      "t": "Transmissão"
+    },
+    "block.create_engines.turbocharger": {
+      "h": "5e690061db96",
+      "t": "Turbocompressor"
+    },
+    "block.create_engines.used_oil": {
+      "h": "9ad272fc46ad",
+      "t": "Óleo Usado"
+    },
+    "block.create_engines.variable_governor": {
+      "h": "d846e585815c",
+      "t": "Regulador Variável"
+    },
+    "block.create_engines.variable_supercharger": {
+      "h": "7f52e555bef6",
+      "t": "Compressor de Transmissão Variável"
+    },
+    "block.create_engines.variable_turbocharger": {
+      "h": "1198d0ce5247",
+      "t": "Turbocompressor Variável"
+    },
+    "block.create_engines.wood_liquor": {
+      "h": "d5d5ecec803a",
+      "t": "Líquor de Madeira"
+    },
+    "config.jade.plugin_create_engines.engine": {
+      "h": "b904dfe9d475",
+      "t": "Estado do motor"
+    },
+    "create_engines.battery.reserve.off": {
+      "h": "a8cf481feace",
+      "t": "Reserva desativada: esta bateria fornece energia para tudo"
+    },
+    "create_engines.battery.reserve.on": {
+      "h": "96985f1a858e",
+      "t": "Reserva ativada: esta bateria é reservada para o motor de partida e as velas"
+    },
+    "create_engines.blueprint.already_set": {
+      "h": "d19b918683fe",
+      "t": "Todos os mostradores já estão configurados como no projeto"
+    },
+    "create_engines.blueprint.applied": {
+      "h": "eeb6ed1a4964",
+      "t": "Defina %1$s mostradores do projeto"
+    },
+    "create_engines.blueprint.build.blocked": {
+      "h": "ff9206f3532d",
+      "t": "Algo está impedindo %1$s em:"
+    },
+    "create_engines.blueprint.build.missing": {
+      "h": "78b1600c85ba",
+      "t": "Você está faltando peças para %1$s:"
+    },
+    "create_engines.blueprint.build.protected": {
+      "h": "e069e112fef3",
+      "t": "Você não pode construir aqui:"
+    },
+    "create_engines.blueprint.build.unbuildable": {
+      "h": "cc0ad502fe71",
+      "t": "%1$s não pode ser construído manualmente: coloque-o você mesmo"
+    },
+    "create_engines.blueprint.build.unloaded": {
+      "h": "19338f8e3ce2",
+      "t": "Parte do local não foi carregada ou está fora do mundo"
+    },
+    "create_engines.blueprint.built": {
+      "h": "85a20a79e3f8",
+      "t": "Construídas %1$s peças. Os eixos e engrenagens próprios do Create não fazem parte de um projeto: adicione-os manualmente"
+    },
+    "create_engines.blueprint.copied": {
+      "h": "150f90878e9c",
+      "t": "O projeto foi copiado para a prancheta"
+    },
+    "create_engines.blueprint.different": {
+      "h": "8588ada708ce",
+      "t": "Este motor não é a mesma construção que %1$s. Nada foi alterado"
+    },
+    "create_engines.blueprint.export.failed": {
+      "h": "580279d1710f",
+      "t": "O esquema não pôde ser escrito"
+    },
+    "create_engines.blueprint.exported": {
+      "h": "f5ea2eb1323d",
+      "t": "Escreveu o esquema %1$s"
+    },
+    "create_engines.blueprint.frame.full": {
+      "h": "926900ffd263",
+      "t": "O chassi já contém um projeto: use o botão de furtividade com as mãos vazias para removê-lo"
+    },
+    "create_engines.blueprint.import.button": {
+      "h": "2cff9baabf56",
+      "t": "Importar"
+    },
+    "create_engines.blueprint.import.cancel": {
+      "h": "19766ed6ccb2",
+      "t": "Cancelar"
+    },
+    "create_engines.blueprint.import.hint": {
+      "h": "acc6e1b8a486",
+      "t": "Cole o texto com Ctrl+V, depois Importe"
+    },
+    "create_engines.blueprint.import.not_holding": {
+      "h": "2195c4f34fe2",
+      "t": "Mantenha o projeto que você deseja colar na sua mão principal"
+    },
+    "create_engines.blueprint.import.refused": {
+      "h": "55be0b6eec82",
+      "t": "Este projeto foi rejeitado: %1$s"
+    },
+    "create_engines.blueprint.import.title": {
+      "h": "5d69c87509c8",
+      "t": "Colar um projeto"
+    },
+    "create_engines.blueprint.import.too_long": {
+      "h": "ccb235f363df",
+      "t": "É muito longo para importar: no máximo %1$s caracteres"
+    },
+    "create_engines.blueprint.imported": {
+      "h": "7390528949e8",
+      "t": "Importado %1$s: %2$s peças"
+    },
+    "create_engines.blueprint.incomplete": {
+      "h": "0a3567e6074c",
+      "t": "Parte desse motor está em um bloco não carregado"
+    },
+    "create_engines.blueprint.mismatch.block": {
+      "h": "6d8cc5f1d1f1",
+      "t": "Bloco diferente em %2$s: %1$s está no projeto, este motor tem %3$s"
+    },
+    "create_engines.blueprint.mismatch.extra": {
+      "h": "12d18484a1fe",
+      "t": "Não está no projeto: %1$s em %2$s"
+    },
+    "create_engines.blueprint.mismatch.missing": {
+      "h": "deabe8b771af",
+      "t": "Faltando: %1$s em %2$s (em relação ao virabrequim)"
+    },
+    "create_engines.blueprint.mismatch.state": {
+      "h": "0c2884a599b4",
+      "t": "%1$s em %2$s difere: %3$s"
+    },
+    "create_engines.blueprint.no_engine": {
+      "h": "567d837dd889",
+      "t": "Isso não faz parte de um motor construído"
+    },
+    "create_engines.blueprint.recorded": {
+      "h": "ec44a14336a0",
+      "t": "Registrados %1$s componentes"
+    },
+    "create_engines.blueprint.refusal.bad_dial": {
+      "h": "602eb7696a14",
+      "t": "Um dial está fora de sua faixa"
+    },
+    "create_engines.blueprint.refusal.bad_id": {
+      "h": "dc445dc3f0ab",
+      "t": "Um bloco ou configuração não pode ser usado"
+    },
+    "create_engines.blueprint.refusal.bad_name": {
+      "h": "ea7fafafae71",
+      "t": "Este nome não é permitido"
+    },
+    "create_engines.blueprint.refusal.corrupt": {
+      "h": "51f4ab85436d",
+      "t": "O texto está danificado ou truncado"
+    },
+    "create_engines.blueprint.refusal.duplicate_position": {
+      "h": "9b7e815546d4",
+      "t": "Dois blocos estão no mesmo lugar"
+    },
+    "create_engines.blueprint.refusal.empty": {
+      "h": "de385d003cbd",
+      "t": "Não há blocos dentro"
+    },
+    "create_engines.blueprint.refusal.foreign_block": {
+      "h": "da322d1e62fa",
+      "t": "Contém um bloco que não é deste mod ou do Create"
+    },
+    "create_engines.blueprint.refusal.newer_format": {
+      "h": "c34f6dc1b8da",
+      "t": "Foi criado por uma versão mais recente do mod"
+    },
+    "create_engines.blueprint.refusal.not_a_blueprint": {
+      "h": "c98dd9201dde",
+      "t": "Não é um projeto"
+    },
+    "create_engines.blueprint.refusal.out_of_range": {
+      "h": "ecc6e92204a4",
+      "t": "Um bloco está muito longe do virabrequim"
+    },
+    "create_engines.blueprint.refusal.too_large": {
+      "h": "3108cabba8ce",
+      "t": "É muito grande"
+    },
+    "create_engines.blueprint.refusal.unknown_state": {
+      "h": "e6e6ec0a150b",
+      "t": "Um bloco tem uma configuração que ele não deveria ter"
+    },
+    "create_engines.blueprint.refused": {
+      "h": "36617ebbe95d",
+      "t": "Este projeto está danificado ou não pertence a esta versão"
+    },
+    "create_engines.blueprint.sheet.damaged": {
+      "h": "230f22242e38",
+      "t": "Este projeto está danificado e não pode ser lido"
+    },
+    "create_engines.blueprint.sheet.more": {
+      "h": "be493ec73f14",
+      "t": "e %1$s tipos adicionais"
+    },
+    "create_engines.blueprint.sheet.no_plate": {
+      "h": "f8038b533c24",
+      "t": "Nenhuma placa de identificação registrada"
+    },
+    "create_engines.blueprint.sheet.parts": {
+      "h": "c9700b480761",
+      "t": "%1$s peças"
+    },
+    "create_engines.blueprint.sheet.plan": {
+      "h": "f67bb8a918ba",
+      "t": "Visto de cima"
+    },
+    "create_engines.blueprint.skipped": {
+      "h": "4a62b3313a3a",
+      "t": "%1$s blocos de outros mods foram omitidos"
+    },
+    "create_engines.blueprint.too_big": {
+      "h": "3b95088b0ae2",
+      "t": "Este motor é muito grande para um projeto"
+    },
+    "create_engines.blueprint.unsupported": {
+      "h": "bd5d5ad0f913",
+      "t": "Um projeto não pode descrever %1$s"
+    },
+    "create_engines.column.catalyst.refused": {
+      "h": "a954f9970b61",
+      "t": "A entrada do catalisador está cheia, ou contém um catalisador diferente"
+    },
+    "create_engines.display.engine.boost": {
+      "h": "4978a8b35908",
+      "t": "Aumento de +%1$s bar"
+    },
+    "create_engines.display.engine.fault.build": {
+      "h": "837444e2fff4",
+      "t": "Peça faltando"
+    },
+    "create_engines.display.engine.fault.cold": {
+      "h": "da257e53b0aa",
+      "t": "Bloco frio"
+    },
+    "create_engines.display.engine.fault.dry_oil": {
+      "h": "a5fa20a343e2",
+      "t": "Óleo seco"
+    },
+    "create_engines.display.engine.fault.fouled": {
+      "h": "b8f0e04e4490",
+      "t": "Vela suja"
+    },
+    "create_engines.display.engine.fault.no_air": {
+      "h": "44fa7a4ee3f6",
+      "t": "Sem ar"
+    },
+    "create_engines.display.engine.fault.no_cam": {
+      "h": "e5d709af8117",
+      "t": "Sem câmara"
+    },
+    "create_engines.display.engine.fault.no_exhaust": {
+      "h": "a37679af9d69",
+      "t": "Sem exaustão"
+    },
+    "create_engines.display.engine.fault.no_fuel": {
+      "h": "6d4c7562606a",
+      "t": "Sem combustível"
+    },
+    "create_engines.display.engine.fault.no_ignition": {
+      "h": "642c39499d6f",
+      "t": "Sem ignição"
+    },
+    "create_engines.display.engine.fault.no_plug": {
+      "h": "3549ff8e9813",
+      "t": "Sem vela"
+    },
+    "create_engines.display.engine.fault.no_spark": {
+      "h": "8d678ff4b890",
+      "t": "Sem faísca"
+    },
+    "create_engines.display.engine.fault.none": {
+      "h": "a381da6360f7",
+      "t": "Sem falha"
+    },
+    "create_engines.display.engine.fault.too_lean": {
+      "h": "d440d2999c69",
+      "t": "Mistura muito pobre"
+    },
+    "create_engines.display.engine.fault.too_rich": {
+      "h": "bd88e89ccbd9",
+      "t": "Mistura muito rica"
+    },
+    "create_engines.display.engine.fault.uneven": {
+      "h": "e500179a0793",
+      "t": "Combustão irregular"
+    },
+    "create_engines.display.engine.fault.water": {
+      "h": "33f26cec3c3c",
+      "t": "Submerso"
+    },
+    "create_engines.display.engine.load": {
+      "h": "e88d28173c56",
+      "t": "Carga %1$s%%"
+    },
+    "create_engines.display.engine.none": {
+      "h": "5a908beca718",
+      "t": "Sem motor"
+    },
+    "create_engines.display.engine.oil": {
+      "h": "cf68626bb83e",
+      "t": "Óleo %1$s%%"
+    },
+    "create_engines.display.engine.power": {
+      "h": "5957dff0dd5c",
+      "t": "%1$s hp"
+    },
+    "create_engines.display.engine.speed": {
+      "h": "87d7dd45c359",
+      "t": "%1$s RPM"
+    },
+    "create_engines.display.engine.state.coasting": {
+      "h": "709324890acc",
+      "t": "Livre: nada está acionando"
+    },
+    "create_engines.display.engine.state.cranking": {
+      "h": "0184a73f6556",
+      "t": "Partindo"
+    },
+    "create_engines.display.engine.state.overloaded": {
+      "h": "b991604729c6",
+      "t": "Sobrecarga"
+    },
+    "create_engines.display.engine.state.running": {
+      "h": "f4ccae29e1bb",
+      "t": "Funcionando"
+    },
+    "create_engines.display.engine.state.stalled": {
+      "h": "2b8cbe0b6084",
+      "t": "Travado"
+    },
+    "create_engines.display.engine.temperature": {
+      "h": "671efbd2fecd",
+      "t": "Temperatura %1$s°C"
+    },
+    "create_engines.display.engine.torque": {
+      "h": "9f81742d2299",
+      "t": "%1$s SU/RPM"
+    },
+    "create_engines.display.sump.coolant": {
+      "h": "c0b1571afcfe",
+      "t": "Refrigerante %1$s mB"
+    },
+    "create_engines.display.sump.oil": {
+      "h": "bc78f4eab980",
+      "t": "Óleo %1$s mB"
+    },
+    "create_engines.display.sump.pilot": {
+      "h": "bfd364a74de2",
+      "t": "Combustível %1$s mB"
+    },
+    "create_engines.display.sump.used": {
+      "h": "3a242320c3ff",
+      "t": "Utilizado %1$s mB"
+    },
+    "create_engines.display.transmission.auto": {
+      "h": "3bf9784c8534",
+      "t": " (automático)"
+    },
+    "create_engines.display.transmission.gear": {
+      "h": "b92e61e639d6",
+      "t": "Marcha %1$s"
+    },
+    "create_engines.display.transmission.neutral": {
+      "h": "1c6ac69f1e5d",
+      "t": "Ponto morto"
+    },
+    "create_engines.display.transmission.none": {
+      "h": "23922f3fd404",
+      "t": "Sem transmissão"
+    },
+    "create_engines.display.transmission.reverse": {
+      "h": "fae1c6f105d6",
+      "t": "Reverso"
+    },
+    "create_engines.display_source.battery_charge": {
+      "h": "5eb00cd9949d",
+      "t": "Carga da Bateria"
+    },
+    "create_engines.display_source.engine_boost": {
+      "h": "60a5fb5b8c2a",
+      "t": "Impulso do Motor"
+    },
+    "create_engines.display_source.engine_fault": {
+      "h": "62cf9f84f511",
+      "t": "Falha no Motor"
+    },
+    "create_engines.display_source.engine_load": {
+      "h": "1657b38ccd7e",
+      "t": "Carga do Motor"
+    },
+    "create_engines.display_source.engine_oil": {
+      "h": "4dccfecada8c",
+      "t": "Condição do Óleo de Motor"
+    },
+    "create_engines.display_source.engine_power": {
+      "h": "79b8e44db33f",
+      "t": "Potência do Motor"
+    },
+    "create_engines.display_source.engine_smoothness": {
+      "h": "d4301b9c7c25",
+      "t": "Suavidade do Motor"
+    },
+    "create_engines.display_source.engine_speed": {
+      "h": "5b8546da487e",
+      "t": "Velocidade do Motor"
+    },
+    "create_engines.display_source.engine_status": {
+      "h": "d2978f1fd663",
+      "t": "Status do Motor"
+    },
+    "create_engines.display_source.engine_temperature": {
+      "h": "ce02ddb4d867",
+      "t": "Temperatura do Motor"
+    },
+    "create_engines.display_source.engine_torque": {
+      "h": "4528d255f071",
+      "t": "Torque Nominal do Motor"
+    },
+    "create_engines.display_source.engine_wear": {
+      "h": "684f3536ca77",
+      "t": "Desgaste do Motor"
+    },
+    "create_engines.display_source.sump_levels": {
+      "h": "ef34864d089b",
+      "t": "Níveis do Cárter de Óleo"
+    },
+    "create_engines.display_source.temperature_unit": {
+      "h": "4e545960f1bf",
+      "t": "Unidade"
+    },
+    "create_engines.display_source.transmission_gear": {
+      "h": "5e2338e8b624",
+      "t": "Marcha da Transmissão"
+    },
+    "create_engines.goggles.alternator": {
+      "h": "7d559d572d9e",
+      "t": "Alternador"
+    },
+    "create_engines.goggles.alternator.charging": {
+      "h": "e9b2c51f43db",
+      "t": "Carregando baterias através do seu eixo"
+    },
+    "create_engines.goggles.alternator.energy": {
+      "h": "0c9e99645544",
+      "t": "Até %1$s FE por tick"
+    },
+    "create_engines.goggles.alternator.fellows": {
+      "h": "a466d152936a",
+      "t": "%1$s alternadores neste motor: este produz %2$s%% da carga"
+    },
+    "create_engines.goggles.alternator.idle": {
+      "h": "c8e89a8a4eb0",
+      "t": "Marcha lenta: precisa de um eixo rotativo e uma bateria que não esteja totalmente carregada"
+    },
+    "create_engines.goggles.alternator.limited": {
+      "h": "e7c3e7501095",
+      "t": "Configurado para %1$s%% da potência máxima: uma carga menor para uma carga menor"
+    },
+    "create_engines.goggles.alternator.no_battery": {
+      "h": "9abf6bcd3b75",
+      "t": "Nenhuma bateria conectada ou motor conectado para carregar"
+    },
+    "create_engines.goggles.alternator.rate": {
+      "h": "5b6607035b79",
+      "t": "Carregando baterias com %1$s FE por tick"
+    },
+    "create_engines.goggles.alternator.share": {
+      "h": "16b5c84fef71",
+      "t": "Utilizando %1$s%% do torque nominal do motor"
+    },
+    "create_engines.goggles.alternator.supplying": {
+      "h": "7de8b85c7e58",
+      "t": "Fornecendo Forge Energy através do seu eixo"
+    },
+    "create_engines.goggles.available_torque": {
+      "h": "6df2690b2a9f",
+      "t": "Torque nominal:"
+    },
+    "create_engines.goggles.basin.column": {
+      "h": "83ecf96afaa3",
+      "t": "Uma coluna de refino produziria %1$s%% a mais de %2$s a partir disso"
+    },
+    "create_engines.goggles.battery": {
+      "h": "dfcb7c1619d5",
+      "t": "Bateria"
+    },
+    "create_engines.goggles.battery.bank": {
+      "h": "7d7ba23cc4dc",
+      "t": "Banco de %1$s baterias: %2$s de %3$s FE"
+    },
+    "create_engines.goggles.battery.charge": {
+      "h": "69d07f1dd15d",
+      "t": "Carga: %1$s%%"
+    },
+    "create_engines.goggles.battery.charging": {
+      "h": "92b67d8bfdf5",
+      "t": "Carregando %1$s FE por tick: cheio em aproximadamente %2$s"
+    },
+    "create_engines.goggles.battery.cold": {
+      "h": "fa164a519265",
+      "t": "Frio: pode fornecer apenas %1$s%% de sua capacidade"
+    },
+    "create_engines.goggles.battery.cold_hint": {
+      "h": "6de5cca3dc09",
+      "t": "Uma fonte de calor próxima, como um queimador de blaze, a aquece e devolve o restante."
+    },
+    "create_engines.goggles.battery.draining": {
+      "h": "81a4d1008eae",
+      "t": "Descarregando %1$s FE por tick: aproximadamente %2$s restantes"
+    },
+    "create_engines.goggles.battery.flat": {
+      "h": "ba6c49416a94",
+      "t": "Descarregada: um alternador precisa carregá-la"
+    },
+    "create_engines.goggles.battery.reserve": {
+      "h": "24d6493e3bc6",
+      "t": "Reserva: ativada. Reservada para o motor de partida e as velas."
+    },
+    "create_engines.goggles.battery.reserve_hint": {
+      "h": "b935924a887e",
+      "t": "Use uma chave-inglesa em uma bateria para alternar sua reserva. A reserva é consumida por último e é a primeira coisa que um alternador recarrega."
+    },
+    "create_engines.goggles.battery.reserve_off": {
+      "h": "de3513ac7d3a",
+      "t": "Reserva: desativada. Fornece energia para tudo que a utiliza."
+    },
+    "create_engines.goggles.battery.reserve_split": {
+      "h": "55a11ce32170",
+      "t": "%1$s de %2$s baterias neste banco são uma reserva, armazenando %3$s FE; %4$s FE estão disponíveis para assistentes de injetor e outros mods."
+    },
+    "create_engines.goggles.battery.size": {
+      "h": "57425750720b",
+      "t": "Esta armazena %1$s FE"
+    },
+    "create_engines.goggles.brake.braking": {
+      "h": "ac7f52e61b41",
+      "t": "Freando a %1$s%%"
+    },
+    "create_engines.goggles.brake.coasting": {
+      "h": "d0d3bcaaa9bb",
+      "t": "Sem carga na rede: nada mais está girando o virabrequim, ou a rede não tem energia suficiente para fornecer."
+    },
+    "create_engines.goggles.brake.off": {
+      "h": "80b23f3e3bb5",
+      "t": "Desligado: sem sinal de redstone"
+    },
+    "create_engines.goggles.brake.stress": {
+      "h": "1c26d64f405d",
+      "t": "O motor está consumindo %1$s SU da rede."
+    },
+    "create_engines.goggles.broken.hint": {
+      "h": "c3eed9c326ff",
+      "t": "Um virabrequim deve ser uma linha contínua de blocos de Virabrequim e Virabrequim. Substitua o Eixo entre eles por blocos de Virabrequim."
+    },
+    "create_engines.goggles.cam": {
+      "h": "6606eca6093f",
+      "t": "Comando de Válvulas"
+    },
+    "create_engines.goggles.cam_ratio": {
+      "h": "5b23b1d67e55",
+      "t": "Relação de velocidade para o virabrequim: %1$s."
+    },
+    "create_engines.goggles.cam_ratio.correct": {
+      "h": "a7bfa4a42da1",
+      "t": "Engrenagem 1:2 para motor de quatro tempos."
+    },
+    "create_engines.goggles.cam_ratio.wrong": {
+      "h": "06e6c98201e3",
+      "t": "Deve girar na metade da velocidade do virabrequim."
+    },
+    "create_engines.goggles.cause.build": {
+      "h": "7c8ee458b660",
+      "t": "Um cilindro está faltando uma peça ou não está conectado a um virabrequim: olhe através das suas óculos."
+    },
+    "create_engines.goggles.cause.cold": {
+      "h": "d0a9a148beca",
+      "t": "O bloco não aqueceu completamente, então ele arrasta e queima combustível de forma ineficiente: deixe-o aquecer."
+    },
+    "create_engines.goggles.cause.dry_oil": {
+      "h": "d416325ac54d",
+      "t": "Os rolamentos estão secos: mantenha o cárter de óleo cheio."
+    },
+    "create_engines.goggles.cause.fouled": {
+      "h": "3fc9bb61553b",
+      "t": "Fuligem na vela devido à mistura muito rica: ajuste a mistura para que ela queime completamente."
+    },
+    "create_engines.goggles.cause.no_air": {
+      "h": "d4777e1651d1",
+      "t": "O ar não consegue entrar: uma admissão está faltando, coberta ou submersa."
+    },
+    "create_engines.goggles.cause.no_cam": {
+      "h": "93186303da99",
+      "t": "Um câmbio não está abrindo as válvulas: toque um no cabeçote e mantenha o comando de válvulas intacto."
+    },
+    "create_engines.goggles.cause.no_exhaust": {
+      "h": "710b90c5fec6",
+      "t": "O gás queimado não consegue sair: um escape está faltando, coberto ou submerso."
+    },
+    "create_engines.goggles.cause.no_fuel": {
+      "h": "37ddcae8a0d9",
+      "t": "Nenhum combustível está chegando a um cilindro: verifique o injetor, o suprimento de combustível e o acelerador."
+    },
+    "create_engines.goggles.cause.no_ignition": {
+      "h": "f09a688d86e1",
+      "t": "A carga não está quente o suficiente para inflamar: use uma vela, um combustível piloto ou mais compressão."
+    },
+    "create_engines.goggles.cause.no_plug": {
+      "h": "5cb6eb4301b0",
+      "t": "Um alojamento do rotor precisa de uma vela para inflamar sua carga."
+    },
+    "create_engines.goggles.cause.no_spark": {
+      "h": "06691ea40535",
+      "t": "A vela não está acionando: coloque uma bateria carregada contra o motor"
+    },
+    "create_engines.goggles.cause.none": {
+      "h": "b664abc46c6c",
+      "t": "Nada de errado"
+    },
+    "create_engines.goggles.cause.too_lean": {
+      "h": "538869ef264e",
+      "t": "Pouco combustível para o ar queimar: aumente a dosagem do injetor"
+    },
+    "create_engines.goggles.cause.too_rich": {
+      "h": "3bda727037ef",
+      "t": "Combustível demais para o ar queimar: diminua a dosagem ou deixe mais ar entrar"
+    },
+    "create_engines.goggles.cause.uneven": {
+      "h": "7c21b84727be",
+      "t": "Os cilindros disparam de forma irregular, então a velocidade oscila: adicione cilindros, nivele a ordem de disparo ou instale um volante de inércia"
+    },
+    "create_engines.goggles.cause.water": {
+      "h": "d409425f5eed",
+      "t": "Parte do motor está submersa e nada queima ali: levante a admissão, o escape e o bloco acima da água"
+    },
+    "create_engines.goggles.column.catalyst": {
+      "h": "e7df83014be4",
+      "t": "Catalisador: %1$s x %2$s"
+    },
+    "create_engines.goggles.column.catalyst.none": {
+      "h": "a5c4ee136437",
+      "t": "Nenhum catalisador carregado"
+    },
+    "create_engines.goggles.column.condenser": {
+      "h": "5b257270f1d7",
+      "t": "Condensador"
+    },
+    "create_engines.goggles.column.fault.base": {
+      "h": "2ef3a1a67cda",
+      "t": "Os Reboqueiros não têm de 1 a 3 blocos de largura"
+    },
+    "create_engines.goggles.column.fault.lean_blocked": {
+      "h": "23dd3aa4f75a",
+      "t": "A coluna está inclinada aqui e precisa de espaço para suas juntas: %1$s está no caminho, em %2$s"
+    },
+    "create_engines.goggles.column.fault.no_condenser": {
+      "h": "67a5ca6e4eb2",
+      "t": "Nenhum Condensador no topo"
+    },
+    "create_engines.goggles.column.fault.no_section": {
+      "h": "8d1900cfc206",
+      "t": "Nenhuma Seção de Coluna entre os Reboqueiros e o Condensador"
+    },
+    "create_engines.goggles.column.fault.none": {
+      "h": "58a39f52626d",
+      "t": "Formado"
+    },
+    "create_engines.goggles.column.fault.ragged": {
+      "h": "35ef499dcd38",
+      "t": "Uma camada está faltando um bloco, ou tem a peça errada"
+    },
+    "create_engines.goggles.column.fault.too_tall": {
+      "h": "7e2ddb237bfe",
+      "t": "Muito alto: 32 seções é o máximo"
+    },
+    "create_engines.goggles.column.heat.heated": {
+      "h": "5128a9a9d934",
+      "t": "Base aquecida"
+    },
+    "create_engines.goggles.column.heat.low": {
+      "h": "692bb0b55782",
+      "t": "Base com baixa temperatura: rotas aquecidas funcionam mais lentamente"
+    },
+    "create_engines.goggles.column.heat.none": {
+      "h": "ff5800cc6e47",
+      "t": "Base fria"
+    },
+    "create_engines.goggles.column.heat.superheated": {
+      "h": "8db46439c465",
+      "t": "Base superaquecida"
+    },
+    "create_engines.goggles.column.hint": {
+      "h": "11e979d0c0f2",
+      "t": "Uma coluna é um quadrado de Reboqueiros (de 1 a 3 blocos de largura), Seções de Coluna desse mesmo quadrado sobre eles e Condensadores desse mesmo quadrado no topo"
+    },
+    "create_engines.goggles.column.limit.cold": {
+      "h": "2738b25a7f7e",
+      "t": "Retido: a base está muito fria para este fluxo"
+    },
+    "create_engines.goggles.column.limit.no_bed": {
+      "h": "008e5e85a429",
+      "t": "Retido: nenhuma Seção Catalítica ativa na coluna (construa uma ou reabasteça uma gasta com zinco)"
+    },
+    "create_engines.goggles.column.limit.no_catalyst": {
+      "h": "b95567ece1c9",
+      "t": "Retido: sem catalisador"
+    },
+    "create_engines.goggles.column.limit.no_compression": {
+      "h": "63717342c71d",
+      "t": "Retido: nenhum Condensador de Compressão está funcionando contra a coluna"
+    },
+    "create_engines.goggles.column.limit.no_feed": {
+      "h": "945ae2b2c1d9",
+      "t": "Marcha lenta: sem fluxo"
+    },
+    "create_engines.goggles.column.limit.none": {
+      "h": "f4ccae29e1bb",
+      "t": "Funcionando"
+    },
+    "create_engines.goggles.column.limit.product_full": {
+      "h": "8e747d809d02",
+      "t": "Retido: o tanque de produto está cheio"
+    },
+    "create_engines.goggles.column.limit.wrong_catalyst": {
+      "h": "624ee89d356e",
+      "t": "Retido: o catalisador carregado não é para este fluxo"
+    },
+    "create_engines.goggles.column.rate": {
+      "h": "86e1ce2677ed",
+      "t": "Produzindo %1$s mB de produto por segundo"
+    },
+    "create_engines.goggles.column.reboiler": {
+      "h": "d1552785fdce",
+      "t": "Reboqueiro"
+    },
+    "create_engines.goggles.column.size": {
+      "h": "83f34a00a53c",
+      "t": "Coluna de refino, %1$s por %2$s blocos, %3$s seções de altura"
+    },
+    "create_engines.goggles.compression": {
+      "h": "340f1c4b85e9",
+      "t": "Temperatura da carga: %1$s (o combustível inflama a %2$s)"
+    },
+    "create_engines.goggles.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Freio de Compressão"
+    },
+    "create_engines.goggles.compression_condenser": {
+      "h": "be66a144c9fa",
+      "t": "Condensador de Compressão"
+    },
+    "create_engines.goggles.cylinder": {
+      "h": "4a103f5fd80c",
+      "t": "Cilindro"
+    },
+    "create_engines.goggles.differential": {
+      "h": "ba142112330e",
+      "t": "Diferencial"
+    },
+    "create_engines.goggles.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Freio de Escape"
+    },
+    "create_engines.goggles.governor": {
+      "h": "061a401b2dc9",
+      "t": "Regulador"
+    },
+    "create_engines.goggles.heat_exchanger": {
+      "h": "080c2d491fce",
+      "t": "Trocador de Calor de Escape"
+    },
+    "create_engines.goggles.hi_flow.exhaust": {
+      "h": "c261ac6e5756",
+      "t": "Coletor de Escape de Alto Desempenho"
+    },
+    "create_engines.goggles.hi_flow.intake": {
+      "h": "e0e74028e81d",
+      "t": "Coletor de Admissão de Alto Desempenho"
+    },
+    "create_engines.goggles.maf": {
+      "h": "58b978fb12f2",
+      "t": "Sensor MAF"
+    },
+    "create_engines.goggles.nitrous_vaporiser": {
+      "h": "e75f468e6ad4",
+      "t": "Vaporizador de Óxido Nitroso"
+    },
+    "create_engines.goggles.plate": {
+      "h": "4e9eaf1b033a",
+      "t": "Placa de Identificação"
+    },
+    "create_engines.goggles.radiator": {
+      "h": "e15f88dcd76f",
+      "t": "Radiador"
+    },
+    "create_engines.goggles.rotor": {
+      "h": "d9fdbc4214e6",
+      "t": "Alojamento do Rotor"
+    },
+    "create_engines.goggles.rpm": {
+      "h": "87d7dd45c359",
+      "t": "%1$s RPM"
+    },
+    "create_engines.goggles.soot_trap": {
+      "h": "dd1be083b5e5",
+      "t": "Coletor de Fuligem"
+    },
+    "create_engines.goggles.starter": {
+      "h": "262b4ff6afdd",
+      "t": "Motor de Partida"
+    },
+    "create_engines.goggles.state.coasting": {
+      "h": "709324890acc",
+      "t": "Livre: nada está acionando"
+    },
+    "create_engines.goggles.state.cranking": {
+      "h": "0184a73f6556",
+      "t": "Partindo"
+    },
+    "create_engines.goggles.state.overloaded": {
+      "h": "b991604729c6",
+      "t": "Sobrecarga"
+    },
+    "create_engines.goggles.state.running": {
+      "h": "f4ccae29e1bb",
+      "t": "Funcionando"
+    },
+    "create_engines.goggles.state.stalled": {
+      "h": "2b8cbe0b6084",
+      "t": "Travado"
+    },
+    "create_engines.goggles.su_per_rpm": {
+      "h": "9f81742d2299",
+      "t": "%1$s SU/RPM"
+    },
+    "create_engines.goggles.summing_differential": {
+      "h": "8be9fb8cf02e",
+      "t": "Diferencial de Soma"
+    },
+    "create_engines.goggles.supercharger": {
+      "h": "6e21ba6f0b35",
+      "t": "Compressor"
+    },
+    "create_engines.goggles.transmission": {
+      "h": "3e10134259ab",
+      "t": "Transmissão"
+    },
+    "create_engines.goggles.turbo": {
+      "h": "5e690061db96",
+      "t": "Turbocompressor"
+    },
+    "create_engines.goggles.variable_governor": {
+      "h": "d846e585815c",
+      "t": "Regulador Variável"
+    },
+    "create_engines.ponder.nitrous_vaporiser.header": {
+      "h": "e75f468e6ad4",
+      "t": "Vaporizador de Óxido Nitroso"
+    },
+    "create_engines.ponder.turbocharger.header": {
+      "h": "0ad69b2b0957",
+      "t": "Indução Forçada"
+    },
+    "create_engines.recipe.refining.needs.bed": {
+      "h": "7080c17e4331",
+      "t": "Seção Catalítica"
+    },
+    "create_engines.value.sump_signal.0": {
+      "h": "3db8b5bd360a",
+      "t": "Óleo de Motor"
+    },
+    "create_engines.value.sump_signal.1": {
+      "h": "9ad272fc46ad",
+      "t": "Óleo Usado"
+    },
+    "fluid.create_engines.coolant": {
+      "h": "46115858c93d",
+      "t": "Líquido de Arrefecimento"
+    },
+    "fluid.create_engines.diesel": {
+      "h": "0a3408c47c37",
+      "t": "Diesel"
+    },
+    "fluid.create_engines.engine_oil": {
+      "h": "3db8b5bd360a",
+      "t": "Óleo de Motor"
+    },
+    "fluid.create_engines.ethanol": {
+      "h": "cc7cf711a7d6",
+      "t": "Etanol"
+    },
+    "fluid.create_engines.gasoline": {
+      "h": "3023b176e3ba",
+      "t": "Gasolina"
+    },
+    "fluid.create_engines.glycerin": {
+      "h": "ab5c27fb9075",
+      "t": "Glicerina"
+    },
+    "fluid.create_engines.kerosene": {
+      "h": "1d58e770b71c",
+      "t": "Querosene"
+    },
+    "fluid.create_engines.methanol": {
+      "h": "a090ced204c5",
+      "t": "Metanol"
+    },
+    "fluid.create_engines.nitre_solution": {
+      "h": "247470db3351",
+      "t": "Solução de Nitrato"
+    },
+    "fluid.create_engines.nitrous_oxide": {
+      "h": "11370debc073",
+      "t": "Óxido Nitroso Líquido"
+    },
+    "fluid.create_engines.plant_oil": {
+      "h": "950a80e214a2",
+      "t": "Óleo Vegetal"
+    },
+    "fluid.create_engines.sugar_mash": {
+      "h": "9365c2e7b0ab",
+      "t": "Purê de Cana"
+    },
+    "fluid.create_engines.used_oil": {
+      "h": "9ad272fc46ad",
+      "t": "Óleo Usado"
+    },
+    "fluid.create_engines.wood_liquor": {
+      "h": "d5d5ecec803a",
+      "t": "Líquor de Madeira"
+    },
+    "item.create_engines.apex_seals": {
+      "h": "29a44fab7592",
+      "t": "Velas de Ignição"
+    },
+    "item.create_engines.bank_builder": {
+      "h": "a5535a0401de",
+      "t": "Construtor de Bancada"
+    },
+    "item.create_engines.blueprint": {
+      "h": "696f52e5d179",
+      "t": "Projeto"
+    },
+    "item.create_engines.brake_rocker": {
+      "h": "f8860a7371f2",
+      "t": "Alavanca de Freio"
+    },
+    "item.create_engines.butterfly_valve": {
+      "h": "78e55b3d252f",
+      "t": "Válvula Borboleta"
+    },
+    "item.create_engines.cardboard_gasket": {
+      "h": "ee528a8aaeb2",
+      "t": "Junta de Papelão"
+    },
+    "item.create_engines.compost_cake": {
+      "h": "f15e9a2a1990",
+      "t": "Bolo de Adubo"
+    },
+    "item.create_engines.connecting_rod": {
+      "h": "825036c34987",
+      "t": "Biela"
+    },
+    "item.create_engines.coolant_bucket": {
+      "h": "0ef35bda431a",
+      "t": "Balde com Líquido de Arrefecimento"
+    },
+    "item.create_engines.copper_gasket": {
+      "h": "3bf989b09da7",
+      "t": "Junta de Cobre"
+    },
+    "item.create_engines.creative_service_kit": {
+      "h": "7b8051ad47a2",
+      "t": "Kit de Manutenção Criativo"
+    },
+    "item.create_engines.diesel_bucket": {
+      "h": "96a3b328c09e",
+      "t": "Balde com Diesel"
+    },
+    "item.create_engines.engine_oil_bucket": {
+      "h": "eaf1b29e8466",
+      "t": "Balde com Óleo de Motor"
+    },
+    "item.create_engines.ethanol_bucket": {
+      "h": "4eb28809a377",
+      "t": "Balde com Etanol"
+    },
+    "item.create_engines.forged_piston": {
+      "h": "d5dd8cc7e52b",
+      "t": "Pistão Forjado"
+    },
+    "item.create_engines.fuel_injector": {
+      "h": "b47a7a9e8e84",
+      "t": "Injetor de Combustível"
+    },
+    "item.create_engines.gasoline_bucket": {
+      "h": "f610c86f8d23",
+      "t": "Balde com Gasolina"
+    },
+    "item.create_engines.glycerin_bucket": {
+      "h": "61d7cf52b546",
+      "t": "Balde com Glicerina"
+    },
+    "item.create_engines.headphones": {
+      "h": "c3dcca903695",
+      "t": "Fone de Cancelamento de Ruído"
+    },
+    "item.create_engines.heavy_connecting_rod": {
+      "h": "5c8513f13fbc",
+      "t": "Biela Pesada"
+    },
+    "item.create_engines.high_compression_piston": {
+      "h": "ae401052484f",
+      "t": "Pistão de Alta Compressão"
+    },
+    "item.create_engines.high_compression_rotor": {
+      "h": "362c6c658d03",
+      "t": "Rotor de Alta Compressão"
+    },
+    "item.create_engines.ignition_coil": {
+      "h": "3eefd80d543a",
+      "t": "Bobina de Ignição"
+    },
+    "item.create_engines.incomplete_copper_gasket": {
+      "h": "8a4f52f2ecc5",
+      "t": "Junta de Cobre Incompleta"
+    },
+    "item.create_engines.incomplete_hi_flow_exhaust_manifold": {
+      "h": "59c9792059f4",
+      "t": "Coletor de Escape de Alto Fluxo Incompleto"
+    },
+    "item.create_engines.incomplete_hi_flow_intake_manifold": {
+      "h": "ec45645afe7c",
+      "t": "Coletor de Admissão de Alto Fluxo Incompleto"
+    },
+    "item.create_engines.injector_assist": {
+      "h": "27289665d134",
+      "t": "Assistente de Injetor"
+    },
+    "item.create_engines.jerry_can": {
+      "h": "3a6a3c4eb6c7",
+      "t": "Cantil"
+    },
+    "item.create_engines.kerosene_bucket": {
+      "h": "a56727c91d89",
+      "t": "Balde de Querosene"
+    },
+    "item.create_engines.light_connecting_rod": {
+      "h": "bcbe8e56fbe5",
+      "t": "Biela Leve"
+    },
+    "item.create_engines.lightweight_rotor": {
+      "h": "7b5223c0c11c",
+      "t": "Rotor Leve"
+    },
+    "item.create_engines.low_compression_piston": {
+      "h": "32acc5297f6a",
+      "t": "Pistão de Baixa Compressão"
+    },
+    "item.create_engines.low_compression_rotor": {
+      "h": "ebaa0fdef7ac",
+      "t": "Rotor de Baixa Compressão"
+    },
+    "item.create_engines.methanol_bucket": {
+      "h": "65a6b0c9d19c",
+      "t": "Balde de Metanol"
+    },
+    "item.create_engines.nitre": {
+      "h": "6c69ae5be284",
+      "t": "Nitre"
+    },
+    "item.create_engines.nitre_solution_bucket": {
+      "h": "4a93ea3020e2",
+      "t": "Balde de Solução de Nitrato"
+    },
+    "item.create_engines.nitrous_oxide_bucket": {
+      "h": "94e2ff4155b1",
+      "t": "Balde de Óxido Nitroso Líquido"
+    },
+    "item.create_engines.oil_filter": {
+      "h": "7e2d4fc05157",
+      "t": "Filtro de Óleo"
+    },
+    "item.create_engines.piston": {
+      "h": "39f013ebe2c0",
+      "t": "Pistão do Motor"
+    },
+    "item.create_engines.piston_ring": {
+      "h": "92db1d8a080f",
+      "t": "Anel de Pistão"
+    },
+    "item.create_engines.plant_oil_bucket": {
+      "h": "9a88ac34d13c",
+      "t": "Balde de Óleo Vegetal"
+    },
+    "item.create_engines.precision_injector": {
+      "h": "7625dacbd2f6",
+      "t": "Injetor de Precisão"
+    },
+    "item.create_engines.precision_rotor": {
+      "h": "43926b97861a",
+      "t": "Rotor de Precisão"
+    },
+    "item.create_engines.rotor": {
+      "h": "a70a491eb877",
+      "t": "Rotor do Motor"
+    },
+    "item.create_engines.rubber_gasket": {
+      "h": "7d7d65b39847",
+      "t": "Junta de Borracha"
+    },
+    "item.create_engines.service_kit": {
+      "h": "9809f15bd1bd",
+      "t": "Kit de Manutenção"
+    },
+    "item.create_engines.soot": {
+      "h": "6dba225c5c1e",
+      "t": "Fuligem"
+    },
+    "item.create_engines.spark_plug": {
+      "h": "6275a5bdd70c",
+      "t": "Vela"
+    },
+    "item.create_engines.stock_gasket": {
+      "h": "ab8de951a07c",
+      "t": "Junta Padrão"
+    },
+    "item.create_engines.sugar_mash_bucket": {
+      "h": "faa36f836aed",
+      "t": "Balde de Purê de Cana"
+    },
+    "item.create_engines.timing_tool": {
+      "h": "9b0aa8cc1dee",
+      "t": "Ferramenta de Ajuste"
+    },
+    "item.create_engines.used_oil_bucket": {
+      "h": "1962eb5a64e6",
+      "t": "Balde de Óleo Usado"
+    },
+    "item.create_engines.wood_liquor_bucket": {
+      "h": "bf9d99c2a864",
+      "t": "Balde de Líquor de Madeira"
+    },
+    "itemGroup.create_engines.main": {
+      "h": "a8ba83051549",
+      "t": "Create: Engine Engineer"
+    },
+    "plugin_create_engines": {
+      "h": "a8ba83051549",
+      "t": "Create: Engine Engineer"
+    },
+    "tag.fluid.c.diesel": {
+      "h": "0a3408c47c37",
+      "t": "Diesel"
+    },
+    "tag.fluid.c.ethanol": {
+      "h": "cc7cf711a7d6",
+      "t": "Etanol"
+    },
+    "tag.fluid.c.gasoline": {
+      "h": "3023b176e3ba",
+      "t": "Gasolina"
+    },
+    "tag.fluid.c.kerosene": {
+      "h": "1d58e770b71c",
+      "t": "Querosene"
+    },
+    "tag.fluid.c.methanol": {
+      "h": "a090ced204c5",
+      "t": "Metanol"
+    },
+    "tag.fluid.c.plantoil": {
+      "h": "950a80e214a2",
+      "t": "Óleo Vegetal"
+    }
+  },
+  "rejected": {
+    "block.create_engines.air_intake": {
+      "h": "14c631272b52",
+      "t": "Entrada de Ar",
+      "why": [
+        "uses another word for \"intake\" (the glossary says \"admissão\")"
+      ]
+    },
+    "block.create_engines.cylinder_head": {
+      "h": "e94582cff8ae",
+      "t": "Cabeçote",
+      "why": [
+        "uses another word for \"cylinder\" (the glossary says \"cilindro\")"
+      ]
+    },
+    "block.create_engines.framed_blueprint": {
+      "h": "974cce73cb46",
+      "t": "Framed Blueprint",
+      "why": [
+        "is the English, unchanged"
+      ]
+    },
+    "block.create_engines.precision_cylinder_head": {
+      "h": "0fc5eb28ca82",
+      "t": "Cabeçote de Precisão",
+      "why": [
+        "uses another word for \"cylinder\" (the glossary says \"cilindro\")"
+      ]
+    },
+    "create_engines.goggles.battery.no_engine": {
+      "h": "3b9718486c81",
+      "t": "Não está em contato com o virabrequim ou o cabeçote do motor",
+      "why": [
+        "uses another word for \"cylinder\" (the glossary says \"cilindro\")"
+      ]
+    },
+    "create_engines.goggles.head": {
+      "h": "e94582cff8ae",
+      "t": "Cabeçote",
+      "why": [
+        "uses another word for \"cylinder\" (the glossary says \"cilindro\")"
+      ]
+    },
+    "create_engines.goggles.sump.no_engine": {
+      "h": "3b9718486c81",
+      "t": "Não está em contato com o virabrequim ou o cabeçote do motor",
+      "why": [
+        "uses another word for \"cylinder\" (the glossary says \"cilindro\")"
+      ]
+    }
+  }
 }
