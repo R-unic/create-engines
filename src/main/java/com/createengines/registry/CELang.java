@@ -430,7 +430,6 @@ public final class CELang {
 		raw("goggles.head.coil.hint", "Each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot. It draws only from batteries that are not a reserve; with none to spare the plug sparks as it would without it");
 		raw("goggles.head.no_coil", "Right-click with an Ignition Coil to spend battery charge on a hotter spark");
 		raw("part.needs_plug", "Fit a spark plug first: the coil sits on it");
-		raw("part.needs_rod", "Fit a connecting rod first: the split pin goes on it");
 		raw("part.needs_piston", "Fit a piston first: the ring goes on it");
 		raw("goggles.intake_air", "Polluted intake air: %1$s%% less air");
 		raw("goggles.intake_air.hint", "An Air Filter in every intake line takes most of it back, or move the intakes to cleaner air");
@@ -456,7 +455,12 @@ public final class CELang {
 			"Counterweights cancel 30%% of its cylinders' ripple without a flywheel's mass: best on a rough one or two cylinder engine that must also rev. A little more friction");
 		raw("tooltip.part.precision_rotor", "Lighter, with less drag. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.piston_ring", "Goes on a fitted piston, up to %1$s. Each adds a little power, and none wears");
-		raw("tooltip.part.split_pin", "Goes on a fitted rod: that rod rides the throw's second pin, set apart from the first by the throw's split angle, so a V fires evenly");
+		raw("tooltip.part.split_pin", "Goes on a crank throw: the throw gets two pins, set apart by its split angle, and the two rods of a V on it ride one each, side by side, so the V fires evenly");
+		raw("goggles.split_pin", "Split pin: two pins %1$s° apart");
+		raw("goggles.split_pin.idle", "No effect: it needs exactly two rods on the throw, not straight across from each other");
+		raw("goggles.split_pin.rod.ahead", "Rides the split pin ahead of the throw angle");
+		raw("goggles.split_pin.rod.behind", "Rides the split pin behind the throw angle");
+		raw("goggles.split_pin.rod.centre", "The throw's split pin does nothing to this rod");
 
 		raw("goggles.radiator", "Radiator");
 		raw("goggles.radiator.no_engine", "Not touching an engine's crankshaft, cylinder or cylinder head, or the engine has not run lately");

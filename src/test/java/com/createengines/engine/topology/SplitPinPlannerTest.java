@@ -15,17 +15,17 @@ import com.createengines.engine.topology.FiringPlanner.Plan;
 import com.createengines.engine.topology.FiringPlanner.Style;
 
 /**
- * A split pin sets the second rod of a throw round from the first by the throw's split angle, so that a vee whose banks are
- * not at the angle its cylinder count wants can still fire evenly.
+ * A split pin gives a throw two pins, set round from each other by its split angle, half of it either side of the throw angle,
+ * so that a vee whose banks are not at the angle its cylinder count wants can still fire evenly.
  */
 class SplitPinPlannerTest {
 
-	/** A vee of {@code throwCount} throws, a pair of cylinders on each, the second of the pair on a split pin or not. */
+	/** A vee of {@code throwCount} throws, a pair of cylinders on each, which ride the two pins of a split pin or one pin. */
 	private static List<Cylinder> vee(int throwCount, double bankAngle, boolean split) {
 		List<Cylinder> cylinders = new ArrayList<>();
 		for (int i = 0; i < throwCount; i++) {
-			cylinders.add(new Cylinder(i, 0, 2 * i, false));
-			cylinders.add(new Cylinder(i, bankAngle, 2 * i + 1, split));
+			cylinders.add(new Cylinder(i, 0, 2 * i, split ? -0.5 : 0));
+			cylinders.add(new Cylinder(i, bankAngle, 2 * i + 1, split ? 0.5 : 0));
 		}
 		return cylinders;
 	}
@@ -59,7 +59,7 @@ class SplitPinPlannerTest {
 		Plan plan = solve(Style.SMOOTH, 1, vee(1, 90, true));
 		assertEquals(0, plan.splitAngles()[0] % FiringPlanner.SPLIT_STEP, 1e-9);
 		assertTrue(plan.splitAngles()[0] >= 0 && plan.splitAngles()[0] < 360);
-		// The rods' tops dead centre, 0 and 90 less the split angle, must be a half turn of the cycle apart
+		// The rods' tops dead centre, 0 and 90 less half the split angle either way, must be a half turn of the cycle apart
 		double gap = Math.abs(plan.fireAngles()[1] - plan.fireAngles()[0]);
 		assertEquals(360, gap, 1e-6);
 	}
@@ -84,10 +84,9 @@ class SplitPinPlannerTest {
 
 	@Test
 	void aSplitCylinderIsTimedFromItsSplitAngleAndTheOthersNot() {
-		// With the split angle fixed at 90 (cams only), the two rods are the same angle apart as no bank at all
+		// With the split angle fixed at 90 (cams only), the two rods of a 90 degree bank are at top dead centre together
 		Plan plan = FiringPlanner.solve(Style.CAMS_ONLY, 1, new double[1], new double[] {90}, new double[2], vee(1, 90, true));
-		assertEquals(0, plan.fireAngles()[0] % 360, 1e-9);
-		assertEquals(0, plan.fireAngles()[1] % 360, 1e-9);
+		assertEquals(plan.fireAngles()[0] % 360, plan.fireAngles()[1] % 360, 1e-9);
 	}
 
 	@Test

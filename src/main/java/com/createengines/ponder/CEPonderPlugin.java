@@ -40,6 +40,9 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("camshaft", CrankScenes::camshaft);
 		scenes.forComponents(CEBlocks.CAMSHAFT, CEBlocks.CAM_LOBE)
 			.addStoryBoard("firing_order", CrankScenes::firingOrder);
+		// The Split Pin's own page comes before the V page that also names it
+		scenes.forComponents(CEItems.SPLIT_PIN)
+			.addStoryBoard("split_pin", SplitPinScenes::splitPin);
 		scenes.forComponents(CEItems.SPLIT_PIN, CEBlocks.CAM_LOBE, CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEBlocks.CRANK_THROW)
 			.addStoryBoard("compact_v", CrankScenes::compactV);
 		scenes.forComponents(CEBlocks.INTAKE_MANIFOLD, CEBlocks.EXHAUST_MANIFOLD, CEBlocks.AIR_INTAKE,

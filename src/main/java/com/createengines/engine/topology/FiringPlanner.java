@@ -70,11 +70,17 @@ public final class FiringPlanner {
 	 * @param crank index of the crank throw it sits on
 	 * @param bore  crank angle, degrees, its top dead centre has with the throw at zero: TDC is {@code bore - throwAngle}
 	 * @param lobe  index of the cam lobe that works it, shared by every cylinder with the same index
-	 * @param split its rod rides the throw's second pin, so its top dead centre is also set back by the throw's split angle
+	 * @param share the part of the throw's split angle its rod's pin is set round from the throw angle: +0.5 or -0.5 for a rod
+	 *              on one of a split pin's two pins, whose top dead centre is set back by that part of it, and 0 for any other
 	 */
-	public record Cylinder(int crank, double bore, int lobe, boolean split) {
+	public record Cylinder(int crank, double bore, int lobe, double share) {
 		public Cylinder(int crank, double bore, int lobe) {
-			this(crank, bore, lobe, false);
+			this(crank, bore, lobe, 0);
+		}
+
+		/** Whether its rod rides one of a split pin's two pins. */
+		public boolean split() {
+			return share != 0;
 		}
 	}
 
@@ -321,7 +327,7 @@ public final class FiringPlanner {
 
 	private static double topDeadCentre(Cylinder cylinder, int[] steps, int[] splits) {
 		return cylinder.bore() - steps[cylinder.crank()] * THROW_STEP
-			- (cylinder.split() ? splits[cylinder.crank()] * SPLIT_STEP : 0);
+			- cylinder.share() * splits[cylinder.crank()] * SPLIT_STEP;
 	}
 
 	/**

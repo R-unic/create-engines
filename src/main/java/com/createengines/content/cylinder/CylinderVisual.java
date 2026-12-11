@@ -38,7 +38,6 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 	/** The wear mode's wreck lying in the bore of a cylinder whose rod was thrown, and the scorch on a seized piston. Hidden unless they are wanted. */
 	private final TransformedInstance wreck;
 	private final TransformedInstance scorch;
-	private final TransformedInstance splitPin;
 	private Boolean lastThrown;
 	private boolean lastSeized;
 	/** Intake and exhaust pushrods, then their rockers on the head, for a cylinder whose cam is beside its block. */
@@ -63,7 +62,6 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 			rods[kind.ordinal()] = instance(CEPartialModels.rod(kind));
 		wreck = instance(CEPartialModels.CYLINDER_WRECK);
 		scorch = instance(CEPartialModels.SEIZED_RING);
-		splitPin = instance(CEPartialModels.SPLIT_PIN);
 		pushrods = new TransformedInstance[] {instance(CEPartialModels.PUSHROD), instance(CEPartialModels.PUSHROD),
 			instance(CEPartialModels.ROCKER), instance(CEPartialModels.ROCKER)};
 		animate();
@@ -121,7 +119,6 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 			lastPiston = fittedPiston;
 			lastRings = fittedRings;
 			pose(rods[kind.ordinal()], pose.showRod(), origin, pose.rod());
-			pose(splitPin, pose.showPin(), origin, pose.pin());
 			lastRod = kind;
 			// The scorch rides on the piston it is the scorch of
 			pose(scorch, seized && pose.showPiston(), origin, pose.piston());

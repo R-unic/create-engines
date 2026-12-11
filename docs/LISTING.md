@@ -294,15 +294,22 @@ that changes how an existing engine behaves says so in its changelog. More on
   beats the Crank Throw and the Lightweight one there; only its tooltip, Ponder line and listing stop naming that job.
   The engine's goggle ripple and its rated roughness both read the cut. Blueprints keep it, and it has a model whose outline and
   collision are the Crank Throw's.
-- New, **Split Pin** (an iron ingot with an iron nugget above it makes two): right-click a cylinder that has a connecting rod
-  and that rod rides a second pin on its throw, set round from the throw's own pin by the throw's **Split Pin Angle**, a second
-  value box in 5 degree steps (the throw angle's are 15) that shows only while a rod on the throw has a pin. It is for a V
+- New, **Split Pin** (an iron ingot with an iron nugget above it makes two): right-click a Crank Throw (any of the four) and it has
+  two pins, set apart by the throw's **Split Pin Angle**, a second value box in 5 degree steps (the throw angle's are 15) that
+  shows only while a pin is fitted. The pins sit half the angle either side of the throw angle, and of the two cylinders on the
+  throw the one whose bank is ahead rides the pin ahead and the other the pin behind; a throw with one cylinder, three or more,
+  or two straight across from each other gets nothing from the pin. The throw is drawn as a hub with two half-length pins and
+  the two rods lie side by side along the shaft, each over its own pin. Goggles on the throw say the pin is fitted and how far
+  apart the pins are (and that it has no effect, when it has none), and goggles on a cylinder say which pin its rod rides. It is for a V
   whose banks are not the angle its cylinder count wants: a V-twin at any of 45, 60, 75 or 90 degrees, and a V4 or V6 at 60 or
   90, can all fire evenly (`SplitPinPlannerTest`; on one pin none of the V-twins can). The Timing Tool's smooth style picks the
   split angles together with the throws, cams and revolutions; the other styles leave them as built. Sneak with an empty hand
-  to take a pin off, after the rod's own order (pin, rod, piston). Blueprints keep the pin and the angle, and a mirror
-  reverses the angle. Nothing in the simulation changed: the pin only moves one rod's top dead centre, and `compat/` is
-  untouched. An engine with no split pin plans and fires as before. The rod is drawn on the second pin with a brass stub.
+  to take a pin off the throw. Blueprints keep the pin (a block state of the throw) and the angle, and a turn or a mirror needs
+  no change to the angle, as the pins sit either side of the throw angle. Nothing in the simulation changed: the pin only moves
+  two rods' top dead centres, and `compat/` is untouched. An engine with no split pin plans and fires as before.
+  Its own Ponder page, **Fitting a Split Pin**, opens first from the item: a 90 degree V-twin firing 270 and 450 degrees
+  apart on one pin, the pin going on the throw, the Split Pin Angle's value box, and the same engine firing every 360 degrees. The item
+  is drawn as the forged part: two steel half-pins set off from each other on a thin web.
 - Fix, **an engine in a sealed compartment of Create: Deep Seas runs under water**: the engine read the sea outside the hull
   and stalled as submerged. It now asks the mod which compartments it holds dry, as it already did for dry spaces registered
   with Sable (Create: Atmospherics). A compartment the mod floods still stops the engine, and an intake or exhaust that opens

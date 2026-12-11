@@ -112,15 +112,8 @@ public final class BlueprintTurner {
 				dials = new TreeMap<>(dials);
 				dials.put("throw_angle", angle);
 			}
-			// The second pin is carried through the turn as the first is: the angle between them is what is kept
-			if (part.block()
-				.endsWith("crank_throw") && dials.containsKey("split_angle") && dials.containsKey("throw_angle")) {
-				Integer split = splitAngle(part, state, turned, rotation, mirror);
-				if (split == null)
-					return null;
-				dials = new TreeMap<>(dials);
-				dials.put("split_angle", split);
-			}
+			// A split pin sits half the split angle either side of the throw angle, so the angle between the pins is the same
+			// after any turn or mirror, and only the throw angle above has to be worked out again
 			parts.add(new Blueprint.Part(at[0], part.y(), at[1], part.block(), BlueprintRecorder.changedProperties(turned), dials));
 		}
 		return new Blueprint(blueprint.name(), blueprint.builder(), parts, blueprint.figures());
@@ -158,30 +151,6 @@ public final class BlueprintTurner {
 		if (Math.abs(steps - whole) > 1e-3)
 			return null;
 		return (int) (whole % (360 / CrankshaftBlockEntity.THROW_ANGLE_STEP));
-	}
-
-	/**
-	 * The split angle dial after the turn: how far the second pin is round from the first, read after both are carried through
-	 * the turn. A mirror across the shaft reverses it and a turn or a mirror along it does not.
-	 */
-	private static @Nullable Integer splitAngle(Blueprint.Part part, BlockState before, BlockState after, Rotation rotation, Mirror mirror) {
-		Axis from = before.getOptionalValue(BlockStateProperties.AXIS)
-			.orElse(null);
-		Axis to = after.getOptionalValue(BlockStateProperties.AXIS)
-			.orElse(null);
-		if (from == null || to == null)
-			return null;
-		double throwDegrees = part.dials()
-			.get("throw_angle") * CrankshaftBlockEntity.THROW_ANGLE_STEP;
-		double splitDegrees = part.dials()
-			.get("split_angle") * CrankshaftBlockEntity.SPLIT_ANGLE_STEP;
-		double relative = turnedAngle(from, to, throwDegrees + splitDegrees, rotation, mirror)
-			- turnedAngle(from, to, throwDegrees, rotation, mirror);
-		double steps = ((relative % 360) + 360) % 360 / CrankshaftBlockEntity.SPLIT_ANGLE_STEP;
-		long whole = Math.round(steps);
-		if (Math.abs(steps - whole) > 1e-3)
-			return null;
-		return (int) (whole % (360 / CrankshaftBlockEntity.SPLIT_ANGLE_STEP));
 	}
 
 	/** A pin at {@code degrees} on a shaft along {@code from}, as it reads on the shaft along {@code to} after the turn, 0 up to 360. */

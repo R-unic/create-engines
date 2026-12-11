@@ -3397,10 +3397,6 @@
       "h": "70f83b8a9025",
       "t": "Sincronizando um Motor com Comandos de Válvulas"
     },
-    "create_engines.ponder.camshaft.text_1": {
-      "h": "a007d4be0aa0",
-      "t": "Um Ressalto do Comando tocando um cabeçote do cilindro, ou o bloco do cilindro abaixo dele, abre suas válvulas e aciona seu injetor conforme o comando de válvulas gira. Mantenha o comando de válvulas contínuo: um Eixo simples entre seus blocos deixa os ressaltos isolados dele, sem comando para acioná-los."
-    },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
       "t": "Em um motor a quatro tempos, o comando de válvulas deve girar a exatamente metade da velocidade do virabrequim. Conecte-o por engrenagens ao virabrequim, por exemplo com uma engrenagem pequena acionando uma grande."
@@ -3473,10 +3469,6 @@
       "h": "8c5744d8bd1e",
       "t": "Adicione um braço com um cilindro de cada lado para cada dois cilindros: seis braços formam um V12."
     },
-    "create_engines.ponder.compact_v.text_6": {
-      "h": "80ffc3cf8ef7",
-      "t": "É também assim que um motor grande se mantém rígido. Um virabrequim longo se torce sob carga: além de oito braços simples em um virabrequim (cinco Leves, dezesseis Pesados) isso custa rendimento, cerca de 2,5 por cento por braço."
-    },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
       "t": "Um V12 tem seis braços e não perde nada, enquanto um doze em linha tem doze. Virabrequins conectados por engrenagens na proporção de um para um contam como linhas separadas."
@@ -3484,10 +3476,6 @@
     "create_engines.ponder.compression.header": {
       "h": "0be2e176c409",
       "t": "Escolhendo um Pistão"
-    },
-    "create_engines.ponder.compression.text_1": {
-      "h": "ca141faf8717",
-      "t": "O Pistão de Motor é o comum. Um Pistão Forjado, feito com um Mecanismo de Precisão, é mais leve e gera menos atrito, e no modo de desgaste ele dura muito mais. Os dois abaixo são feitos a partir dele."
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
@@ -3713,10 +3701,6 @@
       "h": "71db85acefbf",
       "t": "Dois extras para um Cabeçote do Cilindro consomem carga da Bateria. Ambos são apenas um bônus: sem carga de sobra, o cabeçote funciona exatamente como funcionaria sem eles."
     },
-    "create_engines.ponder.electric_parts.text_2": {
-      "h": "c33abcd50977",
-      "t": "Um Auxiliar de Injetor, instalado com o botão direito em um cabeçote que possui um injetor, consome 100 FE a cada injeção para pulverizar o combustível mais finamente: ele acende mais cedo, queima mais rápido e o injetor pode passar 50 por cento a mais em seu limite. Remova-o antes do injetor."
-    },
     "create_engines.ponder.electric_parts.text_3": {
       "h": "c91f6d08220f",
       "t": "Uma Bobina de Ignição fica sobre a Vela de um cabeçote ou Alojamento do Rotor e consome 100 FE a mais em cada faísca que tem combustível para acender."
@@ -3772,10 +3756,6 @@
     "create_engines.ponder.engine_readouts.text_3": {
       "h": "a56b2a8bc6b2",
       "t": "A Velocidade do Motor fornece a RPM para um tubo de nixie, e os Cavalos de Potência do Motor fornecem sua potência. A Carga do Motor, Condição do Óleo, Suavidade e Desgaste fornecem, cada um, uma porcentagem ou uma barra de progresso."
-    },
-    "create_engines.ponder.engine_readouts.text_4": {
-      "h": "e42d6c6d1f0f",
-      "t": "A carga é o quanto da sua especificação a rede exige dele. A temperatura fornece os graus, ou uma barra que fica cheia quando o bloco está aquecido. O Boost do Motor e o Torque Nominal do Motor também estão lá, e a Falha do Motor indica o que está errado."
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -3873,10 +3853,6 @@
       "h": "4bad9f03290d",
       "t": "Um curso de potência empurra o virabrequim com força, e os cursos intermediários apenas geram atrito. A velocidade oscila a cada ciclo, e uma rede do Create precisa de um torque constante, não de impulsos."
     },
-    "create_engines.ponder.flywheel.text_2": {
-      "h": "ecd6ad1c7357",
-      "t": "Portanto, um motor irregular é especificado para menos. Quanto mais ele oscila, mais do seu torque deixa de ser aproveitado: até dois quintos dele. Os Óculos de Engenheiro no virabrequim mostram o custo."
-    },
     "create_engines.ponder.flywheel.text_3": {
       "h": "78e8e5984663",
       "t": "Um Volante de Inércia Fundido na linha de eixos do virabrequim é massa rotacional barata. Cada curso altera menos a velocidade e o rendimento retorna. Um Volante de Inércia do Create é um pouco mais pesado. Qualquer um conta em um eixo conectado ao virabrequim na proporção de um para um também."
@@ -3912,10 +3888,6 @@
     "create_engines.ponder.fuels.text_3": {
       "h": "831112928f78",
       "t": "Aquecida, sobre um Queimador de Blaze ou um Trocador de Calor de Escapamento, uma Bacia cozinha Óleo Vegetal com carvão para obter Diesel. O Diesel então sofre craqueamento com pó de blaze para virar Gasolina, ou com pó de pedra luminosa para virar Querosene."
-    },
-    "create_engines.ponder.fuels.text_4": {
-      "h": "e58b38c2be64",
-      "t": "Mosto de Açúcar com um açúcar e uma maçã ou qualquer cogumelo fermenta em 35 mB de Etanol. Óleo Vegetal com um pouco de Etanol e farinha de osso produz mais Diesel do que o óleo utilizado, gerando Glicerina como subproduto."
     },
     "create_engines.ponder.fuels.text_5": {
       "h": "fa5b194703d8",
@@ -4028,10 +4000,6 @@
     "create_engines.ponder.heat_exchanger.text_8": {
       "h": "9b07bf959fe7",
       "t": "Um tanque de fluidos em seu lugar é uma caldeira aquecida da mesma forma: acesa é um nível de caldeira e fervente são dois. Coloque motores a vapor do Create nele e sua potência se somará à do motor: um ciclo combinado, a partir do calor que iria para a chaminé."
-    },
-    "create_engines.ponder.heat_exchanger.text_9": {
-      "h": "36b679a6a480",
-      "t": "O calor funciona no outro sentido também: um Queimador de Blaze colocado ao lado de um trocador aquece o bloco de um motor frio antes de ser acionado, para que ele pegue facilmente."
     },
     "create_engines.ponder.heavy_starter.header": {
       "h": "f12e6420e2c8",
@@ -4389,10 +4357,6 @@
       "h": "f16f3e05b98b",
       "t": "Muito quente e ele superaquece: a partir de 140°C cada combustão perde parte do seu calor, até um quarto da potência a 165°C. Ela retorna conforme o motor esfria. Com o modo de desgaste desativado, nada quebra."
     },
-    "create_engines.ponder.radiator.text_3": {
-      "h": "3395e5eadb48",
-      "t": "Um motor mais frio respira melhor. Água ou Líquido de Arrefecimento em um Cárter dissipa o calor e é consumido ao fazer isso; um Radiador mantém seu líquido de arrefecimento."
-    },
     "create_engines.ponder.radiator.text_4": {
       "h": "895a0299f079",
       "t": "Um Radiador tocando um virabrequim, cilindro ou cabeçote do cilindro resfria o motor inteiro. Um motor pode ter vários."
@@ -4408,10 +4372,6 @@
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
       "t": "Uma bacia ou caldeira no topo utiliza o calor residual: enquanto o radiador dissipar o suficiente, conta como uma fonte aquecida. Ele nunca superaquece."
-    },
-    "create_engines.ponder.radiator.text_8": {
-      "h": "1d810e9f9215",
-      "t": "Para ligar um motor aquecido, coloque um Queimador de Blaze ao lado de um Trocador de Calor de Escapamento no seu escapamento: ele aquece o bloco antes de o motor dar a ignição."
     },
     "create_engines.ponder.rain_cap.header": {
       "h": "fc6630e249fd",
@@ -4457,11 +4417,7 @@
       "h": "11e9d6ec661e",
       "t": "Cada processo consome um catalisador: carvão para diesel, pó de blaze para gasolina, pó de pedra luminosa para querosene, Fungo do Nether para etanol e um tronco para metanol bruto. Entregue-o a um Refervedor, ou deixe um funil ou calha alimentá-lo."
     },
-    "create_engines.ponder.refinery.text_5": {
-      "h": "f75adfb36988",
-      "t": "Enquanto funciona, os visores brilham. O catalisador e o calor sob a base escolhem o processo, uma coluna mais larga e mais alta roda mais rápido, e ela produz mais do que o mesmo insumo em uma bacia. Uma Torre de Queima em um Condensador queima enquanto ela roda, para efeito visual."
-    },
-    "create_engines.ponder.refinery.text_6": {
+    "create_engines.ponder.refinery.text_7": {
       "h": "bb4d20a452ee",
       "t": "Os Óculos de Engenheiro em qualquer parte dizem o que a está parando: sem insumo, muito frio, sem catalisador ou produto cheio."
     },
@@ -4516,10 +4472,6 @@
     "create_engines.ponder.rotor.text_7": {
       "h": "4f85e8b4a07c",
       "t": "Um rotor continua respirando em alta velocidade onde um pistão engasga, por isso ele gosta de rotação alta. Ele queima mais combustível e óleo para a potência do que um pistão."
-    },
-    "create_engines.ponder.rotor.text_8": {
-      "h": "7a3a03c152bf",
-      "t": "Sem comando de válvulas, ele é parado por um Freio de Escapamento no seu escapamento. Outros rotores, uma Bobina de Ignição e, no modo de desgaste, Vedações de Ápice novas são todos instalados com o botão direito: veja Escolhendo um Pistão."
     },
     "create_engines.ponder.soot_trap.header": {
       "h": "2f9ff0dfc90d",
@@ -4681,10 +4633,6 @@
       "h": "e02fd150eb2e",
       "t": "O óleo se deteriora com o uso, e uma carga gasta gera um pouco mais de arrasto. Configure uma Troca de Óleo no painel de valores do cárter: o óleo gasto é expelido como Óleo Usado enquanto o óleo novo bombeado ocupa o seu lugar."
     },
-    "create_engines.ponder.sump.text_7": {
-      "h": "9ba8509b2e2d",
-      "t": "O Óleo Usado precisa ser drenado por tubos, caso contrário a troca para. Queime-o como um combustível fraco, processe-o de volta em óleo, transforme-o em carvão vegetal ou descarte-o: consulte Fabricação de Combustível em uma Bacia."
-    },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
       "t": "Um Filtro de Óleo, clicado com o botão direito no cárter, reduz o envelhecimento e limpa o combustível do óleo."
@@ -4745,10 +4693,6 @@
       "h": "925c1b27a1d8",
       "t": "O ar mais frio é mais denso, portanto a mesma sobrepressão acomoda mais ar, e uma mistura que começa mais fria fica mais longe de inflamar antes da centelha. O núcleo custa cerca de 4 por cento da sobrepressão em pressão."
     },
-    "create_engines.ponder.supercharger.text_8": {
-      "h": "26fe775cc586",
-      "t": "Estágios em série se multiplicam: o ar passa por cada compressor por vez, multiplicando suas pressões, e cada turbina adiciona sua contrapressão. A válvula de alívio do turbo lê essa mistura, de modo que turbos empilhados mantêm o limite mais alto definido em qualquer um deles."
-    },
     "create_engines.ponder.supercharger.text_9": {
       "h": "9f77eb8b2d84",
       "t": "Estágios lado a lado, com uma ramificação que o ar pode seguir por qualquer um deles, compartilham o fluxo: os cilindros recebem sua pressão média e os rotores menores atingem a rotação mais cedo."
@@ -4772,10 +4716,6 @@
     "create_engines.ponder.throttle.text_3": {
       "h": "1654b76fa367",
       "t": "Sua Marcha Lenta, definida pelo painel de valores, é o quão aberta a válvula repousa sem sinal: 5%% a 100%% em passos de 5%%, e 20%% no início. Defina mais alto para um motor que deva operar em marcha lenta forte; defina baixo para um que deva apenas manter o motor girando suavemente."
-    },
-    "create_engines.ponder.throttle.text_4": {
-      "h": "77d5069bb3db",
-      "t": "A redstone a abre uniformemente, desde a marcha lenta sem sinal até totalmente aberta com sinal máximo. Uma alavanca, comparador ou pedal funciona como um pedal de acelerador."
     },
     "create_engines.ponder.throttle.text_5": {
       "h": "ea752554fa09",
@@ -4924,18 +4864,6 @@
     "create_engines.ponder.troubleshooting_start.text_5": {
       "h": "095df2b654d0",
       "t": "Sem escapamento: o gás queimado precisa ter para onde ir. Uma Saída de Escapamento coberta ou submersa para o cilindro com a mesma certeza de não ter tubo algum."
-    },
-    "create_engines.ponder.troubleshooting_start.text_6": {
-      "h": "0f1f030e32e3",
-      "t": "Sem centelha: gasolina, querosene, etanol e metanol não acendem apenas por compressão. Uma Vela precisa de uma Bateria carregada tocando o motor. Os óculos dizem \"A vela de ignição não está faiscando\"."
-    },
-    "create_engines.ponder.troubleshooting_start.text_7": {
-      "h": "fcfbae02f2b3",
-      "t": "Nada o girando: um motor desligado precisa ser girado por um Motor de Partida ou uma Manivela em seu virabrequim, rápido o suficiente para a carga aquecer e o comando abrir as válvulas. Uma dosagem piloto de diesel substitui a vela."
-    },
-    "create_engines.ponder.troubleshooting_start.text_8": {
-      "h": "b9b01eccfcf7",
-      "t": "Frio: um bloco frio gera arrasto e queima de forma fraca, etanol e óleo prensado são os piores, gasolina é o melhor. Dê um pouco de aceleração e aguarde um minuto, ou posicione um Queimador de Blaze contra seu Trocador de Calor para que já esteja quente ao dar a partida."
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",

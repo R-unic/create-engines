@@ -107,7 +107,7 @@ public final class EngineDials {
 		Map<String, List<Dial>> t = new HashMap<>();
 		int throwMax = 360 / CrankshaftBlockEntity.THROW_ANGLE_STEP - 1;
 		Dial throwAngle = new Dial("throw_angle", 0, throwMax, e -> ((CrankshaftBlockEntity) e).throwAngle);
-		// A throw's second pin, for the rods that ride a split pin: a throw that has none keeps it at zero
+		// The angle between a throw's two pins, when a split pin is fitted: a throw that has none keeps it at zero
 		Dial splitAngle = new Dial("split_angle", 0, 360 / CrankshaftBlockEntity.SPLIT_ANGLE_STEP - 1,
 			e -> ((CrankshaftBlockEntity) e).splitAngle);
 		add(t, CEBlocks.CRANK_THROW, throwAngle, splitAngle);

@@ -74,7 +74,10 @@ public final class ViewerEntries {
 		parts.add(new Part(CEItems.LOW_COMPRESSION_PISTON.asStack(), cylinders, true));
 		parts.add(new Part(CEItems.PISTON_RING.asStack(), cylinders, false));
 		parts.add(new Part(CEItems.CONNECTING_ROD.asStack(), cylinders, false));
-		parts.add(new Part(CEItems.SPLIT_PIN.asStack(), cylinders, false));
+		parts.add(new Part(CEItems.SPLIT_PIN.asStack(), stacks(CEBlocks.CRANK_THROW.asStack(),
+			com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW.asStack(),
+			com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW.asStack(),
+			com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW.asStack()), false));
 		parts.add(new Part(CEItems.FUEL_INJECTOR.asStack(), headsAndRotors, false));
 		parts.add(new Part(CEItems.PRECISION_INJECTOR.asStack(), headsAndRotors, true));
 		parts.add(new Part(CEItems.SPARK_PLUG.asStack(), headsAndRotors, false));

@@ -43,6 +43,13 @@ public final class SlidingSpeed {
 	 */
 	static final long LEVEL = 4;
 
+	/** How much of the way to a new rate of change the smoothed one goes each tick. */
+	private static final double SLOPE_FOLLOW = 0.4;
+	/** A lead this share of the mean or less is the ripple left in it, not a climb: 1%, over the 0.4% a level window may keep. */
+	private static final double LEAD_DEADBAND = 0.01;
+	/** Most the lead may add to or take off the mean, as a share of it. */
+	private static final double MAX_LEAD = 0.3;
+
 	/** Seconds each of the last slices took, a ring whose oldest entry is at {@code next}. */
 	private final double[] seconds = new double[SLICES];
 	private int next;
@@ -55,8 +62,13 @@ public final class SlidingSpeed {
 	private int window = SLICES;
 	/** Seconds the last whole cycle took, to tell a steady one; 0 with none yet. */
 	private double lastCycle;
+	private boolean windowChanged;
 	/** Whether the last whole cycle was quiet. */
 	private boolean quiet;
+	/** How fast the mean is changing, RPM a second, smoothed over a few ticks; 0 when it cannot be told. */
+	private double slope;
+	/** Seconds the mean lags the crank by: half the window it is taken over. */
+	private double lag;
 
 	/** Takes in a step of the crank. One that cannot be read forgets the window. */
 	void turn(double degrees, double dt) {
@@ -96,13 +108,34 @@ public final class SlidingSpeed {
 		}
 		if (count < SLICES) {
 			value = now;
+			slope = 0;
+			lag = 0;
 			return;
 		}
 		double span = 0;
 		for (int k = 1; k <= window; k++)
 			span += seconds[(next - k + SLICES) % SLICES];
 		double mean = window * SLICE / 360 * 60 / span;
-		value = Double.isFinite(mean) ? mean : now;
+		double next = Double.isFinite(mean) ? mean : now;
+		double rate = (next - value) / EngineSimulation.TICK;
+		// A window that has just changed length jumps; a jump is no climb
+		slope = windowChanged || !Double.isFinite(rate) ? 0 : slope + (rate - slope) * SLOPE_FOLLOW;
+		windowChanged = false;
+		lag = span / 2;
+		value = next;
+	}
+
+	/**
+	 * The speed the crank is turning at now, as far as the mean can tell: the mean, which is the speed half a window ago, carried
+	 * forward by how fast it is climbing or falling. Level, it is the mean (a lead under {@link #LEAD_DEADBAND} is ignored); the lead is capped at {@link #MAX_LEAD} of it so a
+	 * bend in the climb never throws it far off.
+	 */
+	double leadRpm() {
+		double lead = slope * lag;
+		// What ripple is left in the mean reads as a small climb: only the part of the lead past it is taken
+		double dead = value * LEAD_DEADBAND;
+		double past = Math.max(0, Math.abs(lead) - dead);
+		return value + Math.copySign(Math.min(past, value * MAX_LEAD), lead);
 	}
 
 	/**
@@ -134,7 +167,9 @@ public final class SlidingSpeed {
 				break;
 			}
 		// A cycle in a slow climb can be steady, and its bend can pass for level in a longer window: only quiet ones lengthen
-		window = quiet && quietBefore ? best : Math.min(window, best);
+		int chosen = quiet && quietBefore ? best : Math.min(window, best);
+		windowChanged |= chosen != window;
+		window = chosen;
 	}
 
 	/**
@@ -170,6 +205,8 @@ public final class SlidingSpeed {
 		window = SLICES;
 		lastCycle = 0;
 		quiet = false;
+		slope = 0;
+		lag = 0;
 	}
 
 	/** Carries on from where {@code other} is, window and all. */
@@ -183,6 +220,9 @@ public final class SlidingSpeed {
 		window = other.window;
 		lastCycle = other.lastCycle;
 		quiet = other.quiet;
+		slope = other.slope;
+		lag = other.lag;
+		windowChanged = other.windowChanged;
 	}
 
 	/** RPM. */

@@ -23,6 +23,7 @@ import com.createengines.content.camshaft.CamshaftBlock;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.crankshaft.SplitPins;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderSeat;
 import com.createengines.content.head.CylinderHeadBlock;
@@ -581,7 +582,7 @@ public final class EngineScanner {
 		draft.bore = bore;
 		draft.sense = segment.sense();
 		// In the engine's own frame: a line geared to turn the other way reaches top dead centre at the mirror angle
-		draft.tdcAngle = segment.sense() * CylinderSeat.topDeadCentre(axis, segment.pinAngle(state), segment.pos(), pos, state);
+		draft.tdcAngle = segment.sense() * CylinderSeat.topDeadCentre(axis, segment.pinAngle(SplitPins.share(this::state, segment.pos(), pos)), segment.pos(), pos, state);
 		if (!segment.isThrow())
 			draft.faults |= CylinderFault.NOT_ON_THROW.bit();
 		if (!state.getValue(CylinderBlock.HAS_PISTON))

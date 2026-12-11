@@ -8,6 +8,7 @@ import com.createengines.content.GoggleLines;
 import com.createengines.content.PartCompression;
 import com.createengines.content.WearReadout;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
+import com.createengines.content.crankshaft.SplitPinGoggles;
 import com.createengines.content.head.GalleryMember;
 import com.createengines.engine.CylinderStatus;
 import com.createengines.engine.Diagnosis;
@@ -138,5 +139,6 @@ final class CylinderGoggles {
 				.name()
 				.toLowerCase(Locale.ROOT))
 				.style(ChatFormatting.AQUA), tooltip, 1);
+		SplitPinGoggles.forCylinder(cylinder, tooltip);
 	}
 }

@@ -384,6 +384,25 @@ for x in range(2, 4):
     ]
 write_schematic("compact_v", (6, 6, 6), compact_v)
 
+# The Split Pin page: a 90 degree V-twin on one Crank Throw, laid out as the compact V's first throw. The scene fits the pin
+split_pin = [
+    (1, 2, 3, ce("crankshaft"), axis("x")),
+    (2, 2, 3, ce("crank_throw"), axis("x")),
+    (3, 2, 3, ce("crankshaft"), axis("x")),
+    (1, 3, 2, ce("camshaft"), axis("x")),
+    (2, 3, 2, ce("cam_lobe"), axis("x")),
+    (3, 3, 2, ce("camshaft"), axis("x")),
+    (2, 3, 3, ce("cylinder"), cylinder("up")),
+    (2, 4, 3, ce("cylinder_head"), head("up")),
+    (2, 4, 2, ce("air_intake"), facing("north")),
+    (2, 4, 4, ce("exhaust_outlet"), facing("south")),
+    (2, 2, 2, ce("cylinder"), cylinder("north")),
+    (2, 2, 1, ce("cylinder_head"), head("north")),
+    (2, 3, 1, ce("air_intake"), facing("up")),
+    (2, 1, 1, ce("exhaust_outlet"), facing("down")),
+]
+write_schematic("split_pin", (5, 6, 5), split_pin)
+
 
 # A MAF sensor in the intake run
 write_schematic("maf_sensor", (6, 6, 6), [

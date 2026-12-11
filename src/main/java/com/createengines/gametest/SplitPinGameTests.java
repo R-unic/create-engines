@@ -2,9 +2,9 @@ package com.createengines.gametest;
 
 import com.createengines.CreateEngines;
 import com.createengines.engine.blueprint.BlueprintException;
+import com.createengines.content.crankshaft.CrankThrowBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.crankshaft.SplitValueBox;
-import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.tool.TimingToolItem;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
-/** A split pin sets a rod round from its throw's own pin by the throw's split angle. */
+/** A split pin gives its throw two pins, half the split angle either side of the throw angle, one for each rod of a V. */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class SplitPinGameTests {
@@ -39,8 +39,8 @@ public class SplitPinGameTests {
 	}
 
 	private static void split(GameTestHelper helper, int steps) {
-		helper.setBlock(SIDE, helper.getBlockState(SIDE)
-			.setValue(CylinderBlock.SPLIT_PIN, true));
+		helper.setBlock(THROW, helper.getBlockState(THROW)
+			.setValue(CrankThrowBlock.SPLIT_PIN, true));
 		((CrankshaftBlockEntity) helper.getBlockEntity(THROW)).splitAngle.setValue(steps);
 	}
 
@@ -60,64 +60,70 @@ public class SplitPinGameTests {
 	}
 
 	@GameTest(template = "empty")
-	public static void aSplitPinGoesOnAFittedRodAndComesOffAgain(GameTestHelper helper) {
+	public static void aSplitPinGoesOnAThrowAndComesOffAgain(GameTestHelper helper) {
 		vee(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(CEItems.SPLIT_PIN.get(), 2));
-		helper.useBlock(SIDE, player);
-		helper.assertTrue(helper.getBlockState(SIDE)
-			.getValue(CylinderBlock.SPLIT_PIN), "The pin goes on the rod");
+		helper.useBlock(THROW, player);
+		helper.assertTrue(helper.getBlockState(THROW)
+			.getValue(CrankThrowBlock.SPLIT_PIN), "The pin goes on the throw");
 		helper.assertTrue(player.getMainHandItem()
 			.getCount() == 1, "One pin is used");
 		player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
 		player.setShiftKeyDown(true);
-		helper.useBlock(SIDE, player);
-		helper.assertTrue(!helper.getBlockState(SIDE)
-			.getValue(CylinderBlock.SPLIT_PIN), "Sneaking with an empty hand takes it off");
+		helper.useBlock(THROW, player);
+		helper.assertTrue(!helper.getBlockState(THROW)
+			.getValue(CrankThrowBlock.SPLIT_PIN), "Sneaking with an empty hand takes it off");
 		helper.assertTrue(player.getInventory()
 			.contains(new ItemStack(CEItems.SPLIT_PIN.get())), "and it comes back to the hand");
-		helper.assertTrue(helper.getBlockState(SIDE)
-			.getValue(CylinderBlock.HAS_ROD), "the rod stays");
 		helper.succeed();
 	}
 
 	@GameTest(template = "empty")
-	public static void aSplitPinNeedsARodToGoOn(GameTestHelper helper) {
+	public static void aSplitPinDoesNotGoOnACylinder(GameTestHelper helper) {
 		vee(helper);
-		helper.setBlock(SIDE, helper.getBlockState(SIDE)
-			.setValue(CylinderBlock.HAS_ROD, false));
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(CEItems.SPLIT_PIN.get()));
 		helper.useBlock(SIDE, player);
-		helper.assertTrue(!helper.getBlockState(SIDE)
-			.getValue(CylinderBlock.SPLIT_PIN) && player.getMainHandItem()
-				.getCount() == 1, "No rod, no pin");
+		helper.assertTrue(player.getMainHandItem()
+			.getCount() == 1, "A cylinder does not take it");
 		helper.succeed();
 	}
 
 	@GameTest(template = "empty")
-	public static void aSplitRodIsTimedFromTheThrowsSplitAngleAndTheOtherRodIsNot(GameTestHelper helper) {
+	public static void theTwoRodsOfAThrowAreTimedHalfTheSplitAngleEitherWay(GameTestHelper helper) {
 		vee(helper);
 		double plainSide = tdc(helper, SIDE);
 		double plainUp = tdc(helper, TestEngine.CYLINDER);
 		split(helper, 18);
-		helper.assertTrue(gap(tdc(helper, SIDE), plainSide - 90) < 1e-6, "The split rod's top dead centre moves a quarter turn: "
-			+ plainSide + " to " + tdc(helper, SIDE));
-		helper.assertTrue(gap(tdc(helper, TestEngine.CYLINDER), plainUp) < 1e-6, "The other rod stays where it was");
+		double side = tdc(helper, SIDE);
+		double up = tdc(helper, TestEngine.CYLINDER);
+		helper.assertTrue(gap(side, plainSide) < 45 + 1e-6 && gap(side, plainSide) > 45 - 1e-6,
+			"One rod moves half the split angle: " + plainSide + " to " + side);
+		helper.assertTrue(gap(up, plainUp) < 45 + 1e-6 && gap(up, plainUp) > 45 - 1e-6,
+			"and the other moves as far: " + plainUp + " to " + up);
+		helper.assertTrue(gap((side - plainSide) + (up - plainUp), 0) < 1e-6, "in opposite directions");
 		helper.succeed();
 	}
 
 	@GameTest(template = "empty")
-	public static void aSplitAngleDoesNothingToARodThatHasNoPin(GameTestHelper helper) {
+	public static void aSplitPinMovesNothingOnAThrowWithOneRod(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		double before = tdc(helper, TestEngine.CYLINDER);
+		split(helper, 18);
+		helper.assertTrue(gap(tdc(helper, TestEngine.CYLINDER), before) < 1e-6, "A lone rod has no pair to be split from");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
+	public static void aSplitAngleDoesNothingWithoutAPin(GameTestHelper helper) {
 		vee(helper);
 		double before = tdc(helper, SIDE);
 		((CrankshaftBlockEntity) helper.getBlockEntity(THROW)).splitAngle.setValue(30);
 		helper.assertTrue(gap(tdc(helper, SIDE), before) < 1e-6, "Without a split pin the split angle is not read");
-		helper.assertTrue(!SplitValueBox.anySplit(helper.getLevel(), helper.absolutePos(THROW), helper.getBlockState(THROW)),
-			"and the split box stays hidden");
+		helper.assertTrue(!SplitValueBox.fitted(helper.getBlockState(THROW)), "and the split box stays hidden");
 		split(helper, 30);
-		helper.assertTrue(SplitValueBox.anySplit(helper.getLevel(), helper.absolutePos(THROW), helper.getBlockState(THROW)),
-			"With a pin the split box shows");
+		helper.assertTrue(SplitValueBox.fitted(helper.getBlockState(THROW)), "With a pin the split box shows");
 		helper.succeed();
 	}
 
@@ -145,8 +151,8 @@ public class SplitPinGameTests {
 	public static void aTurnedSplitPinEngineScansAsTheSameEngine(GameTestHelper helper) throws BlueprintException {
 		vee(helper);
 		split(helper, 18);
-		BlockState seen = helper.getBlockState(SIDE);
-		helper.assertTrue(seen.getValue(CylinderBlock.SPLIT_PIN), "built with a pin");
+		BlockState seen = helper.getBlockState(THROW);
+		helper.assertTrue(seen.getValue(CrankThrowBlock.SPLIT_PIN), "built with a pin");
 		BlueprintTurnGameTests.turnedCopiesScanAlike(helper, TestEngine.HEAD);
 	}
 }

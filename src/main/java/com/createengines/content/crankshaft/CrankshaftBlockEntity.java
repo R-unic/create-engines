@@ -73,7 +73,7 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	/** The split angle is set in steps of this many degrees: finer than the throw's, as a split pin is a small offset. */
 	public static final int SPLIT_ANGLE_STEP = 5;
-	/** How far the second pin of this throw is set round from the first; null on a block that is not a Crank Throw. */
+	/** How far the two pins of this throw are set round from each other; null on a block that is not a Crank Throw. */
 	public ScrollValueBehaviour splitAngle;
 
 	private float publishedSpeed;
@@ -125,9 +125,18 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		return new SideValueBox(14.5f);
 	}
 
-	/** How far, degrees, the second pin is set round from the first: what a rod on a split pin adds to the throw angle. */
+	/** Whether a Split Pin is fitted on this throw. */
+	public boolean hasSplitPin() {
+		BlockState state = getBlockState();
+		return state.hasProperty(CrankThrowBlock.SPLIT_PIN) && state.getValue(CrankThrowBlock.SPLIT_PIN);
+	}
+
+	/**
+	 * How far, degrees, the throw's two pins are set round from each other: each of the two rods on it rides half of it from
+	 * the throw angle. Zero where no split pin is fitted.
+	 */
 	public double splitAngle() {
-		return splitAngle == null ? 0 : splitAngle.getValue() * SPLIT_ANGLE_STEP;
+		return splitAngle == null || !hasSplitPin() ? 0 : splitAngle.getValue() * SPLIT_ANGLE_STEP;
 	}
 
 	/** Angle of this throw's crank pin, in degrees. Zero for plain journals. */
@@ -487,7 +496,8 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		if (engine != null)
 			addEngineTooltip(tooltip, engine, isPlayerSneaking);
 		boolean kinetics = super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-		return engine != null || kinetics;
+		boolean split = SplitPinGoggles.forThrow(this, tooltip);
+		return engine != null || kinetics || split;
 	}
 
 	private static void addEngineTooltip(List<Component> tooltip, EngineSummary engine, boolean isPlayerSneaking) {

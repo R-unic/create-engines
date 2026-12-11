@@ -3530,10 +3530,6 @@
       "h": "70f83b8a9025",
       "t": "Bir Motoru Kam Şaftı ile Zamanlama"
     },
-    "create_engines.ponder.camshaft.text_1": {
-      "h": "a007d4be0aa0",
-      "t": "Bir silindir kapağına veya altındaki silindir bloğuna temas eden bir Kam Çıkıntısı, kam şaftı döndükçe supaplarını açar ve enjektörünü ateşler. Kam şaftını kesintisiz tutun: Blokları arasındaki düz bir Şaft, çıkıntıları kam olmadan kesik bırakır."
-    },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
       "t": "Dört zamanlı bir motorda kam şaftı tam olarak yarı krank hızında dönmelidir. Onu kranktan dişliyle sürün, örneğin büyük bir dişliyi süren küçük bir dişli ile."
@@ -3606,10 +3602,6 @@
       "h": "8c5744d8bd1e",
       "t": "Her iki silindir için her iki tarafta birer silindir bulunan bir krank kolu ekleyin: Altı krank kolu bir V12 yapar."
     },
-    "create_engines.ponder.compact_v.text_6": {
-      "h": "80ffc3cf8ef7",
-      "t": "Büyük bir motorun sert kalması da bu sayededir. Uzun bir krank yük altında bükülür: Tek bir krank şaftı üzerindeki sekiz düz krank kolunu (beş Hafif, on altı Ağır) geçtikten sonra, krank kolu başına yaklaşık yüzde 2,5 güç değerine mal olur."
-    },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
       "t": "Bir V12 altı krank koluna sahiptir ve hiçbir şey kaybetmez, oysa düz bir on ikilinin on iki tane vardır. Birbiriyle bire bir dişli olan kranklar ayrı hatlar olarak sayılır."
@@ -3617,10 +3609,6 @@
     "create_engines.ponder.compression.header": {
       "h": "0be2e176c409",
       "t": "Bir Piston Seçimi"
-    },
-    "create_engines.ponder.compression.text_1": {
-      "h": "ca141faf8717",
-      "t": "Motor Pistonu düz olanıdır. Hassas Mekanizma ile yapılan Dövme Piston daha hafiftir, daha az sürtünme yapar ve aşınma modunda çok daha uzun ömürlüdür. Aşağıdaki ikisi bundan yapılmıştır."
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
@@ -3721,10 +3709,6 @@
     "create_engines.ponder.crankshaft.text_7": {
       "h": "5b49942230d6",
       "t": "Düz Krank Kolu, altı ila sekizli bir hatta en iyi durumda olan her işe uygun olandır. Mekanik Testere ile kesilen Hafif Krank Kolu, en az sürtünme ile en kısa sürede devirlenir, ancak beş krank kolundan sonra bükülür."
-    },
-    "create_engines.ponder.crankshaft.text_8": {
-      "h": "958e6add6145",
-      "t": "Bir Ağır Krank Kolu (üzerine yerleştirilmiş bir demir bloğu), yavaş bir ağdaki bir veya iki silindiri pürüzsüzleştirir ve on altı krank koluna kadar sert kalır, ancak daha fazla sürtünme yapar ve devirlenmesi yavaştır."
     },
     "create_engines.ponder.cylinder.header": {
       "h": "3df0d841707d",
@@ -3842,10 +3826,6 @@
       "h": "71db85acefbf",
       "t": "Silindir Kapağı için iki ekstra Batarya şarjı harcar. Her ikisi de sadece bir bonustur: Ayrılacak şarj olmadığında kapak tam olarak onlar olmadan çalışacağı gibi çalışır."
     },
-    "create_engines.ponder.electric_parts.text_2": {
-      "h": "c33abcd50977",
-      "t": "Enjektörü olan bir kapağa sağ tıklanan Enjektör Desteği yakıtı daha ince atomize etmek için her püskürtmede 100 FE harcar: Daha erken tutuşur, daha hızlı yanar ve enjektör sınırında yarısı kadar daha fazla geçirebilir. Enjektörden önce çıkarın."
-    },
     "create_engines.ponder.electric_parts.text_3": {
       "h": "c91f6d08220f",
       "t": "Ateşleme Bobini bir kapağın veya Rotor Yuvasının Bujisi üzerine oturur ve yakılacak yakıtı olan her kıvılcımda 100 FE daha harcar."
@@ -3901,10 +3881,6 @@
     "create_engines.ponder.engine_readouts.text_3": {
       "h": "a56b2a8bc6b2",
       "t": "Motor Hızı nixie tüpü için RPM'yi ve Motor Beygir Gücü gücünü verir. Motor Yükü, Yağ Durumu, Düzgünlük ve Aşınmanın her biri bir yüzde veya bir ilerleme çubuğu verir."
-    },
-    "create_engines.ponder.engine_readouts.text_4": {
-      "h": "e42d6c6d1f0f",
-      "t": "Yük, ağın derecelendirmesinden ne kadar istediğidir. Sıcaklık derece veya blok sıcak olduğunda dolu olan bir çubuk verir. Motor Takviye Basıncı ve Motor Derecelendirilmiş Torku da oradadır ve Motor Arızası neyin yanlış olduğunu adlandırır."
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -4002,10 +3978,6 @@
       "h": "4bad9f03290d",
       "t": "Güç stroku krankı sertçe iter ve aradaki stroklar yalnızca sürtünme yapar. Hız her döngüde fırlama yapar ve Create ağı darbeler değil, kararlı bir tork ister."
     },
-    "create_engines.ponder.flywheel.text_2": {
-      "h": "ecd6ad1c7357",
-      "t": "Bu yüzden pürüzlü çalışan bir motor daha az derecelendirilir. Ne kadar çok dalgalanırsa torkunun o kadar fazlası kullanılmaz: Beşte ikisine kadar. Krank şaftındaki gözlükler maliyeti gösterir."
-    },
     "create_engines.ponder.flywheel.text_3": {
       "h": "78e8e5984663",
       "t": "Krank şaftının şaft hattındaki Döküm Volan ucuz dönen kütledir. Her strok hızı daha az değiştirir ve derecelendirme geri gelir. Create Volanı biraz daha ağırdır. İkisi de kranka bire bir dişlilenmiş bir şaft üzerinde de sayılır."
@@ -4041,10 +4013,6 @@
     "create_engines.ponder.fuels.text_3": {
       "h": "831112928f78",
       "t": "Bir Blaze Ocağı veya Egzoz Isı Değiştiricisi üzerinde ısıtılan bir Hazne, Bitkisel Yağı kömürle pişirerek Dizel haline getirir. Dizel daha sonra alev tozu ile Benzin haline veya parlak taş tozu ile Gaz Yağı haline kırılır."
-    },
-    "create_engines.ponder.fuels.text_4": {
-      "h": "e58b38c2be64",
-      "t": "Şeker ve bir mantar veya elma ile Şeker Lapası fermente edilerek 35 mB Etanol haline gelir. Biraz Etanol ve kemik unu içeren Bitkisel Yağ, yanında Gliserin ile aldığı yağdan daha fazla Dizel yapar."
     },
     "create_engines.ponder.fuels.text_5": {
       "h": "fa5b194703d8",
@@ -4157,10 +4125,6 @@
     "create_engines.ponder.heat_exchanger.text_8": {
       "h": "9b07bf959fe7",
       "t": "Yerine konan bir akışkan tankı aynı şekilde ısıtılan bir kazandır: Tutuşturulmuş durum bir kazan seviyesi, köpüren durum iki seviyedir. Üzerine Create buhar motorları koyun ve güçleri motorunkine eklenir: Bacadan çıkıp giden ısıdan elde edilen birleşik bir çevrim."
-    },
-    "create_engines.ponder.heat_exchanger.text_9": {
-      "h": "36b679a6a480",
-      "t": "Isı diğer şekilde de çalışır: Değiştiricinin yanına yerleştirilen bir Blaze Ocağı, soğuk bir motorun bloğunu çalıştırılmadan önce ısıtır, böylece kolayca çalışır."
     },
     "create_engines.ponder.heavy_starter.header": {
       "h": "f12e6420e2c8",
@@ -4518,10 +4482,6 @@
       "h": "f16f3e05b98b",
       "t": "Çok sıcak ve aşırı ısınır: 140°C'den itibaren her yanma ısısının bir kısmını kaybeder, 165°C'de gücün dörtte birine kadar. Motor soğudukça geri gelir. Aşınma modu kapalıyken hiçbir şey kırılmaz."
     },
-    "create_engines.ponder.radiator.text_3": {
-      "h": "3395e5eadb48",
-      "t": "Daha soğuk bir motor daha iyi solur. Bir Yağ Karterindeki su veya Motor Soğutucusu ısıyı uzaklaştırır ve bunu yaparken harcanır; bir Radyatör soğutucusunu korur."
-    },
     "create_engines.ponder.radiator.text_4": {
       "h": "895a0299f079",
       "t": "Bir krank şaftına, silindire veya silindir kapağına temas eden bir Radyatör tüm motoru soğutur. Bir motorun birkaç tane olabilir."
@@ -4537,10 +4497,6 @@
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
       "t": "Üstteki bir hazne veya bir kazan atık ısıyı kullanır: Radyatör yeterince ısı atarken ısıtılmış bir kaynak olarak sayılır. Asla aşırı ısıtmaz."
-    },
-    "create_engines.ponder.radiator.text_8": {
-      "h": "1d810e9f9215",
-      "t": "Bir motoru sıcak çalıştırmak için egzozundaki Egzoz Isı Değiştiricisinin yanına bir Blaze Ocağı ayarlayın: Motor ateşlenmeden önce bloğu ısıtır."
     },
     "create_engines.ponder.rain_cap.header": {
       "h": "fc6630e249fd",
@@ -4586,11 +4542,7 @@
       "h": "11e9d6ec661e",
       "t": "Her rota bir katalizör tüketir: Dizel için kömür, benzin için alev tozu, gaz yağı için parlak taş tozu, etanol için Nether Siğili ve ham metanol için bir odun. Bir Yeniden Kaynatıcıya elle verin veya bir huninin veya oluğun onu beslemesine izin verin."
     },
-    "create_engines.ponder.refinery.text_5": {
-      "h": "f75adfb36988",
-      "t": "Çalışırken gözetleme pencereleri parlar. Katalizör ve tabanın altındaki ısı rotayı seçer, daha geniş ve daha uzun bir kolon daha hızlı çalışır ve bir haznedeki aynı beslemeden daha fazlasını verir. Bir Yoğuşturucu üzerindeki Alev Bacası çalışırken görünüm için yanar."
-    },
-    "create_engines.ponder.refinery.text_6": {
+    "create_engines.ponder.refinery.text_7": {
       "h": "bb4d20a452ee",
       "t": "Herhangi bir parçadaki gözlükler onu neyin durdurduğunu söyler: Besleme yok, çok soğuk, katalizör yok veya ürün dolu."
     },
@@ -4645,10 +4597,6 @@
     "create_engines.ponder.rotor.text_7": {
       "h": "4f85e8b4a07c",
       "t": "Bir rotor bir pistonun boğulduğu hızda solumaya devam eder, bu yüzden devirlenmeyi sever. Güç için bir pistondan daha fazla yakıt ve yağ yakar."
-    },
-    "create_engines.ponder.rotor.text_8": {
-      "h": "7a3a03c152bf",
-      "t": "Kam şaftı olmadan egzozundaki bir Egzoz Freni ile durdurulur. Diğer rotorlar, bir Ateşleme Bobini ve aşınma modunda taze Tepe Contaları sağ tıklama ile takılır: bkz. Bir Piston Seçimi."
     },
     "create_engines.ponder.soot_trap.header": {
       "h": "2f9ff0dfc90d",
@@ -4810,10 +4758,6 @@
       "h": "e02fd150eb2e",
       "t": "Yağ kullanıldıkça bozulur ve yıpranmış yağ sürtünmeyi biraz artırır. Karterin değer panelinde bir Yağ Değişimi ayarlayın: yıpranmış yağ Kullanılmış Yağ olarak dışarı itilirken boruyla gelen taze yağ yerini alır."
     },
-    "create_engines.ponder.sump.text_7": {
-      "h": "9ba8509b2e2d",
-      "t": "Kullanılmış Yağ boruyla uzaklaştırılmalıdır yoksa değişim durur. Zayıf bir yakıt olarak yakın, pişirip tekrar yağa dönüştürün, kömürleştirip odun kömürü yapın veya bırakın gitsin: Haznede Yakıt Yapımı kısmına bakın."
-    },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
       "t": "Kartere sağ tıklanan bir Yağ Filtresi yaşlanmayı yavaşlatır ve yağı yakıttan temizler."
@@ -4874,10 +4818,6 @@
       "h": "925c1b27a1d8",
       "t": "Daha soğuk hava daha yoğundur, bu nedenle aynı boost içine daha fazlasını paketler ve daha soğuk başlayan bir şarj bujiden önce tutuşmaktan daha uzaktır. Çekirdek, basınçta boost'un yaklaşık yüzde dördüne mal olur."
     },
-    "create_engines.ponder.supercharger.text_8": {
-      "h": "26fe775cc586",
-      "t": "Seri haldeki kademeler birleşir: hava sırayla her kompresörden geçer, böylece basınçları katlanır ve her türbin karşı basıncını ekler. Bir turbo'nun wastegate'i bu şarjı okur, böylece üst üste binen turbolar herhangi birinde ayarlanan en yüksek sınırı tutar."
-    },
     "create_engines.ponder.supercharger.text_9": {
       "h": "9f77eb8b2d84",
       "t": "Havanın her ikisinin de etrafından dolaşabileceği bir dalı olan yan yana kademeler akışı paylaşır: silindirler ortalama basınçlarını alır ve daha küçük çarklar daha erken döner."
@@ -4901,10 +4841,6 @@
     "create_engines.ponder.throttle.text_3": {
       "h": "1654b76fa367",
       "t": "Değer paneliyle ayarlanan Rölanti Stopu, sinyal yokken supabın ne kadar açık durduğunu belirler: %%5 ile %%100 arasında, %%5'lik adımlarla; başlangıçta %%20'dir. Güçlü rölantide çalışması gereken bir motor için yükseltin, zar zor dönmesi gereken bir motor için düşürün."
-    },
-    "create_engines.ponder.throttle.text_4": {
-      "h": "77d5069bb3db",
-      "t": "Redstone onu açar, sinyal yokken rölanti stopundan tam güçte tamamen açığa kadar eşit şekilde. Bir kol, karşılaştırıcı veya pedal bir gaz pedalı gibi çalışır."
     },
     "create_engines.ponder.throttle.text_5": {
       "h": "ea752554fa09",
@@ -5053,18 +4989,6 @@
     "create_engines.ponder.troubleshooting_start.text_5": {
       "h": "095df2b654d0",
       "t": "Egzoz yok: yanmış gazın gidecek bir yeri olmalıdır. Kapalı veya su altında olan bir Egzoz Çıkışı silindiri hiç boru olmaması kadar kesin olarak durdurur."
-    },
-    "create_engines.ponder.troubleshooting_start.text_6": {
-      "h": "0f1f030e32e3",
-      "t": "Buji yok: benzin, gaz yağı, etanol ve metanol sadece kompresyon ile tutuşmaz. Bir Bujinin motora dokunan şarjlı bir Bataryaya ihtiyacı vardır. Gözlükler \"Buji ateşlemiyor\" der."
-    },
-    "create_engines.ponder.troubleshooting_start.text_7": {
-      "h": "fcfbae02f2b3",
-      "t": "Onu döndüren hiçbir şey yok: ölü bir motorun, dolgunun ısınması ve kamın supapları açması için yeterince hızlı bir şekilde krank şaftındaki bir Marş Motoru veya Döndürme Kolu ile çalıştırılması gerekir. Bir dizel pilot püskürtmesi bujinin yerini alır."
-    },
-    "create_engines.ponder.troubleshooting_start.text_8": {
-      "h": "b9b01eccfcf7",
-      "t": "Soğuk: soğuk bir blok sürtünme yaratır ve zayıf yanar, en kötüsü etanol ve sıkılmış yağ, en iyisi benzin. Ona biraz gaz verin ve bir dakika bekleyin ya da Egzoz Isı Değiştiricisinin yanına bir Blaze Ocağı yerleştirin, böylece çalıştırıldığında zaten sıcak olur."
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",
@@ -5601,10 +5525,6 @@
     "create_engines.tooltip.part.crank_throw": {
       "h": "99c4456b66dc",
       "t": "Her işe koşan: altı ila sekiz kollu bir hatta en iyisi"
-    },
-    "create_engines.tooltip.part.heavy_crank_throw": {
-      "h": "b1d774900dcd",
-      "t": "Yavaş bir ağdaki bir veya iki silindiri pürüzsüzleştirir; 16 kola kadar serttir. Daha fazla sürtünme, yavaş devirlenme"
     },
     "create_engines.tooltip.part.high_compression_piston": {
       "h": "7a9b352fec50",

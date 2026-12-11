@@ -80,6 +80,13 @@ public final class EnginePartRenderers {
 		protected void render(CrankshaftBlockEntity be, float renderTime, PoseStack ms, MultiBufferSource buffer,
 							  int light) {
 			BlockState state = be.getBlockState();
+			if (be.hasSplitPin()) {
+				EnginePoses.SplitPinPose pins = EnginePoses.splitPins(be, renderTime);
+				draw(CEPartialModels.splitHub(state), state, pins.hub(), ms, buffer, light);
+				draw(CEPartialModels.splitLow(state), state, pins.low(), ms, buffer, light);
+				draw(CEPartialModels.splitHigh(state), state, pins.high(), ms, buffer, light);
+				return;
+			}
 			draw(CEPartialModels.crank(state), state, EnginePoses.rotatingPart(state.getValue(BlockStateProperties.AXIS),
 				EnginePoses.crankAngle(be, renderTime)), ms, buffer, light);
 		}
@@ -210,8 +217,6 @@ public final class EnginePartRenderers {
 			}
 			if (pose.showRod())
 				draw(CEPartialModels.rod(be.rodKind()), be.getBlockState(), pose.rod(), ms, buffer, light);
-			if (pose.showPin())
-				draw(CEPartialModels.SPLIT_PIN, be.getBlockState(), pose.pin(), ms, buffer, light);
 			EnginePoses.PushrodPose pushrods = EnginePoses.pushrods(be, renderTime);
 			if (pushrods != null) {
 				draw(CEPartialModels.PUSHROD, be.getBlockState(), pushrods.intakeRod(), ms, buffer, light);

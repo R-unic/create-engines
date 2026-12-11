@@ -55,8 +55,6 @@ public class CylinderBlock extends DirectionalBlock
 
 	public static final BooleanProperty HAS_PISTON = BooleanProperty.create("piston");
 	public static final BooleanProperty HAS_ROD = BooleanProperty.create("connecting_rod");
-	/** Set while the rod rides a split pin: the throw's second pin, set apart from its first by the throw's split angle. */
-	public static final BooleanProperty SPLIT_PIN = BooleanProperty.create("split_pin");
 	/** Set with {@link #HAS_PISTON} when the piston is a forged precision one. */
 	public static final BooleanProperty FORGED_PISTON = BooleanProperty.create("forged_piston");
 
@@ -67,8 +65,7 @@ public class CylinderBlock extends DirectionalBlock
 
 	private static final Slot PISTON_SLOT = new Slot(HAS_PISTON, CEItems.PISTON, FORGED_PISTON, CEItems.FORGED_PISTON)
 		.withCompressions(COMPRESSION, CEItems.HIGH_COMPRESSION_PISTON, CEItems.LOW_COMPRESSION_PISTON);
-	private static final Slot[] PARTS = {PISTON_SLOT, new Slot(HAS_ROD, CEItems.CONNECTING_ROD),
-		new Slot(SPLIT_PIN, CEItems.SPLIT_PIN, HAS_ROD, "needs_rod")};
+	private static final Slot[] PARTS = {PISTON_SLOT, new Slot(HAS_ROD, CEItems.CONNECTING_ROD)};
 
 	/** The item the piston in {@code state} is. */
 	public static ItemStack pistonStack(BlockState state) {
@@ -101,7 +98,6 @@ public class CylinderBlock extends DirectionalBlock
 			.setValue(HAS_PISTON, false)
 			.setValue(FORGED_PISTON, false)
 			.setValue(HAS_ROD, false)
-			.setValue(SPLIT_PIN, false)
 			.setValue(COMPRESSION, PartCompression.STANDARD)
 			.setValue(RINGS, 0)
 			.setValue(Encasing.ENCASED, false)
@@ -120,7 +116,7 @@ public class CylinderBlock extends DirectionalBlock
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING, HAS_PISTON, FORGED_PISTON, HAS_ROD, SPLIT_PIN, COMPRESSION, RINGS, Encasing.ENCASED, Encasing.STYLE);
+		builder.add(FACING, HAS_PISTON, FORGED_PISTON, HAS_ROD, COMPRESSION, RINGS, Encasing.ENCASED, Encasing.STYLE);
 	}
 
 	@Override

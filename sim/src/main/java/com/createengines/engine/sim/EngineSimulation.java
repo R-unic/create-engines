@@ -717,9 +717,9 @@ public final class EngineSimulation {
 		return isStopped() ? 0 : meanSpeed.rpm();
 	}
 
-	/** As {@link #meanRpm}, but with no more than a cycle's lag (see {@link SlidingSpeed}). */
+	/** As {@link #meanRpm}, but with no more than a cycle's lag, and that carried forward by the climb (see {@link SlidingSpeed}). */
 	public double slidingRpm() {
-		return isStopped() ? 0 : slidingSpeed.rpm();
+		return isStopped() ? 0 : slidingSpeed.leadRpm();
 	}
 
 	public int direction() {

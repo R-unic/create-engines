@@ -3397,10 +3397,6 @@
       "h": "70f83b8a9025",
       "t": "Reglaje de un motor con árboles de levas"
     },
-    "create_engines.ponder.camshaft.text_1": {
-      "h": "a007d4be0aa0",
-      "t": "Un Lóbulo de leva que toque una culata, o el bloque de cilindros situado debajo, abre sus válvulas y activa su inyector al girar el árbol de levas. Mantén el árbol de levas continuo: un Eje normal entre sus bloques deja los lóbulos desconectados y sin leva."
-    },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
       "t": "En un motor de cuatro tiempos, el árbol de levas debe girar exactamente a la mitad de la velocidad del cigüeñal. Engránalo desde el cigüeñal, por ejemplo con un engranaje pequeño moviendo a uno grande."
@@ -3473,10 +3469,6 @@
       "h": "8c5744d8bd1e",
       "t": "Añade una muñequilla con un cilindro a cada lado por cada dos cilindros: seis muñequillas forman un V12."
     },
-    "create_engines.ponder.compact_v.text_6": {
-      "h": "80ffc3cf8ef7",
-      "t": "También es la forma de mantener la rigidez en un motor grande. Un cigüeñal largo se retuerce bajo carga: pasadas ocho muñequillas sencillas en un solo cigüeñal (cinco ligeras, dieciséis pesadas) pierde rendimiento, alrededor de un 2,5 por ciento por muñequilla."
-    },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
       "t": "Un V12 tiene seis muñequillas y no pierde nada, mientras que un doce cilindros en línea tiene doce. Los cigüeñales engranados entre sí uno a uno cuentan como líneas independientes."
@@ -3484,10 +3476,6 @@
     "create_engines.ponder.compression.header": {
       "h": "0be2e176c409",
       "t": "Elección de un pistón"
-    },
-    "create_engines.ponder.compression.text_1": {
-      "h": "ca141faf8717",
-      "t": "El Pistón de motor es el estándar. Un Pistón forjado, fabricado con un Mecanismo de precisión, es más ligero, genera menos fricción y, en el modo de desgaste, dura mucho más. Los dos siguientes se fabrican a partir de él."
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
@@ -3713,10 +3701,6 @@
       "h": "71db85acefbf",
       "t": "Dos complementos para una Culata consumen carga de la Batería. Ambos son solo una mejora opcional: sin carga disponible, la culata funciona exactamente como lo haría sin ellos."
     },
-    "create_engines.ponder.electric_parts.text_2": {
-      "h": "c33abcd50977",
-      "t": "Un Asistente de inyector, colocado con clic derecho en una culata con inyector, consume 100 FE en cada inyección para pulverizar el combustible más fino: enciende antes, quema más rápido y el inyector puede dejar pasar un 50 por ciento más en su límite. Retíralo antes que el inyector."
-    },
     "create_engines.ponder.electric_parts.text_3": {
       "h": "c91f6d08220f",
       "t": "Una Bobina de encendido se coloca sobre la Bujía de una culata o Carcasa de rotor y consume 100 FE más en cada chispa que tenga combustible para prender."
@@ -3772,10 +3756,6 @@
     "create_engines.ponder.engine_readouts.text_3": {
       "h": "a56b2a8bc6b2",
       "t": "Velocidad del motor proporciona las RPM para un tubo Nixie, y Potencia del motor su potencia. Carga del motor, Estado del aceite, Suavidad y Desgaste proporcionan cada uno un porcentaje o una barra de progreso."
-    },
-    "create_engines.ponder.engine_readouts.text_4": {
-      "h": "e42d6c6d1f0f",
-      "t": "La carga es la porción de su capacidad nominal que la red le exige. La temperatura indica los grados, o una barra que se llena cuando el bloque está caliente. Sobrealimentación del motor y Par nominal del motor también están disponibles, y Fallo del motor indica lo que va mal."
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -3873,10 +3853,6 @@
       "h": "4bad9f03290d",
       "t": "Una carrera de trabajo empuja el cigüeñal con fuerza, y las carreras intermedias solo generan fricción. La velocidad da tirones en cada ciclo, y una red de Create requiere un par constante, no impulsos."
     },
-    "create_engines.ponder.flywheel.text_2": {
-      "h": "ecd6ad1c7357",
-      "t": "Por ello, un motor brusco rinde menos de su capacidad nominal. Cuanto más tirones da, más par queda sin aprovechar: hasta dos quintas partes del mismo. Las gafas en el cigüeñal muestran el coste."
-    },
     "create_engines.ponder.flywheel.text_3": {
       "h": "78e8e5984663",
       "t": "Una Rueda de inercia de fundición en la línea del cigüeñal es una masa rotativa económica. Cada carrera cambia menos la velocidad y la capacidad nominal se recupera. Una Rueda de inercia de Create es algo más pesada. Cualquiera de las dos cuenta también en un eje engranado al cigüeñal uno a uno."
@@ -3912,10 +3888,6 @@
     "create_engines.ponder.fuels.text_3": {
       "h": "831112928f78",
       "t": "Calentada, sobre un Quemador de Blaze o un Intercambiador de calor de escape, una Cuenca cocina Aceite vegetal con carbón para obtener Diésel. El diésel luego se procesa con polvo de blaze para obtener Gasolina, o con polvo de piedra luminosa para obtener Queroseno."
-    },
-    "create_engines.ponder.fuels.text_4": {
-      "h": "e58b38c2be64",
-      "t": "El Mosto de azúcar con un azúcar y una manzana o cualquier champiñón fermenta en 35 mB de Etanol. El Aceite vegetal con un poco de Etanol y polvo de huesos produce más Diésel que el aceite consumido, obteniendo Glicerina como subproducto."
     },
     "create_engines.ponder.fuels.text_5": {
       "h": "fa5b194703d8",
@@ -4028,10 +4000,6 @@
     "create_engines.ponder.heat_exchanger.text_8": {
       "h": "9b07bf959fe7",
       "t": "Un depósito de fluidos en su lugar funciona como una caldera calentada del mismo modo: encendido es un nivel de caldera y hirviendo son dos. Coloca motores de vapor de Create sobre ella y su potencia se sumará a la del motor: un ciclo combinado a partir del calor que se iba por la chimenea."
-    },
-    "create_engines.ponder.heat_exchanger.text_9": {
-      "h": "36b679a6a480",
-      "t": "El calor también funciona en sentido inverso: un Quemador de Blaze colocado junto a un intercambiador calienta el bloque de un motor frío antes de arrancarlo, facilitando el encendido."
     },
     "create_engines.ponder.heavy_starter.header": {
       "h": "f12e6420e2c8",
@@ -4389,10 +4357,6 @@
       "h": "f16f3e05b98b",
       "t": "Demasiado caliente y se sobrecalienta: a partir de 140°C cada combustión pierde parte de su calor, hasta una cuarta parte de la potencia a 165°C. Se recupera a medida que el motor se enfría. Con el modo de desgaste desactivado, nada se rompe."
     },
-    "create_engines.ponder.radiator.text_3": {
-      "h": "3395e5eadb48",
-      "t": "Un motor más frío aspira mejor. El agua o el Refrigerante de motor en un Cárter de aceite extraen el calor y se consumen al hacerlo; un Radiador conserva su refrigerante."
-    },
     "create_engines.ponder.radiator.text_4": {
       "h": "895a0299f079",
       "t": "Un Radiador en contacto con un cigüeñal, cilindro o culata enfría todo el motor. Un motor puede tener varios."
@@ -4408,10 +4372,6 @@
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
       "t": "Una cuenca o una caldera encima aprovechan el calor residual: mientras el radiador disipe lo suficiente, cuenta como fuente calentada. Nunca supercalienta."
-    },
-    "create_engines.ponder.radiator.text_8": {
-      "h": "1d810e9f9215",
-      "t": "Para arrancar un motor caliente, coloca un Quemador de Blaze junto a un Intercambiador de calor de escape en su escape: calienta el bloque antes de que el motor realice la combustión."
     },
     "create_engines.ponder.rain_cap.header": {
       "h": "fc6630e249fd",
@@ -4457,11 +4417,7 @@
       "h": "11e9d6ec661e",
       "t": "Cada proceso consume un catalizador: carbón para diésel, polvo de blaze para gasolina, polvo de piedra luminosa para queroseno, verruga del Nether para etanol y un tronco para metanol rústico. Entrégalo a un Hervidor, o deja que un embudo o una tolva lo alimente."
     },
-    "create_engines.ponder.refinery.text_5": {
-      "h": "f75adfb36988",
-      "t": "Mientras funciona, las ventanas de inspección brillan. El catalizador y el calor bajo la base seleccionan el proceso, una columna más ancha y alta funciona más rápido, y rinde más que la misma materia prima en una cuenca. Una Antorcha de combustión en un Condensador arde mientras funciona, por estética."
-    },
-    "create_engines.ponder.refinery.text_6": {
+    "create_engines.ponder.refinery.text_7": {
       "h": "bb4d20a452ee",
       "t": "Las gafas en cualquier parte indican qué lo detiene: sin materia prima, demasiado frío, sin catalizador o producto lleno."
     },
@@ -4516,10 +4472,6 @@
     "create_engines.ponder.rotor.text_7": {
       "h": "4f85e8b4a07c",
       "t": "Un rotor sigue aspirando a alta velocidad donde un pistón se ahoga, por lo que le gusta subir de revoluciones. Consume más combustible y aceite para su potencia que un pistón."
-    },
-    "create_engines.ponder.rotor.text_8": {
-      "h": "7a3a03c152bf",
-      "t": "Sin árbol de levas, se detiene mediante un Freno de escape en su escape. Otros rotores, una Bobina de encendido y, en el modo de desgaste, Sellos de vértice nuevos se instalan mediante clic derecho: consulta Elección de un pistón."
     },
     "create_engines.ponder.soot_trap.header": {
       "h": "2f9ff0dfc90d",
@@ -4681,10 +4633,6 @@
       "h": "e02fd150eb2e",
       "t": "El aceite se degrada con el uso, y una carga agotada genera algo más de rozamiento. Configura Intercambio de aceite en el panel de valores del cárter: el aceite degradado se expulsa como Aceite usado mientras que el aceite nuevo canalizado ocupa su lugar."
     },
-    "create_engines.ponder.sump.text_7": {
-      "h": "9ba8509b2e2d",
-      "t": "El Aceite usado debe retirarse por tubería o el intercambio se detendrá. Quémalo como combustible deficiente, procésalo para volver a obtener aceite, carbonízalo hasta obtener carbón vegetal o deséchalo: consulta la elaboración de combustible en una Cuenca."
-    },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
       "t": "Un Filtro de aceite, aplicado con clic derecho sobre el cárter, ralentiza el envejecimiento y limpia el combustible del aceite."
@@ -4745,10 +4693,6 @@
       "h": "925c1b27a1d8",
       "t": "El aire más frío es más denso, por lo que la misma sobrealimentación da cabida a más aire, y una mezcla que empieza más fría está más lejos de autoencenderse antes de la chispa. El núcleo cuesta en torno al cuatro por ciento de la sobrealimentación en presión."
     },
-    "create_engines.ponder.supercharger.text_8": {
-      "h": "26fe775cc586",
-      "t": "Las etapas en serie se combinan: el aire pasa por cada compresor de forma sucesiva, multiplicando sus presiones, y cada turbina suma su contrapresión. La válvula de descarga de un turbo lee esa carga, por lo que los turbos en serie mantienen el límite más alto configurado en cualquiera de ellos."
-    },
     "create_engines.ponder.supercharger.text_9": {
       "h": "9f77eb8b2d84",
       "t": "Las etapas en paralelo, con una bifurcación por la que el aire puede tomar cualquier vía, comparten el flujo: los cilindros reciben la presión media y los rodetes más pequeños cargan antes."
@@ -4772,10 +4716,6 @@
     "create_engines.ponder.throttle.text_3": {
       "h": "1654b76fa367",
       "t": "Su Tope de ralentí, ajustado en el panel de valores, determina la apertura de la válvula en reposo sin señal: del 5%% al 100%% en pasos del 5%%, siendo el 20%% el valor inicial. Ajústalo más alto para un ralentí fuerte; ajústalo bajo para que apenas mantenga el giro."
-    },
-    "create_engines.ponder.throttle.text_4": {
-      "h": "77d5069bb3db",
-      "t": "La redstone la abre de forma progresiva desde el tope de ralentí sin señal hasta la apertura total a máxima intensidad. Una palanca, comparador o pedal funciona como un pedal de acelerador."
     },
     "create_engines.ponder.throttle.text_5": {
       "h": "ea752554fa09",
@@ -4924,18 +4864,6 @@
     "create_engines.ponder.troubleshooting_start.text_5": {
       "h": "095df2b654d0",
       "t": "Sin escape: los gases quemados deben tener salida. Una Salida de escape cubierta o sumergida detiene el cilindro del mismo modo que la falta de tubería."
-    },
-    "create_engines.ponder.troubleshooting_start.text_6": {
-      "h": "0f1f030e32e3",
-      "t": "Sin chispa: la gasolina, el queroseno, el etanol y el metanol no se encienden solo por compresión. Una Bujía necesita una Batería cargada adyacente al motor. Las gafas indican \"La bujía no chispea\"."
-    },
-    "create_engines.ponder.troubleshooting_start.text_7": {
-      "h": "fcfbae02f2b3",
-      "t": "Nada lo hace girar: un motor parado debe ser accionado por un Arrancador o una Manivela en su cigüeñal, a suficiente velocidad para que la carga se caliente y la leva abra las válvulas. Una inyección piloto de diésel puede sustituir a la bujía."
-    },
-    "create_engines.ponder.troubleshooting_start.text_8": {
-      "h": "b9b01eccfcf7",
-      "t": "Frío: un bloque frío genera rozamiento y quema mal, siendo el etanol y el aceite prensado los peores, y la gasolina el mejor. Dale un poco de acelerador y un minuto, o coloca un Quemador de Blaze contra su intercambiador de calor para que ya esté caliente al arrancar."
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",

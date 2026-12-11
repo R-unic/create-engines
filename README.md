@@ -55,10 +55,11 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   - **Balanced Crank Throw** (a Crank Throw with a zinc ingot deployed on it): counterweights cancel 30 percent of its
     cylinders' ripple without a flywheel's mass. Best for one or two cylinders with no flywheel, even on a slow network; a
     little more friction and a little more inertia
-- **Split Pin** (two iron nuggets and an iron ingot make two): right-click a cylinder that has a connecting rod and its rod
-  rides a second pin on the throw, set round from the throw's own by the throw's Split Pin Angle (5 degree steps, a second
-  value box that shows once a rod has one). A V-twin, V4 or V6 whose banks are not at the angle its cylinder count wants can
-  then fire evenly; the Timing Tool sets the angle too
+- **Split Pin** (an iron nugget above an iron ingot makes two): right-click a Crank Throw and it has two pins, set apart by its
+  Split Pin Angle (5 degree steps, a second value box that shows once a pin is fitted), half either side of the throw angle. The
+  two rods of a V on the throw ride one each, side by side along the shaft. A V-twin, V4 or V6 whose banks are not at the angle
+  its cylinder count wants can then fire evenly; the Timing Tool sets the angle too, and goggles show the pin on the throw and
+  which pin a cylinder's rod rides
 - **Rotor choices**: high and low compression, lightweight and precision rotors
 - Cam lobes that sit beside the cylinder block, so a V can run one camshaft in its valley and keep every head face
   free for pipes

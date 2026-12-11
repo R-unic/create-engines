@@ -12,13 +12,13 @@ import com.createengines.advancement.CETriggers;
 import com.createengines.advancement.Milestone;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.crankshaft.SplitPins;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.topology.CylinderFault;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
 import com.createengines.engine.topology.FiringPlanner;
-import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.engine.topology.FiringPlanner.Plan;
 import net.minecraft.world.level.block.state.BlockState;
 import com.createengines.engine.topology.FiringPlanner.Style;
@@ -305,7 +305,7 @@ public class TimingToolItem extends Item {
 				job.throwEntities()
 					.get(i).throwAngle.setValue(throwStep(job.throwSenses()
 					.get(i) * plan.throwAngles()[i]));
-		// A split angle is the planner's to move only on a throw that has a rod on a split pin
+		// A split angle is the planner's to move only on a throw whose split pin has two rods to set apart
 		if (style == Style.SMOOTH)
 			for (int i = 0; i < splitAngles.length; i++) {
 				CrankshaftBlockEntity split = job.throwEntities()
@@ -406,13 +406,11 @@ public class TimingToolItem extends Item {
 			});
 			// Top dead centre is the bore's own offset less the throw angle, so adding the throw back gives the offset. A
 			// crank line that gearing turns the other way is planned as its mirror image: both angles flip sign
-			// A rod on a split pin has its throw's split angle taken out the same way
-			BlockState seated = level.getBlockState(cylinder.pos());
-			boolean split = seated.getBlock() instanceof CylinderBlock && seated.getValue(CylinderBlock.SPLIT_PIN)
-				&& seated.getValue(CylinderBlock.HAS_ROD);
-			double bore = Math.round(((cylinder.tdcAngle() + cylinder.sense() * (crank.throwAngle() + (split ? crank.splitAngle() : 0)))
+			// A rod on one of a split pin's two pins has its share of the throw's split angle taken out the same way
+			double share = SplitPins.share(at -> level.getBlockState(at), cylinder.throwPos(), cylinder.pos());
+			double bore = Math.round(((cylinder.tdcAngle() + cylinder.sense() * (crank.throwAngle() + share * crank.splitAngle()))
 				% 360 + 360) % 360 * 100) / 100d;
-			cylinders.add(new FiringPlanner.Cylinder(throwNumber, bore, lobeNumber, split));
+			cylinders.add(new FiringPlanner.Cylinder(throwNumber, bore, lobeNumber, share));
 		}
 		return new Job(cylinders, List.copyOf(throwIndex.keySet()), throwEntities, throwSenses, List.copyOf(lobeIndex.keySet()),
 			lobeEntities, skipped);

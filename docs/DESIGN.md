@@ -1789,6 +1789,15 @@ where the whole cycle took 23; on a simulated even four at 141 RPM the shown spe
 had been 9 (`SlidingWindowEngineTest`). The one-cylinder test engines are unchanged (fuel rack and throttle body 13,
 governor 21). Nothing else reads this mean, so steady speed and the behaviour guards do not move.
 
+**Carrying the climb forward (2026-12-11).** The author still heard 0.5 to 1 second between a signal and the engine picking up
+speed. Whatever the window, the sliding mean is the speed half a window ago, and on a slow engine with a whole cycle as its window
+that is most of a second. `SlidingSpeed.leadRpm` (what `EngineSimulation.slidingRpm` returns) adds how far the mean's own rate of
+change (smoothed over a few ticks) carries it over that half window. A level speed has no lead, and the ripple a shorter window
+leaves is ignored: a lead under 1% of the mean is dropped and only the part past it counts, and the lead is capped at 30% of the
+mean. It reaches only what the sliding mean reaches: the shaft, goggles and sound for the 60 ticks after a throttle change; the
+steadier mean and the simulation are untouched, so the behaviour guards do not move
+(`SlidingSpeedTest.aClimbIsCarriedForwardToWhereTheCrankIsNow`).
+
 Capacity updates (`notifyStressCapacityChange` → `KineticNetwork.updateCapacityFor`) are cheap (a sum plus a sync), but
 we still rate-limit them to every ~5 ticks and only on meaningful change. Create's steam engine does something similar:
 it snaps output to 16/32/48/64 RPM and divides capacity so SU stays constant.

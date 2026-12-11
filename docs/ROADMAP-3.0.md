@@ -3527,6 +3527,20 @@ reach even firing on split pins, and the V-twins do not without. Open: the Ponde
 the stub and the item's texture (the author judges both), and whether a throw with three or four rods wants more than one split angle.
 The design as first written follows.
 
+**2026-12-11, later:** the Ponder page is built (`split_pin`, `SplitPinScenes`, held by `SplitPinPonderTest`), and the item is now a
+model of the forged part (two steel half-pins on a cast-iron web, `tools/models/cylinder.py`) in place of the flat texture; the
+author still judges it. Still open: the goggle line for the angle and the stub's model.
+
+**2026-12-11, redone at the author's word** (the pin goes on the throw, not on a cylinder, and it changes how the rods look): the
+Split Pin is now a block state of the four Crank Throws (`split_pin`, removed from both cylinders, which halves their states; the
+throws' states double), fitted and taken off by hand with `PartInstallation`. The throw is drawn as a hub (`tools/models/crank.py`,
+`split_hub`) and two half-length pins each with its web (`split_low`, `split_high`) turned half the split angle either side of the
+throw angle, and the two rods lie side by side along the shaft (`EnginePoses.SPLIT_ROD_SETBACK`); the brass stub is gone. Which rod
+rides which pin is read from the cylinders (`SplitPins`): of exactly two cylinders on the throw, not straight across from each other,
+the one whose bank is ahead rides the pin ahead (+0.5 of the angle) and the other the pin behind (-0.5); else both ride the middle.
+Read from where they stand and not stored, a turned or mirrored blueprint keeps its engine with no change to the angle.
+`FiringPlanner.Cylinder` takes that share in place of a flag. Goggles on a throw and on a cylinder say it (`SplitPinGoggles`).
+
 A V-twin to a V4, and close to a V6, fires unevenly on a plain crank; a split pin offsets the two rods that share a pin by some
 angle so the engine fires evenly. The request is the Ford Essex and Taunus V4s.
 

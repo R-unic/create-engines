@@ -18,6 +18,13 @@ public final class CEPartialModels {
 	public static final PartialModel LIGHT_CRANK_THROW = block("light_crank_throw/block");
 	public static final PartialModel HEAVY_CRANK_THROW = block("heavy_crank_throw/block");
 	public static final PartialModel BALANCED_CRANK_THROW = block("balanced_crank_throw/block");
+	/**
+	 * A throw with a split pin fitted, in parts: the hub (shaft stubs and counterweights) turns with the throw angle, and the
+	 * low and high halves of the pin, each with its web, half the split angle either side of it. Standard, light, heavy, balanced.
+	 */
+	private static final PartialModel[] SPLIT_HUBS = splitParts("hub");
+	private static final PartialModel[] SPLIT_LOWS = splitParts("low");
+	private static final PartialModel[] SPLIT_HIGHS = splitParts("high");
 	public static final PartialModel CAMSHAFT = block("camshaft/block");
 	public static final PartialModel CAM_LOBE = block("cam_lobe/block");
 	/** A lobe set's shaft, collars and spacers, and then its three lobes, each turned on its own. */
@@ -37,8 +44,6 @@ public final class CEPartialModels {
 	public static final PartialModel LOW_COMPRESSION_ROTOR = block("rotor_housing/low_compression_rotor");
 	public static final PartialModel LIGHTWEIGHT_ROTOR = block("rotor_housing/lightweight_rotor");
 	public static final PartialModel PRECISION_ROTOR = block("rotor_housing/precision_rotor");
-	/** The stub of a split pin, through the crank pin of a rod that rides one. */
-	public static final PartialModel SPLIT_PIN = block("cylinder/split_pin");
 	public static final PartialModel CONNECTING_ROD = block("cylinder/rod");
 	public static final PartialModel LIGHT_CONNECTING_ROD = block("cylinder/light_rod");
 	public static final PartialModel HEAVY_CONNECTING_ROD = block("cylinder/heavy_rod");
@@ -78,6 +83,32 @@ public final class CEPartialModels {
 			case HEAVY -> HEAVY_CRANK_THROW;
 			case BALANCED -> BALANCED_CRANK_THROW;
 		};
+	}
+
+	/** What turns with the throw angle in a throw with a split pin fitted: its shaft stubs and counterweights, with no pin. */
+	public static PartialModel splitHub(BlockState state) {
+		return SPLIT_HUBS[((CrankThrowBlock) state.getBlock()).crankType()
+			.ordinal()];
+	}
+
+	/** The pin of a throw with a split pin that sits lower on the shaft, in the throw's own kind. */
+	public static PartialModel splitLow(BlockState state) {
+		return SPLIT_LOWS[((CrankThrowBlock) state.getBlock()).crankType()
+			.ordinal()];
+	}
+
+	/** The pin of a throw with a split pin that sits higher on the shaft. */
+	public static PartialModel splitHigh(BlockState state) {
+		return SPLIT_HIGHS[((CrankThrowBlock) state.getBlock()).crankType()
+			.ordinal()];
+	}
+
+	private static PartialModel[] splitParts(String part) {
+		String[] names = {"crank_throw", "light_crank_throw", "heavy_crank_throw", "balanced_crank_throw"};
+		PartialModel[] models = new PartialModel[names.length];
+		for (int i = 0; i < names.length; i++)
+			models[i] = block(names[i] + "/split_" + part);
+		return models;
 	}
 
 	/** The model a cylinder draws for the rod fitted in it. */
