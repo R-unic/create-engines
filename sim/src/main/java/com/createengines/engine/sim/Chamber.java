@@ -51,7 +51,8 @@ public final class Chamber {
 	private final CycleStats current = new CycleStats();
 	private final CycleStats last = new CycleStats();
 	private final Soiling soiling = new Soiling();
-	private final Combustion combustion = new Combustion(new Inputs(), charge, current, soiling);
+	private final CombustionInputs inputs = new Inputs();
+	private final Combustion combustion = new Combustion(inputs, charge, current, soiling);
 
 	private FuelSupply fuelSupply = FuelSupply.NONE;
 	private IgnitionSource ignition = IgnitionSource.NONE;
@@ -61,7 +62,6 @@ public final class Chamber {
 	private double intakeTemperature = 1;
 	private double exhaustPressure = 1;
 	private double scavengePressure = 1;
-	private double travelSinceCycle;
 	private double stepFuel;
 
 	/**
@@ -213,8 +213,7 @@ public final class Chamber {
 		current.peakPressure = Math.max(current.peakPressure, charge.pressure(v1));
 		current.work += work;
 
-		travelSinceCycle += delta;
-		if (SimMath.crosses(from, delta, 0, cycleDegrees) || travelSinceCycle >= cycleDegrees)
+		if (SimMath.crosses(from, delta, 0, cycleDegrees))
 			finishCycle();
 		stepFuel = Math.max(0, current.fuelInjected - before);
 		return work;
@@ -226,7 +225,6 @@ public final class Chamber {
 		last.copyFrom(current);
 		current.reset();
 		combustion.endCycle();
-		travelSinceCycle = 0;
 	}
 
 	/** Empties the chamber to stale gas at ambient pressure, with the volume it has at {@code cycleAngle}; it must breathe before it can fire. */
@@ -236,7 +234,6 @@ public final class Chamber {
 		charge.fresh = 0;
 		ports.reset();
 		combustion.reset();
-		travelSinceCycle = 0;
 	}
 
 	// --- What the source reports back ---
@@ -264,12 +261,17 @@ public final class Chamber {
 
 	/** What {@code TorqueSource.unburnedFraction} answers: the share of the last cycle's fuel that did not burn, negative if it took none. */
 	public double unburnedFraction() {
-		return last.fuelInjected + last.oilBled <= 0 ? -1 : last.unburnedFraction();
+		return last.fuelInjected <= 0 ? -1 : last.unburnedFraction();
 	}
 
 	/** The figures of the last whole cycle, for tests. */
 	CycleStats lastCycle() {
 		return last;
+	}
+
+	/** What the combustion code is told about this chamber, for tests. */
+	CombustionInputs inputs() {
+		return inputs;
 	}
 
 	/** Soot the exhaust carried out since the last call, mB of unburned fuel; empties the count. */
@@ -284,9 +286,9 @@ public final class Chamber {
 	public double availableWork() {
 		double scale = 1;
 		FuelSpec fuel = Combustion.usable(fuelSupply.fuel());
-		if (last.result.fired() && last.fuelBurned > 0 && fuel != null) {
+		if (last.result.fired() && fuel != null) {
 			double airLimit = last.freshAirAtInjection / fuel.airPerMb();
-			double fullShot = maxFuelPerShot * fuel.injectorFlow() * rack;
+			double fullShot = inputs.usualShot(fuel);
 			scale = Math.max(1, Math.min(fullShot, airLimit) / last.fuelBurned);
 		}
 		return last.work * scale * SimMath.CYCLE / cycleDegrees;

@@ -89,8 +89,7 @@ public final class SimMath {
 	 * rotary chamber, whose angle moves by thirds, meets its marks on the boundary often.
 	 */
 	static boolean crosses(double from, double delta, double mark) {
-		double ahead = wrap(mark - from);
-		return ahead > EDGE && ahead <= delta + EDGE;
+		return crosses(from, delta, mark, CYCLE);
 	}
 
 	/** As {@link #crosses}, for a cycle that repeats every {@code period} degrees and not every {@link #CYCLE}. */
