@@ -103,6 +103,13 @@
       "runs": [{"task": "runGameTestServerAtmospherics", "dir": "run/gametest-atmospherics"}]
     },
     {
+      "id": "deepseas-3.4.8",
+      "label": "Deep Seas 3.4.8",
+      "checks": ["deepseas"],
+      "loads": {"create_submarine": "3.4.8"},
+      "runs": [{"task": "runGameTestServerDeepSeas", "dir": "run/gametest-deepseas"}]
+    },
+    {
       "id": "powergrid-0.6.2",
       "label": "Power Grid 0.6.2",
       "checks": ["powergrid"],

@@ -239,6 +239,7 @@ covers only what its checks try, not every way of playing the two together.
 | Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
 | Create: Electro Energetics | [![Electro Energetics 1.1.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Felectroenergetics-1.1.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/electroenergetics-1.1.4.md) |
 | Create: Atmospherics | [![Atmospherics 2.1.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fatmospherics-2.1.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/atmospherics-2.1.0.md) |
+| Create: Deep Seas | [![Deep Seas 3.4.8](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fdeepseas-3.4.8.json)](https://github.com/R-unic/create-engines/blob/badges/compat/deepseas-3.4.8.md) |
 | Create: Power Grid | [![Power Grid 0.6.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpowergrid-0.6.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/powergrid-0.6.2.md) |
 | Create Crafts & Additions | [![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createaddition-1.6.0.md) |
 | Create: Diesel Generators | [![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createdieselgenerators-1.3.16.md) |
@@ -298,7 +299,7 @@ page's pictures (engines and every Ponder page) and the listing art, each kept u
 them while doing something else on the machine.
 
 To report a bug, suggest a change or send a model, a translation or some code, see [CONTRIBUTING.md](CONTRIBUTING.md); fixing
-a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md). The mod ships in English, Russian, Simplified Chinese and Turkish; the last three are machine translated and checked by Claude, not yet by native speakers, and where each stands is on that page.
+a translated line or adding a language is explained in [docs/TRANSLATING.md](docs/TRANSLATING.md). The mod ships in English, Russian, Simplified Chinese and Turkish; the last three are machine translated and checked by Claude, not yet by native speakers (Brazilian Portuguese is partly machine translated and not checked), and where each stands is on that page.
 
 **Translation progress** (click a badge for its numbers):
 

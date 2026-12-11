@@ -221,6 +221,7 @@ covers only what its checks try, not every way of playing the two together.
 | Create: Pocket Sized | [![Pocket Sized 0.32.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpocket-0.32.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/pocket-0.32.0.md) |
 | Create: Electro Energetics | [![Electro Energetics 1.1.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Felectroenergetics-1.1.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/electroenergetics-1.1.4.md) |
 | Create: Atmospherics | [![Atmospherics 2.1.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fatmospherics-2.1.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/atmospherics-2.1.0.md) |
+| Create: Deep Seas | [![Deep Seas 3.4.8](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fdeepseas-3.4.8.json)](https://github.com/R-unic/create-engines/blob/badges/compat/deepseas-3.4.8.md) |
 | Create: Power Grid | [![Power Grid 0.6.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fpowergrid-0.6.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/powergrid-0.6.2.md) |
 | Create Crafts & Additions | [![Crafts & Additions 1.6.0](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreateaddition-1.6.0.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createaddition-1.6.0.md) |
 | Create: Diesel Generators | [![Diesel Generators 1.3.16](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreatedieselgenerators-1.3.16.json)](https://github.com/R-unic/create-engines/blob/badges/compat/createdieselgenerators-1.3.16.md) |
@@ -240,7 +241,7 @@ covers only what its checks try, not every way of playing the two together.
 
 ## 🌍 Translations
 
-The mod ships in English, Russian, Simplified Chinese and Turkish. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
+The mod ships in English, Russian, Simplified Chinese and Turkish, with part of Brazilian Portuguese. A fix to a line, or a whole new language, is welcome: see [docs/TRANSLATING.md](https://github.com/R-unic/create-engines/blob/master/docs/TRANSLATING.md). Click a badge for its numbers.
 
 | Language | Lines translated |
 |---|---|
@@ -282,6 +283,10 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
+- Fix, **an engine in a sealed compartment of Create: Deep Seas runs under water**: the engine read the sea outside the hull
+  and stalled as submerged. It now asks the mod which compartments it holds dry, as it already did for dry spaces registered
+  with Sable (Create: Atmospherics). A compartment the mod floods still stops the engine, and an intake or exhaust that opens
+  outside the hull still counts as flooded. The mod only finds compartments on a submarine with one of its controller blocks.
 - New, for addons (**API 1.5**, additive: a 1.4 addon loads and runs unchanged):
   - `EngineApi.crankAngle` and `crankDirection` give an addon's renderer the angle the mod draws a crankshaft block at, and its
     direction, so an addon engine's pistons move in step with the mod's own parts.
@@ -289,6 +294,13 @@ that changes how an existing engine behaves says so in its changelog. More on
     fluid tank of a block it names, and learns which fuel it is and how much it really got.
   - `engine.sim.Chamber`: a source supplies only the shape of its chamber over a cycle of its own length (a two-stroke's 360
     degrees, two pistons in one bore) and gets the mod's gas, injection, ignition and burn, its fuels, boost and cold starts.
+- **Changed, rough running costs less of the rating, and says why (the author approved moving these numbers):** the loss is now a
+  smooth curve (`Roughness.knee`): no free zone and no corner, about 1% at 4% speed ripple (was nothing), half the 40% cap at 25%
+  ripple, and within about 6 points of the old line from 10% to 30% ripple. Past about 60% ripple it costs a little less than
+  before; it only reaches 40% at very large ripple (was a hard 40% at 44%). Existing engines near the old 4% line rate a hair lower.
+  New option `power.smoothRoughness` (default on); turn it off for the 2.8 curve exactly. Sneaking with goggles on a crankshaft
+  that is losing 2% or more now also names the likely cause (cylinders not firing, unevenly spaced firings, few cylinders, or an
+  even engine too light) and what to change.
 - Changed, example addon `opposed-piston-addon`: now built on all three (needs API 1.5): its source is only the shape of the
   bore, it burns from its tank through the fuel feed, and it burns any fuel in the data map that compression can light. Its
   numbers moved with it, because the mod's own burn replaced its hand-made one.
@@ -315,7 +327,9 @@ that changes how an existing engine behaves says so in its changelog. More on
 - **Added, a temperature unit setting (looks only):** the client setting `units.temperature` (`CELSIUS` by default, or `FAHRENHEIT`)
   changes the unit of the temperatures goggles show on an engine, a cylinder's charge and ignition temperatures, the intake air,
   the Black Box's warmth and replay figures, and the fuel pre-ignition lines in the recipe viewers. Nothing changes for anyone who
-  leaves it alone. The Ponder text, the API and saved data stay in Celsius; a Display Link has its own choice (below).
+  leaves it alone. The Ponder text, the API and saved data stay in Celsius; a Display Link has its own choice (next entry).
+- **Added, a unit choice on the Display Link's Engine Temperature source (looks only):** a second scroll input, °C or °F, beside the Number / Progress Bar
+  choice. Every link made before keeps reading Celsius (the saved key `TemperatureUnit` is absent, which reads as Celsius). The progress bar is unchanged.
 - **Added, subtitles for the mod's sounds (looks only):** with Subtitles on in Accessibility settings, every sound the mod makes now
   shows a caption, such as "Engine catches", "Starter whirs", "Turbo whistles" or "Gasket blows". Sounds themselves are unchanged.
 - **Changed, `power.rpmScale` goes up to 12 (existing builds are not affected):** the top of the range was 8. Values from 0.25 to 8

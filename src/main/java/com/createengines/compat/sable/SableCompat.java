@@ -2,6 +2,7 @@ package com.createengines.compat.sable;
 
 import org.slf4j.Logger;
 
+import com.createengines.compat.deepseas.DeepSeasCompat;
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.BlockPos;
@@ -134,12 +135,22 @@ public final class SableCompat {
 			.isEmpty();
 	}
 
-	/** Whether the world point that {@code pos} is at lies in a dry space registered with Sable. A failure turns this off. */
+	/**
+	 * Whether the world point that {@code pos} is at lies in a dry space: one registered with Sable, or a sealed compartment of
+	 * Create: Deep Seas. A failure of either read turns that read off.
+	 */
 	private static boolean keptDry(Level level, BlockPos pos) {
-		if (occlusionBroken || !installed())
+		if (!installed())
+			return false;
+		Vec3 at = worldPosition(level, pos);
+		return registeredDry(level, at) || DeepSeasCompat.keptDry(level, at);
+	}
+
+	private static boolean registeredDry(Level level, Vec3 at) {
+		if (occlusionBroken)
 			return false;
 		try {
-			return SableBridge.occluded(level, worldPosition(level, pos));
+			return SableBridge.occluded(level, at);
 		} catch (LinkageError | RuntimeException e) {
 			occlusionBroken = true;
 			LOGGER.warn("Sable did not answer whether a space is kept dry; water in the world will count inside hulls this session", e);

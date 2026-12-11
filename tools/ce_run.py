@@ -13,7 +13,8 @@ Forge 1.20.1 (tools/port_steps.py): port-compile (quick), port (build, GameTests
 port-jar, port-jar-neo, or one row such as port-jei.
 
 gate runs only the checks the diff since the last release can break (tools/gate_scope.py prints the same plan without
-running it). --since, --failed, --base and --full go to it.
+running it). --since, --failed, --base and --full go to it. Before it makes the copy it translates new text if a translator
+is configured (tools/gate_translations.py); that never fails the gate, and --no-translate sends nothing.
 
 --copy NAME   mirror this checkout into ../create-engines-NAME and run there (no shared build/ or run/ with other sessions).
               The copy's GameTest world and config are deleted first, so tests see shipped defaults and a clean world.
@@ -39,6 +40,7 @@ import time
 import xml.etree.ElementTree as ET
 
 import gate_scope
+import gate_translations
 import port_steps
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -61,6 +63,7 @@ GAMETEST_DIRS = {'runGameTestServer': 'run/gametest', 'smoke': 'run/gametest',
                  'runGameTestServerPowerGrid': 'run/gametest-powergrid',
                  'runGameTestServerElectroEnergetics': 'run/gametest-electroenergetics',
                  'runGameTestServerAtmospherics': 'run/gametest-atmospherics',
+                 'runGameTestServerDeepSeas': 'run/gametest-deepseas',
                  'runGameTestServerLowHeated': 'run/gametest-low-heated'}
 
 
@@ -86,7 +89,7 @@ def sync_copy(name):
                      'Use another --copy name.')
     os.makedirs(dest, exist_ok=True)
     open(os.path.join(dest, MARKER), 'w').close()
-    r = subprocess.run(['robocopy', REPO, dest, '/MIR', '/XD', 'run', 'build', '.gradle', '.git', '__pycache__',
+    r = subprocess.run(['robocopy', REPO, dest, '/MIR', '/XD', 'run', 'build', '.gradle', '.git', '__pycache__', 'worktrees',
                         # In a worktree .git is a file: copied, it would make the copy act as that worktree
                         '/XF', MARKER, '.git', '/NFL', '/NDL', '/NJH', '/NJS', '/NP'], capture_output=True, text=True)
     if r.returncode >= 8:  # robocopy: 0-7 are success
@@ -320,6 +323,7 @@ def main():
     parser.add_argument('--failed', action='append', default=[])
     parser.add_argument('--full', action='store_true')
     parser.add_argument('--online', action='store_true')
+    parser.add_argument('--no-translate', action='store_true', help='gate: send nothing to a translator')
     parser.add_argument('--logs', help='folder for logs (default: a new folder under the temp directory)')
     args = parser.parse_args()
     sys.stdout.reconfigure(errors='replace')
@@ -354,6 +358,10 @@ def main():
         words += gate_steps(plan)
 
     words = port_steps.expand(words)
+    # In the checkout and before the copy, so the gate tests the files that will be committed
+    translations = gate_translations.step(REPO, not args.no_translate) if gate else None
+    if translations:
+        print(translations, flush=True)
     root = sync_copy(args.copy) if args.copy else REPO
     busy = other_java(root)
     if busy:
@@ -371,6 +379,8 @@ def main():
             results += [(w, False) for w in words[n + 1:]]
             break
     failed = [w for w, ok in results if not ok]
+    if translations:
+        print(translations)
     print(f'RESULT: {"FAIL (" + ", ".join(failed) + ")" if failed else "PASS"}  [{len(results)} step(s)]')
     sys.exit(1 if failed else 0)
 

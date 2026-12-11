@@ -119,9 +119,6 @@ the commit each result ran on.
       lifecycle sweep, the 16-engine fleet and every tuning setting at both ends.
 - [ ] `./gradlew runSmokeAudit --offline`: every model, sprite, translation, sound and particle; the whole Ponder sweep;
       the fleet run with heap, direct memory, voices and frame-time trends; the walk-away-and-back.
-- [ ] `python tools/translate.py --check --strict`: every machine language is translated up to date with the English, with
-      nothing stale, rejected or set aside ([TRANSLATING.md](TRANSLATING.md)). Run `python tools/translate.py` first when it is
-      not; it translates only what is missing or stale, never everything (`--full` needs the author's yes).
 - [ ] Log check: no ERROR, no stack trace, no `OutOfMemoryError`, no missing model, texture, sound or recipe message,
       no crash report, nothing not on the allowlist.
 - [ ] `./gradlew pitest --offline`: live mutants (survived plus no coverage) within `src/smoke/mutation-ratchet.txt`. The
@@ -202,6 +199,18 @@ says `n/a` and names the sound changes there were, or says there were none.
       **Faults found** is fixed or listed under Exceptions, and its figures are compared with the last bench run
       (`--compare`), a worse one explained or fixed. It needs the author's machine with its speakers on and nothing else
       playing, so Claude agrees a time with the author before starting it.
+
+### 2.7 Translations (optional, never holds a release)
+
+Made optional by the author on 2026-12-11, so that a translator's daily limit or the cost of an audit never blocks a tag.
+It has no box. The record's `Translations` line says where the languages stand.
+
+- The gate translates what is missing or stale when a translator is configured ([TRANSLATING.md](TRANSLATING.md), "The
+  translator"), before it makes its private copy; commit what it wrote with the release. `--no-translate` sends nothing.
+  A used-up allowance or a server that is off leaves lines behind, which show English, and the gate goes on. It never
+  translates everything (`--full` needs the author's yes).
+- The audit of new lines by Claude runs only when the author asks for it.
+- Broken translation files are still a failure: CI runs `python tools/translate.py --check`.
 
 ---
 

@@ -16,10 +16,10 @@ _skip('an optional mod\'s test, not wired up for 1.20.1',
       'CompatOverlayGameTests', 'CompatScriptGameTests', 'CompatStructure', 'CompatTfmgEngineGameTests',
       'CompatWorldGameTests', 'ElectroEnergeticsCompatGameTests', 'EnergyCompatGameTests', 'LowHeatedCompatGameTests',
       'PetrochemCompatGameTests', 'PocketCompatGameTests', 'PocketPlaceGameTests', 'PocketTestSupport',
-      'PollutionGameTests', 'PowerGridCompatGameTests', 'TfmgCompatGameTests', 'TfmgFluidRigs')
+      'DeepSeasCompatGameTests', 'PollutionGameTests', 'PowerGridCompatGameTests', 'TfmgCompatGameTests', 'TfmgFluidRigs')
 _skip('needs Sable, which has no 1.20.1 build',
       'EngineHealthGameTests', 'LoadedEdgeGameTests', 'MovedBlockDropGameTests', 'SableDryHullGameTests',
-      'SableGameTests', 'SableIntakeGameTests', 'SableTestSupport')
+      'SableGameTests', 'SableIntakeGameTests', 'SableTestSupport', 'SubmergedHull')
 _skip('the engine flywheel parts are not in the port', 'FlywheelBankGameTests', 'OwnPartGameTests')
 _skip('drives the tutorial video, recorded on the main build only',
       'TutorialGameTests', 'TutorialHotbar', 'TutorialParts', 'TutorialScript', 'TutorialSteps')

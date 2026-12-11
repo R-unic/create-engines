@@ -271,6 +271,20 @@ No known gap.
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes this mod's things |  |
 
+## Create: Deep Seas
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine sealed in a compartment below the water keeps running, dried by the mod's own scan |  |
+| ✅ | With the hull holed the mod floods the compartment and the engine reports it is underwater |  |
+| ✅ | With the hole patched and the water taken out the engine runs again |  |
+| ✅ | An exhaust that opens outside the hull stays flooded |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes this mod's things |  |
+
 ## Create: Power Grid
 
 No known gap.

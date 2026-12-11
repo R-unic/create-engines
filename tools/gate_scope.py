@@ -17,7 +17,8 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 CORE = ['smoke', 'check', 'build', 'jarServer', 'pitest', 'data']
-GAMETEST_ROWS = ['Pollution', 'Sable', 'Tfmg', 'Energy', 'ElectroEnergetics', 'Atmospherics', 'LowHeated']
+GAMETEST_ROWS = ['Pollution', 'Sable', 'Tfmg', 'Energy', 'ElectroEnergetics', 'Atmospherics', 'DeepSeas',
+                 'LowHeated']
 CLIENT_ROWS = ['FlywheelOff', 'Sodium', 'Emi', 'Kubejs', 'Cc', 'Curios', 'Jade', 'Iris', 'SoundPhysics', 'AmbientSounds']
 MUTATION_SETS = ['server', 'client', 'threads', 'jar', 'crash']
 
@@ -41,6 +42,7 @@ ROW_RULES = {
     'ElectroEnergetics': (r'(?i)(energy|energetics|alternator|battery)', r'I?EnergyStorage|Capabilities\.Energy',
                           r'electro_energetics_'),
     'Atmospherics': (r'(?i)(sable|pocket|atmospher)', r'Sable(Sound)?Bridge|SableCompat', r'atmospherics_|sable_|aeronautics_'),
+    'DeepSeas': (r'(?i)(sable|pocket|deep_?seas)', r'Sable(Sound)?Bridge|SableCompat', r'deep_seas_|sable_|aeronautics_'),
     'LowHeated': (r'(?i)(low_?heat|refin|/Heat\w*\.java$)', r'HeatLevel|BlazeBurnerBlock', r'low_heated_'),
     'FlywheelOff': (RENDER_PATH, RENDER_LINE, r'flywheel_'),
     'Sodium': (RENDER_PATH, RENDER_LINE, r'sodium_'),

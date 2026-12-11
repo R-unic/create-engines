@@ -181,6 +181,15 @@ atmospherics.our-recipes | All of this mod's recipes load beside it
 atmospherics.its-recipes | All of its recipes load beside this mod
 atmospherics.makes-ours | None of its recipes makes this mod's things
 
+[deepseas] Create: Deep Seas
+deepseas.dry-hull | An engine sealed in a compartment below the water keeps running, dried by the mod's own scan
+deepseas.flooded | With the hull holed the mod floods the compartment and the engine reports it is underwater
+deepseas.drained | With the hole patched and the water taken out the engine runs again
+deepseas.outside-wet | An exhaust that opens outside the hull stays flooded
+deepseas.our-recipes | All of this mod's recipes load beside it
+deepseas.its-recipes | All of its recipes load beside this mod
+deepseas.makes-ours | None of its recipes makes this mod's things
+
 [powergrid] Create: Power Grid
 powergrid.alternator | Its FE Inverter takes the Forge Energy an Alternator makes
 powergrid.charges-battery | Its Device Connector charges this mod's battery

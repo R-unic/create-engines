@@ -181,6 +181,17 @@ public final class CompatInterferenceGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void compatCheckDeepSeasRecipes(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, "create_submarine"))
+			return;
+		var results = new java.util.LinkedHashMap<String, String>();
+		results.put("deepseas.our-recipes", unloaded(helper, CreateEngines.MOD_ID));
+		results.put("deepseas.its-recipes", unloaded(helper, "create_submarine"));
+		results.put("deepseas.makes-ours", makesOurs(helper.getLevel(), "create_submarine"));
+		CompatChecks.settleAll(helper, results);
+	}
+
+	@GameTest(template = "empty")
 	public static void compatCheckLowHeatedRecipes(GameTestHelper helper) {
 		if (LowHeatedCompatGameTests.absent(helper))
 			return;

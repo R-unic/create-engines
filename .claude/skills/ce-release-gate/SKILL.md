@@ -13,6 +13,9 @@ description: Run the Create Engines release gate and fill in the sign-off record
    It prints the plan (`tools/gate_scope.py`, STABILITY.md 2.0; paste it into the record) and runs its steps: smoke,
    check, the compatibility rows the diff calls for, build, jarServer (needs the server install, docs/SMOKE.md), pitest,
    then runData from an emptied `src/generated`, compared with the checkout. Bump `mod_version` first, or every row runs.
+   Before the copy it translates new text if a translator is configured (STABILITY.md 2.7). That is optional and never
+   fails the gate: copy its `translations` summary into the record, commit what it wrote, and do not chase lines left
+   behind. Do not run the translation audit, or translate by hand, unless the author asks. `--no-translate` sends nothing.
    A failed step does not stop the later ones. Read the printed verdicts; open a log only for a failed step. After a fix:
    `gate --copy gateXYZ --since <commit the run was on> --failed <check>`, not the whole gate.
    Do not edit the checkout while the gate runs, and note the commit or dirty state it ran on.

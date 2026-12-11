@@ -126,6 +126,7 @@ configurations.create('pocketRuntime')
 configurations.create('powerGridRuntime')
 configurations.create('electroEnergeticsRuntime')
 configurations.create('atmosphericsRuntime')
+configurations.create('deepSeasRuntime')
 // And the GameTest run with Create Aeronautics and Sable loaded (engines on a moving structure).
 def sableJar = configurations.getByName('aeronauticsRuntime')
 tasks.register('extractSableCompanion', Copy) {
@@ -420,6 +421,14 @@ neoForge {
             systemProperty 'create_engines.requireAtmospherics', 'true'
         }
 
+        // The GameTests with Create: Deep Seas, Aeronautics and Sable loaded, for DeepSeasCompatGameTests (docs/COMPAT.md)
+        gameTestServerDeepSeas {
+            type = 'gameTestServer'
+            gameDirectory = file('run/gametest-deepseas')
+            systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            systemProperty 'create_engines.requireDeepSeas', 'true'
+        }
+
         // The GameTests with Create Aeronautics and Sable loaded, for the tests that need a moving structure
         gameTestServerSable {
             type = 'gameTestServer'
@@ -503,6 +512,9 @@ dependencies {
     atmosphericsRuntime("maven.modrinth:aeronautics-winds-and-weather:${atmospherics_version}") { transitive = false }
     atmosphericsRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
     atmosphericsRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
+    deepSeasRuntime("maven.modrinth:create-deep-seas:${deep_seas_version}") { transitive = false }
+    deepSeasRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
+    deepSeasRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:create-aeronautics:${aeronautics_version}") { transitive = false }
     aeronauticsRuntime("maven.modrinth:sable:${sable_version}") { transitive = false }
     // Pollution of the Realms has no API: its classes are compiled against (never shipped) and only one bridge class names them
@@ -685,7 +697,7 @@ tasks.register('compatMatrix') {
     dependsOn 'runSmokeAuditFlywheelOff', 'runSmokeAuditSodium', 'runSmokeAuditEmi', 'runSmokeAuditKubejs', 'runSmokeAuditCc',
         'runSmokeAuditCurios', 'runSmokeAuditJade', 'runSmokeAuditIris', 'runSmokeAuditSoundPhysics', 'runSmokeAuditAmbientSounds',
         'runGameTestServerEnergy', 'runGameTestServerTfmg', 'runGameTestServerElectroEnergetics', 'runGameTestServerAtmospherics',
-        'runGameTestServerLowHeated'
+        'runGameTestServerDeepSeas', 'runGameTestServerLowHeated'
     // runSmokeAuditAeronautics is not in this list while its row is red (docs/COMPAT.md): it fails the log check on an error
     // Simulated logs about its own model, and the showcase shows wrong textures on this mod's small parts with it loaded
 }
@@ -770,7 +782,8 @@ tasks.matching { it.name == 'runGameTestServerEnergy' }.configureEach { mustRunA
 tasks.matching { it.name == 'runGameTestServerTfmg' }.configureEach { mustRunAfter 'runGameTestServerEnergy' }
 tasks.matching { it.name == 'runGameTestServerElectroEnergetics' }.configureEach { mustRunAfter 'runGameTestServerTfmg' }
 tasks.matching { it.name == 'runGameTestServerAtmospherics' }.configureEach { mustRunAfter 'runGameTestServerElectroEnergetics' }
-tasks.matching { it.name == 'runGameTestServerLowHeated' }.configureEach { mustRunAfter 'runGameTestServerAtmospherics' }
+tasks.matching { it.name == 'runGameTestServerDeepSeas' }.configureEach { mustRunAfter 'runGameTestServerAtmospherics' }
+tasks.matching { it.name == 'runGameTestServerLowHeated' }.configureEach { mustRunAfter 'runGameTestServerDeepSeas' }
 
 // The energy GameTest row: other mods' jars in the game folder's mods folder, and its log and result judged like the main GameTests
 def energyMods = configurations.getByName('energyRuntime').incoming.files
@@ -960,6 +973,31 @@ tasks.matching { it.name == 'runGameTestServerAtmospherics' }.configureEach {
         modsDir.deleteDir()
         modsDir.mkdirs()
         atmosphericsMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
+    }
+}
+
+// The Deep Seas GameTest row: the Atmospherics row's method with Deep Seas in its place
+def deepSeasMods = configurations.getByName('deepSeasRuntime').incoming.files
+def deepSeasDir = file('run/gametest-deepseas')
+tasks.register('verifyGameTestsDeepSeas', JavaExec) {
+    group = 'verification'
+    description = 'Fails unless the last runGameTestServerDeepSeas passed every test and logged no errors.'
+    classpath = verifyOutput
+    mainClass = 'com.createengines.smoke.SmokeVerify'
+    args '--run', 'gametest', '--gametest', '--log', new File(deepSeasDir, 'logs/latest.log').path, '--allow', smokeAllowlist.path
+    dependsOn 'classes'
+}
+tasks.matching { it.name == 'runGameTestServerDeepSeas' }.configureEach {
+    timeout = java.time.Duration.ofMinutes(20)
+    finalizedBy 'verifyGameTestsDeepSeas'
+    doFirst {
+        new File(deepSeasDir, 'smoke').deleteDir()
+        new File(deepSeasDir, 'crash-reports').deleteDir()
+        new File(deepSeasDir, 'logs/latest.log').delete()
+        def modsDir = new File(deepSeasDir, 'mods')
+        modsDir.deleteDir()
+        modsDir.mkdirs()
+        deepSeasMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
     }
 }
 

@@ -31,8 +31,6 @@ Plan (`python tools/gate_scope.py`, STABILITY.md 2.0; paste it, and again for ea
 - [ ] Mutation script: the sets the plan names, or `n/a` (no audit or checker changed):
 - [ ] Metrics copied and compared with the previous release:
       frame p50/p99 ms ___ / ___, heap MB ___, direct MB ___, 16-engine ms/tick ___ (better / same / worse, explained:)
-- [ ] Translations: `python tools/translate.py --check --strict` clean (missing or stale lines translated first, and the
-      characters sent this month ___ of the allowance); or `n/a` before the baseline exists
 - [ ] Previous release's fixture loads; this release's fixture added
 - [ ] Manifest and baseline: N added, 0 changed, 0 removed
 - [ ] Config from the previous version loads; every value at min and at max runs
@@ -46,6 +44,8 @@ Plan (`python tools/gate_scope.py`, STABILITY.md 2.0; paste it, and again for ea
 - [ ] No TODO, FIXME or debug code left; docs match the release
 - [ ] Sound bench, only if the sound system changed somewhat significantly (STABILITY.md 2.6): trusted run, scenes ___
       (`--moving` run, or why not), faults ___, compared with run ___; or `n/a` (name the sound changes, or none):
+
+Translations (optional, never holds a tag; STABILITY.md 2.7): up to date, or behind by ___ ; new lines audited or not:
 
 ## Part 2, ports: Forge 1.20.1 (Claude)
 

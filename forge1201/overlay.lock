@@ -6,7 +6,7 @@ f8b95efcf5ffdab4 com/createengines/advancement/CETriggers.java
 669eaf173e7bd6d8 com/createengines/compat/computercraft/ComputerCraftCompat.java
 e14d2dc14794c230 com/createengines/compat/pollution/PollutionCompat.java
 823c1b8a2b0855a2 com/createengines/compat/pollution/PollutionProbe.java
-4335b020d822512f com/createengines/compat/sable/SableCompat.java
+a1ffc48ddad46ea5 com/createengines/compat/sable/SableCompat.java
 2f35d43f1fdf89a8 com/createengines/content/NewPartIngredient.java
 05d5fbb1060dda71 com/createengines/content/refinery/RefiningRecipe.java
 201e4dfe0f8da826 com/createengines/gametest/TestEnergySinks.java

@@ -88,8 +88,9 @@ python tools/translate.py --build
 python tools/translate.py --check --strict
 ```
 
-- No option: translate what is **missing or stale** in every machine language, check it, write the files. This is all the release
-  gate runs.
+- No option: translate what is **missing or stale** in every machine language, check it, write the files. The release gate runs
+  this, and nothing wider, when a translator is configured; it is optional and never holds a release
+  ([STABILITY.md](STABILITY.md) 2.7).
 - `--fake` uses a translator that sends nothing and costs nothing (it marks each line with its language), for trying
   everything out. `--engine llm` (the default) and `--engine azure` are described under "The translator".
 - `--keys PATTERN` (comma separated, `*` allowed) with `--lang` translates only the matching lines (again, if they were
@@ -100,7 +101,7 @@ python tools/translate.py --check --strict
   than overwrite a line someone typed straight into a shipped file; `--adopt` keeps those lines as the person's own first.
 - `--check` reads the committed files and reports problems: a person's line with the wrong arguments, a machine line that fails
   the checks, a shipped key the English has not got. A stale line, a line set aside or rejected, a key left over, and a file
-  that does not match its sources are warnings. With `--strict`, the release gate's form, those are problems too, and so is a
+  that does not match its sources are warnings. With `--strict`, which the release gate reports without failing on, those are problems too, and so is a
   machine language with untranslated lines.
 - `--vocabulary` rereads Create's names for shared terms from its jar (needs one Gradle build, so the jar is in the cache). Run it
   when the English gains a new name that Create also has.
@@ -221,7 +222,7 @@ player would notice) or `minor` (polish), and `fix` is the whole corrected line.
   stays a finding with its problems listed and is never applied.
 - `apply` writes a fix into the machine's text and rebuilds the shipped file. **A person's line is judged and reported, never
   rewritten**: change `human.json` yourself. A finding for a line that changed since it was judged is skipped.
-- `--check` warns of open findings; `--check --strict` (the release gate) makes an open critical or major one a problem. Lines
+- `--check` warns of open findings; `--check --strict` makes an open critical or major one a problem. Lines
   never audited are not reported there; `--audit report` counts them. Do not run `apply` while a translation run is writing
   the same language's state.
 - **The audit teaches the harness.** A reader that sees the same fault in several lines, or a word with two meanings, adds

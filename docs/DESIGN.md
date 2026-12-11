@@ -1052,6 +1052,8 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   the blocks in it. `SableCompat` reads no water at a point in such a space, and takes a block as dry when an open face of it
   looks into one and none is in water, or, closed in on all six sides, when there is dry space one block further
   (`SableDryHullGameTests`).
+  Create: Deep Seas tells Sable of its dry compartments on the client only, so `SableCompat` also asks its own server-side
+  list (`DeepSeasCompat`, by name); the same rule for blocks applies (`DeepSeasCompatGameTests`).
 - **Blocks are wash-proof.** Every block is registered through `CEBlockstates.part`, which adds `forceSolidOn()`:
   crankshafts, cams and pipes have shapes too slight to count as solid, and flowing water used to break them and
   drop them as items. Found when the submerged GameTest's water took the crank journal out.
