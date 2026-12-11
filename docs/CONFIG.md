@@ -326,7 +326,7 @@ How numbers are shown to you.
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
-| `temperature` | `CELSIUS` | one of the names in the description | The unit temperatures are shown in: goggles, the Black Box and the recipe viewers. CELSIUS or FAHRENHEIT. Only the text changes; Display Link boards, the API and saved data stay in Celsius. |
+| `temperature` | `CELSIUS` | one of the names in the description | The unit temperatures are shown in: goggles, the Black Box and the recipe viewers. CELSIUS or FAHRENHEIT. Only the text changes; the API and saved data stay in Celsius. A Display Link's Engine Temperature source has its own unit choice in the link's settings. |
 <!-- /generated:client-settings -->
 
 ## From older versions

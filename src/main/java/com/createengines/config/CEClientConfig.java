@@ -69,7 +69,7 @@ public final class CEClientConfig {
 		builder.comment("How numbers are shown to you.")
 			.push("units");
 		TEMPERATURE_UNIT = value("units.temperature", builder.comment("The unit temperatures are shown in: goggles, the Black Box and the recipe viewers.",
-				"CELSIUS or FAHRENHEIT. Only the text changes; Display Link boards, the API and saved data stay in Celsius.")
+				"CELSIUS or FAHRENHEIT. Only the text changes; the API and saved data stay in Celsius. A Display Link's Engine Temperature source has its own unit choice in the link's settings.")
 			.defineEnum("temperature", Temperatures.Unit.CELSIUS));
 		builder.pop();
 		builder.comment("Set once the 1.x file has been read. Leave it alone.")

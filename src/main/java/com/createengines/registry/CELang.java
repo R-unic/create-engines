@@ -646,6 +646,9 @@ public final class CELang {
 		raw("display_source.engine_wear", "Engine Wear");
 		raw("display_source.engine_load", "Engine Load");
 		raw("display_source.engine_temperature", "Engine Temperature");
+		raw("display_source.temperature_unit", "Unit");
+		raw("display_source.temperature_unit.celsius", "\u00b0C");
+		raw("display_source.temperature_unit.fahrenheit", "\u00b0F");
 		raw("display_source.engine_oil", "Engine Oil Condition");
 		raw("display_source.engine_boost", "Engine Boost");
 		raw("display_source.engine_torque", "Engine Rated Torque");

@@ -27,6 +27,11 @@ public final class Temperatures {
 		return (int) Math.round(celsius * 1.8 + 32);
 	}
 
+	/** The unit a saved choice index names: 1 is Fahrenheit, anything else (0, a missing key, a corrupt value) is Celsius. */
+	public static Unit unitOf(int index) {
+		return index == 1 ? Unit.FAHRENHEIT : Unit.CELSIUS;
+	}
+
 	/** A difference between two temperatures, in degrees of the chosen unit: only the 1.8 applies, with no offset. */
 	public static int difference(int celsiusDifference, Unit unit) {
 		return unit == Unit.FAHRENHEIT ? (int) Math.round(celsiusDifference * 1.8) : celsiusDifference;
