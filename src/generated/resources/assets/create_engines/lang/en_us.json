@@ -321,8 +321,6 @@
   "create_engines.display_source.engine_wear": "Engine Wear",
   "create_engines.display_source.sump_levels": "Oil Sump Levels",
   "create_engines.display_source.temperature_unit": "Unit",
-  "create_engines.display_source.temperature_unit.celsius": "°C",
-  "create_engines.display_source.temperature_unit.fahrenheit": "°F",
   "create_engines.display_source.transmission_gear": "Transmission Gear",
   "create_engines.goggles.alternator": "Alternator",
   "create_engines.goggles.alternator.charging": "Charging batteries from its shaft",

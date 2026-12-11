@@ -37,10 +37,8 @@ public class EngineTemperatureDisplaySource extends EngineFillDisplaySource {
 		if (isFirstLine)
 			return;
 		builder.addSelectionScrollInput(125, 55, (input, label) -> input
-			.forOptions(List.of(CELang.translate("display_source.temperature_unit.celsius")
-				.component(),
-				CELang.translate("display_source.temperature_unit.fahrenheit")
-					.component()))
+			// Unit symbols, the same in every language, in the order of the saved choice
+			.forOptions(List.of(Component.literal("°C"), Component.literal("°F")))
 			.titled(CELang.translate("display_source.temperature_unit")
 				.component()),
 			UNIT_KEY);

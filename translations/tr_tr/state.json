@@ -1426,14 +1426,6 @@
       "h": "4e545960f1bf",
       "t": "Birim"
     },
-    "create_engines.display_source.temperature_unit.celsius": {
-      "h": "11c4350690a3",
-      "t": "°C"
-    },
-    "create_engines.display_source.temperature_unit.fahrenheit": {
-      "h": "cdbe25c7551b",
-      "t": "°F"
-    },
     "create_engines.display_source.transmission_gear": {
       "h": "5e2338e8b624",
       "t": "Şanzıman Vitesi"

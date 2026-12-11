@@ -321,8 +321,6 @@
   "create_engines.display_source.engine_wear": "Motor Aşınması",
   "create_engines.display_source.sump_levels": "Karter Yağ Seviyeleri",
   "create_engines.display_source.temperature_unit": "Birim",
-  "create_engines.display_source.temperature_unit.celsius": "°C",
-  "create_engines.display_source.temperature_unit.fahrenheit": "°F",
   "create_engines.display_source.transmission_gear": "Şanzıman Vitesi",
   "create_engines.goggles.alternator": "Alternatör",
   "create_engines.goggles.alternator.charging": "Şaftından bataryaları şarj ediyor",

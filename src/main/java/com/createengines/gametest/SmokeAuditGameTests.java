@@ -307,65 +307,32 @@ public class SmokeAuditGameTests {
 		});
 	}
 
-	/** One tuning knob and the value to give it, for the sweep below. */
-	private record Knob(String name, java.util.function.Consumer<Double> set, double min, double max) {
-	}
-
 	/**
 	 * Every numeric tuning setting at both ends of its allowed range, and every switch both ways, with an engine running
 	 * under each. Nothing may throw, go NaN or run away: settings are edited by players in a text file, where a value
 	 * that was never tried is the first one somebody types. In a batch of its own, because the settings are global.
 	 */
-	// 500 ticks for each variant: two for every setting and four combined ones, 66 in all
-	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 33100)
+	// 500 ticks for each variant: two for every setting and four combined ones, 68 in all
+	@GameTest(template = "empty", batch = "smoke-tuning", timeoutTicks = 34100)
 	public static void everyTuningSettingAtItsExtremesLeavesAnEngineSane(GameTestHelper helper) {
 		SmokeReport report = new SmokeReport("tuning");
 		ServerLevel level = helper.getLevel();
-		List<Knob> knobs = List.of(new Knob("precisionBonus", v -> Tuning.precisionBonus = v, 0, 2),
-			new Knob("boostStrength", v -> Tuning.boostStrength = v, 0, 2),
-			new Knob("rotaryPower", v -> Tuning.rotaryPower = v, 0.25, 2),
-			new Knob("fuelConsumption", v -> Tuning.fuelConsumption = v, 0.05, 20),
-			new Knob("torsionalFlex", v -> Tuning.torsionalFlex = v, 0, 2),
-			new Knob("wearRate", v -> Tuning.wearRate = v, 0, 10),
-			new Knob("revResponse", v -> Tuning.revResponse = v, 0.5, 4),
-			new Knob("coolingBonus", v -> Tuning.coolingBonus = v, 0, 3),
-			new Knob("overheatPenalty", v -> Tuning.overheatPenalty = v, 0, 1),
-			new Knob("heatPerFuel", v -> Tuning.heatPerFuel = v, 0, 10),
-			new Knob("heatRecovery", v -> Tuning.heatRecovery = v, 0.1, 10),
-			new Knob("altitudeStart", v -> Tuning.altitudeStart = v, -64, 100000),
-			new Knob("altitudeScale", v -> Tuning.altitudeScale = v, 1, 100000),
-			new Knob("altitudeFloor", v -> Tuning.altitudeFloor = v, 0.01, 1));
-		List<Knob> switches = List.of(new Knob("forcedInduction", v -> Tuning.forcedInduction = v > 0, 0, 1),
-			new Knob("sparkFouling", v -> Tuning.sparkFouling = v > 0, 0, 1),
-			new Knob("oilDilution", v -> Tuning.oilDilution = v > 0, 0, 1),
-			new Knob("oilAgeing", v -> Tuning.oilAgeing = v > 0, 0, 1),
-			new Knob("engineTemperature", v -> Tuning.engineTemperature = v > 0, 0, 1),
-			new Knob("batteryCold", v -> Tuning.batteryCold = v > 0, 0, 1),
-			new Knob("crankingDraw", v -> Tuning.crankingDraw = v > 0, 0, 1),
-			new Knob("pilotInjection", v -> Tuning.pilotInjection = v > 0, 0, 1),
-			new Knob("rotaryEngines", v -> Tuning.rotaryEngines = v > 0, 0, 1),
-			new Knob("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v > 0, 0, 1),
-			new Knob("altitudeThinning", v -> Tuning.altitudeThinning = v > 0, 0, 1),
-			new Knob("sableAirPressure", v -> Tuning.sableAirPressure = v > 0, 0, 1),
-			new Knob("biomeIntakeAir", v -> Tuning.biomeIntakeAir = v > 0, 0, 1),
-			new Knob("fuelFire", v -> Tuning.fuelFire = v > 0, 0, 1),
-			new Knob("fuelFireByVolatility", v -> Tuning.fuelFireByVolatility = v > 0, 0, 1),
-			new Knob("meterAllHeads", v -> Tuning.meterAllHeads = v > 0, 0, 1),
-			new Knob("wearMode", v -> Tuning.wearMode = v > 0, 0, 1));
-		// A setting added later must be added above, or this sweep quietly stops being "every setting"
+		List<TuningKnob> knobs = TuningKnob.NUMBERS;
+		List<TuningKnob> switches = TuningKnob.SWITCHES;
+		// A setting added later must be added to TuningKnob, or this sweep quietly stops being "every setting"
 		TreeSet<String> unswept = new TreeSet<>();
 		for (var field : Tuning.class.getDeclaredFields())
 			if (java.lang.reflect.Modifier.isStatic(field.getModifiers()) && !java.lang.reflect.Modifier.isFinal(field.getModifiers())
 				&& !field.isSynthetic())
 				unswept.add(field.getName());
-		for (List<Knob> group : List.of(knobs, switches))
-			for (Knob knob : group)
+		for (List<TuningKnob> group : List.of(knobs, switches))
+			for (TuningKnob knob : group)
 				unswept.remove(knob.name());
 		report.check("tuning", "every Tuning setting is swept", unswept.isEmpty(), "not swept: " + unswept);
 		List<Runnable> variants = new ArrayList<>();
 		List<String> names = new ArrayList<>();
-		for (List<Knob> group : List.of(knobs, switches))
-			for (Knob knob : group)
+		for (List<TuningKnob> group : List.of(knobs, switches))
+			for (TuningKnob knob : group)
 				for (double value : new double[] {knob.min(), knob.max()}) {
 					names.add(knob.name() + "=" + value);
 					variants.add(() -> {
@@ -382,8 +349,8 @@ public class SmokeAuditGameTests {
 			variants.add(() -> {
 				Tuning.reset();
 				java.util.Random mix = new java.util.Random(p);
-				for (List<Knob> group : List.of(knobs, switches))
-					for (Knob knob : group)
+				for (List<TuningKnob> group : List.of(knobs, switches))
+					for (TuningKnob knob : group)
 						knob.set().accept(switch (p) {
 							case 0 -> knob.min();
 							case 1 -> knob.max();

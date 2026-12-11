@@ -321,8 +321,6 @@
   "create_engines.display_source.engine_wear": "发动机磨损",
   "create_engines.display_source.sump_levels": "油底壳液位",
   "create_engines.display_source.temperature_unit": "单位",
-  "create_engines.display_source.temperature_unit.celsius": "°C",
-  "create_engines.display_source.temperature_unit.fahrenheit": "°F",
   "create_engines.display_source.transmission_gear": "变速箱档位",
   "create_engines.goggles.alternator": "发电机",
   "create_engines.goggles.alternator.charging": "正通过其传动杆为电池充电",

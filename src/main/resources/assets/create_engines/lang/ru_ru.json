@@ -321,8 +321,6 @@
   "create_engines.display_source.engine_wear": "Износ двигателя",
   "create_engines.display_source.sump_levels": "Уровень в масляном поддоне",
   "create_engines.display_source.temperature_unit": "Единица",
-  "create_engines.display_source.temperature_unit.celsius": "°C",
-  "create_engines.display_source.temperature_unit.fahrenheit": "°F",
   "create_engines.display_source.transmission_gear": "Передача трансмиссии",
   "create_engines.goggles.alternator": "Генератор",
   "create_engines.goggles.alternator.charging": "Заряжает аккумуляторы от своего вала",
