@@ -26,7 +26,8 @@ public final class PartTooltips {
 		new Note(CEItems.PRECISION_ROTOR, "tooltip.part.precision_rotor"),
 		new Note(CEItems.PISTON_RING, "tooltip.part.piston_ring"), new Note(CEBlocks.CRANK_THROW, "tooltip.part.crank_throw"),
 		new Note(CECrankBlocks.LIGHT_CRANK_THROW, "tooltip.part.light_crank_throw"),
-		new Note(CECrankBlocks.HEAVY_CRANK_THROW, "tooltip.part.heavy_crank_throw"));
+		new Note(CECrankBlocks.HEAVY_CRANK_THROW, "tooltip.part.heavy_crank_throw"),
+		new Note(CECrankBlocks.BALANCED_CRANK_THROW, "tooltip.part.balanced_crank_throw"));
 
 	private PartTooltips() {
 	}

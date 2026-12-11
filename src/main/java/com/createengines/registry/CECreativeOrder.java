@@ -14,7 +14,7 @@ public final class CECreativeOrder {
 	/** Registry paths, group by group. Only the order matters; the blank-line groups are for reading. */
 	private static final List<String> ORDER = List.of(
 		// The engine: crank, cylinders, heads, cams, flywheels
-		"crankshaft", "crank_throw", "light_crank_throw", "heavy_crank_throw", "cylinder", "precision_cylinder",
+		"crankshaft", "crank_throw", "light_crank_throw", "heavy_crank_throw", "balanced_crank_throw", "cylinder", "precision_cylinder",
 		"cylinder_head", "precision_cylinder_head", "rotor_housing", "cam_lobe", "camshaft", "cast_flywheel",
 		"dual_mass_flywheel",
 

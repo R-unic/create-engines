@@ -142,6 +142,8 @@ public final class CylinderModel implements Breather {
 	public double crankDrag = 0;
 	/** What the kind of crank throw this cylinder sits on adds to its friction torque ({@link CrankType#friction}). */
 	public double throwFriction = 0;
+	/** The share of its ripple the throw's counterweights cancel ({@link CrankType#rippleCut}); read by {@link EngineSimulation#rippleCut()}. */
+	public double throwRippleCut = 0;
 	public FuelSupply fuelSupply = FuelSupply.NONE;
 	/**
 	 * A second, easily ignited fuel (diesel, say) a cylinder with no spark plug can inject a little of to light a main
@@ -341,6 +343,7 @@ public final class CylinderModel implements Breather {
 		copy.exhaustEnergy = exhaustEnergy;
 		copy.crankDrag = crankDrag;
 		copy.throwFriction = throwFriction;
+		copy.throwRippleCut = throwRippleCut;
 		copy.intakeFactor = intakeFactor;
 		copy.fuelTrim = fuelTrim;
 		copy.pilotSupply = pilotSupply;

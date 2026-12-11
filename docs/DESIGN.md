@@ -563,8 +563,16 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   types also scale a throw's inertia (0.5 and 2) and add friction torque to each cylinder on the throw (-0.015 and 0.015,
   `CylinderModel.throwFriction`, set from the layout by `CrankLines.friction`). Each type is meant to be the best at
   something, and `CrankNicheTest` rates whole engines to hold it: light on a short smooth engine and for revving, standard
-  on a line of six to eight, heavy on one or two cylinders at 64 RPM and on a line of twelve. A throw has no wear of its own
-  (the author dropped it on 2026-11-28). The two new blocks are registered in `CECrankBlocks`. Throws, not cylinders, are counted, so a vee or flat (two cylinders to a throw) puts a V12 at six
+  on a line of six to eight, heavy on a line of twelve, and balanced on one or two cylinders (below). A throw has no wear of its own
+  (the author dropped it on 2026-11-28). The new blocks are registered in `CECrankBlocks`.
+  **Balanced throw** (2.9): `CrankType.BALANCED` has a fourth field, `rippleCut` (0.3; zero for the other three). A cylinder carries
+  `throwRippleCut`, set from its throw by `CrankLines.rippleCut`, and `EngineSimulation.rippleCut()` is the mean over its cylinders, so
+  the cut grows with the number of balanced throws. It scales `ripple()` and `predictedRipple()` by `1 - rippleCut()`, which is what
+  rated roughness and the readouts read, and it changes nothing in the gas or the crank (no new mass, no behaviour for the other
+  three throws, `compat/` untouched). Inertia 1.15, flex 1, friction 0.0145. The roadmap proposed a niche of one to three cylinders at
+  128 to 256 RPM; the dyno showed any cut big enough for that beat the Heavy-Duty throw at 64 RPM too, and the author chose on
+  2026-12-11 to let balanced take the one and two cylinder rows (`CrankNicheTest`), the Heavy-Duty throw keeping a line of twelve.
+  The friction is the highest that keeps the Crank Throw ahead on eight (by 0.5 percent). Throws, not cylinders, are counted, so a vee or flat (two cylinders to a throw) puts a V12 at six
   throws and a V16 at eight, both free, where a straight twelve (12 throws) loses 10 percent and a straight sixteen 20; a V24 loses 10 and a V30 17.5.
   Two coupled straight eights lose nothing. It is applied to the rated torque and the dynamometer curve in
   `EngineController`, as roughness is, and never to the running engine; a rotor's eccentric counts as a throw. The controller

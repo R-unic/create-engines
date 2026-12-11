@@ -5,12 +5,14 @@ package com.createengines.engine.sim;
  * the most of a short engine that already runs smooth, but it swings too little to smooth a rough one and twists sooner under
  * a long line's load. A heavy-duty one smooths a one or two cylinder engine on a slow network and holds a long line stiff,
  * at the price of friction and slow revving. {@link #STANDARD} is the Crank Throw, exactly as it always was: the one for the middle, and the
- * cheapest.
+ * cheapest. A balanced one has counterweights that cancel part of its cylinder's ripple without the mass of a flywheel, for a
+ * little friction and a little more inertia.
  */
 public enum CrankType {
-	STANDARD(1, 1, 0),
-	LIGHT(0.5, 1.5, -0.015),
-	HEAVY(2, 0.5, 0.015);
+	STANDARD(1, 1, 0, 0),
+	LIGHT(0.5, 1.5, -0.015, 0),
+	HEAVY(2, 0.5, 0.015, 0),
+	BALANCED(1.15, 1, 0.0145, 0.3);
 
 	/** Scale on a throw's rotational inertia. */
 	public final double inertia;
@@ -22,9 +24,16 @@ public enum CrankType {
 	 */
 	public final double friction;
 
-	CrankType(double inertia, double flex, double friction) {
+	/**
+	 * The share of its own cylinder's speed ripple a counterweighted throw cancels at the pin, without the mass a flywheel
+	 * adds. Local to the throw: an engine's ripple falls by the mean of this over its cylinders. Zero for the other throws.
+	 */
+	public final double rippleCut;
+
+	CrankType(double inertia, double flex, double friction, double rippleCut) {
 		this.inertia = inertia;
 		this.flex = flex;
 		this.friction = friction;
+		this.rippleCut = rippleCut;
 	}
 }

@@ -3132,7 +3132,7 @@ lowest priority.
 | 1 | Temperature unit toggle (Fahrenheit) (**done 2026-12-09**, client lines; the Display Link stays Celsius) | Small | No |
 | 1 | Subtitles for every sound | Small | No |
 | 1 | Used oil into the Flare Stack (**done 2026-12-09**; no Ponder page or goggle line yet) | Small | No |
-| 1 | Balanced crank throw block | Medium | Yes: `CrankType`, so pitest |
+| 1 | Balanced crank throw block (**built 2026-12-11**; not seen in game) | Medium | Yes: `CrankType`, so pitest |
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
 | 2 | Split crank pins | Small if the planner already does it, otherwise medium | Maybe |
@@ -3250,6 +3250,15 @@ sink** for a player who has more than they want.
 - **Open for the author:** the burn rate, the buffer size, whether it burns anything but used oil, and the pollution figure.
 
 #### Balanced crank throw block
+
+**Built 2026-12-11, with the author's answers: a ripple factor (not a reciprocating-mass term), a Crank Throw plus a zinc ingot
+deployed, the model of the heavy throw's pattern with zinc counterweight drums.** The dyno did not support the niche proposed
+below: a cut big enough to win one to three cylinders at 128 to 256 RPM also beat the Heavy-Duty throw at 64 RPM, and the
+Lightweight one stays ahead on two and three cylinders at speed. The author chose to let the balanced throw take the one and
+two cylinder rows from the Heavy-Duty one (cut 0.3, friction 0.0145, inertia 1.15, flex 1); the heavy throw's own numbers did not
+move and it keeps a line of twelve. The tuned figures are in `CrankType`, `CrankNicheTest` and `docs/DESIGN.md` (torsional flex).
+Still open: the pitest re-run, a trailer shot (`ShowcaseRun`), a goggle line for the cut, and hearing it in game. The text below
+is the plan as proposed.
 
 The second tier from the 2.5 "Crank types" plan that did not ship. The author's rule from 2026-11-28 stands: no throw is worse
 everywhere, and `CrankNicheTest` holds each type to being best somewhere. One new block, the **Balanced Crank Throw**: a throw with

@@ -752,7 +752,21 @@ public final class EngineSimulation {
 
 	/** Speed variation over the last cycle as a fraction of mean speed. */
 	public double ripple() {
-		return ripple;
+		return ripple * (1 - rippleCut());
+	}
+
+	/**
+	 * The share of the ripple the throws' counterweights cancel: the mean over the cylinders of what their throw cuts
+	 * ({@link CrankType#rippleCut}), so it grows with the number of balanced throws. Zero with none, which leaves every
+	 * existing engine's ripple exactly as it was.
+	 */
+	public double rippleCut() {
+		if (cylinders.isEmpty())
+			return 0;
+		double sum = 0;
+		for (CylinderModel cylinder : cylinders)
+			sum += cylinder.throwRippleCut;
+		return SimMath.clamp(sum / cylinders.size(), 0, 1);
 	}
 
 	/**
@@ -790,7 +804,7 @@ public final class EngineSimulation {
 			return 0;
 		// With no secondary mass this is the crank's own inertia exactly (a zero share of nothing is added)
 		double seen = DualMass.effectiveInertia(inertia, isolatedInertia, omegaToRpm(omega), isolationResonanceRpm);
-		return swing.result() / (turningInertia(seen) * omega * omega);
+		return swing.result() / (turningInertia(seen) * omega * omega) * (1 - rippleCut());
 	}
 
 	/** Fuel injected per second over the last cycle, mB/s. */

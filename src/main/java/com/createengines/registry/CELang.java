@@ -449,7 +449,9 @@ public final class CELang {
 		raw("tooltip.part.light_crank_throw",
 			"Revs soonest, least friction: best on a short, smooth engine. Little mass, and flexes past 5 throws");
 		raw("tooltip.part.heavy_crank_throw",
-			"Smooths one or two cylinders on a slow network; stiff to 16 throws. More friction, slow to rev");
+			"Smooths a rough engine by mass; stiff to 16 throws, so it suits a long line. More friction, slow to rev");
+		raw("tooltip.part.balanced_crank_throw",
+			"Counterweights cancel 30%% of its cylinders' ripple without a flywheel's mass: best on a rough one or two cylinder engine that must also rev. A little more friction");
 		raw("tooltip.part.precision_rotor", "Lighter, with less drag. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.piston_ring", "Goes on a fitted piston, up to %1$s. Each adds a little power, and none wears");
 

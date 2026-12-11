@@ -124,7 +124,17 @@ public final class CrankScenes {
 		scene.overlay()
 			.showText(110)
 			.colored(PonderPalette.BLUE)
-			.text("A Heavy Crank Throw, a block of iron deployed onto one, smooths one or two cylinders on a slow network and stays stiff to sixteen throws, but drags more and is slow to rev.")
+			.text("A Heavy Crank Throw, a block of iron deployed onto one, smooths a rough engine by mass and stays stiff to sixteen throws, so it suits a long line, but it drags more and is slow to rev.")
+			.pointAt(util.vector()
+				.blockSurface(util.grid()
+					.at(4, 1, 3), Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(120);
+
+		scene.overlay()
+			.showText(110)
+			.colored(PonderPalette.BLUE)
+			.text("A Balanced Crank Throw, a zinc ingot deployed onto one, has counterweights that cancel part of its cylinders' ripple without a flywheel's mass. It suits one or two cylinders that must also rev, at a little more friction.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(4, 1, 3), Direction.NORTH))

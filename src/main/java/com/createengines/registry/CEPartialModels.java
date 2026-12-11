@@ -17,6 +17,7 @@ public final class CEPartialModels {
 	public static final PartialModel CRANK_THROW = block("crank_throw/block");
 	public static final PartialModel LIGHT_CRANK_THROW = block("light_crank_throw/block");
 	public static final PartialModel HEAVY_CRANK_THROW = block("heavy_crank_throw/block");
+	public static final PartialModel BALANCED_CRANK_THROW = block("balanced_crank_throw/block");
 	public static final PartialModel CAMSHAFT = block("camshaft/block");
 	public static final PartialModel CAM_LOBE = block("cam_lobe/block");
 	/** A lobe set's shaft, collars and spacers, and then its three lobes, each turned on its own. */
@@ -73,6 +74,7 @@ public final class CEPartialModels {
 			case STANDARD -> CRANK_THROW;
 			case LIGHT -> LIGHT_CRANK_THROW;
 			case HEAVY -> HEAVY_CRANK_THROW;
+			case BALANCED -> BALANCED_CRANK_THROW;
 		};
 	}
 

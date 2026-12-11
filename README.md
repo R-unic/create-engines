@@ -50,8 +50,11 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   - **Lightweight Crank Throw**: half the inertia and less friction. Revs soonest and makes the most of a short engine that
     already runs smooth (up to five throws, on a flywheel or with many cylinders); counts as one and a half throws towards flex
   - **Crank Throw**: the all-rounder and the cheapest, ahead on a line of six to eight throws
-  - **Heavy-Duty Crank Throw**: twice the inertia and counts as half towards flex. Best for one or two cylinders on a slow
-    network and for very long lines; more friction, slow to rev
+  - **Heavy-Duty Crank Throw**: twice the inertia and counts as half towards flex. Best for very long lines; more friction,
+    slow to rev
+  - **Balanced Crank Throw** (a Crank Throw with a zinc ingot deployed on it): counterweights cancel 30 percent of its
+    cylinders' ripple without a flywheel's mass. Best for one or two cylinders with no flywheel, even on a slow network; a
+    little more friction and a little more inertia
 - **Rotor choices**: high and low compression, lightweight and precision rotors
 - Cam lobes that sit beside the cylinder block, so a V can run one camshaft in its valley and keep every head face
   free for pipes

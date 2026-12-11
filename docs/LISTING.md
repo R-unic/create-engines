@@ -283,6 +283,17 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
+- New, **Balanced Crank Throw** (a Crank Throw with a zinc ingot deployed on it): counterweights that cancel 30 percent of the
+  speed ripple of the cylinders on it, scaled by the share of an engine's throws that have them, without the mass of a flywheel.
+  It has 15 percent more inertia than a Crank Throw (a Heavy-Duty one has twice), a little more friction (0.0145 where the
+  Heavy-Duty throw has 0.015) and counts as one throw towards torsional flex. It is best for a rough one or two cylinder engine
+  with no flywheel: about 6.6 percent more rating than a Crank Throw on one cylinder at 64 RPM (the Heavy-Duty throw: 3.1) and
+  1.7 at 256. It loses to the Crank Throw on a line of six to eight, to the Lightweight one on a short smooth engine with a
+  flywheel and to the Heavy-Duty one on twelve. **The Heavy-Duty Crank Throw's one and two cylinder niche at 64 RPM moved to
+  the Balanced one** (the author approved this on 2026-12-11): the Heavy-Duty throw's own numbers are unchanged, and it still
+  beats the Crank Throw and the Lightweight one there; only its tooltip, Ponder line and listing stop naming that job.
+  The engine's goggle ripple and its rated roughness both read the cut. Blueprints keep it, and it has a model whose outline and
+  collision are the Crank Throw's.
 - Fix, **an engine in a sealed compartment of Create: Deep Seas runs under water**: the engine read the sea outside the hull
   and stalled as submerged. It now asks the mod which compartments it holds dry, as it already did for dry spaces registered
   with Sable (Create: Atmospherics). A compartment the mod floods still stops the engine, and an intake or exhaust that opens

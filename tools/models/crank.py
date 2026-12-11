@@ -1,6 +1,6 @@
 """Crankshaft, throw, camshaft and cam lobe."""
 
-from models.core import AXIS, AXIS_TOP, BRASS, CASING, DARK, IRON, IRON_BLOCK, box, shaft, write
+from models.core import AXIS, AXIS_TOP, BRASS, CASING, DARK, IRON, IRON_BLOCK, ZINC, box, shaft, write
 
 
 # --- crank, throw, cam ---------------------------------------------------------------------------------------------
@@ -53,11 +53,25 @@ def heavy_crank_throw():
     write("heavy_crank_throw/block", textures, elements)
 
 
+def balanced_crank_throw():
+    """The standard throw with its counterweights cast as deep zinc-coloured drums opposite the pin, on slim webs."""
+    textures = {"axis": AXIS, "end": AXIS_TOP, "web": IRON, "pin": IRON_BLOCK, "weight": ZINC, "particle": ZINC}
+    elements = [shaft((6, 0, 6), (10, 3, 10)), shaft((6, 13, 6), (10, 16, 10))]
+    for y0 in (3, 11):
+        elements.append(box((5, y0, 6.5), (11, y0 + 2, 15), "web"))
+    # Each drum reaches further in towards the pin than the standard throw's, which is what balances the swing
+    for y0, y1 in ((3, 6), (10, 13)):
+        elements.append(box((2, y0, 1), (14, y1, 6.5), "weight"))
+    elements.append(box((6, 5, 10), (10, 11, 14), "pin"))
+    write("balanced_crank_throw/block", textures, elements)
+
+
 def crank_throws():
     """Every kind of crank throw."""
     crank_throw()
     light_crank_throw()
     heavy_crank_throw()
+    balanced_crank_throw()
 
 
 def camshaft():

@@ -23,10 +23,12 @@ public class CEPonderPlugin implements PonderPlugin {
 		PonderSceneRegistrationHelper<ItemProviderEntry<?, ?>> scenes = helper.withKeyFunction(RegistryEntry::getId);
 
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW,
-				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW)
+				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW,
+				com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW)
 			.addStoryBoard("crankshaft", CrankScenes::crankshaft);
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW,
-				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW)
+				com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW,
+				com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW)
 			.addStoryBoard("coupled_cranks", DrivelineScenes::coupledCranks);
 		// The injector's own page is about metering it; it is registered ahead of the cylinder scene so it comes first
 		scenes.forComponents(CEItems.FUEL_INJECTOR)
