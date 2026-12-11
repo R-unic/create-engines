@@ -37,7 +37,7 @@ box("Back N", [O0, 2.2, 1], [O1, O0, 2.2], "casing")
 box("Back S", [O0, O1, 1], [O1, 13.8, 2.2], "casing")
 # Front wall and the input boss (the shaft leaves at z = 16).
 box("Front wall", [3, 2.2, 14.2], [13, 13.8, 15], "casing")
-box("Input boss", [5.5, 5.5, 15], [10.5, 10.5, 15.6], "flange")
+box("Input boss", [5.5, 5.5, 15], [10.5, 10.5, 15.3], "flange")
 if SUMMING:
     # Crank sockets: a collar round a dark port, one pixel off the edge; no shaft leaves here, the cranks plug in.
     for side, (x0, x1, px) in {"Left": (1, 2, 1.4), "Right": (14, 15, 14.6)}.items():
@@ -47,8 +47,8 @@ if SUMMING:
         box(side + " collar U", [x0, 11.5, 4.5], [x1, 13, 11.5], "flange")
         box(side + " port", [px, 4.5, 4.5], [px + 0.01, 11.5, 11.5], "port")
 else:
-    # Output flanges one pixel off the edge, with bolts in front of them.
-    for side, (x0, x1, bx0, bx1) in {"Left": (1, 2, 0.5, 1), "Right": (14, 15, 15, 15.5)}.items():
+    # Thin output flanges well off the edge, with bolts in front of them, so the shaft stands clear of the casing.
+    for side, (x0, x1, bx0, bx1) in {"Left": (1.6, 2, 1.2, 1.6), "Right": (14, 14.4, 14.4, 14.8)}.items():
         box(side + " flange", [x0, 3, 3], [x1, 13, 13], "flange")
         for y in (4, 11):
             for z in (4, 11):
