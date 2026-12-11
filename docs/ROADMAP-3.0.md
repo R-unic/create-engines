@@ -3651,9 +3651,16 @@ are not, and a traction controller block stays dropped. These build on that with
 1. **A centre differential: all-wheel drive with a torque split.** A real centre differential splits torque unevenly (a planetary
    gives 40/60 or 30/70), and nothing in the mod does that yet. A **Torque Split** dial (30 to 70%, default 50) on the new block,
    implemented as a weight on the loads in `DifferentialSplit` before the law runs (50 is today's equal torque). Front and rear
-   axle differentials hang off its two outputs. **To check before promising it:** whether `DifferentialLoads` (which follows a
-   drive back, a limited distance, to find each side's load) reads a side that ends in another differential, which it must for
-   this to work. If it does not, nesting is the build, and it needs a GameTest of front, centre and rear together.
+   axle differentials hang off its two outputs. **Checked 2026-12-11 (author: plan it, verify first):** `DifferentialLoads` follows
+   each network member's `source` chain back to the differential, so wheels behind an axle differential reach the centre one
+   through that axle's block, and their stress counts on the right side; the axle's own shares do not depend on the centre's, so
+   there is no feedback loop, and `ceiling` is per block, so nesting cannot push a block past Create's speed limit. The read of the code
+   says nesting works with no change to the loads. `NestedDifferentialGameTests` (written the same day: a centre
+   differential, a front one with two presses on its west output, one press on its east) holds it to that; it ran in the full
+   GameTest run with no failure of its own, but that run's log keeps no per-test pass record, so rerun it alone before counting it
+   as verified. Known, and faithful to a real open differential: an axle with one side unloaded passes almost no torque, so the
+   centre one sees it as nearly unloaded and sends it speed. **Plan (author, 2026-12-11):** the Torque Split dial, the block's goggle
+   and Ponder lines, and a GameTest of front, centre and rear together.
 2. **A steering input.** Brake steering (a wheel braked by redstone) works but wastes the energy as heat in a brake. A steering
    differential instead **forces the split**: redstone strength on a left face and on a right face shifts the shares to
    `1 - s` and `1 + s`, with `s` the strength over 15 times a limit under 1. The shares always add to 2, so the mean speed is the
@@ -3664,7 +3671,7 @@ are not, and a traction controller block stays dropped. These build on that with
    the steering input is the yaw control, a Linked Controller key through a redstone link. Two props on one differential also
    share an engine's torque evenly with no matching, which is the point of the block. Counter-rotation is one gearbox on one side,
    as Create already does; the `ceiling` rule stops a prop being driven past Create's speed limit.
-4. **An automatic locker, as a build and a Ponder page.** The comparator-back-into-the-lock loop already works on the 2.8 block.
+4. **An automatic locker, as a build and a Ponder page (author, 2026-12-11: plan it).** The comparator-back-into-the-lock loop already works on the 2.8 block.
    A Ponder scene showing the three-block build (differential, comparator, repeater or subtractor to set the threshold) costs
    a scene and nothing else, and answers the dropped traction controller without a new block.
 5. **Dashboards.** A Display Link source for the slip and each side's speed, so a vehicle can show wheel slip on a board.
