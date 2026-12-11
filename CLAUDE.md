@@ -104,6 +104,7 @@ is free to, because the Forge 1.20.1 build is generated from it.
   partial-hunk patches or `git reset`. Run `rtk proxy git diff -- <file>`; if the changes are leftovers of this work, tell the
   user and ask once to include them, else `git commit -- <paths>` with only your own paths.
 - After starting a server in `ce-server-test`, check `logs/latest.log` exists (`ls logs`) before grepping it; add `|| true`.
+- Before an Edit, open the file with the Read tool. `cat`, `rtk read` and `grep` in Bash do not count, including for port files such as `forge1201/rules.py` and `shim/NbtCompat.java`.
 
 ## Forge port
 
