@@ -1,57 +1,5 @@
 {
   "human_seen": {
-    "create_engines.goggles.compression": {
-      "h": "6f276f8631ba",
-      "t": "c1a16b240ff4"
-    },
-    "create_engines.goggles.intake_temperature": {
-      "h": "9490234e758f",
-      "t": "49a4c8439384"
-    },
-    "create_engines.goggles.recorder.replay.figures": {
-      "h": "69ecfbbbe217",
-      "t": "fe9b5432d7c1"
-    },
-    "create_engines.goggles.recorder.warmth": {
-      "h": "867b0e636116",
-      "t": "3e1733d9411e"
-    },
-    "create_engines.goggles.temperature.cold": {
-      "h": "f5c51adc7674",
-      "t": "6a5f1d616a7e"
-    },
-    "create_engines.goggles.temperature.cool": {
-      "h": "d15b080f305c",
-      "t": "1322919964cc"
-    },
-    "create_engines.goggles.temperature.cooling": {
-      "h": "4aacba904272",
-      "t": "e0ce9497abae"
-    },
-    "create_engines.goggles.temperature.critical": {
-      "h": "b06b2fdf751e",
-      "t": "efb32221b3f2"
-    },
-    "create_engines.goggles.temperature.hot": {
-      "h": "8d256848e5fb",
-      "t": "36950f2abfe3"
-    },
-    "create_engines.goggles.temperature.overheating": {
-      "h": "8d4da857a82d",
-      "t": "b9d29868c065"
-    },
-    "create_engines.goggles.temperature.warm": {
-      "h": "d07253924416",
-      "t": "c58a46213548"
-    },
-    "create_engines.recipe.fuel.boost.limited": {
-      "h": "c7fef7193a7b",
-      "t": "c42d8fd0491a"
-    },
-    "create_engines.recipe.fuel.boost.takes": {
-      "h": "a5aef2b471f4",
-      "t": "da691983980a"
-    },
     "subtitles.create_engines.advancement_sting": {
       "h": "576a6565b90e",
       "t": "ed840160f0b7"
@@ -1474,6 +1422,18 @@
       "h": "ef34864d089b",
       "t": "Уровень в масляном поддоне"
     },
+    "create_engines.display_source.temperature_unit": {
+      "h": "4e545960f1bf",
+      "t": "Единица"
+    },
+    "create_engines.display_source.temperature_unit.celsius": {
+      "h": "11c4350690a3",
+      "t": "°C"
+    },
+    "create_engines.display_source.temperature_unit.fahrenheit": {
+      "h": "cdbe25c7551b",
+      "t": "°F"
+    },
     "create_engines.display_source.transmission_gear": {
       "h": "5e2338e8b624",
       "t": "Передача трансмиссии"
@@ -1532,7 +1492,7 @@
     },
     "create_engines.goggles.battery.bank": {
       "h": "7d7ba23cc4dc",
-      "t": "Ряд из %1$s аккумуляторов: %2$s из %3$s FE"
+      "t": "Блок из %1$s аккумуляторов: %2$s из %3$s FE"
     },
     "create_engines.goggles.battery.charge": {
       "h": "69d07f1dd15d",
@@ -1572,7 +1532,7 @@
     },
     "create_engines.goggles.battery.reserve_off": {
       "h": "de3513ac7d3a",
-      "t": "Резерв: выкл. Питает всё, что подключено к ряду"
+      "t": "Резерв: выкл. Питает всё, что берёт энергию из блока"
     },
     "create_engines.goggles.battery.reserve_split": {
       "h": "55a11ce32170",
@@ -1787,8 +1747,8 @@
       "t": "Ректификационная колонна, %1$s на %2$s блоков, высота: %3$s секц."
     },
     "create_engines.goggles.compression": {
-      "h": "6f276f8631ba",
-      "t": "Температура заряда: %1$s°C (топливо воспламеняется при %2$s°C)"
+      "h": "340f1c4b85e9",
+      "t": "Температура заряда: %1$s (топливо воспламеняется при %2$s)"
     },
     "create_engines.goggles.compression_brake": {
       "h": "144905a5379b",
@@ -2363,8 +2323,8 @@
       "t": "Воздушный фильтр в каждой линии впуска возвращает большую часть воздуха, либо переместите впуски в более чистый воздух"
     },
     "create_engines.goggles.intake_temperature": {
-      "h": "9490234e758f",
-      "t": "Впускной воздух: %1$s°C"
+      "h": "072e71b3966c",
+      "t": "Впускной воздух: %1$s"
     },
     "create_engines.goggles.load": {
       "h": "cff13d432bf1",
@@ -2687,8 +2647,8 @@
       "t": "Причина неисправности двигателя: %1$s"
     },
     "create_engines.goggles.recorder.replay.figures": {
-      "h": "69ecfbbbe217",
-      "t": "Тогда: %1$s, %2$s RPM, нагрузка %3$s%%, %4$s°C"
+      "h": "978fa6fea12e",
+      "t": "Тогда: %1$s, %2$s RPM, нагрузка %3$s%%, %4$s"
     },
     "create_engines.goggles.recorder.replay.hint": {
       "h": "ff6e5a820edc",
@@ -2739,8 +2699,8 @@
       "t": "Состояние %1$s"
     },
     "create_engines.goggles.recorder.warmth": {
-      "h": "867b0e636116",
-      "t": "Температура %1$s  сейчас %2$s°C"
+      "h": "ac50ad68a607",
+      "t": "Температура %1$s  сейчас %2$s"
     },
     "create_engines.goggles.recorder.wear": {
       "h": "50d0b4479cba",
@@ -2789,6 +2749,22 @@
     "create_engines.goggles.roughness": {
       "h": "0ec62c52d219",
       "t": "Неравномерная работа отнимает %1$s%% номинальной мощности"
+    },
+    "create_engines.goggles.roughness.few_cylinders": {
+      "h": "e4ada243397c",
+      "t": "Мало цилиндров: каждый импульс занимает большую часть цикла. Добавьте цилиндры или маховик."
+    },
+    "create_engines.goggles.roughness.light": {
+      "h": "ca4deeded72f",
+      "t": "Вспышки идут равномерно, но двигатель слишком лёгкий, чтобы пройти паузы между ними. Добавьте маховик на линию вала коленвала"
+    },
+    "create_engines.goggles.roughness.misfiring": {
+      "h": "3c6de23af3c4",
+      "t": "Некоторые цилиндры не срабатывают, поэтому остальные дают вспышки кучно. Найдите слабые"
+    },
+    "create_engines.goggles.roughness.uneven": {
+      "h": "166ceb414acd",
+      "t": "Вспышки идут неравномерно. Выровняйте углы кулачков или колен, или возьмите порядок зажигания, который разносит вспышки"
     },
     "create_engines.goggles.rpm": {
       "h": "87d7dd45c359",
@@ -3007,44 +2983,44 @@
       "t": "Работает на %1$s%% от предела наддува"
     },
     "create_engines.goggles.temperature.cold": {
-      "h": "f5c51adc7674",
-      "t": "%1$s°C  Холодный: создает сопротивление до прогрева"
+      "h": "8a0a38c80787",
+      "t": "%1$s  Холодный: создает сопротивление до прогрева"
     },
     "create_engines.goggles.temperature.cool": {
-      "h": "d15b080f305c",
-      "t": "%1$s°C  Прохладный: лучше дышит"
+      "h": "562e6607edf1",
+      "t": "%1$s  Прохладный: лучше дышит"
     },
     "create_engines.goggles.temperature.cooling": {
-      "h": "4aacba904272",
-      "t": "%1$s°C  Остывает"
+      "h": "8eb494aee745",
+      "t": "%1$s  Остывает"
     },
     "create_engines.goggles.temperature.cooling.hint": {
       "h": "4f7cb493613d",
       "t": "Работа на холодном двигателе вызывает сопротивление и ухудшает сгорание топлива, хуже всего проявляется на выжатом масле и этаноле. Бензин справляется лучше всего"
     },
     "create_engines.goggles.temperature.critical": {
-      "h": "b06b2fdf751e",
-      "t": "%1$s°C  Критическая: охладите его"
+      "h": "08175b695277",
+      "t": "%1$s  Критическая: охладите его"
     },
     "create_engines.goggles.temperature.hint": {
       "h": "038eda657b57",
       "t": "Охлаждающая жидкость или вода, подаваемая в масляный поддон по трубе, охладит его, а охлаждённый двигатель получает прирост мощности. Горячий двигатель никогда не повреждается"
     },
     "create_engines.goggles.temperature.hot": {
-      "h": "8d256848e5fb",
-      "t": "%1$s°C  Горячий"
+      "h": "64836a210432",
+      "t": "%1$s  Горячий"
     },
     "create_engines.goggles.temperature.overheating": {
-      "h": "8d4da857a82d",
-      "t": "%1$s°C  Перегрев: потеря мощности"
+      "h": "f0b187010223",
+      "t": "%1$s  Перегрев: потеря мощности"
     },
     "create_engines.goggles.temperature.preheated": {
       "h": "5f10d30121e7",
       "t": "Нагревается от источника тепла у теплообменника"
     },
     "create_engines.goggles.temperature.warm": {
-      "h": "d07253924416",
-      "t": "%1$s°C  Прогретый"
+      "h": "7fdde66685ef",
+      "t": "%1$s  Прогретый"
     },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
@@ -3285,6 +3261,14 @@
     "create_engines.goggles.wear.turbo_failed": {
       "h": "118e8666ff1e",
       "t": "Турбонагнетатель вышел из строя: не создаёт наддува, пока не будет заменён"
+    },
+    "create_engines.goggles.wear.turbo_leak": {
+      "h": "cb5b044f625d",
+      "t": "Утечка масла из турбины: масло сгорает"
+    },
+    "create_engines.goggles.wear.turbo_leak_stop": {
+      "h": "031d6ce29372",
+      "t": "Перекройте ему воздух: закройте дроссель до самого низкого упора холостого хода или разберите впуск"
     },
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
@@ -5222,6 +5206,10 @@
       "h": "d312403c1f07",
       "t": "Следите за наличием масла и охлаждением двигателя, и очки предупредят вас до того, как дойдёт до этого."
     },
+    "create_engines.ponder.wear_and_tear.text_15": {
+      "h": "dfd0aff70603",
+      "t": "В дизельном двигателе изношенный турбокомпрессор может пропускать масло во впуск. Двигатель сжигает его и идёт вразнос, не слушаясь регулятора: перекройте ему воздух, закрыв дроссель до самого низкого упора холостого хода, или разберите впуск."
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "Поршни, шатуны и прокладки головки изнашиваются тем быстрее, чем быстрее вращается двигатель, чем горячее он работает и чем меньше в нём масла, а прокладки — еще быстрее под наддувом. Детонация — раннее воспламенение заряда под наддувом в бензиновом двигателе — изнашивает поршни ещё быстрее."
@@ -5255,12 +5243,12 @@
       "t": "Сильно изношенная прокладка может прогореть: цилиндр под ней останавливается и дымит, пока не будет установлена новая прокладка."
     },
     "create_engines.recipe.fuel.boost.limited": {
-      "h": "c7fef7193a7b",
-      "t": "Воспламеняется раньше под наддувом при температуре заряда выше %1$s°C"
+      "h": "49d5e222286f",
+      "t": "Воспламеняется раньше под наддувом при температуре заряда выше %1$s"
     },
     "create_engines.recipe.fuel.boost.takes": {
-      "h": "a5aef2b471f4",
-      "t": "Выдерживает сильный наддув: воспламеняется раньше только при температуре заряда выше %1$s°C"
+      "h": "95b609b409a4",
+      "t": "Выдерживает сильный наддув: воспламеняется раньше только при температуре заряда выше %1$s"
     },
     "create_engines.recipe.fuels.title": {
       "h": "cd55a9e82486",

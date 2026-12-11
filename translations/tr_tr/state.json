@@ -1,57 +1,5 @@
 {
   "human_seen": {
-    "create_engines.goggles.compression": {
-      "h": "6f276f8631ba",
-      "t": "0332d6765062"
-    },
-    "create_engines.goggles.intake_temperature": {
-      "h": "9490234e758f",
-      "t": "a1a1cdd48329"
-    },
-    "create_engines.goggles.recorder.replay.figures": {
-      "h": "69ecfbbbe217",
-      "t": "1c4128a10b3e"
-    },
-    "create_engines.goggles.recorder.warmth": {
-      "h": "867b0e636116",
-      "t": "7b214877c5c0"
-    },
-    "create_engines.goggles.temperature.cold": {
-      "h": "f5c51adc7674",
-      "t": "ab84b738c94f"
-    },
-    "create_engines.goggles.temperature.cool": {
-      "h": "d15b080f305c",
-      "t": "4030930c5e0e"
-    },
-    "create_engines.goggles.temperature.cooling": {
-      "h": "4aacba904272",
-      "t": "106d8a1b3a60"
-    },
-    "create_engines.goggles.temperature.critical": {
-      "h": "b06b2fdf751e",
-      "t": "c2f42eba43e3"
-    },
-    "create_engines.goggles.temperature.hot": {
-      "h": "8d256848e5fb",
-      "t": "4d3f0b82a614"
-    },
-    "create_engines.goggles.temperature.overheating": {
-      "h": "8d4da857a82d",
-      "t": "f054176d16b4"
-    },
-    "create_engines.goggles.temperature.warm": {
-      "h": "d07253924416",
-      "t": "baa36ea3f96f"
-    },
-    "create_engines.recipe.fuel.boost.limited": {
-      "h": "c7fef7193a7b",
-      "t": "a3c6551b80c1"
-    },
-    "create_engines.recipe.fuel.boost.takes": {
-      "h": "a5aef2b471f4",
-      "t": "8c923401d75b"
-    },
     "subtitles.create_engines.advancement_sting": {
       "h": "576a6565b90e",
       "t": "4ce36d3fe338"
@@ -1474,6 +1422,18 @@
       "h": "ef34864d089b",
       "t": "Karter Yağ Seviyeleri"
     },
+    "create_engines.display_source.temperature_unit": {
+      "h": "4e545960f1bf",
+      "t": "Birim"
+    },
+    "create_engines.display_source.temperature_unit.celsius": {
+      "h": "11c4350690a3",
+      "t": "°C"
+    },
+    "create_engines.display_source.temperature_unit.fahrenheit": {
+      "h": "cdbe25c7551b",
+      "t": "°F"
+    },
     "create_engines.display_source.transmission_gear": {
       "h": "5e2338e8b624",
       "t": "Şanzıman Vitesi"
@@ -1787,8 +1747,8 @@
       "t": "Arıtma kolonu, %1$s x %2$s blok, %3$s bölme yüksekliğinde"
     },
     "create_engines.goggles.compression": {
-      "h": "6f276f8631ba",
-      "t": "Karışım sıcaklığı: %1$s°C (yakıt %2$s°C sıcaklıkta tutuşur)"
+      "h": "340f1c4b85e9",
+      "t": "Karışım sıcaklığı: %1$s (yakıt %2$s sıcaklıkta tutuşur)"
     },
     "create_engines.goggles.compression_brake": {
       "h": "144905a5379b",
@@ -1800,7 +1760,7 @@
     },
     "create_engines.goggles.compression_brake.hint": {
       "h": "96fd5346dc42",
-      "t": "Yakıt kesildiğinde supapları her piston kompresyon strokunun tepesine ulaştıkça açar, böylece motor daha çabuk durur ve başka bir şey tarafından döndürüldüğünde ağa yük bindirir. Rotorun supapları yoktur: bir Egzoz Freni kullanın"
+      "t": "Yakıt kesildiğinde her piston kompresyon strokunun tepesine ulaşırken egzoz supaplarını açar, böylece motor daha çabuk durur ve başka bir şey tarafından döndürüldüğünde ağa yük bindirir. Rotorun supapları yoktur: bir Egzoz Freni kullanın"
     },
     "create_engines.goggles.compression_condenser": {
       "h": "be66a144c9fa",
@@ -2363,8 +2323,8 @@
       "t": "Her emiş hattındaki bir Hava Filtresi çoğunu geri kazanır veya hava girişlerini daha temiz havaya taşıyın"
     },
     "create_engines.goggles.intake_temperature": {
-      "h": "9490234e758f",
-      "t": "Emiş havası: %1$s°C"
+      "h": "072e71b3966c",
+      "t": "Emiş havası: %1$s"
     },
     "create_engines.goggles.load": {
       "h": "cff13d432bf1",
@@ -2687,8 +2647,8 @@
       "t": "Motorun o zamanki arızası: %1$s"
     },
     "create_engines.goggles.recorder.replay.figures": {
-      "h": "69ecfbbbe217",
-      "t": "O zaman: %1$s, %2$s RPM, yük %3$s%%, %4$s°C"
+      "h": "978fa6fea12e",
+      "t": "O zaman: %1$s, %2$s RPM, yük %3$s%%, %4$s"
     },
     "create_engines.goggles.recorder.replay.hint": {
       "h": "ff6e5a820edc",
@@ -2739,8 +2699,8 @@
       "t": "Durum   %1$s"
     },
     "create_engines.goggles.recorder.warmth": {
-      "h": "867b0e636116",
-      "t": "Sıcaklık %1$s  şu an %2$s°C"
+      "h": "ac50ad68a607",
+      "t": "Sıcaklık %1$s  şu an %2$s"
     },
     "create_engines.goggles.recorder.wear": {
       "h": "50d0b4479cba",
@@ -2789,6 +2749,22 @@
     "create_engines.goggles.roughness": {
       "h": "0ec62c52d219",
       "t": "Sarsıntılı çalışma, derecelendirmesinin %1$s%% kadarına mal olur"
+    },
+    "create_engines.goggles.roughness.few_cylinders": {
+      "h": "e4ada243397c",
+      "t": "Az sayıda silindir: her puls, döngünün önemli bir bölümünü oluşturur. Silindir ekleyin veya bir volan kullanın"
+    },
+    "create_engines.goggles.roughness.light": {
+      "h": "ca4deeded72f",
+      "t": "Ateşlemeler eşit aralıklı, ancak motor aradaki boşlukları aşamayacak kadar hafif. Krankın şaft hattına bir volan ekleyin"
+    },
+    "create_engines.goggles.roughness.misfiring": {
+      "h": "3c6de23af3c4",
+      "t": "Bazı silindirler ateş almıyor, bu yüzden geri kalanı gruplar halinde ateş alıyor. Zayıf olanları bulun"
+    },
+    "create_engines.goggles.roughness.uneven": {
+      "h": "166ceb414acd",
+      "t": "Ateşlemeler eşit aralıklı değil. Kam veya krank kolu açılarını eşitleyin ya da ateşlemeleri yayan bir ateşleme sırası kullanın"
     },
     "create_engines.goggles.rpm": {
       "h": "87d7dd45c359",
@@ -3007,44 +2983,44 @@
       "t": "Takviye sınırının %1$s%% kadarıyla çalışıyor"
     },
     "create_engines.goggles.temperature.cold": {
-      "h": "f5c51adc7674",
-      "t": "%1$s°C Soğuk: ısınana kadar sürtünme yapar"
+      "h": "8a0a38c80787",
+      "t": "%1$s Soğuk: ısınana kadar sürtünme yapar"
     },
     "create_engines.goggles.temperature.cool": {
-      "h": "d15b080f305c",
-      "t": "%1$s°C  Serin: daha iyi nefes alır"
+      "h": "562e6607edf1",
+      "t": "%1$s  Serin: daha iyi nefes alır"
     },
     "create_engines.goggles.temperature.cooling": {
-      "h": "4aacba904272",
-      "t": "%1$s°C  Soğuyor"
+      "h": "8eb494aee745",
+      "t": "%1$s  Soğuyor"
     },
     "create_engines.goggles.temperature.cooling.hint": {
       "h": "4f7cb493613d",
       "t": "Soğuk bir motoru çalıştırmak sürtünme yapar ve yakıtı zayıf yakar; preslenmiş yağ ile etanol bu konuda en kötüleridir. Benzin en iyi başa çıkandır"
     },
     "create_engines.goggles.temperature.critical": {
-      "h": "b06b2fdf751e",
-      "t": "%1$s°C  Kritik: soğutun"
+      "h": "08175b695277",
+      "t": "%1$s  Kritik: soğutun"
     },
     "create_engines.goggles.temperature.hint": {
       "h": "038eda657b57",
       "t": "Bir yağ karterine pompalanan soğutucu veya su onu soğutur ve soğuk bir motor güç bonusu kazanır. Sıcak bir motor asla zarar görmez"
     },
     "create_engines.goggles.temperature.hot": {
-      "h": "8d256848e5fb",
-      "t": "%1$s°C  Sıcak"
+      "h": "64836a210432",
+      "t": "%1$s  Sıcak"
     },
     "create_engines.goggles.temperature.overheating": {
-      "h": "8d4da857a82d",
-      "t": "%1$s°C  Aşırı Isınma: güç kaybediyor"
+      "h": "f0b187010223",
+      "t": "%1$s  Aşırı Isınma: güç kaybediyor"
     },
     "create_engines.goggles.temperature.preheated": {
       "h": "5f10d30121e7",
       "t": "Eşanjöre dayalı bir ısı kaynağı tarafından ısıtılıyor"
     },
     "create_engines.goggles.temperature.warm": {
-      "h": "d07253924416",
-      "t": "%1$s°C  Ilık"
+      "h": "7fdde66685ef",
+      "t": "%1$s  Ilık"
     },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
@@ -3285,6 +3261,14 @@
     "create_engines.goggles.wear.turbo_failed": {
       "h": "118e8666ff1e",
       "t": "Turboşarj arızalandı: değiştirilene kadar takviye yapmaz"
+    },
+    "create_engines.goggles.wear.turbo_leak": {
+      "h": "cb5b044f625d",
+      "t": "Turbo contası sızdırıyor: yağ yakılıyor"
+    },
+    "create_engines.goggles.wear.turbo_leak_stop": {
+      "h": "031d6ce29372",
+      "t": "Havasını kesin: bir Gaz Kelebeğini en düşük rölanti konumuna kapatın veya emme hattını sökün"
     },
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
@@ -3664,7 +3648,7 @@
     },
     "create_engines.ponder.compression.text_6": {
       "h": "c0c162f3b14f",
-      "t": "En fazla üç Piston Sekmanı takılmış bir pistona sağ tıklayın. Her biri biraz daha fazla güç için dolguyu biraz daha iyi sızdırmaz hale getirir. Asla aşınmazlar. Biyel kolu dışarıdayken, çıkarmak için boş elle çömelin."
+      "t": "Takılı bir pistona en fazla üç Piston Sekmanı ile sağ tıklayın. Her biri dolguyu biraz daha iyi sızdırmaz hale getirerek biraz daha güç kazandırır. Asla aşınmazlar. Biyel kolu dışarıdayken çıkarmak için boş elle çömelin."
     },
     "create_engines.ponder.compression_brake.header": {
       "h": "e17dd6b7aa2a",
@@ -3892,7 +3876,7 @@
     },
     "create_engines.ponder.engine_casing.text_2": {
       "h": "e9c0a783daed",
-      "t": "Motor Kaplaması, bir motora bir kapak inşa etmek için kullanılan bir plakedir. Motorun çalışma şeklini hiçbir şekilde değiştirmez. Kaplamalar yan yana bağlanarak tek bir plakayı oluşturur, bu nedenle istediğiniz gibi kaplayın."
+      "t": "Motor Kaplaması, bir motorun çevresine kapak yapmak için kullanılan bir plakadır. Motorun çalışma şeklini hiçbir şekilde değiştirmez. Yan yana duran kaplama tek bir plaka olarak bağlanır, istediğiniz gibi kaplayın."
     },
     "create_engines.ponder.engine_casing.text_3": {
       "h": "04613e5f64e9",
@@ -4872,7 +4856,7 @@
     },
     "create_engines.ponder.supercharger.text_14": {
       "h": "dd9d950fe446",
-      "t": "Net stresi, bir Turboşarjın aynı limitte yaptığı kadardır ve Değişken Tahrikli Süperşarj da Değişken Geometrili Turboşarjın yaptığı kadardır: hangisinin daha iyi olduğuna göre değil motorun nasıl kullanıldığına göre seçin."
+      "t": "O stres düşüldüğünde, aynı limitte bir Turboşarj kadar güç üretir; Değişken Tahrikli Süperşarj da Değişken Geometrili Turboşarj kadar: hangisi daha iyi diye değil, motorun nasıl kullanıldığına göre seçin."
     },
     "create_engines.ponder.supercharger.text_2": {
       "h": "0a1efc7956af",
@@ -4940,7 +4924,7 @@
     },
     "create_engines.ponder.throttle.text_7": {
       "h": "a03b5af04f63",
-      "t": "Daha az hava daha az güç demektir: gazı kısılmış bir motor daha yavaş çalışır ve harcayacak daha az torku olur. Neredeyse kapalıyken piston, kazandığından fazlasını havalandırma supabından çekerek harcar."
+      "t": "Daha az hava daha az güç demektir: gazı kısılmış bir motor daha yavaş çalışır ve daha az torku artar. Supap neredeyse kapalıyken piston, havayı supaptan çekmek için kazandığından fazlasını harcar."
     },
     "create_engines.ponder.throttle.text_8": {
       "h": "27d56cd33ed2",
@@ -4972,7 +4956,7 @@
     },
     "create_engines.ponder.timing_tool.text_5": {
       "h": "8d0134677ac0",
-      "t": "Ayarlandığında hiçbir şeyi zamanlamaz. Çalışan bir motorda kullanıldığında, her enjektörün Yakıt Dozajını motorun döndüğü hızdaki dengeli bir karışıma ayarlar, bu nedenle önce çalışma hızında ve yükünde çalıştırın."
+      "t": "Ayar moduna alındığında hiçbir zamanlama yapmaz. Çalışan bir motorda kullanıldığında her enjektörün Yakıt Dozajını motorun o anki hızında dengeli bir karışıma ayarlar, bu nedenle motoru önce çalışma hızında ve yükünde çalıştırın."
     },
     "create_engines.ponder.timing_tool.text_6": {
       "h": "ad12a0aa75b7",
@@ -5222,6 +5206,10 @@
       "h": "d312403c1f07",
       "t": "Yağı içeride ve motoru soğuk tutun, gözlükler iş o noktaya gelmeden önce sizi uyarır."
     },
+    "create_engines.ponder.wear_and_tear.text_15": {
+      "h": "dfd0aff70603",
+      "t": "Bir dizelde, aşınmış bir turbo yağını emişe kaçırabilir. Motor bunu yakar ve regülatörünü aşarak kontrolden çıkar: bir Gaz Kelebeğini en düşük rölanti konumuna kapatarak havasını kesin ya da emme hattını sökün."
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "Pistonlar, kollar ve kapak contaları motor ne kadar hızlı dönerse, ne kadar sıcak çalışırsa ve ne kadar az yağı varsa o kadar hızlı aşınır, contalar da boost altında daha hızlı aşınır. Vuruntu, yani boost yüzünden bir bujili motorun şarjının erken tutuşması, pistonları daha da hızlı aşındırır."
@@ -5255,12 +5243,12 @@
       "t": "Kötü aşınmış bir conta patlayabilir: altındaki silindir yeni bir conta takılana kadar duman çıkararak durur."
     },
     "create_engines.recipe.fuel.boost.limited": {
-      "h": "c7fef7193a7b",
-      "t": "Boost altında erken tutuşur, %1$s°C şarj sıcaklığının üzerinde"
+      "h": "49d5e222286f",
+      "t": "Boost altında erken tutuşur, %1$s şarj sıcaklığının üzerinde"
     },
     "create_engines.recipe.fuel.boost.takes": {
-      "h": "a5aef2b471f4",
-      "t": "Sert boost'a dayanır: yalnızca %1$s°C şarj sıcaklığının üzerinde erken tutuşur"
+      "h": "95b609b409a4",
+      "t": "Sert boost'a dayanır: yalnızca %1$s şarj sıcaklığının üzerinde erken tutuşur"
     },
     "create_engines.recipe.fuels.title": {
       "h": "cd55a9e82486",
@@ -5616,7 +5604,7 @@
     },
     "create_engines.tooltip.jerry_can.pour": {
       "h": "b7900e62894a",
-      "t": "Bir kovasını yere dökmek için bir blok üzerinde çömelin ve kullanın"
+      "t": "Yere bir kova dolusu dökmek için bir blok üzerinde çömelip kullanın"
     },
     "create_engines.tooltip.part.crank_throw": {
       "h": "99c4456b66dc",

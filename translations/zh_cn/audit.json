@@ -2126,6 +2126,24 @@
     "t": "0f0289d751ff",
     "verdict": "ok"
   },
+  "create_engines.display_source.temperature_unit": {
+    "by": "claude",
+    "h": "4e545960f1bf",
+    "t": "80b19d68b149",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.temperature_unit.celsius": {
+    "by": "claude",
+    "h": "11c4350690a3",
+    "t": "11c4350690a3",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.temperature_unit.fahrenheit": {
+    "by": "claude",
+    "h": "cdbe25c7551b",
+    "t": "cdbe25c7551b",
+    "verdict": "ok"
+  },
   "create_engines.display_source.transmission_gear": {
     "by": "claude",
     "h": "5e2338e8b624",
@@ -2622,10 +2640,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.compression": {
-    "by": "claude",
-    "h": "6f276f8631ba",
-    "t": "c951c9e0a421",
-    "verdict": "ok"
+    "fix": "混合气温度：%1$s（燃油引燃温度为 %2$s）",
+    "h": "340f1c4b85e9",
+    "severity": "major",
+    "t": "60182f95e2d7",
+    "verdict": "fixed",
+    "was": "充电温度: %1$s (燃料在 %2$s 时点火)",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.compression_brake": {
     "by": "claude",
@@ -3501,10 +3522,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.intake_temperature": {
-    "by": "claude",
-    "h": "9490234e758f",
-    "t": "1dc9dcdf8ad6",
-    "verdict": "ok"
+    "fix": "进气温度：%1$s",
+    "h": "072e71b3966c",
+    "severity": "major",
+    "t": "b0d937019521",
+    "verdict": "fixed",
+    "was": "进气: %1$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.load": {
     "by": "claude",
@@ -3987,10 +4011,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.replay.figures": {
-    "by": "claude",
-    "h": "69ecfbbbe217",
-    "t": "aba2cadca5a2",
-    "verdict": "ok"
+    "fix": "当时：%1$s，%2$s RPM，负载 %3$s%%，%4$s",
+    "h": "978fa6fea12e",
+    "severity": "major",
+    "t": "75d9fde9c41d",
+    "verdict": "fixed",
+    "was": "当前: %1$s, %2$s RPM, 负载 %3$s%%, %4$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.recorder.replay.hint": {
     "by": "claude",
@@ -4065,10 +4092,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.warmth": {
-    "by": "claude",
-    "h": "867b0e636116",
-    "t": "6c602a7cc418",
-    "verdict": "ok"
+    "fix": "温度    %1$s  当前 %2$s",
+    "h": "ac50ad68a607",
+    "severity": "major",
+    "t": "c1360fa2ab1d",
+    "verdict": "fixed",
+    "was": "温度 %1$s，现在 %2$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.recorder.wear": {
     "by": "claude",
@@ -4140,6 +4170,33 @@
     "by": "claude",
     "h": "0ec62c52d219",
     "t": "963f8a0fe751",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.roughness.few_cylinders": {
+    "by": "claude",
+    "h": "e4ada243397c",
+    "t": "88f557386c67",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.roughness.light": {
+    "fix": "点火间隔均匀，但转动惯量太小，撑不过两次点火之间的空档。在曲轴的传动轴线上加装飞轮。",
+    "h": "ca4deeded72f",
+    "severity": "major",
+    "t": "d17831a8bfdb",
+    "verdict": "fixed",
+    "was": "间距均匀，但太轻，无法克服间隙。在曲轴的传动杆上安装一个飞轮。",
+    "why": "gaps between firings"
+  },
+  "create_engines.goggles.roughness.misfiring": {
+    "by": "claude",
+    "h": "3c6de23af3c4",
+    "t": "7fa17e3a0db4",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.roughness.uneven": {
+    "by": "claude",
+    "h": "166ceb414acd",
+    "t": "d43a8efff6c8",
     "verdict": "ok"
   },
   "create_engines.goggles.rpm": {
@@ -4479,22 +4536,31 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.cold": {
-    "by": "claude",
-    "h": "f5c51adc7674",
-    "t": "3b5bc18ecef9",
-    "verdict": "ok"
+    "fix": "%1$s  冷机：预热前阻力较大",
+    "h": "8a0a38c80787",
+    "severity": "major",
+    "t": "2d688f3cf11c",
+    "verdict": "fixed",
+    "was": "%1$s  过冷：直到升温才会工作",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cool": {
-    "by": "claude",
-    "h": "d15b080f305c",
-    "t": "a179a07853ca",
-    "verdict": "ok"
+    "fix": "%1$s  凉机：进气效果更佳",
+    "h": "562e6607edf1",
+    "severity": "major",
+    "t": "6b29b384063a",
+    "verdict": "fixed",
+    "was": "%1$s  冷却：进气更好",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cooling": {
-    "by": "claude",
-    "h": "4aacba904272",
-    "t": "5f6cefc9820e",
-    "verdict": "ok"
+    "fix": "%1$s  冷却中",
+    "h": "8eb494aee745",
+    "severity": "major",
+    "t": "aaed60f26f00",
+    "verdict": "fixed",
+    "was": "%1$s  正在冷却",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cooling.hint": {
     "by": "claude",
@@ -4503,10 +4569,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.critical": {
-    "by": "claude",
-    "h": "b06b2fdf751e",
-    "t": "729268aaff2a",
-    "verdict": "ok"
+    "fix": "%1$s  危险高温：请立即降温",
+    "h": "08175b695277",
+    "severity": "major",
+    "t": "27c9611f3f47",
+    "verdict": "fixed",
+    "was": "%1$s  临界：需要降温",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.hint": {
     "by": "claude",
@@ -4515,16 +4584,22 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.hot": {
-    "by": "claude",
-    "h": "8d256848e5fb",
-    "t": "aa23301883d3",
-    "verdict": "ok"
+    "fix": "%1$s  热机",
+    "h": "64836a210432",
+    "severity": "major",
+    "t": "2a00f44c7a91",
+    "verdict": "fixed",
+    "was": "%1$s  过热",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.overheating": {
-    "by": "claude",
-    "h": "8d4da857a82d",
-    "t": "d1a0038e8c75",
-    "verdict": "ok"
+    "fix": "%1$s  过热：动力下降",
+    "h": "f0b187010223",
+    "severity": "major",
+    "t": "20c36faa90a5",
+    "verdict": "fixed",
+    "was": "%1$s  过热：正在失去动力",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.preheated": {
     "by": "claude",
@@ -4533,10 +4608,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.warm": {
-    "by": "claude",
-    "h": "d07253924416",
-    "t": "8fc7b795af4b",
-    "verdict": "ok"
+    "fix": "%1$s  适温",
+    "h": "7fdde66685ef",
+    "severity": "major",
+    "t": "ac7808fa312d",
+    "verdict": "fixed",
+    "was": "%1$s  温度较高",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.throttle": {
     "by": "claude",
@@ -4906,6 +4984,21 @@
     "h": "118e8666ff1e",
     "t": "435625705940",
     "verdict": "ok"
+  },
+  "create_engines.goggles.wear.turbo_leak": {
+    "by": "claude",
+    "h": "cb5b044f625d",
+    "t": "978b4ce8f061",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.wear.turbo_leak_stop": {
+    "fix": "切断它的空气：将节气门关到最低怠速限位，或拆断进气管路",
+    "h": "031d6ce29372",
+    "severity": "major",
+    "t": "1c49bc843e9d",
+    "verdict": "fixed",
+    "was": "减少进气：将节气门调整到最低怠速位置或破坏进气口",
+    "why": "shut off air; take the intake apart"
   },
   "create_engines.jade.engine.boost": {
     "by": "claude",
@@ -8165,6 +8258,15 @@
     "t": "5d49bdba3543",
     "verdict": "ok"
   },
+  "create_engines.ponder.wear_and_tear.text_15": {
+    "fix": "在柴油发动机上，磨损的涡轮可能将机油漏进进气管路。发动机会烧掉机油并突破调速器的限制飞车：将节气门关到最低怠速限位切断空气，或拆断进气管路。",
+    "h": "dfd0aff70603",
+    "severity": "major",
+    "t": "e2348fc3d35f",
+    "verdict": "fixed",
+    "was": "在柴油发动机上，磨损的涡轮可能将机油泄漏到进气口。发动机燃烧机油，导致转速超过调速器的限制：通过将节气门调整到最低怠速位置或破坏进气口来减少进气。",
+    "why": "take the intake apart"
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "by": "claude",
     "h": "5cdd8fdcd658",
@@ -8220,16 +8322,22 @@
     "verdict": "ok"
   },
   "create_engines.recipe.fuel.boost.limited": {
-    "by": "claude",
-    "h": "c7fef7193a7b",
-    "t": "fea4598a95bc",
-    "verdict": "ok"
+    "fix": "增压下容易过早自燃，混合气温度阈值：%1$s",
+    "h": "49d5e222286f",
+    "severity": "major",
+    "t": "ba9c844335db",
+    "verdict": "fixed",
+    "was": "在增压时，点火提前，超过 %1$s 的增压温度",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.recipe.fuel.boost.takes": {
-    "by": "claude",
-    "h": "a5aef2b471f4",
-    "t": "bb6b70aa4dc4",
-    "verdict": "ok"
+    "fix": "耐受高增压：混合气温度超过%1$s时才会过早自燃",
+    "h": "95b609b409a4",
+    "severity": "major",
+    "t": "9a8da0f3c547",
+    "verdict": "fixed",
+    "was": "需要强力增压：只有在超过 %1$s 的增压温度时才会点火提前",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.recipe.fuels.title": {
     "by": "claude",
@@ -9540,6 +9648,210 @@
     "by": "claude",
     "h": "a8ba83051549",
     "t": "a8ba83051549",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.advancement_sting": {
+    "by": "claude",
+    "h": "576a6565b90e",
+    "t": "26eed4174957",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.apex_fail": {
+    "by": "claude",
+    "h": "e35c4638173a",
+    "t": "0fad1c2a3e65",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.bearing_squeal": {
+    "by": "claude",
+    "h": "77fb049b6a90",
+    "t": "3997f33b2006",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.cylinder_fire": {
+    "by": "claude",
+    "h": "4fc98642ee48",
+    "t": "ee0d710c8fe7",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_catch": {
+    "by": "claude",
+    "h": "5220e939c91a",
+    "t": "78edaa1db52e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_catch_hard": {
+    "by": "claude",
+    "h": "15d2fd1e1e7b",
+    "t": "eb7523f8d2a1",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_clatter": {
+    "by": "claude",
+    "h": "019bfcaf8bf4",
+    "t": "aee44f344c8b",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_note": {
+    "by": "claude",
+    "h": "613781c7c822",
+    "t": "6abb29a4f3d5",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_settle": {
+    "by": "claude",
+    "h": "3fb4bd6d0402",
+    "t": "7e11eb95523b",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall": {
+    "by": "claude",
+    "h": "5b7e5a5600fa",
+    "t": "c5d3ae5af9a8",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall_lugged": {
+    "by": "claude",
+    "h": "cb32aba61923",
+    "t": "58a08d9acce4",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall_starved": {
+    "by": "claude",
+    "h": "129c70a6f08b",
+    "t": "313ce45170ad",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.exhaust_pop": {
+    "by": "claude",
+    "h": "2e2328b5df28",
+    "t": "b34d19d8b351",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.exhaust_spit": {
+    "by": "claude",
+    "h": "6f80a3995fd0",
+    "t": "0c9749530a02",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.flare_whoosh": {
+    "by": "claude",
+    "h": "0f5e9374c888",
+    "t": "9a2c3d26b85d",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.gasket_blow": {
+    "by": "claude",
+    "h": "0bdc4f9f8c89",
+    "t": "858584ee3186",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.head_warp": {
+    "by": "claude",
+    "h": "508e12c83141",
+    "t": "e25e9e25d56d",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.intake_roar": {
+    "by": "claude",
+    "h": "f86769ae782b",
+    "t": "a2750b9b23f4",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.metal_tick": {
+    "by": "claude",
+    "h": "ffbdde3579ef",
+    "t": "51eef38e9706",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_cutoff": {
+    "by": "claude",
+    "h": "4dca53c86f91",
+    "t": "3e744cf6f336",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_flow": {
+    "by": "claude",
+    "h": "9001aa6a3b76",
+    "t": "1b25980b4c96",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_spray": {
+    "by": "claude",
+    "h": "3b841f96f4f3",
+    "t": "fcbdbd4d1cd7",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.piston_seize": {
+    "by": "claude",
+    "h": "49e0dc61ba56",
+    "t": "ce1b40f8783d",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.preignition_knock": {
+    "by": "claude",
+    "h": "c1cbe5261a17",
+    "t": "50a5a1be6b9e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.rod_thrown": {
+    "by": "claude",
+    "h": "96d0b46524d0",
+    "t": "500c28a2505e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.seize_warning": {
+    "by": "claude",
+    "h": "4ef5104320fc",
+    "t": "3e646a53e227",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.soot_catch": {
+    "by": "claude",
+    "h": "50cdc9b3e974",
+    "t": "b7d537472b17",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_engage": {
+    "by": "claude",
+    "h": "1c909aec15fd",
+    "t": "be0e49d1d53c",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_release": {
+    "by": "claude",
+    "h": "75b7121109ee",
+    "t": "e238599e8397",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_whir": {
+    "by": "claude",
+    "h": "7008fe7457c6",
+    "t": "a8bc03bc424e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.supercharger_whine": {
+    "by": "claude",
+    "h": "329f2d369cb2",
+    "t": "6d779be40f1a",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_blowoff": {
+    "by": "claude",
+    "h": "1b47f1bf12cc",
+    "t": "0fc6f51644e0",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_fail": {
+    "by": "claude",
+    "h": "518bbfe7e17c",
+    "t": "43c3b6b0913b",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_whistle": {
+    "by": "claude",
+    "h": "33557e227baf",
+    "t": "2b5377b3e183",
     "verdict": "ok"
   },
   "tag.block.create_engines.weight.flywheel": {

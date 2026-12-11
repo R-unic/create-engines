@@ -140,6 +140,12 @@
     "t": "6be4d043bd45",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.twelve_cylinders": {
+    "by": "claude",
+    "h": "8ed335d21578",
+    "t": "e951cae67a9e",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.twelve_cylinders.desc": {
     "by": "claude",
     "h": "19752324254a",
@@ -1967,6 +1973,24 @@
     "t": "331688f3315c",
     "verdict": "ok"
   },
+  "create_engines.display_source.temperature_unit": {
+    "by": "claude",
+    "h": "4e545960f1bf",
+    "t": "3710ac8e5387",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.temperature_unit.celsius": {
+    "by": "claude",
+    "h": "11c4350690a3",
+    "t": "11c4350690a3",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.temperature_unit.fahrenheit": {
+    "by": "claude",
+    "h": "cdbe25c7551b",
+    "t": "cdbe25c7551b",
+    "verdict": "ok"
+  },
   "create_engines.display_source.transmission_gear": {
     "by": "claude",
     "h": "5e2338e8b624",
@@ -2057,6 +2081,15 @@
     "t": "b112a1670cdc",
     "verdict": "ok"
   },
+  "create_engines.goggles.battery.bank": {
+    "fix": "Блок из %1$s аккумуляторов: %2$s из %3$s FE",
+    "h": "7d7ba23cc4dc",
+    "severity": "major",
+    "t": "8701ca3fd0da",
+    "verdict": "fixed",
+    "was": "Ряд из %1$s аккумуляторов: %2$s из %3$s FE",
+    "why": "a battery bank is a group, not a row"
+  },
   "create_engines.goggles.battery.charge": {
     "by": "claude",
     "h": "69d07f1dd15d",
@@ -2110,6 +2143,15 @@
     "h": "b935924a887e",
     "t": "47caed625995",
     "verdict": "ok"
+  },
+  "create_engines.goggles.battery.reserve_off": {
+    "fix": "Резерв: выкл. Питает всё, что берёт энергию из блока",
+    "h": "de3513ac7d3a",
+    "severity": "major",
+    "t": "e7ea8ca8512b",
+    "verdict": "fixed",
+    "was": "Резерв: выкл. Питает всё, что подключено к ряду",
+    "why": "a battery bank is a group, not a row"
   },
   "create_engines.goggles.battery.reserve_split": {
     "fix": "%1$s из %2$s аккумуляторов в этой группе находятся в резерве, содержа %3$s FE; %4$s FE доступны для усилителей форсунок и проводов других модов",
@@ -2442,10 +2484,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.compression": {
-    "by": "claude",
-    "h": "6f276f8631ba",
-    "t": "115d1316149f",
-    "verdict": "ok"
+    "fix": "Температура заряда: %1$s (топливо воспламеняется при %2$s)",
+    "h": "340f1c4b85e9",
+    "severity": "major",
+    "t": "c1a16b240ff4",
+    "verdict": "fixed",
+    "was": "Температура наддува: %1$s (топливо воспламеняется при %2$s)",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.compression_brake": {
     "by": "claude",
@@ -3327,10 +3372,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.intake_temperature": {
-    "by": "claude",
-    "h": "9490234e758f",
-    "t": "ab044d00ae4e",
-    "verdict": "ok"
+    "fix": "Впускной воздух: %1$s",
+    "h": "072e71b3966c",
+    "severity": "major",
+    "t": "49a4c8439384",
+    "verdict": "fixed",
+    "was": "Воздух на впуске: %1$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.load": {
     "by": "claude",
@@ -3834,10 +3882,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.replay.figures": {
-    "by": "claude",
-    "h": "69ecfbbbe217",
-    "t": "56b6ad903bcb",
-    "verdict": "ok"
+    "fix": "Тогда: %1$s, %2$s RPM, нагрузка %3$s%%, %4$s",
+    "h": "978fa6fea12e",
+    "severity": "major",
+    "t": "fe9b5432d7c1",
+    "verdict": "fixed",
+    "was": "Сейчас: %1$s, %2$s RPM, нагрузка %3$s%%, %4$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.recorder.replay.hint": {
     "by": "claude",
@@ -3915,10 +3966,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.recorder.warmth": {
-    "by": "claude",
-    "h": "867b0e636116",
-    "t": "b0e05de59449",
-    "verdict": "ok"
+    "fix": "Температура %1$s  сейчас %2$s",
+    "h": "ac50ad68a607",
+    "severity": "major",
+    "t": "3e1733d9411e",
+    "verdict": "fixed",
+    "was": "Температура: %1$s, сейчас %2$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.recorder.wear": {
     "by": "claude",
@@ -3991,6 +4045,39 @@
     "h": "0ec62c52d219",
     "t": "d4770b688c21",
     "verdict": "ok"
+  },
+  "create_engines.goggles.roughness.few_cylinders": {
+    "by": "claude",
+    "h": "e4ada243397c",
+    "t": "3ab437499ad3",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.roughness.light": {
+    "fix": "Вспышки идут равномерно, но двигатель слишком лёгкий, чтобы пройти паузы между ними. Добавьте маховик на линию вала коленвала",
+    "h": "ca4deeded72f",
+    "severity": "critical",
+    "t": "c9f211a9d385",
+    "verdict": "fixed",
+    "was": "Равномерно распределены, но слишком легкие, чтобы преодолеть зазоры. Добавьте маховик на вал коленчатого вала.",
+    "why": "gaps are pauses between firings, not clearances"
+  },
+  "create_engines.goggles.roughness.misfiring": {
+    "fix": "Некоторые цилиндры не срабатывают, поэтому остальные дают вспышки кучно. Найдите слабые",
+    "h": "3c6de23af3c4",
+    "severity": "major",
+    "t": "a64ab5bddf27",
+    "verdict": "fixed",
+    "was": "В некоторых цилиндрах нет искры, поэтому остальные работают группами. Найдите неисправные.",
+    "why": "no spark is wrong for diesels"
+  },
+  "create_engines.goggles.roughness.uneven": {
+    "fix": "Вспышки идут неравномерно. Выровняйте углы кулачков или колен, или возьмите порядок зажигания, который разносит вспышки",
+    "h": "166ceb414acd",
+    "severity": "major",
+    "t": "0776740a3402",
+    "verdict": "fixed",
+    "was": "Моменты воспламенения расположены неравномерно. Выровняйте углы кулачка или коленчатого вала, или используйте другой порядок зажигания.",
+    "why": "crank throws, not the crankshaft"
   },
   "create_engines.goggles.rpm": {
     "by": "claude",
@@ -4338,22 +4425,31 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.cold": {
-    "by": "claude",
-    "h": "f5c51adc7674",
-    "t": "ef0b5e0125d2",
-    "verdict": "ok"
+    "fix": "%1$s  Холодный: создает сопротивление до прогрева",
+    "h": "8a0a38c80787",
+    "severity": "major",
+    "t": "6a5f1d616a7e",
+    "verdict": "fixed",
+    "was": "%1$s  Холодно: работает с трудом, пока не нагреется",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cool": {
-    "by": "claude",
-    "h": "d15b080f305c",
-    "t": "0e97c80317f8",
-    "verdict": "ok"
+    "fix": "%1$s  Прохладный: лучше дышит",
+    "h": "562e6607edf1",
+    "severity": "major",
+    "t": "1322919964cc",
+    "verdict": "fixed",
+    "was": "%1$s  Прохладно: лучше поступает воздух",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cooling": {
-    "by": "claude",
-    "h": "4aacba904272",
-    "t": "2d7b338a6db1",
-    "verdict": "ok"
+    "fix": "%1$s  Остывает",
+    "h": "8eb494aee745",
+    "severity": "major",
+    "t": "e0ce9497abae",
+    "verdict": "fixed",
+    "was": "%1$s  Охлаждается",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.cooling.hint": {
     "by": "claude",
@@ -4362,10 +4458,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.critical": {
-    "by": "claude",
-    "h": "b06b2fdf751e",
-    "t": "43a0fa2f2965",
-    "verdict": "ok"
+    "fix": "%1$s  Критическая: охладите его",
+    "h": "08175b695277",
+    "severity": "major",
+    "t": "efb32221b3f2",
+    "verdict": "fixed",
+    "was": "%1$s  Критично: необходимо охладить",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.hint": {
     "fix": "Охлаждающая жидкость или вода, подаваемая в масляный поддон по трубе, охладит его, а охлаждённый двигатель получает прирост мощности. Горячий двигатель никогда не повреждается",
@@ -4377,15 +4476,18 @@
     "why": "\"Hot\" is not \"overheated\"; the line says a merely hot engine is never harmed."
   },
   "create_engines.goggles.temperature.hot": {
-    "by": "claude",
-    "h": "8d256848e5fb",
-    "t": "9f2248096e91",
-    "verdict": "ok"
+    "fix": "%1$s  Горячий",
+    "h": "64836a210432",
+    "severity": "major",
+    "t": "36950f2abfe3",
+    "verdict": "fixed",
+    "was": "%1$s  Перегрев",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.temperature.overheating": {
     "by": "claude",
-    "h": "8d4da857a82d",
-    "t": "9b5bbd16f10f",
+    "h": "f0b187010223",
+    "t": "b9d29868c065",
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.preheated": {
@@ -4395,10 +4497,13 @@
     "verdict": "ok"
   },
   "create_engines.goggles.temperature.warm": {
-    "by": "claude",
-    "h": "d07253924416",
-    "t": "d6a9b642e3f3",
-    "verdict": "ok"
+    "fix": "%1$s  Прогретый",
+    "h": "7fdde66685ef",
+    "severity": "major",
+    "t": "c58a46213548",
+    "verdict": "fixed",
+    "was": "%1$s  Тепло",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.goggles.throttle": {
     "by": "claude",
@@ -4783,6 +4888,21 @@
     "h": "118e8666ff1e",
     "t": "a77cccfe9874",
     "verdict": "ok"
+  },
+  "create_engines.goggles.wear.turbo_leak": {
+    "by": "claude",
+    "h": "cb5b044f625d",
+    "t": "40faee8a7fbe",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.wear.turbo_leak_stop": {
+    "fix": "Перекройте ему воздух: закройте дроссель до самого низкого упора холостого хода или разберите впуск",
+    "h": "031d6ce29372",
+    "severity": "critical",
+    "t": "d0752801aae1",
+    "verdict": "fixed",
+    "was": "Недостаток воздуха: закройте дроссель до минимальной позиции холостого хода или отключите впуск",
+    "why": "an instruction, not a statement; break the intake"
   },
   "create_engines.jade.engine.boost": {
     "by": "claude",
@@ -7927,6 +8047,15 @@
     "t": "9bcda4174a8e",
     "verdict": "ok"
   },
+  "create_engines.ponder.wear_and_tear.text_15": {
+    "fix": "В дизельном двигателе изношенный турбокомпрессор может пропускать масло во впуск. Двигатель сжигает его и идёт вразнос, не слушаясь регулятора: перекройте ему воздух, закрыв дроссель до самого низкого упора холостого хода, или разберите впуск.",
+    "h": "dfd0aff70603",
+    "severity": "major",
+    "t": "8569d7a0f976",
+    "verdict": "fixed",
+    "was": "В дизельном двигателе изношенный турбокомпрессор может пропускать масло во впуск. Двигатель сжигает его и выходит из-под контроля регулятора: ограничьте подачу воздуха, закрыв дроссель до минимальной позиции холостого хода, или отключите впуск.",
+    "why": "break the intake means take it apart"
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "by": "claude",
     "h": "5cdd8fdcd658",
@@ -7985,16 +8114,22 @@
     "verdict": "ok"
   },
   "create_engines.recipe.fuel.boost.limited": {
-    "by": "claude",
-    "h": "c7fef7193a7b",
-    "t": "aa77716f1c28",
-    "verdict": "ok"
+    "fix": "Воспламеняется раньше под наддувом при температуре заряда выше %1$s",
+    "h": "49d5e222286f",
+    "severity": "major",
+    "t": "c42d8fd0491a",
+    "verdict": "fixed",
+    "was": "Загорается раньше при наддуве, при температуре наддува выше %1$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.recipe.fuel.boost.takes": {
-    "by": "claude",
-    "h": "a5aef2b471f4",
-    "t": "ac0c6bd5d5c5",
-    "verdict": "ok"
+    "fix": "Выдерживает сильный наддув: воспламеняется раньше только при температуре заряда выше %1$s",
+    "h": "95b609b409a4",
+    "severity": "major",
+    "t": "da691983980a",
+    "verdict": "fixed",
+    "was": "Сильный наддув: загорается только при температуре наддува выше %1$s",
+    "why": "the earlier reading was more accurate"
   },
   "create_engines.recipe.fuels.title": {
     "by": "claude",
@@ -9223,6 +9358,12 @@
     "t": "a948b75afcb7",
     "verdict": "ok"
   },
+  "item.create_engines.piston_ring": {
+    "by": "claude",
+    "h": "92db1d8a080f",
+    "t": "a7438d7d202e",
+    "verdict": "ok"
+  },
   "item.create_engines.plant_oil_bucket": {
     "by": "claude",
     "h": "9a88ac34d13c",
@@ -9314,6 +9455,210 @@
     "by": "claude",
     "h": "a8ba83051549",
     "t": "a8ba83051549",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.advancement_sting": {
+    "by": "claude",
+    "h": "576a6565b90e",
+    "t": "ed840160f0b7",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.apex_fail": {
+    "by": "claude",
+    "h": "e35c4638173a",
+    "t": "61c0698c46f4",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.bearing_squeal": {
+    "by": "claude",
+    "h": "77fb049b6a90",
+    "t": "bfce48ca35e5",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.cylinder_fire": {
+    "by": "claude",
+    "h": "4fc98642ee48",
+    "t": "9212d47db70e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_catch": {
+    "by": "claude",
+    "h": "5220e939c91a",
+    "t": "9f6a46d18054",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_catch_hard": {
+    "by": "claude",
+    "h": "15d2fd1e1e7b",
+    "t": "fdb17baf080d",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_clatter": {
+    "by": "claude",
+    "h": "019bfcaf8bf4",
+    "t": "007b91d9f008",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_note": {
+    "by": "claude",
+    "h": "613781c7c822",
+    "t": "ae2e2bef9ce1",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_settle": {
+    "by": "claude",
+    "h": "3fb4bd6d0402",
+    "t": "b5953a83a2fe",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall": {
+    "by": "claude",
+    "h": "5b7e5a5600fa",
+    "t": "7a8bec613006",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall_lugged": {
+    "by": "claude",
+    "h": "cb32aba61923",
+    "t": "cd7511c47c89",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.engine_stall_starved": {
+    "by": "claude",
+    "h": "129c70a6f08b",
+    "t": "be8bcede6b89",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.exhaust_pop": {
+    "by": "claude",
+    "h": "2e2328b5df28",
+    "t": "b392ece63b0a",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.exhaust_spit": {
+    "by": "claude",
+    "h": "6f80a3995fd0",
+    "t": "2e1ac7f10311",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.flare_whoosh": {
+    "by": "claude",
+    "h": "0f5e9374c888",
+    "t": "55c1505d4064",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.gasket_blow": {
+    "by": "claude",
+    "h": "0bdc4f9f8c89",
+    "t": "3cdce896d5dd",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.head_warp": {
+    "by": "claude",
+    "h": "508e12c83141",
+    "t": "b981878ff8b6",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.intake_roar": {
+    "by": "claude",
+    "h": "f86769ae782b",
+    "t": "b1f11c65f95b",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.metal_tick": {
+    "by": "claude",
+    "h": "ffbdde3579ef",
+    "t": "95b313860328",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_cutoff": {
+    "by": "claude",
+    "h": "4dca53c86f91",
+    "t": "b98773a5ce0a",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_flow": {
+    "by": "claude",
+    "h": "9001aa6a3b76",
+    "t": "89c331c6d7c6",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.nitrous_spray": {
+    "by": "claude",
+    "h": "3b841f96f4f3",
+    "t": "be6a6ae0589f",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.piston_seize": {
+    "by": "claude",
+    "h": "49e0dc61ba56",
+    "t": "5e36cedf2e0c",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.preignition_knock": {
+    "by": "claude",
+    "h": "c1cbe5261a17",
+    "t": "89484a4b304d",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.rod_thrown": {
+    "by": "claude",
+    "h": "96d0b46524d0",
+    "t": "0b8bfff47e4c",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.seize_warning": {
+    "by": "claude",
+    "h": "4ef5104320fc",
+    "t": "86eca7e3a347",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.soot_catch": {
+    "by": "claude",
+    "h": "50cdc9b3e974",
+    "t": "3a1f5def0347",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_engage": {
+    "by": "claude",
+    "h": "1c909aec15fd",
+    "t": "62efd796a4a6",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_release": {
+    "by": "claude",
+    "h": "75b7121109ee",
+    "t": "37543bfc7d67",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.starter_whir": {
+    "by": "claude",
+    "h": "7008fe7457c6",
+    "t": "3e26d190b3bb",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.supercharger_whine": {
+    "by": "claude",
+    "h": "329f2d369cb2",
+    "t": "b3774c0cf7f4",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_blowoff": {
+    "by": "claude",
+    "h": "1b47f1bf12cc",
+    "t": "221e68fc0716",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_fail": {
+    "by": "claude",
+    "h": "518bbfe7e17c",
+    "t": "94f74821e76c",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.turbo_whistle": {
+    "by": "claude",
+    "h": "33557e227baf",
+    "t": "266dd72cdc38",
     "verdict": "ok"
   },
   "tag.block.create_engines.weight.flywheel": {

@@ -275,12 +275,12 @@ above). None has been read by a native speaker yet, so a line you fix in `human.
 
 | Language | Shipped lines | Judged right | Corrected by the audit | Waiting |
 |---|---|---|---|---|
-| Russian (`ru_ru`) | 1497 | 1338 | 155 | 4 new lines not yet audited |
-| Simplified Chinese (`zh_cn`) | 1497 | 1273 | 224 | none |
-| Turkish (`tr_tr`) | 1497 | 1257 | 164 | 76 not yet audited (the last 8, on 2026-12-05: six by a local `translategemma:12b`, two Ponder lines with percentages written by Claude after the model kept failing the `%%` check) |
+| Russian (`ru_ru`) | 1541 | 1367 | 174 | none |
+| Simplified Chinese (`zh_cn`) | 1541 | 1301 | 240 | none |
+| Turkish (`tr_tr`) | 1541 | 1357 | 184 | none |
 
-The counts come from `python tools/translate.py --audit report`; run it for today's figures. Every shipped line is now
-translated and `--check --strict` is clean; the lines not yet audited are the next audit's work.
+The counts come from `python tools/translate.py --audit report`; run it for today's figures. Lines added since the first
+Gemini run were translated by a local `translategemma:12b` and audited the same way (2026-12-11).
 
 What the audits taught the harness is in `translations/glossary.json` (for example Turkish "sneak" is always `çömel`, "drag" is
 `sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`). The faults found most

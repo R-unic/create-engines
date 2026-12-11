@@ -1,57 +1,5 @@
 {
   "human_seen": {
-    "create_engines.goggles.compression": {
-      "h": "6f276f8631ba",
-      "t": "60182f95e2d7"
-    },
-    "create_engines.goggles.intake_temperature": {
-      "h": "9490234e758f",
-      "t": "b0d937019521"
-    },
-    "create_engines.goggles.recorder.replay.figures": {
-      "h": "69ecfbbbe217",
-      "t": "75d9fde9c41d"
-    },
-    "create_engines.goggles.recorder.warmth": {
-      "h": "867b0e636116",
-      "t": "c1360fa2ab1d"
-    },
-    "create_engines.goggles.temperature.cold": {
-      "h": "f5c51adc7674",
-      "t": "2d688f3cf11c"
-    },
-    "create_engines.goggles.temperature.cool": {
-      "h": "d15b080f305c",
-      "t": "6b29b384063a"
-    },
-    "create_engines.goggles.temperature.cooling": {
-      "h": "4aacba904272",
-      "t": "aaed60f26f00"
-    },
-    "create_engines.goggles.temperature.critical": {
-      "h": "b06b2fdf751e",
-      "t": "27c9611f3f47"
-    },
-    "create_engines.goggles.temperature.hot": {
-      "h": "8d256848e5fb",
-      "t": "2a00f44c7a91"
-    },
-    "create_engines.goggles.temperature.overheating": {
-      "h": "8d4da857a82d",
-      "t": "20c36faa90a5"
-    },
-    "create_engines.goggles.temperature.warm": {
-      "h": "d07253924416",
-      "t": "ac7808fa312d"
-    },
-    "create_engines.recipe.fuel.boost.limited": {
-      "h": "c7fef7193a7b",
-      "t": "ba9c844335db"
-    },
-    "create_engines.recipe.fuel.boost.takes": {
-      "h": "a5aef2b471f4",
-      "t": "9a8da0f3c547"
-    },
     "subtitles.create_engines.advancement_sting": {
       "h": "576a6565b90e",
       "t": "26eed4174957"
@@ -1474,6 +1422,18 @@
       "h": "ef34864d089b",
       "t": "油底壳液位"
     },
+    "create_engines.display_source.temperature_unit": {
+      "h": "4e545960f1bf",
+      "t": "单位"
+    },
+    "create_engines.display_source.temperature_unit.celsius": {
+      "h": "11c4350690a3",
+      "t": "°C"
+    },
+    "create_engines.display_source.temperature_unit.fahrenheit": {
+      "h": "cdbe25c7551b",
+      "t": "°F"
+    },
     "create_engines.display_source.transmission_gear": {
       "h": "5e2338e8b624",
       "t": "变速箱档位"
@@ -1787,8 +1747,8 @@
       "t": "精馏塔，%1$s×%2$s 格宽，%3$s 节高"
     },
     "create_engines.goggles.compression": {
-      "h": "6f276f8631ba",
-      "t": "混合气温度：%1$s°C（燃油引燃温度为 %2$s°C）"
+      "h": "340f1c4b85e9",
+      "t": "混合气温度：%1$s（燃油引燃温度为 %2$s）"
     },
     "create_engines.goggles.compression_brake": {
       "h": "144905a5379b",
@@ -2363,8 +2323,8 @@
       "t": "在每条进气管路中安装空气滤清器可挽回大部分损失，或将进气口移至空气更清洁的地方"
     },
     "create_engines.goggles.intake_temperature": {
-      "h": "9490234e758f",
-      "t": "进气温度：%1$s°C"
+      "h": "072e71b3966c",
+      "t": "进气温度：%1$s"
     },
     "create_engines.goggles.load": {
       "h": "cff13d432bf1",
@@ -2687,8 +2647,8 @@
       "t": "当时发动机故障：%1$s"
     },
     "create_engines.goggles.recorder.replay.figures": {
-      "h": "69ecfbbbe217",
-      "t": "当时：%1$s，%2$s RPM，负载 %3$s%%，%4$s°C"
+      "h": "978fa6fea12e",
+      "t": "当时：%1$s，%2$s RPM，负载 %3$s%%，%4$s"
     },
     "create_engines.goggles.recorder.replay.hint": {
       "h": "ff6e5a820edc",
@@ -2739,8 +2699,8 @@
       "t": "状态    %1$s"
     },
     "create_engines.goggles.recorder.warmth": {
-      "h": "867b0e636116",
-      "t": "温度    %1$s  当前 %2$s°C"
+      "h": "ac50ad68a607",
+      "t": "温度    %1$s  当前 %2$s"
     },
     "create_engines.goggles.recorder.wear": {
       "h": "50d0b4479cba",
@@ -2789,6 +2749,22 @@
     "create_engines.goggles.roughness": {
       "h": "0ec62c52d219",
       "t": "运转不平稳损失了 %1$s%% 的额定输出"
+    },
+    "create_engines.goggles.roughness.few_cylinders": {
+      "h": "e4ada243397c",
+      "t": "气缸数量较少：每个脉冲占周期的大部分。增加气缸或飞轮。"
+    },
+    "create_engines.goggles.roughness.light": {
+      "h": "ca4deeded72f",
+      "t": "点火间隔均匀，但转动惯量太小，撑不过两次点火之间的空档。在曲轴的传动轴线上加装飞轮。"
+    },
+    "create_engines.goggles.roughness.misfiring": {
+      "h": "3c6de23af3c4",
+      "t": "有些气缸没有工作，所以其他气缸会集中工作。找到效率低的气缸。"
+    },
+    "create_engines.goggles.roughness.uneven": {
+      "h": "166ceb414acd",
+      "t": "点火时间间隔不均匀。调整凸轮或曲拐的角度，或者使用能均匀分布点火时间的点火顺序。"
     },
     "create_engines.goggles.rpm": {
       "h": "87d7dd45c359",
@@ -3007,44 +2983,44 @@
       "t": "工作在其增压极限的 %1$s%%"
     },
     "create_engines.goggles.temperature.cold": {
-      "h": "f5c51adc7674",
-      "t": "%1$s°C  冷机：预热前阻力较大"
+      "h": "8a0a38c80787",
+      "t": "%1$s  冷机：预热前阻力较大"
     },
     "create_engines.goggles.temperature.cool": {
-      "h": "d15b080f305c",
-      "t": "%1$s°C  凉机：进气效果更佳"
+      "h": "562e6607edf1",
+      "t": "%1$s  凉机：进气效果更佳"
     },
     "create_engines.goggles.temperature.cooling": {
-      "h": "4aacba904272",
-      "t": "%1$s°C  冷却中"
+      "h": "8eb494aee745",
+      "t": "%1$s  冷却中"
     },
     "create_engines.goggles.temperature.cooling.hint": {
       "h": "4f7cb493613d",
       "t": "冷机运转阻力大且燃料燃烧不良，压榨油和乙醇表现最差，汽油适应性最好"
     },
     "create_engines.goggles.temperature.critical": {
-      "h": "b06b2fdf751e",
-      "t": "%1$s°C  危险高温：请立即降温"
+      "h": "08175b695277",
+      "t": "%1$s  危险高温：请立即降温"
     },
     "create_engines.goggles.temperature.hint": {
       "h": "038eda657b57",
       "t": "通过管道向油底壳注入冷却液或水可以为其降温，处于凉态的发动机可获得动力加成。过热的发动机绝不会受损"
     },
     "create_engines.goggles.temperature.hot": {
-      "h": "8d256848e5fb",
-      "t": "%1$s°C  热机"
+      "h": "64836a210432",
+      "t": "%1$s  热机"
     },
     "create_engines.goggles.temperature.overheating": {
-      "h": "8d4da857a82d",
-      "t": "%1$s°C  过热：动力下降"
+      "h": "f0b187010223",
+      "t": "%1$s  过热：动力下降"
     },
     "create_engines.goggles.temperature.preheated": {
       "h": "5f10d30121e7",
       "t": "由接触热交换器的热源加热"
     },
     "create_engines.goggles.temperature.warm": {
-      "h": "d07253924416",
-      "t": "%1$s°C  适温"
+      "h": "7fdde66685ef",
+      "t": "%1$s  适温"
     },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
@@ -3285,6 +3261,14 @@
     "create_engines.goggles.wear.turbo_failed": {
       "h": "118e8666ff1e",
       "t": "涡轮增压器故障：更换前将无法产生增压"
+    },
+    "create_engines.goggles.wear.turbo_leak": {
+      "h": "cb5b044f625d",
+      "t": "涡轮密封泄漏：正在燃烧机油"
+    },
+    "create_engines.goggles.wear.turbo_leak_stop": {
+      "h": "031d6ce29372",
+      "t": "切断它的空气：将节气门关到最低怠速限位，或拆断进气管路"
     },
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
@@ -5222,6 +5206,10 @@
       "h": "d312403c1f07",
       "t": "保持机油充足并确保发动机冷却良好，护目镜会在出现险情前发出警示。"
     },
+    "create_engines.ponder.wear_and_tear.text_15": {
+      "h": "dfd0aff70603",
+      "t": "在柴油发动机上，磨损的涡轮可能将机油漏进进气管路。发动机会烧掉机油并突破调速器的限制飞车：将节气门关到最低怠速限位切断空气，或拆断进气管路。"
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "发动机转速越高、温度越高、机油越少，活塞、连杆和气缸盖垫片的磨损就越快，而在增压下垫片磨损尤甚。爆震（增压导致火花塞点火式发动机的混合气提前自燃）会使活塞磨损更加剧烈。"
@@ -5255,12 +5243,12 @@
       "t": "严重磨损的垫片可能会冲毁：其下方的气缸将冒烟停机，直至换上新垫片。"
     },
     "create_engines.recipe.fuel.boost.limited": {
-      "h": "c7fef7193a7b",
-      "t": "增压下容易过早自燃，混合气温度阈值：%1$s°C"
+      "h": "49d5e222286f",
+      "t": "增压下容易过早自燃，混合气温度阈值：%1$s"
     },
     "create_engines.recipe.fuel.boost.takes": {
-      "h": "a5aef2b471f4",
-      "t": "耐受高增压：混合气温度超过%1$s°C时才会过早自燃"
+      "h": "95b609b409a4",
+      "t": "耐受高增压：混合气温度超过%1$s时才会过早自燃"
     },
     "create_engines.recipe.fuels.title": {
       "h": "cd55a9e82486",
