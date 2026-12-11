@@ -199,7 +199,7 @@ public final class BatteryScenes {
 			.showText(150)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("An Injector Assist, right-clicked onto a head that has an injector, spends 100 FE on every shot to atomise the fuel finer: it lights sooner, burns faster and the injector can pass half again as much at its limit. Take it off before the injector.")
+			.text("An Injector Assist, right-clicked onto a head or Rotor Housing with an injector, spends 100 FE a shot to atomise the fuel finer: it lights sooner, burns faster and the injector passes half again as much at its limit. Remove it before the injector.")
 			.pointAt(util.vector()
 				.topOf(head))
 			.placeNearTarget();

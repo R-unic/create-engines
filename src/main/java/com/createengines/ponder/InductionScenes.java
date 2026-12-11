@@ -353,7 +353,7 @@ public final class InductionScenes {
 			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Stages in series compound: the air passes through each compressor in turn, so their pressures multiply, and each turbine adds its back-pressure. A turbo's wastegate reads that charge, so stacked turbos hold the highest limit set on any of them.")
+			.text("Stages in series compound: the air passes through each compressor in turn, so their pressures multiply, and each turbine adds back-pressure. But a turbo's wastegate reads the whole charge, so stacked turbos hold only the highest limit set on any.")
 			.pointAt(util.vector()
 				.topOf(blowerPos))
 			.placeNearTarget();
@@ -464,7 +464,7 @@ public final class InductionScenes {
 		scene.overlay()
 			.showText(110)
 			.colored(PonderPalette.BLUE)
-			.text("A cooler engine breathes better. Water or Engine Coolant in an Oil Sump carries heat away and is spent doing it; a Radiator keeps its coolant.")
+			.text("A cooler engine breathes better, and there are two ways to cool one. Water or Engine Coolant in an Oil Sump carries heat away and is used up doing it; a Radiator keeps its coolant.")
 			.pointAt(util.vector()
 				.topOf(2, 3, 3))
 			.placeNearTarget();
@@ -531,7 +531,7 @@ public final class InductionScenes {
 		scene.overlay()
 			.showText(100)
 			.colored(PonderPalette.GREEN)
-			.text("To start an engine warm, set a Blaze Burner beside an Exhaust Heat Exchanger in its exhaust: it warms the block before the engine fires.")
+			.text("To start an engine warm, set a Blaze Burner, a lit campfire or other heat beside an Exhaust Heat Exchanger in its exhaust: it warms the block before the engine fires.")
 			.pointAt(util.vector()
 				.topOf(2, 3, 3))
 			.placeNearTarget();
@@ -787,7 +787,7 @@ public final class InductionScenes {
 		scene.overlay()
 			.showText(110)
 			.colored(PonderPalette.BLUE)
-			.text("Heat works the other way too: a Blaze Burner set beside an exchanger warms a cold engine's block before it is started, so it catches easily.")
+			.text("Heat works the other way too: a Blaze Burner, or a lit campfire, fire, lava or magma block, set beside an exchanger warms a cold engine's block before it is started, so it catches easily.")
 			.pointAt(util.vector()
 				.topOf(exchanger))
 			.placeNearTarget();

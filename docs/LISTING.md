@@ -324,6 +324,15 @@ that changes how an existing engine behaves says so in its changelog. More on
 - Changed, example addon `opposed-piston-addon`: now built on all three (needs API 1.5): its source is only the shape of the
   bore, it burns from its tank through the fuel feed, and it burns any fuel in the data map that compression can light. Its
   numbers moved with it, because the mod's own burn replaced its hand-made one.
+- Changed (Ponder text only), **the Ponder pages catch up with 2.8 and 2.9**: Packing a V Engine shows the Split Pin and its
+  angle, and opens from the Split Pin. The Riveted, Louvred and Window casings open Cladding an Engine, as plain casing did.
+  Pages now say that used oil can be burned off in a Flare Stack (the refinery page called the stack "for looks"), that
+  methanol makes diesel as ethanol does, that a lit campfire or other heat warms a heat exchanger, that an Injector Assist fits
+  a rotor housing, that a lever or pressure plate fits on a throttle, that Engine Temperature reads in the link's unit, that sneaking
+  with goggles on a rough engine names the cause, that a Balanced throw flexes as a plain one, and that an engine runs in a
+  sealed Create: Deep Seas compartment. Clearer wording: a diesel pilot shot moves from "nothing turning it" to "no spark" on
+  Why Won't It Start?, and the camshaft, piston, rotor and radiator pages each lose a confusing sentence. New test
+  `PonderIndexTest`: every item opens a Ponder page.
 
 ## Changelog for 2.8.2
 

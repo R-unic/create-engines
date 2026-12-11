@@ -40,7 +40,7 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("camshaft", CrankScenes::camshaft);
 		scenes.forComponents(CEBlocks.CAMSHAFT, CEBlocks.CAM_LOBE)
 			.addStoryBoard("firing_order", CrankScenes::firingOrder);
-		scenes.forComponents(CEBlocks.CAM_LOBE, CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEBlocks.CRANK_THROW)
+		scenes.forComponents(CEItems.SPLIT_PIN, CEBlocks.CAM_LOBE, CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEBlocks.CRANK_THROW)
 			.addStoryBoard("compact_v", CrankScenes::compactV);
 		scenes.forComponents(CEBlocks.INTAKE_MANIFOLD, CEBlocks.EXHAUST_MANIFOLD, CEBlocks.AIR_INTAKE,
 				CEBlocks.EXHAUST_OUTLET)
@@ -158,7 +158,9 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("rain_cap", WearScenes::wearAndTear);
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CAST_FLYWHEEL, CEBlocks.DUAL_MASS_FLYWHEEL, CEBlocks.TURBOCHARGER, CEBlocks.ROTOR_HOUSING)
 			.addStoryBoard("rain_cap", AeronauticsScenes::movingEngine);
-		scenes.forComponents(CECasingBlocks.ENGINE_CASING)
+		// Every casing style opens the page (the clad shafts and cogwheels have no item, so no page of their own)
+		scenes.forComponents(CECasingBlocks.ENGINE_CASING, CECasingBlocks.ENGINE_RIVETED_CASING, CECasingBlocks.ENGINE_LOUVRED_CASING,
+				CECasingBlocks.ENGINE_WINDOW_CASING)
 			.addStoryBoard("engine_casing", ExhaustCasingScenes::engineCasing);
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CRANK_THROW, CEBlocks.ROTOR_HOUSING)
 			.addStoryBoard("engine_readouts", ToolScenes::engineReadouts);
