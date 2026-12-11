@@ -1,12 +1,12 @@
-# Russian (`ru_ru`): 100% translated
+# Russian (`ru_ru`): 97% translated
 
 | | Lines |
 |---|---|
-| In the English | 1539 |
-| Translated and shipped | 1539 |
+| In the English | 1562 |
+| Translated and shipped | 1519 |
 | of which written by people | 34 |
-| of which made by the machine | 1505 |
-| Still English | 0 |
+| of which made by the machine | 1485 |
+| Still English | 43 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
