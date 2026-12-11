@@ -2383,6 +2383,14 @@ from 2.6. Settled: an exhaust led through the wall on manifolds does not unseal 
 redstone signal and dries when it is taken away. The `outside-wet` check tries an exhaust only. Not done: the pass in a world
 (step 5) with an engine in a dried hull.
 
+### Create: Deep Seas: dry compartments and a test row (author, 2026-12-11; built, in 2.9)
+
+**[Create: Deep Seas](https://modrinth.com/mod/create-deep-seas)** (`create_submarine`, 3.4.8, All Rights Reserved, so it is
+only downloaded to run and its class is reached by name). The Atmospherics fix did not cover it: it registers its dry
+compartments with Sable on the client only, for drawing, and keeps its own list on a server, which the engine now asks too.
+It scans a hull only on a submarine with one of its controller blocks, and floods a holed one with real water. The row
+`deepseas-3.4.8` (`runGameTestServerDeepSeas`) is in `compatMatrix`. Not done: a pass in a world.
+
 ### A Create: Electro Energetics test row (author, 2026-11-30; planned)
 
 **Placed here by the author on 2026-11-30.** What follows was read that day from Modrinth, the metadata in the 1.1.4 jar and the
@@ -3300,7 +3308,7 @@ example supplies its own gas, timing, burning and fuel tank. 2.9 gives it the th
   is added, and whether a jar built against 1.4 is kept as a loading test, is open. `docs/API.md`, `docs/ADDONS.md` and the
   changelog are updated with the version.
 - **Compatibility:** a 1.4 addon must load and run unchanged; that is the test of "additive".
-- **Built 2026-12-11 (API 1.5.0), GameTests not yet run in full:** the four items are in. (1) `EngineApi.crankAngle` and
+- **Built 2026-12-11 (API 1.5.0):** the four items are in. (1) `EngineApi.crankAngle` and
   `crankDirection`, the same number `EnginePoses.crankAngle` draws the mod's own crank at. (2) `EngineSourceProvider.fuelAt` and
   `TorqueSource.setFuelFeed(FuelFeed)`: a head names the engine's gallery, any other block its fluid tank (`BlockFuelSupply`);
   decided as proposed. (3a) was already done by the earlier split of `CylinderModel` into `Charge`, `Ports` and `Combustion` over
@@ -3309,8 +3317,9 @@ example supplies its own gas, timing, burning and fuel tank. 2.9 gives it the th
   any length, two pistons as one volume), `setScavengePressure` for a two-stroke's blower, `copy(true)` for the dynamometer.
   (4) the survey is the table in `docs/API.md`. The opposed-piston example **replaced** its 1.4 version; no 1.4-built jar is kept
   as a loading test (a 1.4 addon only needs the old `TorqueSource` methods, which are unchanged, and the surface test holds that).
-  **Not done:** the example has no renderer, so the animation was not checked in game; pitest was not re-run after the
-  `CylinderModel` change.
+  **Checked:** the mod's GameTests (the three new `FuelFeedGameTests` pass), the example addon's four GameTests on the new
+  API, the Forge port compile, and pitest at 125 live mutants (limit 127; 127 before this work, measured on the commit before).
+  **Not done:** the example has no renderer, so the animation (`crankAngle`) was not checked in game.
 
 #### Forge 1.20.1 port
 
