@@ -3136,6 +3136,7 @@ lowest priority.
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
 | 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
+| 2 | Differentials, more depth: torque-sensing block, summing upgrades, vehicle drivelines (**approved 2026-12-11**, not built) | Medium to large | Yes: `DifferentialSplit`, `DifferentialSum`, so pitest |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
 | 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
@@ -3588,6 +3589,94 @@ line, with power falling with size. The largest request, and the one most likely
   not proposed.
 - **Recommended:** answer in the thread that Pocket Sized covers the size and blueprints cover the design; build nothing.
 
+#### Differentials, more depth (author, 2026-12-11; approved in part, not built)
+
+The author asked what more the two 2.8 differentials ([above](#differentials-two-engines-on-one-shaft-one-engine-on-two-loads-author-2026-12-03-proposed))
+could do. Approved: a torque-sensing tier, the four summing upgrades, and the vehicle ideas below (to be expanded and settled
+with the author before building). Every item is a new block or a new option whose default is today's behaviour, so no existing
+build changes ([COMPATIBILITY.md](COMPATIBILITY.md)). Every figure here is a first proposal.
+
+**Decided (author, 2026-12-11): no wear on the driveline.** Wear belongs to engine parts; a clutch pack that wears would be the
+first driveline part to, and the Dual-Mass Flywheel would have to follow. The old plan's "in wear mode the pack wears while it
+slips" (above) is dropped, and so is the "no clutch wear" gap in "Also saved". Heat or failure effects on a slipping clutch are
+not proposed either.
+
+##### A torque-sensing differential (Torsen)
+
+A third differential block, above the brass one in the ladder, whose bias is not a setting but follows the loads, as a Torsen
+gear set does. Today's `DifferentialSplit.split` takes a bias dial; this block computes the bias from the **load ratio** of the
+two sides instead.
+
+- **The law** (`engine/sim`, a new function beside `split`): let the ratio be the heavier side's load over the lighter's, and the
+  **bias ratio** (TBR) the most torque the grippy side may carry over the slipping one. While the ratio is within TBR the
+  sides turn together (bias 1, locked); past it the bias falls as TBR over ratio, so a side that loses its load is let go
+  smoothly, never in a step. Loads are stress per RPM, which does not depend on speed, so the bias cannot feed back on itself.
+- **The dial** is the TBR, a Create value box, 1.5 to 5 (first proposal, default 3). Redstone lock and comparator as the other block;
+  the comparator reads slip by the same law.
+- **Honest limit, shown in Ponder:** a wheel hanging in the air (counted as `AIRBORNE_TORQUE`) gives a ratio far past any TBR,
+  so the grippy side gets TBR times almost nothing. A Torsen helps a wheel that loses some grip, not one lifted off the ground;
+  that is the locker's job (the redstone lock, or the auto-lock build in the vehicle section).
+- **Build:** unit tests of the law (edges: ratio 1, ratio at TBR, a zero load, non-finite input), a GameTest in
+  `DifferentialGameTests` style (loads change, the split follows, no flicker through `FlickerBudget`), pitest, goggle lines,
+  a Ponder scene, recipe, model, hitbox, translations.
+
+##### The summing differential, four upgrades
+
+All four are on the existing block, default off or even, so a saved build behaves as before.
+
+1. **Torque bias dial** (value box, 30 to 70% to engine A, default 50). Speed stays the mean; the dial weights the **load**
+   each engine is handed back. At 50 it is today's half and half. The capacity law generalises cleanly: engine *i* carries
+   share *wᵢ* of the output, so the output can carry `min(capA / wA, capB / wB)`, which is `2 × min` at 50/50
+   (`DifferentialSum.outputCapacity` and `engineLoad` take the weight). A big engine takes 70%, a helper 30%.
+2. **Overrun clutch** (an option on the block, default off). Today a stopped engine gives half the other's speed and carries no
+   load, so a stalled or idling partner halves the output. With the clutch on, an engine whose speed falls below a set share of
+   the other's (first proposal 60%, released again at 75% so it does not chatter) is dropped: the output turns at the running
+   engine's speed, its capacity is that engine's alone, and the dropped one is neither driven nor loaded. The engine and its
+   starter are untouched. Changes go through `FlickerBudget`. Goggles say when it is out.
+3. **Load-sharing readout.** Goggles list each engine's speed, its share of the output torque, and whether it is carrying
+   the output or dropped. A Display Link source for each engine's share, so a dashboard can show who is working.
+4. **A test with two real engines.** The 2.8 tests use bare cranks with speeds set by hand. Owed in
+   `SummingDifferentialGameTests`: a spark engine and a diesel (unmatched speeds, one governor each), a big and a small one, one
+   engine starved of fuel mid-run (with and without the clutch), save and reload. The roadmap's open gap in "Also saved" closes
+   with it.
+
+`engine/sim` code changes in `DifferentialSum`, so pitest reruns and `compat/behaviour.txt` and `compat/trajectories.txt` must
+not move (the new arguments default to today's figures).
+
+##### Vehicle drivelines (Offroad, Aeronautics, Sable), expanded
+
+What Offroad can and cannot show the differential is settled above: a wheel's air state and brake are read, ice and surface grip
+are not, and a traction controller block stays dropped. These build on that without reading Offroad's private fields.
+
+1. **A centre differential: all-wheel drive with a torque split.** A real centre differential splits torque unevenly (a planetary
+   gives 40/60 or 30/70), and nothing in the mod does that yet. A **Torque Split** dial (30 to 70%, default 50) on the new block,
+   implemented as a weight on the loads in `DifferentialSplit` before the law runs (50 is today's equal torque). Front and rear
+   axle differentials hang off its two outputs. **To check before promising it:** whether `DifferentialLoads` (which follows a
+   drive back, a limited distance, to find each side's load) reads a side that ends in another differential, which it must for
+   this to work. If it does not, nesting is the build, and it needs a GameTest of front, centre and rear together.
+2. **A steering input.** Brake steering (a wheel braked by redstone) works but wastes the energy as heat in a brake. A steering
+   differential instead **forces the split**: redstone strength on a left face and on a right face shifts the shares to
+   `1 - s` and `1 + s`, with `s` the strength over 15 times a limit under 1. The shares always add to 2, so the mean speed is the
+   input's, as a differential's is, and the driven side's speed is set rather than found from loads. It sits on top of any tier's
+   law, then runs through `capped` and `settle`. The outputs are a new block (steering differential), because the existing one's
+   faces and its any-face lock must not change. Counter-rotating propellers and tank-style tracks steer by the same signal.
+3. **Props and yaw (Aeronautics, Sable).** A helicopter or twin-prop aircraft with a prop on each output turns by running one faster:
+   the steering input is the yaw control, a Linked Controller key through a redstone link. Two props on one differential also
+   share an engine's torque evenly with no matching, which is the point of the block. Counter-rotation is one gearbox on one side,
+   as Create already does; the `ceiling` rule stops a prop being driven past Create's speed limit.
+4. **An automatic locker, as a build and a Ponder page.** The comparator-back-into-the-lock loop already works on the 2.8 block.
+   A Ponder scene showing the three-block build (differential, comparator, repeater or subtractor to set the threshold) costs
+   a scene and nothing else, and answers the dropped traction controller without a new block.
+5. **Dashboards.** A Display Link source for the slip and each side's speed, so a vehicle can show wheel slip on a board.
+
+**Not proposed:** reading Offroad's surface grip or ice (a compat feature of its own, as above), a transfer case with gear ranges
+(the Transmission was removed on purpose), and any wear on a differential.
+
+**Open for the author:** the Torsen's name, recipe and its place in the ladder (a precision-mechanism block above the brass
+one is the guess); the TBR range and default; whether the steering differential and the Torsen are one block with a mode or two
+blocks; the overrun clutch's two thresholds; and which of the vehicle items (1 to 5) go in first. The whole list adds a Ponder
+page for each new block, goggle lines, hitboxes, recipes, trailer lines, and changelog entries from the real diff.
+
 ### Tier 3: lowest priority
 
 #### Starter with a pinion and ring gear (feyscu, "Starter Motor & Battery System", 2026-12-02)
@@ -3636,9 +3725,10 @@ lost. Each is the author's to place; none is given a tier.
   gasket chuffs in time with its cylinder; wear mode only, sound only. It could go with the subtitles.
 - **Heat leftovers beyond the toggle:** whether the Radiator's waste heat can warm a basin above it; the Display Link now gives
   degrees where 2.3 gave another number, so a 2.3 board reads differently (the toggle above does not fix that).
-- **Differentials, the unfinished half** (2.8): no sound and no clutch wear; the lock dial stands in for open and limited-slip tiers, so
+- **Differentials, the unfinished half** (2.8): no sound (clutch wear is decided against, 2026-12-11: no wear on the driveline); the
+  lock dial stands in for open and limited-slip tiers, so
   whether limited-slip becomes its own upgrade item, and the dial's range and default, are open; the summing block's tests use bare
-  cranks, so a run with two real engines is owed. The 2.8.0 changelog in [LISTING.md](LISTING.md) still calls them "in progress".
+  cranks, so a run with two real engines is owed. The deeper plan is under Tier 2, "Differentials, more depth". The 2.8.0 changelog in [LISTING.md](LISTING.md) still calls them "in progress".
 - **Reach** (2.5): WTHIT and The One Probe rows are not built (Jade and Forge Energy into batteries shipped); the Pocket Sized (tested at
   0.32.0, players run 0.40.3) and Aeronautics ([COMPAT.md](COMPAT.md) reads red on 1.2.1; the badge reads 1.3.2, players run 1.3.3)
   rows are stale and need a rerun; the Create: Petrochem world pass is open.
