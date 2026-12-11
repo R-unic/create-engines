@@ -71,6 +71,11 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 
 	public ScrollValueBehaviour throwAngle;
 
+	/** The split angle is set in steps of this many degrees: finer than the throw's, as a split pin is a small offset. */
+	public static final int SPLIT_ANGLE_STEP = 5;
+	/** How far the second pin of this throw is set round from the first; null on a block that is not a Crank Throw. */
+	public ScrollValueBehaviour splitAngle;
+
 	private float publishedSpeed;
 	private float publishedCapacity;
 	/** See {@link #publishBrake}; not saved, the engine says it again. */
@@ -105,11 +110,24 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		throwAngle.withFormatter(v -> v * THROW_ANGLE_STEP + "°");
 		throwAngle.withCallback(v -> EngineTopology.markDirty(level, worldPosition));
 		behaviours.add(throwAngle);
+		if (crank instanceof CrankThrowBlock) {
+			splitAngle = new SplitAngleBehaviour(CELang.translate("value.split_angle")
+				.component(), this, new SplitValueBox(14.5f));
+			splitAngle.between(0, 360 / SPLIT_ANGLE_STEP - 1);
+			splitAngle.withFormatter(v -> v * SPLIT_ANGLE_STEP + "°");
+			splitAngle.withCallback(v -> EngineTopology.markDirty(level, worldPosition));
+			behaviours.add(splitAngle);
+		}
 	}
 
 	/** Where the throw angle's value box sits on each side of the block. */
 	protected ValueBoxTransform throwAngleBox() {
 		return new SideValueBox(14.5f);
+	}
+
+	/** How far, degrees, the second pin is set round from the first: what a rod on a split pin adds to the throw angle. */
+	public double splitAngle() {
+		return splitAngle == null ? 0 : splitAngle.getValue() * SPLIT_ANGLE_STEP;
 	}
 
 	/** Angle of this throw's crank pin, in degrees. Zero for plain journals. */

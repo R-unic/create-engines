@@ -3135,7 +3135,7 @@ lowest priority.
 | 1 | Balanced crank throw block (**built 2026-12-11**; not seen in game) | Medium | Yes: `CrankType`, so pitest |
 | 1 | The rest of the addon API (API 1.5) | Large | Yes: opens the combustion code |
 | 1 | Forge 1.20.1 port | Largest, a track of its own | Moves the module, no behaviour |
-| 2 | Split crank pins | Small if the planner already does it, otherwise medium | Maybe |
+| 2 | Split crank pins (**built 2026-12-11**; not seen in game) | Medium | No |
 | 2 | Turbo damage runaway (wear mode, diesels) (**done 2026-12-09**) | Medium | Yes: `TurboWear`, `Wear` |
 | 2 | Benchtop designer | Answer first; build only if the author sees a gap | No |
 | 3 | Pinion and ring gear starter | Medium (models and a hitbox) | No |
@@ -3515,6 +3515,16 @@ branch as a record of what worked.
 ### Tier 2: a design written, waiting for the author
 
 #### Split crank pins (UnknownUser, "split crankshaft-pins", 2026-12-06)
+
+**Built 2026-12-11, the author's go-ahead, not as designed below** (the author asked for "some kind of modification or attachment to
+any existing throw that lets you modify 2 angles instead of 1"). A **Split Pin** item goes on a cylinder that has a rod (a block state
+`split_pin`, in the parts slots after the rod); the throw gets a second value box, the **Split Pin Angle** in 5 degree steps, shown while
+a rod on it has a pin; that rod's top dead centre is the throw's own less the split angle. `FiringPlanner` chooses the split angles of
+throws that have such a rod, in the smooth style; nothing else changed in the plan, and a plan with none draws the same random numbers
+as before. Nothing in `sim/` moved. Surveyed in `SplitPinPlannerTest`: V-twins at 45, 60, 75 and 90, a V4 and a V6 at 60 and 90 all
+reach even firing on split pins, and the V-twins do not without. Open: the Ponder page and the goggle line for the angle, the model of
+the stub and the item's texture (the author judges both), and whether a throw with three or four rods wants more than one split angle.
+The design as first written follows.
 
 A V-twin to a V4, and close to a V6, fires unevenly on a plain crank; a split pin offsets the two rods that share a pin by some
 angle so the engine fires evenly. The request is the Ford Essex and Taunus V4s.

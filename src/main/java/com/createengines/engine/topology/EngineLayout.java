@@ -94,9 +94,21 @@ public record EngineLayout(BlockPos primary, Axis axis, List<Segment> segments, 
 
 	/**
 	 * @param throwAngle this block's own throw angle, as set on it
+	 * @param splitAngle how far this throw's second pin is set round from its first, as set on it: a rod on a split pin adds it
+	 *                   to the throw angle
 	 * @param sense      +1 if this block turns the way the engine's first crank line does, -1 if gearing turns it the other way
 	 */
-	public record Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type) {
+	public record Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type, double splitAngle) {
+
+		public Segment(BlockPos pos, boolean isThrow, double throwAngle, int sense, CrankType type) {
+			this(pos, isThrow, throwAngle, sense, type, 0);
+		}
+
+		/** The angle of the pin a cylinder's rod rides: the throw's own, and for a rod on a split pin set round by the split angle. */
+		public double pinAngle(net.minecraft.world.level.block.state.BlockState cylinder) {
+			return throwAngle + (cylinder.getValue(com.createengines.content.cylinder.CylinderBlock.SPLIT_PIN)
+				&& cylinder.getValue(com.createengines.content.cylinder.CylinderBlock.HAS_ROD) ? splitAngle : 0);
+		}
 	}
 
 	/**

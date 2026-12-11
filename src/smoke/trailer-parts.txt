@@ -123,6 +123,7 @@ low_compression_piston: new_pistons
 high_compression_rotor: new_rotors
 low_compression_rotor: new_rotors
 piston_ring: new_rings
+split_pin: later - a V-twin or V4 on split pins that fires evenly, in the 2.9 trailer, which is composed afresh
 air_filter: skip - only in packs with Pollution of the Realms, which the trailer is not shot with
 lightweight_rotor: new_rotors
 precision_rotor: new_rotors

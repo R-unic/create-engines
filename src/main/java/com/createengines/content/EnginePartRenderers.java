@@ -210,6 +210,8 @@ public final class EnginePartRenderers {
 			}
 			if (pose.showRod())
 				draw(CEPartialModels.rod(be.rodKind()), be.getBlockState(), pose.rod(), ms, buffer, light);
+			if (pose.showPin())
+				draw(CEPartialModels.SPLIT_PIN, be.getBlockState(), pose.pin(), ms, buffer, light);
 			EnginePoses.PushrodPose pushrods = EnginePoses.pushrods(be, renderTime);
 			if (pushrods != null) {
 				draw(CEPartialModels.PUSHROD, be.getBlockState(), pushrods.intakeRod(), ms, buffer, light);

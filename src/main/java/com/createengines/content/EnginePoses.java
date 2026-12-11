@@ -42,7 +42,9 @@ public final class EnginePoses {
 	/** How far a rotor's centre is from the shaft, in blocks. Match the eccentric model's journal. */
 	private static final float ROTOR_ECCENTRICITY = 1.5f / 16;
 
-	public record CylinderPose(Matrix4f piston, Matrix4f rod, boolean showPiston, boolean showRod) {
+	/** {@code pin} is the stub of a split pin, drawn where the rod's big end is while {@code showPin}. */
+	public record CylinderPose(Matrix4f piston, Matrix4f rod, boolean showPiston, boolean showRod, Matrix4f pin,
+							   boolean showPin) {
 	}
 
 	public record ValvePose(Matrix4f intake, Matrix4f exhaust) {
@@ -207,11 +209,13 @@ public final class EnginePoses {
 		// Only the connecting rod ties the piston to the crank: without one it sits where it was dropped
 		boolean connected = crank != null && state.getValue(CylinderBlock.HAS_ROD);
 
+		// A rod on a split pin is turned from the throw's own pin by the throw's split angle
+		boolean split = connected && state.getValue(CylinderBlock.SPLIT_PIN);
 		Vector3f pin;
 		if (connected) {
 			Axis axis = crank.getBlockState()
 				.getValue(BlockStateProperties.AXIS);
-			pin = CrankGeometry.featureDirection(axis, crankAngle(crank, renderTime))
+			pin = CrankGeometry.featureDirection(axis, crankAngle(crank, renderTime) + (split ? (float) crank.splitAngle() : 0))
 				.mul(CrankGeometry.THROW_RADIUS);
 		} else
 			pin = new Vector3f(bore).mul(CrankGeometry.THROW_RADIUS);
@@ -271,7 +275,13 @@ public final class EnginePoses {
 					.mul(rod);
 			}
 		}
-		return new CylinderPose(piston, rod, state.getValue(CylinderBlock.HAS_PISTON), connected);
+		Matrix4f stub = new Matrix4f();
+		if (split)
+			stub.translate(pinPos)
+				.rotate(CrankGeometry.modelToAxis(crank.getBlockState()
+					.getValue(BlockStateProperties.AXIS)))
+				.translate(-0.5f, -0.5f, -0.5f);
+		return new CylinderPose(piston, rod, state.getValue(CylinderBlock.HAS_PISTON), connected, stub, split);
 	}
 
 	/**

@@ -107,10 +107,13 @@ public final class EngineDials {
 		Map<String, List<Dial>> t = new HashMap<>();
 		int throwMax = 360 / CrankshaftBlockEntity.THROW_ANGLE_STEP - 1;
 		Dial throwAngle = new Dial("throw_angle", 0, throwMax, e -> ((CrankshaftBlockEntity) e).throwAngle);
-		add(t, CEBlocks.CRANK_THROW, throwAngle);
-		add(t, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW, throwAngle);
-		add(t, com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW, throwAngle);
-		add(t, com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW, throwAngle);
+		// A throw's second pin, for the rods that ride a split pin: a throw that has none keeps it at zero
+		Dial splitAngle = new Dial("split_angle", 0, 360 / CrankshaftBlockEntity.SPLIT_ANGLE_STEP - 1,
+			e -> ((CrankshaftBlockEntity) e).splitAngle);
+		add(t, CEBlocks.CRANK_THROW, throwAngle, splitAngle);
+		add(t, com.createengines.registry.CECrankBlocks.LIGHT_CRANK_THROW, throwAngle, splitAngle);
+		add(t, com.createengines.registry.CECrankBlocks.HEAVY_CRANK_THROW, throwAngle, splitAngle);
+		add(t, com.createengines.registry.CECrankBlocks.BALANCED_CRANK_THROW, throwAngle, splitAngle);
 		add(t, CEBlocks.ROTOR_HOUSING, throwAngle, metering(e -> ((RotorHousingBlockEntity) e).metering));
 		add(t, CEBlocks.CAM_LOBE, new Dial("lobe_angle", 0, (int) (360 / CamshaftBlockEntity.LOBE_ANGLE_STEP) - 1,
 			e -> ((CamshaftBlockEntity) e).lobeAngle));

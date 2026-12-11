@@ -55,6 +55,10 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
   - **Balanced Crank Throw** (a Crank Throw with a zinc ingot deployed on it): counterweights cancel 30 percent of its
     cylinders' ripple without a flywheel's mass. Best for one or two cylinders with no flywheel, even on a slow network; a
     little more friction and a little more inertia
+- **Split Pin** (two iron nuggets and an iron ingot make two): right-click a cylinder that has a connecting rod and its rod
+  rides a second pin on the throw, set round from the throw's own by the throw's Split Pin Angle (5 degree steps, a second
+  value box that shows once a rod has one). A V-twin, V4 or V6 whose banks are not at the angle its cylinder count wants can
+  then fire evenly; the Timing Tool sets the angle too
 - **Rotor choices**: high and low compression, lightweight and precision rotors
 - Cam lobes that sit beside the cylinder block, so a V can run one camshaft in its valley and keep every head face
   free for pipes
@@ -146,7 +150,7 @@ Minecraft 1.21.1 · NeoForge 21.1.219 or newer · Create 6.0.10 (build 257 or ne
 **Make it powerful**
 - Turbochargers (stacked, twin, variable-geometry, with anti-lag), superchargers (plain and variable-drive) and intercoolers, with the sound to
   match: a turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts, anti-lag
-  crackle, and a supercharger whine that rises with its shaft
+  crackle, and a supercharger whine that climbs with its shaft and surges with boost
 - Precision cylinders, heads, pistons and injectors, whose effects are data files a pack can retune
 - **Hi-flow Intake and Exhaust Manifolds**: wider pipes that drop in where the standard ones were. A run that is wide all
   through breathes more the faster it turns (about a quarter more torque on a V8 at full speed with both sides wide) and

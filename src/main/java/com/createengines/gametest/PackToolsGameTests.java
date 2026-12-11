@@ -278,6 +278,8 @@ public class PackToolsGameTests {
 				// A part that sits on another (an assist on an injector, a coil on a plug) is offered to a head that has what it sits on
 				if (part.part().is(com.createengines.registry.CEItems.PISTON_RING.get()))
 					state = state.setValue(com.createengines.content.cylinder.CylinderBlock.HAS_PISTON, true);
+				if (part.part().is(com.createengines.registry.CEItems.SPLIT_PIN.get()))
+					state = state.setValue(com.createengines.content.cylinder.CylinderBlock.HAS_ROD, true);
 				if (part.part().is(com.createengines.registry.CEItems.INJECTOR_ASSIST.get()))
 					state = state.setValue(com.createengines.content.head.CylinderHeadBlock.HAS_INJECTOR, true);
 				if (part.part().is(com.createengines.registry.CEItems.IGNITION_COIL.get()))
@@ -310,7 +312,8 @@ public class PackToolsGameTests {
 			com.createengines.registry.CEItems.INJECTOR_ASSIST, com.createengines.registry.CEItems.IGNITION_COIL,
 			com.createengines.registry.CEItems.ROTOR, com.createengines.registry.CEItems.OIL_FILTER,
 			com.createengines.registry.CEItems.HIGH_COMPRESSION_PISTON, com.createengines.registry.CEItems.LOW_COMPRESSION_PISTON,
-			com.createengines.registry.CEItems.PISTON_RING, com.createengines.registry.CEItems.HIGH_COMPRESSION_ROTOR,
+			com.createengines.registry.CEItems.PISTON_RING, com.createengines.registry.CEItems.SPLIT_PIN,
+			com.createengines.registry.CEItems.HIGH_COMPRESSION_ROTOR,
 			com.createengines.registry.CEItems.LOW_COMPRESSION_ROTOR, com.createengines.registry.CEItems.LIGHTWEIGHT_ROTOR,
 			com.createengines.registry.CEItems.PRECISION_ROTOR))
 			if (com.createengines.client.compat.ViewerEntries.parts()

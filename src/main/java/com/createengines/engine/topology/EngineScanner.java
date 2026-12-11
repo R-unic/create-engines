@@ -129,7 +129,7 @@ public final class EngineScanner {
 		/** Re-expresses this line's direction of rotation as relative to a line that turns {@code base}. */
 		void relativeTo(int base) {
 			sense *= base;
-			segments.replaceAll(s -> new Segment(s.pos(), s.isThrow(), s.throwAngle(), sense, s.type()));
+			segments.replaceAll(s -> new Segment(s.pos(), s.isThrow(), s.throwAngle(), sense, s.type(), s.splitAngle()));
 		}
 	}
 
@@ -156,10 +156,9 @@ public final class EngineScanner {
 			if (!isCrank(state, axis))
 				break;
 			boolean isThrow = ((CrankshaftBlock) state.getBlock()).isThrow();
-			double throwAngle =
-				isThrow && level.getBlockEntity(cursor) instanceof CrankshaftBlockEntity be ? be.throwAngle() : 0;
-			line.segments.add(new Segment(cursor.immutable(), isThrow, throwAngle, sense,
-				((CrankshaftBlock) state.getBlock()).crankType()));
+			CrankshaftBlockEntity set = isThrow && level.getBlockEntity(cursor) instanceof CrankshaftBlockEntity be ? be : null;
+			line.segments.add(new Segment(cursor.immutable(), isThrow, set == null ? 0 : set.throwAngle(), sense,
+				((CrankshaftBlock) state.getBlock()).crankType(), set == null ? 0 : set.splitAngle()));
 			members.add(cursor.immutable());
 			cursor = cursor.relative(forward);
 		}
@@ -582,7 +581,7 @@ public final class EngineScanner {
 		draft.bore = bore;
 		draft.sense = segment.sense();
 		// In the engine's own frame: a line geared to turn the other way reaches top dead centre at the mirror angle
-		draft.tdcAngle = segment.sense() * CylinderSeat.topDeadCentre(axis, segment.throwAngle(), segment.pos(), pos, state);
+		draft.tdcAngle = segment.sense() * CylinderSeat.topDeadCentre(axis, segment.pinAngle(state), segment.pos(), pos, state);
 		if (!segment.isThrow())
 			draft.faults |= CylinderFault.NOT_ON_THROW.bit();
 		if (!state.getValue(CylinderBlock.HAS_PISTON))

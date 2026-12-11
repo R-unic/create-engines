@@ -146,7 +146,7 @@ and valves yourself, pipe in air and fuel, and the engine you built fires in ord
 
 - Exhaust colour that reads the mixture, flame from a hot pipe, a cough on starting, and ticking as it cools
 - A turbo whistle that climbs with the wheel, a blow-off flutter when redstone dumps the boost or the throttle lifts,
-  anti-lag crackle, and a supercharger whine that rises with its shaft
+  anti-lag crackle, and a supercharger whine that climbs with its shaft and surges with boost
 - A squeal when an engine runs dry. Nothing runs underwater
 - **Slow engines bang:** where each firing is heard by itself, as on a single, it hits harder, with a growl and a steady thud
 - **Straight pipes bark:** an open exhaust is louder and raspier, a piped one most of all, and it never settles quieter
@@ -294,6 +294,15 @@ that changes how an existing engine behaves says so in its changelog. More on
   beats the Crank Throw and the Lightweight one there; only its tooltip, Ponder line and listing stop naming that job.
   The engine's goggle ripple and its rated roughness both read the cut. Blueprints keep it, and it has a model whose outline and
   collision are the Crank Throw's.
+- New, **Split Pin** (an iron ingot with an iron nugget above it makes two): right-click a cylinder that has a connecting rod
+  and that rod rides a second pin on its throw, set round from the throw's own pin by the throw's **Split Pin Angle**, a second
+  value box in 5 degree steps (the throw angle's are 15) that shows only while a rod on the throw has a pin. It is for a V
+  whose banks are not the angle its cylinder count wants: a V-twin at any of 45, 60, 75 or 90 degrees, and a V4 or V6 at 60 or
+  90, can all fire evenly (`SplitPinPlannerTest`; on one pin none of the V-twins can). The Timing Tool's smooth style picks the
+  split angles together with the throws, cams and revolutions; the other styles leave them as built. Sneak with an empty hand
+  to take a pin off, after the rod's own order (pin, rod, piston). Blueprints keep the pin and the angle, and a mirror
+  reverses the angle. Nothing in the simulation changed: the pin only moves one rod's top dead centre, and `compat/` is
+  untouched. An engine with no split pin plans and fires as before. The rod is drawn on the second pin with a brass stub.
 - Fix, **an engine in a sealed compartment of Create: Deep Seas runs under water**: the engine read the sea outside the hull
   and stalled as submerged. It now asks the mod which compartments it holds dry, as it already did for dry spaces registered
   with Sable (Create: Atmospherics). A compartment the mod floods still stops the engine, and an intake or exhaust that opens

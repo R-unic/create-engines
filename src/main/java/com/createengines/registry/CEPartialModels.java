@@ -37,6 +37,8 @@ public final class CEPartialModels {
 	public static final PartialModel LOW_COMPRESSION_ROTOR = block("rotor_housing/low_compression_rotor");
 	public static final PartialModel LIGHTWEIGHT_ROTOR = block("rotor_housing/lightweight_rotor");
 	public static final PartialModel PRECISION_ROTOR = block("rotor_housing/precision_rotor");
+	/** The stub of a split pin, through the crank pin of a rod that rides one. */
+	public static final PartialModel SPLIT_PIN = block("cylinder/split_pin");
 	public static final PartialModel CONNECTING_ROD = block("cylinder/rod");
 	public static final PartialModel LIGHT_CONNECTING_ROD = block("cylinder/light_rod");
 	public static final PartialModel HEAVY_CONNECTING_ROD = block("cylinder/heavy_rod");

@@ -38,6 +38,7 @@ public final class CELang {
 		REGISTRATE.addRawLang("itemGroup.create_engines.main", "Create: Engine Engineer");
 
 		raw("value.throw_angle", "Throw Angle");
+		raw("value.split_angle", "Split Pin Angle");
 		raw("value.lobe_angle", "Lobe Angle");
 		raw("value.fuel_metering", "Fuel Metering");
 		raw("value.throttle_idle", "Idle Stop");
@@ -429,6 +430,7 @@ public final class CELang {
 		raw("goggles.head.coil.hint", "Each spark that has fuel to light spends more battery charge on a hotter spark, which burns the charge faster, lights a leaner mixture and burns through soot. It draws only from batteries that are not a reserve; with none to spare the plug sparks as it would without it");
 		raw("goggles.head.no_coil", "Right-click with an Ignition Coil to spend battery charge on a hotter spark");
 		raw("part.needs_plug", "Fit a spark plug first: the coil sits on it");
+		raw("part.needs_rod", "Fit a connecting rod first: the split pin goes on it");
 		raw("part.needs_piston", "Fit a piston first: the ring goes on it");
 		raw("goggles.intake_air", "Polluted intake air: %1$s%% less air");
 		raw("goggles.intake_air.hint", "An Air Filter in every intake line takes most of it back, or move the intakes to cleaner air");
@@ -454,6 +456,7 @@ public final class CELang {
 			"Counterweights cancel 30%% of its cylinders' ripple without a flywheel's mass: best on a rough one or two cylinder engine that must also rev. A little more friction");
 		raw("tooltip.part.precision_rotor", "Lighter, with less drag. Feeds a turbo or heat exchanger more");
 		raw("tooltip.part.piston_ring", "Goes on a fitted piston, up to %1$s. Each adds a little power, and none wears");
+		raw("tooltip.part.split_pin", "Goes on a fitted rod: that rod rides the throw's second pin, set apart from the first by the throw's split angle, so a V fires evenly");
 
 		raw("goggles.radiator", "Radiator");
 		raw("goggles.radiator.no_engine", "Not touching an engine's crankshaft, cylinder or cylinder head, or the engine has not run lately");

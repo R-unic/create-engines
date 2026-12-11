@@ -63,6 +63,11 @@ public final class CEItems {
 		.model((c, p) -> p.generated(c, p.modLoc("item/piston_ring")))
 		.register();
 
+	/** Goes on a fitted rod: that rod rides the throw's second pin, set apart from the first by the throw's split angle. */
+	public static final ItemEntry<Item> SPLIT_PIN = REGISTRATE.item("split_pin", Item::new)
+		.model((c, p) -> p.generated(c, p.modLoc("item/split_pin")))
+		.register();
+
 	/** A common-rail injector that atomises the fuel finely: a precision part for a head. */
 	public static final ItemEntry<Item> PRECISION_INJECTOR = REGISTRATE.item("precision_injector", Item::new)
 		.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/cylinder_head/precision_injector_item")))

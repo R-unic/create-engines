@@ -33,6 +33,12 @@ def rod_elements(big_y, small_y, beam_from, beam_to):
     ]
 
 
+def split_pin():
+    """The stub of a split pin: a brass bar through the crank pin along the crank's axis, drawn where a rod's big end is."""
+    textures = {"pin": BRASS, "particle": BRASS}
+    write("cylinder/split_pin", textures, [box((6.75, 4, 6.75), (9.25, 12, 9.25), "pin")])
+
+
 def rod():
     textures = {"rod": IRON, "particle": IRON}
     write("cylinder/rod", textures, rod_elements(-1.5, 12.75, 1, 13))
@@ -46,6 +52,7 @@ def rod():
           [box((6.5, 1, 6.75), (9.5, 13, 9.25), "rod"),
            box((6, -1.75, 5.5), (10, 1.75, 10.5), "rod"),
            box((6.25, 12.5, 6), (9.75, 15.5, 10), "rod")])
+    split_pin()
     write("cylinder/light_rod_item", {"rod": BRASS, "particle": BRASS},
           [box((7.25, 1, 7.25), (8.75, 15, 8.75), "rod"),
            box((6.75, 0, 6.5), (9.25, 2.5, 9.5), "rod"),
