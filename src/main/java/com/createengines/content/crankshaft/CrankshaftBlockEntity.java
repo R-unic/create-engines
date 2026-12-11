@@ -19,6 +19,7 @@ import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.FiringPattern;
+import com.createengines.engine.sim.RoughCause;
 import com.createengines.engine.sim.StatusLine;
 import com.createengines.engine.GhostRotation;
 import com.createengines.engine.sim.Thermal;
@@ -569,9 +570,14 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 			GoggleLines.add(CELang.translate("goggles.ripple", ripple)
 				.style(ripple > 15 ? ChatFormatting.GOLD : ChatFormatting.GRAY), tooltip, 1);
 			int lost = Math.round(engine.roughness() * 100);
-			if (lost >= 2)
+			if (lost >= 2) {
 				GoggleLines.add(CELang.translate("goggles.roughness", lost)
 					.style(ChatFormatting.GOLD), tooltip, 1);
+				if (isPlayerSneaking)
+					GoggleLines.add(CELang.translate("goggles.roughness."
+							+ RoughCause.of(engine.cylinders(), engine.firing(), intervals).name().toLowerCase(java.util.Locale.ROOT))
+						.style(ChatFormatting.DARK_GRAY), tooltip, 2);
+			}
 		}
 		int flexed = Math.round(engine.flex() * 100);
 		if (flexed >= 1) {

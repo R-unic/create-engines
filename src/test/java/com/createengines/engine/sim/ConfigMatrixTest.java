@@ -56,6 +56,7 @@ class ConfigMatrixTest {
 		new Switch("crankingDraw", v -> Tuning.crankingDraw = v),
 		new Switch("pilotInjection", v -> Tuning.pilotInjection = v),
 		new Switch("rotaryEngines", v -> Tuning.rotaryEngines = v),
+		new Switch("smoothRoughness", v -> Tuning.smoothRoughness = v),
 		new Switch("heatRecoveryEnabled", v -> Tuning.heatRecoveryEnabled = v),
 		new Switch("altitudeThinning", v -> Tuning.altitudeThinning = v),
 		new Switch("sableAirPressure", v -> Tuning.sableAirPressure = v),

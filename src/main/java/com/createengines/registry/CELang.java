@@ -260,6 +260,10 @@ public final class CELang {
 		raw("goggles.ripple", "Speed ripple: %1$s%%");
 		raw("goggles.ripple.rough", "Running rough");
 		raw("goggles.roughness", "Rough running costs %1$s%% of its rating");
+		raw("goggles.roughness.misfiring", "Some cylinders are not firing, so the rest fire in bunches. Find the weak ones");
+		raw("goggles.roughness.uneven", "Firings are unevenly spaced. Even out the cam or throw angles, or use a firing order that spreads them");
+		raw("goggles.roughness.few_cylinders", "Few cylinders: each pulse is a big share of the cycle. Add cylinders or a flywheel");
+		raw("goggles.roughness.light", "Evenly spaced but too light to ride the gaps out. Add a flywheel on the crank's shaft line");
 		raw("goggles.coupled", "%1$s crankshafts geared together");
 		raw("goggles.firing", "Firing cylinders: %1$s of %2$s");
 		raw("goggles.firing_intervals", "Firing intervals: %1$s");

@@ -64,6 +64,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.BooleanValue CRANKING_DRAW;
 	public static final ModConfigSpec.BooleanValue PILOT_INJECTION;
 	public static final ModConfigSpec.BooleanValue ROTARY_ENGINES;
+	public static final ModConfigSpec.BooleanValue SMOOTH_ROUGHNESS;
 	public static final ModConfigSpec.BooleanValue HEAT_RECOVERY_ENABLED;
 
 	public static final ModConfigSpec.BooleanValue ALTITUDE_THINNING;
@@ -127,6 +128,10 @@ public final class CEConfig {
 		value("power.roughnessPenalty", builder.comment(
 				"The rating an engine loses for uneven running. 0 rates rough engines as smooth ones.")
 			.defineInRange("roughnessPenalty", 1.0, 0.0, 2.0));
+		SMOOTH_ROUGHNESS = value("power.smoothRoughness", builder.comment(
+				"Rate rough running by a smooth curve: a little speed ripple costs almost nothing and the loss eases toward 40%.",
+				"Off, the older curve: free up to 4% ripple, then a straight line to a 40% cap.")
+			.define("smoothRoughness", true));
 		RPM_SCALE = value("power.rpmScale", builder.comment(
 				"Turns every engine's shaft this many times as fast, with its stress capacity per RPM divided to match: an",
 				"engine giving 10k SU at 256 RPM gives the same 10k SU at 512 RPM at 2. It climbs through the speeds that much",
@@ -573,6 +578,7 @@ public final class CEConfig {
 		Tuning.crankingDraw = CRANKING_DRAW.get();
 		Tuning.pilotInjection = PILOT_INJECTION.get();
 		Tuning.rotaryEngines = ROTARY_ENGINES.get();
+		Tuning.smoothRoughness = SMOOTH_ROUGHNESS.get();
 		Tuning.heatRecoveryEnabled = HEAT_RECOVERY_ENABLED.get();
 		Tuning.altitudeThinning = ALTITUDE_THINNING.get();
 		Tuning.sableAirPressure = SABLE_AIR_PRESSURE.get();

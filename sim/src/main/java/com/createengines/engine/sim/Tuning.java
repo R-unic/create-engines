@@ -43,6 +43,8 @@ public final class Tuning {
 	/** Whether a pilot injection can light fuels compression alone can't. */
 	public static volatile boolean pilotInjection = true;
 	public static volatile boolean rotaryEngines = true;
+	/** {@code power.smoothRoughness}: rate roughness by the smooth knee. Off, by the 2.8 curve (free to 4% ripple, then linear). */
+	public static volatile boolean smoothRoughness = true;
 	public static volatile boolean heatRecoveryEnabled = true;
 	/** Whether the air thins with height, see {@link Altitude}. */
 	public static volatile boolean altitudeThinning = true;
@@ -96,6 +98,7 @@ public final class Tuning {
 		crankingDraw = true;
 		pilotInjection = true;
 		rotaryEngines = true;
+		smoothRoughness = true;
 		heatRecoveryEnabled = true;
 		altitudeThinning = true;
 		sableAirPressure = true;

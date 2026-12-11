@@ -20,7 +20,23 @@ public final class Roughness {
 
 	/** The share of an engine's rating lost to a speed ripple of {@code ripple}, 0 to {@link #MAX_LOSS}. */
 	public static double loss(double ripple) {
-		return SimMath.clamp((ripple - FREE_RIPPLE) * LOSS_PER_RIPPLE, 0, MAX_LOSS) * Balance.roughnessPenalty;
+		double share = Tuning.smoothRoughness
+			? knee(ripple)
+			: SimMath.clamp((ripple - FREE_RIPPLE) * LOSS_PER_RIPPLE, 0, MAX_LOSS);
+		return share * Balance.roughnessPenalty;
+	}
+
+	/** Ripple at which the smooth curve has reached half of {@link #MAX_LOSS}. */
+	public static final double KNEE_RIPPLE = 0.25;
+
+	/**
+	 * The smooth curve: no free zone and no corner. Loss grows with the square of the ripple at first (a little ripple
+	 * costs almost nothing), bends over around {@link #KNEE_RIPPLE} and approaches {@link #MAX_LOSS} without a cap to hit.
+	 */
+	public static double knee(double ripple) {
+		double x = Math.max(0, ripple);
+		double xx = x * x;
+		return MAX_LOSS * xx / (xx + KNEE_RIPPLE * KNEE_RIPPLE);
 	}
 
 	/** The share of the rating that is left after roughness. */

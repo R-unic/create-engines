@@ -178,8 +178,12 @@ mix, not a better piston engine.
 - **Roughness costs rating.** `EngineSimulation.trackSwing` measures, in the dynamometer's driven runs, how far the crank's
   energy swings over a cycle, and `predictedRipple` turns that into a speed ripple for the engine's real inertia. The
   rated torque is the best of `torque * Roughness.smoothness(ripple)` over the speeds at or below the current one
-  (`Dynamometer.ratedTorque`): free below 4% ripple, then one-for-one to a cap of 40%. Mass, more cylinders and even
-  firing all lower the ripple, and a faster engine surges less. Goggles on a crankshaft show the cost.
+  (`Dynamometer.ratedTorque`). The loss is a smooth knee (`Roughness.knee`, from 2.9): no free zone and no
+  corner, growing with the square of the ripple at first (1% at 4%), half the 40% cap at 25% ripple and approaching it without
+  reaching it; near the old line at 10 to 30%. `power.smoothRoughness` turned off brings back the 2.8 curve (free below 4% ripple, then
+  one-for-one to the cap). Mass, more cylinders and even firing all lower the ripple, and a faster engine surges less. Goggles
+  on a crankshaft show the cost, and sneaking adds the likely cause (`RoughCause`: cylinders not firing, uneven firing gaps,
+  few cylinders, or an even engine too light) with what to change.
 - **Flywheels.** The Create Flywheel (inertia 2.5, `flywheelInertia`) and the Cast Flywheel (iron, inertia 1.6,
   `castFlywheelInertia`) both count when on the crank's shaft line, or (from 2.8) anywhere on the engine's driveline: plain Create
   shafts and cogwheels, bare or encased, turning with the crank exactly one to one either way (`EngineDriveline`). A
