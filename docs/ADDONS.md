@@ -296,6 +296,19 @@ A listener that throws is logged and ignored; it never stops an engine's tick. M
 new ones may be added (ignore a name you do not know), and one may be posted again for the same milestone after a rebuild or a
 reload.
 
+## Animation
+
+On the client (API 1.5), a renderer or visual of your own turns its pistons and linkages by the same number the mod's parts use:
+
+```java
+float angle = EngineApi.crankAngle(level, crankPos, renderTime);   // degrees, 0 up to 360; NaN if no crankshaft block is there
+int turning = EngineApi.crankDirection(level, crankPos);          // 1, -1, or 0 standing still
+```
+
+`crankPos` is a crankshaft block of the engine (a source's own position when it is attached to the crank). `renderTime` is the
+game time plus the partial tick, as in a block entity renderer. The angle includes the block's throw angle, so two cranks set
+apart show their phase lead. Nothing is allocated per call. Check `ApiVersion.isAtLeast(1, 5)` first if your addon also runs on 1.4.
+
 ## An engine type of your own
 
 [examples/opposed-piston-addon](../examples/opposed-piston-addon) is a separate mod built on everything above: an opposed-piston
