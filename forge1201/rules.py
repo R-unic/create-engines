@@ -308,6 +308,10 @@ FILE_RULES = [
     ('com/createengines/content/refinery/BasinHints.java', r'in\.get\(0\)\s*\.ingredient\(\)\s*\.test', 'in.get(0)\n\t\t\t\t\t.test'),
     ('com/createengines/content/refinery/BasinHints.java', r'in\.get\(0\)\s*\.amount\(\)', 'in.get(0)\n\t\t\t\t.getRequiredAmount()'),
 
+    # 1.20.1 asks the block entity for a fluid handler; there are no block capabilities
+    ('com/createengines/engine/BlockFuelSupply.java',
+     r'level\.getCapability\(Capabilities\.FluidHandler\.BLOCK, pos, null\)',
+     'level.getBlockEntity(pos) == null ? null : level.getBlockEntity(pos)\n\t\t\t.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER)\n\t\t\t.resolve()\n\t\t\t.orElse(null)'),
     # the deployer's recipe, which 1.20.1 takes without a holder
     ('com/createengines/content/WearRepairRecipes.java', r'RecipeHolder<DeployerApplicationRecipe> repair\(', 'DeployerApplicationRecipe repair('),
     ('com/createengines/content/WearRepairRecipes.java', r'return new RecipeHolder<>\(id, recipe\);', 'return recipe;'),

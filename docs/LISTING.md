@@ -282,8 +282,16 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
-- New, for addons (API 1.5, first part): `EngineApi.crankAngle` and `crankDirection` give an addon's renderer the angle the mod
-  draws a crankshaft block at, and its direction, so an addon engine's pistons move in step with the mod's own parts.
+- New, for addons (**API 1.5**, additive: a 1.4 addon loads and runs unchanged):
+  - `EngineApi.crankAngle` and `crankDirection` give an addon's renderer the angle the mod draws a crankshaft block at, and its
+    direction, so an addon engine's pistons move in step with the mod's own parts.
+  - `EngineSourceProvider.fuelAt` and `TorqueSource.setFuelFeed`: an addon's source draws from the engine's fuel gallery or the
+    fluid tank of a block it names, and learns which fuel it is and how much it really got.
+  - `engine.sim.Chamber`: a source supplies only the shape of its chamber over a cycle of its own length (a two-stroke's 360
+    degrees, two pistons in one bore) and gets the mod's gas, injection, ignition and burn, its fuels, boost and cold starts.
+- Changed, example addon `opposed-piston-addon`: now built on all three (needs API 1.5): its source is only the shape of the
+  bore, it burns from its tank through the fuel feed, and it burns any fuel in the data map that compression can light. Its
+  numbers moved with it, because the mod's own burn replaced its hand-made one.
 
 ## Changelog for 2.8.2
 

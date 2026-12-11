@@ -39,6 +39,8 @@ class ApiSurfaceTest {
 		out.add(SIM_ROOT.resolve("engine/sim/Breather.java"));
 		out.add(SIM_ROOT.resolve("engine/sim/AbstractTorqueSource.java"));
 		out.add(SIM_ROOT.resolve("engine/sim/StatusLine.java"));
+		out.add(SIM_ROOT.resolve("engine/sim/FuelFeed.java"));
+		out.add(SIM_ROOT.resolve("engine/sim/Chamber.java"));
 		return out;
 	}
 

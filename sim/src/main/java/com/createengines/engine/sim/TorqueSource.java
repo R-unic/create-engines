@@ -107,4 +107,12 @@ public interface TorqueSource {
 	default List<StatusLine> status() {
 		return List.of();
 	}
+
+	/**
+	 * Gives the source the fuel its provider asked for with {@code EngineSourceProvider.fuelAt}: the engine calls this once when
+	 * it is built, with {@link FuelFeed#NONE} if the provider named no fuel block (or the block has no tank). The source draws
+	 * from it as it burns and reports the amount in {@link #fuelUsedLastStep()}. The default ignores it. <b>Added in API 1.5.</b>
+	 */
+	default void setFuelFeed(FuelFeed feed) {
+	}
 }

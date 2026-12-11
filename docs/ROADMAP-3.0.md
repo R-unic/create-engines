@@ -3300,6 +3300,17 @@ example supplies its own gas, timing, burning and fuel tank. 2.9 gives it the th
   is added, and whether a jar built against 1.4 is kept as a loading test, is open. `docs/API.md`, `docs/ADDONS.md` and the
   changelog are updated with the version.
 - **Compatibility:** a 1.4 addon must load and run unchanged; that is the test of "additive".
+- **Built 2026-12-11 (API 1.5.0), GameTests not yet run in full:** the four items are in. (1) `EngineApi.crankAngle` and
+  `crankDirection`, the same number `EnginePoses.crankAngle` draws the mod's own crank at. (2) `EngineSourceProvider.fuelAt` and
+  `TorqueSource.setFuelFeed(FuelFeed)`: a head names the engine's gallery, any other block its fluid tank (`BlockFuelSupply`);
+  decided as proposed. (3a) was already done by the earlier split of `CylinderModel` into `Charge`, `Ports` and `Combustion` over
+  `CombustionInputs`; only the result classification moved out (`CycleOutcome`), so `compat/behaviour.txt` and
+  `compat/trajectories.txt` are untouched. (3b) is `engine.sim.Chamber`: geometry (volume and the two openings over a cycle of
+  any length, two pistons as one volume), `setScavengePressure` for a two-stroke's blower, `copy(true)` for the dynamometer.
+  (4) the survey is the table in `docs/API.md`. The opposed-piston example **replaced** its 1.4 version; no 1.4-built jar is kept
+  as a loading test (a 1.4 addon only needs the old `TorqueSource` methods, which are unchanged, and the surface test holds that).
+  **Not done:** the example has no renderer, so the animation was not checked in game; pitest was not re-run after the
+  `CylinderModel` change.
 
 #### Forge 1.20.1 port
 

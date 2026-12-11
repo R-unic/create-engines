@@ -92,4 +92,10 @@ public final class SimMath {
 		double ahead = wrap(mark - from);
 		return ahead > EDGE && ahead <= delta + EDGE;
 	}
+
+	/** As {@link #crosses}, for a cycle that repeats every {@code period} degrees and not every {@link #CYCLE}. */
+	static boolean crosses(double from, double delta, double mark, double period) {
+		double ahead = wrap(mark - from, period);
+		return ahead > EDGE && ahead <= delta + EDGE;
+	}
 }

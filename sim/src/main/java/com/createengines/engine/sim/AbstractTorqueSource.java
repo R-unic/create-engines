@@ -32,6 +32,7 @@ public abstract class AbstractTorqueSource implements TorqueSource {
 	private int direction = 1;
 	private double airPressure = 1;
 	private double airTemperature = 1;
+	private FuelFeed fuelFeed = FuelFeed.NONE;
 
 	/** A source with no weight and no drag. */
 	protected AbstractTorqueSource() {
@@ -111,6 +112,16 @@ public abstract class AbstractTorqueSource implements TorqueSource {
 	public void setIntake(double pressure, double temperature) {
 		this.airPressure = pressure;
 		this.airTemperature = temperature;
+	}
+
+	@Override
+	public void setFuelFeed(FuelFeed feed) {
+		this.fuelFeed = feed == null ? FuelFeed.NONE : feed;
+	}
+
+	/** The fuel the engine gives this source (API 1.5), {@link FuelFeed#NONE} until it is told or if its provider named no block. */
+	protected FuelFeed fuelFeed() {
+		return fuelFeed;
 	}
 
 	/** How cold the block is, from 0 (warm) to 1, as last told. */

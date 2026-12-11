@@ -324,8 +324,8 @@ public final class EngineController {
 			if (level.getBlockEntity(placed.pos()) instanceof NitrousVaporiserBlockEntity vaporiser)
 				sim.addNitrous(new Nitrous(breathingOn(placed.intake(), provided, providedIntake), vaporiser.feed()));
 		for (int i = 0; i < provided.size(); i++) {
-			TorqueSource source = provided.get(i)
-				.source();
+			TorqueSource source = provided.get(i).source();
+			source.setFuelFeed(ProvidedFuelFeed.of(level, layout.heads(), provided.get(i).fuelAt(), fuelGallery));
 			if (source instanceof Breather breather && (providedIntake[i] >= 0 || providedExhaust[i] >= 0))
 				sim.addAttachedSource(breather);
 			else
