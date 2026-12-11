@@ -8,6 +8,12 @@ import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ComparatorBlock;
+import net.minecraft.world.level.block.RedStoneWireBlock;
+import net.minecraft.world.level.block.RepeaterBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.RedstoneSide;
 
 /** The Differential and the Summing Differential (2.8). Text here is the English source; datagen writes it to the lang file. */
 public final class DifferentialScenes {
@@ -104,6 +110,30 @@ public final class DifferentialScenes {
 			.placeNearTarget();
 		scene.idle(140);
 
+		BlockPos comparatorPos = util.grid()
+			.at(3, 1, 3);
+		BlockPos stonePos = util.grid()
+			.at(3, 1, 4);
+		BlockPos wireOutPos = util.grid()
+			.at(3, 2, 4);
+		BlockPos repeaterPos = util.grid()
+			.at(3, 2, 3);
+		BlockPos wireLockPos = util.grid()
+			.at(3, 2, 2);
+		Selection reading = util.select()
+			.position(comparatorPos);
+		Selection loop = util.select()
+			.position(stonePos)
+			.add(util.select()
+				.position(wireOutPos))
+			.add(util.select()
+				.position(repeaterPos));
+
+		scene.world()
+			.setBlock(comparatorPos, Blocks.COMPARATOR.defaultBlockState()
+				.setValue(ComparatorBlock.FACING, Direction.SOUTH), false);
+		scene.world()
+			.showSection(reading, Direction.NORTH);
 		scene.overlay()
 			.showText(120)
 			.attachKeyFrame()
@@ -114,6 +144,25 @@ public final class DifferentialScenes {
 			.placeNearTarget();
 		scene.idle(150);
 
+		BlockState powered = Blocks.REDSTONE_WIRE.defaultBlockState()
+			.setValue(RedStoneWireBlock.POWER, 15);
+		scene.world()
+			.setBlock(stonePos, Blocks.SMOOTH_STONE.defaultBlockState(), false);
+		scene.world()
+			.setBlock(wireOutPos, powered.setValue(RedStoneWireBlock.NORTH, RedstoneSide.SIDE), false);
+		scene.world()
+			.setBlock(repeaterPos, Blocks.REPEATER.defaultBlockState()
+				.setValue(RepeaterBlock.FACING, Direction.NORTH)
+				.setValue(RepeaterBlock.POWERED, true), false);
+		scene.world()
+			.setBlock(wireLockPos, powered.setValue(RedStoneWireBlock.SOUTH, RedstoneSide.SIDE), false);
+		scene.world()
+			.showSection(loop, Direction.NORTH);
+		scene.idle(10);
+		scene.world()
+			.setKineticSpeed(west, 32);
+		scene.world()
+			.setKineticSpeed(east, 32);
 		scene.overlay()
 			.showText(100)
 			.attachKeyFrame()
