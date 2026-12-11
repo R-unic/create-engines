@@ -115,7 +115,8 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 
 	@Override
 	public float loopPitch() {
-		return 0.6f + 1.2f * (float) Math.min(1, shaftRpm() / 200);
+		return com.createengines.content.effects.Pitches.superchargerWhine(shaftRpm(),
+			onEngine() ? boost / (float) Supercharger.FULL_BOOST : 0);
 	}
 
 	/** The blower is a heavy rotor on a belt: it takes a couple of seconds to come up to pitch... */
