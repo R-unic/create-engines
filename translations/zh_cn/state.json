@@ -670,6 +670,10 @@
       "h": "7d559d572d9e",
       "t": "发电机"
     },
+    "block.create_engines.balanced_crank_throw": {
+      "h": "5cef55dab7e0",
+      "t": "平衡曲拐"
+    },
     "block.create_engines.battery": {
       "h": "dfcb7c1619d5",
       "t": "电池"
@@ -2058,6 +2062,22 @@
       "h": "5f79e810a7f9",
       "t": "点火间隔：%1$s"
     },
+    "create_engines.goggles.flare_stack": {
+      "h": "0a0bc977473f",
+      "t": "火炬塔"
+    },
+    "create_engines.goggles.flare_stack.burning": {
+      "h": "edfb92e7f8d6",
+      "t": "燃烧废机油：%1$s mB/秒"
+    },
+    "create_engines.goggles.flare_stack.hint": {
+      "h": "b29acfb7a911",
+      "t": "管道接入侧面或底部的废机油会被彻底烧掉，无论火炬塔是否在塔身上点燃。它不需要其他东西，也不从顶部消耗"
+    },
+    "create_engines.goggles.flare_stack.idle": {
+      "h": "9028d28d21ca",
+      "t": "无废机油可烧"
+    },
     "create_engines.goggles.flex": {
       "h": "e35e6140e33f",
       "t": "扭转形变：额定值的 -%1$s%%（%2$s 个曲拐）"
@@ -2789,6 +2809,26 @@
     "create_engines.goggles.speed": {
       "h": "6b23717a37a6",
       "t": "速度："
+    },
+    "create_engines.goggles.split_pin": {
+      "h": "dbb581678b37",
+      "t": "分体销：双销夹角 %1$s°"
+    },
+    "create_engines.goggles.split_pin.idle": {
+      "h": "7831df5abe9d",
+      "t": "无效果：曲拐上需要恰好有两根连杆，且不能呈直线相对"
+    },
+    "create_engines.goggles.split_pin.rod.ahead": {
+      "h": "68bfbf716af2",
+      "t": "随分体销位于曲拐角前方"
+    },
+    "create_engines.goggles.split_pin.rod.behind": {
+      "h": "fcffe3d58f07",
+      "t": "随分体销位于曲拐角后方"
+    },
+    "create_engines.goggles.split_pin.rod.centre": {
+      "h": "5d5a818cd825",
+      "t": "曲拐的分体销对此连杆无效果"
     },
     "create_engines.goggles.spring_pack": {
       "h": "6d4f245147c9",
@@ -3530,6 +3570,10 @@
       "h": "70f83b8a9025",
       "t": "使用凸轮轴设置发动机正时"
     },
+    "create_engines.ponder.camshaft.text_1": {
+      "h": "48c3fbdf328e",
+      "t": "当凸轮轴旋转时，触及气缸盖或下方气缸缸体上的凸轮会打开其气阀并触发喷油器。请保持凸轮轴轴线连贯：穿过普通传动杆之外的凸轮将切断连接且无法进行正时控制。"
+    },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
       "t": "在四冲程发动机中，凸轮轴的转速必须严格为曲轴转速的一半。可通过曲轴进行齿轮传动来实现，例如用小齿轮带动大齿轮。"
@@ -3602,13 +3646,29 @@
       "h": "8c5744d8bd1e",
       "t": "每增加两个气缸，就添加一个两侧各带一个气缸的曲拐：六个曲拐便可组成一台 V12 发动机。"
     },
+    "create_engines.ponder.compact_v.text_6": {
+      "h": "17ba2279e932",
+      "t": "这也是大型发动机保持刚性的方式。长曲轴在负载下会扭曲：在同一曲轴上超过八个普通或平衡曲拐（轻型为五个，重型为十六个）会降低额定性能，每个曲拐约损失百分之二点五。"
+    },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
       "t": "V12 发动机只有六个曲拐，毫无性能损失，而直列十二缸则有十二个曲拐。以 1:1 齿轮相连的曲轴算作独立的管线。"
     },
+    "create_engines.ponder.compact_v.text_8": {
+      "h": "3257044a5490",
+      "t": "如果 V 型引擎的缸列夹角不匹配其气缸数，就无法在单个销上平稳点火。拿着分体销右键点击带有连杆的气缸，该连杆就会随其曲拐上的第二个销运动。空手潜行可将其取下。"
+    },
+    "create_engines.ponder.compact_v.text_9": {
+      "h": "e1ef837077fb",
+      "t": "曲拐的分体销角度是第二个数值面板（步长 5°），用于设置该销偏转的距离。45°、60°、75° 或 90° 的 V 型双缸，或者 60° 或 90° 的 V4 或 V6 就能平稳点火；正时工具的平滑模式会自动为你设置好。"
+    },
     "create_engines.ponder.compression.header": {
       "h": "0be2e176c409",
       "t": "选择活塞"
+    },
+    "create_engines.ponder.compression.text_1": {
+      "h": "89374b3b49be",
+      "t": "发动机活塞是基础活塞。使用精密构件制作的锻造活塞更轻、阻力更小，且在磨损模式下寿命长得多。接下来的两种活塞均由它制成。"
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
@@ -3709,6 +3769,14 @@
     "create_engines.ponder.crankshaft.text_7": {
       "h": "5b49942230d6",
       "t": "普通曲拐是全能选手，最适合 6 到 8 个曲拐的管线。通过动力锯切割制成的轻型曲拐摩擦阻力最小、提速最快，但在超过 5 个曲拐时会发生形变。"
+    },
+    "create_engines.ponder.crankshaft.text_8": {
+      "h": "d0ddc818efa8",
+      "t": "重型曲拐是用铁块施加到曲拐上制成的，它通过质量平抑粗暴发动机的波动，且能维持多达十六个曲拐的刚度，非常适合长缸列，但阻力更大且提速较慢。"
+    },
+    "create_engines.ponder.crankshaft.text_9": {
+      "h": "f9d93d2c874c",
+      "t": "平衡曲拐是用锌锭施加到曲拐上制成的，配有平衡重，无需飞轮的质量即可抵消其气缸的部分扭矩脉动。它适合需要高转速的一到二缸发动机，但会增加少许摩擦阻力。"
     },
     "create_engines.ponder.cylinder.header": {
       "h": "3df0d841707d",
@@ -3826,6 +3894,10 @@
       "h": "71db85acefbf",
       "t": "气缸盖的两个附加配件需要消耗电池电量。两者均为增益效果：在没有富余电量时，缸盖的运作状态与未安装时完全相同。"
     },
+    "create_engines.ponder.electric_parts.text_2": {
+      "h": "6eadb5bfd5c6",
+      "t": "拿着喷油器辅助器右键点击装有喷油器的缸盖或转子壳体，每次喷射消耗 100 FE 来将燃料雾化得更细：点火更快、燃烧更迅速，并且喷油器在极限状态下的通过量提升一半。请在拆卸喷油器前先将其拆下。"
+    },
     "create_engines.ponder.electric_parts.text_3": {
       "h": "c91f6d08220f",
       "t": "点火线圈安装在缸盖或转子壳体的火花塞上，每次遇到有燃油可引燃的电火花时，会额外消耗 100 FE。"
@@ -3881,6 +3953,10 @@
     "create_engines.ponder.engine_readouts.text_3": {
       "h": "a56b2a8bc6b2",
       "t": "“发动机转速”为辉光管提供 RPM 数据，“发动机马力”提供其功率。“发动机负载”、“机油状况”、“平稳度”和“磨损”各显示为百分比或进度条。"
+    },
+    "create_engines.ponder.engine_readouts.text_4": {
+      "h": "0e27f145302e",
+      "t": "负载是指网络向其索取额定功率的比例。温度显示具体度数（单位取决于连接设置），或者显示一个当方块变热时填满的进度条。发动机增压和发动机额定扭矩也会显示在这里，而发动机故障会列出具体问题。"
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -3978,6 +4054,10 @@
       "h": "4bad9f03290d",
       "t": "做功冲程会猛烈推动曲轴，而其间的其他冲程只会产生阻力。转速在每个循环中都会剧烈波动，但 Create 动力网络需要的是平稳的扭矩，而非脉冲式的冲击。"
     },
+    "create_engines.ponder.flywheel.text_2": {
+      "h": "af46f4006766",
+      "t": "因此，运转粗暴的发动机额定功率较低。引擎脉动越剧烈，未利用的扭矩就越多，最高可达五分之二。戴着工程师护目镜看向曲轴会显示损失；戴着护目镜潜行可查看可能的原因及修改建议。"
+    },
     "create_engines.ponder.flywheel.text_3": {
       "h": "78e8e5984663",
       "t": "在曲轴的轴线上安装铸造飞轮是一种廉价增加旋转质量的方法。这样每次冲程对转速的变动就会减小，额定值也会恢复。Create 飞轮稍重一些。两者若安装在与曲轴以 1:1 齿轮连接的轴上同样生效。"
@@ -4013,6 +4093,10 @@
     "create_engines.ponder.fuels.text_3": {
       "h": "831112928f78",
       "t": "在烈焰人燃烧室或排气热交换器上加热时，工作盆可将植物油与煤炭炼制成柴油。随后柴油可与烈焰粉裂化为汽油，或与荧石粉裂化为煤油。"
+    },
+    "create_engines.ponder.fuels.text_4": {
+      "h": "fc04e5462028",
+      "t": "糖醪由糖和苹果或任意蘑菇发酵成 35 mB 的乙醇。植物油加上少许乙醇或甲醇以及骨粉可以制出比消耗的油脂更多的柴油，并副产甘油。"
     },
     "create_engines.ponder.fuels.text_5": {
       "h": "fa5b194703d8",
@@ -4125,6 +4209,10 @@
     "create_engines.ponder.heat_exchanger.text_8": {
       "h": "9b07bf959fe7",
       "t": "换用流体储罐则可作为以同样方式加热的锅炉：被引燃相当于一级锅炉，沸腾相当于两级锅炉。在其上方安装机械动力蒸汽引擎，其产生的动力便能与发动机叠加：利用本会从烟囱排走的废热实现联合循环。"
+    },
+    "create_engines.ponder.heat_exchanger.text_9": {
+      "h": "d6881e86b0b8",
+      "t": "热量也可以反向作用：在热交换器旁放置烈焰人燃烧室、点燃的营火、火、熔岩或岩浆块，可以在启动前预热寒冷的发动机缸体，使其更容易着火。"
     },
     "create_engines.ponder.heavy_starter.header": {
       "h": "f12e6420e2c8",
@@ -4386,6 +4474,10 @@
       "h": "fde0fcd3c721",
       "t": "发动机对外界产生的作用发生在结构实际所在之处：排气与烟雾、雨水落在灼热缸盖上蒸发产生的蒸汽、电池带来的寒冷，以及通过“真实污染（Pollution of the Realms）”经由排气管排放的气体。"
     },
+    "create_engines.ponder.moving_engine.text_5": {
+      "h": "30173d02b310",
+      "t": "发动机绝不能在水下运行。在《Create: Deep Seas》潜艇的干燥密封舱内，或《Create: Atmospherics》的干燥空间内，它可以运行，但开在船壳外的进气或排气会被淹没。"
+    },
     "create_engines.ponder.muffler.header": {
       "h": "8cb639a0f01d",
       "t": "排气消音"
@@ -4482,6 +4574,10 @@
       "h": "f16f3e05b98b",
       "t": "温度过高则会导致过热：从 140°C 开始，每次燃烧都会损失部分热量，在 165°C 时损失高达四分之一的动力。随着发动机冷却，动力会逐渐恢复。在关闭磨损模式时，不会损坏部件。"
     },
+    "create_engines.ponder.radiator.text_3": {
+      "h": "2fc75e347f5a",
+      "t": "温度更低的发动机呼吸更顺畅，有两种降温方法。在油底壳中加入水或发动机冷却液可以带走热量并在过程中被消耗；散热器则能保留其冷却液。"
+    },
     "create_engines.ponder.radiator.text_4": {
       "h": "895a0299f079",
       "t": "与曲轴、气缸或气缸盖接触的散热器能为整台发动机降温。一台发动机可以安装多个散热器。"
@@ -4497,6 +4593,10 @@
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
       "t": "置于其上方的工作盆或锅炉可以利用废热：只要散热器散发的热量足够，即可算作普通加热源。但它绝不会达到超级加热状态。"
+    },
+    "create_engines.ponder.radiator.text_8": {
+      "h": "a3baa069f0e6",
+      "t": "若要预热启动发动机，可在排气管路的排气热交换器旁放置烈焰人燃烧室、点燃的营火或其他热源：它会在发动机点火前预热缸体。"
     },
     "create_engines.ponder.rain_cap.header": {
       "h": "fc6630e249fd",
@@ -4541,6 +4641,14 @@
     "create_engines.ponder.refinery.text_4": {
       "h": "11e9d6ec661e",
       "t": "每条路线都会消耗一种催化剂：柴油消耗煤炭，汽油消耗烈焰粉，煤油消耗萤石粉，乙醇消耗下界疣，粗制甲醇消耗原木。可直接手动交给再沸器，或用漏斗喂入。"
+    },
+    "create_engines.ponder.refinery.text_5": {
+      "h": "b5e6bec400c6",
+      "t": "当它工作时视窗会发光。催化剂和底座下方的热量决定了路线，更宽更高的塔身运行更快，且产出多于工作盆中的同种原料。"
+    },
+    "create_engines.ponder.refinery.text_6": {
+      "h": "f74d44b630d8",
+      "t": "冷凝器上的火炬塔会在塔身运行时燃烧。管道接入其侧面或底部的废机油会被彻底烧掉，速度为每秒 50 mB，无论火炬塔是否在塔身上点燃。"
     },
     "create_engines.ponder.refinery.text_7": {
       "h": "bb4d20a452ee",
@@ -4597,6 +4705,10 @@
     "create_engines.ponder.rotor.text_7": {
       "h": "4f85e8b4a07c",
       "t": "在活塞气缸因转速过高而通气受阻的高转速区间，转子依然能够顺畅呼吸，因此它很适合高转速运转。但产生同等功率它所消耗的燃料和机油要比活塞发动机更多。"
+    },
+    "create_engines.ponder.rotor.text_8": {
+      "h": "0a009d32533c",
+      "t": "在没有凸轮轴的情况下，它由排气管路中的排气制动器止动。其他转子可以通过右键点击安装（参见“选择活塞”），喷油器辅助器、点火线圈以及在磨损模式下的全新顶端密封片也是如此。"
     },
     "create_engines.ponder.soot_trap.header": {
       "h": "2f9ff0dfc90d",
@@ -4661,6 +4773,38 @@
     "create_engines.ponder.spark.text_9": {
       "h": "64caf60eecd5",
       "t": "混合气过浓运转会使火花塞积碳结垢，导致其失火，直到积碳烧尽为止。在火花塞上安装点火线圈可以烧除积碳：详见“消耗电量”。"
+    },
+    "create_engines.ponder.split_pin.header": {
+      "h": "4a066cd9049c",
+      "t": "安装分体销"
+    },
+    "create_engines.ponder.split_pin.text_1": {
+      "h": "efe1d13ac74b",
+      "t": "同一个曲拐上的两个气缸，一个缸列垂直放置，另一个向北开孔，组成一个 90° 的 V 型双缸。两条连杆都随曲拐的这一个销运动，因此它们的活塞会在相差四分之一圈时达到顶峰。"
+    },
+    "create_engines.ponder.split_pin.text_2": {
+      "h": "77d64487333a",
+      "t": "四冲程气缸每 720° 点火一次，因此这两个气缸只能相隔 270° 和 450° 点火：一次短间隔，接着一次长间隔。只要它们共用一个销，任何曲拐或凸轮设置都无法将其平抑。"
+    },
+    "create_engines.ponder.split_pin.text_3": {
+      "h": "2e60cd2aac57",
+      "t": "拿着分体销右键点击曲拐。现在曲拐拥有两个销，各占一半长度，两条连杆沿轴线并排随各自的销运动。"
+    },
+    "create_engines.ponder.split_pin.text_4": {
+      "h": "b4d59f886de8",
+      "t": "现在曲拐在其曲拐角下方显示第二个数值框：分体销角度（步长 5°）。它决定了两个销相隔多远（在曲拐角两侧各占一半），从而使一个连杆的上止点后移，另一个前移。"
+    },
+    "create_engines.ponder.split_pin.text_5": {
+      "h": "a70cfda41ee3",
+      "t": "在这里调整到四分之一转，两个活塞同时达到峰值，凸轮将它们分别以一个完整的转角启动：一个每 360° 启动一次，尽可能均匀，就像两个气缸一样。"
+    },
+    "create_engines.ponder.split_pin.text_6": {
+      "h": "38eb65a55254",
+      "t": "正时工具的“平滑”模式会随曲拐和凸轮一起选择分体销角度。它的其他模式则保持原样。"
+    },
+    "create_engines.ponder.split_pin.text_7": {
+      "h": "7894f3cf6305",
+      "t": "V4 或 V6 的工作原理相同，配有一对气缸的每个曲拐上都有一个销。只有一个气缸或两个呈直线相对的气缸的曲拐无法从中获益。空手潜行可取下分体销。"
     },
     "create_engines.ponder.starter.header": {
       "h": "fc1b619aa65c",
@@ -4758,6 +4902,10 @@
       "h": "e02fd150eb2e",
       "t": "机油会随使用而劣化变质，劣化的机油会产生稍大的阻力。在油底壳的数值面板上设置换油：劣化的机油会作为废机油被排出，同时管道注入的新鲜机油会取而代之。"
     },
+    "create_engines.ponder.sump.text_7": {
+      "h": "3a35373db028",
+      "t": "废机油必须通过管道抽走，否则热交换会停止。可以将其作为劣质燃料烧掉，煮回机油，炼成木炭（参见“在工作盆中制备燃料”），或者在火炬塔中烧掉。"
+    },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
       "t": "右键将机油滤清器装在油底壳上，可以减缓机油老化并清除机油中的燃油。"
@@ -4818,6 +4966,10 @@
       "h": "925c1b27a1d8",
       "t": "冷却后的空气密度更高，因此在相同增压值下能装入更多空气，且初始温度较低的混合气在点火前更不易自燃。中冷器芯体会造成约百分之四的增压压力损失。"
     },
+    "create_engines.ponder.supercharger.text_8": {
+      "h": "6c326a0dd201",
+      "t": "串联的多级会产生复合增压：空气依次穿过每个增压器，因此它们的压力会相乘，并且每个涡轮都会增加排气背压。但涡轮的废气旁通阀会读取整体进气量，因此叠放的涡轮只会保持其中设置的最高极限。"
+    },
     "create_engines.ponder.supercharger.text_9": {
       "h": "9f77eb8b2d84",
       "t": "并联布置时，空气可以分流流经任一侧，从而分担流量：气缸获得它们的平均压力，且较小的涡轮起压更快。"
@@ -4841,6 +4993,10 @@
     "create_engines.ponder.throttle.text_3": {
       "h": "1654b76fa367",
       "t": "怠速限位可通过数值面板进行设定，即无信号时阀门的常开开度：范围从5%%到100%%，步进为5%%，初始值为20%%。若发动机需要强劲的怠速，请将其调高；若仅需维持勉强运转，请将其调低。"
+    },
+    "create_engines.ponder.throttle.text_4": {
+      "h": "1ae7da35cb58",
+      "t": "红石信号会将其打开，无信号时处于怠速止动状态，满信号强度时完全打开。拉杆、按钮或压力板可以安装在它的任意面上，作用类似于油门踏板。"
     },
     "create_engines.ponder.throttle.text_5": {
       "h": "ea752554fa09",
@@ -4989,6 +5145,18 @@
     "create_engines.ponder.troubleshooting_start.text_5": {
       "h": "095df2b654d0",
       "t": "缺少排气：燃烧后的废气必须有排出通道。排气口被遮挡或没入水中，与根本没有排气管一样会导致气缸停转。"
+    },
+    "create_engines.ponder.troubleshooting_start.text_6": {
+      "h": "e19037055e48",
+      "t": "无火花：汽油、煤油、乙醇和甲醇无法仅靠压缩点燃。火花塞需要触及发动机的已充电电池，或者可以在油底壳中使用柴油作为引燃喷射。护目镜会提示“火花塞未点火”。"
+    },
+    "create_engines.ponder.troubleshooting_start.text_7": {
+      "h": "9a91ba989c04",
+      "t": "无转动源：熄火的发动机必须通过起动机或曲轴上的手摇曲柄带动旋转，且速度要足够快，以便混合气发热并且凸轮打开气阀。起动机仅靠已充电电池就能带动机油发动机。"
+    },
+    "create_engines.ponder.troubleshooting_start.text_8": {
+      "h": "7632971c446d",
+      "t": "过冷：寒冷的缸体阻力大且燃烧微弱，乙醇和压榨植物油表现最差，汽油最好。稍微踩一点节气门并等待一分钟，或者在排气热交换器旁放置烈焰人燃烧室或点燃的营火，以便在启动时就已经变暖。"
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",
@@ -5522,9 +5690,17 @@
       "h": "b7900e62894a",
       "t": "潜行对准方块使用可将一桶此液体倾倒在地面上"
     },
+    "create_engines.tooltip.part.balanced_crank_throw": {
+      "h": "0fc6c0a525e0",
+      "t": "配重可以抵消 30%% 的气缸震动，而无需飞轮的质量：最适合用于粗糙的单缸或双缸发动机，并且需要高转速。摩擦力会略有增加。"
+    },
     "create_engines.tooltip.part.crank_throw": {
       "h": "99c4456b66dc",
       "t": "全能型：最适合6到8个曲拐的轴系"
+    },
+    "create_engines.tooltip.part.heavy_crank_throw": {
+      "h": "a4a34bcc1fa4",
+      "t": "通过质量平抑粗暴的发动机；维持多达 16 个曲拐的刚度，适合长缸列。摩擦阻力更大，提速较慢"
     },
     "create_engines.tooltip.part.high_compression_piston": {
       "h": "7a9b352fec50",
@@ -5557,6 +5733,10 @@
     "create_engines.tooltip.part.precision_rotor": {
       "h": "57d0553468df",
       "t": "更轻量，阻力更小。为涡轮或热交换器提供更多排气"
+    },
+    "create_engines.tooltip.part.split_pin": {
+      "h": "4bb09e4ce3ac",
+      "t": "安装在曲拐上：曲拐将获得两个销，由分体销角度隔开，其上 V 型的两条连杆并排各随一个销运动，使 V 型平稳点火"
     },
     "create_engines.tooltip.rod.heavy": {
       "h": "70baf55b1c37",
@@ -5673,6 +5853,10 @@
     "create_engines.value.shift_profile.2": {
       "h": "9a085dd854f0",
       "t": "运动"
+    },
+    "create_engines.value.split_angle": {
+      "h": "0a9bd2b80ba8",
+      "t": "分体销角度"
     },
     "create_engines.value.spring_pack": {
       "h": "00b73d04a15e",
@@ -5981,6 +6165,10 @@
     "item.create_engines.spark_plug": {
       "h": "6275a5bdd70c",
       "t": "火花塞"
+    },
+    "item.create_engines.split_pin": {
+      "h": "301a25d39640",
+      "t": "分体销"
     },
     "item.create_engines.stock_gasket": {
       "h": "ab8de951a07c",

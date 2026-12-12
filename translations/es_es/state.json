@@ -1925,6 +1925,22 @@
       "h": "5f79e810a7f9",
       "t": "Intervalos de encendido: %1$s"
     },
+    "create_engines.goggles.flare_stack": {
+      "h": "0a0bc977473f",
+      "t": "Antorcha de combustión"
+    },
+    "create_engines.goggles.flare_stack.burning": {
+      "h": "edfb92e7f8d6",
+      "t": "Quemando Aceite usado: %1$s mB por segundo"
+    },
+    "create_engines.goggles.flare_stack.hint": {
+      "h": "b29acfb7a911",
+      "t": "El Aceite usado que se canaliza a un lateral o a la base se quema por completo, ya sea con una columna o no. No necesita nada más, ni recibe nada desde arriba."
+    },
+    "create_engines.goggles.flare_stack.idle": {
+      "h": "9028d28d21ca",
+      "t": "Sin Aceite usado para quemar"
+    },
     "create_engines.goggles.flex": {
       "h": "e35e6140e33f",
       "t": "Flexión torsional: -%1$s%% de la capacidad (%2$s muñequillas)"
@@ -2656,6 +2672,26 @@
     "create_engines.goggles.speed": {
       "h": "6b23717a37a6",
       "t": "Velocidad:"
+    },
+    "create_engines.goggles.split_pin": {
+      "h": "dbb581678b37",
+      "t": "Pasador dividido: dos pasadores separados %1$s°"
+    },
+    "create_engines.goggles.split_pin.idle": {
+      "h": "7831df5abe9d",
+      "t": "Sin efecto: necesita exactamente dos varillas en el eje, no directamente enfrentadas."
+    },
+    "create_engines.goggles.split_pin.rod.ahead": {
+      "h": "68bfbf716af2",
+      "t": "Se acopla al pasador dividido delante del ángulo del eje."
+    },
+    "create_engines.goggles.split_pin.rod.behind": {
+      "h": "fcffe3d58f07",
+      "t": "Se acopla al pasador dividido detrás del ángulo del eje."
+    },
+    "create_engines.goggles.split_pin.rod.centre": {
+      "h": "5d5a818cd825",
+      "t": "El pasador dividido del eje no afecta a esta varilla."
     },
     "create_engines.goggles.spring_pack": {
       "h": "6d4f245147c9",
@@ -3397,6 +3433,10 @@
       "h": "70f83b8a9025",
       "t": "Reglaje de un motor con árboles de levas"
     },
+    "create_engines.ponder.camshaft.text_1": {
+      "h": "48c3fbdf328e",
+      "t": "Un Lóbulo de leva que toca una culata, o el bloque del cilindro debajo, abre sus válvulas y activa su inyector cuando el árbol de levas gira. Mantén la línea del árbol de levas continua: los lóbulos más allá de un simple Eje se desconectan de él y no sincronizan nada."
+    },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
       "t": "En un motor de cuatro tiempos, el árbol de levas debe girar exactamente a la mitad de la velocidad del cigüeñal. Engránalo desde el cigüeñal, por ejemplo con un engranaje pequeño moviendo a uno grande."
@@ -3469,13 +3509,29 @@
       "h": "8c5744d8bd1e",
       "t": "Añade una muñequilla con un cilindro a cada lado por cada dos cilindros: seis muñequillas forman un V12."
     },
+    "create_engines.ponder.compact_v.text_6": {
+      "h": "17ba2279e932",
+      "t": "También es así como un motor grande mantiene su estabilidad. Un cigüeñal largo se tuerce bajo carga: después de ocho cigueñales (cinco ligeros, dieciséis pesados) con tirantes simples o equilibrados, se reduce la calificación, aproximadamente un 2,5 por ciento por tirante."
+    },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
       "t": "Un V12 tiene seis muñequillas y no pierde nada, mientras que un doce cilindros en línea tiene doce. Los cigüeñales engranados entre sí uno a uno cuentan como líneas independientes."
     },
+    "create_engines.ponder.compact_v.text_8": {
+      "h": "3257044a5490",
+      "t": "Una configuración en V cuyo ángulo de bancada no se adapta al número de cilindros no puede encenderse de manera uniforme en un solo pasador. Haz clic derecho en un Pasador dividido sobre un cilindro con una biela y esa biela se monta en un segundo pasador en su tirante. Usa la tecla de sigilo con la mano vacía para retirarlo."
+    },
+    "create_engines.ponder.compact_v.text_9": {
+      "h": "e1ef837077fb",
+      "t": "El ángulo del pasador del tirante, un segundo panel de valores en incrementos de 5°, determina la distancia a la que se encuentra ese pasador. Un motor en V de dos cilindros a 45, 60, 75 o 90°, o un motor en V de cuatro o seis cilindros a 60 o 90°, se encenderán de manera uniforme; el estilo suave de la Herramienta de reglaje lo configura automáticamente."
+    },
     "create_engines.ponder.compression.header": {
       "h": "0be2e176c409",
       "t": "Elección de un pistón"
+    },
+    "create_engines.ponder.compression.text_1": {
+      "h": "89374b3b49be",
+      "t": "El Pistón de motor es el pistón estándar. Un Pistón forjado, fabricado con un Mecanismo de precisión, es más ligero y arrastra menos, y en el modo de desgaste dura mucho más. Los dos siguientes pistones están hechos de él."
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
@@ -3701,6 +3757,10 @@
       "h": "71db85acefbf",
       "t": "Dos complementos para una Culata consumen carga de la Batería. Ambos son solo una mejora opcional: sin carga disponible, la culata funciona exactamente como lo haría sin ellos."
     },
+    "create_engines.ponder.electric_parts.text_2": {
+      "h": "6eadb5bfd5c6",
+      "t": "Un Asistente de inyector, al hacer clic derecho sobre una culata o una Carcasa de rotor con un inyector, consume 100 FE por disparo para atomizar el combustible de manera más fina: se enciende antes, se quema más rápido y el inyector alcanza la mitad de su límite. Retíralo antes de que el inyector se sobrecaliente."
+    },
     "create_engines.ponder.electric_parts.text_3": {
       "h": "c91f6d08220f",
       "t": "Una Bobina de encendido se coloca sobre la Bujía de una culata o Carcasa de rotor y consume 100 FE más en cada chispa que tenga combustible para prender."
@@ -3756,6 +3816,10 @@
     "create_engines.ponder.engine_readouts.text_3": {
       "h": "a56b2a8bc6b2",
       "t": "Velocidad del motor proporciona las RPM para un tubo Nixie, y Potencia del motor su potencia. Carga del motor, Estado del aceite, Suavidad y Desgaste proporcionan cada uno un porcentaje o una barra de progreso."
+    },
+    "create_engines.ponder.engine_readouts.text_4": {
+      "h": "0e27f145302e",
+      "t": "La carga indica cuánta de su capacidad máxima demanda la red. La temperatura muestra grados, en la unidad configurada en el enlace, o una barra que se llena cuando el bloque está caliente. También están presentes la sobrealimentación del motor y el par nominal del motor, y el mensaje de error del motor indica qué está fallando."
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -3853,6 +3917,10 @@
       "h": "4bad9f03290d",
       "t": "Una carrera de trabajo empuja el cigüeñal con fuerza, y las carreras intermedias solo generan fricción. La velocidad da tirones en cada ciclo, y una red de Create requiere un par constante, no impulsos."
     },
+    "create_engines.ponder.flywheel.text_2": {
+      "h": "af46f4006766",
+      "t": "Un motor desgastado tiene una capacidad nominal menor. Cuanto más fluctúa, más de su par se desperdicia, hasta dos quintas partes. Usar las gafas sobre el cigüeñal muestra el coste; agacharse con las gafas puestas para ver la causa probable y qué cambiar."
+    },
     "create_engines.ponder.flywheel.text_3": {
       "h": "78e8e5984663",
       "t": "Una Rueda de inercia de fundición en la línea del cigüeñal es una masa rotativa económica. Cada carrera cambia menos la velocidad y la capacidad nominal se recupera. Una Rueda de inercia de Create es algo más pesada. Cualquiera de las dos cuenta también en un eje engranado al cigüeñal uno a uno."
@@ -3888,6 +3956,10 @@
     "create_engines.ponder.fuels.text_3": {
       "h": "831112928f78",
       "t": "Calentada, sobre un Quemador de Blaze o un Intercambiador de calor de escape, una Cuenca cocina Aceite vegetal con carbón para obtener Diésel. El diésel luego se procesa con polvo de blaze para obtener Gasolina, o con polvo de piedra luminosa para obtener Queroseno."
+    },
+    "create_engines.ponder.fuels.text_4": {
+      "h": "fc04e5462028",
+      "t": "El mosto de azúcar, con azúcar y una manzana o cualquier hongo, se fermenta para producir 35 mB de etanol. El aceite vegetal, con un poco de etanol o metanol y harina de huesos, produce más diésel que el aceite que se utilizó, con glicerina como subproducto."
     },
     "create_engines.ponder.fuels.text_5": {
       "h": "fa5b194703d8",
@@ -4000,6 +4072,10 @@
     "create_engines.ponder.heat_exchanger.text_8": {
       "h": "9b07bf959fe7",
       "t": "Un depósito de fluidos en su lugar funciona como una caldera calentada del mismo modo: encendido es un nivel de caldera y hirviendo son dos. Coloca motores de vapor de Create sobre ella y su potencia se sumará a la del motor: un ciclo combinado a partir del calor que se iba por la chimenea."
+    },
+    "create_engines.ponder.heat_exchanger.text_9": {
+      "h": "d6881e86b0b8",
+      "t": "El calor también funciona al revés: un quemador de Blaze, o una fogata encendida, fuego, lava o bloque de magma, colocados junto a un intercambiador, calientan el bloque de un motor frío antes de que se inicie, para que arranque fácilmente."
     },
     "create_engines.ponder.heavy_starter.header": {
       "h": "f12e6420e2c8",
@@ -4261,6 +4337,10 @@
       "h": "fde0fcd3c721",
       "t": "Los efectos del motor en el mundo ocurren en la posición real de la estructura: su escape y humo, la lluvia evaporándose en una culata caliente, el frío de una batería y el gas liberado a través del escape por Pollution of the Realms."
     },
+    "create_engines.ponder.moving_engine.text_5": {
+      "h": "30173d02b310",
+      "t": "Un motor nunca funciona bajo el agua. Dentro de un compartimento seco y sellado de un submarino Create: Deep Seas, o en un espacio seco de Create: Atmospherics, funciona, pero una toma de aire o un escape que se abre fuera del casco se inundará."
+    },
     "create_engines.ponder.muffler.header": {
       "h": "8cb639a0f01d",
       "t": "Insonorización del escape"
@@ -4357,6 +4437,10 @@
       "h": "f16f3e05b98b",
       "t": "Demasiado caliente y se sobrecalienta: a partir de 140°C cada combustión pierde parte de su calor, hasta una cuarta parte de la potencia a 165°C. Se recupera a medida que el motor se enfría. Con el modo de desgaste desactivado, nada se rompe."
     },
+    "create_engines.ponder.radiator.text_3": {
+      "h": "2fc75e347f5a",
+      "t": "Un motor refrigerado funciona mejor, y hay dos formas de refrigerarlo. El agua o el Refrigerante de motor en un Cárter disipan el calor y se consumen al hacerlo; un Radiador mantiene su refrigerante."
+    },
     "create_engines.ponder.radiator.text_4": {
       "h": "895a0299f079",
       "t": "Un Radiador en contacto con un cigüeñal, cilindro o culata enfría todo el motor. Un motor puede tener varios."
@@ -4372,6 +4456,10 @@
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
       "t": "Una cuenca o una caldera encima aprovechan el calor residual: mientras el radiador disipe lo suficiente, cuenta como fuente calentada. Nunca supercalienta."
+    },
+    "create_engines.ponder.radiator.text_8": {
+      "h": "a3baa069f0e6",
+      "t": "Para arrancar un motor frío, coloca un Quemador de Blaze, una fogata encendida u otra fuente de calor junto a un Intercambiador de calor de escape: esto calienta el bloque antes de que el motor arranque."
     },
     "create_engines.ponder.rain_cap.header": {
       "h": "fc6630e249fd",
@@ -4416,6 +4504,14 @@
     "create_engines.ponder.refinery.text_4": {
       "h": "11e9d6ec661e",
       "t": "Cada proceso consume un catalizador: carbón para diésel, polvo de blaze para gasolina, polvo de piedra luminosa para queroseno, verruga del Nether para etanol y un tronco para metanol rústico. Entrégalo a un Hervidor, o deja que un embudo o una tolva lo alimente."
+    },
+    "create_engines.ponder.refinery.text_5": {
+      "h": "b5e6bec400c6",
+      "t": "Mientras funciona, las ventanas de visualización se iluminan. El catalizador y el calor debajo de la base determinan la ruta; una columna más ancha y alta funciona más rápido y proporciona más que la misma cantidad de fluido en una Cuenca."
+    },
+    "create_engines.ponder.refinery.text_6": {
+      "h": "f74d44b630d8",
+      "t": "Una Antorcha de combustión en un Condensador se enciende mientras la columna funciona. El Aceite usado que se canaliza a sus lados o a la base se quema, a 50 mB por segundo, ya sea con una columna o no."
     },
     "create_engines.ponder.refinery.text_7": {
       "h": "bb4d20a452ee",
@@ -4472,6 +4568,10 @@
     "create_engines.ponder.rotor.text_7": {
       "h": "4f85e8b4a07c",
       "t": "Un rotor sigue aspirando a alta velocidad donde un pistón se ahoga, por lo que le gusta subir de revoluciones. Consume más combustible y aceite para su potencia que un pistón."
+    },
+    "create_engines.ponder.rotor.text_8": {
+      "h": "0a009d32533c",
+      "t": "Sin un Árbol de levas, se detiene con un Freno de escape en su escape. Otros rotores se colocan haciendo clic con el botón derecho (consulta 'Cómo elegir un pistón'), al igual que un Asistente de inyector, una Bobina de encendido y, en el modo de desgaste, nuevos Sellos de vértice."
     },
     "create_engines.ponder.soot_trap.header": {
       "h": "2f9ff0dfc90d",
@@ -4536,6 +4636,38 @@
     "create_engines.ponder.spark.text_9": {
       "h": "64caf60eecd5",
       "t": "Funcionar con mezcla rica incrusta hollín en la bujía, provocando fallos de encendido hasta que se queme de forma limpia. Una Bobina de encendido sobre la bujía quema el hollín: consulta Gasto de carga."
+    },
+    "create_engines.ponder.split_pin.header": {
+      "h": "4a066cd9049c",
+      "t": "Instalando un Pasador dividido"
+    },
+    "create_engines.ponder.split_pin.text_1": {
+      "h": "efe1d13ac74b",
+      "t": "Dos cilindros en una Muñequilla de cigüeñal, una bancada vertical y otra perforada hacia el norte, forman un motor en V de 90°. Ambas bielas se deslizan sobre el mismo pasador, por lo que los pistones alcanzan su punto máximo a un cuarto de vuelta de diferencia."
+    },
+    "create_engines.ponder.split_pin.text_2": {
+      "h": "77d64487333a",
+      "t": "Un cilindro de cuatro tiempos se activa una vez cada 720°, por lo que estos dos solo pueden activarse a 270° y 450° de distancia: un espacio corto, seguido de uno largo. Ninguna configuración de muñequilla o leva compensa eso mientras comparten un pasador."
+    },
+    "create_engines.ponder.split_pin.text_3": {
+      "h": "2e60cd2aac57",
+      "t": "Haz clic derecho en un Pasador dividido sobre la Muñequilla. La muñequilla ahora tiene dos pasadores, uno de media longitud cada uno, y las dos bielas se deslizan sobre uno de ellos, una al lado de la otra, a lo largo del eje."
+    },
+    "create_engines.ponder.split_pin.text_4": {
+      "h": "b4d59f886de8",
+      "t": "La muñequilla ahora muestra una segunda caja de valores debajo de su Ángulo de giro: el Ángulo del pasador dividido, en incrementos de 5°. Esto establece la distancia entre los dos pasadores, a la mitad de cada lado del Ángulo de giro, de modo que el punto muerto superior de una biela se mueve hacia atrás y el de la otra hacia adelante."
+    },
+    "create_engines.ponder.split_pin.text_5": {
+      "h": "a70cfda41ee3",
+      "t": "Configurado a un cuarto de vuelta aquí, ambos pistones alcanzan su punto máximo al mismo tiempo y las levas los activan a una vuelta de distancia: uno activándose cada 360°, lo más uniformemente posible para dos cilindros."
+    },
+    "create_engines.ponder.split_pin.text_6": {
+      "h": "38eb65a55254",
+      "t": "El estilo Suave de la Herramienta de reglaje elige los ángulos de los pasadores divididos junto con las muñequillas y las levas. Sus otros estilos los dejan como están."
+    },
+    "create_engines.ponder.split_pin.text_7": {
+      "h": "7894f3cf6305",
+      "t": "Un V4 o V6 funciona de la misma manera, con un pasador en cada muñequilla que tiene un par de cilindros. Una muñequilla con un solo cilindro, o dos directamente opuestas entre sí, no se beneficia de esto. Usa la acción de 'agacharte' con una mano vacía para quitar un pasador."
     },
     "create_engines.ponder.starter.header": {
       "h": "fc1b619aa65c",
@@ -4633,6 +4765,10 @@
       "h": "e02fd150eb2e",
       "t": "El aceite se degrada con el uso, y una carga agotada genera algo más de rozamiento. Configura Intercambio de aceite en el panel de valores del cárter: el aceite degradado se expulsa como Aceite usado mientras que el aceite nuevo canalizado ocupa su lugar."
     },
+    "create_engines.ponder.sump.text_7": {
+      "h": "3a35373db028",
+      "t": "El 'Aceite usado' debe ser transportado por tuberías, de lo contrario, el proceso se detiene. Se puede quemar como un combustible de baja calidad, reciclarlo en aceite o carbonizarlo en carbón (consulta 'Fabricación de combustible en una Cuenca'), o quemarlo en una Antorcha de combustión."
+    },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
       "t": "Un Filtro de aceite, aplicado con clic derecho sobre el cárter, ralentiza el envejecimiento y limpia el combustible del aceite."
@@ -4693,6 +4829,10 @@
       "h": "925c1b27a1d8",
       "t": "El aire más frío es más denso, por lo que la misma sobrealimentación da cabida a más aire, y una mezcla que empieza más fría está más lejos de autoencenderse antes de la chispa. El núcleo cuesta en torno al cuatro por ciento de la sobrealimentación en presión."
     },
+    "create_engines.ponder.supercharger.text_8": {
+      "h": "6c326a0dd201",
+      "t": "Etapas en serie compuesta: el aire pasa por cada compresor por turnos, por lo que sus presiones se multiplican, y cada turbina añade contrapresión. Sin embargo, la válvula de descarga de una turbocompresora mide toda la carga, por lo que las turbocompresoras apiladas solo alcanzan el límite más alto establecido en cualquiera de ellas."
+    },
     "create_engines.ponder.supercharger.text_9": {
       "h": "9f77eb8b2d84",
       "t": "Las etapas en paralelo, con una bifurcación por la que el aire puede tomar cualquier vía, comparten el flujo: los cilindros reciben la presión media y los rodetes más pequeños cargan antes."
@@ -4716,6 +4856,10 @@
     "create_engines.ponder.throttle.text_3": {
       "h": "1654b76fa367",
       "t": "Su Tope de ralentí, ajustado en el panel de valores, determina la apertura de la válvula en reposo sin señal: del 5%% al 100%% en pasos del 5%%, siendo el 20%% el valor inicial. Ajústalo más alto para un ralentí fuerte; ajústalo bajo para que apenas mantenga el giro."
+    },
+    "create_engines.ponder.throttle.text_4": {
+      "h": "1ae7da35cb58",
+      "t": "La Redstone la abre, de forma uniforme, desde el punto muerto inferior sin señal hasta la posición de máxima apertura con toda la potencia. Una palanca, botón o placa de presión se puede colocar en cualquier cara y funciona como un acelerador."
     },
     "create_engines.ponder.throttle.text_5": {
       "h": "ea752554fa09",
@@ -4864,6 +5008,18 @@
     "create_engines.ponder.troubleshooting_start.text_5": {
       "h": "095df2b654d0",
       "t": "Sin escape: los gases quemados deben tener salida. Una Salida de escape cubierta o sumergida detiene el cilindro del mismo modo que la falta de tubería."
+    },
+    "create_engines.ponder.troubleshooting_start.text_6": {
+      "h": "e19037055e48",
+      "t": "Sin chispa: la gasolina, el queroseno, el etanol y el metanol no se encenderán solo con compresión. Una Bujía necesita una Batería cargada conectada al motor, o el diésel en un Cárter proporciona una inyección piloto. Con las gafas puestas, se mostrará el mensaje \"La bujía no está encendiendo\"."
+    },
+    "create_engines.ponder.troubleshooting_start.text_7": {
+      "h": "9a91ba989c04",
+      "t": "Nada la hace girar: un motor que no funciona debe ser impulsado, por un Arrancador o una Manivela en su Cigüeñal, lo suficientemente rápido para que la carga se caliente y el cigüeñal abra las válvulas. Un Arrancador hace girar un motor de chispa solo con una Batería cargada."
+    },
+    "create_engines.ponder.troubleshooting_start.text_8": {
+      "h": "7632971c446d",
+      "t": "Frío: un bloque frío ofrece resistencia y quema débilmente; el etanol y el aceite prensado son los peores, la gasolina es la mejor. Dale un poco de acelerador y un minuto, o coloca un Quemador de Blaze o una fogata encendida contra su Intercambiador de Calor para que esté caliente al arrancar."
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",
@@ -5441,6 +5597,10 @@
       "h": "57d0553468df",
       "t": "Más ligero y con menos resistencia. Alimenta más a un turbo o intercambiador de calor"
     },
+    "create_engines.tooltip.part.split_pin": {
+      "h": "4bb09e4ce3ac",
+      "t": "Se coloca en una muñequilla de cigüeñal: la muñequilla recibe dos pasadores, separados por su ángulo, y las dos varillas de una 'V' se montan en uno de cada lado, una al lado de la otra, para que la 'V' funcione de manera uniforme."
+    },
     "create_engines.tooltip.rod.heavy": {
       "h": "70baf55b1c37",
       "t": "Funcionamiento más suave, pero subida de vueltas más lenta con un poco más de fricción. En modo de desgaste: soporta bien la carga"
@@ -5556,6 +5716,10 @@
     "create_engines.value.shift_profile.2": {
       "h": "9a085dd854f0",
       "t": "Deportivo"
+    },
+    "create_engines.value.split_angle": {
+      "h": "0a9bd2b80ba8",
+      "t": "Ángulo del Pasador Dividido"
     },
     "create_engines.value.spring_pack": {
       "h": "00b73d04a15e",
@@ -5864,6 +6028,10 @@
     "item.create_engines.spark_plug": {
       "h": "6275a5bdd70c",
       "t": "Bujía"
+    },
+    "item.create_engines.split_pin": {
+      "h": "301a25d39640",
+      "t": "Pasador dividido"
     },
     "item.create_engines.stock_gasket": {
       "h": "ab8de951a07c",

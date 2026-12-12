@@ -1925,6 +1925,22 @@
       "h": "5f79e810a7f9",
       "t": "Intervalos de ignição: %1$s"
     },
+    "create_engines.goggles.flare_stack": {
+      "h": "0a0bc977473f",
+      "t": "Torre de Queima"
+    },
+    "create_engines.goggles.flare_stack.burning": {
+      "h": "edfb92e7f8d6",
+      "t": "Queimando Óleo Usado: %1$s mB por segundo"
+    },
+    "create_engines.goggles.flare_stack.hint": {
+      "h": "b29acfb7a911",
+      "t": "Óleo Usado direcionado para uma lateral ou para a base é queimado completamente, seja em uma coluna ou não. Não requer nada mais, e nada é retirado do topo."
+    },
+    "create_engines.goggles.flare_stack.idle": {
+      "h": "9028d28d21ca",
+      "t": "Sem Óleo Usado para queimar"
+    },
     "create_engines.goggles.flex": {
       "h": "e35e6140e33f",
       "t": "Torção flexível: -%1$s%% da classificação (%2$s braços)"
@@ -2656,6 +2672,26 @@
     "create_engines.goggles.speed": {
       "h": "6b23717a37a6",
       "t": "Velocidade:"
+    },
+    "create_engines.goggles.split_pin": {
+      "h": "dbb581678b37",
+      "t": "Pino Dividido: dois pinos separados por %1$s°"
+    },
+    "create_engines.goggles.split_pin.idle": {
+      "h": "7831df5abe9d",
+      "t": "Sem efeito: precisa de exatamente duas hastes no braço, e não diretamente uma em frente à outra."
+    },
+    "create_engines.goggles.split_pin.rod.ahead": {
+      "h": "68bfbf716af2",
+      "t": "Encaixa no pino dividido à frente do ângulo do braço."
+    },
+    "create_engines.goggles.split_pin.rod.behind": {
+      "h": "fcffe3d58f07",
+      "t": "Encaixa no pino dividido atrás do ângulo do braço."
+    },
+    "create_engines.goggles.split_pin.rod.centre": {
+      "h": "5d5a818cd825",
+      "t": "O pino dividido do braço não afeta esta haste."
     },
     "create_engines.goggles.spring_pack": {
       "h": "6d4f245147c9",
@@ -3397,6 +3433,10 @@
       "h": "70f83b8a9025",
       "t": "Sincronizando um Motor com Comandos de Válvulas"
     },
+    "create_engines.ponder.camshaft.text_1": {
+      "h": "48c3fbdf328e",
+      "t": "Um Ressalto do Comando tocando um Cabeçote do Cilindro, ou o bloco do cilindro abaixo dele, abre suas válvulas e aciona seu injetor enquanto o Comando de Válvulas gira. Mantenha a linha do Eixo ininterrupta: ressaltos além de um Eixo simples são desconectados dele e não sincronizam nada."
+    },
     "create_engines.ponder.camshaft.text_2": {
       "h": "cbbce3fa24f1",
       "t": "Em um motor a quatro tempos, o comando de válvulas deve girar a exatamente metade da velocidade do virabrequim. Conecte-o por engrenagens ao virabrequim, por exemplo com uma engrenagem pequena acionando uma grande."
@@ -3469,13 +3509,29 @@
       "h": "8c5744d8bd1e",
       "t": "Adicione um braço com um cilindro de cada lado para cada dois cilindros: seis braços formam um V12."
     },
+    "create_engines.ponder.compact_v.text_6": {
+      "h": "17ba2279e932",
+      "t": "É assim também que um motor grande permanece firme. Um virabrequim longo torce sob carga: após oito braços simples ou balanceados em um único virabrequim (cinco Leves, dezesseis Pesados), isso custa potência, cerca de 2,5 por cento por braço."
+    },
     "create_engines.ponder.compact_v.text_7": {
       "h": "a6d6e0739352",
       "t": "Um V12 tem seis braços e não perde nada, enquanto um doze em linha tem doze. Virabrequins conectados por engrenagens na proporção de um para um contam como linhas separadas."
     },
+    "create_engines.ponder.compact_v.text_8": {
+      "h": "3257044a5490",
+      "t": "Um 'V' cujo ângulo do banco não é adequado para o número de cilindros não pode disparar uniformemente em um único pino. Clique com o botão direito em um Pino Dividido em um cilindro com uma haste e essa haste se encaixa em um segundo pino em seu braço. Use a tecla de furtividade com a mão vazia para removê-lo."
+    },
+    "create_engines.ponder.compact_v.text_9": {
+      "h": "e1ef837077fb",
+      "t": "O Ângulo do Pino do Braço, um segundo painel de valores em incrementos de 5°, define o quão longe aquele pino está posicionado. Um motor 'V' de dois cilindros a 45, 60, 75 ou 90°, ou um motor 'V' de quatro ou seis cilindros a 60 ou 90°, então dispara uniformemente; o estilo suave da Ferramenta de Sincronismo define isso para você."
+    },
     "create_engines.ponder.compression.header": {
       "h": "0be2e176c409",
       "t": "Escolhendo um Pistão"
+    },
+    "create_engines.ponder.compression.text_1": {
+      "h": "89374b3b49be",
+      "t": "O Pistão de Motor é o pistão comum. Um Pistão Forjado, feito com um Mecanismo de Precisão, é mais leve e causa menos atrito, e no modo de desgaste, dura muito mais. Os próximos dois pistões são feitos a partir dele."
     },
     "create_engines.ponder.compression.text_2": {
       "h": "4932758be095",
@@ -3701,6 +3757,10 @@
       "h": "71db85acefbf",
       "t": "Dois extras para um Cabeçote do Cilindro consomem carga da Bateria. Ambos são apenas um bônus: sem carga de sobra, o cabeçote funciona exatamente como funcionaria sem eles."
     },
+    "create_engines.ponder.electric_parts.text_2": {
+      "h": "6eadb5bfd5c6",
+      "t": "Um Auxiliar de Injetor, clicado com o botão direito em um cabeçote ou Alojamento do Rotor com um injetor, consome 100 FE por disparo para atomizar o combustível de forma mais fina: ele acende mais cedo, queima mais rápido e o injetor passa quase o dobro na sua capacidade máxima. Remova-o antes do injetor."
+    },
     "create_engines.ponder.electric_parts.text_3": {
       "h": "c91f6d08220f",
       "t": "Uma Bobina de Ignição fica sobre a Vela de um cabeçote ou Alojamento do Rotor e consome 100 FE a mais em cada faísca que tem combustível para acender."
@@ -3756,6 +3816,10 @@
     "create_engines.ponder.engine_readouts.text_3": {
       "h": "a56b2a8bc6b2",
       "t": "A Velocidade do Motor fornece a RPM para um tubo de nixie, e os Cavalos de Potência do Motor fornecem sua potência. A Carga do Motor, Condição do Óleo, Suavidade e Desgaste fornecem, cada um, uma porcentagem ou uma barra de progresso."
+    },
+    "create_engines.ponder.engine_readouts.text_4": {
+      "h": "0e27f145302e",
+      "t": "A carga indica quanta da sua capacidade máxima a rede exige. A temperatura mostra graus, na unidade definida no link, ou uma barra que está cheia quando o bloco está quente. A pressão do motor (Engine Boost) e o torque nominal do motor (Engine Rated Torque) também estão presentes, e a mensagem de erro do motor (Engine Fault) indica o que está errado."
     },
     "create_engines.ponder.engine_readouts.text_5": {
       "h": "1640689ecc24",
@@ -3853,6 +3917,10 @@
       "h": "4bad9f03290d",
       "t": "Um curso de potência empurra o virabrequim com força, e os cursos intermediários apenas geram atrito. A velocidade oscila a cada ciclo, e uma rede do Create precisa de um torque constante, não de impulsos."
     },
+    "create_engines.ponder.flywheel.text_2": {
+      "h": "af46f4006766",
+      "t": "Um motor desgastado tem uma classificação menor. Quanto mais ele oscila, mais do seu torque fica inutilizado, chegando a dois quintos. Olhar para o virabrequim com os óculos mostra o custo; use a tecla de furtividade com os óculos para ver a provável causa e o que mudar."
+    },
     "create_engines.ponder.flywheel.text_3": {
       "h": "78e8e5984663",
       "t": "Um Volante de Inércia Fundido na linha de eixos do virabrequim é massa rotacional barata. Cada curso altera menos a velocidade e o rendimento retorna. Um Volante de Inércia do Create é um pouco mais pesado. Qualquer um conta em um eixo conectado ao virabrequim na proporção de um para um também."
@@ -3888,6 +3956,10 @@
     "create_engines.ponder.fuels.text_3": {
       "h": "831112928f78",
       "t": "Aquecida, sobre um Queimador de Blaze ou um Trocador de Calor de Escapamento, uma Bacia cozinha Óleo Vegetal com carvão para obter Diesel. O Diesel então sofre craqueamento com pó de blaze para virar Gasolina, ou com pó de pedra luminosa para virar Querosene."
+    },
+    "create_engines.ponder.fuels.text_4": {
+      "h": "fc04e5462028",
+      "t": "Mosto de açúcar com uma maçã ou qualquer cogumelo fermenta em 35 mB de Etanol. Óleo vegetal com um pouco de Etanol ou Metanol e farinha de osso produz mais Diesel do que o óleo utilizado, com Glicerina como subproduto."
     },
     "create_engines.ponder.fuels.text_5": {
       "h": "fa5b194703d8",
@@ -4000,6 +4072,10 @@
     "create_engines.ponder.heat_exchanger.text_8": {
       "h": "9b07bf959fe7",
       "t": "Um tanque de fluidos em seu lugar é uma caldeira aquecida da mesma forma: acesa é um nível de caldeira e fervente são dois. Coloque motores a vapor do Create nele e sua potência se somará à do motor: um ciclo combinado, a partir do calor que iria para a chaminé."
+    },
+    "create_engines.ponder.heat_exchanger.text_9": {
+      "h": "d6881e86b0b8",
+      "t": "O calor também funciona ao contrário: um Queimador de Blaze, ou uma fogueira acesa, fogo, lava ou bloco de magma, colocados ao lado de um trocador, aquecem o bloco de um motor frio antes de ser ligado, facilitando a partida."
     },
     "create_engines.ponder.heavy_starter.header": {
       "h": "f12e6420e2c8",
@@ -4261,6 +4337,10 @@
       "h": "fde0fcd3c721",
       "t": "O que o motor faz no mundo acontece onde a estrutura realmente está: seu escapamento e fumaça, chuva evaporando de um cabeçote quente, o frio de uma bateria e o gás liberado pelo escapamento pelo Pollution of the Realms."
     },
+    "create_engines.ponder.moving_engine.text_5": {
+      "h": "30173d02b310",
+      "t": "Um motor nunca funciona debaixo d'água. Dentro de um compartimento seco e selado de um submarino Create: Deep Seas, ou em um espaço seco do Create: Atmospherics, ele funciona, mas uma admissão ou escape que se abre fora do casco fica inundado."
+    },
     "create_engines.ponder.muffler.header": {
       "h": "8cb639a0f01d",
       "t": "Silenciando o Escapamento"
@@ -4357,6 +4437,10 @@
       "h": "f16f3e05b98b",
       "t": "Muito quente e ele superaquece: a partir de 140°C cada combustão perde parte do seu calor, até um quarto da potência a 165°C. Ela retorna conforme o motor esfria. Com o modo de desgaste desativado, nada quebra."
     },
+    "create_engines.ponder.radiator.text_3": {
+      "h": "2fc75e347f5a",
+      "t": "Um motor mais frio funciona melhor, e existem duas maneiras de resfriá-lo. A água ou o Líquido de Arrefecimento em um Cárter removem o calor e são consumidos ao fazê-lo; um Radiador mantém seu líquido de arrefecimento."
+    },
     "create_engines.ponder.radiator.text_4": {
       "h": "895a0299f079",
       "t": "Um Radiador tocando um virabrequim, cilindro ou cabeçote do cilindro resfria o motor inteiro. Um motor pode ter vários."
@@ -4372,6 +4456,10 @@
     "create_engines.ponder.radiator.text_7": {
       "h": "f9ef941fb471",
       "t": "Uma bacia ou caldeira no topo utiliza o calor residual: enquanto o radiador dissipar o suficiente, conta como uma fonte aquecida. Ele nunca superaquece."
+    },
+    "create_engines.ponder.radiator.text_8": {
+      "h": "a3baa069f0e6",
+      "t": "Para iniciar um motor quente, coloque um Queimador de Blaze, uma fogueira acesa ou outra fonte de calor ao lado de um Trocador de Calor de Escapamento em seu escape: isso aquece o bloco antes que o motor seja acionado."
     },
     "create_engines.ponder.rain_cap.header": {
       "h": "fc6630e249fd",
@@ -4416,6 +4504,14 @@
     "create_engines.ponder.refinery.text_4": {
       "h": "11e9d6ec661e",
       "t": "Cada processo consome um catalisador: carvão para diesel, pó de blaze para gasolina, pó de pedra luminosa para querosene, Fungo do Nether para etanol e um tronco para metanol bruto. Entregue-o a um Refervedor, ou deixe um funil ou calha alimentá-lo."
+    },
+    "create_engines.ponder.refinery.text_5": {
+      "h": "b5e6bec400c6",
+      "t": "Enquanto funciona, as janelas de visualização brilham. O catalisador e o calor sob a base determinam o caminho; uma coluna mais larga e alta funciona mais rápido e fornece mais do que a mesma entrada em uma Bacia."
+    },
+    "create_engines.ponder.refinery.text_6": {
+      "h": "f74d44b630d8",
+      "t": "Uma Torre de Queima em um Condensador queima enquanto a coluna funciona. Óleo Usado direcionado para seus lados ou base é queimado, 50 mB por segundo, com ou sem uma coluna."
     },
     "create_engines.ponder.refinery.text_7": {
       "h": "bb4d20a452ee",
@@ -4472,6 +4568,10 @@
     "create_engines.ponder.rotor.text_7": {
       "h": "4f85e8b4a07c",
       "t": "Um rotor continua respirando em alta velocidade onde um pistão engasga, por isso ele gosta de rotação alta. Ele queima mais combustível e óleo para a potência do que um pistão."
+    },
+    "create_engines.ponder.rotor.text_8": {
+      "h": "0a009d32533c",
+      "t": "Sem um Comando de Válvulas, ele é interrompido por um Freio de Escapamento em seu escape. Outros rotores se encaixam com um clique direito (veja Escolhendo um Pistão), assim como um Auxiliar de Injetor, uma Bobina de Ignição e, no modo de desgaste, Vedações de Ápice novas."
     },
     "create_engines.ponder.soot_trap.header": {
       "h": "2f9ff0dfc90d",
@@ -4536,6 +4636,38 @@
     "create_engines.ponder.spark.text_9": {
       "h": "64caf60eecd5",
       "t": "Rodar com mistura rica cobre a vela de fuligem, e ela falha até queimar e limpar. Uma Bobina de Ignição na vela queima a fuligem: veja Consumindo Carga."
+    },
+    "create_engines.ponder.split_pin.header": {
+      "h": "4a066cd9049c",
+      "t": "Instalando um Pino Dividido"
+    },
+    "create_engines.ponder.split_pin.text_1": {
+      "h": "efe1d13ac74b",
+      "t": "Dois cilindros em um Braço de Virabrequim, um bloco vertical e um perfurado para o norte, formam um V-twin de 90°. Ambas as bielas se movem no mesmo pino do braço, então seus pistões atingem o ponto morto superior a um quarto de volta de distância."
+    },
+    "create_engines.ponder.split_pin.text_2": {
+      "h": "77d64487333a",
+      "t": "Um cilindro de quatro tempos dispara uma vez a cada 720°, então estes dois só podem disparar com uma diferença de 270° e 450°: um intervalo curto, seguido de um longo. Nenhuma configuração de braço ou came corrige isso enquanto eles compartilham um pino."
+    },
+    "create_engines.ponder.split_pin.text_3": {
+      "h": "2e60cd2aac57",
+      "t": "Clique com o botão direito em um Pino Dividido no Braço de Virabrequim. O braço agora tem dois pinos, um de metade do comprimento, e as duas bielas se encaixam em um de cada lado, lado a lado, ao longo do eixo."
+    },
+    "create_engines.ponder.split_pin.text_4": {
+      "h": "b4d59f886de8",
+      "t": "O braço agora mostra uma segunda caixa de valor abaixo do seu Ângulo do Braço: o Ângulo do Pino Dividido, em incrementos de 5°. Ele define a distância entre os dois pinos, metade de cada lado do Ângulo do Braço, para que o ponto morto superior de uma biela se mova para trás e o da outra para frente."
+    },
+    "create_engines.ponder.split_pin.text_5": {
+      "h": "a70cfda41ee3",
+      "t": "Defina para um quarto de volta aqui, ambos os pistões atingem o ponto máximo ao mesmo tempo e as câmeras os disparam a uma volta de distância: uma disparando a cada 360°, o mais uniformemente possível para dois cilindros."
+    },
+    "create_engines.ponder.split_pin.text_6": {
+      "h": "38eb65a55254",
+      "t": "O estilo Suave da Ferramenta de Sincronismo escolhe os ângulos dos pinos junto com os braços e as câmeras. Seus outros estilos os deixam como estão."
+    },
+    "create_engines.ponder.split_pin.text_7": {
+      "h": "7894f3cf6305",
+      "t": "Um V4 ou V6 funciona da mesma forma, com um pino em cada braço que possui um par de cilindros. Um braço com um cilindro, ou dois diretamente um em frente ao outro, não recebe nada disso. Use a tecla de furtividade com a mão vazia para remover um pino."
     },
     "create_engines.ponder.starter.header": {
       "h": "fc1b619aa65c",
@@ -4633,6 +4765,10 @@
       "h": "e02fd150eb2e",
       "t": "O óleo se deteriora com o uso, e uma carga gasta gera um pouco mais de arrasto. Configure uma Troca de Óleo no painel de valores do cárter: o óleo gasto é expelido como Óleo Usado enquanto o óleo novo bombeado ocupa o seu lugar."
     },
+    "create_engines.ponder.sump.text_7": {
+      "h": "3a35373db028",
+      "t": "O Óleo Usado precisa ser direcionado por tubulações, caso contrário, a troca será interrompida. Queime-o como um combustível de baixa qualidade, refine-o de volta em óleo ou transforme-o em carvão (veja 'Fazendo Combustível em uma Bacia'), ou queime-o em uma Torre de Queima."
+    },
     "create_engines.ponder.sump.text_8": {
       "h": "8939b9f3783c",
       "t": "Um Filtro de Óleo, clicado com o botão direito no cárter, reduz o envelhecimento e limpa o combustível do óleo."
@@ -4693,6 +4829,10 @@
       "h": "925c1b27a1d8",
       "t": "O ar mais frio é mais denso, portanto a mesma sobrepressão acomoda mais ar, e uma mistura que começa mais fria fica mais longe de inflamar antes da centelha. O núcleo custa cerca de 4 por cento da sobrepressão em pressão."
     },
+    "create_engines.ponder.supercharger.text_8": {
+      "h": "6c326a0dd201",
+      "t": "Estágios em série composta: o ar passa por cada compressor em sequência, então suas pressões se multiplicam, e cada turbina adiciona contra-pressão. Mas a válvula de alívio de uma turbocompressora monitora toda a carga, então turbocompressores empilhados só respeitam o limite máximo definido em qualquer um deles."
+    },
     "create_engines.ponder.supercharger.text_9": {
       "h": "9f77eb8b2d84",
       "t": "Estágios lado a lado, com uma ramificação que o ar pode seguir por qualquer um deles, compartilham o fluxo: os cilindros recebem sua pressão média e os rotores menores atingem a rotação mais cedo."
@@ -4716,6 +4856,10 @@
     "create_engines.ponder.throttle.text_3": {
       "h": "1654b76fa367",
       "t": "Sua Marcha Lenta, definida pelo painel de valores, é o quão aberta a válvula repousa sem sinal: 5%% a 100%% em passos de 5%%, e 20%% no início. Defina mais alto para um motor que deva operar em marcha lenta forte; defina baixo para um que deva apenas manter o motor girando suavemente."
+    },
+    "create_engines.ponder.throttle.text_4": {
+      "h": "1ae7da35cb58",
+      "t": "A redstone a abre, de forma uniforme, desde a posição de marcha lenta sem sinal até a abertura máxima com força total. Uma alavanca, botão ou placa de pressão podem ser colocados em qualquer face dela, e funcionam como um acelerador."
     },
     "create_engines.ponder.throttle.text_5": {
       "h": "ea752554fa09",
@@ -4864,6 +5008,18 @@
     "create_engines.ponder.troubleshooting_start.text_5": {
       "h": "095df2b654d0",
       "t": "Sem escapamento: o gás queimado precisa ter para onde ir. Uma Saída de Escapamento coberta ou submersa para o cilindro com a mesma certeza de não ter tubo algum."
+    },
+    "create_engines.ponder.troubleshooting_start.text_6": {
+      "h": "e19037055e48",
+      "t": "Sem faísca: gasolina, querosene, etanol e metanol não inflamam apenas pela compressão. Uma Vela precisa de uma Bateria carregada conectada ao motor, ou diesel em um Cárter fornece uma injeção piloto. Com os óculos, você verá a mensagem \"A vela não está gerando faísca\"."
+    },
+    "create_engines.ponder.troubleshooting_start.text_7": {
+      "h": "9a91ba989c04",
+      "t": "Nada girando: um motor parado precisa ser girado, por um Motor de Partida ou uma Manivela em seu Virabrequim, rápido o suficiente para aquecer a carga e abrir as válvulas. Um Motor de Partida gira um motor a faísca usando apenas uma Bateria carregada."
+    },
+    "create_engines.ponder.troubleshooting_start.text_8": {
+      "h": "7632971c446d",
+      "t": "Frio: um bloco frio arrasta e queima fracamente; etanol e óleo prensado são os piores, gasolina é o melhor. Abra um pouco o 'Corpo de Borboleta' e espere um minuto, ou coloque um 'Queimador de Blaze' ou fogueira acesa contra seu Trocador de Calor para que ele já esteja quente quando for ligado."
     },
     "create_engines.ponder.troubleshooting_start.text_9": {
       "h": "74699322ba4c",
@@ -5441,6 +5597,10 @@
       "h": "57d0553468df",
       "t": "Mais leve, com menos arrasto. Alimenta mais um turbo ou trocador de calor"
     },
+    "create_engines.tooltip.part.split_pin": {
+      "h": "4bb09e4ce3ac",
+      "t": "Vai em um 'Braço de Virabrequim': o braço recebe dois pinos, separados por seu ângulo, e as duas hastes de um 'V' nele se encaixam, uma em cada lado, para que o 'V' funcione de forma uniforme."
+    },
     "create_engines.tooltip.rod.heavy": {
       "h": "70baf55b1c37",
       "t": "Funcionamento mais suave, mas mais lento para ganhar rotação com um pouco mais de atrito. No modo de desgaste: suporta bem a carga"
@@ -5556,6 +5716,10 @@
     "create_engines.value.shift_profile.2": {
       "h": "9a085dd854f0",
       "t": "Esportivo"
+    },
+    "create_engines.value.split_angle": {
+      "h": "0a9bd2b80ba8",
+      "t": "Ângulo do Pino Dividido"
     },
     "create_engines.value.spring_pack": {
       "h": "00b73d04a15e",
@@ -5864,6 +6028,10 @@
     "item.create_engines.spark_plug": {
       "h": "6275a5bdd70c",
       "t": "Vela"
+    },
+    "item.create_engines.split_pin": {
+      "h": "301a25d39640",
+      "t": "Pino Dividido"
     },
     "item.create_engines.stock_gasket": {
       "h": "ab8de951a07c",
