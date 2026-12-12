@@ -196,12 +196,12 @@ public final class BlueprintRecorder {
 
 	private static Map<String, Integer> dials(Level level, BlockPos pos, String id) {
 		Map<String, Integer> values = new TreeMap<>();
-		List<EngineDials.Dial> dials = EngineDials.of(id);
-		if (dials.isEmpty())
-			return values;
 		BlockEntity entity = level.getBlockEntity(pos);
 		if (entity == null)
 			return values;
+		// The rod and gasket a player fitted, which are not on the block state
+		EngineFittings.read(entity, values);
+		List<EngineDials.Dial> dials = EngineDials.of(id);
 		for (EngineDials.Dial dial : dials) {
 			ScrollValueBehaviour behaviour = dial.on(entity);
 			if (behaviour != null)

@@ -286,6 +286,12 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 2.9.0
 
+- Fixed, **blueprints keep the light or heavy connecting rod and the gasket fitted in an engine.** A blueprint recorded only the
+  block state and the value-box dials, so a build from one put a standard rod in every cylinder and no gasket in any head, which
+  changes drag, mass and seal with the wear mode on or off. A recording now notes each rod that is not standard and each gasket
+  fitted (`rod` and `gasket` beside the dials; a plain engine's blueprint is unchanged), and a build fits them. A survival build pays for
+  the light or heavy rod in place of the standard one, and for each gasket, as new parts only. Applying a blueprint to an
+  engine already standing still leaves them alone.
 - New, **Balanced Crank Throw** (a Crank Throw with a zinc ingot deployed on it): counterweights that cancel 30 percent of the
   speed ripple of the cylinders on it, scaled by the share of an engine's throws that have them, without the mass of a flywheel.
   It has 15 percent more inertia than a Crank Throw (a Heavy-Duty one has twice), a little more friction (0.0145 where the
