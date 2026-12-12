@@ -1,12 +1,12 @@
-# Brazilian Portuguese (`pt_br`): 100% translated
+# Brazilian Portuguese (`pt_br`): 98% translated
 
 | | Lines |
 |---|---|
-| In the English | 1566 |
+| In the English | 1587 |
 | Translated and shipped | 1566 |
 | of which written by people | 0 |
 | of which made by the machine | 1566 |
-| Still English | 0 |
+| Still English | 21 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
