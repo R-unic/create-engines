@@ -217,7 +217,7 @@ public final class Turbocharger {
 
 	/** Temperature of the air leaving the compressor, ambient = 1. */
 	public double chargeTemperature() {
-		return 1 + (Math.pow(1 + boost(), HEAT_EXPONENT) - 1) / COMPRESSOR_EFFICIENCY;
+		return 1 + (StrictMath.pow(1 + boost(), HEAT_EXPONENT) - 1) / COMPRESSOR_EFFICIENCY;
 	}
 
 	/** Exhaust heat per second the turbine is being fed, from the last tick. */

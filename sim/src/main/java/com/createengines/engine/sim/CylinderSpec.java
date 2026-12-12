@@ -236,9 +236,9 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 	/** Cylinder volume at a crank angle measured from top dead centre, in degrees (slider-crank kinematics). */
 	public double volumeAt(double crankDegrees) {
 		double theta = Math.toRadians(crankDegrees);
-		double sin = Math.sin(theta);
+		double sin = StrictMath.sin(theta);
 		double rod = (1 - Math.sqrt(1 - rodRatio * rodRatio * sin * sin)) / rodRatio;
-		double stroke = 0.5 * ((1 - Math.cos(theta)) + rod);
+		double stroke = 0.5 * ((1 - StrictMath.cos(theta)) + rod);
 		return displacement * (clearanceVolume() + stroke);
 	}
 
@@ -269,7 +269,7 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 		private Geometry(CylinderSpec spec) {
 			for (int i = 0; i < volume.length; i++) {
 				volume[i] = spec.volumeAt((double) i / PER_DEGREE);
-				heat[i] = Math.pow(volume[i], CylinderModel.GAMMA - 1);
+				heat[i] = StrictMath.pow(volume[i], CylinderModel.GAMMA - 1);
 			}
 		}
 

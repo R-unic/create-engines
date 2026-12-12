@@ -25,7 +25,7 @@ public final class PortFlow {
 	public static double factor(double openings, int heads) {
 		if (Double.isNaN(openings) || heads <= 0)
 			return 0;
-		return Math.max(0, Math.min(1, 1 - Math.exp(-K * openings / heads)));
+		return Math.max(0, Math.min(1, 1 - StrictMath.exp(-K * openings / heads)));
 	}
 
 	/**

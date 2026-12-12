@@ -104,7 +104,7 @@ final class Ports {
 						 CycleStats current, CycleStats last) {
 		if (dt != clearingDt) {
 			clearingDt = dt;
-			clearingDecay = Math.exp(-dt / EXHAUST_CLEARING);
+			clearingDecay = StrictMath.exp(-dt / EXHAUST_CLEARING);
 		}
 		exhaustTemp = 1 + (exhaustTemp - 1) * clearingDecay;
 		if (rate <= 0)

@@ -193,7 +193,7 @@ public final class Chamber {
 		double v1 = geometry.volume(to);
 
 		double p0 = charge.pressure(v0);
-		charge.temperature *= Math.pow(v0 / v1, CylinderModel.HEATING_EXPONENT);
+		charge.temperature *= StrictMath.pow(v0 / v1, CylinderModel.HEATING_EXPONENT);
 		double p1 = charge.pressure(v1);
 		double work = (0.5 * (p0 + p1) - 1) * (v1 - v0);
 

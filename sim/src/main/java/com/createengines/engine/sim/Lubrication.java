@@ -130,7 +130,7 @@ public final class Lubrication {
 	public void refresh(double mb) {
 		if (mb <= 0)
 			return;
-		double share = 1 - Math.exp(-mb / CHARGE_VOLUME);
+		double share = 1 - StrictMath.exp(-mb / CHARGE_VOLUME);
 		setCondition(condition + (1 - condition) * share);
 		setDilution(dilution * (1 - share));
 	}

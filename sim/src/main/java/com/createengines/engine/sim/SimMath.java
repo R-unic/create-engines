@@ -76,7 +76,7 @@ public final class SimMath {
 	 */
 	static double approach(double x) {
 		if (x > 0.25)
-			return 1 - Math.exp(-x);
+			return 1 - StrictMath.exp(-x);
 		return x * (1 - x * (1 / 2d - x * (1 / 6d - x * (1 / 24d - x * (1 / 120d - x * (1 / 720d - x / 5040d))))));
 	}
 

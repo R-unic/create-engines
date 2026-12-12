@@ -33,7 +33,7 @@ public final class Altitude {
 	public static double density(double y, double start, double scale, double floor) {
 		if (Double.isNaN(y))
 			return 1;
-		return clamp(Math.exp(-(y - start) / Math.max(1e-6, scale)), floor);
+		return clamp(StrictMath.exp(-(y - start) / Math.max(1e-6, scale)), floor);
 	}
 
 	/** A density (or a pressure read from another mod) held between {@code floor} and 1; not a number is 1, no change. */

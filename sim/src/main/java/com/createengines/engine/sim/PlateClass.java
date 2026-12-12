@@ -20,7 +20,7 @@ public final class PlateClass {
 	/** The blend of the engine that rates {@link #MIN_RATING}: one crude cylinder on plant oil ({@code PlateClassTest}). */
 	static final double LOW = 6.794528017255627;
 	/** The blend of the engine that rates {@link #MAX_RATING}: 32 precision cylinders, gasoline, two turbos, an intercooler. */
-	static final double HIGH = 11.811227656766446;
+	static final double HIGH = 11.831982309061013;
 	/** How far peak power or peak torque has to move from the stamp before the stamp is out of date, so rounding never does. */
 	public static final double STALE_SHARE = 0.02;
 
@@ -51,7 +51,7 @@ public final class PlateClass {
 
 	/** The blend the rating is scaled from. */
 	public static double blend(double power, double torque) {
-		return POWER_WEIGHT * Math.log(power) + TORQUE_WEIGHT * Math.log(torque);
+		return POWER_WEIGHT * StrictMath.log(power) + TORQUE_WEIGHT * StrictMath.log(torque);
 	}
 
 	/**

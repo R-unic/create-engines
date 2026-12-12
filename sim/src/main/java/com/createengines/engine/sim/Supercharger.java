@@ -123,7 +123,7 @@ public final class Supercharger {
 
 	/** Boost the blower would make at this speed if nothing were bled off. */
 	public double potential() {
-		return FULL_BOOST * Math.pow(rotorSpeed(), SPEED_EXPONENT);
+		return FULL_BOOST * StrictMath.pow(rotorSpeed(), SPEED_EXPONENT);
 	}
 
 	/** Share of a plain blower's drag on the shaft that this one takes. */
@@ -157,12 +157,12 @@ public final class Supercharger {
 
 	/** Temperature of the air leaving the blower, ambient = 1. */
 	public double chargeTemperature() {
-		return 1 + (Math.pow(1 + boost, HEAT_EXPONENT) - 1) / (variableDrive ? VARIABLE_EFFICIENCY : COMPRESSOR_EFFICIENCY);
+		return 1 + (StrictMath.pow(1 + boost, HEAT_EXPONENT) - 1) / (variableDrive ? VARIABLE_EFFICIENCY : COMPRESSOR_EFFICIENCY);
 	}
 
 	/** Follows the shaft for one tick. */
 	void tick(double dt) {
 		double target = dump ? 0 : held(potential());
-		boost += (target - boost) * (1 - Math.exp(-dt / (variableDrive ? VARIABLE_RESPONSE : RESPONSE)));
+		boost += (target - boost) * (1 - StrictMath.exp(-dt / (variableDrive ? VARIABLE_RESPONSE : RESPONSE)));
 	}
 }

@@ -86,6 +86,6 @@ public record CamProfile(double intakeOpen, double intakeClose, double exhaustOp
 		double into = SimMath.wrap(angle - open);
 		if (into >= duration)
 			return 0;
-		return Math.sin(Math.PI * into / duration);
+		return StrictMath.sin(Math.PI * into / duration);
 	}
 }

@@ -35,11 +35,11 @@ public final class SpringPack {
 
 	/** What the server's resonance is multiplied by: exactly 1 at the middle setting, so an untouched flywheel is unchanged. */
 	public static double resonanceFactor(int setting) {
-		return Math.pow(RESONANCE_RATIO, position(setting));
+		return StrictMath.pow(RESONANCE_RATIO, position(setting));
 	}
 
 	/** What the server's secondary mass is multiplied by: exactly 1 at the middle setting. */
 	public static double massFactor(int setting) {
-		return Math.pow(MASS_RATIO, position(setting));
+		return StrictMath.pow(MASS_RATIO, position(setting));
 	}
 }

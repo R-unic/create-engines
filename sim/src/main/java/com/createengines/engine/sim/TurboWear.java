@@ -56,7 +56,7 @@ public final class TurboWear {
 			return 0;
 		double past = Math.max(0, (Wear.clamp(wear) - Wear.FAILURE_FROM) / (1 - Wear.FAILURE_FROM));
 		double b = Double.isFinite(boost) ? SimMath.clamp(boost, 0, MAX_BOOST) : 0;
-		double over = Math.pow(2, Math.min(20, Math.max(0, b - OVERSPEED)));
+		double over = StrictMath.pow(2, Math.min(20, Math.max(0, b - OVERSPEED)));
 		double load = Math.max(1, b / REFERENCE_BOOST);
 		return Math.min(1, FAILURE_RATE * past * past * past * load * over * Math.max(0, dt) * Balance.failureChance);
 	}

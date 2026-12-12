@@ -31,7 +31,7 @@ public final class Throttle {
 	 */
 	public static double fuelTrim(double opening) {
 		double clamped = Math.max(0, Math.min(1, opening));
-		return (1 - Math.exp(-AIR_CURVE * clamped)) / (1 - Math.exp(-AIR_CURVE));
+		return (1 - StrictMath.exp(-AIR_CURVE * clamped)) / (1 - StrictMath.exp(-AIR_CURVE));
 	}
 
 	/**
