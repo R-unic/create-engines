@@ -2,16 +2,22 @@ package com.createengines.content.refinery;
 
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 import com.createengines.compat.pollution.PollutionCompat;
 import com.createengines.config.CEConfig;
 import com.createengines.engine.sim.Emissions;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CEFluids;
+import com.createengines.registry.CELang;
+import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -26,7 +32,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
  * The used oil a Flare Stack holds to burn off. It takes used oil and nothing else, from its sides and its foot (not
  * its top), and {@link FlareStackBlock} burns it at a fixed rate. The oil is simply gone: no engine oil comes back.
  */
-public class FlareStackBlockEntity extends BlockEntity {
+public class FlareStackBlockEntity extends BlockEntity implements IHaveGoggleInformation {
 
 	/** Millibuckets the stack holds. */
 	public static final int CAPACITY = 1000;
@@ -54,6 +60,29 @@ public class FlareStackBlockEntity extends BlockEntity {
 
 	public boolean oilFlame() {
 		return oilFlame;
+	}
+
+	/**
+	 * What goggles say: whether it is burning Used Oil off (the flame is what the client knows; the tank is not sent), and
+	 * what it takes when it is not.
+	 */
+	@Override
+	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
+		CELang.translate("goggles.flare_stack")
+			.forGoggles(tooltip);
+		if (oilFlame)
+			CELang.translate("goggles.flare_stack.burning", BURN_PER_LOOK * 2)
+				.style(ChatFormatting.GOLD)
+				.forGoggles(tooltip, 1);
+		else
+			CELang.translate("goggles.flare_stack.idle")
+				.style(ChatFormatting.GRAY)
+				.forGoggles(tooltip, 1);
+		if (isPlayerSneaking)
+			CELang.translate("goggles.flare_stack.hint")
+				.style(ChatFormatting.DARK_GRAY)
+				.forGoggles(tooltip, 1);
+		return true;
 	}
 
 	/** The pipe-facing handler of a side; nothing from the top. */

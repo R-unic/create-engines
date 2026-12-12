@@ -48,6 +48,24 @@ public class FlareStackOilGameTests {
 			.getValue(FlareStackBlock.LIT), "Lit while it burns oil"));
 	}
 
+	/**
+	 * What the goggle line reads on the client is the synced flame: off with no oil, on once oil burns, off again when it runs
+	 * dry. (The tooltip itself is built on the client, which a GameTest server cannot load.)
+	 */
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void theFlameTheGogglesReadFollowsTheOil(GameTestHelper helper) {
+		helper.setBlock(AT, CEBlocks.FLARE_STACK.getDefaultState());
+		FlareStackBlockEntity stack = helper.getBlockEntity(AT);
+		helper.assertTrue(!stack.oilFlame(), "An empty stack is not burning oil");
+		stack.fluidCapability(Direction.NORTH)
+			.fill(used(100), FluidAction.EXECUTE);
+		helper.runAfterDelay(15, () -> helper.assertTrue(stack.oilFlame(), "Burning oil once it has some"));
+		helper.succeedWhen(() -> {
+			helper.assertTrue(stack.stored() == 0, "The oil is burned off");
+			helper.assertTrue(!stack.oilFlame(), "Not burning once it is dry");
+		});
+	}
+
 	/** Only used oil goes in, and nothing comes out, and the top takes no pipe. */
 	@GameTest(template = "empty")
 	public static void refusesEverythingButUsedOil(GameTestHelper helper) {

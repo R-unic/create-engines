@@ -490,6 +490,11 @@ public final class CELang {
 			"Sits in an intake run. The air goes through its two ends; the liquid goes in on a side. While it is on, the cylinders on its intake draw a denser, colder charge, and a high compression engine may pre-ignite sooner. It uses liquid only while they burn");
 
 		raw("goggles.sump", "Oil Sump");
+		raw("goggles.flare_stack", "Flare Stack");
+		raw("goggles.flare_stack.burning", "Burning off Used Oil: %1$s mB a second");
+		raw("goggles.flare_stack.idle", "No Used Oil to burn");
+		raw("goggles.flare_stack.hint",
+			"Used Oil piped into a side or the foot is burned off for good, lit on a column or not. It takes nothing else, and nothing from the top");
 		raw("tooltip.jerry_can.empty", "Empty: holds %1$s mB of one fluid");
 		raw("tooltip.jerry_can.pour", "Sneak and use on a block to pour a bucket of it onto the ground");
 		raw("tooltip.jerry_can.holds", "%1$s / %2$s mB of %3$s");

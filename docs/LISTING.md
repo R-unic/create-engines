@@ -356,7 +356,8 @@ that changes how an existing engine behaves says so in its changelog. More on
   smoke thick and black. With Pollution of the Realms installed, burning used oil puts carbon and sulfur into the air above the stack
   (two times an engine's figures for the same oil, under the same area cap and the same off switch as an engine's outlet); under
   water, or with fluid on top, it releases none. A stack on a Condenser still burns the column's gas as before. New: block entity
-  `flare_stack`, saved key `OilFlame` (and the tank's own) on it.
+  `flare_stack`, saved key `OilFlame` (and the tank's own) on it. Goggles on the stack say whether it is burning off Used Oil (and the
+  50 mB a second) or has none to burn, with what it takes on sneak; the refinery page already says it.
 - **Added, config for the transmission's gear ratios (existing builds are not affected):** `transmission.firstGearRatio` (12 by default)
   sets the ratio of first gear, with the thirteen forward gears spaced evenly down to the direct thirteenth, and `transmission.reverseRatio`
   (3 by default) sets reverse. The defaults are the ratios as they were, so nothing moves until you change them.
