@@ -192,6 +192,9 @@ The guides are in the repository: [PACKS.md](https://github.com/R-unic/create-en
 [CONFIG.md](https://github.com/R-unic/create-engines/blob/master/docs/CONFIG.md) and
 [DATA.md](https://github.com/R-unic/create-engines/blob/master/docs/DATA.md).
 
+Featured modpacks: [Create Aeronautics Skyforge Chronicles](https://www.curseforge.com/minecraft/modpacks/create-aeronautics-skyforge-chronicles)
+by XsilverthornX.
+
 ## 🧩 For addon authors
 
 A public API under its own version, frozen at 2.0: read any engine (`EngineApi.viewAt`), listen to its state changes

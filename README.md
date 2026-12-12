@@ -279,6 +279,9 @@ covers only what its checks try, not every way of playing the two together.
 - In game, **`/ce`** (game master) shows what the config and the data packs are really doing: `/ce config`, `/ce fuels`,
   `/ce parts`, `/ce api`, and `/ce preset <casual|standard|expert>` (admin) to apply a preset.
 
+Featured modpacks: [Create Aeronautics Skyforge Chronicles](https://www.curseforge.com/minecraft/modpacks/create-aeronautics-skyforge-chronicles)
+by XsilverthornX.
+
 ## Recommended: raise Create's RPM limit
 
 Create caps rotation at 256 RPM by default, and engines hit that ceiling. We recommend raising it: in
