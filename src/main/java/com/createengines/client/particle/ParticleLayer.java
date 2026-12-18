@@ -8,6 +8,8 @@ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 
+import org.lwjgl.opengl.GL11;
+
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -37,6 +39,10 @@ final class ParticleLayer implements ParticleRenderType {
 
 	@Override
 	public BufferBuilder begin(Tesselator tesselator, TextureManager textures) {
+		// Set, not inherited: another mod's pass (Sodium and its add-ons) may have left depth testing off, and then the
+		// layer would paint over blocks
+		RenderSystem.enableDepthTest();
+		RenderSystem.depthFunc(GL11.GL_LEQUAL);
 		RenderSystem.depthMask(layer.writesDepth());
 		RenderSystem.setShader(GameRenderer::getParticleShader);
 		RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
