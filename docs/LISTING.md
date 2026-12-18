@@ -207,6 +207,7 @@ that changes how an existing engine behaves says so in its changelog. More on
   Anything heavier on the line (presses, a generator) is still not carried until the engine fires, and a starter turned by
   a shaft carries nothing extra. It lasts a minute from the engine's last firing, so batteries kept full by another mod's
   generator cannot run a dry engine's line for ever.
+- Changed, **empty Jerry Cans stack**: empty cans stack to 16 like empty buckets; a can with fluid in it still stacks to one.
 
 ## Changelog for 2.9.3
 
