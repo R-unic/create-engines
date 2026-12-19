@@ -1,14 +1,9 @@
-# Power Grid 0.6.2: 88.8% (8/9)
+# Power Grid 0.6.2: 100% (9/9)
 
 **A score is not a verdict on your game.** Below 100% does not mean you will see a problem: what failed may be
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/50464802351), with its logs and reports.
+[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/50541232995), with its logs and reports.
 
-## Failed GameTests
-
-~~~text
-adrycellisnotwornbythecoldbutaplainbatteryis failed at -5565600, -60, 3370778! Both are in the cold: 0.0
-dryenginerunsslowerthananoiledone failed at -5565667, -60, 3374336! A dry engine should top out well below an oiled one's 150+: EngineSummary[state=RUNNING, rpm=406.20865, availableTorque=3.590726, loadTorque=0.0, fuelPerMinute=19.906176, ripple=0.12924406, firing=1, cylinders=1, inertia=0.65, lubrication=0.0, starterEngaged=false, firingAngles=[F@32466eaa, lines=1, thinning=0.0, roughness=0.38546 ...
-~~~
+Every check passed.
