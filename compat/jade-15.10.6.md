@@ -4,7 +4,7 @@
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/50378988714), with its logs and reports.
+[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/50464802351), with its logs and reports.
 
 ## Failed checks
 
@@ -18,16 +18,16 @@ The overlay shows a transmission's gear: this mod gives Jade nothing for a trans
 ## Failed GameTests
 
 ~~~text
-ashaftputbackintoarevvinglineturnsatthecurrentspeed failed at -12558651, -60, 5021200! At tick 1499 the engine stopped: engine 0.0 rpm, STALLED
+dryenginerunsslowerthananoiledone failed at 3801288, -60, 5706776! A dry engine should top out well below an oiled one's 150+: EngineSummary[state=RUNNING, rpm=406.20865, availableTorque=3.590726, loadTorque=0.0, fuelPerMinute=19.906176, ripple=0.12924406, firing=1, cylinders=1, inertia=0.65, lubrication=0.0, starterEngaged=false, firingAngles=[F@453105c4, lines=1, thinning=0.0, roughness=0.385461 ...
 ~~~
 
 ## Errors in the log
 
 ~~~text
-[18Dec2026 20:24:28.427] [Netty Local Client IO #0/ERROR] [net.minecraft.network.Connection/]: Exception caught in connection
-[18Dec2026 20:24:29.280] [Netty Local Client IO #0/ERROR] [net.minecraft.CrashReport/]: Negative index in crash report handler (22/27)
-[18Dec2026 20:24:29.287] [Netty Local Client IO #0/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 4e33bbe3-d4b3-4791-9e7e-41964b725aa4
-[18Dec2026 20:24:29.555] [Render thread/ERROR] [net.minecraft.client.Minecraft/FATAL]: Unreported exception thrown!
-[18Dec2026 20:24:31.029] [Render thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 2d261d94-5ab3-4c96-8593-e09ddd74e9b8
-[18Dec2026 20:24:31.041] [Render thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 282de8ef-46e2-4970-966f-4ee53f945c6a
+[19Dec2026 08:31:48.565] [Netty Local Client IO #0/ERROR] [net.minecraft.network.Connection/]: Exception caught in connection
+[19Dec2026 08:31:49.037] [Netty Local Client IO #0/ERROR] [net.minecraft.CrashReport/]: Negative index in crash report handler (22/27)
+[19Dec2026 08:31:49.043] [Netty Local Client IO #0/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 14377ba2-ff26-4187-87ec-689b0f6d8a55
+[19Dec2026 08:31:49.287] [Render thread/ERROR] [net.minecraft.client.Minecraft/FATAL]: Reported exception thrown!
+[19Dec2026 08:31:50.290] [Render thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID ef11f0f4-c49a-48a0-b690-3809a76b4cff
+[19Dec2026 08:31:50.298] [Render thread/FATAL] [net.neoforged.neoforge.common.NeoForgeMod/]: Preparing crash report with UUID 0ea2259e-b00e-4e05-af0f-3013000ab41b
 ~~~
