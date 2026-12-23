@@ -138,6 +138,8 @@ No limit was changed. If one fails again, record the figure here and look for th
   Both are ported (Copycats+ 3.0.10, `copycats` row).
 - Forge: `port-build`, all 1142 GameTests, the same with the `copycats` row, the client audit and the six client compat
   rows pass.
+- `port-jar` and `port-jar-neo` pass: server 14 pass, 1 warn (the first-run config correction); client 14 of 16 mixins,
+  the other two for GameTests only.
 - The audit plays sound and saves the game's options in its run folder: muting the game in its own menu fails the `threads`
   checks, and the saved volume of 0 then fails every later run of that row until its `options.txt` is deleted.
 
