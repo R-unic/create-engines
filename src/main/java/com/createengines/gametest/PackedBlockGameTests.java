@@ -12,6 +12,7 @@ import com.createengines.registry.CEPackBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.minecraft.core.BlockPos;
@@ -36,7 +37,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class PackedBlockGameTests {
 
 	private static final BlockPos PACK = new BlockPos(12, 2, 2);
-	private static final BlockPos SHAFT = PACK.east();
 
 	private static BlockState packState(boolean wet) {
 		return CEPackBlocks.PACKED_ENGINE.getDefaultState()
@@ -46,10 +46,18 @@ public class PackedBlockGameTests {
 
 	private static PackedEngineBlockEntity packAt(GameTestHelper helper, BlockPos at, boolean wet, PackedDesign design, PackSize size) {
 		helper.setBlock(at, packState(wet));
-		helper.setBlock(at.east(), TestEngine.axisX(AllBlocks.SHAFT.getDefaultState()));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(at);
 		pack.pack(design, size);
+		// The pack turns to where the design's own shaft leaves; a shaft goes against that face
+		Direction face = faceOf(helper, at);
+		helper.setBlock(at.relative(face), AllBlocks.SHAFT.getDefaultState()
+			.setValue(RotatedPillarKineticBlock.AXIS, face.getAxis()));
 		return pack;
+	}
+
+	private static Direction faceOf(GameTestHelper helper, BlockPos at) {
+		return helper.getBlockState(at)
+			.getValue(DirectionalKineticBlock.FACING);
 	}
 
 	private static CylinderHeadBlockEntity headOf(PackedEngine engine) {
@@ -70,8 +78,8 @@ public class PackedBlockGameTests {
 				.state() == EngineState.RUNNING, "The engine inside should run: " + engine.summary());
 			helper.assertTrue(pack.calculateAddedStressCapacity() > 0, "The pack should offer capacity");
 			helper.assertTrue(pack.getSpeed() != 0, "The pack should turn");
-			helper.assertTrue(((KineticBlockEntity) helper.getBlockEntity(SHAFT)).getSpeed() == pack.getSpeed(),
-				"The shaft on its output face should turn with it, not " + ((KineticBlockEntity) helper.getBlockEntity(SHAFT)).getSpeed());
+			helper.assertTrue(((KineticBlockEntity) helper.getBlockEntity(PACK.relative(faceOf(helper, PACK)))).getSpeed() == pack.getSpeed(),
+				"The shaft on its output face should turn with it, not " + ((KineticBlockEntity) helper.getBlockEntity(PACK.relative(faceOf(helper, PACK)))).getSpeed());
 			helper.succeed();
 		});
 	}
@@ -90,7 +98,6 @@ public class PackedBlockGameTests {
 			CompoundTag saved = pack.saveWithFullMetadata(helper.getLevel()
 				.registryAccess());
 			helper.setBlock(copy, packState(false));
-			helper.setBlock(copy.east(), TestEngine.axisX(AllBlocks.SHAFT.getDefaultState()));
 			PackedEngineBlockEntity loaded = (PackedEngineBlockEntity) helper.getBlockEntity(copy);
 			loaded.loadWithComponents(saved, helper.getLevel()
 				.registryAccess());
@@ -136,7 +143,7 @@ public class PackedBlockGameTests {
 		helper.runAfterDelay(150, () -> {
 			helper.assertTrue(pack.engine() == null, "A pack under water does not start its engine");
 			helper.assertTrue(pack.getSpeed() == 0 && pack.calculateAddedStressCapacity() == 0, "A pack under water offers nothing");
-			helper.assertTrue(((KineticBlockEntity) helper.getBlockEntity(SHAFT)).getSpeed() == 0, "Its shaft stands still");
+			helper.assertTrue(((KineticBlockEntity) helper.getBlockEntity(PACK.relative(faceOf(helper, PACK)))).getSpeed() == 0, "Its shaft stands still");
 			helper.succeed();
 		});
 	}

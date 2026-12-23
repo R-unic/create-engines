@@ -305,6 +305,13 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<com.createengines.content.pack.PackedEngineBlockEntity> PACKED_ENGINE = REGISTRATE
 		.blockEntity("packed_engine", com.createengines.content.pack.PackedEngineBlockEntity::new)
 		.validBlocks(CEPackBlocks.PACKED_ENGINE)
+		.renderer(() -> com.createengines.client.PackedEngineRenderer::new)
+		.register();
+
+	public static final BlockEntityEntry<com.createengines.content.pack.PackedPartBlockEntity> PACKED_PART = REGISTRATE
+		.blockEntity("packed_engine_part", com.createengines.content.pack.PackedPartBlockEntity::new)
+		.validBlocks(CEPackBlocks.PACKED_PART)
+		.renderer(() -> com.createengines.client.PackedPartRenderer::new)
 		.register();
 
 	/** The blocks Create puts in its own casings, as ours: a shaft or cog clad in Engine Casing. */
@@ -358,6 +365,7 @@ public final class CEBlockEntities {
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ROTOR_HOUSING.get(),
 			(be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_ENGINE.get(), (be, side) -> be.fluidCapability(side));
+		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, PACKED_PART.get(), (be, side) -> be.fluidCapability(side));
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, SUMP.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, RADIATOR.get(), (be, side) -> be.fluidCapability());
 		event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, NITROUS_VAPORISER.get(), (be, side) -> be.fluidCapability(side));

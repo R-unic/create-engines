@@ -84,7 +84,7 @@ public final class PackScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("A Packed Engine runs a whole engine design at a fraction of its size. Its shaft is on the face it points at, and it turns whatever is attached there.")
+			.text("A Packed Engine runs a whole engine design at a fraction of its size. A big design takes a casing of several blocks. Its shaft is where the design's own shaft leaves it.")
 			.pointAt(util.vector()
 				.topOf(pack))
 			.placeNearTarget();

@@ -115,6 +115,10 @@ public final class EngineBench {
 			return Result.of(Status.TOO_BIG);
 		}
 
+		PackCasing casing = PackedEngine.casing(level, captured, size);
+		if (casing.volume() > PackSize.MAX_CELLS)
+			return Result.of(Status.TOO_BIG);
+
 		boolean free = player.isCreative();
 		PartPayment bill = new PartPayment();
 		for (Blueprint.Part part : blueprint.parts()) {
@@ -129,13 +133,13 @@ public final class EngineBench {
 				return new Result(Status.MISSING, ItemStack.EMPTY, PackRules.Reason.NONE, shortOf);
 			bill.take(player);
 		}
-		return new Result(Status.PACKED, packedItem(captured, size), PackRules.Reason.NONE, List.of());
+		return new Result(Status.PACKED, packedItem(captured, size, casing), PackRules.Reason.NONE, List.of());
 	}
 
 	/** The Packed Engine item holding {@code design} at {@code size}, as a broken pack drops it. */
-	public static ItemStack packedItem(PackedDesign design, PackSize size) {
+	public static ItemStack packedItem(PackedDesign design, PackSize size, PackCasing casing) {
 		ItemStack stack = new ItemStack(CEPackBlocks.PACKED_ENGINE.asItem());
-		stack.set(CEComponents.PACKED_DESIGN.get(), PackedEngineBlockEntity.packedTag(design, size));
+		stack.set(CEComponents.PACKED_DESIGN.get(), PackedEngineBlockEntity.packedTag(design, size, casing));
 		return stack;
 	}
 

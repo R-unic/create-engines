@@ -18,6 +18,11 @@ FILE_RULES = [
     # loadWithComponents is load by now, with the registries still after the tag
     (PACK + 'PackedDesign.java', r'target\.load\(entry\.data\(\), template\.registryAccess\(\)\);', 'target.load(entry.data());'),
     (PACK + 'PackedEngineBlockEntity.java', r'readPacked\(packed, level\.registryAccess\(\)\);', 'readPacked(packed);'),
+    (PACK + 'PackedDesign.java', r'target\.handleUpdateTag\(entry\.data\(\), template\.registryAccess\(\)\);',
+     'target.handleUpdateTag(entry.data());'),
+    # 1.20.1's playerWillDestroy returns nothing
+    (PACK + 'PackedPartBlock.java', r'public BlockState playerWillDestroy\(', 'public void playerWillDestroy('),
+    (PACK + 'PackedPartBlock.java', r'return super\.playerWillDestroy\(', 'super.playerWillDestroy('),
     (BASE + 'registry/CEBlockstates.java',
      r'(?s)\.apply\(net\.minecraft\.world\.level\.storage\.loot\.functions\.CopyComponentsFunction[^;]*?PACKED_DESIGN\.get\(\)\)\)',
      '.apply(' + SHIM + 'CopyCarriedData.builder())'),

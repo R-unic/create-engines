@@ -24,12 +24,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Setting a packed engine down at full size (benchtop designer, docs/ROADMAP-3.0.md, stage 1): sneak and wrench the pack. The
- * design's box is laid out in the world with its lowest corner where the pack stands, every block with the final state and the
+ * design's box is laid out in the world with its lowest corner at the pack casing's, every block with the final state and the
  * whole of the data it had as the pack ran (fuel, wear, paint, gears), and the empty casing is handed back.
  * <p>
  * It is all or nothing. The whole box has to be clear (air or replaceable, nobody standing in a solid block's place) and the
  * player has to be allowed to build in every cell, asked through the ordinary place event so claim mods are honoured; if not,
- * nothing changes and the first blocked cells are named. The pack's own cell counts as clear.
+ * nothing changes and the first blocked cells are named. The pack's own casing counts as clear.
  */
 public final class PackUnpacker {
 
@@ -80,10 +80,13 @@ public final class PackUnpacker {
 		if (design == null)
 			return Result.of(Status.EMPTY);
 
+		// The design's lowest corner is the casing's, which the pack need not stand in
+		BlockPos corner = pack.casing() == null ? at : pack.casing()
+			.corner(at);
 		List<Placement> placements = new ArrayList<>(design.entries()
 			.size());
 		for (PackedDesign.Entry entry : design.entries())
-			placements.add(new Placement(at.offset(entry.offset()), entry));
+			placements.add(new Placement(corner.offset(entry.offset()), entry));
 		placements.sort(Comparator.comparingInt((Placement p) -> p.pos.getY()));
 
 		for (Placement placement : placements)
@@ -93,7 +96,7 @@ public final class PackUnpacker {
 
 		List<Component> lines = new ArrayList<>();
 		for (Placement placement : placements) {
-			if (placement.pos.equals(at))
+			if (placement.pos.equals(at) || pack.isPart(placement.pos))
 				continue;
 			BlockState there = level.getBlockState(placement.pos);
 			boolean taken = !(there.isAir() || there.canBeReplaced()) || isOccupied(player, level, placement);

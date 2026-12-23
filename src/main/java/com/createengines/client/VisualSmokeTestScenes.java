@@ -46,6 +46,8 @@ final class VisualSmokeTestScenes {
 			Minecraft.getInstance().options.hideGui = true;
 			server(server -> {
 				var level = server.overworld();
+				// Before anything is added to it, the engine as it stands is packed: see packs()
+				packs(level);
 				// The outlet moves out a block and a muffler takes its place against the head
 				level.setBlock(origin.offset(TestEngine.EXHAUST.west()), CEBlocks.EXHAUST_OUTLET.getDefaultState()
 					.setValue(PortOpeningBlock.FACING, Direction.WEST), 3);
@@ -77,6 +79,14 @@ final class VisualSmokeTestScenes {
 		STEPS.add(new Step(start + 200, () -> Minecraft.getInstance().options.hideGui = false));
 		goggles("muffled_crank", start + 205, 1.5, 2.0, 0.4, 0, 28);
 		goggles("sump", start + 235, 3.5, 2.0, 0.4, 0, 28);
+		// The packed engines, two frames apart so their moving parts can be told to move
+		STEPS.add(new Step(start + 265, () -> {
+			Minecraft.getInstance().options.hideGui = true;
+			view(13.5, 4.5, -7, 0, 28);
+		}));
+		STEPS.add(new Step(start + 290, () -> shot("packs_0")));
+		STEPS.add(new Step(start + 291, () -> shot("packs_1")));
+		STEPS.add(new Step(start + 295, () -> Minecraft.getInstance().options.hideGui = false));
 		// The pages that are new, and those that gained steps
 		ponder("refinery", start + 300, CEBlocks.REBOILER::asStack, 80, 200, 380, 560, 700, 860);
 		// The reboiler's second page; its first is the column itself
@@ -85,6 +95,24 @@ final class VisualSmokeTestScenes {
 		ponder("jerry_can", start + 2900, CEItems.JERRY_CAN::asStack, 100, 250, 400);
 		STEPS.add(new Step(start + 3700, () -> Minecraft.getInstance()
 			.stop()));
+	}
+
+	/** The test engine packed at each size, set down east of where it stands (benchtop designer). */
+	private static void packs(net.minecraft.server.level.ServerLevel level) {
+		List<BlockPos> blocks = new java.util.ArrayList<>();
+		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(0, 1, 1), origin.offset(7, 6, 5)))
+			if (!level.getBlockState(pos)
+				.isAir() && !level.getBlockState(pos)
+					.is(Blocks.BARRIER) && !pos.equals(origin.offset(TestEngine.MOTOR)))
+				blocks.add(pos.immutable());
+		var design = com.createengines.content.pack.PackedDesign.capture(level, blocks);
+		var sizes = com.createengines.content.pack.PackSize.values();
+		for (int i = 0; i < sizes.length; i++) {
+			BlockPos at = origin.offset(10 + i * 4, 1, -3);
+			level.setBlock(at, com.createengines.registry.CEPackBlocks.PACKED_ENGINE.getDefaultState(), 3);
+			if (level.getBlockEntity(at) instanceof com.createengines.content.pack.PackedEngineBlockEntity pack)
+				pack.pack(design, sizes[i]);
+		}
 	}
 
 	static final BlockPos REFINERY_OFFSET = new BlockPos(0, 0, 14);

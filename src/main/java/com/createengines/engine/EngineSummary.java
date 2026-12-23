@@ -93,6 +93,14 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			starterEngaged, firingAngles, 1, 0, 0, 1, 0, 0, false, false, 0, 0, Diagnosis.Health.HEALTHY, Diagnosis.Cause.NONE, 0, 0, List.of(), 0);
 	}
 
+	/** The same engine as it is to be heard: firing as at {@code heardRpm}, out of pipes of the shape {@code heard}. */
+	public EngineSummary heardAs(float heardRpm, EngineSound heard) {
+		return new EngineSummary(state, heardRpm, availableTorque, loadTorque, fuelPerMinute, ripple, firing, cylinders, inertia,
+			lubrication, starterEngaged, firingAngles, lines, thinning, roughness, condition, temperature, coolantRate, pilot,
+			filtered, flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, wear, failures, heard,
+			intakeDirt, intakeCelsius);
+	}
+
 	/** Whether the block is still giving up its heat with the crank stopped. */
 	public boolean cooling() {
 		return com.createengines.engine.sim.Thermal.isCooling(temperature, state.turning());

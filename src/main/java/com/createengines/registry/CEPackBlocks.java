@@ -5,11 +5,14 @@ import static com.createengines.registry.CEBlockstates.*;
 
 import com.createengines.content.pack.EngineBenchBlock;
 import com.createengines.content.pack.PackedEngineBlock;
+import com.createengines.content.pack.PackedEngineItem;
+import com.createengines.content.pack.PackedPartBlock;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.ModelGen;
 import com.simibubi.create.foundation.data.SharedProperties;
 import com.simibubi.create.foundation.data.TagGen;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 import com.tterrag.registrate.util.entry.BlockEntry;
 
 import net.minecraft.world.level.material.MapColor;
@@ -25,12 +28,32 @@ public final class CEPackBlocks {
 		REGISTRATE.block("packed_engine", PackedEngineBlock::new)
 			.initialProperties(SharedProperties::softMetal)
 			.properties(p -> part(p)
-				.mapColor(MapColor.METAL))
+				.mapColor(MapColor.METAL)
+				.dynamicShape()
+				.noOcclusion())
 			.transform(TagGen.pickaxeOnly())
 			.blockstate((c, p) -> BlockStateGen.directionalBlockIgnoresWaterlogged(c, p, s -> AssetLookup.partialBaseModel(c, p)))
 			.loot(CEBlockstates::keepsDesign)
-			.item()
+			.item(PackedEngineItem::new)
 			.transform(ModelGen.customItemModel())
+			.register();
+
+	/** The rest of a packed engine bigger than one block: the other cells of its casing. It has no item and drops nothing itself. */
+	public static final BlockEntry<PackedPartBlock> PACKED_PART =
+		REGISTRATE.block("packed_engine_part", PackedPartBlock::new)
+			.initialProperties(SharedProperties::softMetal)
+			.properties(p -> part(p)
+				.mapColor(MapColor.METAL)
+				.dynamicShape()
+				.noOcclusion()
+				.noLootTable())
+			.transform(TagGen.pickaxeOnly())
+			.blockstate((c, p) -> p.getVariantBuilder(c.get())
+				.forAllStatesExcept(state -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
+					.modelFile(p.models()
+						.getExistingFile(p.modLoc("block/packed_engine/block")))
+					.build(), ProperWaterloggedBlock.WATERLOGGED))
+			.lang("Packed Engine")
 			.register();
 
 	/** Where a design is packed: a recorded Blueprint used on it packs that engine at the size it is set to. */

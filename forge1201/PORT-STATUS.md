@@ -115,6 +115,11 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 
 No limit was changed. If one fails again, record the figure here and look for the cause.
 
+- **Open, port CI is red on it (2026-12-23):** `aStarterLoopedOnItsOwnCrankDoesNotRunAwayAndStopsWhenTheBankIsFlat` reads
+  7720.308 SU at tick 300 (limit 4000) on 1.20.1, the same figure every run, when nine more tests in an earlier-placed batch
+  move it in the world. Reproduced on 8fd65a78 with nine empty `empty_large` tests added, so it is older than the tests that
+  exposed it (`PackCasingGameTests`). Passes on NeoForge 1.21.1 with the same tests. The starter runaway fix (b8bfc412)
+  appears not to hold at every position on the port; cause not looked into yet.
 - `aSourceOnATowerBurnsOutAboveAFlame` failed once (NeoForge, 2026-12-09). 200 copies on each loader all passed; not
   reproduced, cause not found.
 - The crowd's wall time a tick read 2.6 to 3.1 ms in some full Forge runs, and 1.2 ms in the last two. It is a wall-clock

@@ -100,12 +100,35 @@ public final class PackedEngine {
 		EngineController.Motion spinning = new EngineController.Motion(0, EngineSimulation.rpmToOmega(STARTING_RPM), 1, 1, 0, 1,
 			Thermal.NORMAL, false, null);
 		crank.adoptLayout(layout, spinning);
-		List<BlockPos> crankLine = layout.segments()
+		List<BlockPos> crankLine = crankLine(layout);
+		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
+		return new PackedEngine(level, blocks, size, crank, ratios, PackPorts.find(level, blocks, ratios, crankLine, layout.members()));
+	}
+
+	/**
+	 * The casing a design stands in at {@code size}, its pack's cell where the output shaft leaves. A design with no working
+	 * engine has its pack at the corner and no shaft.
+	 */
+	public static PackCasing casing(Level world, PackedDesign design, PackSize size) {
+		SchematicLevel level = design.build(world, CORNER);
+		List<BlockPos> blocks = new ArrayList<>();
+		for (PackedDesign.Entry entry : design.entries())
+			blocks.add(CORNER.offset(entry.offset()));
+		PackRules.Result verdict = PackRules.check(level, blocks);
+		EngineLayout layout = verdict.layout();
+		if (!verdict.accepted() || layout == null)
+			return PackCasing.of(design, size, null, null);
+		List<BlockPos> crankLine = crankLine(layout);
+		PackPorts ports = PackPorts.find(level, blocks, GearRatios.from(level, crankLine, DRIVE_LIMIT), crankLine, layout.members());
+		BlockPos output = ports.output();
+		return PackCasing.of(design, size, output == null ? null : output.subtract(CORNER), ports.face());
+	}
+
+	private static List<BlockPos> crankLine(EngineLayout layout) {
+		return layout.segments()
 			.stream()
 			.map(EngineLayout.Segment::pos)
 			.toList();
-		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
-		return new PackedEngine(level, blocks, size, crank, ratios, PackPorts.find(level, blocks, ratios, crankLine, layout.members()));
 	}
 
 	/** Where the design meets the world: the faces that take fluid and the shaft the pack turns. */
@@ -162,6 +185,11 @@ public final class PackedEngine {
 	 */
 	public PackedDesign snapshot() {
 		return PackedDesign.capture(design, blocks);
+	}
+
+	/** The design as a client would be told of it, for {@link PackView}. */
+	public PackedDesign seen() {
+		return PackedDesign.seen(design, blocks);
 	}
 
 	/** The design level the engine runs in. */

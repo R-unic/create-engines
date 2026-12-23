@@ -13,22 +13,39 @@ import com.createengines.engine.EngineScale;
 public enum PackSize {
 
 	/** Half size: eight times less volume, 60% of the output. */
-	HALF(2, 0.60, 1.10, 0.50),
+	HALF(2, 0.60, 1.10, 0.50, 1.2f, 0.75f),
 	/** Quarter size. */
-	QUARTER(4, 0.35, 1.20, 0.25),
+	QUARTER(4, 0.35, 1.20, 0.25, 1.4f, 0.55f),
 	/** Eighth size. */
-	EIGHTH(8, 0.20, 1.35, 0.12);
+	EIGHTH(8, 0.20, 1.35, 0.12, 1.6f, 0.4f);
+
+	/** Most blocks of the world one pack's casing takes: a design bigger than that is not packed at that size. */
+	public static final int MAX_CELLS = 256;
 
 	private final int divisor;
 	private final double output;
 	private final double fuel;
 	private final double cooling;
+	private final float pitch;
+	private final float loudness;
 
-	PackSize(int divisor, double output, double fuel, double cooling) {
+	PackSize(int divisor, double output, double fuel, double cooling, float pitch, float loudness) {
 		this.divisor = divisor;
 		this.output = output;
 		this.fuel = fuel;
 		this.cooling = cooling;
+		this.pitch = pitch;
+		this.loudness = loudness;
+	}
+
+	/** How much quicker a pack's note is heard to fire than its crank turns: a small engine sounds higher. Only the sound. */
+	public float pitch() {
+		return pitch;
+	}
+
+	/** How loud a pack's note is beside the full-size engine's, 0 to 1. */
+	public float loudness() {
+		return loudness;
 	}
 
 	/** What this size does to the engine inside: output and fuel penalty on the cylinders' swept volume and friction, cooling on the radiators.
@@ -63,6 +80,11 @@ public enum PackSize {
 	 */
 	public int[] footprint(int width, int height, int depth) {
 		return new int[] {cells(width), cells(height), cells(depth)};
+	}
+
+	/** The cell of the casing, along one axis, that a design's block at {@code offset} along it falls in. */
+	public int cell(int offset) {
+		return Math.floorDiv(offset, divisor);
 	}
 
 	/** How many blocks of the world a design box of this size takes. */

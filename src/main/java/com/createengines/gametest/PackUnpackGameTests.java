@@ -6,6 +6,7 @@ import java.util.function.Consumer;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackUnpacker;
@@ -45,7 +46,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class PackUnpackGameTests {
 
-	/** Where the pack stands: the lowest corner of the box its design unpacks into. */
+	/** The lowest corner of the pack's casing, and so of the box its design unpacks into. */
 	private static final BlockPos PACK = new BlockPos(2, 3, 2);
 
 	/** The lowest corner of the design the test engine makes, in {@link TestEngine}'s frame: what a design's offsets are counted from. */
@@ -65,12 +66,30 @@ public class PackUnpackGameTests {
 			for (int y = 0; y <= 7; y++)
 				for (int z = 0; z <= 6; z++)
 					helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
-		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState()
+		BlockPos at = PACK.offset(PackedEngine.casing(level(helper), design, size)
+			.shaft());
+		helper.setBlock(at, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST)
 			.setValue(ProperWaterloggedBlock.WATERLOGGED, false));
-		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
+		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(at);
 		pack.pack(design, size);
 		return pack;
+	}
+
+	/** Where a running pack stands, counted as {@code helper} counts. */
+	private static BlockPos standing(GameTestHelper helper, PackedEngineBlockEntity pack) {
+		return pack.getBlockPos()
+			.subtract(helper.absolutePos(BlockPos.ZERO));
+	}
+
+	/** Whether a cell, counted from the casing's corner, is part of the casing. */
+	private static boolean inCasing(PackCasing casing, BlockPos offset) {
+		return offset.getX() < casing.cells()
+			.getX()
+			&& offset.getY() < casing.cells()
+				.getY()
+			&& offset.getZ() < casing.cells()
+				.getZ();
 	}
 
 	private static CylinderHeadBlockEntity headIn(GameTestHelper helper, PackedDesign design) {
@@ -91,12 +110,11 @@ public class PackUnpackGameTests {
 		return false;
 	}
 
-	private static BlockPos someCellOtherThanThePack(GameTestHelper helper, PackedDesign design) {
+	private static BlockPos someCellOutsideTheCasing(PackCasing casing, PackedDesign design) {
 		for (PackedDesign.Entry entry : design.entries())
-			if (!entry.offset()
-				.equals(BlockPos.ZERO))
+			if (!inCasing(casing, entry.offset()))
 				return PACK.offset(entry.offset());
-		throw new AssertionError("The design holds only one block");
+		throw new AssertionError("The design fits inside its casing");
 	}
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 600)
@@ -106,15 +124,18 @@ public class PackUnpackGameTests {
 		helper.runAfterDelay(120, () -> {
 			PackedDesign before = pack.currentDesign();
 			helper.assertTrue(before != null, "The running pack holds a design");
-			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), helper.absolutePos(PACK));
+			PackCasing casing = pack.casing();
+			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), pack.getBlockPos());
 			helper.assertTrue(result.status() == PackUnpacker.Status.UNPACKED && result.placed() == before.entries()
 				.size(), "A clear box unpacks every block: " + result);
 			for (PackedDesign.Entry entry : before.entries())
 				helper.assertTrue(helper.getBlockState(PACK.offset(entry.offset()))
 					.equals(entry.state()), "Block " + entry.offset() + " keeps its state: wanted " + entry.state() + ", found "
 						+ helper.getBlockState(PACK.offset(entry.offset())));
-			helper.assertTrue(!helper.getBlockState(PACK)
-				.is(CEPackBlocks.PACKED_ENGINE.get()), "The pack itself is gone");
+			for (BlockPos cell : casing.positions(pack.getBlockPos()))
+				helper.assertTrue(!level(helper).getBlockState(cell)
+					.is(CEPackBlocks.PACKED_ENGINE.get()) && !level(helper).getBlockState(cell)
+						.is(CEPackBlocks.PACKED_PART.get()), "No pack or casing part is left at " + cell);
 			helper.assertTrue(holdsCasing(player), "The empty casing is handed back");
 
 			// The fuel burnt while it ran is what stands in the world, not a full tank
@@ -157,7 +178,7 @@ public class PackUnpackGameTests {
 		PackedEngineBlockEntity pack = runningPack(helper, PackSize.HALF);
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		helper.runAfterDelay(20, () -> {
-			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), helper.absolutePos(PACK));
+			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), pack.getBlockPos());
 			helper.assertTrue(pack.currentDesign() != null && result.status() == PackUnpacker.Status.UNPACKED, "It unpacks: " + result);
 			BlockPos motor = PACK.offset(MOTOR_FROM_CORNER);
 			helper.setBlock(motor, AllBlocks.CREATIVE_MOTOR.getDefaultState()
@@ -182,9 +203,10 @@ public class PackUnpackGameTests {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(10, () -> {
 			PackedDesign design = pack.currentDesign();
-			BlockPos blocked = someCellOtherThanThePack(helper, design);
+			PackCasing casing = pack.casing();
+			BlockPos blocked = someCellOutsideTheCasing(casing, design);
 			helper.setBlock(blocked, Blocks.STONE);
-			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), helper.absolutePos(PACK));
+			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), pack.getBlockPos());
 			helper.assertTrue(result.status() == PackUnpacker.Status.BLOCKED, "A stone in the box blocks it: " + result);
 			helper.assertTrue(result.lines()
 				.size() == 1 && result.lines()
@@ -193,14 +215,13 @@ public class PackUnpackGameTests {
 					.equals(helper.absolutePos(blocked)
 						.toShortString()),
 				"It names the blocked cell: " + result.lines());
-			helper.assertTrue(helper.getBlockState(PACK)
+			helper.assertTrue(helper.getBlockState(standing(helper, pack))
 				.is(CEPackBlocks.PACKED_ENGINE.get()), "The pack is still there");
 			helper.assertTrue(helper.getBlockState(blocked)
 				.is(Blocks.STONE), "The stone is untouched");
 			int placed = 0;
 			for (PackedDesign.Entry entry : design.entries())
-				if (!entry.offset()
-					.equals(BlockPos.ZERO) && !helper.getBlockState(PACK.offset(entry.offset()))
+				if (!inCasing(casing, entry.offset()) && !helper.getBlockState(PACK.offset(entry.offset()))
 						.isAir() && !PACK.offset(entry.offset())
 							.equals(blocked))
 					placed++;
@@ -220,14 +241,14 @@ public class PackUnpackGameTests {
 			NeoForge.EVENT_BUS.addListener(veto);
 			PackUnpacker.Result result;
 			try {
-				result = PackUnpacker.unpack(player, level(helper), helper.absolutePos(PACK));
+				result = PackUnpacker.unpack(player, level(helper), pack.getBlockPos());
 			} finally {
 				NeoForge.EVENT_BUS.unregister(veto);
 			}
 			helper.assertTrue(result.status() == PackUnpacker.Status.PROTECTED, "A vetoed place stops it: " + result);
-			helper.assertTrue(helper.getBlockState(PACK)
+			helper.assertTrue(helper.getBlockState(standing(helper, pack))
 				.is(CEPackBlocks.PACKED_ENGINE.get()), "The pack is still there");
-			helper.assertTrue(helper.getBlockState(someCellOtherThanThePack(helper, design))
+			helper.assertTrue(helper.getBlockState(someCellOutsideTheCasing(pack.casing(), design))
 				.isAir(), "No block was placed");
 			helper.assertTrue(!holdsCasing(player), "No casing is handed back");
 			helper.succeed();

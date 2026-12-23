@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Function;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -75,6 +76,18 @@ public final class PackedDesign {
 	 * @throws IllegalArgumentException if there are none, or more than {@link #MAX_BLOCKS}, or the saved data is over {@link #MAX_BYTES}
 	 */
 	public static PackedDesign capture(Level level, Collection<BlockPos> blocks) {
+		return capture(level, blocks, entity -> entity.saveWithFullMetadata(level.registryAccess()));
+	}
+
+	/**
+	 * The same blocks as a client would be told of them: each block entity's update tag, not what it saves. This is what a pack
+	 * sends to be drawn and to have its outline made.
+	 */
+	public static PackedDesign seen(Level level, Collection<BlockPos> blocks) {
+		return capture(level, blocks, entity -> entity.getUpdateTag(level.registryAccess()));
+	}
+
+	private static PackedDesign capture(Level level, Collection<BlockPos> blocks, Function<BlockEntity, CompoundTag> read) {
 		if (blocks.isEmpty())
 			throw new IllegalArgumentException("A design holds at least one block");
 		if (blocks.size() > MAX_BLOCKS)
@@ -93,7 +106,7 @@ public final class PackedDesign {
 		List<Entry> entries = new ArrayList<>(blocks.size());
 		for (BlockPos pos : blocks) {
 			BlockEntity entity = level.getBlockEntity(pos);
-			CompoundTag data = entity == null ? null : entity.saveWithFullMetadata(level.registryAccess());
+			CompoundTag data = entity == null ? null : read.apply(entity);
 			entries.add(new Entry(pos.subtract(corner), level.getBlockState(pos), data));
 		}
 		PackedDesign design = new PackedDesign(new BlockPos(maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1), entries);
@@ -164,6 +177,19 @@ public final class PackedDesign {
 			BlockEntity target = design.getBlockEntity(corner.offset(entry.offset()));
 			if (target != null && entry.data() != null)
 				target.loadWithComponents(entry.data(), template.registryAccess());
+		}
+		return design;
+	}
+
+	/** {@link #build} for a design taken with {@link #seen}: each block entity is told its data as a client is. */
+	public SchematicLevel buildSeen(Level template, BlockPos corner) {
+		SchematicLevel design = new SchematicLevel(corner, template);
+		for (Entry entry : entries)
+			design.setBlock(corner.offset(entry.offset()), entry.state(), 3);
+		for (Entry entry : entries) {
+			BlockEntity target = design.getBlockEntity(corner.offset(entry.offset()));
+			if (target != null && entry.data() != null)
+				target.handleUpdateTag(entry.data(), template.registryAccess());
 		}
 		return design;
 	}

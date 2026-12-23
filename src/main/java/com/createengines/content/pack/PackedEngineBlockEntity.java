@@ -10,7 +10,11 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEComponents;
+import com.createengines.registry.CEPackBlocks;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
+
+import net.createmod.catnip.levelWrappers.SchematicLevel;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -19,9 +23,15 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
@@ -36,6 +46,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	private @Nullable PackedDesign design;
 	private PackSize size = PackSize.HALF;
+	/** The cells the pack stands in; null with no design. */
+	private @Nullable PackCasing casing;
 	/** The running engine, built from {@link #design} on the first server tick; never saved, the design is. */
 	private @Nullable PackedEngine engine;
 	/** The design holds no working engine (or could not be read): it is kept as it is, and does nothing. */
@@ -45,6 +57,14 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	private float publishedCapacity;
 	/** What the engine inside reports: kept on the server as it changes and sent to the client, for the goggles. */
 	private @Nullable EngineSummary summary;
+
+	/** The design as it is seen, made when first wanted; on the client, from what the server sent. */
+	private @Nullable PackView view;
+	/** The next update sent has to carry the design as seen: the others, which only carry figures, leave it out. */
+	private boolean lookChanged;
+
+	/** How fast the crank inside turns, signed: what the client draws the moving parts by. */
+	private float turning;
 
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
@@ -57,12 +77,105 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	/** Puts a design in this block, at a size, replacing what it held; it starts running on the next tick. */
 	public void pack(PackedDesign design, PackSize size) {
+		clearCasing();
 		this.design = design;
 		this.size = size;
+		this.casing = level == null ? null : PackedEngine.casing(level, design, size);
 		this.engine = null;
 		this.refused = false;
+		newLook();
+		layCasing();
 		setChanged();
 		sendData();
+	}
+
+	private void newLook() {
+		view = null;
+		lookChanged = true;
+	}
+
+	/** The design as a player sees it, or null when the pack holds none (or, on the client, before it has been sent one). */
+	public @Nullable PackView view() {
+		if (view == null && level != null && !level.isClientSide && design != null) {
+			PackedDesign seen = engine != null ? engine.seen() : null;
+			if (seen == null) {
+				SchematicLevel built = design.build(level, PackedEngine.CORNER);
+				seen = PackedDesign.seen(built, design.entries()
+					.stream()
+					.map(entry -> PackedEngine.CORNER.offset(entry.offset()))
+					.toList());
+			}
+			view = new PackView(seen, level);
+		}
+		return view;
+	}
+
+	/** The outline of the casing's cell at {@code cell} of the world; the whole block for a pack with no design. */
+	public VoxelShape outline(BlockPos cell) {
+		PackView look = view();
+		if (look == null || casing == null)
+			return Shapes.block();
+		VoxelShape shape = look.outline(size, cell.subtract(casing.corner(worldPosition)));
+		// The pack's own cell can always be aimed at, wrenched and broken
+		return shape.isEmpty() && cell.equals(worldPosition) ? Shapes.block() : shape;
+	}
+
+	/** The cells the pack stands in, or null when it holds no design. */
+	public @Nullable PackCasing casing() {
+		return casing;
+	}
+
+	/**
+	 * Fills the casing's other cells with its parts, wherever a cell is free, and turns the pack's shaft face to the design's
+	 * own. A player's pack is only put down where every cell is free ({@link PackedEngineItem}).
+	 */
+	public void layCasing() {
+		if (level == null || level.isClientSide || casing == null)
+			return;
+		BlockState state = getBlockState();
+		if (casing.face() != null && state.getValue(PackedEngineBlock.FACING) != casing.face())
+			level.setBlock(worldPosition, state.setValue(PackedEngineBlock.FACING, casing.face()), Block.UPDATE_ALL);
+		for (BlockPos pos : casing.positions(worldPosition)) {
+			BlockState there = level.getBlockState(pos);
+			if (pos.equals(worldPosition) || !there.canBeReplaced() || level.isOutsideBuildHeight(pos))
+				continue;
+			level.setBlock(pos, CEPackBlocks.PACKED_PART.getDefaultState()
+				.setValue(ProperWaterloggedBlock.WATERLOGGED, level.getFluidState(pos)
+					.getType() == Fluids.WATER), Block.UPDATE_ALL);
+			if (level.getBlockEntity(pos) instanceof PackedPartBlockEntity part)
+				part.partOf(worldPosition);
+		}
+	}
+
+	/** Takes the casing's parts away, without drops: the pack is going, or takes another design. */
+	public void clearCasing() {
+		if (level == null || level.isClientSide || casing == null)
+			return;
+		for (BlockPos pos : casing.positions(worldPosition))
+			if (isPart(pos)) {
+				// Forgotten first, so that taking it away is not taken for a player breaking the pack
+				((PackedPartBlockEntity) level.getBlockEntity(pos)).forget();
+				level.setBlock(pos, level.getFluidState(pos)
+					.createLegacyBlock(), Block.UPDATE_ALL);
+			}
+	}
+
+	/** Whether the block at {@code pos} is one of this pack's casing parts. */
+	public boolean isPart(BlockPos pos) {
+		return level != null && !pos.equals(worldPosition) && level.getBlockEntity(pos) instanceof PackedPartBlockEntity part
+			&& worldPosition.equals(part.pack());
+	}
+
+	/** Whether water has reached any cell of the casing. */
+	private boolean submerged() {
+		if (casing == null || casing.volume() == 1)
+			return level.getFluidState(worldPosition)
+				.is(FluidTags.WATER);
+		for (BlockPos pos : casing.positions(worldPosition))
+			if (level.getFluidState(pos)
+				.is(FluidTags.WATER))
+				return true;
+		return false;
 	}
 
 	public @Nullable PackedDesign design() {
@@ -88,13 +201,21 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		return refused;
 	}
 
+	/** Client only: what the pack is heard through. */
+	private @Nullable PackVoiceCrank voice;
+
 	@Override
 	public void tick() {
 		super.tick();
+		if (level != null && level.isClientSide)
+			voice = PackVoiceCrank.speak(this, voice);
 		if (level == null || level.isClientSide || design == null || refused)
 			return;
-		if (level.getFluidState(worldPosition)
-			.is(FluidTags.WATER)) {
+		if (submerged()) {
+			if (turning != 0) {
+				turning = 0;
+				sendData();
+			}
 			offer(0, 0);
 			return;
 		}
@@ -107,16 +228,27 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			engine = PackedEngine.start(level, worldPosition, design, size);
 			if (engine == null) {
 				refused = true;
+				sendData();
 				return;
 			}
+			// The engine's blocks now know which crank they belong to, which drawing them needs
+			newLook();
+			sendData();
 		}
 		engine.tick();
 		offer(engine.speed(), engine.capacity());
 		EngineSummary reported = engine.summary();
+		float crankSpeed = engine.crank()
+			.getTheoreticalSpeed();
+		boolean changed = Math.abs(crankSpeed - turning) >= 1 || (crankSpeed == 0) != (turning == 0);
+		if (changed)
+			turning = crankSpeed;
 		if (reported != null && (summary == null || reported.differsFrom(summary))) {
 			summary = reported;
-			sendData();
+			changed = true;
 		}
+		if (changed)
+			sendData();
 	}
 
 	/** What the engine inside reported last: on the client, what the server sent. Null before the engine's first tick. */
@@ -152,17 +284,25 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		return design == null ? null : engine != null ? engine.snapshot() : design;
 	}
 
+	@Override
+	public void invalidate() {
+		super.invalidate();
+		if (voice != null)
+			voice.silence();
+	}
+
 	/** The design as it has run and its size, the one tag a save and the packed block's item both hold. Null when it holds none. */
 	private @Nullable CompoundTag packedTag() {
 		PackedDesign current = currentDesign();
-		return current == null ? null : packedTag(current, size);
+		return current == null || casing == null ? null : packedTag(current, size, casing);
 	}
 
 	/** The tag form of a design at a size, which the bench puts on a new Packed Engine item and {@link #readPacked} reads. */
-	public static CompoundTag packedTag(PackedDesign design, PackSize size) {
+	public static CompoundTag packedTag(PackedDesign design, PackSize size, PackCasing casing) {
 		CompoundTag tag = new CompoundTag();
 		tag.put("Design", design.save());
 		tag.putInt("PackSize", size.ordinal());
+		casing.save(tag);
 		return tag;
 	}
 
@@ -172,11 +312,13 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
 		engine = null;
 		refused = false;
+		newLook();
 		try {
 			design = tag.contains("Design", Tag.TAG_COMPOUND) ? PackedDesign.load(tag.getCompound("Design"), registries) : null;
 		} catch (IllegalArgumentException e) {
 			design = null;
 		}
+		casing = design == null ? null : PackCasing.load(tag, design, size);
 	}
 
 	// The block's item keeps the design, so breaking a pack and placing it again loses nothing
@@ -205,9 +347,16 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		tag.putFloat("PackSpeed", publishedSpeed);
 		tag.putFloat("PackCapacity", publishedCapacity);
 		tag.putInt("PackSize", size.ordinal());
+		if (clientPacket && casing != null) {
+			casing.save(tag);
+			tag.putBoolean("Refused", refused);
+			tag.putFloat("Turning", turning);
+		}
 		CompoundTag packed = clientPacket ? null : packedTag();
 		if (packed != null)
-			tag.put("Design", packed.get("Design"));
+			for (String key : packed.getAllKeys())
+				tag.put(key, packed.get(key)
+					.copy());
 		if (clientPacket && summary != null)
 			tag.put("Summary", summary.write());
 		super.write(tag, registries, clientPacket);
@@ -225,13 +374,71 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (clientPacket)
 			summary = tag.contains("Summary", Tag.TAG_COMPOUND) ? EngineSummary.read(tag.getCompound("Summary")) : null;
 		super.read(tag, registries, clientPacket);
+		if (clientPacket)
+			readSeen(tag, registries);
+	}
+
+	/** The client's half: the design as seen, when this update carries one, and where the casing lies. */
+	private void readSeen(CompoundTag tag, HolderLookup.Provider registries) {
+		refused = tag.getBoolean("Refused");
+		turning = SavedNumbers.read(tag, "Turning", 0);
+		if (tag.contains("Look", Tag.TAG_COMPOUND) && level != null)
+			try {
+				view = new PackView(PackedDesign.load(tag.getCompound("Look"), registries), level);
+			} catch (IllegalArgumentException e) {
+				view = null;
+			}
+		casing = view == null ? null : PackCasing.load(tag, view.seen(), size);
+		invalidateRenderBoundingBox();
+	}
+
+	/** How fast the crank inside turns, signed, as last sent. */
+	public float turning() {
+		return turning;
+	}
+
+	/** The miniature is drawn over the whole casing, from the pack's own block. */
+	@Override
+	protected AABB createRenderBoundingBox() {
+		if (casing == null)
+			return super.createRenderBoundingBox();
+		BlockPos corner = casing.corner(worldPosition);
+		BlockPos past = corner.offset(casing.cells());
+		return new AABB(corner.getX(), corner.getY(), corner.getZ(), past.getX(), past.getY(), past.getZ());
+	}
+
+	/** A chunk being sent carries the design as seen. */
+	@Override
+	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+		return withLook(super.getUpdateTag(registries));
+	}
+
+	/** An update carries it only when it changed: the rest are figures, sent as often as they move. */
+	@Override
+	public ClientboundBlockEntityDataPacket getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this, (entity, registries) -> {
+			CompoundTag tag = super.getUpdateTag(registries);
+			if (!lookChanged)
+				return tag;
+			lookChanged = false;
+			return withLook(tag);
+		});
+	}
+
+	private CompoundTag withLook(CompoundTag tag) {
+		PackView look = view();
+		if (look != null)
+			tag.put("Look", look.seen()
+				.save());
+		return tag;
 	}
 
 	// Goggles
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
-		if (design == null)
+		// The client is never sent the design, only how it looks
+		if (design == null && view == null)
 			return false;
 		CELang.translate("goggles.pack", EngineBench.sizeName(size))
 			.forGoggles(tooltip);

@@ -36,6 +36,25 @@ class PackSizeTest {
 	}
 
 	@Test
+	void aSmallerPackSoundsHigherAndQuieter() {
+		float pitch = 1;
+		float loudness = 1;
+		for (PackSize size : PackSize.values()) {
+			assertTrue(size.pitch() > pitch, size + " is heard higher");
+			assertTrue(size.loudness() < loudness && size.loudness() > 0, size + " is quieter");
+			pitch = size.pitch();
+			loudness = size.loudness();
+		}
+	}
+
+	@Test
+	void aCellOfTheCasingHoldsAsManyBlocksAlongEachEdgeAsTheSizeDivides() {
+		assertEquals(0, PackSize.QUARTER.cell(3));
+		assertEquals(1, PackSize.QUARTER.cell(4));
+		assertEquals(-1, PackSize.HALF.cell(-1));
+	}
+
+	@Test
 	void aFootprintRoundsEachEdgeUpAndNeverBelowOneBlock() {
 		assertArrayEquals(new int[] {1, 1, 1}, PackSize.HALF.footprint(1, 1, 1));
 		assertArrayEquals(new int[] {2, 1, 2}, PackSize.HALF.footprint(4, 2, 3));

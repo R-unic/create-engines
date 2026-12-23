@@ -3921,8 +3921,27 @@ Stages (each one ships and commits alone):
      switched; parts wear in wear mode and a pack started from the saved
      design carries the same total; nothing wears with the mode off; the update a client gets holds the figures and the size
      and not the design. Servicing worn parts waits for the editor (stage 2): at the bench, or by unpacking.
-   - Still to do in stage 1: footprints bigger than one block (multiblock), the miniature, hitbox, sound. Repacking at the bench waits for the editor (stage 2): a plain Blueprint cannot
-     carry a running engine's fuel and wear back in.
+   - **The casing** (`PackCasing`, `PackedPartBlock`, `PackedEngineItem`, `PackCasingGameTests`). A pack stands in the design's
+     box at its size, each edge rounded up, at most 256 cells (`PackSize.MAX_CELLS`; the bench refuses more). The pack itself is
+     in the cell where the design's output shaft leaves, and turns to that face, so the shaft is where the design has it and the
+     wrench no longer turns a designed pack; the other cells are `create_engines:packed_engine_part`, which has no item. The item
+     puts down the whole casing or nothing (standing on the clicked block, reaching away from the player; claims are asked for
+     every cell). Any cell takes fluid, shows the goggles and takes a sneak and wrench; breaking any cell drops the one item;
+     water in any cell stops the pack. Unpacking lays the design from the casing's lowest corner.
+   - **Outline and collision** (`PackOutline`, `PackView`, `PackOutlineTest`): the design's own shapes at its size, cut into the
+     casing's cells and snapped outwards to pixels. Both sides make them from the design as a player sees it, so they are not
+     saved: that look (states and update tags, never fuel or contents beyond what a world block shows) goes with a chunk and when
+     it changes, not with each update of the figures.
+   - **The miniature** (`PackedEngineRenderer`): the still blocks are one mesh, built as Create's schematic preview builds it,
+     and the moving parts are drawn by their own renderers (the ones Ponder uses) with the drive line turning at the crank's
+     speed; beyond 48 blocks only the mesh is drawn. Smoke, flame and failure particles from a pack are not drawn yet, and
+     parts that animate by ticking (a turbo's wheel) stand still.
+   - **Sound** (`PackVoiceCrank`): the design's own note, heard from the pack, firing 1.2, 1.4 or 1.6 times as fast as the crank
+     turns, out of exhaust runs shrunk with the design, at 0.75, 0.55 or 0.4 of the loudness (`PackSize`). First figures: the
+     author judges them by ear. The catch, stall, backfire and mechanical sounds a full engine has are not made by a pack.
+   - Goggles showed nothing on a real client, since they asked for the design, which is never sent: fixed with the look above.
+   - Left of stage 1: nothing but the particles and sounds named above, with stage 5's art. Repacking at the bench waits for
+     the editor (stage 2): a plain Blueprint cannot carry a running engine's fuel and wear back in.
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.

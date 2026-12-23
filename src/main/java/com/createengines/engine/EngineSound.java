@@ -40,6 +40,14 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, 0);
 	}
 
+	/** The same shape built this many times smaller: its exhaust runs are that much shorter. */
+	public EngineSound shrunk(int divisor) {
+		float[] held = new float[pipes.length];
+		for (int i = 0; i < held.length; i++)
+			held[i] = pipes[i] / divisor;
+		return new EngineSound(outlets, held, compression, precision, enclosure, muffles, rotary, brake, chokes, faults);
+	}
+
 	/** The same shape, of rotor housings or not. */
 	public EngineSound asRotary(boolean rotors) {
 		return rotors == rotary ? this

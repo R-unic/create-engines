@@ -18,6 +18,7 @@ import com.createengines.compat.pym.PymCompat;
 import com.createengines.config.CEClientConfig;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.effects.StartStallTake;
+import com.createengines.content.pack.PackVoiceCrank;
 import com.createengines.engine.CylinderStatus;
 import com.createengines.engine.EngineSound;
 import com.createengines.engine.EngineState;
@@ -84,6 +85,8 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 	private float fade;
 	private float gain;
 	private float exhaustVolume;
+	/** Below 1 for a packed engine, which is quieter the smaller it is. */
+	private final float loudness;
 	private int drained;
 	private int ticks;
 	/** Whether the room voice is playing this engine too while the note comes in or goes out, the two crossfading. */
@@ -112,6 +115,7 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 		exhaustVolume = sourceVolume(crank.summary());
 		volume = exhaustVolume * CEClientConfig.engineNoteVolume();
 		Vec3 from = moveToExhaust();
+		loudness = crank instanceof PackVoiceCrank pack ? pack.loudness() : 1;
 		// Set before the stream is first read, so a note starting far off starts dull
 		mix.setAir(NoteAir.cutoff(distance(from)));
 	}
@@ -468,10 +472,10 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 		fade = NoteHandover.step(fade, wantedOn);
 		if (fade >= 1 && !yielding)
 			shared = false;
-		gain = NoteHandover.noteGain(fade) * casingVolume(summary) * EngineRoomScene.share(at);
+		gain = NoteHandover.noteGain(fade) * casingVolume(summary) * EngineRoomScene.share(at) * loudness;
 		mix.setGain(gain);
 		// Faults are warnings: the casing and a fade take them, the chorus's settling and ceiling do not
-		mix.setFaultGain(NoteHandover.noteGain(fade) * casingVolume(summary) * CEClientConfig.mechanicalVolume());
+		mix.setFaultGain(NoteHandover.noteGain(fade) * casingVolume(summary) * loudness * CEClientConfig.mechanicalVolume());
 		SoundProbe.level("note", this, volume, pitch);
 		drained = fade <= 0 && !wantedOn && !whining ? drained + 1 : 0;
 		if (drained > DRAIN_TICKS) {

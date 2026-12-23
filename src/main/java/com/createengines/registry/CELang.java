@@ -546,6 +546,7 @@ public final class CELang {
 		raw("goggles.pack", "Packed engine, %1$s size");
 		raw("goggles.pack.figures", "Makes %1$s%% of the output, burns %2$s%% more fuel per SU, sheds %3$s%% of the heat");
 		raw("goggles.pack.refused", "The design holds no working engine, so it sits idle");
+		raw("pack.place.blocked", "This engine's casing is %1$s x %2$s x %3$s blocks and needs that much free room");
 		raw("pack.unpacked", "Set the engine down at full size: %1$s blocks");
 		raw("pack.unpack.empty", "This casing holds no engine");
 		raw("pack.unpack.unloaded", "Part of the space the engine needs is not loaded or is outside the world");

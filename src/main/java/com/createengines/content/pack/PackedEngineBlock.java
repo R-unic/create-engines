@@ -11,16 +11,23 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A packed engine (benchtop designer, docs/ROADMAP-3.0.md): a design running at a fraction of its size, offering its shaft on
@@ -57,10 +64,50 @@ public class PackedEngineBlock extends DirectionalKineticBlock implements IBE<Pa
 		return super.updateShape(state, direction, neighbourState, level, pos, neighbourPos);
 	}
 
+	/** Drawn by its renderer: the design in miniature, or the casing's own model when it holds none. */
+	@Override
+	public RenderShape getRenderShape(BlockState state) {
+		return RenderShape.ENTITYBLOCK_ANIMATED;
+	}
+
+	/** The design's own shapes at its size (the whole block for an empty casing). */
+	@Override
+	public VoxelShape getShape(BlockState state, BlockGetter world, BlockPos pos, CollisionContext context) {
+		return world.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack ? pack.outline(pos) : Shapes.block();
+	}
+
 	@Override
 	public Direction.Axis getRotationAxis(BlockState state) {
 		return state.getValue(FACING)
 			.getAxis();
+	}
+
+	/** The item's design is in the block entity by now: lay the rest of its casing. */
+	@Override
+	public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+		super.setPlacedBy(level, pos, state, placer, stack);
+		if (level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack)
+			pack.layCasing();
+	}
+
+	/** A pack that goes takes its casing with it. */
+	@Override
+	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+		if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack)
+			pack.clearCasing();
+		super.onRemove(state, level, pos, newState, movedByPiston);
+	}
+
+	/** A pack with a design keeps its shaft where the design's is: the wrench does not turn it. */
+	@Override
+	public InteractionResult onWrenched(BlockState state, UseOnContext context) {
+		if (context.getLevel()
+			.getBlockEntity(context.getClickedPos()) instanceof PackedEngineBlockEntity pack && pack.casing() != null
+			&& (pack.casing()
+				.face() != null || pack.casing()
+					.volume() > 1))
+			return InteractionResult.PASS;
+		return super.onWrenched(state, context);
 	}
 
 	/** Only the output face carries a shaft. */

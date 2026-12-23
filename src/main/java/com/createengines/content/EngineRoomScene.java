@@ -70,7 +70,8 @@ final class EngineRoomScene {
 		float settle = heard.settle.update(Math.abs(summary.rpm()), EngineNoteSound.load(summary), share, 0.05f);
 		heard.open = EngineNoteSound.openness(summary);
 		float settled = OpenExhaust.settled(settle, heard.open);
-		heard.level = EngineChorus.reach(heard.distance) * settled * EngineNoteSound.buildVolume(summary);
+		heard.level = EngineChorus.reach(heard.distance) * settled * EngineNoteSound.buildVolume(summary)
+			* (crank instanceof com.createengines.content.pack.PackVoiceCrank pack ? pack.loudness() : 1);
 	}
 
 	/** Works the scene out, if nothing has this tick. */
