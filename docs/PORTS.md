@@ -84,6 +84,7 @@ Curios, CC: Tweaked and KubeJS, and the GameTests are green with Create: Diesel 
 Create Crafts & Additions, Create Ultimate Factory and Create: Low-Heated (its engines were not run on this mod's fuels in
 TFMG's case: only this mod's engines on TFMG's fluids), and with Pollution of the Realms 8.1 (2026-12-13). Not run: every
 other optional mod, Create: Cold Sweat among them. None of these rows has been run on NeoForge 47.
+Since 2026-12-23 a dye also reaches Create: Copycats+ copycats there (3.0.10; the GameTests are green with it loaded).
 
 The port has no integration with Create Aeronautics and Sable, Create: Pocket Sized, Deep Seas, Atmospherics, Electro
 Energetics, Petrochem or Power Grid, none of which has a 1.20.1 Forge build we found (`forge1201/gametest_skip.py`).

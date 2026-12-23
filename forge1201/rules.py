@@ -4,6 +4,7 @@ The mechanical rewrites port.py applies, in order. Most of them only swap an imp
 """
 import audit_rules
 import compat_rules
+import pack_rules
 
 SHIM = 'com.createengines.forge.shim.'
 
@@ -479,3 +480,4 @@ FILE_RULES = [
      r'head\.getFluid\(\)\s*\.copyWithAmount\(now - last\)', 'new FluidStack(head.getFluid(), now - last)'),
 ] + audit_rules.FILE_RULES  # the client audit's and visual smoke test's own (wave 5), in a file of their own
 FILE_RULES += compat_rules.FILE_RULES  # the optional mods' compatibility (wave 6), likewise
+FILE_RULES += pack_rules.FILE_RULES  # the engine designer's packed engine, likewise

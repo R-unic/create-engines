@@ -29,12 +29,10 @@ KEEP = [BASE + 'compat/sable/PropWash.java', BASE + 'client/compat/CompatStatus.
     [BASE + 'compat/kubejs/' + n + '.java' for n in ['CreateEnginesBinding', 'CreateEnginesEvents', 'CreateEnginesKubePlugin',
                                                      'EngineMilestoneKubeEvent', 'EngineStateKubeEvent']] + \
     [EMI + name + '.java' for name in ['CEEmiPlugin', 'FuelEmiRecipe', 'PartEmiRecipe', 'RefiningEmiRecipe']] + \
+    [BASE + 'compat/copycats/' + n + '.java' for n in ['CopycatsPlusBridge', 'CopycatsPlusCompat']] + \
     [BASE + 'compat/pollution/' + n + '.java' for n in ['AreaCapCache', 'PollutionBridge', 'PollutionCompat', 'PollutionProbe']]
 
 FILE_RULES = [
-    # compat/copycats/ is not carried (Copycats+ has no row here yet), so a dye reaches Create's own copycats only
-    (BASE + 'content/CopycatPaint.java', r'import com\.createengines\.compat\.copycats\.CopycatsPlusCompat;\n', ''),
-    (BASE + 'content/CopycatPaint.java', r'be != null && CopycatsPlusCompat\.paint\(be, paint, !level\.isClientSide\)', 'false'),
     (BASE + 'gametest/ColdSweatCompatGameTests.java', r'\.getHoverName\(\)', '.getDisplayName()'),
     # 1.20.1's data folder for recipes is plural, in this mod's jar and the others'
     (BASE + 'gametest/CompatInterferenceGameTests.java', r'\.equals\("recipe"\)', '.equals("recipes")'),

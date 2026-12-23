@@ -12,6 +12,11 @@ dependencies {
     modCompileOnly("maven.modrinth:forgeendertech:${endertech_version}") { transitive = false }
 }
 
+// Create: Copycats+ is compiled against (never shipped); only CopycatsPlusBridge names its types
+dependencies {
+    modCompileOnly("maven.modrinth:copycats:${copycats_version}") { transitive = false }
+}
+
 def rows = [
     pollution: [mods: ["pollution-of-the-realms:${pollution_version}", "forgeendertech:${endertech_version}"]],
     diesel   : [mods: ["create-diesel-generators:${diesel_generators_version}"]],
@@ -19,6 +24,7 @@ def rows = [
     energy   : [mods: ["createaddition:${create_additions_version}"],
                 properties: ['create_engines.energySinks': 'createaddition:modular_accumulator,createaddition:electric_motor']],
     factory  : [mods: ["create-ultimate-factory:${factory_version}"]],
+    copycats : [mods: ["copycats:${copycats_version}"], properties: ['create_engines.requireCopycats': 'true']],
     lowheated: [mods: ["create-low-heated:${low_heated_version}"], properties: ['create_engines.requireLowHeated': 'true']],
 ]
 

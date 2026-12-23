@@ -30,6 +30,8 @@ Read this first when asked to "continue the forge port". The plan, the waves and
   maps and `config_presets`. `assets.py OUT` ships the assets, NeoForge model extensions under Forge names, and fails when a
   blockstate or model names a `create_engines` model or texture that is not shipped.
 
+- `pack_rules.py` holds the engine designer's rewrites (the packed engine keeps its design through `CarriedData` and
+  `CopyCarriedData`, as a worn part does), and `compat_rules.py` the optional mods'.
 - `audit_rules.py` holds the client audit's and visual smoke test's rewrites (added to `rules.FILE_RULES`); `HARNESS`
   there names the harness sources that also get `transforms.gametest_calls`. `resources/create_engines.client.mixins.json`
   is the client mixin config; `port.py` checks both configs against the main build's.
@@ -39,7 +41,7 @@ Read this first when asked to "continue the forge port". The plan, the waves and
 - The words `python tools/ce_run.py port-build` (build and `simTest`), `port-gametest`, `port-audit`,
   `port-{jei,emi,jade,curios,cc,kubejs}`, `port-jar` and `port-jar-neo` run the commands below. CI (`.github/workflows/port.yml`)
   runs all but the two jar words on every push.
-- The optional-mod GameTest rows (`compat-rows.gradle`: `pollution`, `diesel`, `tfmg`, `energy`, `factory`, `lowheated`)
+- The optional-mod GameTest rows (`compat-rows.gradle`: `pollution`, `diesel`, `tfmg`, `energy`, `factory`, `lowheated`, `copycats`)
   are `../gradlew --project-dir . runGameTestServer -Pgenerated -P<row>`. CI does not run them.
 - `simTest` runs the main build's `engine/sim` unit tests on Java 17. `-Pjfr` on `runGameTestServer` records
   `run/gametest/profile.jfr`.
@@ -130,13 +132,19 @@ No limit was changed. If one fails again, record the figure here and look for th
 - `-Pneoforge` on any run task (`jarServer jarClient`, `runGameTestServer`, `runSmokeAudit*`) uses `neoforge_1201_version`
   from `gradle.properties`; run folders get a `-neo` suffix.
 
+## Run of 2026-12-23
+
+- CI had been red since 2026-12-21: the Copycats+ compat and then the engine designer's packed engine had no port rules.
+  Both are ported (Copycats+ 3.0.10, `copycats` row).
+- Forge: `port-build`, all 1142 GameTests, the same with the `copycats` row, the client audit and the six client compat
+  rows pass.
+- The audit plays sound and saves the game's options in its run folder: muting the game in its own menu fails the `threads`
+  checks, and the saved volume of 0 then fails every later run of that row until its `options.txt` is deleted.
+
 ## Next
 
 1. At 2.9.0: the release record's port section, and the author's hands-on checks of the port.
-2. Create: Copycats+ is not carried (2026-12-23): its compat code came to the main build on 2026-12-21 and stopped the port
-   compiling. A dye works on Create's own copycats here, not on Copycats+ ones. To carry it: its 1.20.1 jar in
-   `compat-rows.gradle`, `compat/copycats/` in `compat_rules.KEEP`, and the two rules and the skip line taken out.
-3. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
+2. Not run: Cold Sweat (2.4.5 for 1.20.1 does not get through loading in the dev server: its data names absent mods' items),
    TFMG's own engines on this mod's fuels (the rig builds the 1.21 engines), Sodium, Iris, Sound Physics, AmbientSounds; the
    compat rows on NeoForge; the visual smoke test (compiles, no run config); pitest (the main build's covers `sim/`).
 
