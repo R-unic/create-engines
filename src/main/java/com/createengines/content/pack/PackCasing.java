@@ -13,7 +13,7 @@ import net.minecraft.nbt.Tag;
 /**
  * The cells of the world a packed engine stands in (benchtop designer, docs/ROADMAP-3.0.md): the design's box at its size, each
  * edge rounded up to whole blocks. One cell holds the pack itself, the one where the design's output shaft leaves, so that the
- * shaft is on that block's face; the others hold parts of the casing. Worked out once, at the bench, and saved with the design.
+ * shaft is on that block's face; the others hold parts of the casing. Worked out once, at the designer, and saved with the design.
  *
  * @param cells how many blocks the casing takes along x, y and z
  * @param shaft the pack's own cell, counted from the casing's lowest corner

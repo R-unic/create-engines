@@ -93,24 +93,46 @@ final class VisualSmokeTestScenes {
 		ponderScene("refinery_lean", start + 1300, CEBlocks.REBOILER::asStack, 1, 100, 250, 400, 560);
 		ponder("soot_trap", start + 2100, CEBlocks.SOOT_TRAP::asStack, 100, 250, 400, 580);
 		ponder("jerry_can", start + 2900, CEItems.JERRY_CAN::asStack, 100, 250, 400);
-		benchEditor(start + 3700);
+		designerBlocks(start + 3500);
+		designerEditor(start + 3700);
 		STEPS.add(new Step(start + 3900, () -> Minecraft.getInstance()
 			.stop()));
 	}
 
-	/** The engine bench's editor, open on the test engine (benchtop designer). */
-	private static void benchEditor(int start) {
+	/** The benchtop designer at each size, between two empty casings: one shaft up, one shaft towards the camera. */
+	private static void designerBlocks(int start) {
+		STEPS.add(new Step(start, () -> server(server -> {
+			var level = server.overworld();
+			var casing = com.createengines.registry.CEPackBlocks.PACKED_ENGINE.getDefaultState();
+			var facing = com.createengines.content.pack.PackedEngineBlock.FACING;
+			level.setBlock(origin.offset(16, 1, 10), casing.setValue(facing, Direction.UP), 3);
+			level.setBlock(origin.offset(8, 1, 10), casing.setValue(facing, Direction.NORTH), 3);
+			for (int size = 0; size < 3; size++)
+				level.setBlock(origin.offset(14 - size * 2, 1, 10), com.createengines.registry.CEPackBlocks.BENCHTOP_DESIGNER
+					.getDefaultState()
+					.setValue(com.createengines.content.pack.BenchtopDesignerBlock.SIZE, size), 3);
+		})));
+		STEPS.add(new Step(start + 5, () -> {
+			Minecraft.getInstance().options.hideGui = true;
+			view(12.5, 2.2, 4.5, 0, 27);
+		}));
+		STEPS.add(new Step(start + 40, () -> shot("designer_blocks")));
+		STEPS.add(new Step(start + 45, () -> Minecraft.getInstance().options.hideGui = false));
+	}
+
+	/** The benchtop designer's editor, open on the test engine. */
+	private static void designerEditor(int start) {
 		BlockPos offset = new BlockPos(10, 1, 8);
 		STEPS.add(new Step(start, () -> view(10.5, 2.0, 6.0, 0, 30)));
 		STEPS.add(new Step(start + 10, () -> server(server -> {
 			var level = server.overworld();
 			BlockPos at = origin.offset(offset);
-			level.setBlock(at, com.createengines.registry.CEPackBlocks.ENGINE_BENCH.getDefaultState(), 3);
-			if (!(level.getBlockEntity(at) instanceof com.createengines.content.pack.bench.EngineBenchBlockEntity bench))
+			level.setBlock(at, com.createengines.registry.CEPackBlocks.BENCHTOP_DESIGNER.getDefaultState(), 3);
+			if (!(level.getBlockEntity(at) instanceof com.createengines.content.pack.designer.BenchtopDesignerBlockEntity designer))
 				return;
-			bench.build()
+			designer.build()
 				.load(com.createengines.content.pack.PackedDesign.capture(level, engineBlocks(level)), new BlockPos(4, 0, 6));
-			bench.changed();
+			designer.changed();
 		})));
 		STEPS.add(new Step(start + 40, () -> server(server -> {
 			var level = server.overworld();
@@ -122,7 +144,7 @@ final class VisualSmokeTestScenes {
 				.useWithoutItem(level, player, new net.minecraft.world.phys.BlockHitResult(
 					net.minecraft.world.phys.Vec3.atCenterOf(at), Direction.UP, at, false));
 		})));
-		STEPS.add(new Step(start + 120, () -> shot("bench_editor")));
+		STEPS.add(new Step(start + 120, () -> shot("designer_editor")));
 		STEPS.add(new Step(start + 130, () -> Minecraft.getInstance().player.closeContainer()));
 	}
 

@@ -5,7 +5,7 @@ import java.util.List;
 import com.createengines.CreateEngines;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
-import com.createengines.content.pack.EngineBench;
+import com.createengines.content.pack.BenchtopDesigner;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackUnpacker;
@@ -55,7 +55,7 @@ public class PackCasingGameTests {
 			for (int y = 0; y <= 7; y++)
 				for (int z = 0; z <= 6; z++)
 					helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
-		return EngineBench.packedItem(design, size, PackedEngine.casing(helper.getLevel(), design, size));
+		return BenchtopDesigner.packedItem(design, size, PackedEngine.casing(helper.getLevel(), design, size));
 	}
 
 	/** Uses the item on the top of {@link #FLOOR} with a player looking south. */

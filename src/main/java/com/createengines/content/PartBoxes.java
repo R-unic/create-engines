@@ -186,6 +186,35 @@ public final class PartBoxes {
 		{2, 12, 2, 14, 15.5, 14}};
 
 	/**
+	 * The Benchtop Designer facing north (its drawer towards the player), for each pack size in turn: the cabinet, the top,
+	 * the console at the back and the model engine on the mat, which shrinks with the size.
+	 */
+	public static final double[][][] BENCHTOP_DESIGNER = {
+		designer(new double[] {3, 10, 4, 9, 15, 8}),
+		designer(new double[] {4, 10, 4.5, 8, 13.5, 7.5}),
+		designer(new double[] {4.5, 10, 5, 7.5, 12.5, 7})};
+
+	private static double[][] designer(double[] maquette) {
+		return new double[][] {{1, 0, 1, 15, 8, 15}, {0, 8, 0, 16, 10, 16}, {1, 10, 12, 15, 16, 15}, maquette};
+	}
+
+	/** The boxes drawn facing north, turned about the middle of the block to face {@code facing} as a model turned in y is. */
+	public static double[][] turned(int facing, double[][] north) {
+		double[][] out = new double[north.length][];
+		for (int i = 0; i < north.length; i++) {
+			double[] b = north[i];
+			out[i] = switch (facing) {
+				case NORTH -> b.clone();
+				case EAST -> new double[] {16 - b[5], b[1], b[0], 16 - b[2], b[4], b[3]};
+				case SOUTH -> new double[] {16 - b[3], b[1], 16 - b[5], 16 - b[0], b[4], 16 - b[2]};
+				case WEST -> new double[] {b[2], b[1], 16 - b[3], b[5], b[4], 16 - b[0]};
+				default -> throw new IllegalArgumentException("facing " + facing);
+			};
+		}
+		return out;
+	}
+
+	/**
 	 * The boxes drawn facing up, turned to {@code facing}. The turns are the ones the part's blockstate gives its model
 	 * ({@code x=90} for north, with {@code y} 90, 180 and 270 for east, south and west, {@code x=180} for down), about the
 	 * middle of the block, so the shape lies where the model does.

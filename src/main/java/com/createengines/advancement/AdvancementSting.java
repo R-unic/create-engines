@@ -48,7 +48,7 @@ public final class AdvancementSting {
 		registrar.playToClient(Payload.TYPE, Payload.CODEC, (payload, context) -> Receiver.play(payload.big()));
 		com.createengines.content.blueprint.BlueprintImport.register(registrar);
 		com.createengines.config.WearModeSync.register(registrar);
-		com.createengines.content.pack.bench.BenchAction.register(registrar);
+		com.createengines.content.pack.designer.DesignerAction.register(registrar);
 	}
 
 	public static void onEarned(AdvancementEvent.AdvancementEarnEvent event) {

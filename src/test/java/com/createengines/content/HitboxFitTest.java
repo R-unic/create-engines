@@ -217,6 +217,26 @@ class HitboxFitTest {
 	}
 
 	@Test
+	void theBenchtopDesignerFitsItsModelAtEverySize() throws IOException {
+		String[] models = {"block", "block_quarter", "block_eighth"};
+		for (int size = 0; size < models.length; size++) {
+			double[][] shape = PartBoxes.BENCHTOP_DESIGNER[size];
+			fit("benchtop designer " + models[size], shape, "benchtop_designer/" + models[size]);
+			assertEmpty("air over the front of the mat", shape, 8, 14, 2);
+		}
+	}
+
+	@Test
+	void aNorthFacingShapeTurnsAsItsBlockstateTurnsIt() {
+		// A lug on the north side of the block, to one side of it, taken round in quarters as a model turned in y is
+		double[][] lug = {{2, 6, 0, 6, 10, 4}};
+		assertArrayEquals(lug[0], PartBoxes.turned(PartBoxes.NORTH, lug)[0]);
+		assertArrayEquals(new double[] {12, 6, 2, 16, 10, 6}, PartBoxes.turned(PartBoxes.EAST, lug)[0]);
+		assertArrayEquals(new double[] {10, 6, 12, 14, 10, 16}, PartBoxes.turned(PartBoxes.SOUTH, lug)[0]);
+		assertArrayEquals(new double[] {0, 6, 10, 4, 10, 14}, PartBoxes.turned(PartBoxes.WEST, lug)[0]);
+	}
+
+	@Test
 	void everyShapeStaysInsideItsBlock() {
 		double[][][] all = {PartBoxes.ALTERNATOR, PartBoxes.BLACK_BOX, PartBoxes.GOVERNOR, PartBoxes.VARIABLE_GOVERNOR, PartBoxes.FLARE_STACK,
 			PartBoxes.STARTER, PartBoxes.AIR_INTAKE, PartBoxes.EXHAUST_OUTLET, PartBoxes.TURBOCHARGER,

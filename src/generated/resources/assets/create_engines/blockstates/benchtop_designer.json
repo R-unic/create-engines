@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=east,size=0": {
+      "model": "create_engines:block/benchtop_designer/block",
+      "y": 90
+    },
+    "facing=east,size=1": {
+      "model": "create_engines:block/benchtop_designer/block_quarter",
+      "y": 90
+    },
+    "facing=east,size=2": {
+      "model": "create_engines:block/benchtop_designer/block_eighth",
+      "y": 90
+    },
+    "facing=north,size=0": {
+      "model": "create_engines:block/benchtop_designer/block"
+    },
+    "facing=north,size=1": {
+      "model": "create_engines:block/benchtop_designer/block_quarter"
+    },
+    "facing=north,size=2": {
+      "model": "create_engines:block/benchtop_designer/block_eighth"
+    },
+    "facing=south,size=0": {
+      "model": "create_engines:block/benchtop_designer/block",
+      "y": 180
+    },
+    "facing=south,size=1": {
+      "model": "create_engines:block/benchtop_designer/block_quarter",
+      "y": 180
+    },
+    "facing=south,size=2": {
+      "model": "create_engines:block/benchtop_designer/block_eighth",
+      "y": 180
+    },
+    "facing=west,size=0": {
+      "model": "create_engines:block/benchtop_designer/block",
+      "y": 270
+    },
+    "facing=west,size=1": {
+      "model": "create_engines:block/benchtop_designer/block_quarter",
+      "y": 270
+    },
+    "facing=west,size=2": {
+      "model": "create_engines:block/benchtop_designer/block_eighth",
+      "y": 270
+    }
+  }
+}

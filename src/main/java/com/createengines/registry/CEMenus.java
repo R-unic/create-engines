@@ -1,7 +1,7 @@
 package com.createengines.registry;
 
 import com.createengines.CreateEngines;
-import com.createengines.content.pack.bench.EngineBenchMenu;
+import com.createengines.content.pack.designer.BenchtopDesignerMenu;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -15,8 +15,8 @@ public final class CEMenus {
 
 	private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, CreateEngines.MOD_ID);
 
-	public static final DeferredHolder<MenuType<?>, MenuType<EngineBenchMenu>> ENGINE_BENCH = MENUS.register("engine_bench",
-		() -> IMenuTypeExtension.create((id, inventory, buffer) -> EngineBenchMenu.client(CEMenus.ENGINE_BENCH.get(), id, inventory,
+	public static final DeferredHolder<MenuType<?>, MenuType<BenchtopDesignerMenu>> BENCHTOP_DESIGNER = MENUS.register("benchtop_designer",
+		() -> IMenuTypeExtension.create((id, inventory, buffer) -> BenchtopDesignerMenu.client(CEMenus.BENCHTOP_DESIGNER.get(), id, inventory,
 			buffer.readBlockPos())));
 
 	public static void register(IEventBus modEventBus) {

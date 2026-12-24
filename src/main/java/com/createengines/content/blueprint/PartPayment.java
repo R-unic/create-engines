@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What a set of blocks costs in parts and whether a player carries them: the bill the blueprint builder and the engine bench
+ * What a set of blocks costs in parts and whether a player carries them: the bill the blueprint builder and the benchtop designer
  * both pay. Parts are counted per kind, checked against the player's inventory (a worn or wrecked part does not pay, since that
  * would be a free repair) and taken only once everything is there. Creative players pay nothing: the caller skips the check.
  */

@@ -3670,11 +3670,11 @@ line, with power falling with size. The largest request, and the one most likely
 **Moved to 3.0 (author, 2026-12-20).** It is built in the 3.0 release, not 2.9 or 2.10; see "3.0 Clean Slate". Nothing here changes except the version.
 
 **Plan (author, 2026-12-13): build it.** The author wants small engines that fit compact vehicles, and decided: a **3D editor
-at the bench** (not "build full size and pack"); sizes **1/2, 1/4 and 1/8**; output **above what volume gives** (more than 35% at
+at the designer** (not "build full size and pack"); sizes **1/2, 1/4 and 1/8**; output **above what volume gives** (more than 35% at
 1/2), with the rotary's niche kept some other way; **one engine per casing** (coupled crank lines are not packed together); it
 **looks like the engine**, the running miniature itself, not a casing; it **unpacks to full size**; and **other mods' blocks** work
 in a design (named: Bits 'n' Bobs flanged cogwheels with chains and belts, Create: Connected Fluid Vessels and Item Silos). **Packing
-happens only at the bench, and only an engine packs**, never an ordinary contraption. Revised the same day: the first draft had 35%
+happens only at the designer, and only an engine packs**, never an ordinary contraption. Revised the same day: the first draft had 35%
 at 1/2, a plain casing, and unpacking, other mods' blocks and where packing happens left open. The bullets above are
 the 2026-12-06 reading and stay as written. Pocket Sized remains the answer for shrinking an engine already standing in the world,
 and the 2.5 note still holds for it; this is a new block beside it. Nothing that exists changes: new blocks and items only, so no
@@ -3683,15 +3683,15 @@ rod, the whole design shrinks evenly inside a new block. The Won't-do two-rod cr
 
 What a player sees:
 
-- **Engine Bench**, a workbench block. Its screen is a 3D grid: orbit, zoom, slice by layer; blocks are placed, turned and removed
-  with the mouse, taken from the bench's own inventory (free in creative). The bench runs the real scanner on the design, so a
+- **Benchtop Designer**, a workbench block. Its screen is a 3D grid: orbit, zoom, slice by layer; blocks are placed, turned and removed
+  with the mouse, taken from the designer's own inventory (free in creative). The designer runs the real scanner on the design, so a
   design is valid exactly when the same blocks would run in the world. The panel shows what the goggles would (cylinders, firing
   score, rating and fuel use at the chosen size) and marks the part at fault (no head, no feed). Size chooser: 1/2, 1/4, 1/8.
 - **Saving:** designs are blueprint strings (the existing codec and its server-side import checks), and any blueprint loads into
-  the bench, so an engine first built full size in the world can be packed too. This covers the thread's "save the schematic".
+  the designer, so an engine first built full size in the world can be packed too. This covers the thread's "save the schematic".
 - **One engine per casing:** one crank line or one rotor line. A design whose lines are geared 1:1 together (one coupled engine in
   the world) is refused, with the reason; each line is packed alone and coupled outside.
-- **Only engines pack, and only at the bench.** The bench refuses a design in which the scanner finds no working engine, and every
+- **Only engines pack, and only at the designer.** The designer refuses a design in which the scanner finds no working engine, and every
   block in it must belong to that engine: one of its parts, on the drive line from the crank to the output shaft, on a fluid line
   to one of its feeds, or (carried blocks) touching one of those. A loose block, or a design that is really a storage box, a farm or
   a Create contraption with an engine bolted on, is refused and the offending blocks are marked. Nothing else packs: no wrench, item
@@ -3716,7 +3716,7 @@ What a player sees:
   packed engine; an air intake or exhaust outlet on the edge becomes the intake or exhaust port; the shaft that reaches the edge
   (straight off the crank, or through gears, belts or chains) becomes the output shaft, the thread's open question. A Throttle
   block in the design takes redstone on that face. No new hose item: a Create pipe connects to the port face.
-- **Making it:** the bench prints an **Engine Plan** item (design plus size). Built by hand at the bench with every part in its
+- **Making it:** the designer prints an **Engine Plan** item (design plus size). Built by hand at the designer with every part in its
   inventory, or on a deployer line: a casing on a belt, deployers apply the plan's parts in order (Create's
   `DeployerRecipeSearchEvent`, present on both loaders), one part per step, the item listing what is left. The result is a
   **Packed Engine** item that places as a block.
@@ -3731,12 +3731,12 @@ What a player sees:
   at pack time and saved. A test holds them to the scaled parts, as `HitboxFitTest` does for the parts themselves. Goggles and the
   wrench work on any part of it.
 - **Sound and goggles:** the design's own note, quieter and higher as it shrinks (the author judges by ear); the design's readouts.
-- **Wear mode:** parts wear inside it; they are serviced at the bench (the pack goes back in, worn parts are swapped in the
+- **Wear mode:** parts wear inside it; they are serviced at the designer (the pack goes back in, worn parts are swapped in the
   editor) or by unpacking it.
 - **Unpacking:** sneak and wrench the pack. If the full-size box is clear and the player could place every block there (each
   placement goes through the usual place event, so claim mods are honoured), the engine is set down full size with every block's
   data (wear, paint, fuel, gears, a silo's contents), and the empty casing drops. Otherwise it refuses and names the first blocked
-  spot. Repacking goes through the bench: load the engine's blueprint and assemble again, reusing that casing. Nothing may be made
+  spot. Repacking goes through the designer: load the engine's blueprint and assemble again, reusing that casing. Nothing may be made
   or lost across packing, unpacking and repacking; a test holds that.
 
 **Power, and keeping the rotary's niche.** First figures, none approved, all in one data file so the author can tune after
@@ -3757,7 +3757,7 @@ the rotary in its place, proposed together:
   Under sustained full load it meets the existing soft overheating power loss (no new failure) unless its design carries more
   cooling than the full-size engine would need. Bursts, as a vehicle drives, are fine; running a factory flat out is not where a
   pack shines. A full-size rotary has no such limit.
-- **Running costs:** fuel per SU rises as size falls, the casing climbs a tier per size, and repairs need the bench or unpacking.
+- **Running costs:** fuel per SU rises as size falls, the casing climbs a tier per size, and repairs need the designer or unpacking.
 - **The check (stage 5):** on the dyno, a 1/2 piston pack must not beat a full-size rotary of the same SU on sustained SU per block
   at the same fuel. If it does, the Cooling figure moves first.
 
@@ -3820,8 +3820,8 @@ Stages (each one ships and commits alone):
    - **Done when** a GameTest shows a packed one-cylinder design running and publishing its scaled SU. The running half is done,
      and the scale is shown in the simulation; publishing the scaled SU needs the packed block that stage 1 builds, so that half
      moves there.
-1. **Packed Engine and its runtime, no editor yet:** the bench block with a plain blueprint slot (paste a
-   string, press pack) standing in for the editor, so packing is at the bench from the first build; the one-engine and engines-only
+1. **Packed Engine and its runtime, no editor yet:** the designer block with a plain blueprint slot (paste a
+   string, press pack) standing in for the editor, so packing is at the designer from the first build; the one-engine and engines-only
    rules (a contraption, a loose block and a coupled pair are refused, each a test), footprint and multiblock, ports, scaling and heat, the miniature (baked mesh plus this mod's moving parts), hitbox, sound,
    goggles, save and reload, wear, unpacking. Tests: GameTests (runs; scaled rating; ports feed and exhaust; overheats under
    sustained load; survives reload; unpacks and repacks with nothing made or lost; wear mode off moves nothing) and unit tests for
@@ -3830,7 +3830,7 @@ Stages (each one ships and commits alone):
    - **Sizes and footprint** (`PackSize`, `PackSizeTest`): 1/2, 1/4 and 1/8 with the first-proposal figures of the table above in
      one place, and a design box's footprint (each edge divided by the size, rounded up, never below one block). The 8x3x3 four of
      the thread stands in 4x2x2 cells at 1/2, 2x1x1 at 1/4 and 1x1x1 at 1/8.
-   - **What may be packed** (`PackRules`, `PackRulesGameTests`): the bench's check, run through the real scanner. Every block of a
+   - **What may be packed** (`PackRules`, `PackRulesGameTests`): the designer's check, run through the real scanner. Every block of a
      design gets a role: *engine* (the scanner's own members), *drive* (joined to the crank by Create's propagation, read through
      `GearRatios`), *fluid* (`EngineAttachments`, the pipes, pumps, valves, tanks and Black Boxes the blueprint already finds),
      *carried* (touching one of those, one step and no further, so a chain of loose blocks never joins in), or *loose*. A design is
@@ -3866,15 +3866,16 @@ Stages (each one ships and commits alone):
      chains, and which face it is on, come with ports. Breaking it drops its item holding the design
      as it has run (the `create_engines:packed_design` data component, set from the block entity's implicit components and copied by
      its loot table), and placing that item restores design and size (`aBrokenPackDropsItsDesignAndPlacingItBringsItBack`), so
-     nothing is lost on a break. The item is last in the creative tab, empty and doing nothing: nothing else makes one until the bench does (stage 3 gives the
+     nothing is lost on a break. The item is last in the creative tab, empty and doing nothing: nothing else makes one until the designer does (stage 3 gives the
      Engine Plan and the finished Packed Engine their recipes). It has a short Ponder page (`PackScenes`, on the Blueprint's
-     base plate), which `PonderIndexTest` asks of every item; stage 5 rewrites it once the bench exists. The model is a
-     placeholder full-cube casing (so its shape is the default full block); the miniature replaces it.
-   - **The Engine Bench** (`EngineBenchBlock`, `EngineBench`, `PartPayment`, `EngineBenchGameTests`): the only place a design is
+     base plate), which `PonderIndexTest` asks of every item; stage 5 rewrites it once the designer exists. The model (drawn
+     2026-12-24) is a brass frame round dark plates, with the shaft's bore on the output face; it fills its block, so the
+     outline is the full block. A pack holding a design is drawn as the miniature instead.
+   - **The Benchtop Designer** (`BenchtopDesignerBlock`, `BenchtopDesigner`, `PartPayment`, `BenchtopDesignerGameTests`): the only place a design is
      packed. Use a recorded Blueprint on it and it lays the blueprint's blocks out in a design level (final states, then each
      block's dials, as the builder sets them), asks `PackRules` whether they are one engine and nothing else, takes the parts from
      the player (a creative player pays nothing; the bill is the one the blueprint builder pays, now `PartPayment`, shared, so
-     a worn part does not pay) and hands back a Packed Engine item holding the design at the bench's size. Use it with an empty
+     a worn part does not pay) and hands back a Packed Engine item holding the design at the designer's size. Use it with an empty
      hand to cycle the size 1/2, 1/4, 1/8 (the `size` block state). It stands in for the editor: stage 2 replaces the blueprint in
      the hand, and stage 3 the parts in the pockets, with the plan item and deployers. A refused pack takes nothing and names
      why and the blocks at fault (no engine, several, a coupled pair, refused blocks, loose blocks; each in the lang file),
@@ -3882,7 +3883,11 @@ Stages (each one ships and commits alone):
      starts with no fuel: it takes fuel through the ports, still to do. Tests: a creative player packs at each size and the item
      starts and runs; a survival player pays for every part, one short is refused and takes nothing; a lone cylinder (no engine),
      two engines and damaged text are each refused with the reason; the block cycles its size and packs what it is used with at
-     that size. Placeholder full-cube model (art is stage 5); it has a Ponder page (`PackScenes.bench`).
+     that size. It has a Ponder page (`PackScenes.designer`).
+     **Renamed and drawn (author, 2026-12-24):** first built as the Engine Bench, it is the Benchtop Designer everywhere,
+     its ID (`benchtop_designer`) and classes included; it is in no release, so nothing is migrated. Its model is a brass
+     cabinet with a drawer at the front, a drafting mat, a screen at the back and a model engine that shrinks with the pack
+     size. It faces whoever places it, and its outline follows the model (`PartBoxes.BENCHTOP_DESIGNER`, `HitboxFitTest`).
    - **Unpacking** (`PackUnpacker`, `PackUnpackGameTests`): sneak and wrench a pack (`PackedEngineBlock.onSneakWrenched`; an empty
      casing is picked up as any wrenched block is). The design's box is laid out with its lowest corner where the pack stands and
      its axes the world's (a turn to the pack's facing is not done: the design keeps the way it was built), every block with its
@@ -3892,7 +3897,7 @@ Stages (each one ships and commits alone):
      not build in (spawn protection, then the ordinary place event for claim mods) refuses with the first five cells named, and
      nothing changes, takes or hands back. On success the pack goes without a drop and the empty casing goes to the player's
      inventory (or their feet). Tests: every block returns in its state and the head keeps the fuel it had burnt down to (not a
-     full tank); the blocks taken from the world again are the same box and blocks and the bench's check still accepts them
+     full tank); the blocks taken from the world again are the same box and blocks and the designer's check still accepts them
      (repacking loses and makes nothing); an engine unpacked and given its motor starts and runs in the world; a stone in the box,
      and a vetoed place event, each refuse, name the cell and change nothing; an empty casing is not unpacked.
    - **Ports: fuel in, the output shaft through gears** (`PackPorts`, `PackedFluidPort`, `PackPortsGameTests`). The design's
@@ -3920,9 +3925,9 @@ Stages (each one ships and commits alone):
      again from its own snapshot (the "a pack rescans itself" item of the spike). Tests: a pack carries on when the mode is
      switched; parts wear in wear mode and a pack started from the saved
      design carries the same total; nothing wears with the mode off; the update a client gets holds the figures and the size
-     and not the design. Servicing worn parts waits for the editor (stage 2): at the bench, or by unpacking.
+     and not the design. Servicing worn parts waits for the editor (stage 2): at the designer, or by unpacking.
    - **The casing** (`PackCasing`, `PackedPartBlock`, `PackedEngineItem`, `PackCasingGameTests`). A pack stands in the design's
-     box at its size, each edge rounded up, at most 256 cells (`PackSize.MAX_CELLS`; the bench refuses more). The pack itself is
+     box at its size, each edge rounded up, at most 256 cells (`PackSize.MAX_CELLS`; the designer refuses more). The pack itself is
      in the cell where the design's output shaft leaves, and turns to that face, so the shaft is where the design has it and the
      wrench no longer turns a designed pack; the other cells are `create_engines:packed_engine_part`, which has no item. The item
      puts down the whole casing or nothing (standing on the clicked block, reaching away from the player; claims are asked for
@@ -3940,28 +3945,29 @@ Stages (each one ships and commits alone):
      turns, out of exhaust runs shrunk with the design, at 0.75, 0.55 or 0.4 of the loudness (`PackSize`). First figures: the
      author judges them by ear. The catch, stall, backfire and mechanical sounds a full engine has are not made by a pack.
    - Goggles showed nothing on a real client, since they asked for the design, which is never sent: fixed with the look above.
-   - Left of stage 1: nothing but the particles and sounds named above, with stage 5's art. Repacking at the bench waits for
+   - Left of stage 1: nothing but the particles and sounds named above, with stage 5's art. Repacking at the designer waits for
      the editor (stage 2): a plain Blueprint cannot carry a running engine's fuel and wear back in.
-2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
+2. **The designer's editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
-   **Built (2026-12-24).** (`content/pack/bench`, `client/bench`, `BenchEditorGameTests`, `BenchCameraTest`.) The build is a
-   16 by 10 by 16 `SchematicLevel` kept by the bench block entity, with 20 slots of its own. An edit is the player's real
+   **Built (2026-12-24).** (`content/pack/designer`, `client/designer`, `DesignerEditorGameTests`, `DesignerCameraTest`.) The build is a
+   16 by 10 by 16 `SchematicLevel` kept by the designer block entity, with 20 slots of its own. An edit is the player's real
    interaction with the block in that level, made on the server with the stack on the cursor, so parts are paid for and
    handed back as in the world and no block needed code of its own. The screen's view draws the level with the parts'
-   renderers, picks by ray and slices by layer. The bench runs `PackRules` on every change and, while its screen is open,
+   renderers, picks by ray and slices by layer. The designer runs `PackRules` on every change and, while its screen is open,
    runs a fuelled design at its size until its curve is taken; an engine that makes no torque is said to make no power.
    Sneaking changes the size, since an empty hand now opens the editor. Every edit comes in one payload, checked for the
    open menu, the player's reach, the grid and finite figures, at most four a tick. Not done: the rating shows torque and
    power but no fuel use, and nothing marks a part's fault (no head, no feed) beyond what `PackRules` refuses.
-3. **Assembly:** by hand at the bench, the deployer line, the plan item, recipes and tier costs, a JEI page.
+3. **Assembly:** by hand at the designer, the deployer line, the plan item, recipes and tier costs, a JEI page.
 4. **Other mods' blocks:** Bits 'n' Bobs flanged cogwheels, chains and belts, Create: Connected Fluid Vessels and Item Silos. A
    compat test row each (packed, run, unpacked, nothing lost; chains and cogs turn in the miniature), on each loader that mod ships
    for; then the four kinds above for any block, with the tags as the switch.
 5. **Balance and finish:** tune the table on the dyno against full builds and rotaries, packed and not; sound by ear; a Ponder
    page; an advancement only if it rewards use (running a 1/8 engine under load, say); the trailer part (`ShowcaseRun` pad and shot,
    caption, edit, `trailer-parts.txt`); docs (LISTING, README feature list, DATA.md for the scale file and tags, COMPAT.md rows, a
-   guide page); the Forge 1.20.1 build (rules or overlays for its Ponder, Flywheel and Create versions).
+   guide page); the Forge 1.20.1 build (rules or overlays for its Ponder, Flywheel and Create versions). The models of the
+   designer and the empty casing are done (2026-12-24).
 
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.

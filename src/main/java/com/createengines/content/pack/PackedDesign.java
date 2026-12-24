@@ -87,7 +87,7 @@ public final class PackedDesign {
 		return capture(level, blocks, entity -> entity.getUpdateTag(level.registryAccess()));
 	}
 
-	/** {@link #capture} with no cap on the saved data: what an engine bench keeps of its build, which the cap meets when packed. */
+	/** {@link #capture} with no cap on the saved data: what a benchtop designer keeps of its build, which the cap meets when packed. */
 	public static PackedDesign kept(Level level, Collection<BlockPos> blocks) {
 		return capture(level, blocks, entity -> entity.saveWithFullMetadata(level.registryAccess()), Integer.MAX_VALUE);
 	}

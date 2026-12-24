@@ -535,14 +535,14 @@ public final class CELang {
 		raw("blueprint.build.missing", "You are missing parts for %1$s:");
 		raw("blueprint.build.unbuildable", "%1$s cannot be built by hand: place it yourself");
 		raw("blueprint.build.unloaded", "Part of the site is not loaded or is outside the world");
-		raw("bench.packed", "Packed %1$s at %2$s size");
-		raw("bench.size", "Packs at %1$s size");
-		raw("bench.too_big", "That design is too big to pack");
-		raw("bench.refused.no_engine", "%1$s holds no working engine, so there is nothing to pack");
-		raw("bench.refused.several_engines", "%1$s holds more than one engine: pack each alone. The second one's blocks:");
-		raw("bench.refused.coupled_lines", "%1$s is a coupled engine, geared 1:1 to another crank line: pack each line alone. The other line's blocks:");
-		raw("bench.refused.refused_blocks", "%1$s holds blocks that cannot be packed (motors, other generators, contraptions, packed engines):");
-		raw("bench.refused.loose_blocks", "%1$s holds blocks that belong to no engine:");
+		raw("designer.packed", "Packed %1$s at %2$s size");
+		raw("designer.size", "Packs at %1$s size");
+		raw("designer.too_big", "That design is too big to pack");
+		raw("designer.refused.no_engine", "%1$s holds no working engine, so there is nothing to pack");
+		raw("designer.refused.several_engines", "%1$s holds more than one engine: pack each alone. The second one's blocks:");
+		raw("designer.refused.coupled_lines", "%1$s is a coupled engine, geared 1:1 to another crank line: pack each line alone. The other line's blocks:");
+		raw("designer.refused.refused_blocks", "%1$s holds blocks that cannot be packed (motors, other generators, contraptions, packed engines):");
+		raw("designer.refused.loose_blocks", "%1$s holds blocks that belong to no engine:");
 		raw("goggles.pack", "Packed engine, %1$s size");
 		raw("goggles.pack.figures", "Makes %1$s%% of the output, burns %2$s%% more fuel per SU, sheds %3$s%% of the heat");
 		raw("goggles.pack.refused", "The design holds no working engine, so it sits idle");
@@ -844,7 +844,7 @@ public final class CELang {
 		CEControlLang.register();
 		CEAirflowLang.register();
 		CEDrivelineLang.register();
-		CEBenchLang.register();
+		CEDesignerLang.register();
 	}
 
 	private static void raw(String key, String value) {

@@ -25,13 +25,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What the bench accepts to pack (benchtop designer, docs/ROADMAP-3.0.md): one engine, and nothing in the design that is not part
- * of it. The bench runs the real scanner, so a design is valid exactly when the same blocks would run in the world.
+ * What the designer accepts to pack (benchtop designer, docs/ROADMAP-3.0.md): one engine, and nothing in the design that is not part
+ * of it. The designer runs the real scanner, so a design is valid exactly when the same blocks would run in the world.
  * <p>
  * Every block of the design gets one {@link Role}: one of the engine's own parts, on the drive line from its crank (anything
  * Create's rotation propagation joins), on a fluid line to one of its feeds, carried (touching one of those, drawn and given back
  * with no job), or loose. A block in the {@link #REFUSED} tag, or one that makes power of its own, is refused wherever it is; a
- * loose block is refused too. Either way {@link Result#offenders()} names them so the bench can mark them. Reads only.
+ * loose block is refused too. Either way {@link Result#offenders()} names them so the designer can mark them. Reads only.
  */
 public final class PackRules {
 
@@ -93,7 +93,7 @@ public final class PackRules {
 	}
 
 	/**
-	 * Checks the design whose blocks are {@code blocks} (every block that is not air) in {@code level}. The level is the bench's
+	 * Checks the design whose blocks are {@code blocks} (every block that is not air) in {@code level}. The level is the designer's
 	 * design level, or any level holding the design, as the tests do.
 	 */
 	public static Result check(Level level, Collection<BlockPos> blocks) {

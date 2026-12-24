@@ -19,38 +19,38 @@ public final class PackScenes {
 	private PackScenes() {
 	}
 
-	public static void bench(SceneBuilder builder, SceneBuildingUtil util) {
+	public static void designer(SceneBuilder builder, SceneBuildingUtil util) {
 		CreateSceneBuilder scene = new CreateSceneBuilder(builder);
-		scene.title("engine_bench", "Packing an Engine");
+		scene.title("benchtop_designer", "Packing an Engine");
 		scene.configureBasePlate(0, 0, 6);
 		scene.world()
 			.showSection(util.select()
 				.layer(0), Direction.UP);
 
-		BlockPos bench = util.grid()
+		BlockPos designer = util.grid()
 			.at(3, 1, 3);
 		scene.world()
-			.setBlock(bench, CEPackBlocks.ENGINE_BENCH.getDefaultState(), false);
+			.setBlock(designer, CEPackBlocks.BENCHTOP_DESIGNER.getDefaultState(), false);
 		scene.world()
 			.showSection(util.select()
-				.position(bench), Direction.DOWN);
+				.position(designer), Direction.DOWN);
 		scene.idle(20);
 
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("The Engine Bench is where an engine is packed. Use a recorded Blueprint on it and it packs that engine into a Packed Engine, taking the parts from you.")
+			.text("The Benchtop Designer is where an engine is packed. Use a recorded Blueprint on it and it packs that engine into a Packed Engine, taking the parts from you.")
 			.pointAt(util.vector()
-				.topOf(bench))
+				.topOf(designer))
 			.placeNearTarget();
 		scene.idle(140);
 
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("Use it with an empty hand to build an engine right on the bench, and sneak to change the size: half, a quarter or an eighth. Only one engine packs at a time, and anything that is not part of that engine is refused, with the blocks named.")
+			.text("Use it with an empty hand to build an engine right on the designer, and sneak to change the size: half, a quarter or an eighth. Only one engine packs at a time, and anything that is not part of that engine is refused, with the blocks named.")
 			.pointAt(util.vector()
-				.topOf(bench))
+				.topOf(designer))
 			.placeNearTarget();
 		scene.idle(140);
 	}

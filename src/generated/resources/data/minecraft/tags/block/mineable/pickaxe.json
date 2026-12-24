@@ -80,6 +80,6 @@
     "create_engines:center_differential",
     "create_engines:packed_engine",
     "create_engines:packed_engine_part",
-    "create_engines:engine_bench"
+    "create_engines:benchtop_designer"
   ]
 }

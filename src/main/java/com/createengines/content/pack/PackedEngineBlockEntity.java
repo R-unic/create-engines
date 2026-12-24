@@ -297,7 +297,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		return current == null || casing == null ? null : packedTag(current, size, casing);
 	}
 
-	/** The tag form of a design at a size, which the bench puts on a new Packed Engine item and {@link #readPacked} reads. */
+	/** The tag form of a design at a size, which the designer puts on a new Packed Engine item and {@link #readPacked} reads. */
 	public static CompoundTag packedTag(PackedDesign design, PackSize size, PackCasing casing) {
 		CompoundTag tag = new CompoundTag();
 		tag.put("Design", design.save());
@@ -451,7 +451,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		// The client is never sent the design, only how it looks
 		if (design == null && view == null)
 			return false;
-		CELang.translate("goggles.pack", EngineBench.sizeName(size))
+		CELang.translate("goggles.pack", BenchtopDesigner.sizeName(size))
 			.forGoggles(tooltip);
 		GoggleLines.add(CELang.translate("goggles.pack.figures", Math.round(size.output() * 100), Math.round((size.fuel() - 1) * 100),
 			Math.round(size.cooling() * 100))

@@ -31,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * A packed engine (benchtop designer, docs/ROADMAP-3.0.md): a design running at a fraction of its size, offering its shaft on
- * the {@link #FACING} face. The design and its size are in the block entity; nothing but the bench puts one there. It can be waterlogged, and a waterlogged pack does not run.
+ * the {@link #FACING} face. The design and its size are in the block entity; nothing but the designer puts one there. It can be waterlogged, and a waterlogged pack does not run.
  */
 public class PackedEngineBlock extends DirectionalKineticBlock implements IBE<PackedEngineBlockEntity>, ProperWaterloggedBlock {
 

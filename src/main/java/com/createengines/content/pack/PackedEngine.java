@@ -52,7 +52,7 @@ public final class PackedEngine {
 	/** Revolutions a minute a pack's crank is turning at when it starts: what its own starter will do. */
 	public static final double STARTING_RPM = 300;
 
-	/** Most kinetic blocks looked through for the drive line, as the bench's check does. */
+	/** Most kinetic blocks looked through for the drive line, as the designer's check does. */
 	private static final int DRIVE_LIMIT = PackRules.DRIVE_LIMIT;
 
 	private final SchematicLevel design;
@@ -82,7 +82,7 @@ public final class PackedEngine {
 	/**
 	 * Fills a design level with the design and starts its engine, at {@code size}, standing at {@code anchor} in {@code world}.
 	 *
-	 * @return the running pack, or null if the design holds no working engine (the bench refuses those before it packs)
+	 * @return the running pack, or null if the design holds no working engine (the designer refuses those before it packs)
 	 */
 	public static @Nullable PackedEngine start(Level world, BlockPos anchor, PackedDesign design, PackSize size) {
 		SchematicLevel level = design.build(world, CORNER);

@@ -970,6 +970,8 @@ def main():
     fluid("nitrous_flow", nitrous_flow, 32, 32, 2, NITROUS_LEVELS)
     import fuel_textures
     fuel_textures.write_all()
+    import designer_textures
+    designer_textures.write_all()
     heat("kindled", KINDLED, 31)
     heat("seething", SEETHING, 41)
     tread_plate()

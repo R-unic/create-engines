@@ -15,6 +15,7 @@ data:data/create_engines/loot_table/blocks/air_intake.json	c67253912979b22a0381f
 data:data/create_engines/loot_table/blocks/alternator.json	5c204e3f1c9bf84130e2f70ec7275d04352e3741
 data:data/create_engines/loot_table/blocks/balanced_crank_throw.json	babbe4bdf2d4751064e167f6acc30b2df3000b85
 data:data/create_engines/loot_table/blocks/battery.json	96106b0e28a7e6357781054f3e47cf8ee38f1486
+data:data/create_engines/loot_table/blocks/benchtop_designer.json	5a71c8f38f3c40919e61538512d74b9c70c7ea8f
 data:data/create_engines/loot_table/blocks/black_box.json	b8eacbf2315f3b5d94408a94c888d18e03382600
 data:data/create_engines/loot_table/blocks/cam_lobe.json	a0eca0540c90bd7c82c9b97958727e49ba48c38d
 data:data/create_engines/loot_table/blocks/camshaft.json	0a79f51aa0546d69eff349a3032bdd735119d717
@@ -34,7 +35,6 @@ data:data/create_engines/loot_table/blocks/differential.json	8d1be2298b440203efa
 data:data/create_engines/loot_table/blocks/dry_cell.json	91f77fa152099f44a065cc544a6b0ab9e193ff12
 data:data/create_engines/loot_table/blocks/dual_mass_flywheel.json	f5c88f47e31a8638059e18e8831c66f80b721085
 data:data/create_engines/loot_table/blocks/dyno.json	90d6bd48b115bd5aab5f04229b2571f38a639cc8
-data:data/create_engines/loot_table/blocks/engine_bench.json	c7dc2a42a76768a641e8a38f8c320af0f72ab452
 data:data/create_engines/loot_table/blocks/engine_cased_cogwheel.json	33514fcbecf2ae2d36955d3c981c59ebb28dca61
 data:data/create_engines/loot_table/blocks/engine_cased_large_cogwheel.json	9dec2988095dc37c8eb96e3e7bd55f085f16c75f
 data:data/create_engines/loot_table/blocks/engine_cased_shaft.json	ccad8dabb7a47d1ec3124b4f480c5ca794d48cfe
@@ -289,6 +289,8 @@ nbt:BatteryBlockEntity:Wear
 nbt:BatteryPriorityGameTests:Reserve
 nbt:BatteryTierBlocksGameTests:Charge
 nbt:BatteryTierGameTests:Charge
+nbt:BenchtopDesignerGameTests:Design
+nbt:BenchtopDesignerGameTests:PackSize
 nbt:BlackBoxBlockEntity:Ago
 nbt:BlackBoxBlockEntity:Awarded
 nbt:BlackBoxBlockEntity:Changes
@@ -433,8 +435,6 @@ nbt:DynoBlockEntity:Rated
 nbt:DynoBlockEntity:Readout
 nbt:DynoBlockEntity:Rpm
 nbt:DynoBlockEntity:Torque
-nbt:EngineBenchGameTests:Design
-nbt:EngineBenchGameTests:PackSize
 nbt:EngineGameTests:OilExchange
 nbt:EngineGameTests:ScrollValue
 nbt:EngineGameTests:SoundEnclosure
@@ -699,6 +699,7 @@ nbt:WearGameTests:Thrown
 nbt:WearGameTests:Wear
 nbt:WearHandEdgeGameTests:Wear
 prop:BatteryBlock:charge
+prop:BenchtopDesignerBlock:size
 prop:CatalystSectionBlock:wear
 prop:CenterDifferentialBlock:flipped
 prop:ColumnSectionBlock:active
@@ -720,7 +721,6 @@ prop:CylinderHeadBlock:spark_plug
 prop:Encasing:casing_style
 prop:Encasing:encased
 prop:Encasing:windowed
-prop:EngineBenchBlock:size
 prop:EngineCasingBlock:paint
 prop:ExhaustManifoldBlock:hot
 prop:FlareStackBlock:lit
@@ -790,6 +790,7 @@ reg:block:air_intake
 reg:block:alternator
 reg:block:balanced_crank_throw
 reg:block:battery
+reg:block:benchtop_designer
 reg:block:black_box
 reg:block:cam_lobe
 reg:block:camshaft
@@ -809,7 +810,6 @@ reg:block:differential
 reg:block:dry_cell
 reg:block:dual_mass_flywheel
 reg:block:dyno
-reg:block:engine_bench
 reg:block:engine_cased_cogwheel
 reg:block:engine_cased_large_cogwheel
 reg:block:engine_cased_shaft

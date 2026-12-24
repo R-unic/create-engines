@@ -168,7 +168,7 @@ public class PackUnpackGameTests {
 						.get(i)
 						.state()), "Repacked block " + i + " has the state it had");
 			PackRules.Result verdict = PackRules.check(level(helper), blocks);
-			helper.assertTrue(verdict.accepted(), "The unpacked engine is one working engine the bench takes again: " + verdict.reason());
+			helper.assertTrue(verdict.accepted(), "The unpacked engine is one working engine the designer takes again: " + verdict.reason());
 			helper.succeed();
 		});
 	}

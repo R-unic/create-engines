@@ -19,7 +19,7 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Benchtop designer, stage 1 (docs/ROADMAP-3.0.md): what the bench accepts to pack. One engine and nothing else is accepted; a
+ * Benchtop designer, stage 1 (docs/ROADMAP-3.0.md): what the designer accepts to pack. One engine and nothing else is accepted; a
  * design with no engine, a coupled pair, two engines, a motor or a loose block is refused with the reason and the blocks at
  * fault. The designs are built in the test area and read as a design level would be: every block that is not air.
  */
@@ -35,7 +35,7 @@ public class PackRulesGameTests {
 		helper.setBlock(at.offset(TestEngine.MOTOR), Blocks.AIR);
 	}
 
-	/** Every block that is not air in a box of the test area, as the bench would list a design. */
+	/** Every block that is not air in a box of the test area, as the designer would list a design. */
 	private static List<BlockPos> blocks(GameTestHelper helper, BlockPos from, BlockPos to) {
 		List<BlockPos> found = new ArrayList<>();
 		for (int x = from.getX(); x <= to.getX(); x++)

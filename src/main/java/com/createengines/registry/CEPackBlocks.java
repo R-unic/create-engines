@@ -3,7 +3,7 @@ package com.createengines.registry;
 import static com.createengines.CreateEngines.REGISTRATE;
 import static com.createengines.registry.CEBlockstates.*;
 
-import com.createengines.content.pack.EngineBenchBlock;
+import com.createengines.content.pack.BenchtopDesignerBlock;
 import com.createengines.content.pack.PackedEngineBlock;
 import com.createengines.content.pack.PackedEngineItem;
 import com.createengines.content.pack.PackedPartBlock;
@@ -19,7 +19,7 @@ import net.minecraft.world.level.material.MapColor;
 
 /**
  * The blocks of the benchtop designer (3.0, docs/ROADMAP-3.0.md). The Packed Engine is in the creative tab last, empty: nothing
- * else makes one until the bench does, and one with no design does nothing. Its item carries the design, so breaking a pack loses nothing.
+ * else makes one until the designer does, and one with no design does nothing. Its item carries the design, so breaking a pack loses nothing.
  */
 public final class CEPackBlocks {
 
@@ -56,15 +56,23 @@ public final class CEPackBlocks {
 			.lang("Packed Engine")
 			.register();
 
+	/** The designer's model for each size, the model engine on it smaller at each. */
+	private static final String[] DESIGNER_MODELS = {"block", "block_quarter", "block_eighth"};
+
 	/** Where a design is packed: a recorded Blueprint used on it packs that engine at the size it is set to. */
-	public static final BlockEntry<EngineBenchBlock> ENGINE_BENCH =
-		REGISTRATE.block("engine_bench", EngineBenchBlock::new)
+	public static final BlockEntry<BenchtopDesignerBlock> BENCHTOP_DESIGNER =
+		REGISTRATE.block("benchtop_designer", BenchtopDesignerBlock::new)
 			.initialProperties(SharedProperties::softMetal)
-			.properties(p -> p.mapColor(MapColor.METAL))
+			.properties(p -> p.mapColor(MapColor.METAL)
+				.noOcclusion())
 			.transform(TagGen.pickaxeOnly())
 			.blockstate((c, p) -> p.getVariantBuilder(c.get())
 				.forAllStates(state -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
-					.modelFile(AssetLookup.partialBaseModel(c, p))
+					.modelFile(p.models()
+						.getExistingFile(p.modLoc("block/benchtop_designer/" + DESIGNER_MODELS[state.getValue(BenchtopDesignerBlock.SIZE)])))
+					// The model faces north, which is 180 in a direction's own turn
+					.rotationY(((int) state.getValue(BenchtopDesignerBlock.FACING)
+						.toYRot() + 180) % 360)
 					.build()))
 			.item()
 			.transform(ModelGen.customItemModel())
