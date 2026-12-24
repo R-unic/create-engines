@@ -71,7 +71,7 @@ public class EngineBenchGameTests {
 		return !packOf(player).isEmpty();
 	}
 
-	private static void giveWhatItCosts(Player player, RecordedBlueprint recorded) throws BlueprintException {
+	static void giveWhatItCosts(Player player, RecordedBlueprint recorded) throws BlueprintException {
 		for (Blueprint.Part part : BlueprintCodec.decode(recorded.text())
 			.parts())
 			for (ItemStack stack : BlueprintBuilder.cost(BlueprintBuilder.stateOf(part)))
@@ -185,7 +185,8 @@ public class EngineBenchGameTests {
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		var level = helper.getLevel();
 
-		// An empty hand turns the size through 1/2, 1/4, 1/8 and round again
+		// A sneaking empty hand turns the size through 1/2, 1/4, 1/8 and round again
+		player.setShiftKeyDown(true);
 		PackSize[] seen = new PackSize[4];
 		seen[0] = EngineBenchBlock.sizeOf(helper.getBlockState(BENCH));
 		for (int i = 1; i < 4; i++) {
@@ -199,6 +200,7 @@ public class EngineBenchGameTests {
 		// A blank blueprint does nothing; a recorded one packs at the size it is set to
 		helper.getBlockState(BENCH)
 			.useWithoutItem(level, player, hit(helper, BENCH));
+		player.setShiftKeyDown(false);
 		ItemStack blank = new ItemStack(CEItems.BLUEPRINT.get());
 		player.setItemInHand(InteractionHand.MAIN_HAND, blank);
 		helper.getBlockState(BENCH)

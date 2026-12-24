@@ -59,6 +59,8 @@ ideally coolant. Exhaust heat can be put to work on basins and Create boilers.
 ## Tools
 
 - **Bank Builder** lays out a whole bank of cylinders in one click.
+- **Engine Bench** packs a whole engine into a small block, at a half, a quarter or an eighth of its size, running and drawn
+  in miniature.
 - **Timing Tool** sets the firing order and can tune every injector at once.
 - **Blueprints** save an engine's layout and tune, to copy, rebuild, share as text or export as a Create schematic.
 - **Engineer's Goggles** say whether an engine is healthy and what to fix first.
@@ -181,6 +183,16 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- New, **small engines: the Engine Bench and the Packed Engine** (benchtop designer). The bench packs a whole engine into
+  a **Packed Engine**, a block that takes the engine's shape at a half, a quarter or an eighth of its size, shows it running
+  in miniature, takes fuel from a pipe and turns a shaft. It makes 60, 35 or 20 percent of the full engine's output, burns
+  10, 20 or 35 percent more fuel for each SU and sheds only 50, 25 or 12 percent of the heat its cooling would. Sneak and
+  wrench a pack to set the engine down again at full size, with its fuel and wear as they were.
+  Use the bench with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
+  out blocks with the parts in your hand, and where it says why a build will not pack or, once a head has fuel, what it
+  will make. A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
+  recorded Blueprint on the bench itself still packs it at once. Only one working engine packs, with nothing in the design
+  that is not part of it.
 - **Breaking, for addons: API 2.0.** The types a provider returns (`TorqueSource`, `AbstractTorqueSource`, `Breather`,
   `StatusLine`, `FuelFeed` and `Chamber`) moved from `com.createengines.engine.sim` to `com.createengines.api.sim`, so
   everything an addon may name is now under `com.createengines.api`. `EngineEvents`, which only the mod called, left the

@@ -3945,6 +3945,15 @@ Stages (each one ships and commits alone):
 2. **The bench editor:** the 3D view (drawing the `SchematicLevel` as Ponder does), placing and removing from the inventory, the
    validation panel, the size chooser, blueprint import and export. The server checks every edit (size limit, block tags, as for
    blueprint imports). Tests: codec round trip, hostile packets, a visual smoke shot.
+   **Built (2026-12-24).** (`content/pack/bench`, `client/bench`, `BenchEditorGameTests`, `BenchCameraTest`.) The build is a
+   16 by 10 by 16 `SchematicLevel` kept by the bench block entity, with 20 slots of its own. An edit is the player's real
+   interaction with the block in that level, made on the server with the stack on the cursor, so parts are paid for and
+   handed back as in the world and no block needed code of its own. The screen's view draws the level with the parts'
+   renderers, picks by ray and slices by layer. The bench runs `PackRules` on every change and, while its screen is open,
+   runs a fuelled design at its size until its curve is taken; an engine that makes no torque is said to make no power.
+   Sneaking changes the size, since an empty hand now opens the editor. Every edit comes in one payload, checked for the
+   open menu, the player's reach, the grid and finite figures, at most four a tick. Not done: the rating shows torque and
+   power but no fuel use, and nothing marks a part's fault (no head, no feed) beyond what `PackRules` refuses.
 3. **Assembly:** by hand at the bench, the deployer line, the plan item, recipes and tier costs, a JEI page.
 4. **Other mods' blocks:** Bits 'n' Bobs flanged cogwheels, chains and belts, Create: Connected Fluid Vessels and Item Silos. A
    compat test row each (packed, run, unpacked, nothing lost; chains and cogs turn in the miniature), on each loader that mod ships

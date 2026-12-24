@@ -17,9 +17,9 @@ FILE_RULES = [
      'var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup();'),
     # loadWithComponents is load by now, with the registries still after the tag
     (PACK + 'PackedDesign.java', r'target\.load\(entry\.data\(\), template\.registryAccess\(\)\);', 'target.load(entry.data());'),
-    (PACK + 'PackedEngineBlockEntity.java', r'readPacked\(packed, level\.registryAccess\(\)\);', 'readPacked(packed);'),
     (PACK + 'PackedDesign.java', r'target\.handleUpdateTag\(entry\.data\(\), template\.registryAccess\(\)\);',
      'target.handleUpdateTag(entry.data());'),
+    (PACK + 'PackedEngineBlockEntity.java', r'readPacked\(packed, level\.registryAccess\(\)\);', 'readPacked(packed);'),
     # 1.20.1's playerWillDestroy returns nothing
     (PACK + 'PackedPartBlock.java', r'public BlockState playerWillDestroy\(', 'public void playerWillDestroy('),
     (PACK + 'PackedPartBlock.java', r'return super\.playerWillDestroy\(', 'super.playerWillDestroy('),
@@ -28,4 +28,20 @@ FILE_RULES = [
      '.apply(' + SHIM + 'CopyCarriedData.builder())'),
     (BASE + 'gametest/PackedBlockGameTests.java', r'placed\.applyComponentsFromItemStack\(drops\.get\(0\)\);',
      'placed.applyImplicitComponents(new ' + SHIM + 'CarriedData(drops.get(0)));'),
+    (PACK + 'EngineBenchBlock.java', r'player\.openMenu\(menu, buffer -> buffer\.writeBlockPos\(pos\)\);',
+     'net.minecraftforge.network.NetworkHooks.openScreen((net.minecraft.server.level.ServerPlayer) player, menu, pos);'),
+    (BASE + 'registry/CEMenus.java', r'common\.extensions\.IMenuTypeExtension',
+     'common.extensions.IForgeMenuType'),
+    (BASE + 'registry/CEMenus.java', r'IMenuTypeExtension\.create\(', 'IForgeMenuType.create('),
+    # The bench (content/pack/bench/): the registries its design readers no longer take, and 1.20.1's one-way wheel
+    (PACK + 'bench/BenchBuild.java', r'loadKept\(tag\.getCompound\(DESIGN\), world\.registryAccess\(\)\)',
+     'loadKept(tag.getCompound(DESIGN))'),
+    (PACK + 'bench/BenchBuild.java', r'loadKept\(seen\.getCompound\(DESIGN\), world\.registryAccess\(\)\)',
+     'loadKept(seen.getCompound(DESIGN))'),
+    (PACK + 'bench/BenchCommands.java', r'designOf\(packed, bench\.getLevel\(\)\s*\.registryAccess\(\)\)', 'designOf(packed)'),
+    (BASE + 'client/bench/EngineBenchScreen.java', r'mouseScrolled\(double mouseX, double mouseY, double scrollX, double scrollY\)',
+     'mouseScrolled(double mouseX, double mouseY, double scrollY)'),
+    (BASE + 'client/bench/EngineBenchScreen.java', r'super\.mouseScrolled\(mouseX, mouseY, scrollX, scrollY\)',
+     'super.mouseScrolled(mouseX, mouseY, scrollY)'),
+    (BASE + 'client/bench/EngineBenchScreen.java', r'scrollY != 0 \? scrollY : scrollX', 'scrollY'),
 ]

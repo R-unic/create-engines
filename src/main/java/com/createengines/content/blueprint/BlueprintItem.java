@@ -203,7 +203,7 @@ public class BlueprintItem extends Item {
 	}
 
 	/** The name given on an anvil, cut to what a blueprint holds, or empty (the recorder then uses the plate's, or a default). */
-	static String nameOf(ItemStack stack) {
+	public static String nameOf(ItemStack stack) {
 		Component custom = stack.get(DataComponents.CUSTOM_NAME);
 		if (custom == null)
 			return "";

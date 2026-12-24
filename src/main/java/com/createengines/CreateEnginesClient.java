@@ -34,6 +34,7 @@ public class CreateEnginesClient {
 		com.createengines.content.CESpriteShifts.CASING_BEHAVIOUR = com.createengines.client.StyledCasingCTBehaviour::new;
 		com.createengines.content.CESpriteShifts.COG_BEHAVIOUR = com.createengines.client.StyledCogCTBehaviour::new;
 		CEPartialModels.init();
+		com.createengines.client.bench.BenchScreens.register(modEventBus);
 		com.createengines.content.blueprint.BlueprintViewer.opener = com.createengines.client.BlueprintScreen::open;
 		com.createengines.content.blueprint.BlueprintViewer.copier = com.createengines.client.BlueprintImportScreen::copy;
 		com.createengines.content.blueprint.BlueprintViewer.importer = com.createengines.client.BlueprintImportScreen::open;

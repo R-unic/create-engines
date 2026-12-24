@@ -844,6 +844,7 @@ public final class CELang {
 		CEControlLang.register();
 		CEAirflowLang.register();
 		CEDrivelineLang.register();
+		CEBenchLang.register();
 	}
 
 	private static void raw(String key, String value) {

@@ -314,6 +314,11 @@ public final class CEBlockEntities {
 		.renderer(() -> com.createengines.client.PackedPartRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.pack.bench.EngineBenchBlockEntity> ENGINE_BENCH = REGISTRATE
+		.blockEntity("engine_bench", com.createengines.content.pack.bench.EngineBenchBlockEntity::new)
+		.validBlocks(CEPackBlocks.ENGINE_BENCH)
+		.register();
+
 	/** The blocks Create puts in its own casings, as ours: a shaft or cog clad in Engine Casing. */
 	public static final BlockEntityEntry<com.createengines.content.PaintedShaftBlockEntity> ENCASED_SHAFT = REGISTRATE
 		.blockEntity("engine_cased_shaft", com.createengines.content.PaintedShaftBlockEntity::new)

@@ -1,0 +1,253 @@
+package com.createengines.content.pack.bench;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
+
+import com.createengines.content.pack.EngineBenchBlock;
+import com.createengines.content.pack.PackCasing;
+import com.createengines.content.pack.PackRules;
+import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackedDesign;
+import com.createengines.content.pack.PackedEngine;
+import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.rotor.RotorHousingBlockEntity;
+import com.createengines.engine.EngineController;
+import com.createengines.engine.sim.PlateFigures;
+import com.mojang.logging.LogUtils;
+import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.items.ItemStackHandler;
+
+/**
+ * What an Engine Bench holds (benchtop designer, docs/ROADMAP-3.0.md, stage 2): the build standing on it, a stash of parts, and
+ * what the bench says of the build. The server owns all of it; a client is sent the build as it is seen and the report.
+ */
+public class EngineBenchBlockEntity extends SmartBlockEntity {
+
+	private static final Logger LOGGER = LogUtils.getLogger();
+
+	/** Slots of the bench's own stash of parts. */
+	public static final int STASH_SLOTS = 20;
+
+	/** Ticks the figures stay wanted after a screen last asked. */
+	private static final int WATCHED_FOR = 20;
+	/** Most ticks spent measuring one build. */
+	private static final int MEASURE_LIMIT = 1200;
+
+	private final ItemStackHandler stash = new ItemStackHandler(STASH_SLOTS) {
+		@Override
+		protected void onContentsChanged(int slot) {
+			setChanged();
+		}
+	};
+
+	/** The build as saved; what {@link #build} is read from when first wanted, since a loading block has no level yet. */
+	private CompoundTag saved = new CompoundTag();
+	private @Nullable BenchBuild build;
+	private BenchReport report = BenchReport.EMPTY;
+	/** The report has been worked out from the build that stands now. */
+	private boolean reported;
+
+	/** A design running only to be measured, while a screen is open; thrown away once it has been. */
+	private @Nullable PackedEngine preview;
+	private int ran;
+	private int watched;
+
+	/** On the client: the build as the server last sent it, and a count of how often it has, so a view knows it is stale. */
+	private CompoundTag seen = new CompoundTag();
+	private int sent;
+
+	public EngineBenchBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+		super(type, pos, state);
+	}
+
+	@Override
+	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+	}
+
+	public ItemStackHandler stash() {
+		return stash;
+	}
+
+	/** The build on this bench, on the server. */
+	public BenchBuild build() {
+		if (build == null) {
+			build = new BenchBuild(level);
+			try {
+				build.read(saved);
+			} catch (IllegalArgumentException e) {
+				LOGGER.warn("The engine bench at {} holds a build that cannot be read, so it shows as empty", worldPosition, e);
+			}
+		}
+		return build;
+	}
+
+	public PackSize packSize() {
+		return EngineBenchBlock.sizeOf(getBlockState());
+	}
+
+	public BenchReport report() {
+		if (!reported && level != null && !level.isClientSide)
+			assess();
+		return report;
+	}
+
+	/** Call after the build or the size changed: saves it, judges it again and sends it. */
+	public void changed() {
+		saved = build().save();
+		assess();
+		setChanged();
+		sendData();
+	}
+
+	/** A screen is open on this bench: keep measuring what stands on it. */
+	public void watch() {
+		if (watched <= 0 && !reported)
+			report();
+		watched = WATCHED_FOR;
+		if (preview == null && report.packs() && report.fuelled() && !report.measured() && ran == 0)
+			startMeasuring();
+	}
+
+	/** Works the report out from the build as it stands. */
+	private void assess() {
+		reported = true;
+		preview = null;
+		ran = 0;
+		BenchBuild standing = build();
+		List<BlockPos> blocks = standing.blocks();
+		if (blocks.isEmpty()) {
+			report = BenchReport.EMPTY;
+			return;
+		}
+		PackRules.Result verdict = PackRules.check(standing.level(), blocks);
+		List<BlockPos> offenders = verdict.offenders()
+			.stream()
+			.limit(BenchReport.MAX_OFFENDERS)
+			.map(BenchGrid::cellOf)
+			.toList();
+		int cylinders = verdict.layout() == null ? 0 : verdict.layout()
+			.cylinders()
+			.size();
+		int cells = 0;
+		if (verdict.accepted()) {
+			PackCasing casing = casingOf(standing, blocks);
+			cells = casing == null || casing.volume() > PackSize.MAX_CELLS ? -1 : (int) casing.volume();
+		}
+		report = new BenchReport(false, verdict.reason(), offenders, cylinders, cells, fuelled(standing, blocks), false, null);
+	}
+
+	/** The casing the build would pack into, or null when it is more than a design may be. */
+	private @Nullable PackCasing casingOf(BenchBuild standing, List<BlockPos> blocks) {
+		try {
+			return PackedEngine.casing(level, PackedDesign.capture(standing.level(), blocks), packSize());
+		} catch (IllegalArgumentException e) {
+			return null;
+		}
+	}
+
+	private static boolean fuelled(BenchBuild standing, List<BlockPos> blocks) {
+		for (BlockPos pos : blocks) {
+			BlockEntity entity = standing.level()
+				.getBlockEntity(pos);
+			IFluidHandler holds = entity instanceof CylinderHeadBlockEntity head ? head.fluidCapability()
+				: entity instanceof RotorHousingBlockEntity housing ? housing.fluidCapability() : null;
+			if (holds == null)
+				continue;
+			for (int tank = 0; tank < holds.getTanks(); tank++)
+				if (!holds.getFluidInTank(tank)
+					.isEmpty())
+					return true;
+		}
+		return false;
+	}
+
+	private void startMeasuring() {
+		BenchBuild standing = build();
+		preview = PackedEngine.start(level, worldPosition, PackedDesign.capture(standing.level(), standing.blocks()), packSize());
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (level == null || level.isClientSide)
+			return;
+		if (watched > 0)
+			watched--;
+		if (watched <= 0 || preview == null)
+			return;
+		preview.tick();
+		ran++;
+		EngineController engine = preview.crank()
+			.controller();
+		// The curve a dynamometer would show: none of it until the engine has been run through every speed
+		EngineController.Curve curve = engine == null ? null : engine.curve();
+		boolean taken = curve != null && curve.complete();
+		if (!taken && ran < MEASURE_LIMIT)
+			return;
+		PlateFigures figures = taken ? PlateFigures.of(curve.rpm(), curve.torque()) : null;
+		report = report.withFigures(figures == null ? null : figures.at((float) EngineController.speedScale()));
+		preview = null;
+		sendData();
+	}
+
+	/** Every block of the build taken off, highest first, and what breaking it gives handed to {@code back}. */
+	public List<BlockPos> highestFirst() {
+		List<BlockPos> blocks = new ArrayList<>(build().blocks());
+		java.util.Collections.reverse(blocks);
+		return blocks;
+	}
+
+	@Override
+	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.write(tag, registries, clientPacket);
+		tag.put("Stash", stash.serializeNBT(registries));
+		if (!clientPacket) {
+			tag.put("Build", saved);
+			return;
+		}
+		tag.put("Report", report().save());
+		tag.put("Seen", build().seen());
+	}
+
+	@Override
+	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.read(tag, registries, clientPacket);
+		if (tag.contains("Stash")) {
+			// A handler takes its size from the tag: a damaged one must not resize the stash, or ask for the memory
+			CompoundTag held = tag.getCompound("Stash")
+				.copy();
+			held.putInt("Size", STASH_SLOTS);
+			stash.deserializeNBT(registries, held);
+		}
+		if (clientPacket) {
+			report = BenchReport.load(tag.getCompound("Report"));
+			seen = tag.getCompound("Seen");
+			sent++;
+			return;
+		}
+		saved = tag.getCompound("Build");
+		build = null;
+		reported = false;
+	}
+
+	/** On the client: the build as it is seen, and {@link #sent} to tell when it has changed. */
+	public CompoundTag seen() {
+		return seen;
+	}
+
+	public int sent() {
+		return sent;
+	}
+}

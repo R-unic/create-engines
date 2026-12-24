@@ -47,9 +47,14 @@ public final class PartPayment {
 
 	/** What the player is short of, ready to show ("3 x Cylinder"), at most {@code max} lines. Empty if they carry it all. */
 	public List<Component> missing(Player player, int max) {
+		return missing(pockets(player), max);
+	}
+
+	/** {@link #missing} of the stacks in {@code held}, wherever they are kept. */
+	public List<Component> missing(List<ItemStack> held, int max) {
 		List<Component> lines = new ArrayList<>();
 		for (Need need : needs.values()) {
-			int carried = carried(player, need.sample);
+			int carried = carried(held, need.sample);
 			if (carried < need.count && lines.size() < max)
 				lines.add(Component.literal((need.count - carried) + " x ")
 					.append(need.sample.getHoverName()));
@@ -59,8 +64,22 @@ public final class PartPayment {
 
 	/** Takes every part from the player: call only when {@link #missing} is empty. */
 	public void take(Player player) {
+		take(pockets(player));
+	}
+
+	/** Takes every part from the stacks in {@code held}, the first of them first; the stacks themselves shrink. */
+	public void take(List<ItemStack> held) {
 		for (Need need : needs.values())
-			take(player, need.sample, need.count);
+			take(held, need.sample, need.count);
+	}
+
+	private static List<ItemStack> pockets(Player player) {
+		List<ItemStack> held = new ArrayList<>();
+		for (int slot = 0; slot < player.getInventory()
+			.getContainerSize(); slot++)
+			held.add(player.getInventory()
+				.getItem(slot));
+		return held;
 	}
 
 	private static String key(ItemStack stack) {
@@ -73,28 +92,23 @@ public final class PartPayment {
 		return ItemStack.isSameItem(held, sample) && WearService.isNew(held);
 	}
 
-	private static int carried(Player player, ItemStack sample) {
+	private static int carried(List<ItemStack> held, ItemStack sample) {
 		int total = 0;
-		for (int slot = 0; slot < player.getInventory()
-			.getContainerSize(); slot++) {
-			ItemStack held = player.getInventory()
-				.getItem(slot);
-			if (pays(held, sample))
-				total += held.getCount();
-		}
+		for (ItemStack stack : held)
+			if (pays(stack, sample))
+				total += stack.getCount();
 		return total;
 	}
 
-	private static void take(Player player, ItemStack sample, int count) {
+	private static void take(List<ItemStack> held, ItemStack sample, int count) {
 		int left = count;
-		for (int slot = 0; slot < player.getInventory()
-			.getContainerSize() && left > 0; slot++) {
-			ItemStack held = player.getInventory()
-				.getItem(slot);
-			if (!pays(held, sample))
+		for (ItemStack stack : held) {
+			if (left <= 0)
+				return;
+			if (!pays(stack, sample))
 				continue;
-			int used = Math.min(left, held.getCount());
-			held.shrink(used);
+			int used = Math.min(left, stack.getCount());
+			stack.shrink(used);
 			left -= used;
 		}
 	}

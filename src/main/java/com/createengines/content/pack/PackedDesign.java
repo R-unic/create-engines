@@ -87,7 +87,16 @@ public final class PackedDesign {
 		return capture(level, blocks, entity -> entity.getUpdateTag(level.registryAccess()));
 	}
 
+	/** {@link #capture} with no cap on the saved data: what an engine bench keeps of its build, which the cap meets when packed. */
+	public static PackedDesign kept(Level level, Collection<BlockPos> blocks) {
+		return capture(level, blocks, entity -> entity.saveWithFullMetadata(level.registryAccess()), Integer.MAX_VALUE);
+	}
+
 	private static PackedDesign capture(Level level, Collection<BlockPos> blocks, Function<BlockEntity, CompoundTag> read) {
+		return capture(level, blocks, read, MAX_BYTES);
+	}
+
+	private static PackedDesign capture(Level level, Collection<BlockPos> blocks, Function<BlockEntity, CompoundTag> read, int cap) {
 		if (blocks.isEmpty())
 			throw new IllegalArgumentException("A design holds at least one block");
 		if (blocks.size() > MAX_BLOCKS)
@@ -110,9 +119,9 @@ public final class PackedDesign {
 			entries.add(new Entry(pos.subtract(corner), level.getBlockState(pos), data));
 		}
 		PackedDesign design = new PackedDesign(new BlockPos(maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1), entries);
-		int bytes = bytes(design.save());
-		if (bytes > MAX_BYTES)
-			throw new IllegalArgumentException("A design's saved data is at most " + MAX_BYTES + " bytes, not " + bytes);
+		int bytes = cap == Integer.MAX_VALUE ? 0 : bytes(design.save());
+		if (bytes > cap)
+			throw new IllegalArgumentException("A design's saved data is at most " + cap + " bytes, not " + bytes);
 		return design;
 	}
 
@@ -142,6 +151,11 @@ public final class PackedDesign {
 		int saved = bytes(tag);
 		if (saved > MAX_BYTES)
 			throw new IllegalArgumentException("A design's saved data is at most " + MAX_BYTES + " bytes, not " + saved);
+		return loadKept(tag, registries);
+	}
+
+	/** {@link #load} with no cap on the saved data, for a tag written by {@link #kept} or {@link #seen}. */
+	public static PackedDesign loadKept(CompoundTag tag, HolderLookup.Provider registries) {
 		int[] edges = tag.getIntArray(SIZE);
 		if (edges.length != 3 || edges[0] < 1 || edges[1] < 1 || edges[2] < 1 || (long) edges[0] * edges[1] * edges[2] > Integer.MAX_VALUE)
 			throw new IllegalArgumentException("A design's size is three edges of at least one block");
@@ -171,6 +185,12 @@ public final class PackedDesign {
 	 */
 	public SchematicLevel build(Level template, BlockPos corner) {
 		SchematicLevel design = new SchematicLevel(corner, template);
+		fill(design, corner, template);
+		return design;
+	}
+
+	/** {@link #build} into a design level that already stands, the design's lowest corner at {@code corner}. */
+	public void fill(SchematicLevel design, BlockPos corner, Level template) {
 		for (Entry entry : entries)
 			design.setBlock(corner.offset(entry.offset()), entry.state(), 3);
 		for (Entry entry : entries) {
@@ -178,12 +198,17 @@ public final class PackedDesign {
 			if (target != null && entry.data() != null)
 				target.loadWithComponents(entry.data(), template.registryAccess());
 		}
-		return design;
 	}
 
 	/** {@link #build} for a design taken with {@link #seen}: each block entity is told its data as a client is. */
 	public SchematicLevel buildSeen(Level template, BlockPos corner) {
 		SchematicLevel design = new SchematicLevel(corner, template);
+		fillSeen(design, corner, template);
+		return design;
+	}
+
+	/** {@link #fill} for a design taken with {@link #seen}. */
+	public void fillSeen(SchematicLevel design, BlockPos corner, Level template) {
 		for (Entry entry : entries)
 			design.setBlock(corner.offset(entry.offset()), entry.state(), 3);
 		for (Entry entry : entries) {
@@ -191,7 +216,6 @@ public final class PackedDesign {
 			if (target != null && entry.data() != null)
 				target.handleUpdateTag(entry.data(), template.registryAccess());
 		}
-		return design;
 	}
 
 	/** Bytes of NBT a tag takes to write, uncompressed. */

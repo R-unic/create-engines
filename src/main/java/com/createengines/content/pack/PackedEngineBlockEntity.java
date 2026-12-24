@@ -306,6 +306,17 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		return tag;
 	}
 
+	/** The design in a Packed Engine item's data, or null when it holds none or a damaged one. */
+	public static @Nullable PackedDesign designOf(@Nullable CompoundTag packed, HolderLookup.Provider registries) {
+		if (packed == null || !packed.contains("Design", Tag.TAG_COMPOUND))
+			return null;
+		try {
+			return PackedDesign.load(packed.getCompound("Design"), registries);
+		} catch (IllegalArgumentException e) {
+			return null;
+		}
+	}
+
 	/** Takes a design and size from {@link #packedTag}'s form; a damaged or oversized one leaves the block idle, not crashed. */
 	private void readPacked(CompoundTag tag, HolderLookup.Provider registries) {
 		int saved = tag.getInt("PackSize");

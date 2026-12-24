@@ -93,19 +93,53 @@ final class VisualSmokeTestScenes {
 		ponderScene("refinery_lean", start + 1300, CEBlocks.REBOILER::asStack, 1, 100, 250, 400, 560);
 		ponder("soot_trap", start + 2100, CEBlocks.SOOT_TRAP::asStack, 100, 250, 400, 580);
 		ponder("jerry_can", start + 2900, CEItems.JERRY_CAN::asStack, 100, 250, 400);
-		STEPS.add(new Step(start + 3700, () -> Minecraft.getInstance()
+		benchEditor(start + 3700);
+		STEPS.add(new Step(start + 3900, () -> Minecraft.getInstance()
 			.stop()));
 	}
 
-	/** The test engine packed at each size, set down east of where it stands (benchtop designer). */
-	private static void packs(net.minecraft.server.level.ServerLevel level) {
+	/** The engine bench's editor, open on the test engine (benchtop designer). */
+	private static void benchEditor(int start) {
+		BlockPos offset = new BlockPos(10, 1, 8);
+		STEPS.add(new Step(start, () -> view(10.5, 2.0, 6.0, 0, 30)));
+		STEPS.add(new Step(start + 10, () -> server(server -> {
+			var level = server.overworld();
+			BlockPos at = origin.offset(offset);
+			level.setBlock(at, com.createengines.registry.CEPackBlocks.ENGINE_BENCH.getDefaultState(), 3);
+			if (!(level.getBlockEntity(at) instanceof com.createengines.content.pack.bench.EngineBenchBlockEntity bench))
+				return;
+			bench.build()
+				.load(com.createengines.content.pack.PackedDesign.capture(level, engineBlocks(level)), new BlockPos(4, 0, 6));
+			bench.changed();
+		})));
+		STEPS.add(new Step(start + 40, () -> server(server -> {
+			var level = server.overworld();
+			BlockPos at = origin.offset(offset);
+			var player = server.getPlayerList()
+				.getPlayers()
+				.get(0);
+			level.getBlockState(at)
+				.useWithoutItem(level, player, new net.minecraft.world.phys.BlockHitResult(
+					net.minecraft.world.phys.Vec3.atCenterOf(at), Direction.UP, at, false));
+		})));
+		STEPS.add(new Step(start + 120, () -> shot("bench_editor")));
+		STEPS.add(new Step(start + 130, () -> Minecraft.getInstance().player.closeContainer()));
+	}
+
+	/** The test engine's blocks as they stand, without the motor that turns it over. */
+	private static List<BlockPos> engineBlocks(net.minecraft.server.level.ServerLevel level) {
 		List<BlockPos> blocks = new java.util.ArrayList<>();
 		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(0, 1, 1), origin.offset(7, 6, 5)))
 			if (!level.getBlockState(pos)
 				.isAir() && !level.getBlockState(pos)
 					.is(Blocks.BARRIER) && !pos.equals(origin.offset(TestEngine.MOTOR)))
 				blocks.add(pos.immutable());
-		var design = com.createengines.content.pack.PackedDesign.capture(level, blocks);
+		return blocks;
+	}
+
+	/** The test engine packed at each size, set down east of where it stands (benchtop designer). */
+	private static void packs(net.minecraft.server.level.ServerLevel level) {
+		var design = com.createengines.content.pack.PackedDesign.capture(level, engineBlocks(level));
 		var sizes = com.createengines.content.pack.PackSize.values();
 		for (int i = 0; i < sizes.length; i++) {
 			BlockPos at = origin.offset(10 + i * 4, 1, -3);

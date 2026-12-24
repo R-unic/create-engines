@@ -61,6 +61,7 @@ public class CreateEngines {
 		CEItems.register();
 		CEFluids.register();
 		CEBlockEntities.register();
+		com.createengines.registry.CEMenus.register(modEventBus);
 		CERecipes.register(modEventBus);
 		CEComponents.register(modEventBus);
 		CESounds.register(modEventBus);

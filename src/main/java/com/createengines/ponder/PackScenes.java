@@ -48,7 +48,7 @@ public final class PackScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("Use it with an empty hand to choose the size: half, a quarter or an eighth. Only one engine packs at a time, and a design with anything in it that is not part of that engine is refused, with the blocks named.")
+			.text("Use it with an empty hand to build an engine right on the bench, and sneak to change the size: half, a quarter or an eighth. Only one engine packs at a time, and anything that is not part of that engine is refused, with the blocks named.")
 			.pointAt(util.vector()
 				.topOf(bench))
 			.placeNearTarget();
