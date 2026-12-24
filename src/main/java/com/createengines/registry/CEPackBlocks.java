@@ -18,8 +18,9 @@ import com.tterrag.registrate.util.entry.BlockEntry;
 import net.minecraft.world.level.material.MapColor;
 
 /**
- * The blocks of the benchtop designer (3.0, docs/ROADMAP-3.0.md). The Packed Engine is in the creative tab last, empty: nothing
- * else makes one until the designer does, and one with no design does nothing. Its item carries the design, so breaking a pack loses nothing.
+ * The blocks of the benchtop designer (3.0, docs/ROADMAP-3.0.md). The Packed Engine is in the creative tab empty: one with a
+ * design comes only from the designer or a Deployer line, and one with none does nothing. Its item carries the design, so breaking
+ * a pack loses nothing.
  */
 public final class CEPackBlocks {
 

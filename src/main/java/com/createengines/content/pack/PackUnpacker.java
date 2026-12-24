@@ -6,7 +6,7 @@ import java.util.List;
 
 import com.createengines.content.BuildPermission;
 import com.createengines.registry.CELang;
-import com.createengines.registry.CEPackBlocks;
+import com.createengines.registry.CEPackItems;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -64,9 +64,9 @@ public final class PackUnpacker {
 	private PackUnpacker() {
 	}
 
-	/** The empty casing a pack leaves behind: a Packed Engine item holding no design. */
-	public static ItemStack casing() {
-		return new ItemStack(CEPackBlocks.PACKED_ENGINE.asItem());
+	/** The empty casing a pack of this size leaves behind. */
+	public static ItemStack casing(PackSize size) {
+		return new ItemStack(CEPackItems.casing(size));
 	}
 
 	/**
@@ -114,6 +114,7 @@ public final class PackUnpacker {
 		if (!lines.isEmpty())
 			return new Result(Status.PROTECTED, 0, lines);
 
+		PackSize size = pack.size();
 		// The pack goes first, without a drop: what it held is about to stand here instead
 		level.removeBlock(at, false);
 		// Final states as the design kept them (no neighbour re-derivation), then each block's data
@@ -132,7 +133,7 @@ public final class PackUnpacker {
 			level.blockUpdated(placement.pos, placement.entry.state()
 				.getBlock());
 
-		ItemStack casing = casing();
+		ItemStack casing = casing(size);
 		if (!player.getInventory()
 			.add(casing))
 			player.drop(casing, false);

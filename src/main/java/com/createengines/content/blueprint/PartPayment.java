@@ -39,10 +39,22 @@ public final class PartPayment {
 		List<ItemStack> cost = EngineFittings.cost(state, dials);
 		if (cost == null)
 			return false;
-		for (ItemStack stack : cost)
-			needs.computeIfAbsent(key(stack), k -> new Need(stack.copyWithCount(1)))
-				.count += stack.getCount();
+		cost.forEach(this::add);
 		return true;
+	}
+
+	/** Adds a stack's worth of one item to the bill: a pack's casing, the paper of a plan. */
+	public void add(ItemStack stack) {
+		needs.computeIfAbsent(key(stack), k -> new Need(stack.copyWithCount(1)))
+			.count += stack.getCount();
+	}
+
+	/** The bill as one stack for each kind of part, in the order first added; a count may be above what a slot holds. */
+	public List<ItemStack> itemised() {
+		List<ItemStack> stacks = new ArrayList<>(needs.size());
+		for (Need need : needs.values())
+			stacks.add(need.sample.copyWithCount(need.count));
+		return stacks;
 	}
 
 	/** What the player is short of, ready to show ("3 x Cylinder"), at most {@code max} lines. Empty if they carry it all. */

@@ -35,7 +35,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private static final int HEIGHT = 240;
 	private static final int PANEL_X = 180;
 	private static final int PANEL_WIDTH = 90;
-	private static final int STATUS_Y = 82;
+	private static final int STATUS_Y = 98;
 	/** Pixels the mouse moves before a press is a drag, not a click. */
 	private static final double DRAG = 3;
 
@@ -81,6 +81,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		button(x + 45, y + 32, 45, label("load"), () -> send(DesignerAction.LOAD, 0));
 		button(x, y + 48, 45, label("record"), () -> send(DesignerAction.RECORD, 0));
 		button(x + 45, y + 48, 45, label("clear"), () -> send(DesignerAction.CLEAR, 0));
+		button(x, y + 64, PANEL_WIDTH, label("print"), () -> send(DesignerAction.PRINT, 0));
 	}
 
 	private Button button(int x, int y, int width, Component text, Runnable press) {

@@ -65,6 +65,16 @@ public final class CEComponents {
 			.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG)
 			.build());
 
+	/**
+	 * Carried by an Engine Plan and by an engine in assembly: the data of the pack they make, the parts it costs and how many are in
+	 * ({@code PackPlan}).
+	 */
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.nbt.CompoundTag>> ENGINE_PLAN =
+		TYPES.register("engine_plan", () -> DataComponentType.<net.minecraft.nbt.CompoundTag>builder()
+			.persistent(net.minecraft.nbt.CompoundTag.CODEC)
+			.networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.COMPOUND_TAG)
+			.build());
+
 	private CEComponents() {
 	}
 

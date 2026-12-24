@@ -16,6 +16,9 @@ import com.createengines.content.pack.BenchtopDesigner;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackUnpacker;
+import com.createengines.content.pack.assembly.EnginePlanItem;
+import com.createengines.content.pack.assembly.PackPlan;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
@@ -26,6 +29,7 @@ import com.createengines.engine.blueprint.BlueprintRules;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEPackBlocks;
+import com.createengines.registry.CEPackItems;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.ChatFormatting;
@@ -38,9 +42,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The designer's buttons, on the server: pack what stands on it, load a blueprint or a packed engine onto it, record it into a
- * blueprint, and clear it. Nothing is made or lost by any of them: a blueprint's parts are paid for as a build's are, a packed
- * engine loaded onto the designer is used up, and one packed from the designer costs nothing more than what stands there.
+ * The designer's buttons, on the server: pack what stands on it, load a blueprint, a plan or a packed engine onto it, record it
+ * into a blueprint, and clear it ({@link DesignerAssembly} prints it). Nothing is made or lost by any of them: a blueprint's or a
+ * plan's parts are paid for as a build's are, a packed engine loaded onto the designer is used up and gives its casing back, and
+ * one packed from the designer costs a casing and nothing more than what stands there.
  */
 public final class DesignerCommands {
 
@@ -58,10 +63,7 @@ public final class DesignerCommands {
 			return refuse(player, "designer.empty");
 		PackRules.Result verdict = PackRules.check(build.level(), blocks);
 		if (!verdict.accepted())
-			return refuse(player, "designer.refused." + verdict.reason()
-				.name()
-				.toLowerCase(java.util.Locale.ROOT), CELang.translate("designer.this_design")
-					.component());
+			return refuseDesign(player, verdict);
 		PackSize size = designer.packSize();
 		PackedDesign design;
 		PackCasing casing;
@@ -73,6 +75,10 @@ public final class DesignerCommands {
 		}
 		if (casing.volume() > PackSize.MAX_CELLS)
 			return refuse(player, "designer.too_big");
+		PartPayment shell = new PartPayment();
+		shell.add(new ItemStack(CEPackItems.casing(size)));
+		if (!pays(player, designer, shell))
+			return false;
 		give(player, BenchtopDesigner.packedItem(design, size, casing));
 		build.clear();
 		designer.changed();
@@ -87,6 +93,8 @@ public final class DesignerCommands {
 		ItemStack held = hand.get();
 		if (held.is(CEPackBlocks.PACKED_ENGINE.asItem()))
 			return loadPacked(player, designer, hand);
+		if (held.getItem() instanceof EnginePlanItem)
+			return loadPlan(player, designer, held);
 		RecordedBlueprint recorded = held.getItem() instanceof BlueprintItem ? BlueprintItem.recorded(held) : null;
 		if (recorded == null)
 			return refuse(player, "designer.load_what");
@@ -109,7 +117,27 @@ public final class DesignerCommands {
 			ItemStack left = held.copy();
 			left.shrink(1);
 			hand.set(left);
+			// Only the engine goes onto the designer: its casing comes back
+			give(player, PackUnpacker.casing(PackPlan.size(packed)));
 		}
+		designer.changed();
+		return true;
+	}
+
+	/** Lays a plan's design out as new, paid for as a blueprint's parts are. The plan is kept. */
+	private static boolean loadPlan(Player player, BenchtopDesignerBlockEntity designer, ItemStack held) {
+		CompoundTag packed = PackPlan.read(held);
+		PackedDesign design = PackedEngineBlockEntity.designOf(packed, designer.getLevel()
+			.registryAccess());
+		if (design == null)
+			return refuse(player, "designer.load_what");
+		BlockPos corner = centred(design.size());
+		if (corner == null)
+			return refuse(player, "designer.too_big");
+		if (!pays(player, designer, PackPlan.bill(packed)))
+			return false;
+		designer.build()
+			.load(design, corner);
 		designer.changed();
 		return true;
 	}
@@ -153,23 +181,11 @@ public final class DesignerCommands {
 					.getName());
 		}
 		if (!free) {
-			// The designer's stash pays first, then the player's own pockets
-			List<ItemStack> parts = new ArrayList<>();
-			for (int slot = 0; slot < designer.stash()
-				.getSlots(); slot++)
-				parts.add(designer.stash()
-					.getStackInSlot(slot));
-			for (int slot = 0; slot < player.getInventory()
-				.getContainerSize(); slot++)
-				parts.add(player.getInventory()
-					.getItem(slot));
+			List<ItemStack> parts = purse(player, designer);
 			List<Component> shortOf = bill.missing(parts, MAX_LINES);
 			if (!shortOf.isEmpty()) {
 				refuse(player, "blueprint.build.missing", recorded.name());
-				for (Component line : shortOf)
-					player.displayClientMessage(Component.literal("  ")
-						.append(line)
-						.withStyle(ChatFormatting.GRAY), false);
+				list(player, shortOf);
 				return false;
 			}
 			bill.take(parts);
@@ -247,7 +263,52 @@ public final class DesignerCommands {
 		return true;
 	}
 
-	private static boolean refuse(Player player, String key, Object... args) {
+	/** The designer's stash, then the player's own pockets: where everything is paid from, in that order. */
+	static List<ItemStack> purse(Player player, BenchtopDesignerBlockEntity designer) {
+		List<ItemStack> held = new ArrayList<>();
+		for (int slot = 0; slot < designer.stash()
+			.getSlots(); slot++)
+			held.add(designer.stash()
+				.getStackInSlot(slot));
+		for (int slot = 0; slot < player.getInventory()
+			.getContainerSize(); slot++)
+			held.add(player.getInventory()
+				.getItem(slot));
+		return held;
+	}
+
+	/** Takes {@code bill} from the purse, or says what is short and takes nothing. A creative player pays nothing. */
+	static boolean pays(Player player, BenchtopDesignerBlockEntity designer, PartPayment bill) {
+		if (player.isCreative())
+			return true;
+		List<ItemStack> held = purse(player, designer);
+		List<Component> shortOf = bill.missing(held, MAX_LINES);
+		if (!shortOf.isEmpty()) {
+			refuse(player, "designer.missing");
+			list(player, shortOf);
+			return false;
+		}
+		bill.take(held);
+		designer.setChanged();
+		return true;
+	}
+
+	private static void list(Player player, List<Component> lines) {
+		for (Component line : lines)
+			player.displayClientMessage(Component.literal("  ")
+				.append(line)
+				.withStyle(ChatFormatting.GRAY), false);
+	}
+
+	/** Says why what stands on the designer is not one engine. */
+	static boolean refuseDesign(Player player, PackRules.Result verdict) {
+		return refuse(player, "designer.refused." + verdict.reason()
+			.name()
+			.toLowerCase(java.util.Locale.ROOT), CELang.translate("designer.this_design")
+				.component());
+	}
+
+	static boolean refuse(Player player, String key, Object... args) {
 		player.displayClientMessage(CELang.translate(key, args)
 			.component()
 			.copy()
@@ -255,7 +316,7 @@ public final class DesignerCommands {
 		return false;
 	}
 
-	private static void give(Player player, ItemStack stack) {
+	static void give(Player player, ItemStack stack) {
 		if (!player.getInventory()
 			.add(stack))
 			player.drop(stack, false);

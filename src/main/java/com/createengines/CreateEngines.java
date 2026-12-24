@@ -58,6 +58,7 @@ public class CreateEngines {
 		com.createengines.registry.CEAirflowBlocks.register();
 		com.createengines.registry.CEDrivelineBlocks.register();
 		com.createengines.registry.CEPackBlocks.register();
+		com.createengines.registry.CEPackItems.register();
 		CEItems.register();
 		CEFluids.register();
 		CEBlockEntities.register();
@@ -79,6 +80,7 @@ public class CreateEngines {
 		NeoForge.EVENT_BUS.addListener(com.createengines.engine.PartEffectLoader::onAddListeners);
 		NeoForge.EVENT_BUS.addListener(com.createengines.engine.CamProfileLoader::onAddListeners);
 		NeoForge.EVENT_BUS.addListener(com.createengines.content.WearRepairRecipes::onDeployer);
+		NeoForge.EVENT_BUS.addListener(com.createengines.content.pack.assembly.PackAssemblyRecipes::onDeployer);
 		NeoForge.EVENT_BUS.addListener(com.createengines.command.CeCommand::register);
 		NeoForge.EVENT_BUS.addListener(com.createengines.command.CeCommand::onServerStarted);
 		NeoForge.EVENT_BUS.addListener(com.createengines.content.PaintMigration::onChunkLoad);

@@ -33,6 +33,12 @@ FILE_RULES = [
     (BASE + 'registry/CEMenus.java', r'common\.extensions\.IMenuTypeExtension',
      'common.extensions.IForgeMenuType'),
     (BASE + 'registry/CEMenus.java', r'IMenuTypeExtension\.create\(', 'IForgeMenuType.create('),
+    # A Deployer line's steps, made on the spot as the wear repair is: 1.20.1 has no holder round a recipe (see rules.py)
+    (PACK + 'assembly/PackAssemblyRecipes.java', r'RecipeHolder<DeployerApplicationRecipe> recipe\(', 'DeployerApplicationRecipe recipe('),
+    (PACK + 'assembly/PackAssemblyRecipes.java', r'return new RecipeHolder<>\(id, recipe\);', 'return recipe;'),
+    (PACK + 'assembly/PackAssemblyRecipes.java', r'new ItemApplicationRecipe\.Builder<DeployerApplicationRecipe>',
+     'new com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder<DeployerApplicationRecipe>'),
+    (PACK + 'assembly/PackAssemblyRecipes.java', r'import [\w.]*\.ItemApplicationRecipe;\n', ''),
     # The designer (content/pack/designer/): the registries its design readers no longer take, and 1.20.1's one-way wheel
     (PACK + 'designer/DesignerBuild.java', r'loadKept\(tag\.getCompound\(DESIGN\), world\.registryAccess\(\)\)',
      'loadKept(tag.getCompound(DESIGN))'),

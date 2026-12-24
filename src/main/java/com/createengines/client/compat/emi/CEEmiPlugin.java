@@ -44,6 +44,10 @@ public class CEEmiPlugin implements EmiPlugin {
 		var parts = ViewerEntries.parts();
 		fuels.forEach(fuel -> registry.addRecipe(new FuelEmiRecipe(fuel)));
 		parts.forEach(part -> registry.addRecipe(new PartEmiRecipe(part)));
+		registry.addRecipe(new dev.emi.emi.api.recipe.EmiInfoRecipe(ViewerEntries.packing()
+			.stream()
+			.<dev.emi.emi.api.stack.EmiIngredient>map(EmiStack::of)
+			.toList(), java.util.List.of(ViewerEntries.packingText()), CreateEngines.asResource("/info/packing")));
 		CompatStatus.pagesRegistered("emi", fuels.size(), parts.size());
 		CreateEngines.LOGGER.info("EMI: showing {} fuels and {} parts", fuels.size(), parts.size());
 		registry.addCategory(REFINING);

@@ -51,6 +51,8 @@ public class CEJeiPlugin implements IModPlugin {
 		var parts = com.createengines.client.compat.ViewerEntries.parts();
 		registration.addRecipes(FuelCategory.TYPE, fuels);
 		registration.addRecipes(PartCategory.TYPE, parts);
+		registration.addIngredientInfo(com.createengines.client.compat.ViewerEntries.packing(), mezz.jei.api.constants.VanillaTypes.ITEM_STACK,
+			com.createengines.client.compat.ViewerEntries.packingText());
 		CompatStatus.pagesRegistered("jei", fuels.size(), parts.size());
 		CreateEngines.LOGGER.info("JEI: showing {} fuels and {} parts", fuels.size(), parts.size());
 	}

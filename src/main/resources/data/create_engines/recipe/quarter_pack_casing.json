@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "H": {
+      "item": "create_engines:half_pack_casing"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "B",
+    "H",
+    "P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines:quarter_pack_casing"
+  }
+}

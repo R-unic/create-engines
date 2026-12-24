@@ -94,13 +94,13 @@ public class PackedPartBlock extends Block implements IBE<PackedPartBlockEntity>
 
 	/**
 	 * A part of a pack drops nothing of its own, since the pack it breaks drops the item; one that belongs to no pack (set down by
-	 * a command, or left behind) is a piece of empty casing and gives that back.
+	 * a command, or left behind) gives back an empty Packed Engine, which is worth nothing: never a casing nobody paid.
 	 */
 	@Override
 	protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
 		return params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof PackedPartBlockEntity part && part.claimed()
 			? List.of()
-			: List.of(PackUnpacker.casing());
+			: List.of(new ItemStack(CEPackBlocks.PACKED_ENGINE.asItem()));
 	}
 
 	/** A creative player's break drops nothing, as for any block. */

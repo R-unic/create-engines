@@ -297,7 +297,7 @@ public class PackCasingGameTests {
 							"The pack and its casing are gone");
 					}
 			helper.assertTrue(player.getInventory()
-				.contains(PackUnpacker.casing()), "The empty casing is handed back");
+				.contains(PackUnpacker.casing(PackSize.HALF)), "The empty casing is handed back");
 			helper.succeed();
 		});
 	}

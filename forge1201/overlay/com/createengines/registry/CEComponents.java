@@ -35,6 +35,9 @@ public final class CEComponents {
 	/** Carried by the item of a packed engine: the design as it has run and its size. */
 	public static final Supplier<DataComponentType<CompoundTag>> PACKED_DESIGN = component("packed_design", CompoundTag.CODEC);
 
+	/** Carried by an Engine Plan and by an engine in assembly: the pack's data, its parts and how many are in. */
+	public static final Supplier<DataComponentType<CompoundTag>> ENGINE_PLAN = component("engine_plan", CompoundTag.CODEC);
+
 	private CEComponents() {
 	}
 

@@ -4,6 +4,9 @@ import com.createengines.content.PartBoxes;
 import com.createengines.content.PartShapes;
 import com.createengines.content.blueprint.BlueprintItem;
 import com.createengines.content.blueprint.RecordedBlueprint;
+import com.createengines.content.pack.assembly.EngineAssemblyItem;
+import com.createengines.content.pack.assembly.EnginePlanItem;
+import com.createengines.content.pack.designer.DesignerAssembly;
 import com.createengines.content.pack.designer.DesignerContents;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.content.pack.designer.BenchtopDesignerMenu;
@@ -42,7 +45,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * The Benchtop Designer (docs/ROADMAP-3.0.md): where a design is built and packed. Packing happens nowhere else.
  * Use it with an empty hand to open its editor, and sneaking to change the size it packs at. A recorded Blueprint used on it
- * packs that engine straight away, taking the parts from the player (a creative player pays nothing).
+ * packs that engine straight away, taking the parts and a casing from the player (a creative player pays nothing). An Engine Plan
+ * used on it builds the pack the same way, and a half-built engine comes apart on it.
  */
 public class BenchtopDesignerBlock extends Block implements IWrenchable, IBE<BenchtopDesignerBlockEntity> {
 
@@ -105,6 +109,14 @@ public class BenchtopDesignerBlock extends Block implements IWrenchable, IBE<Ben
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 		InteractionHand hand, BlockHitResult hit) {
+		if (stack.getItem() instanceof EnginePlanItem || stack.getItem() instanceof EngineAssemblyItem) {
+			if (!level.isClientSide && level.getBlockEntity(pos) instanceof BenchtopDesignerBlockEntity designer)
+				if (stack.getItem() instanceof EnginePlanItem)
+					DesignerAssembly.build(player, designer, stack);
+				else
+					DesignerAssembly.dismantle(player, stack);
+			return ItemInteractionResult.sidedSuccess(level.isClientSide);
+		}
 		RecordedBlueprint recorded = stack.getItem() instanceof BlueprintItem ? BlueprintItem.recorded(stack) : null;
 		if (recorded == null)
 			return super.useItemOn(stack, state, level, pos, player, hand, hit);

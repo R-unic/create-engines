@@ -60,7 +60,7 @@ ideally coolant. Exhaust heat can be put to work on basins and Create boilers.
 
 - **Bank Builder** lays out a whole bank of cylinders in one click.
 - **Benchtop Designer** packs a whole engine into a small block, at a half, a quarter or an eighth of its size, running and drawn
-  in miniature.
+  in miniature, and prints it as a plan for a Deployer line.
 - **Timing Tool** sets the firing order and can tune every injector at once.
 - **Blueprints** save an engine's layout and tune, to copy, rebuild, share as text or export as a Create schematic.
 - **Engineer's Goggles** say whether an engine is healthy and what to fix first.
@@ -194,6 +194,11 @@ changes how an existing engine behaves says so in its changelog. More on
   will make. A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design
   that is not part of it.
+  Every pack also takes a **pack casing** of its size, crafted from brass, with a precision mechanism for each smaller step and
+  a sturdy sheet for the eighth; unpacking gives it back. For a sheet of paper the designer prints what stands on it as an
+  **Engine Plan**: a Deployer holding the plan to a casing on a belt or a Depot starts the engine, and Deployers holding the
+  parts it asks for, all new ones, finish it. A plan also builds by hand on the designer, and a half-built engine used on the
+  designer comes apart again.
 - **Breaking, for addons: API 2.0.** The types a provider returns (`TorqueSource`, `AbstractTorqueSource`, `Breather`,
   `StatusLine`, `FuelFeed` and `Chamber`) moved from `com.createengines.engine.sim` to `com.createengines.api.sim`, so
   everything an addon may name is now under `com.createengines.api`. `EngineEvents`, which only the mod called, left the

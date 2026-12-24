@@ -14,6 +14,7 @@ import com.createengines.engine.blueprint.BlueprintRules;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEPackBlocks;
+import com.createengines.registry.CEPackItems;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.ChatFormatting;
@@ -29,8 +30,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * editor until stage 2): it lays the blueprint's blocks out in a design level, asks {@link PackRules} whether they are one engine
  * and nothing else, takes the parts from the player and hands back a Packed Engine item holding the design at a size.
  * <p>
- * Packing is only ever done here, on the server, and only for a design the real scanner accepts. Nothing is taken from the player
- * unless the pack is made, and a creative player pays nothing. The blueprint holds only the engine's parts, so a pack made from
+ * Packing is only ever done here, on the server, and only for a design the real scanner accepts. It costs the engine's parts and a
+ * pack casing of the size. Nothing is taken from the player unless the pack is made, and a creative player pays nothing. The blueprint holds only the engine's parts, so a pack made from
  * one starts with no fuel in it.
  */
 public final class BenchtopDesigner {
@@ -128,6 +129,7 @@ public final class BenchtopDesigner {
 					.getName()));
 		}
 		if (!free) {
+			bill.add(new ItemStack(CEPackItems.casing(size)));
 			List<Component> shortOf = bill.missing(player, MAX_LINES);
 			if (!shortOf.isEmpty())
 				return new Result(Status.MISSING, ItemStack.EMPTY, PackRules.Reason.NONE, shortOf);

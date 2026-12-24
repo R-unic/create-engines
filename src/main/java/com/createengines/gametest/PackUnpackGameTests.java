@@ -104,7 +104,7 @@ public class PackUnpackGameTests {
 			.getContainerSize(); slot++) {
 			ItemStack stack = player.getInventory()
 				.getItem(slot);
-			if (stack.is(CEPackBlocks.PACKED_ENGINE.asItem()) && !stack.has(CEComponents.PACKED_DESIGN.get()))
+			if (stack.getItem() instanceof com.createengines.content.pack.assembly.PackCasingItem)
 				return true;
 		}
 		return false;
@@ -136,7 +136,8 @@ public class PackUnpackGameTests {
 				helper.assertTrue(!level(helper).getBlockState(cell)
 					.is(CEPackBlocks.PACKED_ENGINE.get()) && !level(helper).getBlockState(cell)
 						.is(CEPackBlocks.PACKED_PART.get()), "No pack or casing part is left at " + cell);
-			helper.assertTrue(holdsCasing(player), "The empty casing is handed back");
+			helper.assertTrue(player.getInventory()
+				.contains(new ItemStack(com.createengines.registry.CEPackItems.QUARTER_PACK_CASING.get())), "The casing of its size is handed back");
 
 			// The fuel burnt while it ran is what stands in the world, not a full tank
 			int standing = headIn(helper, before).tank()

@@ -16,6 +16,17 @@ final class CEDesignerLang {
 		raw("designer.not_empty", "Clear the designer before loading onto it");
 		raw("designer.load_what", "Hold a recorded Blueprint or a Packed Engine to load it");
 		raw("designer.record_what", "Hold a Blueprint to record the engine into");
+		raw("designer.missing", "You are missing what this takes:");
+		raw("designer.printed", "Printed an Engine Plan");
+		raw("designer.assembled", "Built the pack from its plan");
+		raw("designer.dismantled", "Took the engine apart");
+		raw("viewer.packing",
+			"A Benchtop Designer packs an engine into a pack casing, or prints it as an Engine Plan for a sheet of paper. A Deployer holding the plan to a casing of its size starts the engine; Deployers holding the parts it asks for finish it. Parts must be new.");
+		raw("plan.blank", "Holds no design");
+		raw("plan.holds", "%1$s size engine, %2$s parts and a casing");
+		raw("plan.more", "  and %1$s more kinds");
+		raw("assembly.next", "Next: %1$s");
+		raw("assembly.fitted", "%1$s of %2$s parts fitted");
 		status();
 		screen();
 	}
@@ -38,6 +49,7 @@ final class CEDesignerLang {
 		raw("designer.screen.load", "Load");
 		raw("designer.screen.record", "Record");
 		raw("designer.screen.clear", "Clear");
+		raw("designer.screen.print", "Print plan");
 		raw("designer.screen.empty", "Place parts on the floor of the grid");
 		raw("designer.screen.too_big", "Too big to pack at this size");
 		raw("designer.screen.cylinders", "Cylinders: %1$s");

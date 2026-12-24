@@ -3960,6 +3960,17 @@ Stages (each one ships and commits alone):
    open menu, the player's reach, the grid and finite figures, at most four a tick. Not done: the rating shows torque and
    power but no fuel use, and nothing marks a part's fault (no head, no feed) beyond what `PackRules` refuses.
 3. **Assembly:** by hand at the designer, the deployer line, the plan item, recipes and tier costs, a JEI page.
+   **Built (2026-12-24).** (`content/pack/assembly`, `DesignerAssembly`, `PackAssemblyGameTests`.) Each size has a casing item
+   that every pack uses up, and that unpacking, or loading the pack back onto the designer, hands back: brass sheets and a brass
+   casing, a precision mechanism for each smaller step and a sturdy sheet for 1/8. That item is the empty casing now, in place
+   of the empty Packed Engine of stage 1.
+   The designer prints an Engine Plan for one paper. A plan holds what a blueprint holds (blocks, how each is turned, fitted
+   parts and settings; no fuel, wear or paint), its size and its bill. A Deployer holding it to a casing of its size makes an
+   Engine in Assembly and keeps the plan; each Deployer holding the next part, a new one, fits it, and the last leaves a Packed
+   Engine. By hand, the plan used on the designer takes the whole bill from the stash and the pockets, and a half-built engine
+   used on it comes apart. The designer block and the casings have recipes. JEI and EMI show a page of words, since the
+   Deployer's steps are made from the item in front of it. Not done: what an engine in assembly asks for next is on its tooltip
+   only.
 4. **Other mods' blocks:** Bits 'n' Bobs flanged cogwheels, chains and belts, Create: Connected Fluid Vessels and Item Silos. A
    compat test row each (packed, run, unpacked, nothing lost; chains and cogs turn in the miniature), on each loader that mod ships
    for; then the four kinds above for any block, with the tags as the switch.

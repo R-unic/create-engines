@@ -20,6 +20,7 @@ import com.createengines.engine.blueprint.BlueprintException;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEItems;
 import com.createengines.registry.CEPackBlocks;
+import com.createengines.registry.CEPackItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -124,6 +125,11 @@ public class BenchtopDesignerGameTests {
 				.isEmpty(), "Empty-handed, the designer lists what is missing and makes nothing: " + empty);
 
 		giveWhatItCosts(player, recorded);
+		BenchtopDesigner.Result bare = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.QUARTER);
+		helper.assertTrue(bare.status() == BenchtopDesigner.Status.MISSING && bare.lines()
+			.size() == 1, "Every part and no casing is still short of the casing: " + bare);
+		player.getInventory()
+			.add(new ItemStack(CEPackItems.QUARTER_PACK_CASING.get()));
 		int all = carried(player);
 		// One part short: refused, nothing taken
 		ItemStack taken = ItemStack.EMPTY;
@@ -136,7 +142,7 @@ public class BenchtopDesignerGameTests {
 				break;
 			}
 		}
-		BenchtopDesigner.Result short1 = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.HALF);
+		BenchtopDesigner.Result short1 = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.QUARTER);
 		helper.assertTrue(short1.status() == BenchtopDesigner.Status.MISSING, "One part short is refused: " + short1);
 		helper.assertTrue(carried(player) == all - 1, "A refused pack takes nothing");
 		player.getInventory()
@@ -144,7 +150,7 @@ public class BenchtopDesignerGameTests {
 
 		BenchtopDesigner.Result done = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.QUARTER);
 		helper.assertTrue(done.status() == BenchtopDesigner.Status.PACKED, "With every part, it packs: " + done);
-		helper.assertTrue(carried(player) == 0, "Every part is taken: " + carried(player) + " left");
+		helper.assertTrue(carried(player) == 0, "Every part and the casing are taken: " + carried(player) + " left");
 		helper.succeed();
 	}
 

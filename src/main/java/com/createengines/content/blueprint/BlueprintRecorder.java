@@ -195,7 +195,8 @@ public final class BlueprintRecorder {
 		return property.getName(state.getValue(property));
 	}
 
-	private static Map<String, Integer> dials(Level level, BlockPos pos, String id) {
+	/** The parts fitted in a block that its state does not show, and its dials: what a blueprint keeps besides the state. */
+	public static Map<String, Integer> dials(Level level, BlockPos pos, String id) {
 		Map<String, Integer> values = new TreeMap<>();
 		BlockEntity entity = level.getBlockEntity(pos);
 		if (entity == null)

@@ -39,6 +39,7 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	public static final int LOAD = 6;
 	public static final int RECORD = 7;
 	public static final int CLEAR = 8;
+	public static final int PRINT = 9;
 
 	/** Most asks of one player answered in a tick: more than any hand makes, and no more work than a tick bears. */
 	static final int PER_TICK = 4;
@@ -121,6 +122,9 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			}
 			case CLEAR -> {
 				return DesignerCommands.clear(player, world, designer, back);
+			}
+			case PRINT -> {
+				return DesignerAssembly.print(player, designer);
 			}
 			default -> {
 				if (kind < 0 || kind >= DesignerEditor.Op.values().length || face < 0 || face >= Direction.values().length

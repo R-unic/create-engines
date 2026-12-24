@@ -50,7 +50,8 @@ carry, exports it as a Create schematic or as text, and hangs on the wall in a F
 
 The **Benchtop Designer** packs a whole engine into a small block, the **Packed Engine**, at a half, a quarter or an eighth of
 its size: it runs, shows itself in miniature, makes less power and sheds less heat, and unpacks to full size with a sneak
-and wrench. Build on the designer's own 3D grid, or load a Blueprint.
+and wrench. Build on the designer's own 3D grid, or load a Blueprint. Every pack takes a pack casing of its size, and the
+designer prints an **Engine Plan** that a line of Deployers can build the same pack from, part by part.
 
 One intake or exhaust opening is enough for four heads (about 99 percent; one for eight gives about 90), so a V8 needs two
 of each. Openings that touch count half. The loss is mostly at the top of the rev range.

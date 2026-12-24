@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": {
+      "item": "minecraft:crafting_table"
+    },
+    "B": {
+      "item": "create:brass_sheet"
+    },
+    "C": {
+      "item": "create:brass_casing"
+    }
+  },
+  "pattern": [
+    " T ",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines:benchtop_designer"
+  }
+}

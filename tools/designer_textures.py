@@ -112,3 +112,76 @@ def write_all():
     for name, painter in (("designer_top", designer_top), ("designer_screen", designer_screen),
                           ("designer_drawer", designer_drawer), ("pack_panel", pack_panel), ("pack_port", pack_port)):
         write_png("block/" + name, painter())
+    write_items()
+
+
+CLEAR = (0, 0, 0, 0)
+
+# The casings' outlines by size: the box's edge in pixels, so a smaller size is a visibly smaller casing
+CASING_EDGES = {"half_pack_casing": 14, "quarter_pack_casing": 11, "eighth_pack_casing": 8}
+
+
+def casing_item(edge):
+    """An empty pack casing seen from the front and above: a brass frame round a dark hollow, with a lit lid edge."""
+    low = (SIZE - edge) // 2
+    high = low + edge - 1
+
+    def pixel(x, y):
+        if not (low <= x <= high and low <= y <= high) or (x in (low, high) and y in (low, high)):
+            return CLEAR
+        if x == low or y == low:
+            return pick(BRASS, 10)
+        if x == high or y == high:
+            return pick(BRASS, 1)
+        if x == low + 1 or y == low + 1:
+            return pick(BRASS, 7)
+        if x == high - 1 or y == high - 1:
+            return pick(BRASS, 4)
+        if x == low + 2 or y == low + 2:
+            return pick(OXIDE, 0)
+        return pick(OXIDE, 3 + (y - low) % 3 * 0.6)
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def engine_plan():
+    """A blue drawing sheet with a turned corner, and on it the side view of a cylinder over its crank."""
+    ink = {(6, 4), (7, 4), (8, 4), (9, 4), (6, 5), (9, 5), (6, 6), (7, 6), (8, 6), (9, 6), (6, 7), (9, 7),
+           (7, 8), (7, 9), (8, 9), (8, 10), (6, 11), (7, 11), (8, 11), (9, 11), (6, 12), (9, 12)}
+
+    def pixel(x, y):
+        if not (3 <= x <= 12 and 1 <= y <= 14) or x - y > 8:
+            return CLEAR
+        if x - y == 8 or (x >= 10 and y <= 4 and (x == 10 or y == 4)):
+            return pick(BLUE, 5)
+        if x in (3, 12) or y in (1, 14):
+            return pick(BLUE, 1)
+        if (x, y) in ink:
+            return pick(IRON, 10)
+        return pick(BLUE, 3 if x % 3 == 0 or y % 3 == 0 else 2)
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def engine_assembly():
+    """A half-size casing with its front off: two pistons stand in the hollow and the third bore is still empty."""
+    rows = casing_item(14)
+    for x in (4, 7):
+        for y in range(5, 8):
+            for dx in (0, 1):
+                rows[y][x + dx] = pick(IRON, 9 if y == 5 else 6 - dx * 2)
+        for y in range(8, 11):
+            rows[y][x] = pick(IRON, 4)
+    for y in range(5, 8):
+        rows[y][10] = pick(OXIDE, 0)
+        rows[y][11] = pick(OXIDE, 0)
+    for x in range(4, 12):
+        rows[11][x] = pick(BRASS, 8 if x % 3 == 0 else 5)
+    return rows
+
+
+def write_items():
+    for name, edge in CASING_EDGES.items():
+        write_png("item/" + name, casing_item(edge))
+    write_png("item/engine_plan", engine_plan())
+    write_png("item/engine_assembly", engine_assembly())
