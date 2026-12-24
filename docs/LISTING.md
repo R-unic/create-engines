@@ -166,8 +166,9 @@ direction. I have played, tested and reworked almost all of it over many passes,
 in-world GameTests. If something breaks, please report it on the
 [issue tracker](https://github.com/R-unic/create-engines/issues). Block, item and fluid IDs, config keys and ranges,
 advancement IDs, the data-map formats and the public API stay stable within a major version. 2.0 was the one release that
-renamed things (advancement IDs, config files); it carries your advancements, config and casing dye across, and a release
-that changes how an existing engine behaves says so in its changelog. More on
+renamed things (advancement IDs, config files); it carries your advancements, config and casing dye across. 3.0 renames
+nothing a world holds: it changes a few things about how engines behave and moves the addon API's types. A release that
+changes how an existing engine behaves says so in its changelog. More on
 [how AI is used and what is guaranteed](https://github.com/R-unic/create-engines/blob/master/docs/AI.md).
 
 ## Links
@@ -180,6 +181,24 @@ that changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- **Breaking, for addons: API 2.0.** The types a provider returns (`TorqueSource`, `AbstractTorqueSource`, `Breather`,
+  `StatusLine`, `FuelFeed` and `Chamber`) moved from `com.createengines.engine.sim` to `com.createengines.api.sim`, so
+  everything an addon may name is now under `com.createengines.api`. `EngineEvents`, which only the mod called, left the
+  API. An addon changes its imports and rebuilds against `[3.0,4)`; a 2.x addon does not load on 3.0.
+- Changed (existing turbocharged and heat-recovering rotaries do more), **rotaries run a hotter exhaust**: a turbo and an
+  Exhaust Heat Exchanger get a fifth more from a rotor's exhaust than from the same gas off a piston, so a turbo spools
+  sooner and higher (one rotor at 128 RPM: 0.51 to 0.57 bar) and an exchanger yields more. The engine block is not heated
+  more, and a naturally aspirated rotary with no exchanger runs as before.
+- Changed (existing engines on plant oil with an untuned injector make more power), **plant oil forgives a poor mixture**:
+  it gets back three quarters of what a charge leaner than 0.8 or richer than 1.25 loses in energy and flame speed. A
+  balanced plant oil engine runs as before, and soot and fuel use are unchanged. The fuel tooltip says so, and a pack can
+  give any fuel the same with the new `mixture_tolerance` key of the `fuel` data map (default 0).
+- Changed (existing engines outside a temperate biome make different power), **the biome warms or cools the intake air**:
+  `altitude.biomeIntakeAir`, there since 2.5.1, is now **on by default**, and a server config written by 2.x has it switched
+  on once when 3.0 first reads it. Temperate biomes change nothing. On a snowy plain an engine breathes about 11% more
+  air; in a desert or the Nether about 6% less, and a boosted spark engine there is nearer to pre-ignition. An engine with a
+  MAF Sensor gains in the cold and loses in the heat; on a fixed fuel shot, cold makes the mixture leaner and heat richer.
+  Set it to `false` to keep engines as they ran in 2.x; 3.0 does not switch it on again.
 - Changed, **engines sound like engines**: every firing is remade against recordings of real ones (crossplane and flat-plane
   V8s, V6s, V10s, V12s, fours, diesels and slow singles; none of them is in the mod). An engine worked hard now blares, with
   an edge that comes from the firings themselves and opens with the throttle, where it used to hum: a revving V10 or V12

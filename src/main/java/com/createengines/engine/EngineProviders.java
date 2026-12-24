@@ -8,7 +8,7 @@ import java.util.function.BiConsumer;
 import com.createengines.CreateEngines;
 import com.createengines.api.EngineBuild;
 import com.createengines.api.EngineSourceProvider;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.TorqueSource;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineTopology;
 

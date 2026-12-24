@@ -1,7 +1,6 @@
 package com.createengines.api;
 
-import com.createengines.content.camshaft.CamshaftBlockEntity;
-import com.createengines.engine.CrankGeometry;
+import com.createengines.engine.ApiBridge;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,11 +23,6 @@ public final class EngineBuilding {
 	 * @return false if there is no cam lobe at {@code lobe}, or this is not the server
 	 */
 	public static boolean timeCamLobe(Level level, BlockPos lobe, Direction bore, Direction.Axis crankAxis) {
-		if (level.isClientSide() || !(level.getBlockEntity(lobe) instanceof CamshaftBlockEntity cam))
-			return false;
-		double topDeadCentre = CrankGeometry.topDeadCentreAngle(crankAxis, 0, bore);
-		double angle = ((topDeadCentre / 2) % 180 + 180) % 180;
-		cam.lobeAngle.setValue((int) Math.round(angle / CamshaftBlockEntity.LOBE_ANGLE_STEP));
-		return true;
+		return ApiBridge.timeCamLobe(level, lobe, bore, crankAxis);
 	}
 }

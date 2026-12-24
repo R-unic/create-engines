@@ -9,8 +9,8 @@ package com.createengines.api;
  *     compiles and runs;</li>
  *     <li>nothing else changes the surface.</li>
  * </ul>
- * The surface is {@code com.createengines.api}, plus {@link com.createengines.engine.sim.TorqueSource} and
- * {@link com.createengines.engine.sim.StatusLine}, which a provider returns. It is pinned in
+ * The surface is {@code com.createengines.api}, plus {@link com.createengines.api.sim.TorqueSource} and
+ * {@link com.createengines.api.sim.StatusLine}, which a provider returns. It is pinned in
  * {@code src/test/resources/compat/api-surface.txt} and checked by {@code ApiSurfaceTest}; see {@code docs/API.md}.
  */
 public final class ApiVersion {
@@ -18,8 +18,8 @@ public final class ApiVersion {
 	// These are deliberately not compile-time constants. javac copies a constant's value into the class that reads it, so an
 	// addon compiled against API 1.2 would carry "2" for ever and never see the version actually installed. Going through a
 	// method keeps the read at run time, which is the only time an addon wants to know.
-	public static final int MAJOR = of(1);
-	public static final int MINOR = of(5);
+	public static final int MAJOR = of(2);
+	public static final int MINOR = of(0);
 	public static final int PATCH = of(0);
 
 	/** {@code MAJOR.MINOR.PATCH}. */

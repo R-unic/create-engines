@@ -109,9 +109,11 @@ public final class CEConfig {
 				"  [limits]     largest builds, throttle dial ranges",
 				"  [transmission] first gear and reverse ratios",
 				"A switch turned off never destroys blocks: the machines just stop doing that job.",
-				"carriedOver below is set once the older file has been read. Leave it alone.")
+				"carriedOver and defaults below record what has been carried over from an older version. Leave them alone.")
 			.push("meta");
 		CARRIED_OVER = builder.define("carriedOver", false);
+		// Which major version's changed defaults this file has had, see ConfigRegroup.upgradeDefaults
+		builder.defineInRange(ConfigCarryOver.DEFAULTS_KEY, ConfigCarryOver.DEFAULTS, 0, 1000);
 		builder.pop();
 
 		builder.comment("Engine strength and shaft speed: how much stress an engine gives and what its parts are worth.")
@@ -433,8 +435,8 @@ public final class CEConfig {
 				"less (about 6 percent less) and brings a boosted spark engine nearer to pre-ignition, which an intercooler mostly",
 				"takes back. An engine with a MAF Sensor fuels the air it gets, so it gains in the cold and loses in the heat; on a",
 				"fixed fuel shot, cold makes the mixture leaner and heat richer. It multiplies with the thinner air high up. Off,",
-				"the default, the air is temperate everywhere.")
-			.define("biomeIntakeAir", false));
+				"the air is temperate everywhere. On by default since 3.0.")
+			.define("biomeIntakeAir", true));
 		builder.pop();
 
 		builder.comment("The opt-in wear and tear mode (wearMode). Nothing else in this section does anything while the mode", "is off.")
@@ -539,6 +541,7 @@ public final class CEConfig {
 		SPEC = builder.build();
 		Map<String, Object> defaults = new LinkedHashMap<>();
 		defaults.put("meta.carriedOver", false);
+		defaults.put("meta." + ConfigCarryOver.DEFAULTS_KEY, ConfigCarryOver.DEFAULTS);
 		BY_PATH.forEach((path, value) -> defaults.put(path, value.getDefault()));
 		ConfigRegroup.watch(SPEC, defaults);
 	}

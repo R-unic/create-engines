@@ -4,9 +4,9 @@ import java.util.List;
 
 import com.createengines.api.EngineBuild;
 import com.createengines.api.EngineSourceProvider;
-import com.createengines.engine.sim.AbstractTorqueSource;
-import com.createengines.engine.sim.StatusLine;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.AbstractTorqueSource;
+import com.createengines.api.sim.StatusLine;
+import com.createengines.api.sim.TorqueSource;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

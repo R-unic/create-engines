@@ -1226,7 +1226,8 @@ tasks.register('pitest', JavaExec) {
     def testClasspath = simOutput.classesDirs + sourceSets.test.runtimeClasspath
     def sourceDirs = sourceSets.main.allJava.srcDirs + simSourceDirs
     // The settings that decide what a mutant's result means. They are also part of the history file's name.
-    def settings = ['--targetClasses', 'com.createengines.engine.sim.*',
+    // api.sim is the addon-facing half of the simulation, mutated with the rest of it
+    def settings = ['--targetClasses', 'com.createengines.engine.sim.*,com.createengines.api.sim.*',
                 '--targetTests', 'com.createengines.engine.sim.*',
                 '--excludedClasses', 'com.createengines.engine.sim.*Test,com.createengines.engine.sim.*Test$*',
                 '--excludedTestClasses', 'com.createengines.engine.sim.SimStressTest,com.createengines.engine.sim.PerfBudgetTest,com.createengines.engine.sim.ConfigMatrixTest,com.createengines.engine.sim.SimPropertyTest',

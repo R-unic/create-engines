@@ -2,41 +2,18 @@ package com.createengines.engine.sim;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.api.sim.Chamber;
+import com.createengines.api.sim.FuelFeed;
+
 /**
- * A combustion chamber an addon drives: the addon supplies only its geometry (the volume of the gas against the crank angle, and how
- * far its intake and exhaust valves or ports are open), and gets the mod's gas, injection, ignition and burn: fuels and pack fuel
- * data, boost and intercooling through {@link #setIntakePressure}, cold starts, pre-ignition, soot, and a lean or rich charge that
- * will not light. It is what {@link CylinderModel} runs on, with the cylinder's own parts taken away.
- * <p>
- * Units are the simulation's: ambient pressure and temperature are 1 and an ordinary cylinder's swept volume is 1 (see
- * {@link CylinderSpec#CRUDE} for a figure to start from: flows around 25 per second, ignition delay 0.016 s, burn 0.047 s, which are
- * already scaled by the mod's speed gain). Gas is a charge of moles at a temperature; pressure is moles times temperature over volume.
- * <p>
- * It works in the chamber's own cycle, which repeats every {@code cycleDegrees} of crank angle: 720 for a four-stroke, 360 for a
- * two-stroke or a uniflow opposed-piston cylinder, whatever else the geometry does (two pistons in one bore are just a volume that is
- * the sum of both). {@link #step} is told the angle in that cycle, increasing; for a crank turning the other way, pass
- * {@code cycleDegrees - angle}. Nothing allocates in {@link #step}. Not thread-safe: it is stepped with its source, from one thread.
- * <p>
- * Pure Java, like the rest of the package. <b>Added in API 1.5.</b>
+ * What runs inside {@link Chamber}, the public chamber an addon drives: the mod's gas, injection, ignition and burn around a
+ * geometry. See there for the units and the contract.
  */
-public final class Chamber {
-
-	/** What only the addon knows: the shape of its chamber over one cycle. */
-	public interface Geometry {
-
-		/** Volume of the gas at {@code cycleAngle} degrees into the cycle, in swept-volume units; never zero (there is always clearance). */
-		double volume(double cycleAngle);
-
-		/** How far open the intake valve or port is at that angle, 0 (shut) to 1 (fully open). */
-		double intakeOpening(double cycleAngle);
-
-		/** How far open the exhaust valve or port is, 0 to 1. */
-		double exhaustOpening(double cycleAngle);
-	}
+public final class ChamberCore {
 
 	private static final double MAX_EXHAUST_BACK = 8;
 
-	private final Geometry geometry;
+	private final Chamber.Geometry geometry;
 	private final double cycleDegrees;
 	private final double injectionAngle;
 	private final double sparkAngle;
@@ -75,7 +52,7 @@ public final class Chamber {
 	 * @param ignitionDelay  seconds from injection to autoignition
 	 * @param burnDuration   seconds to burn a full shot once lit
 	 */
-	public Chamber(Geometry geometry, double cycleDegrees, double injectionAngle, double sparkAngle, double intakeFlow,
+	public ChamberCore(Chamber.Geometry geometry, double cycleDegrees, double injectionAngle, double sparkAngle, double intakeFlow,
 				   double exhaustFlow, double maxFuelPerShot, double ignitionDelay, double burnDuration) {
 		if (!(cycleDegrees > 0))
 			throw new IllegalArgumentException("cycleDegrees must be positive: " + cycleDegrees);
@@ -96,8 +73,8 @@ public final class Chamber {
 	 * {@code unlimitedFuel} it burns as much of whatever fuel this one is given as it asks for, so the dynamometer sees what the
 	 * chamber does with a full tank. The copy shares nothing that stepping changes.
 	 */
-	public Chamber copy(boolean unlimitedFuel) {
-		Chamber copy = new Chamber(geometry, cycleDegrees, injectionAngle, sparkAngle, intakeFlow, exhaustFlow, maxFuelPerShot,
+	public ChamberCore copy(boolean unlimitedFuel) {
+		ChamberCore copy = new ChamberCore(geometry, cycleDegrees, injectionAngle, sparkAngle, intakeFlow, exhaustFlow, maxFuelPerShot,
 			ignitionDelay, burnDuration);
 		FuelSupply from = fuelSupply;
 		copy.fuelSupply = unlimitedFuel ? new FuelSupply() {

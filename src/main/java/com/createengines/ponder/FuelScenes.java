@@ -67,7 +67,7 @@ public final class FuelScenes {
 			.showText(150)
 			.attachKeyFrame()
 			.colored(PonderPalette.GREEN)
-			.text("The figure is the energy in each mB. Plant oil needs no refining and shrugs off the cold, but carries little (30) and has the dirtiest exhaust. Diesel (36) is the dependable one.")
+			.text("The figure is the energy in each mB. Plant oil needs no refining, shrugs off the cold and a poor mixture, but carries little (30) and has the dirtiest exhaust. Diesel (36) is the dependable one.")
 			.pointAt(util.vector()
 				.centerOf(2, 3, 3))
 			.placeNearTarget();

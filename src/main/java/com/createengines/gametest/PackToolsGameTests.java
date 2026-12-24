@@ -19,7 +19,7 @@ import com.createengines.api.EngineView;
 import com.createengines.config.CEConfig;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineSummary;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.TorqueSource;
 import com.createengines.engine.sim.PartStats;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEDataMaps;

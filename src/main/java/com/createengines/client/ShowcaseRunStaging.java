@@ -17,7 +17,7 @@ import com.createengines.content.airflow.ThrottleBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.sim.EngineSimulation;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.TorqueSource;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;

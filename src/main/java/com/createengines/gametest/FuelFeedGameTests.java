@@ -7,8 +7,8 @@ import com.createengines.api.EngineBuild;
 import com.createengines.api.EngineExtensions;
 import com.createengines.api.EngineSourceProvider;
 import com.createengines.content.head.CylinderHeadBlockEntity;
-import com.createengines.engine.sim.FuelFeed;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.FuelFeed;
+import com.createengines.api.sim.TorqueSource;
 import com.createengines.registry.CEFluids;
 import com.simibubi.create.AllBlocks;
 

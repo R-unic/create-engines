@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import com.createengines.api.sim.Breather;
+
 /**
  * A heat exchanger in the intake run, after the compressors. It takes a share of the heat that compressing the air put
  * in, which gives the density back (more air in the same cylinder, and a charge further from pre-igniting), at the cost

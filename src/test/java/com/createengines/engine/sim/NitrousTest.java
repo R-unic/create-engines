@@ -11,6 +11,8 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.Breather;
+
 class NitrousTest {
 
 	private static final double SU_PER_TORQUE = 78.7;

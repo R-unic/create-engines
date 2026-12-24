@@ -1,6 +1,6 @@
 package com.createengines.gametest;
 
-import com.createengines.engine.sim.Breather;
+import com.createengines.api.sim.Breather;
 
 /** An idle source that also breathes through a port network: it records the pressures the engine sets on it. */
 final class BreathingSource extends IdleSource implements Breather {

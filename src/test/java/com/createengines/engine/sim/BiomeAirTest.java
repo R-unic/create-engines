@@ -11,7 +11,10 @@ import java.util.Random;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-/** The air is as warm as the biome at the intakes. An option, off by default: temperate air is exactly what every engine had. */
+/**
+ * The air is as warm as the biome at the intakes. A server option, on by default since 3.0: temperate air is exactly what every
+ * engine had.
+ */
 class BiomeAirTest {
 
 	@AfterEach

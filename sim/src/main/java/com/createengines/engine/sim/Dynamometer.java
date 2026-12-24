@@ -7,6 +7,9 @@ import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.api.sim.Breather;
+import com.createengines.api.sim.TorqueSource;
+
 /**
  * Measures an engine's torque curve the way a real one is rated: copies of its cylinders are driven at a series of
  * fixed speeds with every injector's rack fully open (and still set to the metering the player chose), and the net torque they make at each speed is recorded.

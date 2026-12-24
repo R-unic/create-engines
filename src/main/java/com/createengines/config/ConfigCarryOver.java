@@ -36,6 +36,11 @@ public final class ConfigCarryOver {
 	public static final Set<String> ADDED_SINCE_REGROUP = Set.of("altitude.biomeIntakeAir", "induction.nitrousGain", "induction.nitrousUse", "heat.propWash",
 		"power.smoothRoughness", "transmission.firstGearRatio", "transmission.reverseRatio", "crankshaft.quickThrottle");
 
+	/** Under {@code [meta]}: the major version whose changed defaults a server file has had. */
+	public static final String DEFAULTS_KEY = "defaults";
+	/** That version now. */
+	public static final int DEFAULTS = 3;
+
 	/** A 1.x server key to its key now. */
 	public static final Map<String, String> SERVER = new LinkedHashMap<>();
 
@@ -143,6 +148,20 @@ public final class ConfigCarryOver {
 			now.put(key, had != null ? had : old.getOrDefault(key, standard));
 		});
 		return Optional.of(now);
+	}
+
+	/**
+	 * What a file written by an earlier major version takes of the defaults 3.0 changed. Such a file holds the old default as
+	 * if it had been chosen, so without this no existing server or modpack would see the change. A file that has had them
+	 * ({@link #DEFAULTS_KEY}), or a new one, is left alone, so a value set afterwards is kept.
+	 *
+	 * @param value the file's value at a dotted path, or null where it has none
+	 * @return the values to write, the marker among them; empty when nothing changes
+	 */
+	public static Map<String, Object> changedDefaults(Function<String, Object> value) {
+		if (value.apply("meta." + DEFAULTS_KEY) != null || !Boolean.FALSE.equals(value.apply("altitude.biomeIntakeAir")))
+			return Map.of();
+		return Map.of("altitude.biomeIntakeAir", true, "meta." + DEFAULTS_KEY, DEFAULTS);
 	}
 
 	/**

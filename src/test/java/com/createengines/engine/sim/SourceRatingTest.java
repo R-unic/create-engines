@@ -13,6 +13,10 @@ import java.util.logging.Logger;
 
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.AbstractTorqueSource;
+import com.createengines.api.sim.Breather;
+import com.createengines.api.sim.TorqueSource;
+
 /** What the dynamometer does with sources a pack or an addon added (API 1.4): only those that offer a rating copy count. */
 class SourceRatingTest {
 

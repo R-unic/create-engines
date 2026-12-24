@@ -4,7 +4,7 @@ import com.createengines.CreateEngines;
 import com.createengines.api.EngineExtensions;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineProviders;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.TorqueSource;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;

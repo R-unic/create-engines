@@ -3,7 +3,7 @@
 A complete, separate mod that adds an **Opposed Piston Cylinder**: a two-stroke diesel with two pistons in one bore, each on a
 crankshaft of its own, and no head. Where the [racing addon](../racing-addon) changes the mod's own parts with data, this one
 brings a new kind of engine, with its own gas, timing, burning and fuel tank. It is built against the finished jar, not the source,
-and needs **API 1.5**: the cylinder's source supplies only the shape of its bore, and the mod does the gas, injection and burn (`Chamber`), from the diesel in the cylinder's own tank (`fuelAt`).
+and needs **API 2.0** (mod 3.0): the cylinder's source supplies only the shape of its bore, and the mod does the gas, injection and burn (`Chamber`), from the diesel in the cylinder's own tank (`fuelAt`).
 
 ## Building one in game
 

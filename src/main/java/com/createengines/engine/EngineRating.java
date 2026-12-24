@@ -9,7 +9,7 @@ import com.createengines.config.CEConfig;
 import com.createengines.engine.sim.Dynamometer;
 import com.createengines.engine.sim.Roughness;
 import com.createengines.engine.sim.Torsion;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.TorqueSource;
 
 /** The engine's torque curve, what it is rated at and the stress capacity it publishes. Part of {@link EngineController}. */
 final class EngineRating {

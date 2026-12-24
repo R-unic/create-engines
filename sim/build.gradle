@@ -1,6 +1,6 @@
 // The engine simulation: plain Java with no Minecraft, loader or Create classes, so every loader build of the mod
 // (NeoForge 1.21.1 today, Forge 1.20.1 later) shares one copy and one set of numbers. Nothing in here may import
-// net.minecraft, net.neoforged or com.createengines outside engine.sim (ArchitectureRulesTest checks).
+// net.minecraft, net.neoforged or com.createengines outside engine.sim and api.sim, the addon-facing types (ArchitectureRulesTest checks).
 plugins {
     id 'java-library'
 }

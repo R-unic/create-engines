@@ -11,6 +11,8 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.TorqueSource;
+
 /**
  * The 2.0 engine-type seam: a {@link TorqueSource} that is not a cylinder drives, loads and heats the crank like any
  * other. The source here is a bare constant-torque motor, the simplest thing a pack could add.

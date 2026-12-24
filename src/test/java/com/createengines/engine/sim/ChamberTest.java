@@ -7,6 +7,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.Chamber;
+import com.createengines.api.sim.FuelFeed;
+
 /**
  * The combustion an addon gets from {@link Chamber} (API 1.5): a two-stroke chamber on a 360 degree cycle, two pistons in one bore,
  * run with nothing but its geometry and a feed, burns diesel, stalls without it and answers boost.
@@ -60,9 +63,9 @@ class ChamberTest {
 		}
 	}
 
-	private static Chamber chamber(Tank tank) {
+	private static ChamberCore chamber(Tank tank) {
 		// Injection a little before inner dead centre (at 180), at the crude cylinder's flow and timing
-		Chamber chamber = new Chamber(OPPOSED, 360, 172, Double.NaN, 25, 25, 0.5, 0.016, 0.047);
+		ChamberCore chamber = new ChamberCore(OPPOSED, 360, 172, Double.NaN, 25, 25, 0.5, 0.016, 0.047);
 		chamber.setFuelFeed(tank);
 		// The blower that sweeps the burnt gas out through the exhaust ports
 		chamber.setScavengePressure(1.3);
@@ -70,7 +73,7 @@ class ChamberTest {
 	}
 
 	/** Turns the chamber at 240 RPM for {@code turns} turns and returns the work it did. */
-	private static double run(Chamber chamber, int turns, double boost) {
+	private static double run(ChamberCore chamber, int turns, double boost) {
 		double work = 0;
 		double dt = 2d / (4 * 360);
 		chamber.setIntakePressure(boost);
@@ -83,7 +86,7 @@ class ChamberTest {
 	void aTwoStrokeChamberOnATankFiresEveryTurnAndBurnsFromIt() {
 		Tank tank = new Tank();
 		tank.amount = 1000;
-		Chamber chamber = chamber(tank);
+		ChamberCore chamber = chamber(tank);
 		double work = run(chamber, 40, 1);
 		assertTrue(chamber.fired(), "it lights its charge: " + chamber.lastCycle().result);
 		assertTrue(work > 0, "and makes work over many turns: " + work);
@@ -96,7 +99,7 @@ class ChamberTest {
 		Tank tank = new Tank();
 		tank.amount = 1e6;
 		// A small shot, so the air is not what runs out
-		Chamber chamber = new Chamber(OPPOSED, 360, 172, Double.NaN, 25, 25, 0.02, 0.016, 0.047);
+		ChamberCore chamber = new ChamberCore(OPPOSED, 360, 172, Double.NaN, 25, 25, 0.02, 0.016, 0.047);
 		chamber.setFuelFeed(tank);
 		chamber.setScavengePressure(1.3);
 		// 480 RPM: twice as fast as run() turns it, so the flame is still going as the cycle ends
@@ -113,7 +116,7 @@ class ChamberTest {
 	@Test
 	void withoutFuelItNeverFiresAndMakesNoWork() {
 		Tank tank = new Tank();
-		Chamber chamber = chamber(tank);
+		ChamberCore chamber = chamber(tank);
 		double work = run(chamber, 40, 1);
 		assertFalse(chamber.fired());
 		assertTrue(work <= 0, "a chamber with nothing to burn only pumps: " + work);
@@ -122,7 +125,7 @@ class ChamberTest {
 
 	@Test
 	void aFeedThatIsNotTheEnginesGivesNoFuel() {
-		Chamber chamber = new Chamber(OPPOSED, 360, 172, Double.NaN, 25, 25, 0.5, 0.016, 0.047);
+		ChamberCore chamber = new ChamberCore(OPPOSED, 360, 172, Double.NaN, 25, 25, 0.5, 0.016, 0.047);
 		chamber.setFuelFeed(FuelFeed.NONE);
 		run(chamber, 20, 1);
 		assertFalse(chamber.fired());
@@ -143,8 +146,8 @@ class ChamberTest {
 	void theCopyForTheDynamometerBurnsWithoutEmptyingTheRealTank() {
 		Tank tank = new Tank();
 		tank.amount = 1000;
-		Chamber real = chamber(tank);
-		Chamber copy = real.copy(true);
+		ChamberCore real = chamber(tank);
+		ChamberCore copy = real.copy(true);
 		run(copy, 40, 1);
 		assertTrue(copy.fired(), "the copy fires");
 		assertEquals(1000, tank.amount, 0, "and the real tank is untouched");
@@ -154,7 +157,7 @@ class ChamberTest {
 	void theCycleRepeatsEvery360Degrees() {
 		Tank tank = new Tank();
 		tank.amount = 1000;
-		Chamber chamber = chamber(tank);
+		ChamberCore chamber = chamber(tank);
 		run(chamber, 30, 1);
 		// One turn is one cycle: a whole turn's steps leave exactly one new cycle on the books
 		double injected = chamber.lastCycle().fuelInjected;

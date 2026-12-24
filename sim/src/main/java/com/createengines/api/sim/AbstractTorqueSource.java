@@ -1,4 +1,6 @@
-package com.createengines.engine.sim;
+package com.createengines.api.sim;
+
+import com.createengines.engine.sim.Lubrication;
 
 /**
  * A starting point for a {@link TorqueSource} that is not a cylinder: it answers every question the crank asks with the

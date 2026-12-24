@@ -1,5 +1,7 @@
 package com.createengines.engine.sim;
 
+import com.createengines.api.sim.Chamber;
+
 /** Names what a finished cycle came to, from its figures. Shared by {@link CylinderModel} and {@link Chamber}. */
 final class CycleOutcome {
 

@@ -33,7 +33,7 @@ public final class CEDataMaps {
 	 */
 	public record FuelProperties(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
 								 double chargeCooling, double sootFactor, double preignitionTemp,
-								 java.util.Optional<Double> sulfur, double flammability, double heatFactor) {
+								 java.util.Optional<Double> sulfur, double flammability, double heatFactor, double mixtureTolerance) {
 
 		/**
 		 * A fuel that burns in a spill and heats the block the way every fuel did before {@code flammability} and
@@ -41,7 +41,7 @@ public final class CEDataMaps {
 		 */
 		public FuelProperties(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
 							  double chargeCooling, double sootFactor, double preignitionTemp, java.util.Optional<Double> sulfur) {
-			this(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur, 1, 1);
+			this(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur, 1, 1, 0);
 		}
 
 		public static final Codec<FuelProperties> CODEC = RecordCodecBuilder.create(i -> i.group(
@@ -54,7 +54,8 @@ public final class CEDataMaps {
 				Codec.DOUBLE.optionalFieldOf("preignition_temperature", 0.0).forGetter(FuelProperties::preignitionTemp),
 				Codec.DOUBLE.optionalFieldOf("sulfur").forGetter(FuelProperties::sulfur),
 				Codec.DOUBLE.optionalFieldOf("flammability", 1.0).forGetter(FuelProperties::flammability),
-				Codec.DOUBLE.optionalFieldOf("heat_factor", 1.0).forGetter(FuelProperties::heatFactor))
+				Codec.DOUBLE.optionalFieldOf("heat_factor", 1.0).forGetter(FuelProperties::heatFactor),
+				Codec.DOUBLE.optionalFieldOf("mixture_tolerance", 0.0).forGetter(FuelProperties::mixtureTolerance))
 			.apply(i, FuelProperties::new));
 
 		/** The sulfur a fuel that does not set one gives off: its soot factor, as before the field existed. */
@@ -64,7 +65,8 @@ public final class CEDataMaps {
 
 		public FuelSpec toSpec() {
 			return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor,
-				preignitionTemp > 0 ? preignitionTemp : autoignitionTemp, effectiveSulfur(), flammability, heatFactor);
+				preignitionTemp > 0 ? preignitionTemp : autoignitionTemp, effectiveSulfur(), flammability, heatFactor)
+				.withMixtureTolerance(mixtureTolerance);
 		}
 	}
 

@@ -9,6 +9,8 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.AbstractTorqueSource;
+
 /** Degrees and bands, heat that follows the fuel burned, the heat of a dry engine, and what overheating costs (2.4). */
 class ThermalRunningHotTest {
 

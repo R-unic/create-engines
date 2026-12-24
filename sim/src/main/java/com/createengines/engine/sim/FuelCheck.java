@@ -36,6 +36,8 @@ public final class FuelCheck {
 		notBelow(out, "sulfur", fuel.sulfur());
 		notBelow(out, "heat_factor", fuel.heatFactor());
 		above(out, "flammability", fuel.flammability(), "a spill's lighting and burn-off speed are divided by it");
+		if (!(fuel.mixtureTolerance() >= 0 && fuel.mixtureTolerance() <= 1))
+			out.add("mixture_tolerance must be a number from 0 to 1, not " + fuel.mixtureTolerance());
 		return out;
 	}
 

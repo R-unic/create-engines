@@ -1,14 +1,8 @@
 package com.createengines.api;
 
-import java.util.Locale;
 import java.util.Optional;
-import java.util.Set;
 
-import com.createengines.content.EnginePoses;
-import com.createengines.content.crankshaft.CrankshaftBlockEntity;
-import com.createengines.engine.EngineSummary;
-import com.createengines.engine.topology.EngineLayout;
-import com.createengines.engine.topology.EngineScanner;
+import com.createengines.engine.ApiBridge;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -27,19 +21,7 @@ public final class EngineApi {
 	 * empty if it is not part of a built engine or the engine has not reported yet.
 	 */
 	public static Optional<EngineView> viewAt(Level level, BlockPos pos) {
-		Set<BlockPos> seeds = EngineScanner.crankSeeds(level, pos);
-		if (seeds.isEmpty())
-			return Optional.empty();
-		EngineLayout layout = EngineScanner.scan(level, seeds.iterator()
-			.next());
-		if (layout == null || !(level.getBlockEntity(layout.primary()) instanceof CrankshaftBlockEntity crank))
-			return Optional.empty();
-		EngineSummary summary = crank.summary();
-		if (summary == null)
-			return Optional.empty();
-		return Optional.of(new EngineView(EngineStatus.valueOf(summary.state()
-			.name()), summary.rpm(), summary.availableTorque(), summary.loadTorque(), summary.cylinders(), summary.firing(),
-			summary.temperature(), summary.condition(), summary.boost(), lower(summary.health()), lower(summary.cause())));
+		return ApiBridge.viewAt(level, pos);
 	}
 
 	/**
@@ -50,10 +32,7 @@ public final class EngineApi {
 	 * is allocated. {@link Float#NaN} if there is no crankshaft block at {@code pos}.
 	 */
 	public static float crankAngle(Level level, BlockPos pos, float renderTime) {
-		if (!(level.getBlockEntity(pos) instanceof CrankshaftBlockEntity crank))
-			return Float.NaN;
-		float angle = EnginePoses.crankAngle(crank, renderTime);
-		return angle < 0 ? angle + 360 : angle;
+		return ApiBridge.crankAngle(level, pos, renderTime);
 	}
 
 	/**
@@ -61,13 +40,6 @@ public final class EngineApi {
 	 * {@link #crankAngle} grows, -1 the other way, 0 standing still or if there is no crankshaft block there.
 	 */
 	public static int crankDirection(Level level, BlockPos pos) {
-		if (!(level.getBlockEntity(pos) instanceof CrankshaftBlockEntity crank))
-			return 0;
-		return (int) Math.signum(crank.getTheoreticalSpeed());
-	}
-
-	private static String lower(Enum<?> value) {
-		return value.name()
-			.toLowerCase(Locale.ROOT);
+		return ApiBridge.crankDirection(level, pos);
 	}
 }

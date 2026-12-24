@@ -17,14 +17,18 @@ class ResumeTest {
 
 	private static final double MAX_OMEGA = EngineSimulation.rpmToOmega(256);
 
-	/** A V8 on plant oil, with no flywheel, behind a throttle body held at {@code opening}. */
+	/**
+	 * A V8 on plant oil, with no flywheel, behind a throttle body held at {@code opening}. The oil is the one that forgives
+	 * no poor mixture: since 3.0 plant oil does, and this engine then idles on through a load by itself, which leaves
+	 * nothing for the carry to show.
+	 */
 	private static EngineSimulation v8(double opening) {
 		Camshaft cam = new Camshaft();
 		List<CylinderModel> models = new ArrayList<>();
 		for (int i = 0; i < 8; i++) {
 			double fire = i * 90;
 			CylinderModel model = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, fire % 360, cam, fire / 2);
-			model.fuelSupply = MixtureTest.UNLIMITED;
+			model.fuelSupply = MixtureTest.unlimited(FuelSpec.PLANT_OIL.withMixtureTolerance(0));
 			model.intakeFactor = opening;
 			model.fuelTrim = Throttle.fuelTrim(opening);
 			models.add(model);

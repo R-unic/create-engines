@@ -4,7 +4,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.TorqueSource;
 
 import net.minecraft.core.BlockPos;
 
@@ -38,7 +38,7 @@ public interface EngineSourceProvider {
 
 	/**
 	 * Where a source this provider returned draws its air: a block that is in, or touches, one of the engine's intake pipes or
-	 * openings, or null if it does not breathe through them. The source must be a {@link com.createengines.engine.sim.Breather}
+	 * openings, or null if it does not breathe through them. The source must be a {@link com.createengines.api.sim.Breather}
 	 * to use this. It then sits in that network like a cylinder: the engine's turbochargers, superchargers and intercoolers on
 	 * it set its intake pressure and temperature, and a cold engine's denser charge reaches it. Asked once when the engine is built.
 	 * The default is null.
@@ -60,7 +60,7 @@ public interface EngineSourceProvider {
 	 * Where a source this provider returned takes its fuel: a block of the engine with a fluid tank. If it is one of the mod's cylinder
 	 * heads, the source draws from the engine's shared fuel gallery (the fuel piped into any head); otherwise from the fluid handler of
 	 * that block, which is how an engine made only of addon parts is fuelled. The engine hands the source a
-	 * {@link com.createengines.engine.sim.FuelFeed} through {@link TorqueSource#setFuelFeed}; only fluids in the fuel data map are
+	 * {@link com.createengines.api.sim.FuelFeed} through {@link TorqueSource#setFuelFeed}; only fluids in the fuel data map are
 	 * taken. Asked once when the engine is built. The default is null, and the source gets no feed. <b>Added in API 1.5.</b>
 	 */
 	default @Nullable BlockPos fuelAt(TorqueSource source) {

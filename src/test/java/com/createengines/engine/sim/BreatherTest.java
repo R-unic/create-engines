@@ -10,6 +10,8 @@ import java.util.Map;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.Breather;
+
 /**
  * A source that is not a cylinder can sit in an intake or exhaust network the way a cylinder does: the engine's
  * superchargers, turbochargers and intercoolers set its air, and it is not also handed the engine-wide average.

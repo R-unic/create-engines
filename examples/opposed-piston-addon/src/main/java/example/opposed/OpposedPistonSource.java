@@ -2,11 +2,11 @@ package example.opposed;
 
 import java.util.List;
 
-import com.createengines.engine.sim.AbstractTorqueSource;
-import com.createengines.engine.sim.Chamber;
-import com.createengines.engine.sim.FuelFeed;
-import com.createengines.engine.sim.StatusLine;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.AbstractTorqueSource;
+import com.createengines.api.sim.Chamber;
+import com.createengines.api.sim.FuelFeed;
+import com.createengines.api.sim.StatusLine;
+import com.createengines.api.sim.TorqueSource;
 
 import net.minecraft.core.BlockPos;
 

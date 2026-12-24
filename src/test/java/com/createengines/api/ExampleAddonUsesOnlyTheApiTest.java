@@ -20,7 +20,6 @@ import org.junit.jupiter.api.Test;
  */
 class ExampleAddonUsesOnlyTheApiTest {
 
-	private static final Set<String> ALLOWED_ENGINE_TYPES = Set.of("TorqueSource", "AbstractTorqueSource", "Breather", "StatusLine", "FuelFeed", "Chamber");
 	private static final Pattern IMPORT = Pattern.compile("(?m)^\\s*import\\s+(?:static\\s+)?(com\\.createengines\\.[\\w.]+);");
 
 	@Test
@@ -39,10 +38,7 @@ class ExampleAddonUsesOnlyTheApiTest {
 				Matcher m = IMPORT.matcher(Files.readString(file));
 				while (m.find()) {
 					String name = m.group(1);
-					boolean api = name.startsWith("com.createengines.api.");
-					boolean engineType = name.startsWith("com.createengines.engine.sim.")
-						&& ALLOWED_ENGINE_TYPES.contains(name.substring(name.lastIndexOf('.') + 1));
-					if (!api && !engineType)
+					if (!name.startsWith("com.createengines.api."))
 						outside.add(file.getFileName() + " imports " + name);
 				}
 			}

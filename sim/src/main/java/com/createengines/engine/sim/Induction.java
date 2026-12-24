@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.createengines.api.sim.Breather;
+
 /**
  * The forced induction of one engine: its turbochargers, superchargers and intercoolers, and how together they set the
  * air each cylinder breathes. Moved out of {@link EngineSimulation}, which owns the crank and the cylinders and hands

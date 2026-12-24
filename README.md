@@ -121,7 +121,8 @@ something else is turning.
 
 Above y 128 the air thins, to about 0.85 of sea level at the build limit, so naturally aspirated engines lose power as they
 climb. This matters mostly on Create Aeronautics aircraft, where Sable's air pressure is used. `altitude.altitudeThinning`
-turns it off. `altitude.biomeIntakeAir` (off by default) also makes the biome at the intake set the air temperature.
+turns it off. The biome at the intake also sets the air temperature, so cold biomes make more power and hot ones less
+(`altitude.biomeIntakeAir`, on by default).
 
 ## Diagnostics
 
@@ -232,7 +233,8 @@ The jar ships three config presets (`config_presets/casual.toml`, `standard.toml
 `/ce preset <name>`. `/ce config`, `/ce fuels`, `/ce parts` and `/ce api` (game master) show what the config and data packs
 are doing.
 
-The public API (`com.createengines.api`) has been frozen since 2.0 and only added to. It offers `EngineApi.viewAt`, the
+The public API (`com.createengines.api`) is only ever added to within a major version; 3.0 carries API 2.0, so an addon
+written for 2.x changes its imports ([docs/API.md](docs/API.md)). It offers `EngineApi.viewAt`, the
 `EngineStateChangeEvent` and `EngineMilestoneEvent` events, and `EngineSourceProvider` with `TorqueSource`, so another mod
 can put its own kind of engine on a crankshaft. Parts can also be retuned as data: `part_effects/<part>.json` and the
 `data_maps/block/part_stats.json` data map. Fuels are the `data_maps/fluid/fuel.json` data map. JEI and EMI show the

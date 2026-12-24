@@ -56,7 +56,7 @@ public final class Tuning {
 	/** {@code heat.propWash}: whether, with Sable installed, a propeller's wash cools a Radiator as an Encased Fan's blast does. */
 	public static volatile boolean propWash = true;
 	/** Whether the air at an engine's intakes is as warm as the biome there, see {@link BiomeAir}. Off, it is temperate everywhere. */
-	public static volatile boolean biomeIntakeAir = false;
+	public static volatile boolean biomeIntakeAir = true;
 	/** Whether liquid fuel lying in the world burns when lit, see {@code FuelLiquidBlock}. */
 	public static volatile boolean fuelFire = true;
 	/** Whether a spill's fire follows the fuel: gasoline and methanol catch and burn off fast, diesel-class fuels slowly, see {@link SpillFire}. */
@@ -109,7 +109,7 @@ public final class Tuning {
 		altitudeThinning = true;
 		sableAirPressure = true;
 		propWash = true;
-		biomeIntakeAir = false;
+		biomeIntakeAir = true;
 		fuelFire = true;
 		fuelFireByVolatility = true;
 		meterAllHeads = false;

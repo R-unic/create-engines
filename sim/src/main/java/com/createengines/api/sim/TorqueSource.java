@@ -1,6 +1,10 @@
-package com.createengines.engine.sim;
+package com.createengines.api.sim;
 
 import java.util.List;
+
+import com.createengines.engine.sim.CylinderModel;
+import com.createengines.engine.sim.EngineSimulation;
+import com.createengines.engine.sim.Thermal;
 
 /**
  * Anything that puts work on the crank: the one seam between {@link EngineSimulation} and what drives it. A piston

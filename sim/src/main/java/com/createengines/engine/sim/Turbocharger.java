@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import com.createengines.api.sim.Breather;
+
 /**
  * A compressor driven by the engine's own exhaust. The turbine takes the heat the cylinders send out of their exhaust
  * valves, the compressor takes shaft power in proportion to the cube of its speed, and whatever is left spins the

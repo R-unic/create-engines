@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import com.createengines.api.sim.Breather;
+
 /**
  * A compressor driven by a shaft, not by the exhaust. It makes boost from its own speed at once, with no lag and no
  * dependence on the fuel, so it works from the first turn of the crank and at low revs where a turbo has nothing to spin

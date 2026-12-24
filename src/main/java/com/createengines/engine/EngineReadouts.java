@@ -22,12 +22,12 @@ import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.CycleStats;
 
-import com.createengines.engine.sim.Breather;
+import com.createengines.api.sim.Breather;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.Dynamometer;
 import com.createengines.engine.sim.DualMass;
-import com.createengines.engine.sim.StatusLine;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.StatusLine;
+import com.createengines.api.sim.TorqueSource;
 import com.createengines.engine.sim.FuelSpec;
 import com.createengines.engine.sim.Roughness;
 import com.createengines.engine.sim.Torsion;

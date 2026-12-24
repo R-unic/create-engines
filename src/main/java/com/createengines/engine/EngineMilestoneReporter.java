@@ -11,7 +11,7 @@ import com.createengines.advancement.Achievements;
 import com.createengines.advancement.Milestone;
 import com.createengines.engine.sim.CycleStats;
 
-import com.createengines.engine.sim.Breather;
+import com.createengines.api.sim.Breather;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.Dynamometer;
 import com.createengines.engine.sim.FuelSpec;
@@ -128,7 +128,7 @@ final class EngineMilestoneReporter {
 			engine.inputs.governedTicks >= GOVERNED_TICKS, precision && cylinders >= EngineMilestones.EVEN_FIRING_CYLINDERS,
 			engine.layout.lines() > 1);
 		if (state != previousState)
-			com.createengines.api.EngineEvents.stateChanged(level, engine.layout.primary(), previousState, state);
+			EngineEvents.stateChanged(level, engine.layout.primary(), previousState, state);
 		previousState = state;
 		award(level, EngineMilestones.reached(snapshot));
 	}
@@ -141,7 +141,7 @@ final class EngineMilestoneReporter {
 				continue;
 			milestoneTicks.put(milestone, engine.ticks);
 			if (last == null)
-				com.createengines.api.EngineEvents.milestone(level, engine.layout.primary(), milestone.name()
+				EngineEvents.milestone(level, engine.layout.primary(), milestone.name()
 					.toLowerCase(java.util.Locale.ROOT));
 			Achievements.award(level, engine.layout.members(), milestone);
 		}

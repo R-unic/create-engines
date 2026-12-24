@@ -9,6 +9,8 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.AbstractTorqueSource;
+
 /**
  * The base class an addon extends to add a source to an engine: it has to give the quiet answer to every question the
  * crank asks, work out friction the way a cylinder does, remember what the engine tells it, and carry a source that

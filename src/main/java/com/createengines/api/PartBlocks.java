@@ -3,17 +3,12 @@ package com.createengines.api;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-import com.createengines.content.cylinder.CylinderBlock;
-import com.createengines.content.flywheel.DataFlywheelBlock;
-import com.createengines.content.head.CylinderHeadBlock;
-import com.createengines.registry.CEBlockEntities;
-import com.createengines.registry.CEDataMaps;
+import com.createengines.engine.ApiBridge;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 
 /**
  * How an addon adds a cylinder or a head of its own, without naming a class of this mod that may change: make the block with
@@ -31,12 +26,12 @@ public final class PartBlocks {
 	 * and is read by the engine scanner. Give it your own properties, model and texture.
 	 */
 	public static Block cylinder(BlockBehaviour.Properties properties) {
-		return new CylinderBlock(properties);
+		return ApiBridge.cylinder(properties);
 	}
 
 	/** A new cylinder head block with the behaviour of this mod's own heads: injector, spark plug, fluids, ports. */
 	public static Block cylinderHead(BlockBehaviour.Properties properties) {
-		return new CylinderHeadBlock(properties);
+		return ApiBridge.cylinderHead(properties);
 	}
 
 	/**
@@ -48,7 +43,7 @@ public final class PartBlocks {
 	 * properties, model, texture and recipe; register it as for {@link #cylinder}.
 	 */
 	public static Block flywheel(BlockBehaviour.Properties properties) {
-		return new DataFlywheelBlock(properties);
+		return ApiBridge.flywheel(properties);
 	}
 
 	/**
@@ -57,23 +52,11 @@ public final class PartBlocks {
 	 * other kind fails when the game asks for it, with a message that names it.
 	 */
 	public static void register(IEventBus modBus, Supplier<? extends Block> block) {
-		modBus.addListener((BlockEntityTypeAddBlocksEvent event) -> {
-			Block part = block.get();
-			if (part instanceof CylinderBlock)
-				event.modify(CEBlockEntities.CYLINDER.get(), part);
-			else if (part instanceof CylinderHeadBlock)
-				event.modify(CEBlockEntities.CYLINDER_HEAD.get(), part);
-			else if (part instanceof DataFlywheelBlock)
-				event.modify(CEBlockEntities.DATA_FLYWHEEL.get(), part);
-			else
-				throw new IllegalArgumentException(part
-					+ " was not made by PartBlocks.cylinder, PartBlocks.cylinderHead or PartBlocks.flywheel");
-		});
+		ApiBridge.registerPart(modBus, block);
 	}
 
 	/** The part effect file a block names in the {@code part_effect} data map, or empty if it names none (all of this mod's do). */
 	public static Optional<ResourceLocation> partEffect(Block block) {
-		String effect = CEDataMaps.partEffect(block);
-		return effect == null ? Optional.empty() : Optional.of(ResourceLocation.parse(effect));
+		return ApiBridge.partEffect(block);
 	}
 }

@@ -95,6 +95,9 @@ public final class FuelTooltips {
 		if (fuel.injectorFlow() > THIN)
 			lines.add(grey(CELang.translate("tooltip.fuel.thin", number(fuel.injectorFlow()))
 				.component()));
+		if (fuel.mixtureTolerance() > 0)
+			lines.add(grey(CELang.translate("tooltip.fuel.forgiving")
+				.component()));
 		String exhaust = exhaust(fuel);
 		if (exhaust != null)
 			lines.add(grey(CELang.translate(exhaust)

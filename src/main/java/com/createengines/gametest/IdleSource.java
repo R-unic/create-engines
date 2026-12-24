@@ -2,8 +2,8 @@ package com.createengines.gametest;
 
 import java.util.List;
 
-import com.createengines.engine.sim.StatusLine;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.StatusLine;
+import com.createengines.api.sim.TorqueSource;
 
 /** A source that sits on the crank and does nothing: no work, no friction, no inertia. For testing what carries it. */
 class IdleSource implements TorqueSource {

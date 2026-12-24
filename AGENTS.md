@@ -85,7 +85,8 @@ When the change is the point (balance pass, retuned sound, redrawn model):
 ## The simulation stays loader-free
 
 `sim/` is a separate Gradle module shared by every build ([docs/PORTS.md](docs/PORTS.md)). It may not import `net.minecraft`,
-`net.neoforged`, Create, or any `com.createengines` package outside `engine.sim` (`ArchitectureRulesTest`). It compiles for
+`net.neoforged`, Create, or any `com.createengines` package outside `engine.sim` and `api.sim`, the addon-facing types
+(`ArchitectureRulesTest`). It compiles for
 Java 17: use `SimMath.clamp`, not `Math.clamp`, and no Java 21 library methods (`getFirst`, `getLast`, `reversed`). A port adds
 code beside it, never inside it, and never edits `compat/behaviour.txt` or `compat/trajectories.txt` to fit. New 2.9 code outside
 `sim/` avoids Java 21-only calls where free to, because the Forge 1.20.1 build is generated from it.

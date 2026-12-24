@@ -9,15 +9,16 @@ The mod gives addons two things, both frozen at 2.0 and only added to since (the
 2. **Put something on an engine's crank**: write a `TorqueSource`, return it from an `EngineSourceProvider`, and the engine
    steps it, rubs it, heats it, shows it in the goggles and can feed it boosted air.
 
-Everything not named in [API.md](API.md) is internal and may change in any release, 2.x included. That is a promise about the
+Everything not named in [API.md](API.md) is internal and may change in any release, 3.x included. That is a promise about the
 parts you can rely on, not a suggestion to avoid the rest: see "What you can rely on" below.
 
 ## Start here
 
 ### 1. Depend on the mod
 
-The jar is the API: there is no separate API artifact. The packages you may use are `com.createengines.api` and, for the types a
-provider returns, `com.createengines.engine.sim.TorqueSource`, `AbstractTorqueSource`, `Breather` and `StatusLine`.
+The jar is the API: there is no separate API artifact. The packages you may use are `com.createengines.api` and
+`com.createengines.api.sim` (the types a provider returns). An addon written for mod 2.x changes its imports: see
+[API.md](API.md), "Coming from API 1.x".
 
 For a build, any Maven that serves the mod's files works. Placeholders are in angle brackets; take the real values from the
 mod's page:
@@ -31,7 +32,7 @@ repositories {
 }
 dependencies {
     compileOnly "maven.modrinth:<project slug>:<version id>"
-    // or: compileOnly files('libs/create_engines-2.0.0-1.21.1.jar')
+    // or: compileOnly files('libs/create_engines-3.0.0-1.21.1.jar')
     // and, to run the game with it in your dev environment: runtimeOnly the same dependency
 }
 ```
@@ -42,7 +43,7 @@ Declare the dependency in your `neoforge.mods.toml` so the game orders the mods 
 [[dependencies.your_mod_id]]
 modId = "create_engines"
 type = "required"                 # or "optional" if you can run without it (see below)
-versionRange = "[2.0,3)"          # the 2.x line: the API is stable across it
+versionRange = "[3.0,4)"          # the 3.x line: the API is stable across it
 ordering = "AFTER"
 side = "BOTH"
 ```
@@ -331,7 +332,7 @@ String fuel = fuelFeed().fuelId();         // "create_engines:diesel", or null w
 
 ## A combustion chamber
 
-A source that only has a different **shape** can leave the burning to the mod. `engine.sim.Chamber` (API 1.5) is what a cylinder
+A source that only has a different **shape** can leave the burning to the mod. `api.sim.Chamber` (API 1.5) is what a cylinder
 runs on, with the cylinder's parts taken away: you give it the volume of the gas and the opening of the intake and exhaust over one
 cycle, and it does the gas, the injection, lighting by compression (or a spark plug), the burn, cold starts, pre-ignition, soot,
 boost and intercooling, and every fuel in the data map.
@@ -403,7 +404,7 @@ A flywheel with no entry adds nothing. The example addon's Racing Flywheel does 
 
 | | |
 |---|---|
-| **Frozen** (in 2.x only added to; version in [API.md](API.md)) | `com.createengines.api.*`, `engine.sim.TorqueSource`, `AbstractTorqueSource`, `Breather`, `StatusLine`, `FuelFeed`, `Chamber`; the `fuel`, `part_stats`, `part_effect` and `flywheel` data maps and the `part_effects` and `cam_profiles` data formats; the KubeJS and CC names |
+| **Frozen** (in 3.x only added to; version in [API.md](API.md)) | `com.createengines.api.*` (with `api.sim`); the `fuel`, `part_stats`, `part_effect` and `flywheel` data maps and the `part_effects` and `cam_profiles` data formats; the KubeJS and CC names |
 | **Internal** | everything else: `engine.*`, `content.*`, the registries and the config classes. They may change in any release |
 
 `ApiSurfaceTest` reads every public declaration of the frozen types from the source and fails the build if one disappears or
@@ -416,13 +417,13 @@ running**, and a major version change only comes with a new major version of the
 not carry the version you built against). To use something added in a later minor version without requiring it:
 
 ```java
-if (ApiVersion.isAtLeast(1, 2)) {
-    // a method added in API 1.2
+if (ApiVersion.isAtLeast(2, 1)) {
+    // a method added in API 2.1
 }
 ```
 
-`isAtLeast(major, minor)` is true for the same major and a minor that is not older. The mod's own version (2.x) and the API
-version (1.x) are separate numbers: your `versionRange` in `neoforge.mods.toml` is on the mod. `/ce api` in game shows the API version and every provider registered.
+`isAtLeast(major, minor)` is true for the same major and a minor that is not older. The mod's own version (3.x) and the API
+version (2.x) are separate numbers: your `versionRange` in `neoforge.mods.toml` is on the mod. `/ce api` in game shows the API version and every provider registered.
 
 ### An optional dependency
 
@@ -443,7 +444,7 @@ the JVM links it, so keep the touching code in its own class, as this mod's own 
 
 ## Checklist
 
-- [ ] The dependency is declared in `neoforge.mods.toml` with a `[2.0,3)` range.
+- [ ] The dependency is declared in `neoforge.mods.toml` with a `[3.0,4)` range.
 - [ ] `sourcesFor` returns **new** sources each call and never the same instance twice.
 - [ ] `advance` allocates nothing and never reads the world, a block entity or a config.
 - [ ] `fired()` is false unless the source really lights a charge by itself.

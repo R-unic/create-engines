@@ -17,8 +17,8 @@ import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 /**
- * The public API is frozen at 2.0. Its surface (every public declaration of {@code com.createengines.api}, plus the two
- * engine types a provider returns) is read from the source and compared with {@code compat/api-surface.txt}. Removing or
+ * The public API is frozen at its major version. Its surface (every public declaration of {@code com.createengines.api}
+ * and of its {@code sim} package) is read from the source and compared with {@code compat/api-surface.txt}. Removing or
  * changing a line there is a major change and fails; adding one is a minor change, recorded with {@code API_REGEN=1} and a
  * bump of {@link ApiVersion#MINOR}.
  */
@@ -35,12 +35,12 @@ class ApiSurfaceTest {
 			paths.filter(p -> p.toString().endsWith(".java") && !p.getFileName().toString().equals("ApiVersion.java"))
 				.sorted().forEach(out::add);
 		}
-		out.add(SIM_ROOT.resolve("engine/sim/TorqueSource.java"));
-		out.add(SIM_ROOT.resolve("engine/sim/Breather.java"));
-		out.add(SIM_ROOT.resolve("engine/sim/AbstractTorqueSource.java"));
-		out.add(SIM_ROOT.resolve("engine/sim/StatusLine.java"));
-		out.add(SIM_ROOT.resolve("engine/sim/FuelFeed.java"));
-		out.add(SIM_ROOT.resolve("engine/sim/Chamber.java"));
+		out.add(SIM_ROOT.resolve("api/sim/TorqueSource.java"));
+		out.add(SIM_ROOT.resolve("api/sim/Breather.java"));
+		out.add(SIM_ROOT.resolve("api/sim/AbstractTorqueSource.java"));
+		out.add(SIM_ROOT.resolve("api/sim/StatusLine.java"));
+		out.add(SIM_ROOT.resolve("api/sim/FuelFeed.java"));
+		out.add(SIM_ROOT.resolve("api/sim/Chamber.java"));
 		return out;
 	}
 

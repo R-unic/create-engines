@@ -1,7 +1,9 @@
-package com.createengines.api;
+package com.createengines.engine;
 
+import com.createengines.api.EngineStatus;
+import com.createengines.api.EngineStateChangeEvent;
+import com.createengines.api.EngineMilestoneEvent;
 import com.createengines.CreateEngines;
-import com.createengines.engine.EngineState;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;

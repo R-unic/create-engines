@@ -54,6 +54,24 @@ public final class Mixture {
 		return 1 + BALANCED_HEAT_BONUS * balance(equivalence);
 	}
 
+	/**
+	 * {@link #efficiency(double)} for a fuel that forgives {@code tolerance} of a poor mixture ({@link FuelSpec#mixtureTolerance}):
+	 * that share of what a charge outside the balanced band loses is given back. Inside the band nothing changes.
+	 */
+	public static double efficiency(double equivalence, double tolerance) {
+		return forgive(efficiency(equivalence), tolerance);
+	}
+
+	/** {@link #flameSpeed(double)} for such a fuel. */
+	public static double flameSpeed(double equivalence, double tolerance) {
+		return forgive(flameSpeed(equivalence), tolerance);
+	}
+
+	private static double forgive(double share, double tolerance) {
+		// What is lost, none for a share of 1 or more, times what of it is given back: no case needs telling apart
+		return share + Math.max(0, 1 - share) * SimMath.clamp(tolerance, 0d, 1d);
+	}
+
 	/** How fast the flame burns, as a multiple of the cylinder's normal burn rate: faster the more balanced the charge. */
 	public static double flameSpeed(double equivalence) {
 		if (equivalence < LEAN_BAND)

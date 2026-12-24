@@ -20,7 +20,7 @@ import com.createengines.content.turbo.TurbochargerBlockEntity;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.CycleStats;
 
-import com.createengines.engine.sim.Breather;
+import com.createengines.api.sim.Breather;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.sim.Governor;

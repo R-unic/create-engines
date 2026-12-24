@@ -12,6 +12,8 @@ import java.util.function.ToDoubleFunction;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.TorqueSource;
+
 /**
  * Fuzzes the whole simulation with random engines, random inputs and absurd inputs, and checks that nothing ever goes
  * non-finite, escapes its physical bounds, asks a supply for something nonsensical or becomes nondeterministic, and that

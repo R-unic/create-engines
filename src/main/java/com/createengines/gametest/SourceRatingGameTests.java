@@ -10,8 +10,8 @@ import com.createengines.api.EngineSourceProvider;
 import com.createengines.api.EngineStatus;
 import com.createengines.api.EngineView;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
-import com.createengines.engine.sim.AbstractTorqueSource;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.AbstractTorqueSource;
+import com.createengines.api.sim.TorqueSource;
 import com.createengines.registry.CEBlocks;
 
 import net.minecraft.core.BlockPos;

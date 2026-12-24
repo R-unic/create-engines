@@ -687,6 +687,7 @@ public final class CELang {
 		raw("tooltip.fuel.column", "A refining column makes it from less feed than a basin does");
 		raw("tooltip.fuel.clean", "Burns clean: no soot on a spark plug, however rich");
 		raw("tooltip.fuel.thin","Thin: the injectors need %1$s times the usual shot");
+		raw("tooltip.fuel.forgiving", "Forgiving: a lean or rich mixture costs it little");
 		raw("tooltip.fuel.dirty", "Dirty exhaust: more soot and sulfur than diesel");
 		raw("tooltip.fuel.cleaner", "Cleaner than diesel: less soot, no sulfur");
 		raw("tooltip.fuel.spill.volatile", "Volatile: a spill catches at once and burns off fast");

@@ -19,12 +19,12 @@ import com.createengines.engine.sim.CamProfiles;
 import com.createengines.engine.sim.Camshaft;
 import com.createengines.engine.sim.CoolantSupply;
 
-import com.createengines.engine.sim.Breather;
+import com.createengines.api.sim.Breather;
 import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.CylinderSpec;
 import com.createengines.engine.sim.Dynamometer;
 import com.createengines.engine.sim.EngineSimulation;
-import com.createengines.engine.sim.TorqueSource;
+import com.createengines.api.sim.TorqueSource;
 import com.createengines.engine.sim.FuelSupply;
 import com.createengines.engine.sim.IgnitionSource;
 import com.createengines.engine.sim.IgnitionCoil;

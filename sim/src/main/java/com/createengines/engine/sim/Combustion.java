@@ -305,7 +305,7 @@ final class Combustion {
 			: fuelPending * burningFuel.airPerMb() / air;
 		burnRate = fuelPending
 			/ InjectorAssist.burn(PlasmaIgnition.burn(IgnitionCoil.burn(inputs.burnDuration(), coiledBurn), plasmaBurn), assisted)
-			* Mixture.flameSpeed(burnEquivalence);
+			* Mixture.flameSpeed(burnEquivalence, burningFuel.mixtureTolerance());
 		// A spark engine's charge that the boost has already squeezed past its autoignition point burns early and loses
 		// power for it. A compression engine lights itself on purpose, so it loses nothing, and neither does an unboosted
 		// engine: a charge runs hotter with speed alone, and that is the engine's business, not the boost's.
@@ -349,7 +349,7 @@ final class Combustion {
 			return;
 		fuelPending -= burned;
 		charge.fresh = Math.max(0, (charge.fresh * charge.moles - burned * burningFuel.airPerMb()) / charge.moles);
-		double heat = burned * burningFuel.energyPerMb() * Mixture.efficiency(burnEquivalence)
+		double heat = burned * burningFuel.energyPerMb() * Mixture.efficiency(burnEquivalence, burningFuel.mixtureTolerance())
 			* Thermal.burnFactor(inputs.coldness(), burningFuel.coldSensitivity()) * (1 - preignitionLoss)
 			* (inputs.wear() == Wear.NONE ? 1 : inputs.wear().seal())
 			* (1 - Thermal.MAX_HOT_BURN_LOSS * inputs.hotness())

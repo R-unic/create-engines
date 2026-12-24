@@ -28,10 +28,21 @@ package com.createengines.engine.sim;
  *                          burns cool (below 1) spools a turbo more slowly. Not a data map key: built-in fuels only
  * @param corrosion         how much faster this fuel eats a head gasket, 0 for the usual wear. Only wear mode reads it, and only
  *                          a little: methanol is the one built-in fuel with any. Not a data map key
+ * @param mixtureTolerance  how much of what a mixture outside the balanced band costs this fuel forgives, from 0 (every fuel
+ *                          but plant oil) to 1: it gets back that share of the energy and flame speed a lean or rich charge
+ *                          loses (see {@link Mixture}). Unburned fuel, soot and what a plug can light are not changed
  */
 public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
 					   double chargeCooling, double sootFactor, double preignitionTemp, double sulfur, double flammability,
-					   double heatFactor, double exhaustFactor, double corrosion) {
+					   double heatFactor, double exhaustFactor, double corrosion, double mixtureTolerance) {
+
+	/** A fuel that forgives no poor mixture, as every fuel did before {@code mixtureTolerance}. */
+	public FuelSpec(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
+					double chargeCooling, double sootFactor, double preignitionTemp, double sulfur, double flammability,
+					double heatFactor, double exhaustFactor, double corrosion) {
+		this(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur, flammability,
+			heatFactor, exhaustFactor, corrosion, 0);
+	}
 
 	/** A fuel whose exhaust carries the usual heat and that wears nothing faster, as every fuel did before those two figures. */
 	public FuelSpec(double energyPerMb, double autoignitionTemp, double airPerMb, double coldSensitivity,
@@ -44,13 +55,19 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 	/** This fuel with a different share of its heat leaving through the exhaust; every other figure is the same. */
 	public FuelSpec withExhaustFactor(double exhaustFactor) {
 		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
-			flammability, heatFactor, exhaustFactor, corrosion);
+			flammability, heatFactor, exhaustFactor, corrosion, mixtureTolerance);
 	}
 
 	/** This fuel with a different corrosion; every other figure is the same. */
 	public FuelSpec withCorrosion(double corrosion) {
 		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
-			flammability, heatFactor, exhaustFactor, corrosion);
+			flammability, heatFactor, exhaustFactor, corrosion, mixtureTolerance);
+	}
+
+	/** This fuel forgiving a different share of a poor mixture; every other figure is the same. */
+	public FuelSpec withMixtureTolerance(double mixtureTolerance) {
+		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
+			flammability, heatFactor, exhaustFactor, corrosion, mixtureTolerance);
 	}
 
 	/** A fuel that heats the block as every fuel does by default. */
@@ -62,7 +79,7 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 	/** This fuel with a different {@code heatFactor}; every other figure is the same. */
 	public FuelSpec withHeatFactor(double heatFactor) {
 		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
-			flammability, heatFactor, exhaustFactor, corrosion);
+			flammability, heatFactor, exhaustFactor, corrosion, mixtureTolerance);
 	}
 
 	/** A fuel that burns in a spill like every fuel did before flammability existed. */
@@ -74,7 +91,7 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 	/** This fuel with a different flammability in a spill; every other figure is the same. */
 	public FuelSpec withFlammability(double flammability) {
 		return new FuelSpec(energyPerMb, autoignitionTemp, airPerMb, coldSensitivity, chargeCooling, sootFactor, preignitionTemp, sulfur,
-			flammability, heatFactor, exhaustFactor, corrosion);
+			flammability, heatFactor, exhaustFactor, corrosion, mixtureTolerance);
 	}
 
 	/** A fuel whose sulfur is its soot factor: how every fuel behaved before the field existed. */
@@ -147,10 +164,12 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 		double cold = Double.isFinite(coldSensitivity) ? coldSensitivity : 0;
 		double cooling = Double.isFinite(chargeCooling) ? chargeCooling : 0;
 		double heat = Double.isFinite(heatFactor) ? SimMath.clamp(heatFactor, 0, MAX_HEAT_FACTOR) : 1;
-		if (energy == energyPerMb && air == airPerMb && cold == coldSensitivity && cooling == chargeCooling && heat == heatFactor)
+		double tolerance = Double.isFinite(mixtureTolerance) ? SimMath.clamp(mixtureTolerance, 0, 1) : 0;
+		if (energy == energyPerMb && air == airPerMb && cold == coldSensitivity && cooling == chargeCooling && heat == heatFactor
+			&& tolerance == mixtureTolerance)
 			return this;
 		return new FuelSpec(energy, autoignitionTemp, air, cold, cooling, sootFactor, preignitionTemp, sulfur, flammability, heat,
-			exhaustFactor, corrosion);
+			exhaustFactor, corrosion, tolerance);
 	}
 
 	/**
@@ -192,9 +211,11 @@ public record FuelSpec(double energyPerMb, double autoignitionTemp, double airPe
 	/**
 	 * Pressed seed oil: the runs-on-anything fuel. Rustic, sluggish to ignite, modest energy and the dirtiest exhaust, in exchange
 	 * for being tolerant: a cold block costs it less than it costs diesel (2.1: its cold sensitivity went from 1.5 to 0.9, and its
-	 * soot and sulfur from 1 to 1.3).
+	 * soot and sulfur from 1 to 1.3). It also forgives most of a poor mixture (3.0: {@link #PLANT_OIL_TOLERANCE}), so an injector
+	 * left untuned costs it less than it costs the others.
 	 */
-	public static final FuelSpec PLANT_OIL = new FuelSpec(30, 1.7, 1.6, 0.9, 0, 1.3).withFlammability(HARD_TO_LIGHT);
+	public static final FuelSpec PLANT_OIL = new FuelSpec(30, 1.7, 1.6, 0.9, 0, 1.3).withFlammability(HARD_TO_LIGHT)
+		.withMixtureTolerance(0.75);
 	/** Ignites readily and carries more energy per mB. */
 	public static final FuelSpec DIESEL = new FuelSpec(36, 1.55, 1.7, 1).withFlammability(HARD_TO_LIGHT);
 	/**

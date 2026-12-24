@@ -40,8 +40,21 @@ public final class ConfigRegroup {
 
 	/** Called with every config a spec is about to correct; only the watched spec's is touched. */
 	public static void beforeCorrect(Object correcting, CommentedConfig config) {
-		if (correcting == spec && regroup(config, defaults))
+		if (correcting != spec)
+			return;
+		// Before the regrouping, which would fill in the marker and hide that the file is an older one
+		if (upgradeDefaults(config))
+			LOGGER.info("3.0 takes the intake air's temperature from the biome: altitude.biomeIntakeAir is now on."
+				+ " Set it to false to keep engines as they ran in 2.x");
+		if (regroup(config, defaults))
 			LOGGER.info("Moved the server settings to their new sections; every value is kept");
+	}
+
+	/** Writes the defaults {@link ConfigCarryOver#changedDefaults} names into an older file, and marks it as done. */
+	private static boolean upgradeDefaults(CommentedConfig config) {
+		Map<String, Object> changed = ConfigCarryOver.changedDefaults(key -> config.get(path(key)));
+		changed.forEach((key, value) -> config.set(path(key), value));
+		return !changed.isEmpty();
 	}
 
 	/** Rewrites {@code config} if a setting in it is still under an old key, and says whether it did. */

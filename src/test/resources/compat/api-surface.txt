@@ -1,4 +1,4 @@
-# version 1.5.0
+# version 2.0.0
 # The frozen public API, as ApiSurfaceTest reads it from the source. Never edit a line: removing or changing one
 # is a major change. A new line is a minor change (bump ApiVersion.MINOR) and is added with API_REGEN=1.
 AbstractTorqueSource :: protected AbstractTorqueSource()
@@ -63,9 +63,6 @@ EngineApi :: public static int crankDirection(Level level, BlockPos pos)
 EngineBuild :: public record EngineBuild(BlockPos primary, Axis axis, List<BlockPos> segments, Set<BlockPos> members)
 EngineBuilding :: public final class EngineBuilding
 EngineBuilding :: public static boolean timeCamLobe(Level level, BlockPos lobe, Direction bore, Direction.Axis crankAxis)
-EngineEvents :: public final class EngineEvents
-EngineEvents :: public static void milestone(Level level, BlockPos primary, String milestone)
-EngineEvents :: public static void stateChanged(Level level, BlockPos primary, EngineState from, EngineState to)
 EngineExtensions :: public final class EngineExtensions
 EngineExtensions :: public static void rebuild(Level level, BlockPos pos)
 EngineExtensions :: public static void register(EngineSourceProvider provider)

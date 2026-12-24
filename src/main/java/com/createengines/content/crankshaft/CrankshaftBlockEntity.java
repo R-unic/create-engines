@@ -21,7 +21,7 @@ import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.FiringPattern;
 import com.createengines.engine.sim.RoughCause;
-import com.createengines.engine.sim.StatusLine;
+import com.createengines.api.sim.StatusLine;
 import com.createengines.engine.GhostRotation;
 import com.createengines.engine.sim.Thermal;
 import com.createengines.engine.sim.Torsion;

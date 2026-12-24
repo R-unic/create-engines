@@ -1,11 +1,6 @@
 package com.createengines.api;
 
-import java.util.Set;
-
-import com.createengines.engine.EngineProviders;
-import com.createengines.content.crankshaft.CrankshaftBlockEntity;
-import com.createengines.engine.topology.EngineLayout;
-import com.createengines.engine.topology.EngineScanner;
+import com.createengines.engine.ApiBridge;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -23,12 +18,12 @@ public final class EngineExtensions {
 
 	/** Adds a provider. Registering the same one twice has no effect. */
 	public static void register(EngineSourceProvider provider) {
-		EngineProviders.add(provider);
+		ApiBridge.register(provider);
 	}
 
 	/** Removes a provider; it applies to no engine built from now on. */
 	public static void unregister(EngineSourceProvider provider) {
-		EngineProviders.remove(provider);
+		ApiBridge.unregister(provider);
 	}
 
 	/**
@@ -38,14 +33,6 @@ public final class EngineExtensions {
 	 * when no engine is there.
 	 */
 	public static void rebuild(Level level, BlockPos pos) {
-		if (level.isClientSide())
-			return;
-		Set<BlockPos> seeds = EngineScanner.crankSeeds(level, pos);
-		if (seeds.isEmpty())
-			return;
-		EngineLayout layout = EngineScanner.scan(level, seeds.iterator()
-			.next());
-		if (layout != null && level.getBlockEntity(layout.primary()) instanceof CrankshaftBlockEntity crank)
-			crank.rebuildEngine();
+		ApiBridge.rebuild(level, pos);
 	}
 }

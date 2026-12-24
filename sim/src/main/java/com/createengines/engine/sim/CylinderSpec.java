@@ -211,6 +211,12 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 	 * it, and so does an exhaust heat exchanger. It does not heat the engine more.
 	 */
 	public static final double ROTOR_EXHAUST_ENERGY = 1.15;
+	/**
+	 * Every rotor runs its exhaust out fuller of energy than a piston does (3.0): a turbo and an exhaust heat exchanger get this
+	 * much of what the same gas would give them from a piston, on top of {@link #ROTOR_EXHAUST_ENERGY}. It does not heat the
+	 * engine more.
+	 */
+	public static final double ROTARY_EXHAUST_ENERGY = 1.2;
 	/** The most piston rings one piston takes. */
 	public static final int MAX_RINGS = 3;
 	/** Each piston ring seals the charge a little better: this share more heat from the same burn. */

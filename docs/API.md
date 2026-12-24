@@ -1,4 +1,4 @@
-# Public API (frozen at 2.0, API version 1.5.0)
+# Public API (API version 2.0.0, with mod 3.0)
 
 The API has its own version, `com.createengines.api.ApiVersion`, which follows semantic versioning and is not the mod's number.
 
@@ -6,13 +6,27 @@ The API has its own version, `com.createengines.api.ApiVersion`, which follows s
 - **Minor:** something is added. Code written for an older minor still compiles and runs.
 - **Patch:** no change to the surface.
 
+## Coming from API 1.x (mod 2.x)
+
+Mod 3.0 is a major version, and API 2.0 is the one breaking change to the addon surface. An addon built on 1.x changes its
+imports and rebuilds; nothing else about what it calls changed.
+
+| Was | Now |
+|---|---|
+| `com.createengines.engine.sim.TorqueSource`, `AbstractTorqueSource`, `Breather`, `StatusLine`, `FuelFeed`, `Chamber` | the same names in `com.createengines.api.sim` |
+| `com.createengines.api.EngineEvents` (how the mod posted its own events) | gone from the API; listen to the events as before |
+
+Everything the API promises is now under `com.createengines.api`, with no exception. `ApiVersion.isAtLeast(1, n)` is false
+on 2.0, since the major version differs. The dependency range on the mod is `[3.0,4)`.
+
 ## What is in it
 
 - `com.createengines.api`: `EngineApi` (read an engine), `EngineView`, `EngineStatus`, the events (`EngineStateChangeEvent`,
   `EngineMilestoneEvent`, posted on `NeoForge.EVENT_BUS`), and the extension point (`EngineExtensions`, `EngineSourceProvider`,
   `EngineBuild`).
-- The engine types a provider returns: `com.createengines.engine.sim.TorqueSource`, `AbstractTorqueSource` (a base class that
-  answers everything but the work a source does), `Breather` (a source that breathes through a port network) and `StatusLine`.
+- `com.createengines.api.sim`, the types a provider returns: `TorqueSource`, `AbstractTorqueSource` (a base class that
+  answers everything but the work a source does), `Breather` (a source that breathes through a port network), `StatusLine`,
+  `FuelFeed` and `Chamber`. Plain Java with no game classes, so every loader build of the mod has the same ones.
 - **Added in 1.1:** `PartBlocks` (make and register a cylinder or head block of your own, and read which part effect a block names) and
   `EngineBuilding` (time a cam lobe from code). They exist so that an addon names nothing of this mod outside `com.createengines.api`:
   anything an addon needs that is not here is a gap in the API to be filled with a new public surface, never an import of an internal class.
@@ -23,7 +37,7 @@ The API has its own version, `com.createengines.api.ApiVersion`, which follows s
   - *Fuel supply:* `EngineSourceProvider.fuelAt(source)` names a block, and `TorqueSource.setFuelFeed(FuelFeed)` gives the source
     the engine's fuel gallery (a head) or the block's fluid tank, with the fuel's id and energy and a `draw` that says how much it was
     really given. `FuelFeed` is in the frozen surface.
-  - *Combustion model:* `engine.sim.Chamber`: a source supplies only its geometry over a cycle of its own length (360 degrees
+  - *Combustion model:* `api.sim.Chamber`: a source supplies only its geometry over a cycle of its own length (360 degrees
     for a two-stroke, two pistons in one chamber) and gets the mod's gas, ignition and burn, fuels, boost, cold starts and
     pre-ignition. `Chamber` and its `Geometry` are in the frozen surface; `CylinderModel`, `Combustion` and `FuelSpec` are not.
 - **Added in 1.4:** `TorqueSource.ratingCopy()` and `ratingState()`: a source offers a copy of itself to the dynamometer, and so

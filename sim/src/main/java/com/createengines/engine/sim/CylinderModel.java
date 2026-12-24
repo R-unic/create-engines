@@ -2,6 +2,8 @@ package com.createengines.engine.sim;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.api.sim.Breather;
+
 /**
  * One piston-cylinder: a pocket of gas whose volume is set by crank angle, moved by cam-driven valves and heated by
  * cam-triggered fuel injection.
@@ -432,7 +434,8 @@ public final class CylinderModel implements Breather {
 	public double exhaustHeatLastTick() {
 		// The fuel being burned, not the supply's: asking a supply what it has is not free of side effects for every supply
 		FuelSpec fuel = combustion.burningFuel();
-		return ports.exhaustHeatLastTick() * exhaustEnergy * (fuel == null ? 1 : fuel.exhaustFactor());
+		return ports.exhaustHeatLastTick() * exhaustEnergy * (drive instanceof CycleDrive.RotaryDrive ? CylinderSpec.ROTARY_EXHAUST_ENERGY : 1)
+			* (fuel == null ? 1 : fuel.exhaustFactor());
 	}
 
 	// --- TorqueSource: what the crank asks of a cylinder ---

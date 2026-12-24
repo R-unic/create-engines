@@ -4375,6 +4375,20 @@ reviewed change with the author's decision on each line. **Candidates, collected
 own section once the author picks it, and it is picked early enough that 2.x can lay any groundwork it needs (for example an API
 piece or a data format) without breaking anything. Until then 3.0 is only the cleanup above.
 
+**Decided and built (the author, 2026-12-24).**
+
+- **1.x migrations: kept.** A 1.x world still opens straight in 3.0.
+- **Baselines moved** for three things only: intake air from the biome on by default (an older server config is switched on
+  once), plant oil forgiving three quarters of a poor mixture (`mixture_tolerance`, new), and a rotor's exhaust counting a
+  fifth more for turbos and heat exchangers. The other fuel retunes on the list (plant oil in the cold, a cleaner
+  biodiesel) were already in since 2.1.
+- **API 2.0:** the addon-facing sim types are in `com.createengines.api.sim`, and the API's classes call `engine.ApiBridge`.
+- **Looked at, nothing to change:** there are no aliases or hidden items kept for 2.0 saves; Create's newest release for
+  1.21.1 is still 6.0.10 (6.0.11 builds crash Create Aeronautics, so the floor stays); the throttle body and the basin
+  recipes were already decided; variable valve timing is still on hold and the dual-mass numbers have no play data yet.
+- **Still open:** above about 1500 engine RPM the per-cycle net torque and fuel rate move with the step (the 2.0-era
+  finding). Create's limit is far below it.
+
 ## Not on this roadmap
 
 The Declined list in [ROADMAP.md](ROADMAP.md) stands. Nothing new is added to it. Two things to *not* assume from this draft:

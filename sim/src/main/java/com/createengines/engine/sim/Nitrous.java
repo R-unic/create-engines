@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.createengines.api.sim.Breather;
+
 /**
  * Nitrous oxide boiled into the intake of the cylinders downstream of a Nitrous Vaporiser. The gas carries oxygen, so the
  * charge holds more to burn: it reads as extra intake pressure, which an injector that can feed it turns into more power

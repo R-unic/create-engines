@@ -7,6 +7,8 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import com.createengines.api.sim.StatusLine;
+
 /** The goggle line a source adds is plain, bounded data, because it is synced to every client that looks at the engine. */
 class StatusLineTest {
 
