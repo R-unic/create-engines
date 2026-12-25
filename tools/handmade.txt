@@ -14,3 +14,5 @@ textures/block/intake_flange.png
 textures/block/intake_pipe.png
 textures/block/hi_flow_intake_flange.png
 textures/block/hi_flow_intake_pipe.png
+textures/block/cylinder_head_cover.png
+textures/block/cylinder_head_panel.png

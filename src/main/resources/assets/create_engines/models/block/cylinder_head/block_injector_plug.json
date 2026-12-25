@@ -3,6 +3,9 @@
   "textures": {
     "side": "create:block/copper_casing",
     "top": "create_engines:block/copper_panel",
+    "panel": "create_engines:block/cylinder_head_panel",
+    "deck": "create_engines:block/cast_iron",
+    "cover": "create_engines:block/cylinder_head_cover",
     "injector": "create_engines:block/brass",
     "ceramic": "create_engines:block/ceramic",
     "terminal": "create_engines:block/cast_iron",
@@ -43,13 +46,77 @@
     },
     {
       "from": [
+        2,
+        2,
+        -0.1
+      ],
+      "to": [
+        14,
+        12,
+        16.1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -0.1,
+        2,
+        2
+      ],
+      "to": [
+        16.1,
+        12,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#panel",
+          "uv": [
+            0,
+            4,
+            16,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "from": [
         1,
         14,
         1
       ],
       "to": [
         15,
-        16,
+        15,
         15
       ],
       "faces": {
@@ -66,10 +133,74 @@
           "texture": "#top"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#deck"
         },
         "down": {
           "texture": "#top"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        15,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        7
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cover"
+        },
+        "south": {
+          "texture": "#cover"
+        },
+        "east": {
+          "texture": "#cover"
+        },
+        "west": {
+          "texture": "#cover"
+        },
+        "up": {
+          "texture": "#cover"
+        },
+        "down": {
+          "texture": "#cover"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        15,
+        9
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cover"
+        },
+        "south": {
+          "texture": "#cover"
+        },
+        "east": {
+          "texture": "#cover"
+        },
+        "west": {
+          "texture": "#cover"
+        },
+        "up": {
+          "texture": "#cover"
+        },
+        "down": {
+          "texture": "#cover"
         }
       }
     },
