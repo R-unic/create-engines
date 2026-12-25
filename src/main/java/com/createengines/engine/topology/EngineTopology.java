@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.engine.EngineProviders;
 import com.createengines.content.EngineGlow;
+import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.LoadedBlocks;
@@ -54,7 +55,9 @@ public final class EngineTopology {
 	private int ticks;
 
 	public static void markDirty(@Nullable LevelAccessor level, BlockPos pos) {
-		if (level == null || level.isClientSide())
+		// A design level (a pack, the benchtop designer) is never ticked, so it has no engines to keep track of, and a table
+		// entry for it would hold it, blocks and all, until the world unloads
+		if (level == null || level.isClientSide() || level instanceof DesignLevel)
 			return;
 		TOPOLOGIES.get(level).dirty.add(pos.immutable());
 	}

@@ -6,6 +6,8 @@ import java.util.List;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.WearService;
+import com.createengines.content.airflow.ManifoldBlock;
+import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.blueprint.RecordedBlueprint;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
@@ -163,6 +165,62 @@ public class DesignerEditorGameTests {
 			.isEmpty(), "The designer is empty again");
 		helper.assertTrue(count(player, cylinder) == 1 && everything(player) == 2,
 			"The cylinder and the piston came back, and nothing else: " + everything(player));
+		helper.succeed();
+	}
+
+	/** Whether the pipe standing in {@code cell} is open on its {@code side}. */
+	private static boolean open(BenchtopDesignerBlockEntity designer, BlockPos cell, Direction side) {
+		return standing(designer, cell).getValue(ManifoldBlock.CONNECTIONS.get(side));
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 200)
+	public static void aPipeAlreadyStandingJoinsWhatIsSetAgainstIt(GameTestHelper helper) {
+		BenchtopDesignerBlockEntity designer = designer(helper);
+		Player player = player(helper, GameType.CREATIVE);
+		Held held = new Held();
+		BlockPos intake = CELL, exhaust = CELL.south(3);
+
+		held.stack = CEBlocks.INTAKE_MANIFOLD.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, intake, Direction.UP, held);
+		held.stack = CEBlocks.AIR_INTAKE.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, intake, Direction.UP, held);
+		helper.assertTrue(standing(designer, intake.above()).is(CEBlocks.AIR_INTAKE.get()), "The intake stands on the pipe");
+		helper.assertTrue(open(designer, intake, Direction.UP), "and the pipe opens to it: " + standing(designer, intake));
+
+		held.stack = CEBlocks.EXHAUST_MANIFOLD.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, exhaust, Direction.UP, held);
+		held.stack = CEBlocks.EXHAUST_OUTLET.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, exhaust, Direction.UP, held);
+		helper.assertTrue(open(designer, exhaust, Direction.UP), "So does the exhaust's: " + standing(designer, exhaust));
+
+		held.stack = CEBlocks.CYLINDER_HEAD.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, intake.west(), Direction.UP, held);
+		helper.assertTrue(open(designer, intake, Direction.WEST), "A head set beside a pipe: " + standing(designer, intake));
+
+		held.stack = CEBlocks.INTAKE_MANIFOLD.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, intake.north(), Direction.UP, held);
+		helper.assertTrue(open(designer, intake, Direction.NORTH) && open(designer, intake.north(), Direction.SOUTH),
+			"Two pipes join both ways: " + standing(designer, intake));
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 200)
+	public static void aPipeJoinsAnIntakeTurnedOntoIt(GameTestHelper helper) {
+		BenchtopDesignerBlockEntity designer = designer(helper);
+		Player player = player(helper, GameType.CREATIVE);
+		Held held = new Held();
+		BlockPos beside = CELL.east();
+
+		held.stack = CEBlocks.INTAKE_MANIFOLD.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, CELL, Direction.UP, held);
+		held.stack = CEBlocks.AIR_INTAKE.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, beside, Direction.UP, held);
+		helper.assertTrue(!open(designer, CELL, Direction.EAST), "Its mouth up, the intake has no back to the pipe");
+		for (int turn = 0; turn < 4 && standing(designer, beside).getValue(PortOpeningBlock.FACING) != Direction.EAST; turn++)
+			edit(helper, player, designer, DesignerEditor.Op.TURN, beside, Direction.SOUTH, held);
+		helper.assertTrue(standing(designer, beside).getValue(PortOpeningBlock.FACING) == Direction.EAST,
+			"Turned to face away: " + standing(designer, beside));
+		helper.assertTrue(open(designer, CELL, Direction.EAST), "and the pipe opens to it: " + standing(designer, CELL));
 		helper.succeed();
 	}
 

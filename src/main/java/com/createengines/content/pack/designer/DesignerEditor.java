@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 import org.slf4j.Logger;
 
 import com.createengines.compat.bits.BitsChains;
+import com.createengines.content.airflow.AirflowPort;
 import com.createengines.content.tool.TimingToolItem;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.AllItems;
@@ -143,7 +144,9 @@ public final class DesignerEditor {
 		DesignerPlacing placing = DesignerPlacing.of(design, player, held, aim, turns);
 		if (placing == null || !placing.fits() || !(held.getItem() instanceof BlockItem item))
 			return false;
+		BlockState replaced = design.getBlockState(placing.target());
 		design.setBlock(placing.target(), placing.state(), 3);
+		joinPipes(design, placing.target(), replaced);
 		DesignerHands.placed(player, design, placing.target(), item, held);
 		sound(player, design, placing.target(), placing.state(), true);
 		if (!player.isCreative()) {
@@ -236,13 +239,27 @@ public final class DesignerEditor {
 		if (state.getBlock() instanceof IWrenchable wrenchable) {
 			wrenchable.onWrenched(state, new UseOnContext(design, player, InteractionHand.MAIN_HAND, player.getMainHandItem(), hit) {
 			});
+			joinPipes(design, hit.getBlockPos(), state);
 			return true;
 		}
 		BlockState turned = state.rotate(Rotation.CLOCKWISE_90);
 		if (turned == state || !turned.canSurvive(design, hit.getBlockPos()))
 			return false;
 		design.setBlock(hit.getBlockPos(), turned, 3);
+		joinPipes(design, hit.getBlockPos(), state);
 		return true;
+	}
+
+	/**
+	 * A design level calls no {@code onPlace}, and that is where a pipe or port set down or turned opens the pipes already beside
+	 * it, so it is called here. Only for airflow ports: another mod's block may reach for the world in its own.
+	 *
+	 * @param before what stood at {@code at} until now
+	 */
+	private static void joinPipes(SchematicLevel design, BlockPos at, BlockState before) {
+		BlockState now = design.getBlockState(at);
+		if (now != before && now.getBlock() instanceof AirflowPort)
+			now.onPlace(design, at, before, false);
 	}
 
 	/**
