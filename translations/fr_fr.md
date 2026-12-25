@@ -1,12 +1,12 @@
-# French (`fr_fr`): 96% translated
+# French (`fr_fr`): 93% translated
 
 | | Lines |
 |---|---|
-| In the English | 1683 |
+| In the English | 1737 |
 | Translated and shipped | 1631 |
 | of which written by people | 0 |
 | of which made by the machine | 1631 |
-| Still English | 52 |
+| Still English | 106 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
