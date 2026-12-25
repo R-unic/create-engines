@@ -1,77 +1,63 @@
 package com.createengines.client.designer;
 
-import java.util.ArrayDeque;
 import java.util.ArrayList;
-import java.util.Deque;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
-
-import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.pack.designer.DesignerEditor;
+import com.createengines.content.pack.designer.DesignerGrid;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.phys.Vec3;
 
 /**
- * Blocks laid in one stroke of the mouse: every cell it crosses in the plane the first went down in is filled with the same block,
- * turned the same way. The server is asked for a few a tick, which is as fast as it answers.
+ * A straight row being drawn with the mouse: the click that began it, repeated along one axis as far as it has been dragged.
+ * Nothing is asked of the server until the button is let go, so the row can be drawn longer, shorter or another way first.
  */
 final class DesignerRow {
 
-	private static final int PER_TICK = 2;
-
+	/** The click the row repeats. */
+	final DesignerEditor.Aim aim;
+	/** The cell the first of the row goes in, or the block it is used on. */
 	final BlockPos from;
-	final Direction face;
-	private final DesignerEditor.Aim aim;
-	private final Set<BlockPos> crossed = new HashSet<>();
-	private final Deque<BlockPos> waiting = new ArrayDeque<>();
-	private BlockPos last;
+	/** Where on the screen the button went down. */
+	final double x, y;
+	/** Cells from the first to the last, all along one axis. */
+	private BlockPos offset = BlockPos.ZERO;
 
-	/** @param from the cell the first block goes in, by {@code aim} */
-	DesignerRow(BlockPos from, DesignerEditor.Aim aim) {
-		this.from = from;
-		this.face = aim.face();
+	DesignerRow(DesignerEditor.Aim aim, BlockPos from, double x, double y) {
 		this.aim = aim;
-		last = from;
-		reach(from, true);
+		this.from = from;
+		this.x = x;
+		this.y = y;
 	}
 
-	/** Carries the row on to a cell, filling the ones between. */
-	void to(@Nullable BlockPos cell, java.util.function.Predicate<BlockPos> free) {
-		if (cell == null)
-			return;
-		int steps = Math.max(Math.abs(cell.getX() - last.getX()), Math.max(Math.abs(cell.getY() - last.getY()), Math.abs(cell.getZ() - last.getZ())));
-		for (int step = 1; step <= steps; step++) {
-			double share = (double) step / steps;
-			BlockPos next = new BlockPos((int) Math.round(last.getX() + (cell.getX() - last.getX()) * share),
-				(int) Math.round(last.getY() + (cell.getY() - last.getY()) * share),
-				(int) Math.round(last.getZ() + (cell.getZ() - last.getZ()) * share));
-			reach(next, free.test(next));
-		}
-		last = cell;
+	/** Draws the row on to where the mouse is now, held inside the designer. */
+	void to(DesignerCamera camera, double mouseX, double mouseY) {
+		int[] steps = camera.along(mouseX - x, mouseY - y);
+		offset = new BlockPos(kept(steps[0], from.getX(), DesignerGrid.WIDTH), kept(steps[1], from.getY(), DesignerGrid.HEIGHT),
+			kept(steps[2], from.getZ(), DesignerGrid.DEPTH));
 	}
 
-	private void reach(BlockPos cell, boolean free) {
-		if (crossed.add(cell) && free)
-			waiting.add(cell);
+	private static int kept(int steps, int from, int size) {
+		return Math.max(-from, Math.min(size - 1 - from, steps));
 	}
 
-	List<BlockPos> waiting() {
-		return new ArrayList<>(waiting);
+	/** How many cells long it is. */
+	int length() {
+		return Math.abs(offset.getX()) + Math.abs(offset.getY()) + Math.abs(offset.getZ()) + 1;
 	}
 
-	boolean done() {
-		return waiting.isEmpty();
+	/** The cell the last of the row is asked for by: as far from the click's own cell as the row is long. */
+	BlockPos to() {
+		return aim.cell()
+			.offset(offset);
 	}
 
-	/** The next asks to send: each a block put straight into its cell. */
-	List<DesignerEditor.Aim> next() {
-		List<DesignerEditor.Aim> asks = new ArrayList<>();
-		while (asks.size() < PER_TICK && !waiting.isEmpty())
-			asks.add(new DesignerEditor.Aim(waiting.poll(), face, Vec3.ZERO.add(0.5, 0.5, 0.5), aim.yaw(), aim.pitch()));
-		return asks;
+	/** Every cell of the row, the first first. */
+	List<BlockPos> cells() {
+		int steps = length() - 1;
+		List<BlockPos> cells = new ArrayList<>();
+		for (int i = 0; i <= steps; i++)
+			cells.add(from.offset(Integer.signum(offset.getX()) * i, Integer.signum(offset.getY()) * i, Integer.signum(offset.getZ()) * i));
+		return cells;
 	}
 }

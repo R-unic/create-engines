@@ -552,6 +552,10 @@ public final class EngineSimulation {
 		this.coolant = coolant;
 	}
 
+	CoolantSupply coolant() {
+		return coolant;
+	}
+
 	/** Lets the block warm and cool as the engine runs. */
 	public void setThermalLive(boolean live) {
 		this.thermalLive = live;

@@ -35,6 +35,35 @@ final class CEDesignerLang {
 		raw("designer.link.short", "That loop takes %1$s x %2$s");
 		status();
 		screen();
+		dynoAndRun();
+	}
+
+	private static void dynoAndRun() {
+		raw("designer.screen.mode.build", "Build");
+		raw("designer.screen.mode.build.tip", "Work on the design");
+		raw("designer.screen.mode.dyno", "Dyno");
+		raw("designer.screen.mode.dyno.tip", "Its torque and power curves, and every size side by side");
+		raw("designer.screen.mode.run", "Run");
+		raw("designer.screen.mode.run.tip", "Try it: a throttle, a load, and how it sounds. Nothing is used up");
+		raw("designer.screen.pin", "Pin");
+		raw("designer.screen.tip.pin", "Keep this curve on the graph to compare the next with; click again to let it go");
+		raw("designer.screen.flat_out", "Flat out");
+		raw("designer.screen.tip.flat_out", "Worked flat out its block settles at %1$s and it keeps %2$s%% of its power");
+		raw("designer.screen.tip.flat_out.cool", "Radiators in the design give it more back");
+		raw("designer.dyno.torque", "Torque");
+		raw("designer.dyno.power", "Power");
+		raw("designer.dyno.held", "Flat out");
+		raw("designer.dyno.rpm", "%1$s RPM");
+		raw("designer.dyno.now", "Now: %1$s/RPM, %2$s SU");
+		raw("designer.dyno.pinned", "Pinned: %1$s/RPM, %2$s SU");
+		raw("designer.dyno.running", "Running the engine...");
+		raw("designer.dyno.nothing", "Build an engine and pour fuel into a head to see its curves");
+		raw("designer.run.throttle", "Throttle");
+		raw("designer.run.load", "Load");
+		raw("designer.run.needs", "Needs one engine with fuel in a head");
+		raw("designer.run.starting", "Starting...");
+		raw("designer.run.turning", "%1$s RPM, %2$s");
+		raw("designer.run.stalled", "Stalled: open the throttle or ease the load");
 	}
 
 	/** Why what stands on the designer would not pack, short enough for the panel. */
@@ -58,6 +87,7 @@ final class CEDesignerLang {
 		raw("designer.screen.corner", "Next corner");
 		raw("designer.screen.places", "Place %1$s");
 		raw("designer.screen.turns", " (R turns it)");
+		raw("designer.screen.row", "Let go to lay %1$s: %2$s (right click gives up)");
 		raw("designer.screen.blocked", "%1$s does not fit there");
 		raw("designer.screen.link.start", "Click to start it here");
 		raw("designer.screen.link.on", "Click to run it on to here");
@@ -95,10 +125,10 @@ final class CEDesignerLang {
 		raw("designer.screen.measuring", "Measuring the engine...");
 		raw("designer.screen.no_fuel", "Pour fuel into a head to see its figures");
 		raw("designer.screen.no_power", "Makes no power: check its timing and feed");
-		raw("designer.screen.help", String.join("\n", "Left click: place or use what you hold", "Shift and drag: lay a row of it",
+		raw("designer.screen.help", String.join("\n", "Left click: place or use what you hold", "Drag with it: a straight row, or a column",
 			"Right click: take a block, with shift a part", "Middle click: more of that block", "R: turn what you hold, or the block pointed at",
-			"Ctrl and wheel: set a block's dial (Tab: its next)", "Drag: look around. Right drag: move", "Wheel: zoom. Shift and wheel: layer",
-			"F: show all. Ctrl+Z, Ctrl+Y: undo, redo"));
+			"Ctrl and wheel: set a block's dial (Tab: its next)", "Look around: drag with an empty hand, the wheel button or Alt",
+			"Right drag: move. Wheel: zoom. Shift and wheel: layer", "F: show all. Ctrl+Z, Ctrl+Y: undo, redo"));
 		tips();
 	}
 

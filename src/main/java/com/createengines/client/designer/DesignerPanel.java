@@ -5,8 +5,11 @@ import java.util.List;
 import java.util.Locale;
 import java.util.stream.Collectors;
 
+import com.createengines.config.Temperatures;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.designer.DesignerReport;
+import com.createengines.content.pack.designer.DesignerRun;
+import com.createengines.engine.sim.Thermal;
 import com.createengines.content.plate.MakerPlateBlockEntity;
 import com.createengines.engine.topology.CylinderFault;
 import com.createengines.registry.CELang;
@@ -94,25 +97,28 @@ final class DesignerPanel {
 		List<Row> rows = new ArrayList<>();
 		if (report.empty())
 			return rows;
-		if (report.cylinders() > 0)
-			rows.add(new Row(label("cylinders"), Component.literal(Integer.toString(report.cylinders()))));
-		if (box != null) {
-			int[] cells = size.footprint(box[0], box[1], box[2]);
-			rows.add(new Row(label("casing"), Component.literal(cells[0] + "x" + cells[1] + "x" + cells[2])));
-		}
-		if (!report.packs())
-			return rows;
-		rows.add(new Row(label("shaft"), report.shaft() == null ? label("none") : side(report.shaft())));
-		if (report.figures() != null) {
+		// The figures come first: a pane too short for every row leaves out the ones the eye can count for itself
+		if (report.packs() && report.figures() != null) {
 			rows.add(new Row(label("torque"), label("per_rpm", MakerPlateBlockEntity.compact(report.figures()
 				.peakTorque()))));
 			rows.add(new Row(label("power"), Component.literal(MakerPlateBlockEntity.compact(report.figures()
 				.peakPower()) + " SU")));
+			DesignerRun run = report.run(size.ordinal());
+			if (run.figures() != null)
+				rows.add(new Row(label("flat_out"), Component.literal(Math.round(run.held() * 100) + "%")));
 			rows.add(new Row(label("fuel"), label("per_minute", fuel(report))));
 		}
+		if (box != null) {
+			int[] cells = size.footprint(box[0], box[1], box[2]);
+			rows.add(new Row(label("casing"), Component.literal(cells[0] + "x" + cells[1] + "x" + cells[2])));
+		}
+		if (report.packs())
+			rows.add(new Row(label("shaft"), report.shaft() == null ? label("none") : side(report.shaft())));
 		if (!report.gaps()
 			.isEmpty())
 			rows.add(new Row(label("firing"), label("firing." + evenness(report))));
+		if (report.cylinders() > 0)
+			rows.add(new Row(label("cylinders"), Component.literal(Integer.toString(report.cylinders()))));
 		return rows;
 	}
 
@@ -190,6 +196,12 @@ final class DesignerPanel {
 				.peakPower()), report.figures()
 					.powerRpm()));
 			said.add(label("tip.fuel", fuel(report)));
+		}
+		DesignerRun run = report.run(size.ordinal());
+		if (run.figures() != null) {
+			said.add(label("tip.flat_out", Temperatures.format(Thermal.degrees(run.temperature())), Math.round(run.held() * 100)));
+			if (run.held() < 0.97f)
+				said.add(label("tip.flat_out.cool"));
 		}
 		if (!report.gaps()
 			.isEmpty())

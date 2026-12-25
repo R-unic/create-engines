@@ -55,22 +55,26 @@ public final class PackView {
 	 * server ({@link GearRatios}). Empty for a design with no crankshaft.
 	 */
 	public Map<BlockPos, Float> ratios() {
-		if (ratios == null) {
-			List<BlockPos> cranks = new ArrayList<>();
-			for (BlockEntity entity : level().getBlockEntities())
-				if (entity instanceof CrankshaftBlockEntity)
-					cranks.add(entity.getBlockPos());
-			BlockPos primary = null;
-			for (BlockPos pos : cranks)
-				if (level().getBlockEntity(pos) instanceof CrankshaftBlockEntity crank && pos.equals(crank.primaryPos()))
-					primary = pos;
-			if (primary != null) {
-				cranks.remove(primary);
-				cranks.add(0, primary);
-			}
-			ratios = cranks.isEmpty() ? Map.of() : GearRatios.from(level(), cranks, PackRules.DRIVE_LIMIT);
-		}
+		if (ratios == null)
+			ratios = ratios(level());
 		return ratios;
+	}
+
+	/** The same for any level a design is seen in. */
+	public static Map<BlockPos, Float> ratios(SchematicLevel level) {
+		List<BlockPos> cranks = new ArrayList<>();
+		for (BlockEntity entity : level.getBlockEntities())
+			if (entity instanceof CrankshaftBlockEntity)
+				cranks.add(entity.getBlockPos());
+		BlockPos primary = null;
+		for (BlockPos pos : cranks)
+			if (level.getBlockEntity(pos) instanceof CrankshaftBlockEntity crank && pos.equals(crank.primaryPos()))
+				primary = pos;
+		if (primary != null) {
+			cranks.remove(primary);
+			cranks.add(0, primary);
+		}
+		return cranks.isEmpty() ? Map.of() : GearRatios.from(level, cranks, PackRules.DRIVE_LIMIT);
 	}
 
 	/** The outline of the casing's cell at {@code cell}, counted from the casing's corner, at {@code size}; empty where nothing is. */

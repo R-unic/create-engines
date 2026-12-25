@@ -193,6 +193,16 @@ public final class Thermal {
 		surface = share > 0 && share <= 1 ? share : 1;
 	}
 
+	/** The share of its surface the block has; see {@link #setSurface}. */
+	double surface() {
+		return surface;
+	}
+
+	/** The radiators joined to the engine. */
+	Radiator.Supply radiators() {
+		return radiators;
+	}
+
 	/** The radiators joined to the engine, {@link Radiator#NONE} for none. */
 	public void setRadiators(Radiator.Supply radiators) {
 		this.radiators = radiators;

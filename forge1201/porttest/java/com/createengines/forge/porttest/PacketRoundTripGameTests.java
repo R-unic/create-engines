@@ -46,7 +46,9 @@ public class PacketRoundTripGameTests {
 		out.add(new Sample(new BlueprintImport.Payload("{\"parts\":[]} é中"), true));
 		out.add(new Sample(new BlueprintImport.Payload("x".repeat(BlueprintImport.MAX_TEXT)), true));
 		out.add(new Sample(DesignerAction.button(3, DesignerAction.SIZE, 2), true));
-		out.add(new Sample(new DesignerAction(1, DesignerAction.PRINT, 0, new BlockPos(15, 9, -3), 5, 0.25f, 1, 0.5f, -179.5f, 90), true));
+		out.add(new Sample(
+			new DesignerAction(1, DesignerAction.PRINT, 0, new BlockPos(15, 9, -3), 5, 0.25f, 1, 0.5f, -179.5f, 90, new BlockPos(2, 0, 7)),
+			true));
 		return out;
 	}
 

@@ -15,10 +15,9 @@ import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.head.CylinderHeadBlockEntity;
+import net.minecraft.server.level.ServerPlayer;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.EngineController;
-import com.createengines.engine.EngineFuelRate;
-import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.engine.topology.EngineLayout;
 import com.mojang.logging.LogUtils;
@@ -49,8 +48,6 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 
 	/** Ticks the figures stay wanted after a screen last asked. */
 	private static final int WATCHED_FOR = 20;
-	/** Most ticks spent measuring one build. */
-	private static final int MEASURE_LIMIT = 1200;
 	/** Parts set down on the bench are small: heard as loud and as high as this beside the full-size blocks. */
 	private static final float LOUDNESS = 0.6f;
 	private static final float PITCH = 1.2f;
@@ -69,10 +66,13 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** The report has been worked out from the build that stands now. */
 	private boolean reported;
 
-	/** A design running only to be measured, while a screen is open; thrown away once it has been. */
-	private @Nullable PackedEngine preview;
-	private int ran;
+	/** The design being run only to be measured, while a screen is open; thrown away once it has been. */
+	private @Nullable DesignerMeasuring measuring;
+	/** Every size has been run for the build that stands. */
+	private boolean rated;
 	private int watched;
+	/** The build being tried out by a player, or null. */
+	private @Nullable DesignerTrial trial;
 
 	private final DesignerHistory history = new DesignerHistory();
 
@@ -153,7 +153,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		if (watched <= 0 && !reported)
 			report();
 		watched = WATCHED_FOR;
-		if (preview == null && report.packs() && report.fuelled() && !report.measured() && ran == 0)
+		if (measuring == null && !rated && report.packs() && report.fuelled())
 			startMeasuring();
 	}
 
@@ -161,7 +161,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	private void assess() {
 		reported = true;
 		stopMeasuring();
-		ran = 0;
+		stopTrial();
+		rated = false;
 		DesignerBuild standing = build();
 		List<BlockPos> blocks = standing.blocks();
 		if (blocks.isEmpty()) {
@@ -198,7 +199,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			shaft = casing == null ? null : casing.face();
 		}
 		report = new DesignerReport(false, verdict.reason(), offenders, cylinders, faults, faulty, faultsAt, cells, shaft,
-			fuelled(standing, blocks), false, null, 0, List.of());
+			fuelled(standing, blocks), false, null, 0, List.of(), List.of());
 	}
 
 	/** The casing the build would pack into, or null when it is more than a design may be. */
@@ -227,22 +228,51 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	}
 
 	private void stopMeasuring() {
-		if (preview != null)
-			preview.close();
-		preview = null;
+		if (measuring != null)
+			measuring.close();
+		measuring = null;
+	}
+
+	/** Whether the build is being tried out. */
+	public boolean trying() {
+		return trial != null;
+	}
+
+	private void stopTrial() {
+		if (trial != null)
+			trial.close();
+		trial = null;
+	}
+
+	/**
+	 * Tries the build out for {@code player} with these controls, starting it if it is not running; with {@code on} false, stops
+	 * it.
+	 */
+	void tryOut(ServerPlayer player, int container, boolean on, float throttle, float load) {
+		if (!on || !report().packs() || !report.fuelled()) {
+			stopTrial();
+			return;
+		}
+		if (trial == null) {
+			DesignerBuild standing = build();
+			trial = DesignerTrial.start(level, worldPosition, PackedDesign.capture(standing.level(), standing.blocks()), packSize());
+		}
+		if (trial != null)
+			trial.control(player, container, throttle, load);
 	}
 
 	@Override
 	public void invalidate() {
 		super.invalidate();
 		stopMeasuring();
+		stopTrial();
 		if (build != null)
 			build.forget();
 	}
 
 	private void startMeasuring() {
 		DesignerBuild standing = build();
-		preview = PackedEngine.start(level, worldPosition, PackedDesign.capture(standing.level(), standing.blocks()), packSize());
+		measuring = new DesignerMeasuring(level, worldPosition, PackedDesign.capture(standing.level(), standing.blocks()), packSize());
 	}
 
 	@Override
@@ -250,25 +280,24 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		super.tick();
 		if (level == null || level.isClientSide)
 			return;
+		if (trial != null && !trial.tick())
+			stopTrial();
 		if (watched > 0)
 			watched--;
-		if (watched <= 0 || preview == null)
+		if (watched <= 0 || measuring == null || !measuring.tick())
 			return;
-		preview.tick();
-		ran++;
-		EngineController engine = preview.crank()
-			.controller();
-		// The curve a dynamometer would show: none of it until the engine has been run through every speed
-		EngineController.Curve curve = engine == null ? null : engine.curve();
-		boolean taken = curve != null && curve.complete();
-		if (!taken && ran < MEASURE_LIMIT)
-			return;
-		PlateFigures figures = taken ? PlateFigures.of(curve.rpm(), curve.torque()) : null;
-		EngineSummary said = preview.summary();
-		report = (figures == null ? report.withFigures(null, 0)
-			: report.withFigures(figures.at((float) EngineController.speedScale()), EngineFuelRate.at(engine, figures.powerRpm())))
-			.withFirings(said == null ? new float[0] : said.firingIntervals());
-		stopMeasuring();
+		report = report.withRuns(measuring.runs());
+		// The figures of the size the designer is set to, which is run first
+		DesignerRun run = report.run(packSize().ordinal());
+		if (!report.measured()) {
+			PlateFigures figures = run.figures();
+			report = report.withFigures(figures == null ? null : figures.at((float) EngineController.speedScale()), run.fuel())
+				.withFirings(measuring.firings());
+		}
+		if (measuring.done()) {
+			stopMeasuring();
+			rated = true;
+		}
 		sendData();
 	}
 

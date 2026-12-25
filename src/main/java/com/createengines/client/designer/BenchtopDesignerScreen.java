@@ -2,13 +2,16 @@ package com.createengines.client.designer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.glfw.GLFW;
 
 import com.createengines.content.blueprint.BlueprintItem;
+import com.createengines.content.tool.TimingToolItem;
 import com.createengines.content.pack.BenchtopDesigner;
+import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.assembly.EnginePlanItem;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
@@ -63,6 +66,11 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	/** Ticks the Clear button waits for its second click. */
 	private static final int SURE_FOR = 60;
 
+	/** What the view shows: the build to work on, its dynamometer's graph, or a test run of it. */
+	private enum Mode {
+		BUILD, DYNO, RUN
+	}
+
 	/** Where each player left the camera, so that opening the designer again carries on from there. */
 	private record Left(BlockPos designer, DesignerCamera camera, int layer) {
 	}
@@ -75,12 +83,14 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private final List<DesignerButton> buttons = new ArrayList<>();
 	private int drawn = -1;
 	private int sure;
+	private Mode mode = Mode.BUILD;
+	private DesignerDyno dyno;
+	private DesignerRunControls run;
 
 	/** The button held down over the view, or -1; and how far the mouse has moved since. */
 	private int pressed = -1;
 	private double moved;
 	private @Nullable DesignerRow row;
-	private @Nullable DesignerRow laying;
 
 	/** How far the held block has been turned from the way it would stand by itself, and for which item. */
 	private int turns;
@@ -119,6 +129,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		boolean fresh = view == null && before == null;
 		view = new DesignerViewport(leftPos + VIEW_X, topPos + VIEW_Y, VIEW_WIDTH, VIEW_HEIGHT, camera, layer);
 		layers = new DesignerLayers(leftPos + VIEW_X + VIEW_WIDTH + 2, topPos + VIEW_Y, 8, VIEW_HEIGHT, view);
+		dyno = new DesignerDyno(at, view.x, view.y, view.width, view.height);
+		run = new DesignerRunControls(menu.containerId, view.x, view.y + view.height, view.width);
 		drawn = -1;
 		refresh();
 		if (fresh)
@@ -127,6 +139,16 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 		buttons.clear();
 		int x = leftPos + PANEL_X, y = topPos + VIEW_Y - 1;
+		for (Mode each : Mode.values()) {
+			String key = "mode." + each.name()
+				.toLowerCase(Locale.ROOT);
+			tab(leftPos + 113 + each.ordinal() * 31, topPos + 4, 30, label(key), () -> label(key + ".tip"), () -> show(each))
+				.lit(() -> mode == each);
+		}
+		DesignerButton pin = tab(leftPos + VIEW_X + VIEW_WIDTH - 34, topPos + VIEW_Y + 1, 33, label("pin"), () -> label("tip.pin"),
+			() -> dyno.pin(designer().report(), designer().packSize()));
+		pin.lit(() -> dyno.pinned())
+			.shown(() -> mode == Mode.DYNO);
 		for (PackSize size : PackSize.values())
 			text(x + size.ordinal() * 31, y, 29, Component.literal(BenchtopDesigner.sizeName(size)), () -> sizeHint(size),
 				() -> send(DesignerAction.SIZE, size.ordinal())).lit(() -> designer().packSize() == size);
@@ -144,6 +166,29 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			.when(() -> held().getItem() instanceof BlueprintItem && designer().report()
 				.cylinders() > 0);
 		tools();
+	}
+
+	/** A small button of the title row or the view's corner. */
+	private DesignerButton tab(int x, int y, int width, Component text, Supplier<Component> hint, Runnable press) {
+		DesignerButton button = addRenderableWidget(new DesignerButton(x, y, width, 12, text, null, hint, press));
+		buttons.add(button);
+		return button;
+	}
+
+	/** Turns the view to another of its uses; the test run stops when it is left. */
+	private void show(Mode chosen) {
+		if (mode == Mode.RUN && chosen != Mode.RUN)
+			run.stop();
+		mode = chosen;
+		row = null;
+		pressed = -1;
+	}
+
+	@Override
+	public void removed() {
+		if (mode == Mode.RUN)
+			run.stop();
+		super.removed();
 	}
 
 	private void tools() {
@@ -288,29 +333,66 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		DesignerSkin.sunk(graphics, view.x, view.y, view.width, view.height);
 		layers.render(graphics);
 		panel.render(graphics, font, report, designer().packSize(), view.box());
+		if (mode == Mode.DYNO) {
+			dyno.render(graphics, font, report, designer().packSize());
+			DesignerNotes.render(graphics, font, view.x, view.y, view.width);
+			return;
+		}
+		if (mode == Mode.RUN) {
+			view.turn(run.shaft());
+			view.render(graphics, font, new DesignerViewport.Marks(null, List.of(), List.of(), List.of(), false, List.of()));
+			run.render(graphics, font, report);
+			DesignerNotes.render(graphics, font, view.x, view.y, view.width);
+			return;
+		}
+		view.turn(0);
 
-		DesignerEditor.Aim aim = pressed >= 0 && moved > DRAG ? null : aim(mouseX, mouseY);
-		DesignerPlacing placing = row != null ? null : placing(aim);
-		List<BlockPos> marked = new ArrayList<>(report.offenders());
-		marked.addAll(report.faulty());
-		view.render(graphics, font, aim == null ? null : aim.cell(), placing, laying == null ? List.of() : laying.waiting(), marked,
-			designer().linked());
-		caption(graphics, aim, placing);
+		boolean drawing = row != null && row.length() > 1;
+		DesignerEditor.Aim aim = drawing || pressed >= 0 && moved > DRAG && row == null ? null : row != null ? row.aim : aim(mouseX, mouseY);
+		List<DesignerPlacing> ghosts = drawing ? rowGhosts(row) : ghost(placing(aim));
+		List<BlockPos> marked = new ArrayList<>();
+		// A half-built engine is one long list of what is not there yet: nothing is marked until there is an engine to speak of
+		if (report.reason() != PackRules.Reason.NO_ENGINE) {
+			marked.addAll(report.offenders());
+			marked.addAll(report.faulty());
+		}
+		view.render(graphics, font, new DesignerViewport.Marks(aim == null ? null : aim.cell(), ghosts,
+			drawing && ghosts.isEmpty() ? row.cells() : List.of(), marked, panel.holds(mouseX, mouseY), designer().linked()));
+		caption(graphics, aim, ghosts.isEmpty() ? null : ghosts.get(0), drawing ? row.length() : 1);
 		DesignerNotes.render(graphics, font, view.x, view.y, view.width);
 	}
 
+	private static List<DesignerPlacing> ghost(@Nullable DesignerPlacing placing) {
+		return placing == null ? List.of() : List.of(placing);
+	}
+
+	/** The held block in every cell of a row that lays new ones; none for a row that only uses what is held on what stands. */
+	private List<DesignerPlacing> rowGhosts(DesignerRow drawn) {
+		if (!(held().getItem() instanceof BlockItem) || view.standing(drawn.from) != null)
+			return List.of();
+		List<DesignerPlacing> placings = new ArrayList<>();
+		for (BlockPos cell : drawn.cells()) {
+			DesignerPlacing placing = view.standing(cell) != null ? null : placing(inCell(drawn.aim, cell));
+			if (placing != null)
+				placings.add(placing);
+		}
+		return placings;
+	}
+
 	/** The line along the bottom of the view: what is pointed at and what is wrong with it, or what a click would do. */
-	private void caption(GuiGraphics graphics, DesignerEditor.@Nullable Aim aim, @Nullable DesignerPlacing placing) {
+	private void caption(GuiGraphics graphics, DesignerEditor.@Nullable Aim aim, @Nullable DesignerPlacing placing, int row) {
 		Component text;
 		int colour = DesignerSkin.TEXT;
-		if (loadable(held()) && view.holds(mouseX(), mouseY()))
+		if (row > 1)
+			text = label("row", row, held().getHoverName());
+		else if (loadable(held()) && view.holds(mouseX(), mouseY()))
 			text = label("click_loads");
 		else if (links(aim))
 			text = label(linkHint(aim.cell()));
 		else if (placing != null) {
 			text = label(placing.fits() ? "places" : "blocked", held().getHoverName());
 			if (!placing.fits())
-				colour = DesignerSkin.BAD;
+				colour = DesignerSkin.WARN;
 			else if (DesignerTurns.ways(placing.state()) > 1)
 				text = text.copy()
 					.append(label("turns"));
@@ -328,7 +410,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 				if (designer().report()
 					.offenders()
 					.contains(aim.cell()) || !faults.isEmpty())
-					colour = DesignerSkin.BAD;
+					colour = DesignerSkin.WARN;
 				if (!faults.isEmpty())
 					text = text.copy()
 						.append(": ")
@@ -380,6 +462,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+		buttons.forEach(DesignerButton::check);
 		super.render(graphics, mouseX, mouseY, partialTick);
 		renderTooltip(graphics, mouseX, mouseY);
 		if (!held().isEmpty())
@@ -390,6 +473,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 				said = List.of(button.hint());
 		if (panel.holds(mouseX, mouseY))
 			said = panel.tooltip(designer().report(), designer().packSize(), view.box());
+		else if (said.isEmpty() && mode == Mode.DYNO && view.holds(mouseX, mouseY))
+			said = dyno.tooltip(designer().report(), designer().packSize(), mouseX, mouseY);
 		else if (layers.holds(mouseX, mouseY))
 			said = List.of(layers.hint(mouseY));
 		else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < BenchtopDesignerBlockEntity.STASH_SLOTS)
@@ -408,16 +493,29 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		super.containerTick();
 		if (sure > 0)
 			sure--;
-		if (laying == null)
-			return;
-		if (held().isEmpty() || !(held().getItem() instanceof BlockItem))
-			laying = null;
-		else {
-			laying.next()
-				.forEach(aim -> edit(DesignerEditor.Op.USE, aim, turns()));
-			if (laying.done() && row == null)
-				laying = null;
+		if (mode == Mode.RUN && minecraft != null && minecraft.level != null)
+			run.tick(minecraft.level, designer().getBlockPos(), designer().packSize(), designer().report());
+	}
+
+	/** Whether a drag with this in the hand draws a row, rather than turning the view. */
+	private boolean draws(ItemStack stack) {
+		return !stack.isEmpty() && !loadable(stack) && !DesignerEditor.isWrench(stack) && !(stack.getItem() instanceof TimingToolItem);
+	}
+
+	/**
+	 * The row a press of the left button would begin: from where the held block would go, or from the block it would be used
+	 * on. None with nothing to lay, off the sheet, or with Alt held, when the drag turns the view.
+	 */
+	private @Nullable DesignerRow rowFrom(double mouseX, double mouseY) {
+		DesignerEditor.Aim aim = aim(mouseX, mouseY);
+		if (aim == null || !draws(held()) || links(aim) || hasAltDown())
+			return null;
+		DesignerPlacing placing = placing(aim);
+		if (placing != null && placing.fits()) {
+			BlockPos cell = placing.cell();
+			return new DesignerRow(hasShiftDown() ? inCell(aim, cell) : aim, cell, mouseX, mouseY);
 		}
+		return view.standing(aim.cell()) == null ? null : new DesignerRow(aim, aim.cell(), mouseX, mouseY);
 	}
 
 	@Override
@@ -433,17 +531,27 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			setFocused(null);
 			return taken;
 		}
+		// The right button while a row is being drawn gives it up
+		if (row != null) {
+			row = null;
+			pressed = -1;
+			return true;
+		}
+		if (mode == Mode.DYNO)
+			// The pin button lies over the view
+			return super.mouseClicked(mouseX, mouseY, button);
+		if (mode == Mode.RUN && button == 0 && run.press(mouseX, mouseY))
+			return true;
 		pressed = button;
 		moved = 0;
-		DesignerEditor.Aim aim = aim(mouseX, mouseY);
-		DesignerPlacing placing = button == 0 && hasShiftDown() ? placing(aim) : null;
-		if (placing != null && placing.fits())
-			row = laying = new DesignerRow(placing.cell(), aim);
+		row = button == 0 && mode == Mode.BUILD ? rowFrom(mouseX, mouseY) : null;
 		return true;
 	}
 
 	@Override
 	public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
+		if (mode == Mode.RUN && run.drag(mouseX))
+			return true;
 		if (pressed < 0) {
 			if (layers.holds(mouseX, mouseY) && held().isEmpty()) {
 				layers.choose(mouseY);
@@ -453,28 +561,35 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
 		}
 		if (row != null) {
-			row.to(view.along(row.from, row.face, mouseX, mouseY), cell -> view.standing(cell) == null);
+			row.to(view.camera, mouseX, mouseY);
 			return true;
 		}
 		moved += Math.abs(dragX) + Math.abs(dragY);
 		if (moved > DRAG)
-			if (pressed == 0)
-				view.camera.turn(dragX, dragY);
-			else
+			if (pressed == 1)
 				view.camera.pan(dragX, dragY);
+			else
+				view.camera.turn(dragX, dragY);
 		return true;
 	}
 
 	@Override
 	public boolean mouseReleased(double mouseX, double mouseY, int button) {
+		if (run != null)
+			run.release();
 		if (pressed < 0)
 			return super.mouseReleased(mouseX, mouseY, button);
 		if (button != pressed)
 			return true;
 		pressed = -1;
-		if (row != null)
-			row = null;
-		else if (moved <= DRAG)
+		DesignerRow drawn = row;
+		row = null;
+		if (drawn != null && drawn.length() > 1)
+			PacketDistributor.sendToServer(DesignerAction.row(menu.containerId, drawn.aim, drawn.to(), turns()));
+		else if (drawn != null)
+			// A press that never left its cell is a click, however the mouse trembled
+			click(button, drawn.aim);
+		else if (moved <= DRAG && mode == Mode.BUILD)
 			click(button, aim(mouseX, mouseY));
 		return true;
 	}
@@ -507,7 +622,9 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 		// With shift held some systems send the wheel sideways
 		double notches = scrollY != 0 ? scrollY : scrollX;
-		if (hasControlDown())
+		if (mode == Mode.DYNO)
+			return true;
+		if (hasControlDown() && mode == Mode.BUILD)
 			dial((int) Math.signum(notches) * (hasShiftDown() ? BIG_STEP : 1), aim(mouseX, mouseY));
 		else if (hasShiftDown() || layers.holds(mouseX, mouseY))
 			layer((int) Math.signum(notches));
@@ -542,7 +659,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			layer(key == GLFW.GLFW_KEY_PAGE_UP ? 1 : -1);
 			return true;
 		}
-		if (view.holds(mouseX(), mouseY())) {
+		if (mode == Mode.BUILD && view.holds(mouseX(), mouseY())) {
 			DesignerEditor.Aim aim = aim(mouseX(), mouseY());
 			switch (key) {
 				case GLFW.GLFW_KEY_R -> {

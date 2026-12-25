@@ -4037,6 +4037,15 @@ Stages (each one ships and commits alone):
    - Not done: what a pack sounds like was checked by which sounds start, how long they last and their levels in the code, not
      by ear, and no client joined a dedicated 1.20.1 server.
 
+   **More depth (author, 2026-12-25).** From a list of seven ideas the author took the heat forecast, the dyno view and a
+   draft mode, asked for rows drawn by dragging in place of more building tools and for the red highlights to be toned down,
+   and liked the test run.
+   - Rows: a drag with a block or a part repeats the click along a straight line, one step to undo (`DesignerStroke`).
+     Alt or the middle button turns the view. Nothing is marked until there is an engine; the marks are corner ticks.
+   - Heat forecast: each size is run flat out until its block settles (`SustainedRating`, `DesignerMeasuring`).
+   - Dyno tab: curves, a pinned run to compare with, the three sizes (`DesignerDyno`).
+   - Run tab: a live copy on a throttle and a load, with its sound (`DesignerTrial`, `BenchRun`, `DesignerRunControls`).
+
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 

@@ -93,6 +93,17 @@ final class DesignerFloor {
 	 * couple of cells, so they would show through the blocks before them.
 	 */
 	static void cells(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour) {
+		edges(ms, buffer, camera, cells, out, colour, 1);
+	}
+
+	/** As {@link #cells}, with only a short stub of each edge at either end: a mark that leaves the block in view. */
+	static void corners(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour) {
+		edges(ms, buffer, camera, cells, out, colour, 0.2f);
+	}
+
+	/** The twelve edges of each cell, {@code share} of each drawn: all of it, or that much from each of its ends. */
+	private static void edges(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour,
+		float share) {
 		if (cells.isEmpty())
 			return;
 		VertexConsumer quads = buffer.getBuffer(RenderType.debugQuads());
@@ -111,7 +122,12 @@ final class DesignerFloor {
 					from.setComponent(third, from.get(third) + (corner >> 1) * (1 + 2 * grown));
 					Vector3f to = new Vector3f(from);
 					to.setComponent(axis, to.get(axis) + 1 + 2 * grown);
-					strip(quads, pose, view, from, to, half, colour);
+					if (share >= 1)
+						strip(quads, pose, view, from, to, half, colour);
+					else {
+						strip(quads, pose, view, from, new Vector3f(from).lerp(to, share), half, colour);
+						strip(quads, pose, view, new Vector3f(to).lerp(from, share), to, half, colour);
+					}
 				}
 	}
 

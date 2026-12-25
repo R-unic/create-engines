@@ -200,9 +200,13 @@ changes how an existing engine behaves says so in its changelog. More on
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
   out blocks with the parts in your hand, and where it says why a build will not pack, marking the blocks at fault, or,
-  once a head has fuel, its torque, its power, the fuel it burns making it and whether its cylinders fire evenly.
-  The held block is shown in place before it is put down, and R turns it. Shift and drag lays a row, a middle click takes more
-  of the block pointed at, Ctrl and the wheel sets a block's dial (a throw's angle, a cam's lobe), and the wrench and the Timing
+  once a head has fuel, its torque, its power, the fuel it burns making it, whether its cylinders fire evenly, and how
+  much of its power it keeps once worked flat out until its block stops warming. A **Dyno** tab draws its torque and
+  power curves, keeps one pinned to compare the next against, and lists all three sizes side by side. A **Run** tab turns
+  the model on a throttle and a load of your own, with its sound, speed and temperature; nothing is used up.
+  The held block is shown in place before it is put down, and R turns it. Dragging with a block draws a straight row or
+  column of it, shown before you let go and taken back as one step; dragging with a part fits one to each block it crosses.
+  A middle click takes more of the block pointed at, Ctrl and the wheel sets a block's dial (a throw's angle, a cam's lobe), and the wrench and the Timing
   Tool work on the build. A Mechanical Belt goes on with a click on each of its two shafts, and a chain of Create: Bits 'n' Bobs
   with a click on each cogwheel and on the first again; both cost what they do in the world and come off whole. Placing and
   breaking are heard at the designer. Undo and redo go back up to 32 steps, handing parts back and taking them again. The view turns, moves and

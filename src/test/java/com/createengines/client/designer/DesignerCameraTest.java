@@ -34,6 +34,28 @@ class DesignerCameraTest {
 	}
 
 	@Test
+	void aDragDrawsARowAlongTheAxisItRunsWith() {
+		DesignerCamera camera = new DesignerCamera(8, 2, 8);
+		for (int axis = 0; axis < 3; axis++)
+			for (int cells : new int[] {-3, 1, 5}) {
+				double[] from = camera.project(8, 2, 8);
+				double[] to = camera.project(8 + (axis == 0 ? cells : 0), 2 + (axis == 1 ? cells : 0), 8 + (axis == 2 ? cells : 0));
+				int[] wanted = new int[3];
+				wanted[axis] = cells;
+				assertArrayEquals(wanted, camera.along(to[0] - from[0], to[1] - from[1]));
+			}
+		assertArrayEquals(new int[3], camera.along(0, 0));
+	}
+
+	@Test
+	void anAxisSeenEndOnIsNeverDrawnAlong() {
+		DesignerCamera camera = new DesignerCamera(8, 2, 8);
+		camera.turn(-camera.yaw(), -camera.pitch());
+		// Looking straight along z: a drag can only mean across or up
+		assertEquals(0, camera.along(30, -40)[2]);
+	}
+
+	@Test
 	void theWheelGoesToWhatTheMouseIsOn() {
 		DesignerCamera camera = new DesignerCamera(8, 2, 8);
 		double[] under = camera.at(40, -25, 0);

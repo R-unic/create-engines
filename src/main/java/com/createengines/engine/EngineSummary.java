@@ -102,6 +102,17 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			intakeDirt, intakeCelsius);
 	}
 
+	/**
+	 * The same engine as a try-out on the benchtop designer has it: {@code turning} at this speed with this share of its torque
+	 * taken by a load, its block this warm.
+	 */
+	public EngineSummary tried(EngineState turning, float atRpm, float load, float warmth) {
+		return new EngineSummary(turning, atRpm, availableTorque, availableTorque * load, fuelPerMinute, ripple, firing, cylinders,
+			inertia, lubrication, false, firingAngles, lines, thinning, roughness, condition, warmth, coolantRate, pilot, filtered,
+			flex, longestLine, health, cause, muffling, boost, sourceLines, oilPerMinute, wear, failures, sound, intakeDirt,
+			intakeCelsius);
+	}
+
 	/** The same engine brought to a stop by {@code why}: what a client is told of an engine that is held still from outside. */
 	public EngineSummary heldBy(Diagnosis.Cause why) {
 		return new EngineSummary(EngineState.STALLED, 0, 0, 0, 0, 0, 0, cylinders, inertia, lubrication, false, firingAngles, lines,

@@ -167,6 +167,36 @@ public final class DesignerCamera {
 		return point;
 	}
 
+	/**
+	 * The straight row a drag of the mouse draws: the axis that, seen on the screen, runs closest to the way the mouse has
+	 * gone, and how many cells of it the drag covers. An axis seen nearly end on is never chosen.
+	 *
+	 * @return steps along x, y and z, all but one of them 0
+	 */
+	public int[] along(double across, double down) {
+		double[] middle = project(centreX, centreY, centreZ);
+		int best = -1;
+		double nearest = Double.MAX_VALUE, far = 0;
+		for (int axis = 0; axis < 3; axis++) {
+			double[] on = project(centreX + (axis == 0 ? 1 : 0), centreY + (axis == 1 ? 1 : 0), centreZ + (axis == 2 ? 1 : 0));
+			double x = on[0] - middle[0], y = on[1] - middle[1];
+			double length = x * x + y * y;
+			if (length < scale * scale / 16)
+				continue;
+			double cells = (across * x + down * y) / length;
+			double off = Math.hypot(across - cells * x, down - cells * y);
+			if (off < nearest) {
+				nearest = off;
+				best = axis;
+				far = cells;
+			}
+		}
+		int[] steps = new int[3];
+		if (best >= 0)
+			steps[best] = (int) Math.round(far);
+		return steps;
+	}
+
 	/** The way the camera looks into the design, as a player's yaw: 0 south, 90 west. */
 	public float lookYaw() {
 		double[] near = near(0, 0), far = far(0, 0);

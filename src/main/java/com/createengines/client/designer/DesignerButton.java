@@ -22,6 +22,7 @@ final class DesignerButton extends AbstractButton {
 	private final Supplier<Component> hint;
 	private BooleanSupplier usable = () -> true;
 	private BooleanSupplier chosen = () -> false;
+	private BooleanSupplier there = () -> true;
 
 	DesignerButton(int x, int y, int width, int height, Component text, @Nullable AllIcons icon, Supplier<Component> hint, Runnable press) {
 		super(x, y, width, height, text);
@@ -42,12 +43,24 @@ final class DesignerButton extends AbstractButton {
 		return this;
 	}
 
+	/** There at all only while this says yes. */
+	DesignerButton shown(BooleanSupplier when) {
+		this.there = when;
+		visible = when.getAsBoolean();
+		return this;
+	}
+
+	/** Shows or hides it as {@link #shown} says now; a hidden button draws nothing and takes no click. */
+	void check() {
+		visible = there.getAsBoolean();
+	}
+
 	Component hint() {
 		return hint.get();
 	}
 
 	boolean under(double mouseX, double mouseY) {
-		return mouseX >= getX() && mouseX < getX() + width && mouseY >= getY() && mouseY < getY() + height;
+		return visible && mouseX >= getX() && mouseX < getX() + width && mouseY >= getY() && mouseY < getY() + height;
 	}
 
 	@Override

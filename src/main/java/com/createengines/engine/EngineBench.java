@@ -1,0 +1,21 @@
+package com.createengines.engine;
+
+import com.createengines.engine.sim.BenchRun;
+import com.createengines.engine.sim.SustainedRating;
+
+/** The copies of a live engine the benchtop designer runs: to see what heat does to it, and to try it out. */
+public final class EngineBench {
+
+	private EngineBench() {
+	}
+
+	/** The heat forecast of {@code engine} worked flat out at {@code rpm}, engine speed. */
+	public static SustainedRating soak(EngineController engine, double rpm) {
+		return new SustainedRating(engine.sim, rpm);
+	}
+
+	/** {@code engine} free on the bench, held to the speed its network could turn it at. */
+	public static BenchRun run(EngineController engine) {
+		return new BenchRun(engine.sim, EngineController.engineLimit());
+	}
+}

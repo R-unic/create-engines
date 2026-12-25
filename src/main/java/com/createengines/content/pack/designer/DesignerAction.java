@@ -16,6 +16,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -33,7 +34,7 @@ import net.neoforged.neoforge.network.registration.PayloadRegistrar;
  * @param argument  the size for {@link #SIZE}
  */
 public record DesignerAction(int container, int kind, int argument, BlockPos cell, int face, float x, float y, float z, float yaw,
-	float pitch) implements CustomPacketPayload {
+	float pitch, BlockPos to) implements CustomPacketPayload {
 
 	public static final int SIZE = 4;
 	public static final int PACK = 5;
@@ -47,6 +48,10 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	public static final int REDO = 12;
 	/** The dial {@link #face} of the block in {@link #cell} moved by {@link #argument} steps. */
 	public static final int DIAL = 13;
+	/** The use of the held stack aimed at {@link #cell}, repeated along a straight row as far as {@link #to}. */
+	public static final int ROW = 14;
+	/** Try the build out, {@link #x} the throttle and {@link #y} the load, or with {@link #argument} 0 stop. Sent again while it runs. */
+	public static final int TRY = 15;
 
 	/** Most asks of one player answered in a tick: more than any hand makes, and no more work than a tick bears. */
 	static final int PER_TICK = 4;
@@ -64,20 +69,33 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 
 	/** An edit with the held block turned {@code turns} ways on; see {@link DesignerEditor#apply}. */
 	public static DesignerAction edit(int container, DesignerEditor.Op op, DesignerEditor.Aim aim, int turns) {
-		return new DesignerAction(container, op.ordinal(), turns, aim.cell(), aim.face()
-			.get3DDataValue(), (float) aim.within().x, (float) aim.within().y, (float) aim.within().z, aim.yaw(), aim.pitch());
+		return aimed(container, op.ordinal(), turns, aim, BlockPos.ZERO);
+	}
+
+	/** The click {@code aim} with the held block turned {@code turns} ways on, repeated from its cell along to {@code to}. */
+	public static DesignerAction row(int container, DesignerEditor.Aim aim, BlockPos to, int turns) {
+		return aimed(container, ROW, turns, aim, to);
+	}
+
+	public static DesignerAction tryOut(int container, boolean on, float throttle, float load) {
+		return new DesignerAction(container, TRY, on ? 1 : 0, BlockPos.ZERO, 0, throttle, load, 0, 0, 0, BlockPos.ZERO);
+	}
+
+	private static DesignerAction aimed(int container, int kind, int argument, DesignerEditor.Aim aim, BlockPos to) {
+		return new DesignerAction(container, kind, argument, aim.cell(), aim.face()
+			.get3DDataValue(), (float) aim.within().x, (float) aim.within().y, (float) aim.within().z, aim.yaw(), aim.pitch(), to);
 	}
 
 	public static DesignerAction button(int container, int kind, int argument) {
-		return new DesignerAction(container, kind, argument, BlockPos.ZERO, 0, 0, 0, 0, 0, 0);
+		return new DesignerAction(container, kind, argument, BlockPos.ZERO, 0, 0, 0, 0, 0, 0, BlockPos.ZERO);
 	}
 
 	public static DesignerAction pick(int container, BlockPos cell) {
-		return new DesignerAction(container, PICK, 0, cell, 0, 0, 0, 0, 0, 0);
+		return new DesignerAction(container, PICK, 0, cell, 0, 0, 0, 0, 0, 0, BlockPos.ZERO);
 	}
 
 	public static DesignerAction dial(int container, BlockPos cell, int which, int steps) {
-		return new DesignerAction(container, DIAL, steps, cell, which, 0, 0, 0, 0, 0);
+		return new DesignerAction(container, DIAL, steps, cell, which, 0, 0, 0, 0, 0, BlockPos.ZERO);
 	}
 
 	private static void write(RegistryFriendlyByteBuf buffer, DesignerAction action) {
@@ -91,11 +109,12 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 		buffer.writeFloat(action.z);
 		buffer.writeFloat(action.yaw);
 		buffer.writeFloat(action.pitch);
+		buffer.writeBlockPos(action.to);
 	}
 
 	private static DesignerAction read(RegistryFriendlyByteBuf buffer) {
 		return new DesignerAction(buffer.readVarInt(), buffer.readVarInt(), buffer.readVarInt(), buffer.readBlockPos(), buffer.readVarInt(),
-			buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), buffer.readFloat());
+			buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), buffer.readFloat(), buffer.readBlockPos());
 	}
 
 	@Override
@@ -105,6 +124,7 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 
 	public static void register(PayloadRegistrar registrar) {
 		registrar.playToServer(TYPE, CODEC, (payload, context) -> payload.apply(context.player()));
+		DesignerTrialState.register(registrar);
 	}
 
 	/** Does what is asked for {@code player}, if they may ask it. Returns whether anything may have changed. */
@@ -113,6 +133,13 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			|| !(player.level() instanceof ServerLevel world) || !allow(player, world.getGameTime()))
 			return false;
 		BenchtopDesignerBlockEntity designer = menu.designer();
+		// Trying the build out changes nothing, so it is no step to take back
+		if (kind == TRY) {
+			if (!(player instanceof ServerPlayer asking) || !within(x) || !within(y))
+				return false;
+			designer.tryOut(asking, container, argument != 0, x, y);
+			return false;
+		}
 		DesignerEditor.Hand hand = handOf(player, menu);
 		Consumer<ItemStack> back = drop -> give(player, designer, drop);
 		boolean changed = switch (kind) {
@@ -167,12 +194,15 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 				return true;
 			}
 			default -> {
-				if (kind < 0 || kind >= DesignerEditor.Op.values().length || face < 0 || face >= Direction.values().length
+				boolean row = kind == ROW;
+				if (!row && (kind < 0 || kind >= DesignerEditor.Op.values().length) || face < 0 || face >= Direction.values().length
 					|| !within(x) || !within(y) || !within(z) || !Float.isFinite(yaw) || !Float.isFinite(pitch))
 					return false;
 				DesignerEditor.Aim aim = new DesignerEditor.Aim(cell, Direction.from3DDataValue(face), new Vec3(x, y, z), yaw, pitch);
-				boolean changed = DesignerEditor.apply(player, world, designer.getBlockPos(), designer.build(), DesignerEditor.Op.values()[kind],
-					aim, argument, hand, back);
+				boolean changed = row
+					? DesignerStroke.draw(player, world, designer.getBlockPos(), designer.build(), aim, to, argument, hand, back)
+					: DesignerEditor.apply(player, world, designer.getBlockPos(), designer.build(), DesignerEditor.Op.values()[kind], aim,
+						argument, hand, back);
 				if (changed)
 					designer.changed();
 				return changed;

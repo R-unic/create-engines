@@ -51,8 +51,9 @@ carry, exports it as a Create schematic or as text, and hangs on the wall in a F
 The **Benchtop Designer** packs a whole engine into a small block, the **Packed Engine**, at a half, a quarter or an eighth of
 its size: it runs, shows itself in miniature, takes redstone on its faces, makes less power and sheds much less heat, and
 unpacks to full size with a sneak and wrench. A tank piped to the engine is the pack's fuel tank, and other mods' cogwheels, chains, tanks and silos (Create:
-Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D grid, belts and chains included, with undo, a preview of each block and
-the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint. Every pack
+Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D grid, belts and chains included, with undo, a preview of each block,
+rows drawn by dragging and the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint.
+Its dyno tab draws the curves at all three sizes, and its run tab lets you try the engine under load before packing. Every pack
 takes a pack casing of its size, and the designer prints an **Engine Plan** that a line of Deployers can build the same
 pack from, part by part.
 

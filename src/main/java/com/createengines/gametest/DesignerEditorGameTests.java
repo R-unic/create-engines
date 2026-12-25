@@ -79,7 +79,7 @@ public class DesignerEditorGameTests {
 		}
 	}
 
-	private static BenchtopDesignerBlockEntity designer(GameTestHelper helper) {
+	static BenchtopDesignerBlockEntity designer(GameTestHelper helper) {
 		helper.setBlock(DESIGNER, CEPackBlocks.BENCHTOP_DESIGNER.getDefaultState());
 		return (BenchtopDesignerBlockEntity) helper.getBlockEntity(DESIGNER);
 	}
@@ -296,7 +296,7 @@ public class DesignerEditorGameTests {
 	}
 
 	/** The recorded engine loaded onto the designer, with fuel poured into its head. */
-	private static void loadFuelled(GameTestHelper helper, BenchtopDesignerBlockEntity designer, RecordedBlueprint recorded) {
+	static void loadFuelled(GameTestHelper helper, BenchtopDesignerBlockEntity designer, RecordedBlueprint recorded) {
 		Held held = new Held();
 		held.stack = blueprint(recorded);
 		DesignerCommands.load(player(helper, GameType.CREATIVE), designer, held);
@@ -362,9 +362,10 @@ public class DesignerEditorGameTests {
 
 		// A new tick's allowance: the asks above spent this one's
 		helper.runAfterDelay(1, () -> {
-			helper.assertTrue(!new DesignerAction(7, 0, 0, CELL, 1, Float.NaN, 0, 0, 0, 45)
+			helper.assertTrue(!new DesignerAction(7, 0, 0, CELL, 1, Float.NaN, 0, 0, 0, 45, BlockPos.ZERO)
 				.apply(player), "A place that is no number is not obeyed");
-			helper.assertTrue(!new DesignerAction(7, 99, 0, CELL, 1, 0, 0, 0, 0, 45).apply(player), "Nor an ask that does not exist");
+			helper.assertTrue(!new DesignerAction(7, 99, 0, CELL, 1, 0, 0, 0, 0, 45, BlockPos.ZERO).apply(player),
+				"Nor an ask that does not exist");
 			helper.assertTrue(DesignerAction.edit(7, DesignerEditor.Op.USE, floor)
 				.apply(player), "The designer's own player is obeyed");
 			helper.assertTrue(standing(designer, CELL).is(CEBlocks.CYLINDER.get()), "and the cylinder stands");

@@ -7,11 +7,14 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.pack.PackRules;
+import com.createengines.content.pack.PackSize;
 import com.createengines.engine.sim.PlateFigures;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 
 /**
  * What the designer says of what stands on it (benchtop designer, docs/ROADMAP-3.0.md, stage 2): the verdict of the real scanner
@@ -33,16 +36,17 @@ import net.minecraft.nbt.CompoundTag;
  * @param fuel      fuel burnt at full load at the speed of peak power, mB a minute; 0 with no figures
  * @param gaps      the different gaps between one firing and the next, degrees of the crank, shortest first: one of them for an
  *                  engine that fires evenly, none until measured and for a single cylinder
+ * @param runs      the whole curve and what heat leaves of it at each size, in the order of the sizes; none until run
  */
 public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockPos> offenders, int cylinders, int faults,
 	List<BlockPos> faulty, List<Integer> faultsAt, int cells, @Nullable Direction shaft, boolean fuelled, boolean measured,
-	@Nullable PlateFigures figures, float fuel, List<Integer> gaps) {
+	@Nullable PlateFigures figures, float fuel, List<Integer> gaps, List<DesignerRun> runs) {
 
 	/** Most offending blocks the report names. */
 	public static final int MAX_OFFENDERS = 64;
 
 	public static final DesignerReport EMPTY = new DesignerReport(true, PackRules.Reason.NONE, List.of(), 0, 0, List.of(), List.of(), 0,
-		null, false, false, null, 0, List.of());
+		null, false, false, null, 0, List.of(), List.of());
 
 	/** Whether the designer would pack this. */
 	public boolean packs() {
@@ -51,7 +55,18 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 
 	public DesignerReport withFigures(@Nullable PlateFigures taken, float burnt) {
 		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, true, taken,
-			taken == null ? 0 : burnt, gaps);
+			taken == null ? 0 : burnt, gaps, runs);
+	}
+
+	/** The same, with the sizes run so far. */
+	public DesignerReport withRuns(List<DesignerRun> run) {
+		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, measured, figures,
+			fuel, gaps, List.copyOf(run));
+	}
+
+	/** The run at a size, {@link DesignerRun#NONE} until there is one. */
+	public DesignerRun run(int size) {
+		return size < 0 || size >= runs.size() ? DesignerRun.NONE : runs.get(size);
 	}
 
 	/** Most gaps the report names: more than this many different ones only say that the firing is uneven. */
@@ -71,7 +86,7 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 				last = gap;
 			}
 		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, measured, figures,
-			fuel, List.copyOf(different));
+			fuel, List.copyOf(different), runs);
 	}
 
 	/** What is wrong with the cylinder in {@code cell}, as {@code CylinderFault} bits; 0 for a sound one and for anything else. */
@@ -102,6 +117,10 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 			tag.putFloat("fuel", fuel);
 		}
 		tag.putIntArray("gaps", gaps);
+		ListTag sizes = new ListTag();
+		for (DesignerRun run : runs)
+			sizes.add(run.save());
+		tag.put("runs", sizes);
 		return tag;
 	}
 
@@ -139,6 +158,13 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 			tag.getBoolean("measured"), figures, tag.getFloat("fuel"), Arrays.stream(tag.getIntArray("gaps"))
 				.limit(MOST_GAPS)
 				.boxed()
-				.toList());
+				.toList(), loadRuns(tag.getList("runs", Tag.TAG_COMPOUND)));
+	}
+
+	private static List<DesignerRun> loadRuns(ListTag tag) {
+		List<DesignerRun> runs = new ArrayList<>();
+		for (int i = 0; i < tag.size() && i < PackSize.values().length; i++)
+			runs.add(DesignerRun.load(tag.getCompound(i)));
+		return List.copyOf(runs);
 	}
 }

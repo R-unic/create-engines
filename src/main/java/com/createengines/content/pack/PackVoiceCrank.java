@@ -10,6 +10,7 @@ import com.createengines.registry.CEBlockEntities;
 import com.createengines.registry.CEBlocks;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
@@ -60,16 +61,22 @@ public final class PackVoiceCrank extends CrankshaftBlockEntity {
 	/** Called each client tick by a pack: keeps its voice up to date and its note playing while its engine turns. */
 	static @Nullable PackVoiceCrank speak(PackedEngineBlockEntity pack, @Nullable PackVoiceCrank voice) {
 		EngineSummary summary = pack.summary();
-		if (summary == null)
-			return voice;
-		PackSize size = pack.size();
+		return summary == null ? voice : speak(pack.getLevel(), pack.getBlockPos(), summary, pack.size(), pack.turning(), voice);
+	}
+
+	/**
+	 * The same for anything that sounds as a pack does: an engine of {@code size} heard at {@code at}, its shaft at
+	 * {@code turning} rotations a minute. Returns the voice to pass in next tick.
+	 */
+	public static PackVoiceCrank speak(Level level, BlockPos at, EngineSummary summary, PackSize size, float turning,
+		@Nullable PackVoiceCrank voice) {
 		if (voice == null || voice.loudness != size.loudness()) {
 			if (voice != null)
 				voice.silence();
-			voice = new PackVoiceCrank(pack.getBlockPos(), CEBlocks.CRANKSHAFT.getDefaultState(), size.loudness());
-			voice.setLevel(pack.getLevel());
+			voice = new PackVoiceCrank(at, CEBlocks.CRANKSHAFT.getDefaultState(), size.loudness());
+			voice.setLevel(level);
 		}
-		voice.setSpeed(pack.turning() * size.pitch());
+		voice.setSpeed(turning * size.pitch());
 		EngineSummary heard = summary.heardAs(summary.rpm() * size.pitch(), summary.sound()
 			.shrunk(size.divisor()));
 		voice.updateSummary(heard);

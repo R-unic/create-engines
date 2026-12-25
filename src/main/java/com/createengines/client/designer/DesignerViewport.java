@@ -3,12 +3,14 @@ package com.createengines.client.designer;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 import org.lwjgl.opengl.GL11;
 import org.slf4j.Logger;
 
+import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.designer.DesignerEditor;
 import com.createengines.content.pack.designer.DesignerGrid;
 import com.createengines.content.pack.designer.DesignerPlacing;
@@ -17,6 +19,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.logging.LogUtils;
 import com.mojang.math.Axis;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -53,11 +56,15 @@ final class DesignerViewport {
 	final DesignerCamera camera;
 
 	private @Nullable SchematicLevel build;
+	/** How fast each block of the build's drive line turns for the crank's one, worked out when first wanted. */
+	private @Nullable Map<BlockPos, Float> ratios;
+	private float turning;
 	/** The layer worked on, or -1 for all of them. */
 	private int layer = -1;
 	/** Blocks whose own renderer failed: they are left undrawn rather than tried every frame. */
 	private final Set<BlockPos> broken = new HashSet<>();
-	private final DesignerGhost ghost = new DesignerGhost(LIGHT);
+	/** One to each block of a row being drawn, so each keeps what it drew last. */
+	private final List<DesignerGhost> ghosts = new ArrayList<>();
 
 	DesignerViewport(int x, int y, int width, int height, DesignerCamera camera, int layer) {
 		this.x = x;
@@ -75,6 +82,21 @@ final class DesignerViewport {
 	void show(SchematicLevel build) {
 		this.build = build;
 		broken.clear();
+		ratios = null;
+		turning = 0;
+	}
+
+	/** Turns the drive line with a crank at {@code shaft} rotations a minute, for a test run; 0 stands it still. */
+	void turn(float shaft) {
+		if (build == null || shaft == turning)
+			return;
+		turning = shaft;
+		if (ratios == null)
+			ratios = PackView.ratios(build);
+		ratios.forEach((pos, ratio) -> {
+			if (build.getBlockEntity(pos) instanceof KineticBlockEntity part)
+				part.setSpeed(shaft * ratio);
+		});
 	}
 
 	@Nullable SchematicLevel build() {
@@ -257,33 +279,27 @@ final class DesignerViewport {
 			camera.lookYaw(), camera.lookPitch());
 	}
 
-	/** The cell the mouse is over in the plane through {@code from} that faces {@code face}, or null outside the grid. */
-	@Nullable BlockPos along(BlockPos from, Direction face, double mouseX, double mouseY) {
-		int axis = face.getAxis()
-			.ordinal();
-		int level = from.get(face.getAxis());
-		double[] at = camera.onPlane(across(mouseX), down(mouseY), axis, level + 0.5);
-		if (at == null)
-			return null;
-		at[axis] = level;
-		BlockPos cell = new BlockPos((int) Math.floor(at[0]), (int) Math.floor(at[1]), (int) Math.floor(at[2]));
-		return DesignerGrid.holds(cell) ? cell : null;
-	}
-
 	private static double share(double of) {
 		return Math.max(0, Math.min(1, of));
 	}
 
 	/**
-	 * Draws the sheet, the build, what is pointed at and the blocks at fault.
+	 * What the view marks on the build.
 	 *
 	 * @param pointed the cell to outline, if no block is about to go down
-	 * @param placing the held block where it would go
-	 * @param laying  the cells a row being laid still has to fill
+	 * @param placing the held block where it would go, one for each block of a row
+	 * @param row     the cells of a row being drawn that takes no new blocks
+	 * @param faults  the blocks at fault, marked faintly at their corners
+	 * @param strong  outline them in full: the pane that names them is pointed at
 	 * @param linked  the cells a belt or chain has been run through so far
 	 */
-	void render(GuiGraphics graphics, Font font, @Nullable BlockPos pointed, @Nullable DesignerPlacing placing, List<BlockPos> laying,
-		List<BlockPos> offenders, List<BlockPos> linked) {
+	record Marks(@Nullable BlockPos pointed, List<DesignerPlacing> placing, List<BlockPos> row, List<BlockPos> faults, boolean strong,
+		List<BlockPos> linked) {
+	}
+
+	/** Draws the sheet, the build and what is marked on it. */
+	void render(GuiGraphics graphics, Font font, Marks marks) {
+		List<BlockPos> offenders = marks.faults();
 		graphics.enableScissor(x, y, x + width, y + height);
 		PoseStack ms = graphics.pose();
 		ms.pushPose();
@@ -313,24 +329,31 @@ final class DesignerViewport {
 		// Marked before the layer's sheet goes over them, which dims their outlines with them
 		faults(ms, buffer, offenders.stream()
 			.filter(cell -> cell.getY() < floor())
-			.toList());
+			.toList(), marks.strong());
 		if (above && layer > 0)
 			// Over the layers under it, so they are dimmed, and under the one worked on
 			sheet(graphics, font, ms, buffer, layer, 0.55f);
 		for (BlockPos cell : on)
 			block(ms, buffer, cell);
 		buffer.endBatch();
-		if (placing != null && build != null)
-			ghost.render(ms, buffer, build, placing);
+		for (int i = 0; build != null && i < marks.placing()
+			.size(); i++) {
+			if (ghosts.size() <= i)
+				ghosts.add(new DesignerGhost(LIGHT));
+			ghosts.get(i)
+				.render(ms, buffer, build, marks.placing()
+					.get(i));
+		}
 		faults(ms, buffer, offenders.stream()
 			.filter(cell -> cell.getY() >= floor() && cell.getY() <= top())
-			.toList());
-		DesignerFloor.cells(ms, buffer, camera, linked, 0.03, 0xFF73CCFF);
-		if (placing != null)
-			DesignerFloor.cells(ms, buffer, camera, List.of(placing.cell()), 0.01, placing.fits() ? 0xFF99E680 : 0xFFFF594D);
-		else if (pointed != null)
-			DesignerFloor.cells(ms, buffer, camera, List.of(pointed), 0.01, 0xFFF2D999);
-		DesignerFloor.cells(ms, buffer, camera, laying, 0.01, 0x9999E680);
+			.toList(), marks.strong());
+		DesignerFloor.cells(ms, buffer, camera, marks.linked(), 0.03, 0xFF73CCFF);
+		for (DesignerPlacing placing : marks.placing())
+			DesignerFloor.cells(ms, buffer, camera, List.of(placing.cell()), 0.01, placing.fits() ? 0xFF99E680 : 0x99F0A050);
+		if (marks.placing()
+			.isEmpty() && marks.pointed() != null)
+			DesignerFloor.cells(ms, buffer, camera, List.of(marks.pointed()), 0.01, 0xFFF2D999);
+		DesignerFloor.cells(ms, buffer, camera, marks.row(), 0.01, 0x9999E680);
 		buffer.endBatch();
 		// Seen from below, last: it is in front of the build, and drawn any sooner it would hide the outlines
 		if (!above)
@@ -341,9 +364,12 @@ final class DesignerViewport {
 		RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
 	}
 
-	/** The red outlines of the blocks at fault. */
-	private void faults(PoseStack ms, MultiBufferSource buffer, List<BlockPos> cells) {
-		DesignerFloor.cells(ms, buffer, camera, cells, 0.02, 0xFFFF4D38);
+	/** The mark of the blocks at fault: faint ticks at their corners, so the build stays in view, or an outline when asked for. */
+	private void faults(PoseStack ms, MultiBufferSource buffer, List<BlockPos> cells, boolean strong) {
+		if (strong)
+			DesignerFloor.cells(ms, buffer, camera, cells, 0.02, 0xFFF08A50);
+		else
+			DesignerFloor.corners(ms, buffer, camera, cells, 0.02, 0x80F0A050);
 	}
 
 	private void sheet(GuiGraphics graphics,Font font, PoseStack ms, MultiBufferSource.BufferSource buffer, int at, float alpha) {
