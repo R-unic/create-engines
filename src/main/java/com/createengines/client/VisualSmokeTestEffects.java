@@ -242,11 +242,7 @@ final class VisualSmokeTestEffects {
 				head.metering.setValue(CylinderHeadBlockEntity.MAX_METERING);
 			BlockPos flooded = origin.offset(FLOODED_OFFSET);
 			TestEngine.build(level, flooded, true);
-			BlockPos mouth = flooded.offset(TestEngine.AIR_INTAKE)
-				.north();
-			for (Direction side : new Direction[] {Direction.NORTH, Direction.EAST, Direction.WEST, Direction.DOWN})
-				level.setBlock(mouth.relative(side), Blocks.GLASS.defaultBlockState(), 3);
-			level.setBlock(mouth, Blocks.WATER.defaultBlockState(), 3);
+			com.createengines.client.smoke.FloodedIntakeRig.flood(level, flooded);
 			TestEngine.build(level, origin.offset(DRY_OFFSET), true, false);
 			BlockPos turbo = origin.offset(TURBO_OFFSET);
 			TestEngine.build(level, turbo, true);

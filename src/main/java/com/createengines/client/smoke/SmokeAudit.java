@@ -156,7 +156,6 @@ public final class SmokeAudit {
 			}
 			if (minecraft.screen instanceof TitleScreen || minecraft.screen instanceof AccessibilityOnboardingScreen) {
 				worldRequested = true;
-				minecraft.options.pauseOnLostFocus = false;
 				phaseName = "creating the world";
 				VisualSmokeTest.createWorld(minecraft);
 			}
@@ -383,12 +382,7 @@ public final class SmokeAudit {
 					head.metering.setValue(com.createengines.content.head.CylinderHeadBlockEntity.MAX_METERING);
 				BlockPos flooded = origin.offset(FLEET.get(2));
 				TestEngine.build(level, flooded, true);
-				BlockPos mouth = flooded.offset(TestEngine.AIR_INTAKE)
-					.north();
-				for (var side : new net.minecraft.core.Direction[] {net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.EAST,
-					net.minecraft.core.Direction.WEST, net.minecraft.core.Direction.DOWN})
-					level.setBlock(mouth.relative(side), Blocks.GLASS.defaultBlockState(), 3);
-				level.setBlock(mouth, Blocks.WATER.defaultBlockState(), 3);
+				FloodedIntakeRig.flood(level, flooded);
 				TestEngine.build(level, origin.offset(FLEET.get(3)), true, false);
 				BlockPos turbo = origin.offset(FLEET.get(4));
 				TestEngine.build(level, turbo, true);

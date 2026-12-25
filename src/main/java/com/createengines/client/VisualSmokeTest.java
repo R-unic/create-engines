@@ -422,7 +422,6 @@ public final class VisualSmokeTest {
 		if (!worldRequested) {
 			if (minecraft.screen instanceof TitleScreen || minecraft.screen instanceof AccessibilityOnboardingScreen) {
 				worldRequested = true;
-				com.createengines.client.smoke.SmokeOptions.apply(minecraft);
 				createWorld(minecraft);
 			}
 			return;
@@ -437,6 +436,7 @@ public final class VisualSmokeTest {
 	}
 
 	public static void createWorld(Minecraft minecraft) {
+		com.createengines.client.smoke.SmokeOptions.apply(minecraft);
 		LevelSettings settings = new LevelSettings("engine_smoke_" + System.currentTimeMillis(), GameType.CREATIVE,
 			false, Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT);
 		WorldOptions options = new WorldOptions(0, false, false);
