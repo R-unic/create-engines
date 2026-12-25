@@ -252,6 +252,16 @@ public class ServerBudgetGameTests {
 			.isLoaded("simulated") ? 28 : 0;
 	}
 
+	/**
+	 * What Create: Bits 'n' Bobs adds to each packet of a Create cogwheel: it saves the cogwheel's {@code Material} in every
+	 * one, the default too, 44 bytes. Measured 2026-12-25: the same packets as without it, and this mod's are no larger.
+	 * Nothing of this mod can leave it out, so the author allows for it.
+	 */
+	private static long bitsBytes() {
+		return ModList.get()
+			.isLoaded("bits_n_bobs") ? 44 : 0;
+	}
+
 	private static String group(String type) {
 		return switch (type) {
 			case "create_engines:cylinder_head" -> HEADS;
@@ -366,7 +376,8 @@ public class ServerBudgetGameTests {
 					// Two of the crankshaft's packets, and all the others, are kinetic block entities
 					CRANK, new WatchingPlayer.Traffic(13, 7999 + 2 * simulatedBytes()),
 					CYLINDERS, new WatchingPlayer.Traffic(2, 578),
-					OTHER, new WatchingPlayer.Traffic(9, 1378 + 9 * simulatedBytes())), 45);
+					// Two of the others are Create cogwheels
+					OTHER, new WatchingPlayer.Traffic(9, 1378 + 9 * simulatedBytes() + 2 * bitsBytes())), 45);
 		});
 	}
 
