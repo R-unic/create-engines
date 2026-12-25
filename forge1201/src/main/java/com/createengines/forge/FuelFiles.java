@@ -33,7 +33,8 @@ public final class FuelFiles {
 		double preignition = optional(o, "preignition_temperature", 0);
 		return new FuelSpec(required(id, o, "energy_per_mb"), autoignition, required(id, o, "air_per_mb"),
 			optional(o, "cold_sensitivity", 1), optional(o, "charge_cooling", 0), soot,
-			preignition > 0 ? preignition : autoignition, optional(o, "sulfur", soot), optional(o, "flammability", 1));
+			preignition > 0 ? preignition : autoignition, optional(o, "sulfur", soot), optional(o, "flammability", 1),
+			optional(o, "heat_factor", 1)).withMixtureTolerance(optional(o, "mixture_tolerance", 0));
 	}
 
 	private static double required(String id, JsonObject o, String key) throws IOException {
