@@ -3,6 +3,7 @@ package com.createengines.client.designer;
 import java.util.List;
 
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import com.createengines.content.pack.designer.DesignerGrid;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -10,11 +11,9 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
 
 /**
  * What the designer's view draws round the build: the sheet it stands on with its grid, the letters of the compass, and the outlines
@@ -26,6 +25,9 @@ final class DesignerFloor {
 	private static final float THIN = 0.5f;
 	private static final float THICK = 1;
 	private static final int STEP = 4;
+	/** Pixels an outline is wide, and the cells it is drawn towards the viewer so as not to flicker against the faces it runs along. */
+	private static final float EDGE = 1;
+	private static final float PROUD = 0.03f;
 
 	private static final int SHEET = 0xFF26303A;
 	private static final int THIN_INK = 0xFF35434F;
@@ -85,10 +87,56 @@ final class DesignerFloor {
 			DesignerSkin.BRASS, false);
 	}
 
-	/** Outlines of whole cells, a little proud of them by {@code out}. */
-	static void cells(PoseStack ms, MultiBufferSource buffer, List<BlockPos> cells, double out, float r, float g, float b, float a) {
-		VertexConsumer lines = buffer.getBuffer(RenderType.lines());
+	/**
+	 * Outlines of whole cells, a little proud of them by {@code out}, hidden where a block stands in front. Each edge is a flat strip
+	 * turned to the viewer, not one of the game's lines: those are pulled a 256th of the way to the camera, which on a screen is a
+	 * couple of cells, so they would show through the blocks before them.
+	 */
+	static void cells(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour) {
+		if (cells.isEmpty())
+			return;
+		VertexConsumer quads = buffer.getBuffer(RenderType.debugQuads());
+		Matrix4f pose = ms.last()
+			.pose();
+		double[] eye = camera.at(0, 0, 1), middle = camera.at(0, 0, 0);
+		Vector3f view = new Vector3f((float) (eye[0] - middle[0]), (float) (eye[1] - middle[1]), (float) (eye[2] - middle[2]));
+		float half = (float) (EDGE / camera.scale()) / 2, grown = (float) out;
 		for (BlockPos cell : cells)
-			LevelRenderer.renderLineBox(ms, lines, new AABB(cell).inflate(out), r, g, b, a);
+			// Each of the twelve edges once: along each axis, at the four corners of the other two
+			for (int axis = 0; axis < 3; axis++)
+				for (int corner = 0; corner < 4; corner++) {
+					Vector3f from = new Vector3f(cell.getX(), cell.getY(), cell.getZ()).sub(grown, grown, grown);
+					int second = (axis + 1) % 3, third = (axis + 2) % 3;
+					from.setComponent(second, from.get(second) + (corner & 1) * (1 + 2 * grown));
+					from.setComponent(third, from.get(third) + (corner >> 1) * (1 + 2 * grown));
+					Vector3f to = new Vector3f(from);
+					to.setComponent(axis, to.get(axis) + 1 + 2 * grown);
+					strip(quads, pose, view, from, to, half, colour);
+				}
+	}
+
+	/** One edge of an outline, {@code half} to each side and past each end, so the corners close. */
+	private static void strip(VertexConsumer quads, Matrix4f pose, Vector3f view, Vector3f from, Vector3f to, float half, int colour) {
+		Vector3f along = new Vector3f(to).sub(from)
+			.normalize();
+		Vector3f side = new Vector3f(along).cross(view);
+		if (side.lengthSquared() < 1e-6f)
+			return; // seen end on
+		side.normalize(half);
+		Vector3f ahead = new Vector3f(view).mul(PROUD);
+		Vector3f start = new Vector3f(along).mul(-half)
+			.add(from)
+			.add(ahead);
+		Vector3f end = new Vector3f(along).mul(half)
+			.add(to)
+			.add(ahead);
+		vertex(quads, pose, new Vector3f(start).add(side), colour);
+		vertex(quads, pose, new Vector3f(end).add(side), colour);
+		vertex(quads, pose, new Vector3f(end).sub(side), colour);
+		vertex(quads, pose, new Vector3f(start).sub(side), colour);
+	}
+
+	private static void vertex(VertexConsumer quads, Matrix4f pose, Vector3f at, int colour) {
+		quads.addVertex(pose, at.x, at.y, at.z).setColor(colour >> 16 & 0xFF, colour >> 8 & 0xFF, colour & 0xFF, colour >>> 24);
 	}
 }

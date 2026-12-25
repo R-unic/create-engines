@@ -308,34 +308,45 @@ final class DesignerViewport {
 		for (BlockPos cell : below)
 			block(ms, buffer, cell);
 		// Every block goes down before the outlines. The block sheets are fixed buffers, which a batch's end draws after the
-		// shared one the lines use: without this the outlines would be drawn first and cut into the blocks
+		// shared one the outlines use: without this an outline would be drawn first and cut into the blocks
 		buffer.endBatch();
+		// Marked before the layer's sheet goes over them, which dims their outlines with them
+		faults(ms, buffer, offenders.stream()
+			.filter(cell -> cell.getY() < floor())
+			.toList());
 		if (above && layer > 0)
 			// Over the layers under it, so they are dimmed, and under the one worked on
 			sheet(graphics, font, ms, buffer, layer, 0.55f);
 		for (BlockPos cell : on)
 			block(ms, buffer, cell);
 		buffer.endBatch();
-		if (!above)
-			sheet(graphics, font, ms, buffer, floor(), 0.3f);
 		if (placing != null && build != null)
 			ghost.render(ms, buffer, build, placing);
-		DesignerFloor.cells(ms, buffer, offenders, 0.02, 1f, 0.3f, 0.22f, 1f);
-		DesignerFloor.cells(ms, buffer, linked, 0.03, 0.45f, 0.8f, 1f, 1f);
-		if (placing != null) {
-			boolean fits = placing.fits();
-			DesignerFloor.cells(ms, buffer, List.of(placing.cell()), 0.01, fits ? 0.6f : 1f, fits ? 0.9f : 0.35f, fits ? 0.5f : 0.3f, 1f);
-		} else if (pointed != null)
-			DesignerFloor.cells(ms, buffer, List.of(pointed), 0.01, 0.95f, 0.85f, 0.6f, 1f);
-		DesignerFloor.cells(ms, buffer, laying, 0.01, 0.6f, 0.9f, 0.5f, 0.6f);
+		faults(ms, buffer, offenders.stream()
+			.filter(cell -> cell.getY() >= floor() && cell.getY() <= top())
+			.toList());
+		DesignerFloor.cells(ms, buffer, camera, linked, 0.03, 0xFF73CCFF);
+		if (placing != null)
+			DesignerFloor.cells(ms, buffer, camera, List.of(placing.cell()), 0.01, placing.fits() ? 0xFF99E680 : 0xFFFF594D);
+		else if (pointed != null)
+			DesignerFloor.cells(ms, buffer, camera, List.of(pointed), 0.01, 0xFFF2D999);
+		DesignerFloor.cells(ms, buffer, camera, laying, 0.01, 0x9999E680);
 		buffer.endBatch();
+		// Seen from below, last: it is in front of the build, and drawn any sooner it would hide the outlines
+		if (!above)
+			sheet(graphics, font, ms, buffer, floor(), 0.3f);
 		ms.popPose();
 		graphics.disableScissor();
 		// Whatever the screen draws after the build, tooltips and the held stack above all, goes over it
 		RenderSystem.clear(GL11.GL_DEPTH_BUFFER_BIT, Minecraft.ON_OSX);
 	}
 
-	private void sheet(GuiGraphics graphics, Font font, PoseStack ms, MultiBufferSource.BufferSource buffer, int at, float alpha) {
+	/** The red outlines of the blocks at fault. */
+	private void faults(PoseStack ms, MultiBufferSource buffer, List<BlockPos> cells) {
+		DesignerFloor.cells(ms, buffer, camera, cells, 0.02, 0xFFFF4D38);
+	}
+
+	private void sheet(GuiGraphics graphics,Font font, PoseStack ms, MultiBufferSource.BufferSource buffer, int at, float alpha) {
 		DesignerFloor.sheet(ms, buffer, at, camera.scale(), alpha, camera.pitch() >= 0 ? 0.01f : -0.01f);
 		// The letters face the viewer, so they are drawn on the screen, not on the sheet
 		ms.pushPose();
