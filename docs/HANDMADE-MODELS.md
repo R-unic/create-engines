@@ -88,7 +88,7 @@ A face then says `"texture": "#pipe"`.
   line in a text editor.
 * **Keep `particle`**, or [set it](#particle-texture) again.
 * **Compare the other top-level lines** with the original after exporting, such as `parent`, `render_type` and `loader`,
-  and put back any that went missing. Without `render_type`, see-through parts such as the air intake's grille can turn
+  and put back any that went missing. Without `render_type`, see-through parts such as the soot trap's grille can turn
   solid.
 
 ### Particle texture
@@ -160,7 +160,7 @@ These parts have tests of their own. Read the test file for exact figures: each 
 | Part | Must stay true | Test |
 |---|---|---|
 | Intake manifold, throttle, MAF sensor | The arms use the names `pipe` and `flange` for `intake_pipe` and `intake_flange`, and give their faces a `uv` | `IntakeExhaustModelsTest` |
-| Air intake | Uses `intake_bell`, and `grille` under that name; stays cutout; keeps an open mouth | `IntakeExhaustModelsTest`, `PortModelsTest` |
+| Air intake | Uses `intake_bell`, and `filter_cloth` under the name `cloth`, showing on all four sides; keeps its end capped | `IntakeExhaustModelsTest`, `PortModelsTest` |
 | Air intake and exhaust outlet | Stay inside the block, with a back plate at least as wide as a pipe flange. The outlet keeps an open bore and the lip where the rain cap sits | `PortModelsTest` |
 | Intercooler, air filter, muffler, soot trap | Reach both ends of the block, with no overlapping faces | `IntakeExhaustModelsTest` |
 | Pipe parts | No arm face overlaps a core face | `IntakeExhaustModelsTest` |
@@ -182,7 +182,7 @@ and [note the exception](#sending-your-work).
 | Failing test or symptom | Likely cause | Fix |
 |---|---|---|
 | `theIntakePipesWearTheirOwnTextures` | Texture names changed to `0` or `1`, a bare or different texture path, or JSON saved without the space after `:` (this check compares the exact text) | Restore the [`textures` lines](#texture-names) as `"pipe": "create_engines:block/intake_pipe"` and point the faces at `#pipe` and `#flange` |
-| `theIntakeIsCutoutAndUsesTheGrille` | In `air_intake/block.json`, the `render_type` line was lost in export, or the texture named `grille` was renamed or pointed elsewhere. A missing line shows as a `NullPointerException` | Put back `"render_type": "minecraft:cutout",` below `parent`, and `"grille": "create_engines:block/grille"` under `textures`, with the grille faces on `#grille` |
+| `theIntakeShowsItsClothOnAllFourSides` | In `air_intake/block.json`, the texture named `cloth` was renamed or pointed elsewhere, or a side lost its folds | Put back `"cloth": "create_engines:block/filter_cloth"` under `textures`, with the folds on `#cloth` |
 | `HandmadeAssetsTest`, `everyBlockbenchExportIsListed` | An exported model is not in the list | Add it to `tools/handmade.txt` |
 | `everyListedLineNamesAFile` | A typo in the list, or a file that was moved | Correct the path |
 | `everyTextureAHandMadeModelNamesExists` | A texture is missing or misspelt | Add the PNG or fix the name |

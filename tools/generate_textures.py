@@ -76,6 +76,7 @@ BLUE = ramp("162447", "1f3766", "27498a", "315ba8", "3f73c4", "5589d6", "71a4e2"
 CERAMIC = ramp("8f8672", "a89d86", "bfb39a", "d4c2a4", "e0d2ae", "e8dfc2", "f2ecd6", "fbf8ea")
 WRAP = ramp("3d2c17", "553a1f", "5a4424", "70522e", "7a5a34", "886539", "a58150", "bb9c6c", "cfb78c")
 SCREEN = ramp("0d0f10", "14181a", "1a1f22", "222227", "2a3136", "3c4c52")
+CLOTH = ramp("bebeb8", "cfcfc8", "dddcd5", "e9e8e1", "f3f2ec", "fbfaf5", "ffffff")
 
 KINDLED = ramp("4a160b", "7a2a0c", "b0440f", "d9651a", "f08c2a", "f9b245", "ffd877")
 SEETHING = ramp("1d2d5a", "2f55a0", "4a84c9", "68b4e0", "9fdcf0", "d0eae9", "ffffff")
@@ -440,6 +441,49 @@ def pleats():
         return folds[x] + shade + (0.5 if (y + 3 * x) % 11 < 3 else 0.0)
 
     return [[pick(CERAMIC, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def filter_cloth():
+    """The air filter's white pleats, a column for each place the model shows: a fold's face, its side, the valley
+    between folds. Every other row is a shade down, as woven cloth, and the top is in shadow under the end cap."""
+    across = (6.0, 4.4, 2.6)
+
+    def pixel(x, y):
+        shade = -1.4 if y == 0 else -0.4 if y == 1 else 0.0
+        return across[x % 3] + shade - (0.7 if y % 2 else 0.0)
+
+    return [[pick(CLOTH, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def filter_casing():
+    """The top of the air filter's copper casing, 14 pixels square at the top left: the intake flange's copper with its
+    lit rim and a rivet in each corner."""
+
+    def pixel(x, y):
+        if x in (1, 12) and y in (1, 12):
+            return 4.6  # a rivet
+        if x == 0 or y == 0:
+            return 9.6
+        if x >= 13 or y >= 13:
+            return 5.6
+        # the end cap's pressed panel: a groove, shaded along the top and left and lit along the other two sides
+        if 3 <= x <= 10 and 3 <= y <= 10 and (x in (3, 10) or y in (3, 10)):
+            return 6.0 if x == 3 or y == 3 else 9.4
+        return 7.8 + 0.8 * math.sin((x + y) * 2 * math.pi / 9.0 + 2.0)
+
+    return [[pick(COPPER, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def filter_casing_side():
+    """The edge of the air filter's copper casing, 14 pixels wide and 2 tall: a lit top row over a shaded one."""
+
+    def pixel(x, y):
+        level = 9.0 if y == 0 else 6.6
+        if x in (0, 13):
+            return level - 1.4
+        return level + (0.9 if 3 <= x <= 6 else 0.0)
+
+    return [[pick(COPPER, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
 
 
 def finned_core():
@@ -958,7 +1002,9 @@ def main():
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),
-                          ("grille", grille), ("pleats", pleats), ("finned_core", finned_core), ("coil_can", coil_can)):
+                          ("grille", grille), ("pleats", pleats), ("filter_cloth", filter_cloth), ("filter_casing", filter_casing),
+                          ("filter_casing_side", filter_casing_side),
+                          ("finned_core", finned_core), ("coil_can", coil_can)):
         write_png("block/" + name, painter())
     fluid("thin_still", thin_still, 16, 32, 2, THIN_LEVELS)
     fluid("thin_flow", thin_flow, 32, 32, 2, THIN_LEVELS)

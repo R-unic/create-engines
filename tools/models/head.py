@@ -5,15 +5,31 @@ from models.core import BRASS, COIL_CAN, COPPER_CASING, CUT_COPPER, IRON, IRON_B
 
 # --- head, injector, plug, valve -----------------------------------------------------------------------------------
 
+def side_panels():
+    """The iron panels inside the casing's copper frame: one element shows north and south, the other east and west, each
+    a tenth of a pixel proud of the casing so the two never fight for depth. The hand-made art is 16 by 12 on a face 12 by
+    10, as the author picked it."""
+    panels = []
+    for a, b, shown in (((2, 2, -0.1), (14, 12, 16.1), ("north", "south")),
+                        ((-0.1, 2, 2), (16.1, 12, 14), ("east", "west"))):
+        panel = box(a, b, "panel", uv={face: [0, 4, 16, 16] for face in shown})
+        panel["faces"] = {face: panel["faces"][face] for face in shown}
+        panels.append(panel)
+    return panels
+
+
 def head_base():
-    return [
-        box((0, 0, 0), (16, 14, 16), "side", up="top"),
-        box((1, 14, 1), (15, 16, 15), "top"),
+    return [box((0, 0, 0), (16, 14, 16), "side", up="top")] + side_panels() + [
+        # a copper lip round an iron deck, and two rocker covers a pixel proud of it
+        box((1, 14, 1), (15, 15, 15), "top", up="deck"),
+        box((2, 15, 2), (14, 16, 7), "cover"),
+        box((2, 15, 9), (14, 16, 14), "cover"),
     ]
 
 
-HEAD_TEXTURES = {"side": COPPER_CASING, "top": CUT_COPPER, "injector": BRASS, "ceramic": QUARTZ, "terminal": IRON,
-                 "particle": COPPER_CASING}
+HEAD_TEXTURES = {"side": COPPER_CASING, "top": CUT_COPPER, "panel": "create_engines:block/cylinder_head_panel",
+                 "deck": IRON, "cover": "create_engines:block/cylinder_head_cover", "injector": BRASS,
+                 "ceramic": QUARTZ, "terminal": IRON, "particle": COPPER_CASING}
 
 
 def injector_elements():

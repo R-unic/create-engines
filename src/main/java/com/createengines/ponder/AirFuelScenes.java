@@ -102,22 +102,29 @@ public final class AirFuelScenes {
 		scene.world()
 			.setKineticSpeed(util.select()
 				.fromTo(1, 4, 3, 4, 4, 3), 24);
-		scene.world()
-			.setBlock(airIntake.west(), Blocks.STONE.defaultBlockState(), false);
+		// All four sides of the filter
+		for (Direction side : new Direction[] {Direction.UP, Direction.DOWN, Direction.NORTH, Direction.SOUTH}) {
+			scene.world()
+				.setBlock(airIntake.relative(side), Blocks.STONE.defaultBlockState(), false);
+			scene.world()
+				.showSection(util.select()
+					.position(airIntake.relative(side)), side.getOpposite());
+		}
 		scene.overlay()
 			.showOutline(PonderPalette.RED, airIntake, util.select()
-				.position(airIntake.west()), 80);
+				.fromTo(1, 2, 1, 1, 4, 3), 80);
 		scene.overlay()
 			.showText(90)
 			.attachKeyFrame()
 			.colored(PonderPalette.RED)
-			.text("Openings need a clear mouth. Covering the air intake starves every cylinder on it; an engine that cannot exhaust chokes on its own burned gas.")
+			.text("An Air Intake breathes through the four sides of its filter. Cover all four and every cylinder on it starves; an engine that cannot exhaust chokes on its own burned gas.")
 			.pointAt(util.vector()
 				.blockSurface(airIntake, Direction.WEST))
 			.placeNearTarget();
 		scene.idle(100);
-		scene.world()
-			.setBlock(airIntake.west(), Blocks.AIR.defaultBlockState(), false);
+		for (Direction side : new Direction[] {Direction.UP, Direction.DOWN, Direction.NORTH, Direction.SOUTH})
+			scene.world()
+				.setBlock(airIntake.relative(side), Blocks.AIR.defaultBlockState(), false);
 		scene.idle(10);
 
 		scene.overlay()

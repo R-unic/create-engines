@@ -293,6 +293,20 @@ changes how an existing engine behaves says so in its changelog. More on
   rotor chamber's goggle status are worked out in one place, three tanks share one comparator formula, and the JEI refinery
   page draws its arrow with JEI's current call in place of one marked for removal. Nothing a player sees or a world saves
   changes.
+- Changed (looks only), **new art by Marcysto**: the Black Box and the Radiator are redrawn, the intake pipes are repainted
+  (Intake Manifold, Hi-flow Intake Manifold, and the joints of the Throttle, Carburetor and MAF Sensor), and the mod's cast iron
+  and red enamel have new paint wherever they are used. The Intake Manifold's tees now show its riveted junction. The Black
+  Box's outline moves to match its new shape, and no saved data or number changes. Resource
+  packs that retexture these will show differences.
+- Changed (existing builds with a covered intake behave differently), **the Air Intake is an air filter**: a square drum of
+  white pleated cloth between a copper base plate and a closed copper end cap, clamped to a copper stub. It breathes through
+  its four sides. A block on its end no longer shuts it; it is shut only when all four sides are covered, so an intake boxed
+  in round its sides with the end left open, which ran before, now starves. It is flooded when waterlogged, with water over
+  it, or with water on all four sides; water at its end or beside it no longer floods it. Its outline moves to match the
+  new shape. Cleaning polluted air is still the Air Filter's job.
+- Changed (looks only), **the Cylinder Head**: two copper rocker covers on an iron deck in place of its four panes, and riveted
+  iron panels inside the copper casing of its sides, from art by Marcysto. The Precision Cylinder Head and both outlines are
+  unchanged.
 
 ## Changelog for 2.10.0
 

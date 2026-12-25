@@ -11,6 +11,7 @@ import com.createengines.content.airflow.PortOpeningBlock;
 import com.mojang.logging.LogUtils;
 
 import net.createmod.catnip.data.WorldAttached;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -73,7 +74,7 @@ public final class PollutionCompat {
 		return cap > 0 ? cap : IntakeAir.DEFAULT_FULL;
 	}
 
-	/** Steps of carbon and sulfur in the air in front of an intake opening, read every few seconds. A failure turns the integration off. */
+	/** Steps of carbon and sulfur in the air beside an intake's filter, read every few seconds. A failure turns the integration off. */
 	public static long gasAtMouth(Level level, BlockPos opening) {
 		if (!(level instanceof ServerLevel))
 			return 0;
@@ -81,7 +82,7 @@ public final class PollutionCompat {
 		if (test != null)
 			return test.applyAsLong(opening);
 		BlockState state = level.getBlockState(opening);
-		BlockPos mouth = state.getBlock() instanceof PortOpeningBlock ? opening.relative(state.getValue(PortOpeningBlock.FACING)) : opening;
+		BlockPos mouth = breathedAt(level, opening, state);
 		try {
 			return BREATHED.get(level)
 				.held(opening.immutable(), level.getGameTime(), () -> PollutionBridge.airHolds(level, mouth));
@@ -90,6 +91,14 @@ public final class PollutionCompat {
 			LOGGER.warn("Pollution of the Realms did not tell us what the air holds; engines will breathe it as clean this session", e);
 			return 0;
 		}
+	}
+
+	/** The cell an opening's air is read in: beside the first open side of its filter, or at its end with none open. */
+	private static BlockPos breathedAt(Level level, BlockPos opening, BlockState state) {
+		if (!(state.getBlock() instanceof PortOpeningBlock))
+			return opening;
+		List<Direction> open = PortOpeningBlock.openSides(level, opening, state);
+		return opening.relative(open.isEmpty() ? state.getValue(PortOpeningBlock.FACING) : open.get(0));
 	}
 
 	/** Releases the gas through one outlet, if it is open and neither under water nor facing it. A failure turns the integration off. */

@@ -334,18 +334,20 @@ public final class EngineEffects {
 	}
 
 	/**
-	 * Where the air of the cylinder with {@code status} is drawn in: the front of one of its intake mouths that is open to
-	 * the air, or null if none is (every one capped, covered or underwater), in which case there is nothing to roar.
+	 * Where the air of the cylinder with {@code status} is drawn in: just off an open side of one of its air intakes, or
+	 * null if none is open (every one covered or underwater), in which case there is nothing to roar.
 	 */
 	public static @Nullable Vec3 openMouth(Level level, CylinderStatus status) {
 		if (CylinderFault.intakeShut(status.faults()))
 			return null;
 		for (BlockPos pos : status.intakeInlets()) {
 			BlockState state = level.getBlockState(pos);
-			if (state.getBlock() instanceof PortOpeningBlock && !PortOpeningBlock.isFlooded(level, pos, state)
-				&& PortOpeningBlock.isOpen(level, pos, state))
+			if (!(state.getBlock() instanceof PortOpeningBlock) || PortOpeningBlock.isFlooded(level, pos, state))
+				continue;
+			List<Direction> open = PortOpeningBlock.openSides(level, pos, state);
+			if (!open.isEmpty())
 				return Vec3.atCenterOf(pos)
-					.add(Vec3.atLowerCornerOf(state.getValue(PortOpeningBlock.FACING)
+					.add(Vec3.atLowerCornerOf(open.get(0)
 						.getNormal())
 						.scale(MOUTH));
 		}
@@ -495,11 +497,18 @@ public final class EngineEffects {
 		BlockState state = level.getBlockState(pos);
 		if (!(state.getBlock() instanceof PortOpeningBlock))
 			return null;
-		Direction mouth = state.getValue(PortOpeningBlock.FACING);
+		// An intake is breathed through any of its open sides, a different one each time
+		List<Direction> open = PortOpeningBlock.openSides(level, pos, state);
+		Direction mouth = open.isEmpty() ? state.getValue(PortOpeningBlock.FACING)
+			: open.get(level.random.nextInt(open.size()));
+		boolean flooded = PortOpeningBlock.isFlooded(level, pos, state);
+		// The water over an intake is where its bubbles are
+		if (flooded && !level.getFluidState(pos.above())
+			.isEmpty())
+			mouth = Direction.UP;
 		Vec3 normal = Vec3.atLowerCornerOf(mouth.getNormal());
 		return new Opening(Vec3.atCenterOf(pos)
-			.add(normal.scale(MOUTH)), normal, PortOpeningBlock.isFlooded(level, pos, state),
-			PortOpeningBlock.isOpen(level, pos, state), pos.relative(mouth));
+			.add(normal.scale(MOUTH)), normal, flooded, !open.isEmpty(), pos.relative(mouth));
 	}
 
 	/** An opening's mouth: the point just in front of it, the way it faces, and whether anything can pass. */

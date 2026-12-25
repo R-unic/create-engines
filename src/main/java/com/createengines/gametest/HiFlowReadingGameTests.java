@@ -28,8 +28,9 @@ public class HiFlowReadingGameTests {
 		BlockPos exhaust = TestEngine.EXHAUST;
 		helper.setBlock(intake.above(), CEBlocks.AIR_INTAKE.getDefaultState()
 			.setValue(PortOpeningBlock.FACING, Direction.UP));
-		helper.setBlock(intake.above(2), Blocks.STONE);
-		helper.setBlock(intake, CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD.getDefaultState()
+		for (Direction side : Direction.Plane.HORIZONTAL)
+			helper.setBlock(intake.above().relative(side), Blocks.STONE);
+		helper.setBlock(intake,CEAirflowBlocks.HI_FLOW_INTAKE_MANIFOLD.getDefaultState()
 			.setValue(ManifoldBlock.CONNECTIONS.get(Direction.SOUTH), true)
 			.setValue(ManifoldBlock.CONNECTIONS.get(Direction.UP), true));
 		helper.setBlock(exhaust.above(), CEBlocks.EXHAUST_OUTLET.getDefaultState()

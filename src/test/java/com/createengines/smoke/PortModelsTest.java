@@ -14,6 +14,7 @@ import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -21,8 +22,8 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The air intake and exhaust outlet models ({@code tools/models/airflow.py}, {@code air_intake()} and
- * {@code exhaust_outlet()}). They were redrawn in 2.0 as a look change only: the blocks, their shapes, facing and what
- * they connect to stayed as they were. These pin what the rest of the mod relies on, so a later tweak to the art cannot
+ * {@code exhaust_outlet()}). The intake became a capped air filter in 3.0, breathing through its sides. What they
+ * connect to and which way they face are as they were. These pin what the rest of the mod relies on, so a later tweak to the art cannot
  * quietly break it. Fix a failure in the generator, never by widening a bound here.
  */
 class PortModelsTest {
@@ -103,17 +104,14 @@ class PortModelsTest {
 					&& b.to()[2] <= 12.5 + EPS, "something at the lip is outside the rim the rain cap fits");
 	}
 
-	/** Air must be seen to go in and gas to come out: the mouth is open, not a lid, with only a grille and a brace across it. */
+	/** The intake's end is a closed cap: it breathes through its sides (PortOpeningBlock), so it must not look open. */
 	@Test
-	void theIntakeMouthIsOpenApartFromItsGrilleAndBrace() throws IOException {
-		double[][] openings = {{5, 5}, {11, 5}, {5, 11}, {11, 11}};
-		for (double[] p : openings) {
-			for (Box b : boxes("air_intake")) {
-				boolean over = b.to()[1] > 13.1 + EPS || (b.from()[1] > 12.3 && b.to()[1] - b.from()[1] > 0.5);
-				boolean covers = p[0] > b.from()[0] && p[0] < b.to()[0] && p[1] > b.from()[2] && p[1] < b.to()[2];
-				assertFalse(over && covers, "something solid fills the mouth at " + p[0] + ", " + p[1]);
-			}
-		}
+	void theIntakesEndIsCapped() throws IOException {
+		double top = boxes("air_intake").stream().mapToDouble(b -> b.to()[1]).max().orElseThrow();
+		double[][] across = {{3, 3}, {8, 8}, {13, 13}, {3, 13}, {13, 3}};
+		for (double[] p : across)
+			assertTrue(boxes("air_intake").stream().anyMatch(b -> b.to()[1] == top && p[0] > b.from()[0] && p[0] < b.to()[0]
+				&& p[1] > b.from()[2] && p[1] < b.to()[2]), "the end is open at " + p[0] + ", " + p[1]);
 	}
 
 	@Test
@@ -124,12 +122,22 @@ class PortModelsTest {
 		}
 	}
 
-	/** The intake still has a see-through grille, so its model must stay cutout; the exhaust has nothing to see through. */
+	/** Air must be seen to go in: every side the intake breathes through, as it is drawn, shows pleated cloth. */
 	@Test
-	void theIntakeIsCutoutAndUsesTheGrille() throws IOException {
+	void theIntakeShowsItsClothOnAllFourSides() throws IOException {
 		JsonObject intake = json("air_intake");
-		assertEquals("minecraft:cutout", intake.get("render_type").getAsString());
-		assertEquals("create_engines:block/grille", intake.getAsJsonObject("textures").get("grille").getAsString());
+		assertEquals("create_engines:block/filter_cloth", intake.getAsJsonObject("textures").get("cloth").getAsString());
+		List<Box> cloth = new ArrayList<>();
+		List<Box> all = boxes("air_intake");
+		for (int i = 0; i < all.size(); i++)
+			if (intake.getAsJsonArray("elements").get(i).getAsJsonObject().getAsJsonObject("faces").getAsJsonObject("north")
+				.get("texture").getAsString().equals("#cloth"))
+				cloth.add(all.get(i));
+		// a fold standing past the body of the cloth on each of the four sides
+		assertTrue(cloth.stream().anyMatch(b -> b.from()[0] < 2.5), "no fold to the west");
+		assertTrue(cloth.stream().anyMatch(b -> b.to()[0] > 13.5), "no fold to the east");
+		assertTrue(cloth.stream().anyMatch(b -> b.from()[2] < 2.5), "no fold to the north");
+		assertTrue(cloth.stream().anyMatch(b -> b.to()[2] > 13.5), "no fold to the south");
 	}
 
 	/** Every texture a port names is a real file (ours) or Create's own: a typo shows as a purple-and-black block in game. */

@@ -4,3 +4,15 @@
 #   models/block/cylinder/piston.json
 #   models/block/turbocharger/*
 #   textures/block/piston_steel.png
+models/block/black_box/block.json
+models/block/radiator/block.json
+textures/block/blackbox_screen.png
+textures/block/cast_iron.png
+textures/block/copper_panel.png
+textures/block/enamel_red.png
+textures/block/intake_flange.png
+textures/block/intake_pipe.png
+textures/block/hi_flow_intake_flange.png
+textures/block/hi_flow_intake_pipe.png
+textures/block/cylinder_head_cover.png
+textures/block/cylinder_head_panel.png

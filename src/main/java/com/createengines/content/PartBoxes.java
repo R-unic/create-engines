@@ -21,8 +21,8 @@ public final class PartBoxes {
 
 	/** Black box: the case with its lid, and the carrying handle on top. */
 	public static final double[][] BLACK_BOX = {
-		{0.5, 0, 0.2, 15.5, 10, 15.5},
-		{5, 10, 7, 11, 12.5, 9}};
+		{1, 0, 1, 15, 10, 15},
+		{5, 10, 7, 11, 13, 9}};
 
 	/** Governor: the weighted body with its gear ornaments, and the thin spindle that stands out of it. */
 	public static final double[][] GOVERNOR = {
@@ -59,13 +59,18 @@ public final class PartBoxes {
 		{5, 12, 5, 11, 16, 11},
 		{12, 3, 5.5, 15.5, 10, 10.5}};
 
-	/** Air intake: the plate it stands on, the neck, the bell's two steps and the rim. Mouth up. */
+	/**
+	 * Air intake, an air filter: the back flange, the copper stub, the clamped boot, the clamp's screw, the base plate,
+	 * the pleated cloth and the end cap. Mouth up.
+	 */
 	public static final double[][] AIR_INTAKE = {
-		{3, 0, 3, 13, 2, 13},
-		{4, 2, 4, 12, 8, 12},
-		{3, 8, 3, 13, 10, 13},
-		{2.25, 10, 2.25, 13.75, 12, 13.75},
-		{1.5, 12, 1.5, 14.5, 14, 14.5}};
+		{3.5, 0, 3.5, 12.5, 1.5, 12.5},
+		{4.5, 1.5, 4.5, 11.5, 3, 11.5},
+		{3.25, 3, 3.25, 12.75, 5, 12.75},
+		{6.5, 3.25, 2.25, 9.5, 4.75, 3.25},
+		{1, 5, 1, 15, 7, 15},
+		{1.75, 7, 1.75, 14.25, 13, 14.25},
+		{1, 13, 1, 15, 15, 15}};
 
 	/** Exhaust outlet: the plate, the pipe with the band round it, the collar and the flared rim. Mouth up. */
 	public static final double[][] EXHAUST_OUTLET = {
