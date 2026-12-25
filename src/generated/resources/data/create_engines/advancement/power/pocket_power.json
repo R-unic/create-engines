@@ -1,0 +1,30 @@
+{
+  "parent": "create_engines:power/precision_engine",
+  "criteria": {
+    "power/pocket_power": {
+      "conditions": {
+        "event": "pocket_power"
+      },
+      "trigger": "create_engines:event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_engines.power.pocket_power.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "create_engines:eighth_pack_casing"
+    },
+    "title": {
+      "translate": "advancement.create_engines.power.pocket_power"
+    }
+  },
+  "requirements": [
+    [
+      "power/pocket_power"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

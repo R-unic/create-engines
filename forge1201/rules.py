@@ -24,7 +24,7 @@ SHIMMED = [
     r'net\.neoforged\.neoforge\.capabilities\.(BlockCapabilityCache)',
 ]
 
-DATA_MAPS = r'(?:CEDataMaps\.)?(?:FUEL|PART_STATS|PART_EFFECT|FLYWHEEL)'
+DATA_MAPS = r'(?:CEDataMaps\.)?(?:FUEL|PART_STATS|PART_EFFECT|FLYWHEEL|PACK_FIGURES)'
 
 BLOCK_METHODS = ('canSurvive|getAnalogOutputSignal|getBlockSupportShape|getDrops|getFluidState|getRenderShape|getShape|'
                  'getSignal|hasAnalogOutputSignal|isSignalSource|mirror|neighborChanged|onPlace|onRemove|rotate|tick|'

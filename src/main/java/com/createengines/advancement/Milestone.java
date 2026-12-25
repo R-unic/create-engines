@@ -54,6 +54,8 @@ public enum Milestone {
 	// Output and precision parts
 	STEAM_BEATER,
 	PRECISION_ENGINE,
+	// Packed engines
+	POCKET_POWER,
 	// Firing order tool
 	TOOL_TIMED,
 	// Speed control

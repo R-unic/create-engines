@@ -4,10 +4,14 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.advancement.Achievements;
+import com.createengines.advancement.Milestone;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
+import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEPackBlocks;
@@ -133,8 +137,14 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (level == null || level.isClientSide || casing == null)
 			return;
 		BlockState state = getBlockState();
-		if (casing.face() != null && state.getValue(PackedEngineBlock.FACING) != casing.face())
-			level.setBlock(worldPosition, state.setValue(PackedEngineBlock.FACING, casing.face()), Block.UPDATE_ALL);
+		Direction facing = state.getValue(PackedEngineBlock.FACING);
+		Direction shaftFace = casing.face();
+		// With no shaft out of the design the pack is the casing's lowest corner: a face into its own casing would turn nothing
+		if (shaftFace == null)
+			shaftFace = casing.positions(worldPosition)
+				.contains(worldPosition.relative(facing)) ? facing.getOpposite() : facing;
+		if (facing != shaftFace)
+			level.setBlock(worldPosition, state.setValue(PackedEngineBlock.FACING, shaftFace), Block.UPDATE_ALL);
 		for (BlockPos pos : casing.positions(worldPosition)) {
 			BlockState there = level.getBlockState(pos);
 			if (pos.equals(worldPosition) || !there.canBeReplaced() || level.isOutsideBuildHeight(pos))
@@ -203,12 +213,16 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	/** Client only: what the pack is heard through. */
 	private @Nullable PackVoiceCrank voice;
+	/** Client only: the pack's smoke and flame. */
+	private @Nullable PackEffects effects;
 
 	@Override
 	public void tick() {
 		super.tick();
-		if (level != null && level.isClientSide)
+		if (level != null && level.isClientSide) {
 			voice = PackVoiceCrank.speak(this, voice);
+			effects = PackEffects.show(this, voice, effects);
+		}
 		if (level == null || level.isClientSide || design == null || refused)
 			return;
 		if (submerged()) {
@@ -235,6 +249,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			newLook();
 			sendData();
 		}
+		engine.signals(this::signal);
 		engine.tick();
 		offer(engine.speed(), engine.capacity());
 		EngineSummary reported = engine.summary();
@@ -249,6 +264,42 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		}
 		if (changed)
 			sendData();
+		if (size == PackSize.EIGHTH && level.getGameTime() % 20 == 0 && working(reported))
+			Achievements.award(level, List.of(worldPosition), Milestone.POCKET_POWER);
+	}
+
+	/** Whether the engine runs with at least half the load it can carry: a pack that is put to use, not just started. */
+	private static boolean working(@Nullable EngineSummary engine) {
+		return engine != null && engine.state() == EngineState.RUNNING && engine.availableTorque() > 0
+			&& engine.loadTorque() >= 0.5f * engine.availableTorque();
+	}
+
+	/** Where the cells beside the casing are read from, moved for each: the signals are asked every tick. */
+	private final BlockPos.MutableBlockPos beside = new BlockPos.MutableBlockPos();
+
+	/** The strongest redstone signal any cell of the casing receives on its {@code face} side. */
+	private int signal(Direction face) {
+		if (casing == null)
+			return 0;
+		BlockPos corner = casing.corner(worldPosition);
+		BlockPos cells = casing.cells();
+		Direction.Axis axis = face.getAxis();
+		boolean far = face.getAxisDirection() == Direction.AxisDirection.POSITIVE;
+		// The layer of cells just outside that face of the casing
+		int out = far ? axis.choose(cells.getX(), cells.getY(), cells.getZ()) : -1;
+		int wide = axis == Direction.Axis.X ? 1 : cells.getX();
+		int tall = axis == Direction.Axis.Y ? 1 : cells.getY();
+		int deep = axis == Direction.Axis.Z ? 1 : cells.getZ();
+		int best = 0;
+		for (int x = 0; x < wide; x++)
+			for (int y = 0; y < tall; y++)
+				for (int z = 0; z < deep; z++) {
+					beside.set(corner.getX() + (axis == Direction.Axis.X ? out : x), corner.getY() + (axis == Direction.Axis.Y ? out : y),
+						corner.getZ() + (axis == Direction.Axis.Z ? out : z));
+					if (level.isLoaded(beside))
+						best = Math.max(best, level.getSignal(beside, face));
+				}
+		return best;
 	}
 
 	/** What the engine inside reported last: on the client, what the server sent. Null before the engine's first tick. */
@@ -453,8 +504,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			return false;
 		CELang.translate("goggles.pack", BenchtopDesigner.sizeName(size))
 			.forGoggles(tooltip);
-		GoggleLines.add(CELang.translate("goggles.pack.figures", Math.round(size.output() * 100), Math.round((size.fuel() - 1) * 100),
-			Math.round(size.cooling() * 100))
+		PackSize.Figures figures = CEDataMaps.packFigures(size);
+		GoggleLines.add(CELang.translate("goggles.pack.figures", Math.round(figures.output() * 100), Math.round((figures.fuel() - 1) * 100),
+			Math.round(figures.cooling() * 100))
 			.style(ChatFormatting.GRAY), tooltip, 1);
 		if (refused)
 			GoggleLines.add(CELang.translate("goggles.pack.refused")

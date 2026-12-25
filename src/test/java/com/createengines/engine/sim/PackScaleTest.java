@@ -9,11 +9,13 @@ import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import com.createengines.content.pack.PackSize;
+
 /**
- * Benchtop designer, stage 0 (docs/ROADMAP-3.0.md): a packed engine's size is applied from outside the simulation, as
- * {@link PartStats} scales on each cylinder, so {@code engine/sim} needs no change. This holds that the scales a pack would
- * hand the simulation (1/2, 1/4 and 1/8) are accepted by {@link CylinderSpec} and give an engine that runs, with output
- * falling with size, and that cooling can be scaled by the radiator supply alone.
+ * Benchtop designer (docs/ROADMAP-3.0.md): a packed engine's size is applied to each cylinder from outside the simulation,
+ * as {@link PartStats} scales, and to the block's heat as a share of its surface. This holds that the scales of each size
+ * (1/2, 1/4 and 1/8) are accepted by {@link CylinderSpec} and give an engine that runs at the output share the size
+ * promises.
  */
 class PackScaleTest {
 
@@ -22,17 +24,18 @@ class PackScaleTest {
 		Tuning.reset();
 	}
 
-	/** What a pack hands each cylinder for an output share: swept volume and the fuel a shot holds, with friction following. */
+	/** A cylinder scaled to a share of itself: swept volume and the fuel a shot holds, with friction following. */
 	private static PartStats at(double output) {
 		return new PartStats(1, 1, 1, output, 1, 1, output, output, 1, output, 1);
 	}
 
-	private static double peak(double output) {
+	/** The best torque on the dyno and the best power, which is what the stress capacity follows. */
+	private static double[] peak(PartStats stats) {
 		Camshaft cam = new Camshaft();
 		List<CylinderModel> models = new ArrayList<>();
 		for (int i = 0; i < 4; i++) {
 			double fire = i * 180d;
-			CylinderModel model = new CylinderModel(at(output).apply(CylinderSpec.CRUDE), CamProfile.BASIC, fire % 360, cam,
+			CylinderModel model = new CylinderModel(stats.apply(CylinderSpec.CRUDE), CamProfile.BASIC, fire % 360, cam,
 				fire / 2);
 			model.fuelSupply = MixtureTest.unlimited(FuelSpec.GASOLINE);
 			model.metering = 2;
@@ -44,25 +47,28 @@ class PackScaleTest {
 		for (CylinderModel model : models)
 			model.resetGas(0);
 		double[] curve = Dynamometer.torqueCurve(sim);
-		double best = 0;
-		for (double torque : curve)
-			best = Math.max(best, torque);
+		double[] best = new double[2];
+		for (int i = 0; i < curve.length; i++) {
+			best[0] = Math.max(best[0], curve[i]);
+			best[1] = Math.max(best[1], curve[i] * Dynamometer.SPEEDS[i]);
+		}
 		return best;
 	}
 
 	@Test
 	void everyPackSizeGivesAnEngineThatRunsAtTheOutputItWasGiven() {
-		double full = peak(1);
-		// The first figures of the roadmap's table: the output share at 1/2, 1/4 and 1/8 (docs/ROADMAP-3.0.md)
-		double[] outputs = {0.60, 0.35, 0.20};
-		double previous = full;
-		for (double output : outputs) {
-			double torque = peak(output);
-			assertTrue(torque > 0 && torque < previous, "output should fall with size at " + output);
-			// Measured: 0.20 gives 0.187 (the engine's own pumping loss does not scale with the cylinder). Stage 5 sets each size's Output figure to land the share it promises; here, only that
-			// the scales carry the output to within a tenth of the share asked for
-			assertEquals(output, torque / full, 0.10 * output, "torque should follow the output share " + output);
-			previous = torque;
+		double[] full = peak(PartStats.NONE);
+		double[] previous = full;
+		for (PackSize size : PackSize.values()) {
+			double output = size.figures()
+				.output();
+			double[] packed = peak(size.figures()
+				.scale()
+				.stats());
+			assertTrue(packed[0] > 0 && packed[0] < previous[0], "output should fall with size at " + output);
+			assertEquals(output, packed[0] / full[0], 0.10 * output, "torque should follow the output share " + output);
+			assertEquals(output, packed[1] / full[1], 0.10 * output, "power should follow the output share " + output);
+			previous = packed;
 		}
 	}
 

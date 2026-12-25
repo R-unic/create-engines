@@ -140,11 +140,11 @@ incomplete_hi_flow_intake_manifold: skip - the half-made Hi-flow Intake Manifold
 incomplete_hi_flow_exhaust_manifold: skip - the half-made Hi-flow Exhaust Manifold of its sequenced assembly, an intermediate, not a part
 wood_liquor: skip - fluid
 catalyst_section: skip - a variant of the Column Section, shown in the column's shots
-packed_engine: later - the benchtop designer is a 3.0 headline: a design packed at half size running beside the full-size engine it came from (stage 5 of docs/ROADMAP-3.0.md)
+packed_engine: packed_sizes
 packed_engine_part: skip - the other cells of a packed engine's casing, shown in the packed engine's shot
-benchtop_designer: later - the benchtop designer is a 3.0 headline: the designer is shown packing an engine into one block, with the packed engine beside it (stage 5 of docs/ROADMAP-3.0.md)
+benchtop_designer: pack_line
 half_pack_casing: skip - a crafting part, an empty box; seen as the pack it becomes
 quarter_pack_casing: skip - a variant of half_pack_casing
 eighth_pack_casing: skip - a variant of half_pack_casing
-engine_plan: later - 3.0: a Deployer line holding the plan puts a pack together (stage 5 of docs/ROADMAP-3.0.md)
+engine_plan: pack_line
 engine_assembly: skip - the same pack half built, on the Deployer line that the engine_plan shot shows

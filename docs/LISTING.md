@@ -188,12 +188,16 @@ changes how an existing engine behaves says so in its changelog. More on
 - New, **small engines: the Benchtop Designer and the Packed Engine**. The designer packs a whole engine into
   a **Packed Engine**, a block that takes the engine's shape at a half, a quarter or an eighth of its size, shows it running
   in miniature, takes fuel from a pipe and turns a shaft. It makes 60, 35 or 20 percent of the full engine's output, burns
-  10, 20 or 35 percent more fuel for each SU and sheds only 50, 25 or 12 percent of the heat its cooling would. Sneak and
+  10, 20 or 35 percent more fuel for each SU and sheds only 24, 15 or 9 percent of the heat the full engine would, from its
+  block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were.
+  Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
+  still works, and a running pack smokes, pops and breathes from its miniature openings. A datapack can retune what each
+  size costs, and there is an advancement for working an eighth-size pack.
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
-  out blocks with the parts in your hand, and where it says why a build will not pack or, once a head has fuel, what it
-  will make. A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
+  out blocks with the parts in your hand, and where it says why a build will not pack, marking the blocks at fault, or,
+  once a head has fuel, what it will make. A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design
   that is not part of it.
   A fluid tank that pipes join to the engine is the pack's fuel tank. Gears, chain drives and belts of any mod that turns
@@ -218,7 +222,8 @@ changes how an existing engine behaves says so in its changelog. More on
   give any fuel the same with the new `mixture_tolerance` key of the `fuel` data map (default 0).
 - Changed (existing engines outside a temperate biome make different power), **the biome warms or cools the intake air**:
   `altitude.biomeIntakeAir`, there since 2.5.1, is now **on by default**, and a server config written by 2.x has it switched
-  on once when 3.0 first reads it. Temperate biomes change nothing. On a snowy plain an engine breathes about 11% more
+  on once when 3.0 first reads it. Temperate biomes change nothing, and goggles show the intake air's temperature only
+  where the biome is not temperate. On a snowy plain an engine breathes about 11% more
   air; in a desert or the Nether about 6% less, and a boosted spark engine there is nearer to pre-ignition. An engine with a
   MAF Sensor gains in the cold and loses in the heat; on a fixed fuel shot, cold makes the mixture leaner and heat richer.
   Set it to `false` to keep engines as they ran in 2.x; 3.0 does not switch it on again.

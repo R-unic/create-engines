@@ -3,6 +3,7 @@ package com.createengines.engine;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.engine.sim.CylinderSpec;
+import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.sim.PartStats;
 import com.createengines.engine.sim.Radiator;
 
@@ -42,6 +43,13 @@ public record EngineScale(double output, double friction, double cooling) {
 	/** The spec with the size applied: the same instance at full size. */
 	public CylinderSpec apply(CylinderSpec spec) {
 		return stats().apply(spec);
+	}
+
+	/** Gives {@code sim} this size's cooling: the share of the block's surface, and its radiators as this size sees them. */
+	void cool(EngineSimulation sim, Radiator.Supply radiators) {
+		sim.thermal()
+			.setSurface(cooling);
+		sim.setRadiators(radiators == Radiator.NONE ? radiators : cool(radiators));
 	}
 
 	/** The radiators as this size sees them: the same instance at full size. */

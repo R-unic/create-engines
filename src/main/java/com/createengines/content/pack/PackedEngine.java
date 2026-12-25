@@ -3,6 +3,7 @@ package com.createengines.content.pack;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.ToIntFunction;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -15,11 +16,13 @@ import com.createengines.engine.sim.Thermal;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.GearRatios;
+import com.createengines.registry.CEDataMaps;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
@@ -57,6 +60,7 @@ public final class PackedEngine {
 	private final List<BlockPos> blocks;
 	private final PackPorts ports;
 	private final PackStores stores;
+	private final PackSignals signals;
 	private @Nullable IFluidHandler fluids;
 	/** The wear mode the engine was built under: its controller reads each part's faults once, when it is built. */
 	private final boolean builtWithWear = Tuning.wearMode;
@@ -67,6 +71,7 @@ public final class PackedEngine {
 		this.stores = stores;
 		this.design = design;
 		this.blocks = blocks;
+		this.signals = PackSignals.of(design, blocks);
 		this.size = size;
 		this.crank = crank;
 		this.ratios = ratios;
@@ -92,7 +97,8 @@ public final class PackedEngine {
 			|| !(level.getBlockEntity(layout.primary()) instanceof CrankshaftBlockEntity crank))
 			return null;
 
-		crank.anchorTo(new EngineAnchor(world, anchor, size.scale()));
+		crank.anchorTo(new EngineAnchor(world, anchor, CEDataMaps.packFigures(size)
+			.scale()));
 		EngineController.Motion spinning = new EngineController.Motion(0, EngineSimulation.rpmToOmega(STARTING_RPM), 1, 1, 0, 1,
 			Thermal.NORMAL, false, null);
 		crank.adoptLayout(layout, spinning);
@@ -141,6 +147,11 @@ public final class PackedEngine {
 		if (fluids == null)
 			fluids = stores.inlet();
 		return fluids;
+	}
+
+	/** Hands the design the redstone the pack's faces receive ({@link PackSignals}); call before {@link #tick}. */
+	public void signals(ToIntFunction<Direction> faces) {
+		signals.feed(faces);
 	}
 
 	/** One tick of the engine: the drive line follows the crank, the stores feed it, then the crank runs the engine. */

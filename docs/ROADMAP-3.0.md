@@ -3986,6 +3986,20 @@ Stages (each one ships and commits alone):
    caption, edit, `trailer-parts.txt`); docs (LISTING, README feature list, DATA.md for the scale file and tags, COMPAT.md rows, a
    guide page); the Forge 1.20.1 build (rules or overlays for its Ponder, Flywheel and Create versions). The models of the
    designer and the empty casing are done (2026-12-24).
+   **Built (2026-12-24).** (`PackSignals`, `PackEffects`, `PackSize.Figures`, the `pack_figures` data map, `PackHeatTest`,
+   `PackSignalGameTests`, the Ponder page, the advancement Pocket Power and two trailer shots.) The dyno found the half pack
+   beating a twin rotary for the room it takes and running cooler than the engine it was packed from, because only its
+   radiators were cut down with its size. Passive cooling from the block is now cut too (`Thermal.setSurface`), the cooling
+   shares moved from 0.50 / 0.25 / 0.12 to **0.24 / 0.15 / 0.09**, and each cylinder keeps a little more than its share of
+   displacement so the measured output lands on 60 / 35 / 20 percent. Measured on precision fours worked hard: 13 to 20
+   percent lost to heat at every size, short of the critical temperature; a half-size precision four then holds about what a
+   full twin rotary does (17.2k against 17.7k SU for the same 16 cells). A crude four runs hot and loses nothing. Redstone on
+   the faces, exhaust smoke and flame, intake roar and the designer marking faulty parts were added at the same time. Not
+   done: the designer still shows no fuel use at size beyond the figures on the size buttons; on Forge 1.20.1 a dedicated
+   server does not send the data map to clients. Filming the trailer's pack shots also found that a design whose shaft left
+   through a shaft, cogwheel or flywheel on the crank's end got no output face, so a multi-cell pack of the commonest build
+   could turn nothing; those parts turning with the crank now carry the pack's shaft (`PackPorts`), and a pack with no shaft
+   out of its design never faces into its own casing. The two shots were looked at; nothing else was, and nothing was listened to.
 
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.

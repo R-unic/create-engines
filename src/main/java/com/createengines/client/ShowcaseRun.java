@@ -161,8 +161,8 @@ public final class ShowcaseRun {
 
 	static BlockPos pad(int bay) {
 		// Five pads to a row, so every engine stays inside the simulation distance of the camera however many pads there are
-		// The sixth row goes north of the first: one further south would be past the view distance from where the run starts
-		int row = bay / 5 == 5 ? -1 : bay / 5;
+		// The sixth and seventh rows go north of the first: south of the fifth is past the view distance from where the run starts
+		int row = bay / 5 >= 5 ? 4 - bay / 5 : bay / 5;
 		return origin.offset(bay % 5 * BAY, 0, row * BAY);
 	}
 

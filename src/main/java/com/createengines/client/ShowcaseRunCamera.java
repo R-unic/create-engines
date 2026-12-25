@@ -130,6 +130,7 @@ final class ShowcaseRunCamera {
 	}
 
 	static void scheduleTrailer() {
+		ShowcaseRunPacks.schedule();
 		defineTrailer();
 		// Spectator mode, so nothing is in the camera's way and it does not fall; the tour starts at the first shot
 		STEPS.add(new Step(1000, () -> server(server -> {

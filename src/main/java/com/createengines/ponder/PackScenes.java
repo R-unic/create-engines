@@ -193,6 +193,33 @@ public final class PackScenes {
 		scene.idle(140);
 
 		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("A small engine sheds heat slowly: run flat out for long it overheats and loses power, unless the design carries radiators or coolant.")
+			.pointAt(util.vector()
+				.topOf(pack))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.text("Redstone on a face reaches the blocks on that face of the design, so a Throttle built into it still takes a lever. Fill it through any face, or through the pipes of the design.")
+			.pointAt(util.vector()
+				.blockSurface(pack, Direction.NORTH))
+			.placeNearTarget();
+		scene.idle(140);
+
+		scene.overlay()
+			.showText(120)
+			.attachKeyFrame()
+			.text("Sneak and wrench it to set the engine down full size again, with its empty casing handed back.")
+			.pointAt(util.vector()
+				.topOf(pack))
+			.placeNearTarget();
+		scene.idle(130);
+
+		scene.overlay()
 			.showText(120)
 			.attachKeyFrame()
 			.text("Break it and its item keeps the design as it ran, fuel and wear included, so placing it again loses nothing.")

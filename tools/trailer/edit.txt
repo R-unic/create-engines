@@ -41,9 +41,9 @@ new_pistons           1.5   at=2.25
 new_rotors            1.5   at=2.25 quiet
 new_rods              1.5   at=2.25
 new_rings             1.5   at=2.25 quiet
-crank_throws          3     at=1.5
+crank_throws          1.5   at=1.5
 # A new look: the flames by day, then the redrawn parts a beat and a half a family
-flames_day            3     at=0    engine
+flames_day            1.5   at=0.75 engine
 electric_battery      1.5   at=2.25 quiet
 inline6_turbo         1.5   at=2.25
 flat6_pipes           1.5   at=2.25 quiet
@@ -73,6 +73,8 @@ factory_flywheel      1.5   quiet
 factory_gearbox       1.5   at=1.5  quiet
 refinery_column       1.5
 refinery_flare        1.5   quiet
+packed_sizes          1.5
+pack_line             1.5   quiet
 # After dark
 antilag_flames        3     at=0.75 lift=0.5 engine
 finale_night          6     at=0    lift=0.5 quiet end

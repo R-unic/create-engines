@@ -17,12 +17,13 @@ Names, keys, defaults and ranges of the `fuel`, `part_stats` and `part_effect` d
 | [`flywheel`](#a-flywheel-of-your-own-the-flywheel-data-map) data map | `data/create_engines/data_maps/block/flywheel.json` | gives an addon's own flywheel block its masses (added in 2.1, API 1.2) |
 | [`cam_profiles`](#cam-profiles-when-the-valves-open) | `data/create_engines/cam_profiles/<kind>.json` | when the valves of a piston cylinder, and the ports of a rotor, open and shut |
 | [`part_stats`](#part-stats-retuning-a-whole-kind-of-cylinder) data map | `data/create_engines/data_maps/block/part_stats.json` | scales over a whole kind of cylinder or rotor chamber |
+| [`pack_figures`](#packed-engines-the-pack-figures-data-map) data map | `data/create_engines/data_maps/item/pack_figures.json` | what each size of packed engine makes, burns and sheds (from 3.0) |
 | [refining recipes](#refining-recipes) | `data/<namespace>/recipe/refining/<name>.json` | a route a refining column can run |
 | [other tags](#other-tags-and-recipes) | `data/create_engines/tags/...` | what lubricates badly, what ferments |
 
 ## How data maps merge
 
-`fuel` and `part_stats` are NeoForge **data maps**, so any number of data packs can contribute to the same file path and the
+`fuel`, `part_stats` and `pack_figures` are NeoForge **data maps**, so any number of data packs can contribute to the same file path and the
 entries are merged by key. The file has a top-level object with these fields (NeoForge's own format, not this mod's):
 
 | Field | Meaning |
@@ -266,6 +267,31 @@ entry at all a cylinder is exactly as before.
 | `injector_flow` | how much more than the usual most the injector can deliver |
 
 `part_stats` entries are not synced to clients and only the server's simulation reads them.
+
+## Packed engines: the pack figures data map
+
+What a Packed Engine gives up for its size. It is a data map at `data/create_engines/data_maps/item/pack_figures.json`, keyed by
+the size's **pack casing** item. New in 3.0. The mod ships these figures:
+
+```json
+{
+  "values": {
+    "create_engines:half_pack_casing": { "output": 0.6, "fuel": 1.1, "cooling": 0.24 },
+    "create_engines:quarter_pack_casing": { "output": 0.35, "fuel": 1.2, "cooling": 0.15 },
+    "create_engines:eighth_pack_casing": { "output": 0.2, "fuel": 1.35, "cooling": 0.09 }
+  }
+}
+```
+
+| Key | Required | Range | Meaning |
+|---|---|---|---|
+| `output` | yes | 0.05 to 1 | the share of the full-size engine's output the pack makes |
+| `fuel` | yes | 1 to 4 | fuel burned for each SU, against the full-size engine |
+| `cooling` | yes | 0.01 to 1 | the share of its cooling the pack sheds, from its block to the air and from its radiators |
+
+A size the files leave out keeps the mod's figures. The values are synced, so the designer's tooltips show a pack's numbers (on
+the Forge 1.20.1 build a dedicated server does not send them: tooltips and goggles there show the mod's figures, and the engine
+runs on the server's). A pack that is already running takes new figures when its chunk next loads.
 
 ## Refining recipes
 

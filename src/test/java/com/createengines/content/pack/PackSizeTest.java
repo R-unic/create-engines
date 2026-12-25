@@ -6,7 +6,15 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Locale;
+
 import org.junit.jupiter.api.Test;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 /** The pack sizes' figures and the footprint arithmetic (docs/ROADMAP-3.0.md, benchtop designer, stage 1). */
 class PackSizeTest {
@@ -16,9 +24,11 @@ class PackSizeTest {
 		PackSize[] sizes = PackSize.values();
 		for (int i = 1; i < sizes.length; i++) {
 			assertTrue(sizes[i].divisor() > sizes[i - 1].divisor(), "sizes run from half down to an eighth");
-			assertTrue(sizes[i].output() < sizes[i - 1].output(), "output falls with size");
-			assertTrue(sizes[i].cooling() < sizes[i - 1].cooling(), "cooling falls with size");
-			assertTrue(sizes[i].fuel() > sizes[i - 1].fuel(), "fuel per SU rises as size falls");
+			PackSize.Figures figures = sizes[i].figures();
+			PackSize.Figures larger = sizes[i - 1].figures();
+			assertTrue(figures.output() < larger.output(), "output falls with size");
+			assertTrue(figures.cooling() < larger.cooling(), "cooling falls with size");
+			assertTrue(figures.fuel() > larger.fuel(), "fuel per SU rises as size falls");
 		}
 	}
 
@@ -27,12 +37,33 @@ class PackSizeTest {
 		// Output above what volume gives: more than 35% at 1/2 (a share of 1/8 by volume would be 12.5%)
 		for (PackSize size : PackSize.values()) {
 			double volume = 1.0 / (size.divisor() * size.divisor() * size.divisor());
-			assertTrue(size.output() > volume, size + " makes more than its volume");
-			assertTrue(size.output() > 0 && size.output() < 1, size + " output is a share");
-			assertTrue(size.cooling() > 0 && size.cooling() < 1, size + " cooling is a share");
-			assertTrue(size.fuel() > 1, size + " burns more per SU");
+			PackSize.Figures figures = size.figures();
+			assertTrue(figures.output() > volume, size + " makes more than its volume");
+			assertTrue(figures.output() > 0 && figures.output() < 1, size + " output is a share");
+			assertTrue(figures.swept() > figures.output() && figures.swept() < 1, size + " sweeps a little over its share");
+			assertTrue(figures.cooling() > 0 && figures.cooling() < 1, size + " cooling is a share");
+			assertTrue(figures.fuel() > 1, size + " burns more per SU");
 		}
-		assertTrue(PackSize.HALF.output() > 0.35, "more than 35% at 1/2");
+		assertTrue(PackSize.HALF.figures()
+			.output() > 0.35, "more than 35% at 1/2");
+	}
+
+	/** The data map the mod ships says what the code falls back on, so tuning one without the other fails here. */
+	@Test
+	void theShippedDataMapHoldsTheFigures() throws IOException {
+		JsonObject values = JsonParser
+			.parseString(Files.readString(Path.of("src/main/resources/data/create_engines/data_maps/item/pack_figures.json")))
+			.getAsJsonObject()
+			.getAsJsonObject("values");
+		assertEquals(PackSize.values().length, values.size());
+		for (PackSize size : PackSize.values()) {
+			JsonObject entry = values.getAsJsonObject("create_engines:" + size.name()
+				.toLowerCase(Locale.ROOT) + "_pack_casing");
+			assertEquals(size.figures(), new PackSize.Figures(entry.get("output")
+				.getAsDouble(), entry.get("fuel")
+					.getAsDouble(), entry.get("cooling")
+						.getAsDouble()), size + " in the data map");
+		}
 	}
 
 	@Test

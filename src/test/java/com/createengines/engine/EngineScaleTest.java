@@ -93,12 +93,13 @@ class EngineScaleTest {
 	void everySizeOfAPackIsAValidScaleThatShrinksWithSize() {
 		EngineScale previous = EngineScale.FULL;
 		for (PackSize size : PackSize.values()) {
-			EngineScale scale = size.scale();
+			PackSize.Figures figures = size.figures();
+			EngineScale scale = figures.scale();
 			assertTrue(scale.output() < previous.output(), size + " makes less than the size above it");
 			assertTrue(scale.cooling() < previous.cooling(), size + " sheds less than the size above it");
-			assertEquals(size.output(), scale.output(), 0);
-			assertEquals(size.cooling(), scale.cooling(), 0);
-			assertEquals(size.output() * size.fuel(), scale.friction(), 1e-12);
+			assertEquals(figures.swept(), scale.output(), 0);
+			assertEquals(figures.cooling(), scale.cooling(), 0);
+			assertEquals(figures.swept() * figures.fuel(), scale.friction(), 1e-12);
 			previous = scale;
 		}
 	}

@@ -43,6 +43,8 @@ public final class EngineAmbience {
 	private static final int MOUTH_TICKS = 40;
 
 	private final CrankshaftBlockEntity crank;
+	/** How loud the engine's noises are beside a full-size one's, 1 for an engine built in the world. */
+	private final float loudness;
 	private final Squeal squeal = new Squeal();
 	private final Roar roar = new Roar();
 	private @Nullable EngineState last;
@@ -55,7 +57,13 @@ public final class EngineAmbience {
 	private long settleAt;
 
 	public EngineAmbience(CrankshaftBlockEntity crank) {
+		this(crank, 1);
+	}
+
+	/** @param loudness the share of a full-size engine's noise this one makes: a packed engine's is smaller. */
+	public EngineAmbience(CrankshaftBlockEntity crank, float loudness) {
 		this.crank = crank;
+		this.loudness = loudness;
 	}
 
 	/**
@@ -150,7 +158,7 @@ public final class EngineAmbience {
 	 * and further apart as the block gives up its heat, and none once it has.
 	 */
 	private void cool(Level level, BlockPos at, RandomSource random, float temperature) {
-		float volume = CEClientConfig.mechanicalVolume();
+		float volume = CEClientConfig.mechanicalVolume() * this.loudness;
 		if (volume <= 0 || random.nextDouble() >= Thermal.tickChance(temperature))
 			return;
 		float warmth = Mth.clamp((temperature - (float) Thermal.COOLING_FROM) / (float) (Thermal.NORMAL - Thermal.COOLING_FROM), 0, 1);
@@ -180,7 +188,7 @@ public final class EngineAmbience {
 	}
 
 	private void play(Level level, SoundEvent sound, float loudness, float pitch) {
-		float volume = CEClientConfig.mechanicalVolume();
+		float volume = CEClientConfig.mechanicalVolume() * this.loudness;
 		BlockPos at = crank.getBlockPos();
 		if (volume <= 0 || level.getNearestPlayer(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, HEARING_RANGE, false) == null)
 			return;
@@ -241,7 +249,7 @@ public final class EngineAmbience {
 
 		@Override
 		public float loopVolume() {
-			return CEClientConfig.mechanicalVolume();
+			return CEClientConfig.mechanicalVolume() * loudness;
 		}
 	}
 
@@ -270,7 +278,7 @@ public final class EngineAmbience {
 
 		@Override
 		public float loopVolume() {
-			return CEClientConfig.mechanicalVolume();
+			return CEClientConfig.mechanicalVolume() * loudness;
 		}
 	}
 }

@@ -1,0 +1,19 @@
+{
+  "values": {
+    "create_engines:half_pack_casing": {
+      "output": 0.6,
+      "fuel": 1.1,
+      "cooling": 0.24
+    },
+    "create_engines:quarter_pack_casing": {
+      "output": 0.35,
+      "fuel": 1.2,
+      "cooling": 0.15
+    },
+    "create_engines:eighth_pack_casing": {
+      "output": 0.2,
+      "fuel": 1.35,
+      "cooling": 0.09
+    }
+  }
+}

@@ -13,6 +13,8 @@ data file. If you are writing a mod that adds to engines, read [ADDONS.md](ADDON
 | Make another mod's fluid an engine fuel | a fuel tag or the `fuel` data map | [DATA.md](DATA.md#fuels-the-fuel-data-map) |
 | Change what a precision part does | `part_effects` | [DATA.md](DATA.md#part-effects-the-four-precision-parts) |
 | Retune a whole kind of cylinder, or the rotary chamber | the `part_stats` data map | [DATA.md](DATA.md#part-stats-retuning-a-whole-kind-of-cylinder) |
+| Retune what a Packed Engine's size costs | the `pack_figures` data map | [DATA.md](DATA.md#packed-engines-the-pack-figures-data-map) |
+| Keep a block out of Packed Engines | the `pack_refused` block tag | [DATA.md](DATA.md#other-tags-and-recipes) |
 | Change when the valves open and shut | `cam_profiles` | [DATA.md](DATA.md#cam-profiles-when-the-valves-open) |
 | Change how fuels are refined | `create_engines:refining` recipes | [DATA.md](DATA.md#refining-recipes) |
 | Change recipes of the mod's blocks | ordinary recipe overrides | [DATA.md](DATA.md#other-tags-and-recipes) |
@@ -35,6 +37,7 @@ yourpack/
       create_engines/
         data_maps/fluid/fuel.json          fuels
         data_maps/block/part_stats.json    retuned cylinders
+        data_maps/item/pack_figures.json   packed engine sizes
         part_effects/bore.json             one file per precision part
         recipe/refining/my_route.json      a refining route
       c/

@@ -17,6 +17,7 @@ import com.createengines.registry.CECasingBlocks;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
+import com.createengines.registry.CEPackItems;
 import com.simibubi.create.AllBlocks;
 import com.tterrag.registrate.providers.ProviderType;
 import com.tterrag.registrate.providers.RegistrateAdvancementProvider;
@@ -222,6 +223,9 @@ public final class CEAdvancements {
 		on("power/precision_engine", "power/heavy_duty", () -> CEBlocks.PRECISION_CYLINDER.get(), AdvancementType.GOAL,
 			Milestone.PRECISION_ENGINE, "Blueprinted",
 			"Run an engine of four or more cylinders built entirely from precision parts.");
+		on("power/pocket_power", "power/precision_engine", () -> CEPackItems.EIGHTH_PACK_CASING.get(), AdvancementType.GOAL,
+			Milestone.POCKET_POWER, "Pocket Power",
+			"Put an eighth-size Packed Engine to work, carrying at least half the load it can.");
 
 		// Tuning: reading an engine and trimming it
 		on("tuning/dialed_in", "first_light/alive", () -> CEBlocks.CYLINDER_HEAD.get(), AdvancementType.GOAL,

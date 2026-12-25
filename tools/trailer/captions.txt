@@ -96,6 +96,8 @@ caption factory_flywheel: A dual-mass flywheel smooths things out.
 caption factory_gearbox: The gearbox has thirteen gears.
 caption refinery_column: and fuel you refine yourself.
 caption refinery_flare: The column makes four fuels.
+caption packed_sizes: A whole engine packs to a half, a quarter or an eighth.
+caption pack_line: Pack one on the Benchtop Designer, or build it on a Deployer line.
 caption antilag_flames: Off the throttle, anti-lag burns fuel to keep the turbos spinning.
 caption finale_night: Now build one of your own.
 

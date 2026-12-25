@@ -182,6 +182,17 @@ public final class Thermal {
 
 	private Radiator.Supply radiators = Radiator.NONE;
 
+	/** The share of a cylinder's cooling surface the block has, 1 for an engine built in the world (see {@link #setSurface}). */
+	private double surface = 1;
+
+	/**
+	 * Gives the block a share of the surface it loses heat to the air through: a packed engine is small, and sheds heat through
+	 * less of it than the output it makes would ask for. Nonsense reads as the whole of it.
+	 */
+	public void setSurface(double share) {
+		surface = share > 0 && share <= 1 ? share : 1;
+	}
+
 	/** The radiators joined to the engine, {@link Radiator#NONE} for none. */
 	public void setRadiators(Radiator.Supply radiators) {
 		this.radiators = radiators;
@@ -285,7 +296,7 @@ public final class Thermal {
 		int n = Math.max(1, cylinders);
 		double light = SimMath.clamp(1 - exhaustHeat / (n * FULL_LOAD_HEAT), 0, 1);
 		double in = exhaustHeat * HEAT_SHARE * (1 + WARMUP_ASSIST * cold() * light) + preheat * n;
-		double out = PASSIVE * n * temperature * temperature;
+		double out = PASSIVE * surface * n * temperature * temperature;
 		coolantRate = 0;
 		coolantQuality = 0;
 		double above = temperature - THERMOSTAT;

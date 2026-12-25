@@ -12,10 +12,14 @@ import com.createengines.content.pack.designer.DesignerReport;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.content.pack.designer.BenchtopDesignerMenu;
 import com.createengines.content.plate.MakerPlateBlockEntity;
+import com.createengines.engine.topology.CylinderFault;
+import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,6 +40,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private static final int PANEL_X = 180;
 	private static final int PANEL_WIDTH = 90;
 	private static final int STATUS_Y = 98;
+	/** Most cylinder faults the panel names: the rest are on the goggles. */
+	private static final int FAULTS_TOLD = 2;
 	/** Pixels the mouse moves before a press is a drag, not a click. */
 	private static final double DRAG = 3;
 
@@ -72,9 +78,16 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		drawn = -1;
 		sizes.clear();
 		int x = leftPos + PANEL_X, y = topPos + 16;
-		for (PackSize size : PackSize.values())
-			sizes.add(button(x + size.ordinal() * 30, y, 30, Component.literal(BenchtopDesigner.sizeName(size)),
-				() -> send(DesignerAction.SIZE, size.ordinal())));
+		for (PackSize size : PackSize.values()) {
+			Button chosen = button(x + size.ordinal() * 30, y, 30, Component.literal(BenchtopDesigner.sizeName(size)),
+				() -> send(DesignerAction.SIZE, size.ordinal()));
+			// What the size does to the engine inside, the line goggles give a pack
+			PackSize.Figures figures = CEDataMaps.packFigures(size);
+			chosen.setTooltip(Tooltip.create(CELang.translate("goggles.pack.figures", Math.round(figures.output() * 100),
+				Math.round((figures.fuel() - 1) * 100), Math.round(figures.cooling() * 100))
+				.component()));
+			sizes.add(chosen);
+		}
 		button(x, y + 16, 45, label("layer_down"), () -> view.slice(-1));
 		button(x + 45, y + 16, 45, label("layer_up"), () -> view.slice(1));
 		button(x, y + 32, 45, label("pack"), () -> send(DesignerAction.PACK, 0));
@@ -120,8 +133,11 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		}
 		for (PackSize size : PackSize.values())
 			sizes.get(size.ordinal()).active = designer.packSize() != size;
-		view.render(graphics, view.aim(mouseX, mouseY), designer.report()
+		List<BlockPos> marked = new ArrayList<>(designer.report()
 			.offenders());
+		marked.addAll(designer.report()
+			.faulty());
+		view.render(graphics, view.aim(mouseX, mouseY), marked);
 		graphics.drawString(font, CELang.translate("designer.screen.layer", view.slice() + 1)
 			.component(), view.x + 3, view.y + 3, 0xFFB0B0B0);
 		status(graphics, designer.report());
@@ -140,6 +156,12 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		} else {
 			said.add(CELang.translate("designer.screen.cylinders", report.cylinders())
 				.component());
+			// What is wrong with a cylinder, as goggles would say it; the cylinders at fault are marked in the view
+			int told = 0;
+			for (CylinderFault fault : CylinderFault.values())
+				if (fault.in(report.faults()) && told++ < FAULTS_TOLD)
+					said.add(CELang.translate(fault.langKey())
+						.component());
 			said.add(CELang.translate("designer.screen.casing", report.cells())
 				.component());
 			if (report.figures() != null) {

@@ -1,12 +1,15 @@
 package com.createengines.gametest;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackPorts;
+import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
@@ -20,6 +23,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -47,7 +51,7 @@ public class PackPortsGameTests {
 		throw new AssertionError("No head in the pack");
 	}
 
-	@GameTest(template = "empty", batch = "pack-ports", timeoutTicks = 600)
+	@GameTest(template = "empty_large", batch = "pack-ports", timeoutTicks = 600)
 	public static void fuelPouredIntoAPackReachesItsHead(GameTestHelper helper) {
 		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST)
@@ -137,6 +141,28 @@ public class PackPortsGameTests {
 		helper.assertTrue(end.equals(geared.output()) && geared.face() == Direction.EAST,
 			"A shaft off the train beats the crank's end: " + geared);
 		helper.assertTrue(geared.ratio() == -0.5f, "Its ratio to the crank is the speed it is offered at: " + geared.ratio());
+		helper.succeed();
+	}
+
+	/** The common build: a shaft and a flywheel out of the crank, which the engine counts as its own parts. */
+	@GameTest(template = "empty", batch = "pack-ports")
+	public static void aFlywheelOnTheCranksEndIsWhereThePacksShaftLeaves(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
+		helper.setBlock(new BlockPos(6, 2, 2), TestEngine.axisX(AllBlocks.SHAFT.getDefaultState()));
+		helper.setBlock(new BlockPos(7, 2, 2), TestEngine.axisX(AllBlocks.FLYWHEEL.getDefaultState()));
+		List<BlockPos> blocks = new ArrayList<>();
+		for (int x = 0; x <= 7; x++)
+			for (int y = 1; y <= 6; y++)
+				for (int z = 1; z <= 5; z++)
+					if (!helper.getBlockState(new BlockPos(x, y, z))
+						.isAir())
+						blocks.add(helper.absolutePos(new BlockPos(x, y, z)));
+		PackCasing casing = PackedEngine.casing(helper.getLevel(), PackedDesign.capture(helper.getLevel(), blocks), PackSize.HALF);
+		helper.assertTrue(casing.face() == Direction.EAST && casing.shaft()
+			.getX() == casing.cells()
+				.getX() - 1,
+			"The shaft leaves through the flywheel's end: " + casing);
 		helper.succeed();
 	}
 }

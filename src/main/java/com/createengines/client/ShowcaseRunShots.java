@@ -295,6 +295,15 @@ final class ShowcaseRunShots {
 		lens("refinery_column", 64, 58);
 		shots.add(new Shot("refinery_flare", "refinery", box(5.5, 5, 2.5, 9.5, 9.5, 5.5), 50, 26, -4, -10, 1, 0.86, 0, 3, NO_TIME));
 		lens("refinery_flare", 44, 40);
+		packs(shots);
+	}
+
+	/** The packed engines of 3.0: the sizes in front of the engine they came from, then the designer and the line building one. */
+	private static void packs(List<Shot> shots) {
+		shots.add(new Shot("packed_sizes", "packs", box(0, 0, 4.5, 15.5, 5, 12.5), 168, 150, 26, 22, 0.95, 0.9, 0, 3, NO_TIME));
+		lens("packed_sizes", 66, 62);
+		shots.add(new Shot("pack_line", "packs", box(16.5, 0, 10, 21.5, 3.5, 12.5), 208, 186, 18, 14, 1.06, 0.94, 0, 6, NO_TIME));
+		lens("pack_line", 50, 46);
 	}
 
 	/**

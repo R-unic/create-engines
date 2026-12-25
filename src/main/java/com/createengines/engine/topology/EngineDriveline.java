@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * gear-up stops it, and so does any other kind of block: a starter is not reached through it, and only counts on the
  * crankshaft itself.
  */
-final class EngineDriveline {
+public final class EngineDriveline {
 
 	/** Most kinetic blocks one walk looks through, crankshaft blocks included. */
 	static final int MAX_WALK = 64;
@@ -50,13 +50,13 @@ final class EngineDriveline {
 	}
 
 	/** Whether {@code state} is a plain Create shaft or cogwheel, bare or in any casing. */
-	static boolean isCarrier(BlockState state) {
+	public static boolean isCarrier(BlockState state) {
 		return AllBlocks.SHAFT.has(state) || AllBlocks.COGWHEEL.has(state) || AllBlocks.LARGE_COGWHEEL.has(state)
 			|| state.getBlock() instanceof EncasedShaftBlock || state.getBlock() instanceof EncasedCogwheelBlock;
 	}
 
 	/** Whether {@code state} is a flywheel the engine takes the mass of: Create's, or one of this mod's or a pack's. */
-	static boolean isFlywheel(BlockState state) {
+	public static boolean isFlywheel(BlockState state) {
 		return AllBlocks.FLYWHEEL.has(state) || state.getBlock() instanceof CastFlywheelBlock;
 	}
 

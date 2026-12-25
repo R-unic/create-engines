@@ -8,6 +8,7 @@ import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.engine.topology.EngineDriveline;
 import com.createengines.content.blueprint.EngineAttachments;
 import com.simibubi.create.content.kinetics.base.IRotate;
 
@@ -76,7 +77,7 @@ public record PackPorts(Set<Direction> inlets, @Nullable BlockPos output, @Nulla
 		for (BlockPos pos : ratios.keySet()) {
 			BlockState state = level.getBlockState(pos);
 			boolean crank = crankLine.contains(pos);
-			if (!(state.getBlock() instanceof IRotate rotate) || !crank && members.contains(pos))
+			if (!(state.getBlock() instanceof IRotate rotate) || !crank && members.contains(pos) && !drives(state, ratios.get(pos)))
 				continue;
 			for (Direction side : Direction.values()) {
 				if (!box.leaves(pos, side) || !rotate.hasShaftTowards(level, pos, state, side))
@@ -90,6 +91,14 @@ public record PackPorts(Set<Direction> inlets, @Nullable BlockPos output, @Nulla
 			}
 		}
 		return new PackPorts(inlets, output, face, output == null ? 1 : ratios.get(output));
+	}
+
+	/**
+	 * A member of the engine that is its driveline, not its cam drive: a shaft, cogwheel or flywheel turning with the crank itself.
+	 * A pack's shaft leaves through one as it does through the crank.
+	 */
+	private static boolean drives(BlockState state, float ratio) {
+		return Math.abs(Math.abs(ratio) - 1) < 1e-3f && (EngineDriveline.isCarrier(state) || EngineDriveline.isFlywheel(state));
 	}
 
 	/** Whether a face is an inlet. */

@@ -342,8 +342,8 @@ public final class EngineController {
 		sim.thermal()
 			.setTemperature(motion == null ? 0 : motion.temperature());
 		sim.setCoolant(coolant);
-		sim.setRadiators(layout.radiators()
-			.isEmpty() ? com.createengines.engine.sim.Radiator.NONE : size.cool(new RadiatorBank(level, layout.radiators())));
+		size.cool(sim, layout.radiators()
+			.isEmpty() ? com.createengines.engine.sim.Radiator.NONE : new RadiatorBank(level, layout.radiators()));
 		sim.setThermalLive(true);
 		sim.setAmbientDensity(ambient.airDensity());
 		sim.setAirTemperature(ambient.readBiomeAir());
