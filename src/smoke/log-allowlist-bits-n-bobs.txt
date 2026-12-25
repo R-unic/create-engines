@@ -1,0 +1,8 @@
+# Only in the Bits 'n' Bobs GameTest row, added to log-allowlist.txt there and nowhere else (approved by the author,
+# 2026-12-25). Struts 1.3.1, which Bits 'n' Bobs needs, has a mixin on the client's RenderSystem that it does not keep
+# off a dedicated server, so the server logs an error as it starts. Delete this file when the row moves to a Struts
+# release without the error.
+
+# That one class. The line names no mod, so another asking for RenderSystem is ignored in this row too; every other
+# GameTest run still fails on it.
+RuntimeDistCleaner/DISTXFORM\]: Attempted to load class com/mojang/blaze3d/systems/RenderSystem for invalid dist DEDICATED_SERVER$

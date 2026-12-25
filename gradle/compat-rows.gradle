@@ -71,7 +71,9 @@ def kubeScriptsDir = file('src/smoke/kubejs')
  [name: 'ColdSweat', folder: 'run/gametest-cold-sweat', mods: 'coldSweatRuntime',
   require: 'create_engines.requireColdSweat'],
  [name: 'BitsNBobs', folder: 'run/gametest-bits-n-bobs', mods: 'bitsNBobsRuntime',
-  require: 'create_engines.requireBitsNBobs'],
+  require: 'create_engines.requireBitsNBobs',
+  // This row alone also ignores the error Struts, which the mod needs, logs as a dedicated server starts
+  ownAllow: 'src/smoke/log-allowlist-bits-n-bobs.txt'],
  [name: 'Connected', folder: 'run/gametest-connected', mods: 'connectedRuntime',
   require: 'create_engines.requireConnected']].each { row ->
     def rowDir = file(row.folder)

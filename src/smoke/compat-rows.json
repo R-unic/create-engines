@@ -165,6 +165,7 @@
       "label": "Bits 'n' Bobs 2.3.5",
       "checks": ["bits_n_bobs"],
       "loads": {"bits_n_bobs": "2.3.5"},
+      "allow": ["src/smoke/log-allowlist-bits-n-bobs.txt"],
       "runs": [{"task": "runGameTestServerBitsNBobs", "dir": "run/gametest-bits-n-bobs"}]
     },
     {
