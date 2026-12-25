@@ -7,23 +7,43 @@ from models.core import (
 
 # --- airflow -------------------------------------------------------------------------------------------------------
 
+def rounded(inset, y0, y1, tex, **overrides):
+    """A square lift, inset from the block's sides, with a pixel cut from each corner so that it reads as round."""
+    near, far = inset + 1, 15 - inset
+    return [box((inset, y0, near), (16 - inset, y1, far), tex, **overrides),
+            box((near, y0, inset), (far, y1, near), tex, **overrides),
+            box((near, y0, far), (far, y1, 16 - inset), tex, **overrides)]
+
+
+def walls(x0, x1, y0, y1, tex):
+    """Four walls from x0 to x1 (and as deep) round the air filter's opening, which runs from 4.75 to 11.25."""
+    return [box((x0, y0, x0), (x1, y1, 4.75), tex), box((x0, y0, 11.25), (x1, y1, x1), tex),
+            box((x0, y0, 4.75), (4.75, y1, 11.25), tex), box((11.25, y0, 4.75), (x1, y1, 11.25), tex)]
+
+
 def air_intake():
-    """A back flange, a neck, and a bell in two broad lifts to a cast mouth ring, with a louvred grille over a dark well.
-    The back flange covers the pipe joint and the mouth ring keeps its 13 by 13 outline."""
-    textures = {"body": INTAKE_BELL, "rim": IRON, "grille": "create_engines:block/grille", "well": BLACK,
-                "particle": COPPER}
+    """A cone air filter clamped on the pipe: a back flange, a copper stub, a rubber boot with a hose clamp, then a
+    chrome base ring, a red pleated cone that narrows in lifts and a chrome end cap open on a mesh."""
+    textures = {"flange": INTAKE_FLANGE, "pipe": INTAKE_BELL, "rubber": DARK, "clamp": IRON_BLOCK, "screw": BRASS,
+                "chrome": "create_engines:block/filter_chrome", "pleats": "create_engines:block/filter_pleats",
+                "grille": "create_engines:block/grille", "well": BLACK,
+                "particle": "create_engines:block/filter_pleats"}
     elements = [
-        box((3, 0, 3), (13, 2, 13), "rim"),
-        box((4, 2, 4), (12, 8, 12), "body"),
-        box((3, 8, 3), (13, 10, 13), "body"),
-        box((2.25, 10, 2.25), (13.75, 12, 13.75), "body"),
-        # the dark well, the mouth ring round it and the grille across it
-        box((3, 12, 3), (13, 12.1, 13), "well"),
-        box((1.5, 12, 1.5), (14.5, 14, 3), "rim"),
-        box((1.5, 12, 13), (14.5, 14, 14.5), "rim"),
-        box((1.5, 12, 3), (3, 14, 13), "rim"),
-        box((13, 12, 3), (14.5, 14, 13), "rim"),
-        box((3, 12.7, 3), (13, 12.85, 13), "grille"),
+        flanged(box((3.5, 0, 3.5), (12.5, 1.5, 12.5), "flange")),
+        box((4.5, 1.5, 4.5), (11.5, 3, 11.5), "pipe"),
+        # the boot, the clamp's band round it and the screw that draws the band tight
+        box((3.5, 3, 3.5), (12.5, 5, 12.5), "rubber"),
+        box((3.25, 3.5, 3.25), (12.75, 4.5, 12.75), "clamp"),
+        box((6.5, 3.25, 2.25), (9.5, 4.75, 3.25), "screw"),
+    ]
+    elements += rounded(1, 5, 6.5, "chrome")
+    elements += rounded(1.5, 6.5, 8.75, "pleats")
+    elements += rounded(2.25, 8.75, 11, "pleats")
+    # the open end: the cone's last lift and the end cap's ring are hollow, with a mesh deep over the dark inside
+    elements += walls(3, 13, 11, 13, "pleats") + walls(3, 13, 13, 14.5, "chrome")
+    elements += [
+        box((4.75, 11, 4.75), (11.25, 11.1, 11.25), "well"),
+        box((4.75, 11.6, 4.75), (11.25, 11.7, 11.25), "grille"),
     ]
     write("air_intake/block", textures, elements, render_type="minecraft:cutout")
 

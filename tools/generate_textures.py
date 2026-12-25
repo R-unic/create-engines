@@ -76,6 +76,7 @@ BLUE = ramp("162447", "1f3766", "27498a", "315ba8", "3f73c4", "5589d6", "71a4e2"
 CERAMIC = ramp("8f8672", "a89d86", "bfb39a", "d4c2a4", "e0d2ae", "e8dfc2", "f2ecd6", "fbf8ea")
 WRAP = ramp("3d2c17", "553a1f", "5a4424", "70522e", "7a5a34", "886539", "a58150", "bb9c6c", "cfb78c")
 SCREEN = ramp("0d0f10", "14181a", "1a1f22", "222227", "2a3136", "3c4c52")
+CHROME = ramp("5d666b", "79838a", "939da3", "aab4b9", "c0c9cd", "d6dee1", "eef3f4")
 
 KINDLED = ramp("4a160b", "7a2a0c", "b0440f", "d9651a", "f08c2a", "f9b245", "ffd877")
 SEETHING = ramp("1d2d5a", "2f55a0", "4a84c9", "68b4e0", "9fdcf0", "d0eae9", "ffffff")
@@ -440,6 +441,28 @@ def pleats():
         return folds[x] + shade + (0.5 if (y + 3 * x) % 11 < 3 else 0.0)
 
     return [[pick(CERAMIC, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def filter_pleats():
+    """The air intake's cone filter: red cloth in narrow upright folds, uneven as pressed cloth sits, crossed by the
+    wire mesh that holds them, and in shadow under the end cap."""
+    folds = (4.6, 2.2, 5.2, 2.6, 4.2, 1.8, 4.8, 2.4, 4.4, 2.0, 5.0, 2.6, 4.2, 1.8, 4.6, 2.4)
+
+    def pixel(x, y):
+        # The cone's sides are seen on rows 3 to 10 (the cap above, the base ring below)
+        shade = -1.0 if y == 3 else -0.6 if y >= 9 else 0.0
+        return folds[x] + 0.5 + shade - (0.8 if (y + x // 2) % 3 == 0 else 0.0)
+
+    return [[pick(RED, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def filter_chrome():
+    """The air filter's plated end cap and base ring: bright, with broad slanting glints."""
+
+    def pixel(x, y):
+        return 3.9 + 1.8 * math.sin((x - y) * 2 * math.pi / 9.0 + 1.0) + 0.6 * (hashed(x, y, 41) - 0.5)
+
+    return [[pick(CHROME, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]
 
 
 def finned_core():
@@ -958,7 +981,8 @@ def main():
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),
-                          ("grille", grille), ("pleats", pleats), ("finned_core", finned_core), ("coil_can", coil_can)):
+                          ("grille", grille), ("pleats", pleats), ("filter_pleats", filter_pleats), ("filter_chrome", filter_chrome),
+                          ("finned_core", finned_core), ("coil_can", coil_can)):
         write_png("block/" + name, painter())
     fluid("thin_still", thin_still, 16, 32, 2, THIN_LEVELS)
     fluid("thin_flow", thin_flow, 32, 32, 2, THIN_LEVELS)
