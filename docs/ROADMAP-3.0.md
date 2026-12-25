@@ -45,7 +45,7 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
 | 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode (the benchtop designer moved to 3.0 on 2026-12-20). **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design then; planned for 3.0 since 2026-12-25). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
 | 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16); a **carburetor** that mixes the fuel itself and a **Plasma Injection System**, a better spark plug (author, 2026-12-17); **an `rpmScale` pass** over everything that depends on RPM (author, 2026-12-17) | Medium |
-| 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0; **the benchtop designer**, the headline (author, 2026-12-20 and 2026-12-25); **two-strokes**, a Ported Cylinder (author, 2026-12-25) | Large |
+| 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0; **the benchtop designer**, the headline (author, 2026-12-20 and 2026-12-25); **two-strokes**, a Ported Cylinder (author, 2026-12-25); **temperature mods**: seasons reach the engine and hot parts warm the player (author, 2026-12-25; planned) | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
 not started, and 3.0 is not started; 2.3.1 was dropped by the author on 2026-11-25 and its fixes go out in 2.4. Each shipped release has its sign-off record in [releases](releases), which lists what the machine gate did not see in a running
@@ -2519,6 +2519,8 @@ hot blocks should warm a player (they do not; no check and no gap is listed for 
 
 **Joined `compatMatrix` and the release gate (the author, 2026-12-12).**
 
+**Warming a player is planned for 3.0 (2026-12-25)**, under "Temperature mods".
+
 ### Translations: the baseline (author, 2026-11-29; moved from 2.6 to 2.7 on 2026-12-01; planned)
 
 Spanish, Russian, Portuguese, Mandarin, Hindi, Arabic, French and Turkish (added by the author, 2026-12-01). Measured on
@@ -4473,7 +4475,8 @@ reviewed change with the author's decision on each line. **Candidates, collected
 own section once the author picks it, and it is picked early enough that 2.x can lay any groundwork it needs (for example an API
 piece or a data format) without breaking anything. Until then 3.0 is only the cleanup above.
 
-**The headline is the benchtop designer (author, 2026-12-25).** Two-strokes, below, are a further 3.0 feature.
+**The headline is the benchtop designer (author, 2026-12-25).** Two-strokes and temperature mods, below, are further 3.0
+features.
 
 **Decided and built (the author, 2026-12-24).**
 
@@ -4567,6 +4570,91 @@ two-stroke of its own when the block ships. No API change is needed.
 
 **Recipe (author, 2026-12-25):** a Mechanical Saw cuts the ports into a Cylinder, making a Ported Cylinder; a Precision
 Cylinder cut the same way makes the Precision Ported Cylinder.
+
+### Temperature mods (author, 2026-12-25; planned)
+
+**Asked for by the author on 2026-12-25** as part of 3.0. **Nothing is built.** The hooks below were read from each mod's
+published jar that day; none was run.
+
+**Today.** Engines and batteries read vanilla's biome temperature (`BiomeAir`, `BatteryChemistry`), so a season mod's winter
+changes neither. Nothing of this mod warms a player in a temperature mod; only Create: Cold Sweat has a test row.
+
+**Two directions**, built and tested apart:
+
+1. **The season reaches the engine.** The air at the intakes and a battery's cold follow the season.
+2. **The engine reaches the player.** Hot parts warm someone standing by them.
+
+**The mods** (Modrinth downloads, 2026-12-25). All have a 1.21.1 NeoForge build, and all but Thermoo a 1.20.1 Forge one, for the
+port.
+
+| Mod | Downloads | What it needs | Hook |
+| --- | --- | --- | --- |
+| Serene Seasons | 8.3M | Direction 1 | `sereneseasons.season.SeasonHooks.getBiomeTemperature` |
+| Ecliptic Seasons | 427K | Direction 1 | `EclipticUtil.getTemperatureFloat` |
+| Tough As Nails | 2.3M | Direction 2, on or off only | `TemperatureHelper.registerProximityBlockModifier` |
+| Cold Sweat | 1.2M | Direction 2, with a strength | a `BlockTemp` registered on `BlockTempRegisterEvent` |
+| Homeostatic | 342K | Direction 2 | data: `environment/block_radiation` |
+| Legendary Survival Overhaul | 162K | Direction 2 | data: `legendarysurvivaloverhaul/temperature/blocks` |
+
+Thermoo (with Frostiful and Scorchful) has no Forge 1.20.1 build and is left out until someone asks.
+
+**Seasons.**
+
+- One place answers "how warm is the biome here" for both the intake air and the battery: vanilla's figure, plus the season
+  mod's shift when one is loaded. With none loaded every figure is exactly today's, and the baselines do not move.
+- The shift is taken without the mod's own height cooling, as altitude is already this mod's thin air.
+- An engine reads its air when it is built (and again on a Sable structure). With a season mod it also reads it again on a slow
+  timer. `RatingKey` already holds the air temperature, so a rating follows.
+- No new setting: `altitude.biomeIntakeAir` covers it. Battery cold stays under its own setting.
+- **What it moves.** Serene Seasons' default winter takes 0.8 off a biome of 0.8 or less, so a plains winter is as cold as a
+  snowy plain: about 13% more peak torque where the fuel follows the air (the 2.5.1 table), some 11% less on a fixed
+  gasoline shot of 150%, and a battery as cold as it gets. Hotter and tropical biomes are not shifted. A factory tuned in
+  autumn can drift in winter, so the dyno table goes to the author first and the release record lists it under Exceptions.
+
+**Heat on players.**
+
+- **Sources:** the Radiator and the exhaust heat exchanger by the heat level they already show; then Cylinders, Cylinder Heads
+  and rotor housings by their engine's block temperature. A cold or long-stopped engine gives nothing. Nothing of this mod
+  cools a player.
+- **A cap per place, not per block**, so that a V24 is not 24 campfires: Cold Sweat's `BlockTemp` has a maximum effect, and
+  Tough As Nails only knows hot or not.
+- **Cheap.** These are asked for every block round every player: a cylinder finds its crank by `CylinderSeat` and reads a
+  stored temperature, with no scan.
+- **Data first, where it can be right.** Homeostatic's data entry scales by Create's heat level for a block whose name holds
+  "create", which `create_engines` does. Legendary Survival Overhaul matches block states (or saved block-entity keys) exactly.
+  So in both, the Radiator and exchanger are data only. Engine blocks have no on/off state: in Legendary Survival Overhaul
+  they need a modifier in code, and in Homeostatic they are left out, as a data entry would heat while the engine is off.
+- **No Tough As Nails tags.** Its `heating_blocks` tag reads on/off from a `lit`, `powered`, `enabled` or `active` state; ours
+  have none, so a tagged engine would heat while off.
+- **One server setting** turns engine heat off.
+
+**Not planned.**
+
+- Engines reading a player mod's world temperature (Cold Sweat's, Tough As Nails'): it holds campfires, night and the
+  engine's own heat, so output would follow them.
+- Climate changing the block's temperature or the Radiator's cooling: that moves the Running Hot model, which biome air left
+  alone.
+- Items of this mod for insulation, warmth or drinking.
+
+**Stages**, each finished, tested and committed on its own:
+
+1. Seasons: Serene Seasons, then Ecliptic Seasons. The dyno table, and the author signs off the winter figures.
+2. The Radiator and heat exchanger as heat sources, in all four player mods.
+3. Running engine blocks: Cold Sweat, Tough As Nails, Legendary Survival Overhaul.
+4. Test rows ([COMPAT.md](COMPAT.md)), the port's copy of each hook, README, the listing and [CONFIG.md](CONFIG.md).
+
+**Tests.** A row per mod, with the existing Cold Sweat one extended: a running engine raises the reading, a stopped and cold
+one does not, a tank of this mod's fuel still reads as empty, winter cools the intake air and a battery, and without the mod
+nothing differs. The compile-only dependencies are optional, and no mod's jar is bundled.
+
+**Open for the author** (proposal first):
+
+1. Do seasons move engine figures without being asked? Yes, under `biomeIntakeAir`; the other way is a setting of its own,
+   off.
+2. May an engine room overheat a player? It is a new hazard where a temperature mod is installed. Yes, on by default, capped
+   below what harms on its own in a temperate biome.
+3. Which rows join `compatMatrix` and the gate? Cold Sweat (already in), Tough As Nails and Serene Seasons; the other three
+   are run by hand.
 
 ## Not on this roadmap
 
