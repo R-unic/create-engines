@@ -65,14 +65,14 @@ public class EngineWaterGameTests {
 	}
 
 	/**
-	 * An air intake that opens underwater draws no air, so nothing in the cylinder can burn however long the starter
+	 * An air intake with water over it draws no air, so nothing in the cylinder can burn however long the starter
 	 * turns it, and the cylinder says the intake is flooded rather than covered. Drained, the engine starts.
 	 */
 	@GameTest(template = "empty", timeoutTicks = 1500)
 	public static void floodedIntakeNeverFiresUntilItIsDrained(GameTestHelper helper) {
 		buildSingleCylinder(helper, true);
-		BlockPos mouth = TestEngine.AIR_INTAKE.north();
-		flood(helper, mouth);
+		BlockPos over = TestEngine.AIR_INTAKE.above();
+		flood(helper, over);
 		for (int tick = 20; tick <= 400; tick += 20)
 			helper.runAtTickTime(tick, () -> {
 				EngineSummary summary = summary(helper);
@@ -84,13 +84,26 @@ public class EngineWaterGameTests {
 			int faults = cylinder(helper).faults();
 			helper.assertTrue(CylinderFault.INTAKE_FLOODED.in(faults), "Cylinder should report its flooded intake");
 			helper.assertFalse(CylinderFault.INTAKE_BLOCKED.in(faults), "A flooded intake is not a covered one");
-			helper.setBlock(mouth, Blocks.AIR);
+			helper.setBlock(over, Blocks.AIR);
 		});
 		helper.succeedWhen(() -> {
 			helper.assertTrue(helper.getTick() > 440, "Intake not drained yet");
 			helper.assertFalse(CylinderFault.intakeShut(cylinder(helper).faults()),
 				"A drained intake should be open again: " + cylinder(helper));
 			helper.assertTrue(summary(helper).firing() == 1, "Engine should fire once it has air: " + summary(helper));
+		});
+	}
+
+	/** The intake's end is closed: water against it, with the filter's sides clear and nothing over it, floods nothing. */
+	@GameTest(template = "empty", timeoutTicks = 800)
+	public static void waterAtAnIntakesClosedEndDoesNotFloodIt(GameTestHelper helper) {
+		buildSingleCylinder(helper, true);
+		flood(helper, TestEngine.AIR_INTAKE.north());
+		helper.runAtTickTime(400, () -> {
+			helper.assertFalse(CylinderFault.intakeShut(cylinder(helper).faults()),
+				"Water at the closed end is not at the filter: " + cylinder(helper));
+			helper.assertTrue(summary(helper).firing() == 1, "Engine should fire: " + summary(helper));
+			helper.succeed();
 		});
 	}
 

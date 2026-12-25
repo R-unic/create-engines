@@ -181,16 +181,17 @@ final class PackEffects {
 		for (PackedDesign.Entry entry : view.seen()
 			.entries()) {
 			BlockState state = entry.state();
-			if (!(state.getBlock() instanceof PortOpeningBlock opening) || opening.kind() != kind
-				|| !PortOpeningBlock.isOpen(drawn, entry.offset(), state))
+			if (!(state.getBlock() instanceof PortOpeningBlock opening) || opening.kind() != kind)
 				continue;
-			Direction facing = state.getValue(PortOpeningBlock.FACING);
-			Vec3 normal = Vec3.atLowerCornerOf(facing.getNormal());
-			Vec3 middle = Vec3.atCenterOf(entry.offset())
-				.add(normal.scale(MOUTH))
-				.scale(scale);
-			mouths.add(new Mouth(Vec3.atLowerCornerOf(corner)
-				.add(middle), normal));
+			// An outlet has its mouth, an intake each side of its filter that the design leaves open
+			for (Direction side : PortOpeningBlock.openSides(drawn, entry.offset(), state)) {
+				Vec3 normal = Vec3.atLowerCornerOf(side.getNormal());
+				Vec3 middle = Vec3.atCenterOf(entry.offset())
+					.add(normal.scale(MOUTH))
+					.scale(scale);
+				mouths.add(new Mouth(Vec3.atLowerCornerOf(corner)
+					.add(middle), normal));
+			}
 		}
 		return mouths;
 	}

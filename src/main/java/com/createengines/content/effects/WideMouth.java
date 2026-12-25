@@ -23,14 +23,15 @@ final class WideMouth {
 	private WideMouth() {
 	}
 
-	/** Whether the opening just behind {@code mouth} (a point in the air in front of it) sits on a Hi-flow pipe. */
+	/** Whether the opening that breathes at {@code mouth} (a point in the air just off it) sits on a Hi-flow pipe. */
 	static boolean at(Level level, Vec3 mouth) {
 		BlockPos air = BlockPos.containing(mouth);
 		for (Direction back : Direction.values()) {
 			BlockPos opening = air.relative(back);
 			BlockState state = level.getBlockState(opening);
-			if (state.getBlock() instanceof PortOpeningBlock && state.getValue(PortOpeningBlock.FACING) == back.getOpposite())
-				return level.getBlockState(opening.relative(back))
+			if (state.getBlock() instanceof PortOpeningBlock && PortOpeningBlock.breathesThrough(state, back.getOpposite()))
+				return level.getBlockState(opening.relative(state.getValue(PortOpeningBlock.FACING)
+						.getOpposite()))
 					.getBlock() instanceof PlainManifoldBlock pipe && pipe.wide();
 		}
 		return false;

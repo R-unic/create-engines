@@ -466,6 +466,9 @@ def filter_casing():
             return 9.6
         if x >= 13 or y >= 13:
             return 5.6
+        # the end cap's pressed panel: a groove, shaded along the top and left and lit along the other two sides
+        if 3 <= x <= 10 and 3 <= y <= 10 and (x in (3, 10) or y in (3, 10)):
+            return 6.0 if x == 3 or y == 3 else 9.4
         return 7.8 + 0.8 * math.sin((x + y) * 2 * math.pi / 9.0 + 2.0)
 
     return [[pick(COPPER, pixel(x, y)) for x in range(SIZE)] for y in range(SIZE)]

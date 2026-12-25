@@ -274,11 +274,14 @@ changes how an existing engine behaves says so in its changelog. More on
 - Changed (looks only), **new art by Marcysto**: the Black Box and the Radiator are redrawn, the intake pipes are repainted
   (Intake Manifold, Hi-flow Intake Manifold, and the joints of the Throttle, Carburetor and MAF Sensor), and the mod's cast iron
   and red enamel have new paint wherever they are used. The Intake Manifold's tees now show its riveted junction. The Black
-  Box's outline moves to match its new shape, as the Air Intake's does below, and no saved data or number changes. Resource
+  Box's outline moves to match its new shape, and no saved data or number changes. Resource
   packs that retexture these will show differences.
-- Changed (looks only), **the Air Intake** is an air filter: a square drum of white pleated cloth between a copper base plate
-  and end cap, clamped to a copper stub. Its outline moves to match. It works as before; cleaning polluted air is still the
-  Air Filter's job.
+- Changed (existing builds with a covered intake behave differently), **the Air Intake is an air filter**: a square drum of
+  white pleated cloth between a copper base plate and a closed copper end cap, clamped to a copper stub. It breathes through
+  its four sides. A block on its end no longer shuts it; it is shut only when all four sides are covered, so an intake boxed
+  in round its sides with the end left open, which ran before, now starves. It is flooded when waterlogged, with water over
+  it, or with water on all four sides; water at its end or beside it no longer floods it. Its outline moves to match the
+  new shape. Cleaning polluted air is still the Air Filter's job.
 - Changed (looks only), **the Cylinder Head**: two copper rocker covers on an iron deck in place of its four panes, and riveted
   iron panels inside the copper casing of its sides, from art by Marcysto. The Precision Cylinder Head and both outlines are
   unchanged.

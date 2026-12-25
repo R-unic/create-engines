@@ -1,6 +1,8 @@
 package com.createengines.content.airflow;
 
 import net.minecraft.world.phys.shapes.VoxelShape;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import com.createengines.content.PartShapes;
 import org.jetbrains.annotations.Nullable;
@@ -27,9 +29,10 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import com.mojang.serialization.MapCodec;
 
 /**
- * Where an intake or exhaust network meets the open air. Its mouth ({@link #FACING}) must not be covered by a solid
- * face, or nothing can flow through it. The back of it, opposite the mouth, is what connects: to a pipe, or straight
- * to a cylinder head.
+ * Where an intake or exhaust network meets the open air. An exhaust outlet's mouth ({@link #FACING}) must not be covered
+ * by a solid face, or nothing can flow through it. An air intake is a filter with a closed end: it breathes through its
+ * four sides, and is shut only when all four are covered. The back of either, opposite {@code FACING}, is what connects:
+ * to a pipe, or straight to a cylinder head.
  */
 public class PortOpeningBlock extends DirectionalBlock implements AirflowPort, IWrenchable, ProperWaterloggedBlock {
 
@@ -54,26 +57,68 @@ public class PortOpeningBlock extends DirectionalBlock implements AirflowPort, I
 			.getOpposite();
 	}
 
-	/** Whether air can get in or out of this opening's mouth. */
+	/** Whether air passes through this opening on {@code side}: an outlet's mouth, or one of an intake's filter sides. */
+	public static boolean breathesThrough(BlockState state, Direction side) {
+		Direction facing = state.getValue(FACING);
+		return ((PortOpeningBlock) state.getBlock()).kind == PortKind.INTAKE ? side.getAxis() != facing.getAxis()
+			: side == facing;
+	}
+
+	/** The sides of this opening that air can get through: those it breathes through that no solid face covers. */
+	public static List<Direction> openSides(BlockGetter level, BlockPos pos, BlockState state) {
+		List<Direction> open = new ArrayList<>(4);
+		for (Direction side : Direction.values())
+			if (breathesThrough(state, side) && !covered(level, pos, side))
+				open.add(side);
+		return open;
+	}
+
+	/** Whether air can get in or out of this opening at all. */
 	public static boolean isOpen(BlockGetter level, BlockPos pos, BlockState state) {
-		Direction mouth = state.getValue(FACING);
-		BlockPos front = pos.relative(mouth);
-		return !level.getBlockState(front)
-			.isFaceSturdy(level, front, mouth.getOpposite());
+		return !openSides(level, pos, state).isEmpty();
 	}
 
 	/**
-	 * Whether this opening's mouth is under a fluid, or the opening itself is waterlogged. An intake there draws water,
-	 * not air, and an exhaust cannot push its gas out against it, so a flooded opening counts as shut. (An engine that
-	 * itself sits in a fluid does not run at all: see {@code CylinderFault.SUBMERGED}.)
+	 * Whether this opening is under a fluid, which counts as shut: an intake there draws water, not air, and an exhaust
+	 * cannot push its gas out against it. A waterlogged one always is. An outlet also is with a fluid at its mouth. An
+	 * intake also is with a fluid over it, or with all four sides shut and a fluid what shuts at least one of them, so
+	 * water beside it or against its closed end does not flood it. (An engine that itself sits in a fluid does not run
+	 * at all: see {@code CylinderFault.SUBMERGED}.)
 	 */
 	public static boolean isFlooded(BlockGetter level, BlockPos pos, BlockState state) {
-		BlockPos front = pos.relative(state.getValue(FACING));
-		return !state.getFluidState()
-			.isEmpty() || !level.getFluidState(front)
+		if (!state.getFluidState()
+			.isEmpty())
+			return true;
+		Direction facing = state.getValue(FACING);
+		if (((PortOpeningBlock) state.getBlock()).kind == PortKind.EXHAUST)
+			return wet(level, pos.relative(facing));
+		// Over it, unless that is where its pipe is
+		if (facing != Direction.DOWN && wet(level, pos.above()))
+			return true;
+		boolean anyWet = false;
+		for (Direction side : Direction.values()) {
+			if (!breathesThrough(state, side))
+				continue;
+			if (wet(level, pos.relative(side)))
+				anyWet = true;
+			else if (!covered(level, pos, side))
+				return false;
+		}
+		return anyWet;
+	}
+
+	private static boolean covered(BlockGetter level, BlockPos pos, Direction side) {
+		BlockPos next = pos.relative(side);
+		return level.getBlockState(next)
+			.isFaceSturdy(level, next, side.getOpposite());
+	}
+
+	private static boolean wet(BlockGetter level, BlockPos cell) {
+		return !level.getFluidState(cell)
 			.isEmpty()
-			// On a moving structure, the sea the mouth is in is in the world and not in the plot
-			|| level instanceof net.minecraft.world.level.Level world && com.createengines.compat.sable.SableCompat.fluidInWorldAt(world, front);
+			// On a moving structure, the sea round it is in the world and not in the plot
+			|| level instanceof net.minecraft.world.level.Level world
+				&& com.createengines.compat.sable.SableCompat.fluidInWorldAt(world, cell);
 	}
 
 	@Override
@@ -139,7 +184,10 @@ public class PortOpeningBlock extends DirectionalBlock implements AirflowPort, I
 	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock,
 								   BlockPos neighborPos, boolean movedByPiston) {
 		super.neighborChanged(state, level, pos, neighborBlock, neighborPos, movedByPiston);
-		if (neighborPos.equals(pos.relative(state.getValue(FACING))))
+		Direction facing = state.getValue(FACING);
+		// An outlet minds its mouth; an intake its sides and what is over it, so everything but its pipe
+		if (kind == PortKind.EXHAUST ? neighborPos.equals(pos.relative(facing))
+			: !neighborPos.equals(pos.relative(facing.getOpposite())))
 			EngineTopology.markDirty(level, pos);
 	}
 }
