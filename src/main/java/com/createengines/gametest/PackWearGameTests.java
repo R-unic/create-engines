@@ -94,7 +94,7 @@ public class PackWearGameTests {
 	}
 
 	/** An engine's wear mode is read when it is built, and a design level is in no topology index to be rebuilt: the pack does it. */
-	@GameTest(template = "empty", batch = SWITCH, timeoutTicks = 400)
+	@GameTest(template = "empty_large", batch = SWITCH, timeoutTicks = 400)
 	public static void aPackCarriesOnWhenTheWearModeIsSwitched(GameTestHelper helper) {
 		GameTestConfig.wearMode(false);
 		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState()
@@ -116,7 +116,7 @@ public class PackWearGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = OFF, timeoutTicks = 400)
+	@GameTest(template = "empty_large", batch = OFF, timeoutTicks = 400)
 	public static void aPackSendsItsEngineFiguresToTheClient(GameTestHelper helper) {
 		GameTestConfig.wearMode(false);
 		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState()

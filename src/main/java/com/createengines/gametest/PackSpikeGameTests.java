@@ -215,7 +215,7 @@ public class PackSpikeGameTests {
 			helper.succeed();
 		} finally {
 			Tuning.altitudeThinning = thinning;
-			setBiomeAir(false);
+			setBiomeAir(true);
 		}
 	}
 }

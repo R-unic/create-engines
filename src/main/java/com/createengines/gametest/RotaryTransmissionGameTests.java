@@ -112,9 +112,10 @@ public class RotaryTransmissionGameTests {
 
 	/**
 	 * Banjo0300's report (2026-12-14): a rotary turning 818 rpm into a transmission in sixth gear (ratio 4.26) should
-	 * turn the output at about 190 rpm and read 36. Create's speed limit and the engine scale are raised as in his world.
+	 * turn the output at about 190 rpm and read 36. Create's speed limit and the engine scale are raised as in his world,
+	 * which is global, so it has a batch of its own.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 2000)
+	@GameTest(template = "empty", batch = "rotary-raised-scale", timeoutTicks = 2000)
 	public static void aHighSpeedRotaryInSixthGearTurnsTheOutputAtItsRatio(GameTestHelper helper) {
 		var limit = com.simibubi.create.infrastructure.config.AllConfigs.server().kinetics.maxRotationSpeed;
 		int limitBefore = limit.get();

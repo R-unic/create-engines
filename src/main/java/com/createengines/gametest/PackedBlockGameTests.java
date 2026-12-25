@@ -36,6 +36,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class PackedBlockGameTests {
 
+	/** Outside the engine the design is captured from, and inside the structure: a neighbouring test's clearing would erase it. */
 	private static final BlockPos PACK = new BlockPos(12, 2, 2);
 
 	private static BlockState packState(boolean wet) {
@@ -68,7 +69,7 @@ public class PackedBlockGameTests {
 		throw new AssertionError("No head in the pack");
 	}
 
-	@GameTest(template = "empty", batch = "pack-block", timeoutTicks = 600)
+	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 600)
 	public static void aPackedBlockTurnsTheShaftOnItsFace(GameTestHelper helper) {
 		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.HALF);
 		helper.runAfterDelay(300, () -> {
@@ -84,7 +85,7 @@ public class PackedBlockGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = "pack-block", timeoutTicks = 800)
+	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 800)
 	public static void aPackedBlockKeepsWhatItBurntThroughASave(GameTestHelper helper) {
 		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.HALF);
 		BlockPos copy = PACK.offset(0, 0, 4);
@@ -113,7 +114,7 @@ public class PackedBlockGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = "pack-block", timeoutTicks = 800)
+	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 800)
 	public static void aBrokenPackDropsItsDesignAndPlacingItBringsItBack(GameTestHelper helper) {
 		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.QUARTER);
 		helper.runAfterDelay(300, () -> {
@@ -137,7 +138,7 @@ public class PackedBlockGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = "pack-block", timeoutTicks = 400)
+	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 400)
 	public static void aWaterloggedPackDoesNotRun(GameTestHelper helper) {
 		PackedEngineBlockEntity pack = packAt(helper, PACK, true, PackedEngineGameTests.design(helper), PackSize.HALF);
 		helper.runAfterDelay(150, () -> {
@@ -148,7 +149,7 @@ public class PackedBlockGameTests {
 		});
 	}
 
-	@GameTest(template = "empty", batch = "pack-block")
+	@GameTest(template = "empty_large", batch = "pack-block")
 	public static void aPackWithNoDesignSitsIdle(GameTestHelper helper) {
 		helper.setBlock(PACK, packState(false));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);

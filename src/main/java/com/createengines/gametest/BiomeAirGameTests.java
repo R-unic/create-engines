@@ -57,7 +57,8 @@ public class BiomeAirGameTests {
 	}
 
 	private static void restore() {
-		setting(false);
+		// The shipped value, which every other test runs with
+		setting(true);
 		UNPAINT.forEach(Runnable::run);
 		UNPAINT.clear();
 	}
