@@ -36,7 +36,9 @@ FILE_RULES = [
     (BASE + 'gametest/ColdSweatCompatGameTests.java', r'\.getHoverName\(\)', '.getDisplayName()'),
     # 1.20.1's data folder for recipes is plural, in this mod's jar and the others'
     (BASE + 'gametest/CompatInterferenceGameTests.java', r'\.equals\("recipe"\)', '.equals("recipes")'),
-    (BASE + 'gametest/CompatInterferenceGameTests.java', r'json\.has\("neoforge:conditions"\)', 'json.has("conditions")'),
+    # A conditional recipe is skipped, as in the main build; 1.20.1 also writes one as a recipe of type forge:conditional
+    (BASE + 'gametest/CompatInterferenceGameTests.java', r'json\.has\("neoforge:conditions"\)',
+     'json.has("conditions") || json.has("type") && "forge:conditional".equals(json.get("type").getAsString())'),
     # 1.20.1's recipes come without holders: the shim's holder takes any value, so it is cast
     (BASE + 'gametest/CompatInterferenceGameTests.java', r'recipe\.value\(\)\s*\.getResultItem\(',
      '((net.minecraft.world.item.crafting.Recipe<?>) recipe.value()).getResultItem('),
