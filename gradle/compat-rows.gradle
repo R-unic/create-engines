@@ -56,6 +56,21 @@ def verifyOutput = sourceSets.main.output + project(':sim').sourceSets.main.outp
 def allowlist = file('src/smoke/log-allowlist.txt')
 def kubeScripts = fileTree('src/smoke/kubejs')
 def kubeScriptsDir = file('src/smoke/kubejs')
+// Puts the scripts of src/smoke/kubejs, and no others, in a run's game folder
+def installKubeScripts = { File gameDir ->
+    def target = new File(gameDir, 'kubejs')
+    target.deleteDir()
+    kubeScripts.files.each { script ->
+        def copy = new File(target, kubeScriptsDir.toPath().relativize(script.toPath()).toString())
+        copy.parentFile.mkdirs()
+        copy.bytes = script.bytes
+    }
+}
+// The client row too: its audit looks at the models of the parts the startup script makes
+def kubeClientDir = file('run/smoke-client-kubejs')
+tasks.matching { it.name == 'runSmokeAuditKubejs' }.configureEach {
+    doFirst { installKubeScripts(kubeClientDir) }
+}
 
 [[name: 'Cc', folder: 'run/gametest-cc', mods: 'ccRuntime'],
  [name: 'Kubejs', folder: 'run/gametest-kubejs', mods: 'kubejsRuntime'],
@@ -117,13 +132,7 @@ def kubeScriptsDir = file('src/smoke/kubejs')
             modsDir.mkdirs()
             rowMods.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes }
             if (scripts) {
-                def target = new File(rowDir, 'kubejs')
-                target.deleteDir()
-                kubeScripts.files.each { script ->
-                    def copy = new File(target, kubeScriptsDir.toPath().relativize(script.toPath()).toString())
-                    copy.parentFile.mkdirs()
-                    copy.bytes = script.bytes
-                }
+                installKubeScripts(rowDir)
             }
         }
     }

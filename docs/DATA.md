@@ -2,7 +2,8 @@
 
 Every data file a data pack, a mod's resources or a script can supply to Create: Engine Engineer: what it is called, where it
 goes, every key, its range and what the key does. Settings in the TOML config files are in [CONFIG.md](CONFIG.md); how to do
-common jobs with these files is in [PACKS.md](PACKS.md).
+common jobs with these files is in [PACKS.md](PACKS.md). On 1.21.1, KubeJS server scripts can write them too
+([INTEGRATIONS.md](INTEGRATIONS.md#fuels-and-parts)).
 
 Names, keys, defaults and ranges of the `fuel`, `part_stats` and `part_effect` data maps and the `part_effects` and `cam_profiles` files are **frozen at 2.0**
 (see [API.md](API.md) for the API's version): a key is never removed or renamed in 2.x, only added. A test

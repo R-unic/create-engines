@@ -18,11 +18,14 @@ data file. If you are writing a mod that adds to engines, read [ADDONS.md](ADDON
 | Change when the valves open and shut | `cam_profiles` | [DATA.md](DATA.md#cam-profiles-when-the-valves-open) |
 | Change how fuels are refined | `create_engines:refining` recipes | [DATA.md](DATA.md#refining-recipes) |
 | Change recipes of the mod's blocks | ordinary recipe overrides | [DATA.md](DATA.md#other-tags-and-recipes) |
-| React to an engine starting, stalling or reaching a milestone | KubeJS events | [INTEGRATIONS.md](INTEGRATIONS.md) |
+| React to an engine starting, stalling or reaching a milestone | KubeJS events | [INTEGRATIONS.md](INTEGRATIONS.md#kubejs) |
+| Add a cylinder, head or flywheel of your own | a KubeJS startup script | [INTEGRATIONS.md](INTEGRATIONS.md#blocks-of-your-own) |
+| Do the data jobs above from a script | KubeJS's `CreateEnginesEvents.data` | [INTEGRATIONS.md](INTEGRATIONS.md#fuels-and-parts) |
 | Read an engine from a computer | the CC: Tweaked peripheral | [INTEGRATIONS.md](INTEGRATIONS.md) |
 
-What you cannot do from data: make a block. A third tier of cylinder or a flywheel of your own needs an addon's block, which your
-data can then tune; see [ADDONS.md](ADDONS.md).
+What you cannot do from data: make a block. A third tier of cylinder or a flywheel of your own takes a KubeJS startup script
+([INTEGRATIONS.md](INTEGRATIONS.md#blocks-of-your-own)) or an addon's block ([ADDONS.md](ADDONS.md)), which your data can then
+tune.
 
 ## Where the files go
 
@@ -137,23 +140,25 @@ same way. A slot that is empty, or holds an item none of them takes, runs the ro
 recipe name sorts first (so diesel over an empty slot is still the gasoline route). A column that runs out of catalyst keeps its route.
 
 The fields are in [DATA.md](DATA.md#refining-recipes). JEI and EMI list the routes, so a route you add is visible to players.
-(The script above uses KubeJS's ordinary recipe functions; this mod's CI loads KubeJS but has not run these exact lines.)
+(The script above uses KubeJS's ordinary recipe functions; this mod's CI has not run these exact lines.) The route can also be
+built argument by argument: [INTEGRATIONS.md](INTEGRATIONS.md#refining-routes).
 
 ### 5. Script around engines
 
-KubeJS sees two events and one global (`CreateEnginesEvents.stateChanged`, `CreateEnginesEvents.milestone` and
-`CreateEngines.engineAt(level, pos)`), all read-only; see [INTEGRATIONS.md](INTEGRATIONS.md). A CC: Tweaked computer can read an
-engine, and its firing order, through the `create_engines_engine` peripheral. Neither can change an engine, so neither can break a world.
+KubeJS hears an engine start, stall or reach a milestone and can ask about it
+(`CreateEnginesEvents.stateChanged`, `CreateEnginesEvents.milestone` and `CreateEngines.engineAt(level, pos)`); see
+[INTEGRATIONS.md](INTEGRATIONS.md#watching-engines). A CC: Tweaked computer can read an engine, and its firing order, through the
+`create_engines_engine` peripheral. Neither can change a running engine.
 
-KubeJS can also write data pack files from a script, if you prefer to keep everything in one place; the file only has to end
-up at the paths above. See KubeJS's own documentation for its data-pack functions: this mod does not ship any script helpers for data.
+To keep everything in one place, `CreateEnginesEvents.data` writes the files of sections 1 to 4 from a server script
+([INTEGRATIONS.md](INTEGRATIONS.md#fuels-and-parts)).
 
 **CraftTweaker and Open Loader need nothing from this mod.** Everything a pack changes is an ordinary data pack file, and
 refining routes are ordinary recipes of the type `create_engines:refining`. Open Loader only loads data packs from a folder in
 `config/openloader/data`, so the files in sections 1 to 4 go there unchanged. CraftTweaker works with any recipe type through its
 recipe manager (`<recipetype:create_engines:refining>`), so it can list, remove and add routes without a plugin. Neither has been
 run against this mod; both follow from the files being plain data. Fuels, part stats and tuning are data files and config rather
-than recipes, so CraftTweaker has no function for them: write the file (or use KubeJS, which can write one from a script).
+than recipes, so CraftTweaker has no function for them: write the file (or use KubeJS's data event).
 
 ## Checking your work: `/ce`
 

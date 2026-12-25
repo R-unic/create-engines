@@ -26,6 +26,6 @@ ServerEvents.recipes(event => {
 
   event.custom(Object.assign({ type: 'create_engines:refining' }, recipe(100))).id('kubejs:ce_compat_custom')
 
-  // This mod ships no recipe schema, so the builder by name takes the whole recipe as one object
+  // The builder by name takes the whole recipe as one object too, as it did before it had a schema
   event.recipes.create_engines.refining(recipe(101)).id('kubejs:ce_compat_named')
 })

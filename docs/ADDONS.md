@@ -368,7 +368,8 @@ addon to it. Copy it to start an addon that is more than a retuned part.
 
 ## A cylinder of your own
 
-A third tier of cylinder (or a head) is a block, a model and two data files, and no simulation code:
+A third tier of cylinder (or a head) is a block, a model and two data files, and no simulation code. A pack with KubeJS needs
+no Java for it at all ([INTEGRATIONS.md](INTEGRATIONS.md#blocks-of-your-own)); a mod does it like this:
 
 1. Make the block with `PartBlocks.cylinder(properties)` (or `PartBlocks.cylinderHead(properties)`), register it with the game under
    your own id with your own model and texture, and tell the mod about it with `PartBlocks.register(modBus, () -> yourBlock)`. The

@@ -89,7 +89,8 @@ file records the version it was taken at. Behaviour is not covered by this file:
 
 The names a KubeJS script and a pack's data maps use are guarded the same way by `ScriptAndDataSurfaceTest` against
 `src/test/resources/compat/script-surface.txt` (the `CreateEnginesEvents` group and its two events with their fields, the
-`CreateEngines` global, and the keys, defaults and ranges of the `fuel` and `part_stats` data maps). Removing or changing a line
+`CreateEngines` global, the data event's methods, the `create_engines:cylinder`, `cylinder_head` and `flywheel` block types
+and their methods, the refining recipe's keys, and the keys, defaults and ranges of the `fuel` and `part_stats` data maps). Removing or changing a line
 is a major change; adding one is a minor change (`SURFACE_REGEN=1`, raise `ApiVersion.MINOR`). The CC: Tweaked peripheral's
 method names are not in that file.
 

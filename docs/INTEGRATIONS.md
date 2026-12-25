@@ -1,12 +1,13 @@
 # Scripts and computers
 
-Create: Engine Engineer can be watched from a ComputerCraft computer and from KubeJS server scripts. Both are **read-only**:
-they look at an engine and tell you what it is doing. Neither can change an engine, and neither is needed to play. Without the
-other mod nothing here loads. Both sit on the public API (`com.createengines.api`, frozen at 2.0, see API.md), so they report
-the same thing the Display Link and the advancement checks do.
+Create: Engine Engineer can be watched from a ComputerCraft computer, and watched and customised from KubeJS scripts.
+Neither mod is needed to play, and without it nothing here loads. Watching is **read-only** and sits on the public API
+(`com.createengines.api`, frozen at 2.0, see API.md), so it reports the same thing the Display Link and the advancement checks
+do: nothing here changes a running engine.
 
-Changing engines rather than watching them is done with data and config ([PACKS.md](PACKS.md)) or, in Java, with the
-extension point ([ADDONS.md](ADDONS.md)).
+What KubeJS can change is what a pack's data and an addon's blocks can: recipes, the engine's data files and new cylinders,
+heads and flywheels (below). The data files themselves are described in [PACKS.md](PACKS.md), and a new kind of engine part
+needs Java ([ADDONS.md](ADDONS.md)).
 
 ## CC: Tweaked
 
@@ -66,7 +67,17 @@ A **Display Link** shows the order with no computer at all: set it against a cra
 
 ## KubeJS
 
-Server scripts get two events and one global (KubeJS 7, Minecraft 1.21.1).
+KubeJS 7 on Minecraft 1.21.1 has all of this. The 1.20.1 build's KubeJS has the two watching events, the global and
+`event.custom` recipes, and none of the typed recipe, the script's own blocks or the data event.
+
+| To | Use | In |
+|---|---|---|
+| Hear engines and ask about them | `CreateEnginesEvents.stateChanged`, `.milestone`, `CreateEngines` | server scripts |
+| Add and remove refining routes | `event.recipes.create_engines.refining` | server scripts |
+| Add fuels and retune parts | `CreateEnginesEvents.data` | server scripts |
+| Make cylinders, heads and flywheels | `create_engines:cylinder`, `cylinder_head`, `flywheel` block types | startup scripts |
+
+### Watching engines
 
 ```js
 CreateEnginesEvents.stateChanged(event => {
@@ -88,6 +99,81 @@ console.log(CreateEngines.firingOrder(level, block.pos).stream().map(step => ste
 `stateChanged` has `level`, `pos` (the engine's primary crankshaft), `from` and `to` (lower case state names), `started` and
 `stalled`. `milestone` has `level`, `pos` and `milestone`; a script should ignore a milestone name it does not know, since new
 ones may be added. Neither event can be cancelled. A script that throws is logged and never stops an engine's tick.
+
+### Refining routes
+
+```js
+ServerEvents.recipes(event => {
+  // product, then feed; everything else is optional
+  event.recipes.create_engines.refining(Fluid.of('mymod:kerosene', 800), Fluid.sizedIngredientOf('create_engines:diesel', 1000))
+    .heat('heated')          // 'none', 'heated' or 'superheated'
+    .speed(0.6)
+    .catalyst({ ingredient: 'minecraft:glowstone_dust', feed_per_item: 1000 })
+})
+```
+
+`.compression(true)` and `.bed(true)` ask for a Compression Condenser or a Catalyst Section, as in the file
+([DATA.md](DATA.md#refining-recipes)). The whole recipe can also be given as one object, to `refining({...})` or
+`event.custom({...})`. Remove a route with `event.remove`, like any recipe.
+
+### Fuels and parts
+
+`CreateEnginesEvents.data` writes the engine's data files from a script, at the start and at each `/reload`. Each method takes
+the keys of the file it stands for, which [DATA.md](DATA.md) lists with their ranges.
+
+```js
+CreateEnginesEvents.data(event => {
+  // A new fuel, by fluid id or by tag ('#c:rocket_fuel'); giving a shipped fuel's id replaces its numbers
+  event.fuel('mymod:rocket_fuel', { energy_per_mb: 48, autoignition_temperature: 3.0, air_per_mb: 1.3 })
+
+  // Every plain cylinder (or precision_cylinder, or rotor_housing for the rotary chamber)
+  event.partStats('create_engines:cylinder', { friction_static: 0.8 })
+
+  // What a precision part does (bore, head, piston, injector, ...)
+  event.partEffects('create_engines:bore', { compression_ratio: 1.35, friction_viscous: 0.7 })
+
+  // Numbers for a block of an addon's or a script's own
+  event.partEffects('mypack:racing', { breathing: 1.15 })
+  event.partEffect('racing_addon:racing_cylinder', 'mypack:racing')
+  event.flywheel('racing_addon:racing_flywheel', { primary_inertia: 0.8, secondary_inertia: 1.5 })
+
+  // What a size of Packed Engine costs, and when the valves open
+  event.packFigures('create_engines:quarter_pack_casing', { output: 0.4, fuel: 1.05, cooling: 0.2 })
+  event.camProfile('create_engines:valve', { duration: 260 })
+})
+```
+
+A data map entry (`fuel`, `partStats`, `partEffect`, `flywheel`, `packFigures`) with an unknown id or a value out of range is a
+script error naming it. The two file methods are checked when the game reads the file, and `/ce parts` lists a refused one.
+These entries sit above the mod's own files and below the pack's `kubejs/data` folder. `/ce fuels` and `/ce parts` show the
+result.
+
+### Blocks of your own
+
+A startup script can make a cylinder, a head or a flywheel. It is the mod's own kind of block under your id, so the engine
+takes it where it takes ours, with no Java.
+
+```js
+StartupEvents.registry('block', event => {
+  event.create('mypack:racing_cylinder', 'create_engines:cylinder')
+    .partEffect({ compression_ratio: 1.15, friction_viscous: 0.8 })   // numbers, or the id of a part_effects file
+    .textures({ frame: 'mypack:block/racing_frame' })
+  event.create('mypack:racing_head', 'create_engines:cylinder_head')
+    .partEffect('mypack:racing_cylinder')                             // shares the cylinder's numbers
+  event.create('mypack:heavy_flywheel', 'create_engines:flywheel')
+    .inertia(1.2)                                                     // or .inertia(0.6, 2.0) with a sprung second mass
+})
+```
+
+- **Effect.** The effect is multiplied in after the precision parts, as an addon's is ([ADDONS.md](ADDONS.md#a-cylinder-of-your-own)),
+  and counts once for each cylinder however many of its blocks name it. A cylinder or head with none is a plain one.
+- **Flywheel.** One with no `inertia` adds nothing.
+- **Look.** Each block starts as the mod's plain one. Retexture it with `.textures({...})` (cylinder: `frame`, `rim`, `glass`;
+  head: `side`, `top`, `panel`, `deck`, `cover`), or give a model of your own with `.parentModel(...)` or a file under
+  `kubejs/assets`. A flywheel takes a whole model, drawn along the Y axis.
+- **The rest.** Hardness, sound, tags, the item and the name work as for any KubeJS block; recipes are ordinary KubeJS
+  recipes. Block callbacks such as `rightClick` and `randomTick` are not called.
+- Taking a script's block out of the script takes it out of the world, as with any KubeJS block.
 
 ## Jade
 
@@ -127,11 +213,11 @@ could not be tried. Other mods that offer Forge Energy should work the same way 
 ## Checked how
 
 Each mod has a compatibility-matrix row (`runSmokeAuditKubejs`, `runSmokeAuditCc`, see COMPAT.md): the audit runs with the mod
-loaded and fails unless the other mod found this one's plugin or peripheral. For KubeJS the audit posts the public events and
-requires a script listener to receive them; for CC: Tweaked it asks the world for the peripheral on a running engine's
+loaded and fails unless the other mod found this one's plugin or peripheral. For KubeJS the audit posts the public events,
+requires a script listener to receive them and checks that a startup script's blocks are drawn; for CC: Tweaked it asks the world for the peripheral on a running engine's
 crankshaft and reads the engine through it. What has **not** been checked is a real script or a real computer program run by a
 player: the rows prove the wiring, not the wording of the examples above.
 
-The GameTest runs behind the compatibility scores go further: a real computer runs a program that reads an engine, and a
-real server script hears one start. What each integration does not do is listed in
+The GameTest runs behind the compatibility scores go further: a real computer runs a program that reads an engine, and real
+scripts hear one start, add recipes and data, and build and run an engine with a script's own cylinder and head. What each integration does not do is listed in
 [COMPAT-CHECKS.md](COMPAT-CHECKS.md).

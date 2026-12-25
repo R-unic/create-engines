@@ -43,6 +43,21 @@ data part_stats intake_flow optional 1.0 range 0.1..10
 data part_stats max_fuel_per_shot optional 1.0 range 0.1..10
 script CreateEngines.engineAt(Level level, BlockPos pos) -> EngineView
 script CreateEngines.firingOrder(Level level, BlockPos pos) -> List<FiringStep>
+script block create_engines:cylinder.partEffect(Object value)
+script block create_engines:cylinder_head.partEffect(Object value)
+script block create_engines:flywheel.inertia(double primary)
+script block create_engines:flywheel.inertia(double primary, double secondary)
+script block type create_engines:cylinder
+script block type create_engines:cylinder_head
+script block type create_engines:flywheel
+script data event.camProfile(ResourceLocation file, JsonObject profile)
+script data event.flywheel(String block, JsonObject masses)
+script data event.fuel(String fluid, JsonObject properties)
+script data event.packFigures(String item, JsonObject figures)
+script data event.partEffect(String block, ResourceLocation effect)
+script data event.partEffects(ResourceLocation file, JsonObject scales)
+script data event.partStats(String block, JsonObject scales)
+script event data server EngineDataKubeEvent
 script event group CreateEnginesEvents
 script event milestone server EngineMilestoneKubeEvent
 script event stateChanged server EngineStateKubeEvent
@@ -56,3 +71,10 @@ script field EngineStateKubeEvent.stalled : boolean
 script field EngineStateKubeEvent.started : boolean
 script field EngineStateKubeEvent.to : String
 script global CreateEngines
+script recipe create_engines.refining key bed
+script recipe create_engines.refining key catalyst
+script recipe create_engines.refining key compression
+script recipe create_engines.refining key feed
+script recipe create_engines.refining key heat
+script recipe create_engines.refining key product
+script recipe create_engines.refining key speed

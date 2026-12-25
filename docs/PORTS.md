@@ -43,6 +43,9 @@ These follow from the Minecraft and loader version, not from the engines:
 
 - **Data maps.** Fuels, part stats and other parts-as-data use NeoForge data maps, which 1.20.1 does not have. The port
   reads the same files through another mechanism (the spike showed one that works).
+- **KubeJS.** The 1.20.1 build runs on KubeJS 6, which has the two engine events, the `CreateEngines` global and
+  `event.custom` recipes. The typed refining recipe, `CreateEnginesEvents.data` and the script's own cylinders, heads and
+  flywheels are 1.21.1 only.
 - **Saved worlds do not move between builds.** A world saved on 1.21.1 cannot be opened on 1.20.1, and the mod makes no
   attempt to convert it. Blueprints shared as text are the one thing meant to cross, and only between builds that say so.
 - **Items and recipes** use each version's own formats. Recipes, advancements and Ponder pages should match the main

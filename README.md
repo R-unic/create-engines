@@ -237,7 +237,8 @@ work as oil and coolant.
 - [docs/PACKS.md](docs/PACKS.md): rebalancing, adding fuels, retuning parts and adding refining routes.
 - [docs/CONFIG.md](docs/CONFIG.md): every setting, the three presets side by side, and where the 1.x keys went.
 - [docs/DATA.md](docs/DATA.md): fuels, part effects, part stats, refining recipes and tags.
-- [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md): what KubeJS scripts and CC: Tweaked computers can read.
+- [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md): what KubeJS scripts can change (fuels, parts, recipes, new cylinders, heads and
+  flywheels) and what they and CC: Tweaked computers can read.
 - [docs/ADDONS.md](docs/ADDONS.md): writing an addon. [docs/API.md](docs/API.md) lists the frozen surface and the API's
   version. Example addons: [parts](examples/racing-addon) and [an opposed-piston engine](examples/opposed-piston-addon).
 

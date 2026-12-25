@@ -41,6 +41,8 @@ class DocsMembersTest {
 			}
 		// The name a KubeJS script knows this one by, which is also the mod's main class
 		found.merge("CreateEngines", found.get("CreateEnginesBinding"), String::concat);
+		// Its events, one of which is its own file (the 1.20.1 build leaves it out)
+		found.merge("CreateEnginesEvents", found.get("CreateEnginesDataEvents"), String::concat);
 		return found;
 	}
 

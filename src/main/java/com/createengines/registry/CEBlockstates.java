@@ -14,6 +14,7 @@ import com.createengines.content.battery.BatteryBlock;
 import com.createengines.engine.sim.BatteryChemistry;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.head.CylinderHeadBlock;
+import com.createengines.content.head.HeadModels;
 import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.sump.SumpBlock;
 import com.simibubi.create.AllBlocks;
@@ -65,7 +66,7 @@ final class CEBlockstates {
 			return p.models()
 				.getExistingFile(p.modLoc(s.hasProperty(com.createengines.content.Encasing.WINDOWED)
 					&& s.getValue(com.createengines.content.Encasing.WINDOWED) ? "block/engine_casing/window"
-						: "block/" + casingModelFolder(s.getValue(Encasing.STYLE)) + "/encased"));
+						: "block/" + s.getValue(Encasing.STYLE).modelFolder() + "/encased"));
 		return AssetLookup.partialBaseModel(c, p);
 	}
 
@@ -161,24 +162,9 @@ final class CEBlockstates {
 	 */
 	static net.neoforged.neoforge.client.model.generators.ModelFile headModel(
 		DataGenContext<Block, CylinderHeadBlock> c, RegistrateBlockstateProvider p, BlockState s) {
-		boolean injector = s.getValue(CylinderHeadBlock.HAS_INJECTOR);
-		boolean plug = s.getValue(CylinderHeadBlock.HAS_SPARK_PLUG);
-		boolean assist = injector && s.getValue(CylinderHeadBlock.HAS_ASSIST);
-		boolean coil = plug && s.getValue(CylinderHeadBlock.HAS_COIL);
-		if (plug && s.getValue(CylinderHeadBlock.PLASMA))
-			return assist ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plasma")
-				: injector ? AssetLookup.partialBaseModel(c, p, "injector", "plasma")
-				: AssetLookup.partialBaseModel(c, p, "plasma");
-		if (assist)
-			return plug ? (coil ? AssetLookup.partialBaseModel(c, p, "injector_assist", "plug", "coil")
-				: AssetLookup.partialBaseModel(c, p, "injector_assist", "plug"))
-				: AssetLookup.partialBaseModel(c, p, "injector_assist");
-		if (injector && plug)
-			return coil ? AssetLookup.partialBaseModel(c, p, "injector", "plug", "coil")
-				: AssetLookup.partialBaseModel(c, p, "injector", "plug");
-		if (plug)
-			return coil ? AssetLookup.partialBaseModel(c, p, "plug", "coil") : AssetLookup.partialBaseModel(c, p, "plug");
-		return AssetLookup.partialBaseModel(c, p, injector ? "injector" : "");
+		return AssetLookup.partialBaseModel(c, p, HeadModels.suffix(s.getValue(CylinderHeadBlock.HAS_INJECTOR),
+			s.getValue(CylinderHeadBlock.HAS_SPARK_PLUG), s.getValue(CylinderHeadBlock.HAS_ASSIST),
+			s.getValue(CylinderHeadBlock.HAS_COIL), s.getValue(CylinderHeadBlock.PLASMA)));
 	}
 
 	/** The model a cylinder shows: its own, or a plain casing cube once clad. */
@@ -186,13 +172,8 @@ final class CEBlockstates {
 		com.tterrag.registrate.providers.DataGenContext<Block, ? extends Block> c, RegistrateBlockstateProvider p,
 		BlockState s) {
 		return s.getValue(Encasing.ENCASED) ? p.models()
-			.getExistingFile(p.modLoc("block/" + casingModelFolder(s.getValue(Encasing.STYLE)) + "/block"))
+			.getExistingFile(p.modLoc("block/" + s.getValue(Encasing.STYLE).modelFolder() + "/block"))
 			: AssetLookup.partialBaseModel(c, p);
-	}
-
-	/** The model folder of the casing block a plate is made of (plain casing keeps its original folder). */
-	static String casingModelFolder(CasingStyle style) {
-		return style == CasingStyle.PLAIN ? "engine_casing" : "engine_" + style.getSerializedName() + "_casing";
 	}
 
 	/** A part that Engine Casing covers whole: every face of it joins the casing beside it once clad. */
@@ -319,7 +300,7 @@ final class CEBlockstates {
 		for (CasingStyle style : new CasingStyle[] {CasingStyle.PLAIN, CasingStyle.RIVETED, CasingStyle.LOUVRED})
 			builder.part()
 				.modelFile(provider.models()
-					.getExistingFile(provider.modLoc("block/" + casingModelFolder(style) + "/block")))
+					.getExistingFile(provider.modLoc("block/" + style.modelFolder() + "/block")))
 				.addModel()
 				.condition(Encasing.ENCASED, true)
 				.condition(Encasing.STYLE, style)
