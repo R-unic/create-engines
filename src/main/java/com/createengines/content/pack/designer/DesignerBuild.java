@@ -7,6 +7,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.pack.DesignLevel;
+import com.createengines.content.pack.DesignOutlet;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 
@@ -25,11 +26,24 @@ public final class DesignerBuild {
 	private static final String AT = "at";
 
 	private final Level world;
-	private SchematicLevel level;
+	private final DesignerLinks links = new DesignerLinks();
+	private final @Nullable DesignOutlet heard;
+	private DesignLevel level;
 
 	public DesignerBuild(Level world) {
+		this(world, null);
+	}
+
+	/** A build that is heard in the world through {@code heard} as it is worked on. */
+	DesignerBuild(Level world, @Nullable DesignOutlet heard) {
 		this.world = world;
-		this.level = new DesignLevel(PackedEngine.CORNER, world);
+		this.heard = heard;
+		clear();
+	}
+
+	/** The belt or chain being run through it. */
+	DesignerLinks links() {
+		return links;
 	}
 
 	public SchematicLevel level() {
@@ -69,15 +83,27 @@ public final class DesignerBuild {
 		return DesignerGrid.cellOf(new BlockPos(x, y, z));
 	}
 
+	/** The designer is gone from the world: see {@link DesignLevel#forget}. */
+	void forget() {
+		level.forget();
+	}
+
 	/** Empties the designer. */
 	public void clear() {
+		if (level != null)
+			level.forget();
 		level = new DesignLevel(PackedEngine.CORNER, world);
+		level.open(heard);
+		links.forget();
 	}
 
 	/** Puts a design on the designer, its lowest corner in {@code corner}, in place of what stood there. */
 	public void load(PackedDesign design, BlockPos corner) {
 		clear();
+		// Blocks set down all at once are not each to be heard
+		level.open(null);
 		design.fill(level, DesignerGrid.at(corner), world);
+		level.open(heard);
 	}
 
 	/** The build as the designer saves it; empty with nothing standing. */

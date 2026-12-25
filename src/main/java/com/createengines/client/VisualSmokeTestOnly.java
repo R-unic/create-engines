@@ -9,6 +9,9 @@ final class VisualSmokeTestOnly {
 	/** Run only the benchtop designer's screen (gradle {@code -PsmokeDesigner}), in the states a player meets. */
 	private static final String DESIGNER_ONLY = "create_engines.visualSmokeTest.designer";
 
+	/** Run only the packed engines with other mods' blocks in them (gradle {@code runVisualSmokeTestPacks}). */
+	private static final String PACKS_ONLY = "create_engines.visualSmokeTest.packs";
+
 	private static final Map<String, Runnable> PARTS = new LinkedHashMap<>();
 
 	static {
@@ -17,6 +20,7 @@ final class VisualSmokeTestOnly {
 		PARTS.put(VisualSmokeTest.CASINGS_ONLY, () -> VisualSmokeTestScenes.casings(60));
 		PARTS.put(VisualSmokeTest.REFINERY_ONLY, () -> VisualSmokeTestScenes.refinery(60));
 		PARTS.put(DESIGNER_ONLY, () -> VisualSmokeTestDesigner.run(60));
+		PARTS.put(PACKS_ONLY, () -> VisualSmokeTestPacks.run(60));
 		PARTS.put(VisualSmokeTest.RAIN_CAP_ONLY, () -> VisualSmokeTestScenes.rainCap(60));
 		PARTS.put(VisualSmokeTest.WINDOW_ONLY, () -> VisualSmokeTestScenes.windowCasing(60));
 		PARTS.put(VisualSmokeTest.EFFECTS_ONLY, () -> VisualSmokeTestEffects.effects(60));

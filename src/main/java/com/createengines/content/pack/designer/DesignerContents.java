@@ -18,7 +18,7 @@ public final class DesignerContents {
 				.level()
 				.getBlockState(block)
 				.isAir())
-				for (ItemStack drop : DesignerHands.breakOff(world, designer.build()
+				for (ItemStack drop : DesignerLinks.breakOff(world, designer.build()
 					.level(), block, at, null))
 					Block.popResource(world, at, drop);
 		designer.build()

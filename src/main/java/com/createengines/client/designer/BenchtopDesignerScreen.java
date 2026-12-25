@@ -18,6 +18,7 @@ import com.createengines.content.pack.designer.DesignerBuild;
 import com.createengines.content.pack.designer.DesignerDials;
 import com.createengines.content.pack.designer.DesignerEditor;
 import com.createengines.content.pack.designer.DesignerGrid;
+import com.createengines.content.pack.designer.DesignerLinks;
 import com.createengines.content.pack.designer.DesignerPlacing;
 import com.createengines.content.pack.designer.DesignerReport;
 import com.createengines.content.pack.designer.DesignerTurns;
@@ -25,6 +26,7 @@ import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEPackBlocks;
 import com.createengines.registry.CEPackItems;
+import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.foundation.gui.AllIcons;
 
 import net.minecraft.client.gui.GuiGraphics;
@@ -237,6 +239,12 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		return view.aim(mouseX, mouseY, held().getItem() instanceof BlockItem && !loadable(held()));
 	}
 
+	/** Whether a click runs the held belt or chain to the block pointed at, rather than setting a block down. */
+	private boolean links(DesignerEditor.@Nullable Aim aim) {
+		BlockState state = aim == null ? null : view.standing(aim.cell());
+		return state != null && DesignerLinks.joins(held(), state);
+	}
+
 	/** An aim that puts the block straight in the cell it would go in, as every block of a row is. */
 	private static DesignerEditor.Aim inCell(DesignerEditor.Aim aim, BlockPos cell) {
 		return new DesignerEditor.Aim(cell, aim.face(), new Vec3(0.5, 0.5, 0.5), aim.yaw(), aim.pitch());
@@ -244,7 +252,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	/** The held block where a click would put it, or null when there is none to put or nowhere to put it. */
 	private @Nullable DesignerPlacing placing(DesignerEditor.@Nullable Aim aim) {
-		if (aim == null || view.build() == null || minecraft == null || minecraft.player == null || loadable(held()))
+		if (aim == null || view.build() == null || minecraft == null || minecraft.player == null || loadable(held()) || links(aim))
 			return null;
 		try {
 			DesignerPlacing placing = DesignerPlacing.of(view.build(), minecraft.player, held(), aim, turns());
@@ -285,7 +293,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		DesignerPlacing placing = row != null ? null : placing(aim);
 		List<BlockPos> marked = new ArrayList<>(report.offenders());
 		marked.addAll(report.faulty());
-		view.render(graphics, font, aim == null ? null : aim.cell(), placing, laying == null ? List.of() : laying.waiting(), marked);
+		view.render(graphics, font, aim == null ? null : aim.cell(), placing, laying == null ? List.of() : laying.waiting(), marked,
+			designer().linked());
 		caption(graphics, aim, placing);
 		DesignerNotes.render(graphics, font, view.x, view.y, view.width);
 	}
@@ -296,6 +305,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		int colour = DesignerSkin.TEXT;
 		if (loadable(held()) && view.holds(mouseX(), mouseY()))
 			text = label("click_loads");
+		else if (links(aim))
+			text = label(linkHint(aim.cell()));
 		else if (placing != null) {
 			text = label(placing.fits() ? "places" : "blocked", held().getHoverName());
 			if (!placing.fits())
@@ -331,6 +342,16 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		}
 		graphics.fill(view.x, view.y + view.height - 11, view.x + view.width, view.y + view.height, 0xB0141216);
 		DesignerSkin.cut(graphics, font, text, view.x + 3, view.y + view.height - 9, view.width - 6, colour);
+	}
+
+	/** What a click on this block does with the belt or chain in hand. */
+	private String linkHint(BlockPos cell) {
+		List<BlockPos> linked = designer().linked();
+		if (linked.isEmpty())
+			return "link.start";
+		if (cell.equals(linked.get(linked.size() - 1)))
+			return "link.back";
+		return !(held().getItem() instanceof BeltConnectorItem) && cell.equals(linked.get(0)) ? "link.close" : "link.on";
 	}
 
 	/** The dial the wheel would move, and where it stands. */

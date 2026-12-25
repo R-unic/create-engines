@@ -280,9 +280,10 @@ final class DesignerViewport {
 	 * @param pointed the cell to outline, if no block is about to go down
 	 * @param placing the held block where it would go
 	 * @param laying  the cells a row being laid still has to fill
+	 * @param linked  the cells a belt or chain has been run through so far
 	 */
 	void render(GuiGraphics graphics, Font font, @Nullable BlockPos pointed, @Nullable DesignerPlacing placing, List<BlockPos> laying,
-		List<BlockPos> offenders) {
+		List<BlockPos> offenders, List<BlockPos> linked) {
 		graphics.enableScissor(x, y, x + width, y + height);
 		PoseStack ms = graphics.pose();
 		ms.pushPose();
@@ -320,6 +321,7 @@ final class DesignerViewport {
 		if (placing != null && build != null)
 			ghost.render(ms, buffer, build, placing);
 		DesignerFloor.cells(ms, buffer, offenders, 0.02, 1f, 0.3f, 0.22f, 1f);
+		DesignerFloor.cells(ms, buffer, linked, 0.03, 0.45f, 0.8f, 1f, 1f);
 		if (placing != null) {
 			boolean fits = placing.fits();
 			DesignerFloor.cells(ms, buffer, List.of(placing.cell()), 0.01, fits ? 0.6f : 1f, fits ? 0.9f : 0.35f, fits ? 0.5f : 0.3f, 1f);

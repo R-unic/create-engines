@@ -192,15 +192,20 @@ changes how an existing engine behaves says so in its changelog. More on
   block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were.
   Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
-  still works, and a running pack smokes, pops and breathes from its miniature openings. A datapack can retune what each
-  size costs, and there is an advancement for working an eighth-size pack.
+  still works, and a running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
+  from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack that
+  ran dry starts again once it has fuel, one under water stands still, and in the wear mode a part that fails in a pack is
+  heard and seen at the pack. A datapack can retune what each size costs, and there is an advancement for working an
+  eighth-size pack.
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
   out blocks with the parts in your hand, and where it says why a build will not pack, marking the blocks at fault, or,
   once a head has fuel, its torque, its power, the fuel it burns making it and whether its cylinders fire evenly.
   The held block is shown in place before it is put down, and R turns it. Shift and drag lays a row, a middle click takes more
   of the block pointed at, Ctrl and the wheel sets a block's dial (a throw's angle, a cam's lobe), and the wrench and the Timing
-  Tool work on the build. Undo and redo go back up to 32 steps, handing parts back and taking them again. The view turns, moves and
+  Tool work on the build. A Mechanical Belt goes on with a click on each of its two shafts, and a chain of Create: Bits 'n' Bobs
+  with a click on each cogwheel and on the first again; both cost what they do in the world and come off whole. Placing and
+  breaking are heard at the designer. Undo and redo go back up to 32 steps, handing parts back and taking them again. The view turns, moves and
   zooms, can be cut to one layer, and stays where you left it; the ? button lists the controls.
   A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design

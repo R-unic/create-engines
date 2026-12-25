@@ -2,11 +2,13 @@ package com.createengines.content.pack.designer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.LongStream;
 
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
 import com.createengines.content.pack.BenchtopDesignerBlock;
+import com.createengines.content.pack.DesignOutlet;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
@@ -30,6 +32,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.ItemStackHandler;
 
@@ -48,6 +51,9 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	private static final int WATCHED_FOR = 20;
 	/** Most ticks spent measuring one build. */
 	private static final int MEASURE_LIMIT = 1200;
+	/** Parts set down on the bench are small: heard as loud and as high as this beside the full-size blocks. */
+	private static final float LOUDNESS = 0.6f;
+	private static final float PITCH = 1.2f;
 
 	private final ItemStackHandler stash = new ItemStackHandler(STASH_SLOTS) {
 		@Override
@@ -76,6 +82,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** On the client: the build as the server last sent it, and a count of how often it has, so a view knows it is stale. */
 	private CompoundTag seen = new CompoundTag();
 	private int sent;
+	/** On the client: the cells a belt or chain has been run through so far. */
+	private List<BlockPos> linked = List.of();
 
 	public BenchtopDesignerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -92,7 +100,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** The build on this designer, on the server. */
 	public DesignerBuild build() {
 		if (build == null) {
-			build = new DesignerBuild(level);
+			build = new DesignerBuild(level, new DesignOutlet(level, DesignerGrid.at(BlockPos.ZERO), Vec3.atCenterOf(worldPosition),
+				1.0 / DesignerGrid.WIDTH, LOUDNESS, PITCH));
 			try {
 				build.read(saved);
 			} catch (IllegalArgumentException e) {
@@ -151,7 +160,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** Works the report out from the build as it stands. */
 	private void assess() {
 		reported = true;
-		preview = null;
+		stopMeasuring();
 		ran = 0;
 		DesignerBuild standing = build();
 		List<BlockPos> blocks = standing.blocks();
@@ -217,6 +226,20 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		return false;
 	}
 
+	private void stopMeasuring() {
+		if (preview != null)
+			preview.close();
+		preview = null;
+	}
+
+	@Override
+	public void invalidate() {
+		super.invalidate();
+		stopMeasuring();
+		if (build != null)
+			build.forget();
+	}
+
 	private void startMeasuring() {
 		DesignerBuild standing = build();
 		preview = PackedEngine.start(level, worldPosition, PackedDesign.capture(standing.level(), standing.blocks()), packSize());
@@ -245,7 +268,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		report = (figures == null ? report.withFigures(null, 0)
 			: report.withFigures(figures.at((float) EngineController.speedScale()), EngineFuelRate.at(engine, figures.powerRpm())))
 			.withFirings(said == null ? new float[0] : said.firingIntervals());
-		preview = null;
+		stopMeasuring();
 		sendData();
 	}
 
@@ -268,8 +291,16 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		tag.putInt("Undo", history.undos());
 		tag.putInt("Redo", history.redos());
 		// The build is laid out in a level of its own, which needs the world's: none before the block is in one
-		if (level != null)
-			tag.put("Seen", build().seen());
+		if (level == null)
+			return;
+		tag.put("Seen", build().seen());
+		long[] cells = build().links()
+			.cells()
+			.stream()
+			.mapToLong(BlockPos::asLong)
+			.toArray();
+		if (cells.length > 0)
+			tag.putLongArray("Linked", cells);
 	}
 
 	@Override
@@ -287,6 +318,9 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			undos = tag.getInt("Undo");
 			redos = tag.getInt("Redo");
 			seen = tag.getCompound("Seen");
+			linked = LongStream.of(tag.getLongArray("Linked"))
+				.mapToObj(BlockPos::of)
+				.toList();
 			sent++;
 			return;
 		}
@@ -299,6 +333,11 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** On the client: the build as it is seen, and {@link #sent} to tell when it has changed. */
 	public CompoundTag seen() {
 		return seen;
+	}
+
+	/** On the client: the cells a belt or chain has been run through so far, in order. */
+	public List<BlockPos> linked() {
+		return linked;
 	}
 
 	public int sent() {

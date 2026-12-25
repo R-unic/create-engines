@@ -7,6 +7,7 @@ import java.util.function.Consumer;
 
 import org.slf4j.Logger;
 
+import com.createengines.compat.bits.BitsChains;
 import com.createengines.content.tool.TimingToolItem;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.AllItems;
@@ -16,6 +17,7 @@ import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -23,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -64,6 +67,11 @@ public final class DesignerEditor {
 		ItemStack get();
 
 		void set(ItemStack stack);
+
+		/** What else pays for something that takes more than the hand holds: the stash and the player's own pockets. */
+		default List<ItemStack> pockets() {
+			return List.of();
+		}
 	}
 
 	private DesignerEditor() {
@@ -99,10 +107,10 @@ public final class DesignerEditor {
 		BlockHitResult hit = DesignerPlacing.hit(aim);
 		try {
 			boolean changed = switch (op) {
-				case USE -> use(player, design, stands ? state : null, hit, aim, turns, hand);
+				case USE -> use(player, build, stands ? state : null, hit, aim, turns, hand, back);
 				case TAKE_BLOCK -> stands && takeOut(player, world, origin, design, at, back);
 				case TAKE_PART -> stands && takePart(player, design, state, hit, back);
-				case TURN -> stands && turn(player, design, state, hit);
+				case TURN -> stands && turn(player, design, state, hit, back);
 			};
 			if (changed)
 				settle(player, world, origin, build, back);
@@ -114,15 +122,20 @@ public final class DesignerEditor {
 		}
 	}
 
-	private static boolean use(Player player, SchematicLevel design, BlockState there, BlockHitResult hit, Aim aim, int turns, Hand hand) {
+	private static boolean use(Player player, DesignerBuild build, BlockState there, BlockHitResult hit, Aim aim, int turns, Hand hand,
+		Consumer<ItemStack> back) {
+		SchematicLevel design = build.level();
 		if (hand.get()
 			.isEmpty())
 			return false;
 		if (there != null && isWrench(hand.get()))
-			return turn(player, design, there, hit);
+			return turn(player, design, there, hit, back);
 		if (there != null && hand.get()
 			.getItem() instanceof TimingToolItem)
 			return withStack(player, hand, () -> useTool(player, design, hit, turns != 0));
+		if (there != null && DesignerLinks.joins(hand.get(), there))
+			return build.links()
+				.use(player, design, hit.getBlockPos(), hand);
 		if (there != null && withStack(player, hand, () -> DesignerHands.use(player, design, there, hit)))
 			return true;
 		ItemStack held = hand.get()
@@ -132,6 +145,7 @@ public final class DesignerEditor {
 			return false;
 		design.setBlock(placing.target(), placing.state(), 3);
 		DesignerHands.placed(player, design, placing.target(), item, held);
+		sound(player, design, placing.target(), placing.state(), true);
 		if (!player.isCreative()) {
 			held.shrink(1);
 			hand.set(held);
@@ -174,10 +188,19 @@ public final class DesignerEditor {
 
 	private static boolean takeOut(Player player, ServerLevel world, BlockPos origin, SchematicLevel design, BlockPos at,
 		Consumer<ItemStack> back) {
-		List<ItemStack> drops = DesignerHands.breakOff(world, design, at, origin, player);
+		BlockState state = design.getBlockState(at);
+		List<ItemStack> drops = DesignerLinks.breakOff(world, design, at, origin, player);
+		sound(player, design, at, state, false);
 		if (!player.isCreative())
 			drops.forEach(back);
 		return true;
+	}
+
+	/** The sound a block makes as it is set down or comes off, which the world plays for a player and a design level has to be asked for. */
+	static void sound(Player player, SchematicLevel design, BlockPos at, BlockState state, boolean placed) {
+		SoundType type = state.getSoundType(design, at, player);
+		design.playSound(null, at, placed ? type.getPlaceSound() : type.getBreakSound(), SoundSource.BLOCKS, (type.getVolume() + 1) / 2,
+			type.getPitch() * 0.8f);
 	}
 
 	private static boolean takePart(Player player, SchematicLevel design, BlockState state, BlockHitResult hit,
@@ -202,7 +225,14 @@ public final class DesignerEditor {
 		return taken;
 	}
 
-	private static boolean turn(Player player, SchematicLevel design, BlockState state, BlockHitResult hit) {
+	private static boolean turn(Player player, SchematicLevel design, BlockState state, BlockHitResult hit, Consumer<ItemStack> back) {
+		if (DesignerLinks.chained(design, hit.getBlockPos())) {
+			// Turned under its chain, a cogwheel would leave it hanging: the chain comes off first, and the next turn turns it
+			ItemStack chain = BitsChains.takeOff(design, hit.getBlockPos());
+			if (!player.isCreative() && !chain.isEmpty())
+				back.accept(chain);
+			return true;
+		}
 		if (state.getBlock() instanceof IWrenchable wrenchable) {
 			wrenchable.onWrenched(state, new UseOnContext(design, player, InteractionHand.MAIN_HAND, player.getMainHandItem(), hit) {
 			});

@@ -31,10 +31,11 @@ public record DesignerPlacing(BlockPos target, @Nullable BlockState state) {
 
 	/**
 	 * @param turns how many ways on from its own choice the player has turned the block
-	 * @return null for a stack that is no block, or an aim that leaves the grid
+	 * @return null for a stack that sets no block down, or an aim that leaves the grid
 	 */
 	public static @Nullable DesignerPlacing of(SchematicLevel design, Player player, ItemStack held, DesignerEditor.Aim aim, int turns) {
-		if (!(held.getItem() instanceof BlockItem item))
+		// A belt's connector is a block's item too, but it runs a belt between two shafts and sets nothing down by itself
+		if (!(held.getItem() instanceof BlockItem item) || DesignerLinks.isBelt(held))
 			return null;
 		DesignerPlaceContext context = new DesignerPlaceContext(design, player, held, hit(aim), aim.yaw(), aim.pitch());
 		BlockPos target = context.getClickedPos()

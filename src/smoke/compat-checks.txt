@@ -234,6 +234,9 @@ bits_n_bobs.pack-chain | A flanged cogwheel chain on the drive line packs with t
 bits_n_bobs.pack-turns | The chain turns inside a packed engine, and a shaft at its far end is the pack's output
 bits_n_bobs.pack-unpack | The chain is still on when the packed engine is unpacked
 bits_n_bobs.pack-refused | The Benchtop Designer refuses its chain pulley, chain carriage and flywheel bearing
+bits_n_bobs.designer-chain | Its chains go round cogwheels on the Benchtop Designer, cost what they do in the world and come back whole
+bits_n_bobs.chained-engine | An engine with its chain on the drive line turns without a break
+bits_n_bobs.chained-pack | So does a packed engine with one
 
 [create_connected] Create: Connected
 create_connected.runs | An engine runs beside it

@@ -30,6 +30,9 @@ final class CEDesignerLang {
 		raw("designer.none_left", "You have no more %1$s");
 		raw("designer.undo.missing", "To take that back you would have to give back:");
 		raw("designer.undo.free", "That was done in creative mode, so only a creative player can take it back");
+		raw("designer.link.no_belt", "No belt can run between those two shafts");
+		raw("designer.link.no_chain", "No chain can run that way");
+		raw("designer.link.short", "That loop takes %1$s x %2$s");
 		status();
 		screen();
 	}
@@ -56,6 +59,10 @@ final class CEDesignerLang {
 		raw("designer.screen.places", "Place %1$s");
 		raw("designer.screen.turns", " (R turns it)");
 		raw("designer.screen.blocked", "%1$s does not fit there");
+		raw("designer.screen.link.start", "Click to start it here");
+		raw("designer.screen.link.on", "Click to run it on to here");
+		raw("designer.screen.link.close", "Click to close the loop");
+		raw("designer.screen.link.back", "Click to take this one back");
 		raw("designer.screen.click_loads", "Click to load this onto the designer");
 		raw("designer.screen.more_dials", " (Tab: next)");
 		raw("designer.screen.pack", "Pack");

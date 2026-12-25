@@ -364,6 +364,9 @@ No known gap, and not everything is tested.
 | ✅ | The chain turns inside a packed engine, and a shaft at its far end is the pack's output |  |
 | ✅ | The chain is still on when the packed engine is unpacked |  |
 | ✅ | The Benchtop Designer refuses its chain pulley, chain carriage and flywheel bearing |  |
+| ✅ | Its chains go round cogwheels on the Benchtop Designer, cost what they do in the world and come back whole |  |
+| ✅ | An engine with its chain on the drive line turns without a break |  |
+| ✅ | So does a packed engine with one |  |
 
 ## Create: Connected
 

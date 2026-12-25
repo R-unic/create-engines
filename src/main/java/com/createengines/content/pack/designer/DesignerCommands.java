@@ -249,12 +249,16 @@ public final class DesignerCommands {
 		DesignerBuild build = designer.build();
 		if (build.isEmpty())
 			return false;
+		BlockPos lowest = build.blocks()
+			.get(0);
+		DesignerEditor.sound(player, build.level(), lowest, build.level()
+			.getBlockState(lowest), false);
 		for (BlockPos at : designer.highestFirst()) {
 			if (build.level()
 				.getBlockState(at)
 				.isAir())
 				continue;
-			List<ItemStack> drops = DesignerHands.breakOff(world, build.level(), at, designer.getBlockPos(), player);
+			List<ItemStack> drops = DesignerLinks.breakOff(world, build.level(), at, designer.getBlockPos(), player);
 			if (!player.isCreative())
 				drops.forEach(back);
 		}

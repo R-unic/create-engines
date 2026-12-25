@@ -1,5 +1,6 @@
 package com.createengines.content.pack.designer;
 
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -112,7 +113,7 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			|| !(player.level() instanceof ServerLevel world) || !allow(player, world.getGameTime()))
 			return false;
 		BenchtopDesignerBlockEntity designer = menu.designer();
-		DesignerEditor.Hand hand = handOf(menu);
+		DesignerEditor.Hand hand = handOf(player, menu);
 		Consumer<ItemStack> back = drop -> give(player, designer, drop);
 		boolean changed = switch (kind) {
 			case UNDO -> designer.history()
@@ -192,7 +193,7 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 		return ++asked[1] <= PER_TICK;
 	}
 
-	private static DesignerEditor.Hand handOf(BenchtopDesignerMenu menu) {
+	private static DesignerEditor.Hand handOf(Player player, BenchtopDesignerMenu menu) {
 		return new DesignerEditor.Hand() {
 			@Override
 			public ItemStack get() {
@@ -202,6 +203,11 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			@Override
 			public void set(ItemStack stack) {
 				menu.setCarried(stack);
+			}
+
+			@Override
+			public List<ItemStack> pockets() {
+				return DesignerCommands.purse(player, menu.designer());
 			}
 		};
 	}

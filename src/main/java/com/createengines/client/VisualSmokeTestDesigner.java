@@ -172,7 +172,7 @@ final class VisualSmokeTestDesigner {
 			.get(0);
 	}
 
-	private static void open(int tick) {
+	static void open(int tick) {
 		STEPS.add(new Step(tick, () -> server(server -> {
 			BlockPos at = origin.offset(AT);
 			ServerPlayer player = player(server);
@@ -202,7 +202,7 @@ final class VisualSmokeTestDesigner {
 	}
 
 	/** Puts a stack on the cursor. */
-	private static void carry(int tick, Supplier<ItemStack> stack) {
+	static void carry(int tick, Supplier<ItemStack> stack) {
 		STEPS.add(new Step(tick, () -> server(server -> {
 			player(server).containerMenu.setCarried(stack.get());
 			player(server).containerMenu.broadcastChanges();
@@ -210,7 +210,7 @@ final class VisualSmokeTestDesigner {
 	}
 
 	/** Holds the game's pointer over a place of the window, as shares of its width and height. The desktop's pointer stays put. */
-	private static void point(int tick, double across, double down) {
+	static void point(int tick, double across, double down) {
 		STEPS.add(new Step(tick, () -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			pointer("xpos", across * minecraft.getWindow()
@@ -258,7 +258,7 @@ final class VisualSmokeTestDesigner {
 		onScreen(tick, screen -> screen.mouseScrolled(x(screen), y(screen), 0, notches));
 	}
 
-	private static void click(int tick, int button) {
+	static void click(int tick, int button) {
 		onScreen(tick, screen -> {
 			screen.mouseClicked(x(screen), y(screen), button);
 			screen.mouseReleased(x(screen), y(screen), button);
@@ -266,7 +266,7 @@ final class VisualSmokeTestDesigner {
 	}
 
 	/** A picture without the advancements the items in the player's pockets earn lying over the screen. */
-	private static void shot(String name) {
+	static void shot(String name) {
 		Minecraft.getInstance()
 			.getToasts()
 			.clear();
