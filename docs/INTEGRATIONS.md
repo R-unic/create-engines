@@ -98,7 +98,8 @@ console.log(CreateEngines.firingOrder(level, block.pos).stream().map(step => ste
 
 `stateChanged` has `level`, `pos` (the engine's primary crankshaft), `from` and `to` (lower case state names), `started` and
 `stalled`. `milestone` has `level`, `pos` and `milestone`; a script should ignore a milestone name it does not know, since new
-ones may be added. Neither event can be cancelled. A script that throws is logged and never stops an engine's tick.
+ones may be added. Neither event can be cancelled. A script that throws is logged and never stops an engine's tick. The engine
+inside a Packed Engine posts neither: it has no crankshaft in the world for `pos` to name, and `engineAt` does not find it.
 
 ### Refining routes
 

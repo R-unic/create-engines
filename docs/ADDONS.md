@@ -282,7 +282,8 @@ Optional<EngineView> view = EngineApi.viewAt(level, pos);   // any block of the 
 `EngineView` is a record: `status`, `rpm`, `availableTorque`, `loadTorque`, `cylinders`, `firing`, `temperature`, `oilCondition`,
 `boost`, `health` and `cause`. It is a read-only snapshot and changes nothing.
 
-Two events are posted on `NeoForge.EVENT_BUS`, on the server thread, and cannot be cancelled:
+Two events are posted on `NeoForge.EVENT_BUS`, on the server thread, and cannot be cancelled (neither is posted for the engine
+inside a Packed Engine, which does not stand in the world):
 
 ```java
 NeoForge.EVENT_BUS.addListener((EngineStateChangeEvent e) -> {
