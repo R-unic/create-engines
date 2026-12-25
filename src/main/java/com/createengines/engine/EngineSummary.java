@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import com.createengines.engine.sim.BiomeAir;
 import com.createengines.api.sim.StatusLine;
 
 import net.minecraft.nbt.CompoundTag;
@@ -126,7 +127,7 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 		tag.putFloat("OilUse", oilPerMinute);
 		if (intakeDirt > 0)
 			tag.putFloat("IntakeDirt", intakeDirt);
-		if (intakeCelsius != NO_AIR_READING)
+		if (toldCelsius(intakeCelsius) != NO_AIR_READING)
 			tag.putFloat("IntakeCelsius", intakeCelsius);
 		if (wear >= 0)
 			tag.putFloat("Wear", wear);
@@ -251,7 +252,15 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			|| relativeChange(oilPerMinute, other.oilPerMinute) || Math.abs(wear - other.wear) >= 0.01f || failures != other.failures || cause != other.cause || Math.abs(muffling - other.muffling) >= 0.02
 			|| !Arrays.equals(firingAngles, other.firingAngles) || !sourceLines.equals(other.sourceLines)
 			|| !sound.sameAs(other.sound) || Math.abs(intakeDirt - other.intakeDirt) >= 0.005f
-			|| Math.abs(intakeCelsius - other.intakeCelsius) >= 0.5f;
+			|| Math.abs(toldCelsius(intakeCelsius) - toldCelsius(other.intakeCelsius)) >= 0.5f;
+	}
+
+	/**
+	 * The intake temperature a client is told: temperate air, which every engine was rated in, is told as no reading, so it
+	 * costs no bytes and goggles say nothing of it.
+	 */
+	private static float toldCelsius(float celsius) {
+		return celsius == (float) BiomeAir.REFERENCE_CELSIUS ? NO_AIR_READING : celsius;
 	}
 
 	private static boolean relativeChange(float a, float b) {
