@@ -349,3 +349,33 @@ No known gap, and not everything is tested.
 | | Check | Why not |
 |---|---|---|
 | ❔ | Engines sit well beside its ambience | nobody has listened to the two together |
+
+## Create: Bits 'n' Bobs
+
+No known gap, and not everything is tested.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine runs beside it |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ❔ | All of its recipes load beside this mod | each of its recipes is behind a setting of its own, so a missing one says nothing |
+| ✅ | None of its recipes makes this mod's things |  |
+| ✅ | A flanged cogwheel chain on the drive line packs with the engine |  |
+| ✅ | The chain turns inside a packed engine, and a shaft at its far end is the pack's output |  |
+| ✅ | The chain is still on when the packed engine is unpacked |  |
+| ✅ | The Benchtop Designer refuses its chain pulley, chain carriage and flywheel bearing |  |
+
+## Create: Connected
+
+No known gap.
+
+| | Check | Why not |
+|---|---|---|
+| ✅ | An engine runs beside it |  |
+| ✅ | All of this mod's recipes load beside it |  |
+| ✅ | All of its recipes load beside this mod |  |
+| ✅ | None of its recipes makes this mod's things |  |
+| ✅ | A Fluid Vessel piped to a packed engine is its fuel tank |  |
+| ✅ | That vessel keeps its fuel and unpacks as the one vessel it was |  |
+| ✅ | An Item Silo packs with an engine and unpacks with everything in it |  |
+| ✅ | The Benchtop Designer refuses its crank wheels |  |

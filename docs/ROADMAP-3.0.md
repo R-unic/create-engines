@@ -3974,6 +3974,13 @@ Stages (each one ships and commits alone):
 4. **Other mods' blocks:** Bits 'n' Bobs flanged cogwheels, chains and belts, Create: Connected Fluid Vessels and Item Silos. A
    compat test row each (packed, run, unpacked, nothing lost; chains and cogs turn in the miniature), on each loader that mod ships
    for; then the four kinds above for any block, with the tags as the switch.
+   **Built (2026-12-24).** (`PackStores`, `PackedPositions`, `PackStoresGameTests`, `PackCompatGameTests`, the `BitsNBobs` and
+   `Connected` rows.) Any block holding fluid that a pipe opens to is on the fluid line, and the pack feeds its heads, pan and
+   radiators from those stores; an empty one takes only fuel through the inlet. A multiblock (tank, vessel, silo) and a belt
+   keep their own positions counted from the design's corner, and every cell of one does what its busiest cell does. The
+   refused tag is the switch; no second "allowed" list was needed, since whatever is not refused and has a job, or touches
+   something that has, already packs. Both rows are red for reasons outside packing ([COMPAT.md](COMPAT.md)) and stay out of
+   `compatMatrix`. Not looked at: the miniature with either mod's blocks in it.
 5. **Balance and finish:** tune the table on the dyno against full builds and rotaries, packed and not; sound by ear; a Ponder
    page; an advancement only if it rewards use (running a 1/8 engine under load, say); the trailer part (`ShowcaseRun` pad and shot,
    caption, edit, `trailer-parts.txt`); docs (LISTING, README feature list, DATA.md for the scale file and tags, COMPAT.md rows, a

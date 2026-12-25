@@ -217,6 +217,27 @@ public final class CompatInterferenceGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void compatCheckBitsNBobsRecipes(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, "bits_n_bobs"))
+			return;
+		var results = new java.util.LinkedHashMap<String, String>();
+		results.put("bits_n_bobs.our-recipes", unloaded(helper, CreateEngines.MOD_ID));
+		results.put("bits_n_bobs.makes-ours", makesOurs(helper.getLevel(), "bits_n_bobs"));
+		CompatChecks.settleAll(helper, results);
+	}
+
+	@GameTest(template = "empty")
+	public static void compatCheckConnectedRecipes(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, "create_connected"))
+			return;
+		var results = new java.util.LinkedHashMap<String, String>();
+		results.put("create_connected.our-recipes", unloaded(helper, CreateEngines.MOD_ID));
+		results.put("create_connected.its-recipes", unloaded(helper, "create_connected"));
+		results.put("create_connected.makes-ours", makesOurs(helper.getLevel(), "create_connected"));
+		CompatChecks.settleAll(helper, results);
+	}
+
+	@GameTest(template = "empty")
 	public static void compatCheckDieselGeneratorsOurRecipes(GameTestHelper helper) {
 		if (!CompatChecks.absent(helper, "createdieselgenerators"))
 			CompatChecks.check(helper, "createdieselgenerators.our-recipes",

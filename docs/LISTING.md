@@ -123,6 +123,8 @@ covers only what its checks try, not every way of playing the two together.
 | Create Ultimate Factory | [![Ultimate Factory 2.2.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Ffactory-2.2.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/factory-2.2.4.md) |
 | Create: Low-Heated | [![Low-Heated 6.0.10-4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Flowheated-6.0.10-4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/lowheated-6.0.10-4.md) |
 | Create: Cold Sweat | [![Create: Cold Sweat 1.1.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-cold-sweat-1.1.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/create-cold-sweat-1.1.2.md) |
+| Create: Bits 'n' Bobs | [![Bits 'n' Bobs 2.3.5](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fbits-n-bobs-2.3.5.json)](https://github.com/R-unic/create-engines/blob/badges/compat/bits-n-bobs-2.3.5.md) |
+| Create: Connected | [![Create: Connected 1.3.4](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcreate-connected-1.3.4.json)](https://github.com/R-unic/create-engines/blob/badges/compat/create-connected-1.3.4.md) |
 | KubeJS | [![KubeJS 2101.7.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fkubejs-2101.7.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/kubejs-2101.7.2.md) |
 | CC: Tweaked | [![CC: Tweaked 1.120.2](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fcc-tweaked-1.120.2.json)](https://github.com/R-unic/create-engines/blob/badges/compat/cc-tweaked-1.120.2.md) |
 | JEI | [![JEI 19.70.0.469](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FR-unic%2Fcreate-engines%2Fbadges%2Fcompat%2Fjei-19.70.0.469.json)](https://github.com/R-unic/create-engines/blob/badges/compat/jei-19.70.0.469.md) |
@@ -194,6 +196,9 @@ changes how an existing engine behaves says so in its changelog. More on
   will make. A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design
   that is not part of it.
+  A fluid tank that pipes join to the engine is the pack's fuel tank. Gears, chain drives and belts of any mod that turns
+  with Create work inside a pack, among them the flanged cogwheels and chains of Create: Bits 'n' Bobs, and so do Create:
+  Connected's Fluid Vessels (as tanks) and Item Silos, which keep what they hold.
   Every pack also takes a **pack casing** of its size, crafted from brass, with a precision mechanism for each smaller step and
   a sturdy sheet for the eighth; unpacking gives it back. For a sheet of paper the designer prints what stands on it as an
   **Engine Plan**: a Deployer holding the plan to a casing on a belt or a Depot starts the engine, and Deployers holding the

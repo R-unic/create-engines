@@ -125,7 +125,7 @@ public final class PackUnpacker {
 			BlockEntity entity = level.getBlockEntity(placement.pos);
 			if (entity == null || data == null)
 				continue;
-			entity.loadWithComponents(scrubbed(data), level.registryAccess());
+			entity.loadWithComponents(scrubbed(PackedPositions.absolute(data, corner, design.size())), level.registryAccess());
 			entity.setChanged();
 			level.sendBlockUpdated(placement.pos, placement.entry.state(), placement.entry.state(), Block.UPDATE_ALL);
 		}

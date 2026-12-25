@@ -16,10 +16,14 @@ FILE_RULES = [
     (PACK + 'PackedDesign.java', r'var blocks = registries\.lookupOrThrow\(Registries\.BLOCK\);',
      'var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup();'),
     # loadWithComponents is load by now, with the registries still after the tag
-    (PACK + 'PackedDesign.java', r'target\.load\(entry\.data\(\), template\.registryAccess\(\)\);', 'target.load(entry.data());'),
-    (PACK + 'PackedDesign.java', r'target\.handleUpdateTag\(entry\.data\(\), template\.registryAccess\(\)\);',
-     'target.handleUpdateTag(entry.data());'),
+    (PACK + 'PackedDesign.java', r'target\.load\(PackedPositions\.absolute\(entry\.data\(\), corner, size\), template\.registryAccess\(\)\);',
+     'target.load(PackedPositions.absolute(entry.data(), corner, size));'),
+    (PACK + 'PackedDesign.java', r'target\.handleUpdateTag\(PackedPositions\.absolute\(entry\.data\(\), corner, size\), template\.registryAccess\(\)\);',
+     'target.handleUpdateTag(PackedPositions.absolute(entry.data(), corner, size));'),
     (PACK + 'PackedEngineBlockEntity.java', r'readPacked\(packed, level\.registryAccess\(\)\);', 'readPacked(packed);'),
+    # 1.20.1 asks the block entity for a fluid handler; there are no block capabilities
+    (PACK + 'PackStores.java', r'return level\.getCapability\(Capabilities\.FluidHandler\.BLOCK, pos, null\);',
+     'return level.getBlockEntity(pos) == null ? null : level.getBlockEntity(pos)\n\t\t\t.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER)\n\t\t\t.resolve()\n\t\t\t.orElse(null);'),
     # 1.20.1's playerWillDestroy returns nothing
     (PACK + 'PackedPartBlock.java', r'public BlockState playerWillDestroy\(', 'public void playerWillDestroy('),
     (PACK + 'PackedPartBlock.java', r'return super\.playerWillDestroy\(', 'super.playerWillDestroy('),

@@ -114,6 +114,30 @@
 			"required": false
 		},
 		{
+			"id": "bits_n_bobs:chain_pulley",
+			"required": false
+		},
+		{
+			"id": "bits_n_bobs:chain_pulley_magnet",
+			"required": false
+		},
+		{
+			"id": "bits_n_bobs:cogwheel_chain_carriage",
+			"required": false
+		},
+		{
+			"id": "bits_n_bobs:flywheel_bearing",
+			"required": false
+		},
+		{
+			"id": "create_connected:crank_wheel",
+			"required": false
+		},
+		{
+			"id": "create_connected:large_crank_wheel",
+			"required": false
+		},
+		{
 			"id": "create_engines:packed_engine",
 			"required": false
 		},

@@ -32,6 +32,8 @@ configurations.create('dieselGeneratorsRuntime')
 configurations.create('factoryRuntime')
 configurations.create('lowHeatedRuntime')
 configurations.create('coldSweatRuntime')
+configurations.create('bitsNBobsRuntime')
+configurations.create('connectedRuntime')
 dependencies {
     // Modrinth version ids: Create: Diesel Generators 1.21.1-1.3.16 and Create Ultimate Factory 2.2.4
     dieselGeneratorsRuntime('maven.modrinth:create-diesel-generators:yzsE99E2') { transitive = false }
@@ -41,6 +43,11 @@ dependencies {
     // Create: Cold Sweat 1.1.2 and the Cold Sweat 2.4.5 it bridges to Create
     coldSweatRuntime('maven.modrinth:create-cold-sweat:4B4BwhGn') { transitive = false }
     coldSweatRuntime('maven.modrinth:cold-sweat:LTu4f6QB') { transitive = false }
+    // Create: Bits 'n' Bobs 2.3.5 with the Azimuth 1.4.8 and Struts 1.3.1 it needs, and Create: Connected 1.3.4
+    bitsNBobsRuntime('maven.modrinth:create-bits-n-bobs:g9Lmjjc5') { transitive = false }
+    bitsNBobsRuntime('maven.modrinth:azimuth-api:GHZW54v8') { transitive = false }
+    bitsNBobsRuntime('maven.modrinth:strut-your-stuff:BOTN7zzN') { transitive = false }
+    connectedRuntime('maven.modrinth:create-connected:nu0SRAzo') { transitive = false }
 }
 
 def verifyOutput = sourceSets.main.output + project(':sim').sourceSets.main.output
@@ -60,7 +67,11 @@ def kubeScriptsDir = file('src/smoke/kubejs')
   // Its tests fail rather than pass over when the mod did not load
   require: 'create_engines.requireLowHeated'],
  [name: 'ColdSweat', folder: 'run/gametest-cold-sweat', mods: 'coldSweatRuntime',
-  require: 'create_engines.requireColdSweat']].each { row ->
+  require: 'create_engines.requireColdSweat'],
+ [name: 'BitsNBobs', folder: 'run/gametest-bits-n-bobs', mods: 'bitsNBobsRuntime',
+  require: 'create_engines.requireBitsNBobs'],
+ [name: 'Connected', folder: 'run/gametest-connected', mods: 'connectedRuntime',
+  require: 'create_engines.requireConnected']].each { row ->
     def rowDir = file(row.folder)
     def rowMods = configurations.getByName(row.mods).incoming.files
     def scripts = row.name == 'Kubejs'

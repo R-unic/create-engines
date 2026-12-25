@@ -112,13 +112,14 @@ public final class PackedDesign {
 			maxZ = Math.max(maxZ, pos.getZ());
 		}
 		BlockPos corner = new BlockPos(minX, minY, minZ);
+		BlockPos size = new BlockPos(maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1);
 		List<Entry> entries = new ArrayList<>(blocks.size());
 		for (BlockPos pos : blocks) {
 			BlockEntity entity = level.getBlockEntity(pos);
-			CompoundTag data = entity == null ? null : read.apply(entity);
+			CompoundTag data = entity == null ? null : PackedPositions.relative(read.apply(entity), corner, size);
 			entries.add(new Entry(pos.subtract(corner), level.getBlockState(pos), data));
 		}
-		PackedDesign design = new PackedDesign(new BlockPos(maxX - minX + 1, maxY - minY + 1, maxZ - minZ + 1), entries);
+		PackedDesign design = new PackedDesign(size, entries);
 		int bytes = cap == Integer.MAX_VALUE ? 0 : bytes(design.save());
 		if (bytes > cap)
 			throw new IllegalArgumentException("A design's saved data is at most " + cap + " bytes, not " + bytes);
@@ -196,7 +197,7 @@ public final class PackedDesign {
 		for (Entry entry : entries) {
 			BlockEntity target = design.getBlockEntity(corner.offset(entry.offset()));
 			if (target != null && entry.data() != null)
-				target.loadWithComponents(entry.data(), template.registryAccess());
+				target.loadWithComponents(PackedPositions.absolute(entry.data(), corner, size), template.registryAccess());
 		}
 	}
 
@@ -214,7 +215,7 @@ public final class PackedDesign {
 		for (Entry entry : entries) {
 			BlockEntity target = design.getBlockEntity(corner.offset(entry.offset()));
 			if (target != null && entry.data() != null)
-				target.handleUpdateTag(entry.data(), template.registryAccess());
+				target.handleUpdateTag(PackedPositions.absolute(entry.data(), corner, size), template.registryAccess());
 		}
 	}
 

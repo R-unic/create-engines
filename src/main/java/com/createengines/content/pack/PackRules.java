@@ -6,6 +6,7 @@ import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -15,6 +16,7 @@ import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
 import com.createengines.engine.topology.GearRatios;
 import com.simibubi.create.content.kinetics.base.GeneratingKineticBlockEntity;
+import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -48,7 +50,7 @@ public final class PackRules {
 		ENGINE,
 		/** A kinetic block joined to the crank by Create's propagation: shafts, cogs, gearboxes, belts, chains. */
 		DRIVE,
-		/** A pipe, pump, valve or tank that reaches one of the engine's fluid ports, or a Black Box beside it. */
+		/** A pipe, pump, valve, tank or other fluid holder piped to one of the engine's fluid ports, or a Black Box beside it. */
 		FLUID,
 		/** Touches the engine, its drive line or its fluid line: drawn, saved and given back, with no job. */
 		CARRIED,
@@ -131,10 +133,15 @@ public final class PackRules {
 		for (BlockPos pos : GearRatios.from(level, layout.members(), DRIVE_LIMIT).keySet())
 			if (design.contains(pos))
 				roles.putIfAbsent(pos, Role.DRIVE);
-		for (BlockPos pos : EngineAttachments.find(level, layout.members(), EngineAttachments.MAX_FLUID_BLOCKS)
-			.blocks())
+		List<BlockPos> line = EngineAttachments.find(level, layout.members(), EngineAttachments.MAX_FLUID_BLOCKS)
+			.blocks();
+		for (BlockPos pos : line)
 			if (design.contains(pos))
 				roles.putIfAbsent(pos, Role.FLUID);
+		// And on to any other block that holds fluid, whatever mod it is from
+		for (BlockPos pos : PackStores.reach(level, design, line, layout.members()))
+			roles.putIfAbsent(pos, Role.FLUID);
+		whole(level, design, roles);
 
 		// Carried: touching a block with a job, one step and no further, so a chain of loose blocks never joins in
 		Set<BlockPos> working = new HashSet<>(roles.keySet());
@@ -147,6 +154,7 @@ public final class PackRules {
 					roles.put(next.immutable(), Role.CARRIED);
 			}
 		}
+		whole(level, design, roles);
 		for (BlockPos pos : design)
 			roles.putIfAbsent(pos, Role.LOOSE);
 
@@ -164,6 +172,22 @@ public final class PackRules {
 		if (!loose.isEmpty())
 			return refused(Reason.LOOSE_BLOCKS, loose, layout, roles);
 		return new Result(Reason.NONE, Set.of(), layout, roles);
+	}
+
+	/** Every cell of a multiblock (a tank, a vault, a vessel, a silo) does what its busiest cell does. */
+	private static void whole(Level level, Set<BlockPos> design, Map<BlockPos, Role> roles) {
+		Map<BlockPos, Role> busiest = new HashMap<>();
+		for (BlockPos pos : design)
+			if (roles.containsKey(pos) && level.getBlockEntity(pos) instanceof IMultiBlockEntityContainer part)
+				busiest.merge(part.getController(), roles.get(pos), PackRules::busier);
+		for (BlockPos pos : design)
+			if (level.getBlockEntity(pos) instanceof IMultiBlockEntityContainer part && busiest.containsKey(part.getController()))
+				roles.merge(pos, busiest.get(part.getController()), PackRules::busier);
+	}
+
+	/** The role declared first, which is the one with more of a job. */
+	private static Role busier(Role one, Role other) {
+		return one.compareTo(other) <= 0 ? one : other;
 	}
 
 	private static boolean working(EngineLayout layout) {

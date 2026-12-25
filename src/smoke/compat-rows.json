@@ -161,6 +161,20 @@
       "runs": [{"task": "runGameTestServerColdSweat", "dir": "run/gametest-cold-sweat"}]
     },
     {
+      "id": "bits-n-bobs-2.3.5",
+      "label": "Bits 'n' Bobs 2.3.5",
+      "checks": ["bits_n_bobs"],
+      "loads": {"bits_n_bobs": "2.3.5"},
+      "runs": [{"task": "runGameTestServerBitsNBobs", "dir": "run/gametest-bits-n-bobs"}]
+    },
+    {
+      "id": "create-connected-1.3.4",
+      "label": "Create: Connected 1.3.4",
+      "checks": ["create_connected"],
+      "loads": {"create_connected": "1.3.4-mc1.21.1"},
+      "runs": [{"task": "runGameTestServerConnected", "dir": "run/gametest-connected"}]
+    },
+    {
       "id": "kubejs-2101.7.2",
       "label": "KubeJS 2101.7.2",
       "checks": ["kubejs"],

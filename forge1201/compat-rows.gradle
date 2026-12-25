@@ -26,6 +26,8 @@ def rows = [
     factory  : [mods: ["create-ultimate-factory:${factory_version}"]],
     copycats : [mods: ["copycats:${copycats_version}"], properties: ['create_engines.requireCopycats': 'true']],
     lowheated: [mods: ["create-low-heated:${low_heated_version}"], properties: ['create_engines.requireLowHeated': 'true']],
+    bitsnbobs: [mods: ["create-bits-n-bobs:${bits_n_bobs_version}"], properties: ['create_engines.requireBitsNBobs': 'true']],
+    connected: [mods: ["create-connected:${connected_version}"], properties: ['create_engines.requireConnected': 'true']],
 ]
 
 rows.each { flag, row ->

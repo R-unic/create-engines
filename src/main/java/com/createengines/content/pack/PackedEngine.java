@@ -7,10 +7,6 @@ import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
-import com.createengines.content.head.CylinderHeadBlockEntity;
-import com.createengines.content.radiator.RadiatorBlockEntity;
-import com.createengines.content.rotor.RotorHousingBlockEntity;
-import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineSummary;
@@ -21,12 +17,10 @@ import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.GearRatios;
 
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
-import com.simibubi.create.foundation.fluid.CombinedTankWrapper;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
@@ -62,13 +56,15 @@ public final class PackedEngine {
 	private final List<KineticBlockEntity> driven = new ArrayList<>();
 	private final List<BlockPos> blocks;
 	private final PackPorts ports;
+	private final PackStores stores;
 	private @Nullable IFluidHandler fluids;
 	/** The wear mode the engine was built under: its controller reads each part's faults once, when it is built. */
 	private final boolean builtWithWear = Tuning.wearMode;
 
 	private PackedEngine(SchematicLevel design, List<BlockPos> blocks, PackSize size, CrankshaftBlockEntity crank,
-		Map<BlockPos, Float> ratios, PackPorts ports) {
+		Map<BlockPos, Float> ratios, PackPorts ports, PackStores stores) {
 		this.ports = ports;
+		this.stores = stores;
 		this.design = design;
 		this.blocks = blocks;
 		this.size = size;
@@ -102,7 +98,8 @@ public final class PackedEngine {
 		crank.adoptLayout(layout, spinning);
 		List<BlockPos> crankLine = crankLine(layout);
 		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
-		return new PackedEngine(level, blocks, size, crank, ratios, PackPorts.find(level, blocks, ratios, crankLine, layout.members()));
+		return new PackedEngine(level, blocks, size, crank, ratios, PackPorts.find(level, blocks, ratios, crankLine, layout.members()),
+			PackStores.of(level, blocks, verdict.roles()));
 	}
 
 	/**
@@ -137,32 +134,21 @@ public final class PackedEngine {
 	}
 
 	/**
-	 * What fills the engine's tanks: every head, rotor housing, oil pan and radiator of the design as one, so fuel, oil and coolant
-	 * each go where the engine would take them in the world. No flow is simulated pipe by pipe.
+	 * What fills the engine's tanks: every head, rotor housing, oil pan and radiator of the design and then its fluid stores, as
+	 * one, so fuel, oil and coolant each go where the engine would take them in the world ({@link PackStores}).
 	 */
 	public IFluidHandler fluids() {
-		if (fluids == null) {
-			List<IFluidHandler> holders = new ArrayList<>();
-			for (BlockEntity be : design.getBlockEntities())
-				if (be instanceof CylinderHeadBlockEntity head)
-					holders.add(head.fluidCapability());
-				else if (be instanceof RotorHousingBlockEntity housing)
-					holders.add(housing.fluidCapability());
-			for (BlockEntity be : design.getBlockEntities())
-				if (be instanceof SumpBlockEntity sump)
-					holders.add(sump.fluidCapability());
-				else if (be instanceof RadiatorBlockEntity radiator)
-					holders.add(radiator.fluidCapability());
-			fluids = new CombinedTankWrapper(holders.toArray(IFluidHandler[]::new));
-		}
+		if (fluids == null)
+			fluids = stores.inlet();
 		return fluids;
 	}
 
-	/** One tick of the engine: the drive line follows the crank, then the crank runs the engine. */
+	/** One tick of the engine: the drive line follows the crank, the stores feed it, then the crank runs the engine. */
 	public void tick() {
 		float turning = crank.getTheoreticalSpeed();
 		for (KineticBlockEntity be : driven)
 			be.setSpeed(turning * ratios.get(be.getBlockPos()));
+		stores.tick();
 		crank.tick();
 	}
 

@@ -47,7 +47,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class PackUnpackGameTests {
 
 	/** The lowest corner of the pack's casing, and so of the box its design unpacks into. */
-	private static final BlockPos PACK = new BlockPos(2, 3, 2);
+	static final BlockPos PACK = new BlockPos(2, 3, 2);
 
 	/** The lowest corner of the design the test engine makes, in {@link TestEngine}'s frame: what a design's offsets are counted from. */
 	private static final BlockPos CORNER_IN_TEST_ENGINE = new BlockPos(0, 1, 1);
@@ -59,9 +59,16 @@ public class PackUnpackGameTests {
 		return helper.getLevel();
 	}
 
-	/** A pack standing at {@link #PACK} that has run its design for a while, the area the design was built in cleared. */
+	/** The test engine packed at {@link #PACK}, the area it was built in cleared. */
 	private static PackedEngineBlockEntity runningPack(GameTestHelper helper, PackSize size) {
-		PackedDesign design = PackedEngineGameTests.design(helper);
+		return standingPack(helper, PackedEngineGameTests.design(helper), size);
+	}
+
+	/**
+	 * A pack of {@code design} with its casing's lowest corner at {@link #PACK}, the area up to y 7 cleared first, so that
+	 * unpacking it sets the design down there.
+	 */
+	static PackedEngineBlockEntity standingPack(GameTestHelper helper, PackedDesign design, PackSize size) {
 		for (int x = 0; x <= 8; x++)
 			for (int y = 0; y <= 7; y++)
 				for (int z = 0; z <= 6; z++)

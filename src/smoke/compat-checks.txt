@@ -224,3 +224,23 @@ sound_physics_remastered.engine-note | Its reverb and occlusion act on an engine
 
 [ambientsounds] AmbientSounds
 ambientsounds.mix | Engines sit well beside its ambience | untested: nobody has listened to the two together
+
+[bits_n_bobs] Create: Bits 'n' Bobs
+bits_n_bobs.runs | An engine runs beside it
+bits_n_bobs.our-recipes | All of this mod's recipes load beside it
+bits_n_bobs.its-recipes | All of its recipes load beside this mod | untested: each of its recipes is behind a setting of its own, so a missing one says nothing
+bits_n_bobs.makes-ours | None of its recipes makes this mod's things
+bits_n_bobs.pack-chain | A flanged cogwheel chain on the drive line packs with the engine
+bits_n_bobs.pack-turns | The chain turns inside a packed engine, and a shaft at its far end is the pack's output
+bits_n_bobs.pack-unpack | The chain is still on when the packed engine is unpacked
+bits_n_bobs.pack-refused | The Benchtop Designer refuses its chain pulley, chain carriage and flywheel bearing
+
+[create_connected] Create: Connected
+create_connected.runs | An engine runs beside it
+create_connected.our-recipes | All of this mod's recipes load beside it
+create_connected.its-recipes | All of its recipes load beside this mod
+create_connected.makes-ours | None of its recipes makes this mod's things
+create_connected.pack-vessel | A Fluid Vessel piped to a packed engine is its fuel tank
+create_connected.pack-vessel-kept | That vessel keeps its fuel and unpacks as the one vessel it was
+create_connected.pack-silo | An Item Silo packs with an engine and unpacks with everything in it
+create_connected.pack-refused | The Benchtop Designer refuses its crank wheels
