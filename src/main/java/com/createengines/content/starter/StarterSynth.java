@@ -3,13 +3,14 @@ package com.createengines.content.starter;
 /**
  * A starter motor turning an engine over, made sample by sample so its rhythm is the engine's own: the crank's angle
  * moves on every sample, and each cylinder's compression stroke drags the motor down as its piston climbs and lets it go
- * past the top. That drag is what a car starter sounds like ("rur-rur-rur"): the motor's whine sags in pitch and
- * strains louder and buzzier into every stroke, a low grunt comes through the block with each one, the pinion's grit
- * grinds hardest at the top, and the squeezed charge chuffs back past it. A diesel's strokes drag deeper and slower.
+ * past the top. That drag is what a car starter sounds like ("rur-rur-rur").
  * <p>
- * The rhythm has to be heard on any speaker at the slow speeds a starter turns in game (48 RPM on batteries), where the
- * whine's fundamental and the grunt are too low for most of them: so the buzz and the chuff carry each stroke in the
- * middle of the range, and the motor running free between strokes is kept low.
+ * Set beside recordings of real starters (2026-12-25, docs/DESIGN.md), what is heard is not the motor but the
+ * pinion's teeth striking the ring gear: some 500 to 650 strikes a second, no two alike, ringing the bell housing round
+ * 0.6 to 3 kHz ({@link StarterHousing}). Each stroke swells the whole sound at once, by 8 to 12 dB in the middle of the
+ * range and less above it, for about half its length, and it never falls silent between. The gear comes in high as the
+ * free motor meets the engine and is pulled down to its pace. Let go, it stops at once, and an engine that did not
+ * catch rocks to and fro on its compression, a few clacks further and further down.
  * <p>
  * The game sets what it is cranking ({@link #set}) once a tick; everything is followed smoothly between, so a speed
  * reported in steps is heard as a glide and nothing clicks. Pure Java so it can be tested and rendered to a file.
@@ -21,21 +22,33 @@ public final class StarterSynth {
 
 	private static final float DT = 1f / SAMPLE_RATE;
 	private static final float TWO_PI = (float) (Math.PI * 2);
-	/** How fast the speed and loudness follow what the game sets, as a time constant in seconds. */
+	/** How fast the speed and the loudness follow what the game sets, as time constants in seconds. */
 	private static final float FOLLOW = 0.08f;
-	/** How fast the motor spins up when it takes hold, and winds down when it lets go. */
-	private static final float SPIN_UP = 0.12f;
-	private static final float SPIN_DOWN = 0.35f;
-	/** The motor's whine per crank rpm (it is geared down a long way to the ring gear), and its bounds. */
-	private static final float HZ_PER_RPM = 1.1f;
-	private static final float LOWEST_HZ = 55;
-	private static final float HIGHEST_HZ = 420;
-	/** Where through its stroke a piston's drag is greatest and the squeezed charge starts to push back. */
-	private static final float TOP = 0.8f;
-	/** The chuff of the charge pushing back past the top: its pitch for a spark engine and a diesel, and longest ring. */
-	private static final float CHUFF_HZ = 560;
-	private static final float DIESEL_CHUFF_HZ = 400;
-	private static final float CHUFF_SECONDS = 0.075f;
+	private static final float LEVEL_FOLLOW = 0.03f;
+	/** How fast the motor takes hold, and winds down when it lets go. */
+	private static final float SPIN_UP = 0.03f;
+	private static final float SPIN_DOWN = 0.3f;
+	/** How far above its pace the free motor meets the gear, and how fast the engine pulls it down. */
+	private static final float RUSH = 0.35f;
+	private static final float RUSH_SECONDS = 0.09f;
+	/**
+	 * Teeth struck a second: 550 at a car's 250 rpm, as recorded. A starter turns far slower than that in game, where a
+	 * true count would be a rattle under 110, so it falls more slowly than the crank does.
+	 */
+	private static final float TEETH_AT_REST = 270;
+	private static final float TEETH_PER_RPM = 1.12f;
+	private static final float MOST_TEETH = 800;
+	/** Teeth on the pinion: each strikes with a weight of its own, so its turn is heard as a growl under the note. */
+	private static final int PINION = 9;
+	private static final int MOST_CYLINDERS = 32;
+	/** Where through its stroke a piston passes the top and lets the motor go. */
+	private static final float TOP = 0.62f;
+	/** When the crank rocks after letting go, in seconds, and how hard each time. */
+	private static final float[] ROCK_AT = { 0.12f, 0.27f, 0.43f, 0.57f };
+	private static final float[] ROCK_LEVEL = { 0.55f, 0.24f, 0.17f, 0.08f };
+	private static final float ROCK_FADE = (float) Math.exp(-DT / 0.012);
+	/** Below this a filter's memory is nothing, and slow to reckon with. */
+	private static final float SILENT = 1e-12f;
 
 	// What the game wants, set from the client thread
 	private volatile float wantedRpm;
@@ -43,6 +56,7 @@ public final class StarterSynth {
 	private volatile boolean wantedDiesel;
 	private volatile boolean wantedMeshed;
 	private volatile float wantedLevel;
+	private volatile boolean caught;
 
 	// Followed on the sound thread
 	private float rpm;
@@ -51,19 +65,41 @@ public final class StarterSynth {
 	private float spin;
 	/** How much the engine is on the pinion: 1 while meshed, easing to 0 as it lets go. */
 	private float mesh;
+	private float rush;
 	private float sag;
 	private int cylinders = 4;
-	/** Compression strokes through so far, as a whole number and a fraction: a whole number is a piston at the top. */
+	/** Compression strokes through so far, as a whole number and a fraction. */
 	private double stroke;
-	private float motorPhase;
-	private float gearPhase;
+	/** How hard the stroke under way pulls: its cylinder's own, and never quite the same twice. */
+	private float pull = 1;
+	private float toothPhase;
+	/** How far off the next tooth is, 1 for the usual: a pinion is never cut or worn quite evenly. */
+	private float gap = 1;
+	private int tooth;
+	private float strike;
+	private float motorPhase, gruntPhase;
 	private int noise;
-	private float growlA, growlB, gritLow, gruntPhase, dcIn, dcOut;
-	/** The chuff: how loud it still is, and the resonator it rings through. */
-	private float chuff, chuffLow, chuffBand;
+	private float hissLow, hissDull, dcIn, dcOut;
+	private final StarterHousing housing;
+	private final float[] toothWeight = new float[PINION];
+	private final float[] cylinderWeight = new float[MOST_CYLINDERS];
+	/** Samples since it let go, and how many of the rocks since have been heard; past the last when there are none to come. */
+	private int sinceLetGo;
+	private int rocked = ROCK_AT.length;
+	private float rock;
+	private boolean wasMeshed;
 
 	public StarterSynth(int seed) {
 		noise = seed == 0 ? 0x2F6E2B1 : seed;
+		// A few steps, as a small seed's first numbers are small ones
+		for (int i = 0; i < 8; i++)
+			nextNoise();
+		for (int i = 0; i < PINION; i++)
+			toothWeight[i] = 1 + 0.35f * nextNoise();
+		for (int i = 0; i < MOST_CYLINDERS; i++)
+			cylinderWeight[i] = 1 + 0.12f * nextNoise();
+		// No two starters are bolted to quite the same housing
+		housing = new StarterHousing(SAMPLE_RATE, 1 + 0.06f * nextNoise());
 	}
 
 	/**
@@ -77,10 +113,15 @@ public final class StarterSynth {
 	 */
 	public void set(float crankRpm, int cylinders, boolean diesel, boolean meshed, float level) {
 		wantedRpm = Float.isFinite(crankRpm) ? Math.max(0, Math.min(600, Math.abs(crankRpm))) : 0;
-		wantedCylinders = Math.max(1, Math.min(32, cylinders));
+		wantedCylinders = Math.max(1, Math.min(MOST_CYLINDERS, cylinders));
 		wantedDiesel = diesel;
 		wantedMeshed = meshed;
 		wantedLevel = Float.isFinite(level) ? Math.max(0, Math.min(1, level)) : 0;
+	}
+
+	/** Whether the engine is running by itself: one that is does not rock on its compression when the starter lets go. */
+	public void setCaught(boolean caught) {
+		this.caught = caught;
 	}
 
 	/** How many compression strokes it has played, for tests. */
@@ -90,24 +131,29 @@ public final class StarterSynth {
 
 	public void render(short[] out, int offset, int count) {
 		float follow = DT / FOLLOW;
+		float levelFollow = DT / LEVEL_FOLLOW;
 		boolean meshed = wantedMeshed;
 		float targetRpm = wantedRpm;
 		float targetLevel = wantedLevel;
-		float depth = wantedDiesel ? 0.42f : 0.28f;
-		// The resonator the chuff rings through (a state-variable filter), and how fast it dies away: shorter on a fast
-		// crank so one stroke's chuff is gone before the next
-		float chuffTune = 2 * (float) Math.sin(Math.PI * (wantedDiesel ? DIESEL_CHUFF_HZ : CHUFF_HZ) / SAMPLE_RATE);
-		float strokeSeconds = 120f / Math.max(1, rpm * cylinders);
-		float chuffFade = (float) Math.exp(-DT / Math.min(CHUFF_SECONDS, 0.3f * strokeSeconds));
+		boolean diesel = wantedDiesel;
+		float depth = diesel ? 0.3f : 0.2f;
+		if (meshed != wasMeshed)
+			turnOver(meshed);
+		housing.tune(diesel);
+		float rushFade = (float) Math.exp(-DT / RUSH_SECONDS);
+		float strikeFade = (float) Math.exp(-DT / 0.0006);
+		// Slow strokes are heard apart, and heave; fast ones run together
+		float strokesPerSecond = rpm * cylinders / 120;
+		float rest = 0.11f + 0.09f * Math.min(1, strokesPerSecond / 10);
 		for (int i = 0; i < count; i++) {
 			rpm += (targetRpm - rpm) * follow;
-			level += (targetLevel - level) * follow;
+			level += (targetLevel - level) * levelFollow;
 			spin += ((meshed ? 1 : 0) - spin) * DT / (meshed ? SPIN_UP : SPIN_DOWN);
-			mesh += ((meshed ? 1 : 0) - mesh) * DT / (meshed ? 0.03f : 0.06f);
+			mesh += ((meshed ? 1 : 0) - mesh) * DT / (meshed ? 0.01f : 0.02f);
 			sag += (depth - sag) * follow;
+			rush *= rushFade;
 
-			// The crank's strokes; the cylinder count only changes at the top of one, so the rhythm never jumps
-			int wanted = wantedCylinders;
+			// The crank's strokes; the cylinder count only changes at the end of one, so the rhythm never jumps
 			float s = (float) (stroke - Math.floor(stroke));
 			float load = load(s) * mesh;
 			// The motor, and the crank geared to it, slow into each stroke and pick up past the top, so the strokes
@@ -116,51 +162,79 @@ public final class StarterSynth {
 			double before = stroke;
 			// Made up for the time it spends slowed, so the crank still turns at the speed asked on average
 			stroke += rpm / 60f * cylinders / 2f * mesh * speed * pace(sag) * DT;
-			if (wanted != cylinders && (long) stroke != (long) before)
-				cylinders = wanted;
-			// Past the top the squeezed charge pushes back: a chuff of air, the one part of a stroke that is heard on any
-			// speaker at any speed
-			float after = (float) (stroke - Math.floor(stroke));
-			if (s < TOP && (after >= TOP || (long) stroke != (long) before) && mesh > 0.5f)
-				chuff = 0.9f + 0.1f * nextNoise();
-			float hz = Math.max(LOWEST_HZ, Math.min(HIGHEST_HZ, LOWEST_HZ + rpm * HZ_PER_RPM)) * speed;
-			motorPhase = wrap(motorPhase + hz * DT);
-			gearPhase = wrap(gearPhase + hz * 2.6f * DT);
+			if ((long) stroke != (long) before) {
+				cylinders = wantedCylinders;
+				pull = cylinderWeight[(int) ((long) stroke % cylinders)] * (1 + 0.08f * nextNoise());
+			}
+
+			// The teeth: each a strike as short as steel on steel, of its own weight, a little rougher every time
+			float teeth = Math.min(MOST_TEETH, TEETH_AT_REST + rpm * TEETH_PER_RPM) * speed * (1 + rush);
+			toothPhase += teeth * DT;
+			float hit = 0;
+			if (toothPhase >= gap) {
+				toothPhase -= gap;
+				tooth = tooth + 1 == PINION ? 0 : tooth + 1;
+				hit = toothWeight[tooth] * (1 + 0.14f * nextNoise());
+				strike = 1;
+				gap = 1 + 0.3f * (toothWeight[tooth] - 1) + 0.02f * nextNoise();
+			}
+			strike *= strikeFade;
+
+			// Everything swells into the stroke and eases off past it, the top of the range the least
+			float swell = (rest + (1 - rest) * load * pull) * mesh;
+			float airy = (0.4f + 0.6f * load * pull) * mesh;
+			float white = nextNoise();
+			// The crank rocking back: a knock on the same housing, with no gear in it
+			if (rocked < ROCK_AT.length)
+				rock();
+			rock *= ROCK_FADE;
+			hissLow += (white - hissLow) * 0.6f;
+			hissDull += (hissLow - hissDull) * 0.22f;
+			float ring = housing.ring(swell * (hit + 0.08f * white * strike + 0.01f * white) + 0.55f * rock * hissDull);
+
+			// Grit between the teeth: what is left of the noise above the housing's own range
+			float grit = (white - hissLow) * airy * (0.25f + 0.75f * strike);
+
+			// The motor itself, all that is left once it lets go: a low hum, labouring as it is loaded
+			motorPhase = wrap(motorPhase + teeth * 0.5f * DT);
 			float p = motorPhase * TWO_PI;
-			float whine = (float) (Math.sin(p) + 0.55 * Math.sin(2 * p + 0.5) + 0.32 * Math.sin(3 * p + 1.1)
-				+ 0.18 * Math.sin(4 * p + 2.0) + 0.1 * Math.sin(5 * p + 0.3));
-			// Labouring, the motor draws more current and its whine goes hard and buzzy: upper harmonics that come and go
-			// with each stroke, in the range a speaker carries even when the fundamental is lost
-			float rasp = (float) (Math.sin(6 * p + 0.7) + 0.7 * Math.sin(8 * p + 1.9) + 0.45 * Math.sin(11 * p + 0.2));
-			float gear = (float) Math.sin(gearPhase * TWO_PI);
+			float hum = (float) (Math.sin(p) + 0.5 * Math.sin(2 * p + 0.5) + 0.3 * Math.sin(3 * p + 1.1)) * spin * spin;
+			// The block heaving under each stroke, its pitch climbing with the squeeze
+			gruntPhase = wrap(gruntPhase + (65 + 85 * s) * DT);
+			float grunt = (float) Math.sin(gruntPhase * TWO_PI) * load * pull;
 
-			// The strain: low noise through the block, swelling with the load
-			float n = nextNoise();
-			growlA += (n - growlA) * 0.05f;
-			growlB += (growlA - growlB) * 0.05f;
-			// A grunt at each top: a low tone pulled by the load, felt more than heard on a small engine
-			gruntPhase = wrap(gruntPhase + (38 + 30 * load) * DT);
-			float grunt = (float) Math.sin(gruntPhase * TWO_PI) * load * load;
-			// The pinion's grit, hardest at the top of the stroke
-			float bright = nextNoise();
-			gritLow += (bright - gritLow) * 0.35f;
-			float grit = (bright - gritLow) * (0.15f + 0.85f * load) * mesh;
-			// The chuff rings a resonator with noise
-			chuffLow += chuffTune * chuffBand;
-			chuffBand += chuffTune * (nextNoise() * chuff - chuffLow - 0.35f * chuffBand);
-			chuff *= chuffFade;
-
-			// Everything strains into the top of the stroke and eases off past it: that swing is the rhythm
-			float strain = 0.3f + 0.7f * load * load;
-			// The free-running motor is kept low between strokes, so the strokes are what is heard, not a steady whir
-			float body = 0.45f * whine * (0.12f + 0.95f * load) + 0.22f * rasp * load + 0.05f * gear * (0.25f + 0.75f * load)
-				+ 1.1f * growlB * strain + 0.4f * grunt + 0.16f * grit + 0.32f * chuffBand;
-			float x = (float) Math.tanh(1.1f * body * spin) * level * 0.95f;
+			float body = ring + 0.022f * grit + 0.01f * hum * (0.5f + load) + 0.045f * grunt;
+			float x = 0.8f * (float) Math.tanh(4.5f * body) * level;
 			// Block any offset the clip leaves behind
 			dcOut = x - dcIn + 0.995f * dcOut;
 			dcIn = x;
 			out[offset + i] = (short) Math.round(Math.max(-1, Math.min(1, dcOut)) * 32767);
 		}
+		housing.settle();
+		if (Math.abs(dcOut) < SILENT)
+			dcOut = 0;
+		if (rock < SILENT)
+			rock = 0;
+		if (rush < SILENT)
+			rush = 0;
+	}
+
+	/** The pinion going in, with the motor ahead of the engine, or coming out, with the crank left to rock. */
+	private void turnOver(boolean meshed) {
+		wasMeshed = meshed;
+		if (meshed)
+			rush = RUSH;
+		sinceLetGo = 0;
+		rocked = meshed ? ROCK_AT.length : 0;
+	}
+
+	/** One sample nearer the next rock; none are heard of an engine that has caught, whenever word of it comes. */
+	private void rock() {
+		if (++sinceLetGo < ROCK_AT[rocked] * SAMPLE_RATE)
+			return;
+		if (!caught)
+			rock = ROCK_LEVEL[rocked];
+		rocked++;
 	}
 
 	/** For each sag in hundredths: how much faster the free part must run to keep the average pace. */
@@ -183,16 +257,13 @@ public final class StarterSynth {
 	}
 
 	/**
-	 * The drag of a climbing piston at a point through its stroke: little at first, then building hard near the top as
-	 * the charge is squeezed, and let go quickly past it. Peaked rather than an even ramp, so a slowly cranked engine is
-	 * heard as a heave on each stroke with the motor running free between, not as a slow swell.
+	 * The drag of a climbing piston at a point through its stroke, as the recordings swell: up within the first half as
+	 * the charge is squeezed, held to the top, and let go a little quicker past it.
 	 */
 	static float load(float s) {
-		if (s < TOP) {
-			float rise = smooth(s / TOP);
-			return rise * rise * rise;
-		}
-		return 1 - smooth((s - TOP) / (1 - TOP));
+		if (s < TOP)
+			return smooth((s - 0.08f) / 0.38f);
+		return 1 - smooth((s - TOP) / 0.3f);
 	}
 
 	private static float smooth(float x) {

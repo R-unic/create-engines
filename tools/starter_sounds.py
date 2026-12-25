@@ -2,13 +2,14 @@
 
   starter_whir     a steady loop of the motor's whine. Not played: the game streams a starter from StarterSynth (Java),
                    which follows the engine's real compression strokes; this recording only stands behind the event.
-  starter_engage   the solenoid throwing the pinion into the ring gear: a heavy clunk, a short metallic crunch of teeth
-                   meeting, and the motor surging up under it
-  starter_release  the pinion backing out: a clack as the solenoid drops, then the motor's whine falling away
+  starter_engage   the solenoid throwing the pinion into the ring gear: a click, then one broad clank as the teeth meet
+  starter_release  the pinion backing out: a clack as the solenoid drops, and the pinion stopping behind it
+
+The last two were set beside recordings of real starters (docs/DESIGN.md), none of which ships.
 """
 import numpy as np
 
-from sound_dsp import SR, band, finish, lowpass
+from sound_dsp import SR, band, finish, struck
 
 
 def _periodic_noise(rng, n, shape):
@@ -48,49 +49,39 @@ def starter_loop():
     return finish(np.tanh(1.2 * mix), 0.8)
 
 
+# How strong a clank on the bell housing is across the range: ten recorded starters throwing in, the middle of the lot
+HOUSING = [(180, -17), (300, -13), (600, -6), (1100, 0), (2000, -1), (3500, -7), (6500, -16)]
+# The solenoid's own small case
+CASE = [(900, -10), (1800, -2), (3500, 0), (7000, -8)]
+
+
 def starter_engage(seed=41):
-    """The solenoid slamming the pinion forward: clunk, a crunch of teeth, the motor surging up."""
+    """The solenoid throwing the pinion into the ring gear: its plunger's click, then one broad clank with the teeth
+    bouncing into mesh behind it. The motor taking up is StarterSynth's, which starts at the same moment."""
     rng = np.random.default_rng(seed)
-    n = int(0.42 * SR)
+    n = int(0.26 * SR)
     t = np.arange(n) / SR
-
-    # The plunger hitting its stop: a low thud and a hard, short click
-    thud = np.sin(2 * np.pi * (70 + 90 * np.exp(-t / 0.012)) * t) * np.exp(-t / 0.03)
-    click = band(rng.standard_normal(n), 1800, 7500, 2) * np.exp(-t / 0.003)
-    clunk = np.tanh(1.6 * thud) + 0.7 * _unit(click)
-
-    # The pinion's teeth meeting the ring gear a moment later: a few quick, rough grinds
-    late = np.maximum(t - 0.018, 0)
-    crunch = band(rng.standard_normal(n), 600, 3800, 2) * (t >= 0.018) * np.exp(-late / 0.025)
-    crunch *= 0.6 + 0.4 * np.sin(2 * np.pi * 90 * t) ** 2
-
-    # The motor taking the load: a whine climbing from low, swelling as it bites
-    ramp = np.clip((t - 0.03) / 0.3, 0, 1)
-    phase = 2 * np.pi * np.cumsum(70 + 90 * ramp ** 0.8) / SR
-    motor = (np.sin(phase) + 0.5 * np.sin(2 * phase) + 0.25 * np.sin(3 * phase)) * ramp * 0.5
-    motor *= np.clip((n - np.arange(n)) / (0.12 * SR), 0, 1)
-
-    mix = 1.0 * clunk + 0.55 * _unit(crunch) + 0.5 * motor
-    return finish(np.tanh(1.3 * mix), 0.85)
+    mix = 0.3 * struck(rng, n, 0.0, CASE, 40, 0.0022)
+    for at, level in ((0.013, 1.0), (0.027, 0.4), (0.038, 0.24), (0.047, 0.12)):
+        mix += level * struck(rng, n, at, HOUSING, 90, 0.0065)
+    # The housing's own weight under the clank: low, soft and gone in a few hundredths
+    late = np.maximum(t - 0.013, 0)
+    thud = band(rng.standard_normal(n), 110, 320, 2) * (t >= 0.013) * np.minimum(late / 0.003, 1) * np.exp(-late / 0.018)
+    mix += 0.16 * np.max(np.abs(mix)) * _unit(thud)
+    return finish(mix, 0.85)
 
 
 def starter_release(seed=43):
-    """The motor let go: the solenoid's clack, the pinion sliding off, the whine winding down."""
+    """The motor let go: the solenoid drops, and the pinion slides back off the gear and stops. No motor winding down: in
+    the recordings it is gone within a twentieth of a second, and the crank rocking after it is StarterSynth's."""
     rng = np.random.default_rng(seed)
-    n = int(0.5 * SR)
+    n = int(0.22 * SR)
     t = np.arange(n) / SR
-
-    clack = band(rng.standard_normal(n), 1200, 6000, 2) * np.exp(-t / 0.004)
-    tock = np.sin(2 * np.pi * 180 * t) * np.exp(-t / 0.018)
-    slide = lowpass(rng.standard_normal(n), 1800) * np.exp(-t / 0.05) * (t > 0.01)
-
-    fall = np.exp(-t / 0.16)
-    phase = 2 * np.pi * np.cumsum(40 + 130 * fall) / SR
-    motor = (np.sin(phase) + 0.4 * np.sin(2 * phase)) * fall * np.minimum(t / 0.01, 1)
-    motor *= np.clip((n - np.arange(n)) / (0.1 * SR), 0, 1)
-
-    mix = 0.9 * _unit(clack) + 0.6 * tock + 0.25 * _unit(slide) + 0.45 * motor
-    return finish(np.tanh(1.2 * mix), 0.8)
+    mix = 0.7 * struck(rng, n, 0.0, CASE, 60, 0.003)
+    slide = band(rng.standard_normal(n), 900, 3800, 2) * np.clip(t / 0.008, 0, 1) * (t < 0.03) * np.exp(-t / 0.02)
+    mix += 0.07 * np.max(np.abs(mix)) * _unit(slide)
+    mix += 0.8 * struck(rng, n, 0.03, HOUSING, 80, 0.0045) + 0.2 * struck(rng, n, 0.044, HOUSING, 60, 0.004)
+    return finish(mix, 0.8)
 
 
 SOUNDS = {

@@ -243,6 +243,89 @@ class StarterSynthTest {
 		assertTrue(peak(tail, tail.length - TICK, tail.length) < 200, "and ends near silence: " + peak(tail, tail.length - TICK, tail.length));
 	}
 
+	/** After {@code crank}, what is heard once it lets go of an engine that caught, or did not. */
+	private static short[] letGo(StarterSynth synth, boolean caught) {
+		crank(synth, 48, 4, false, 2);
+		short[] part = new short[TICK];
+		short[] tail = new short[TICK * 16];
+		for (int t = 0; t < 16; t++) {
+			synth.setCaught(caught);
+			synth.set(48, 4, false, false, 0.9f);
+			synth.render(part, 0, TICK);
+			System.arraycopy(part, 0, tail, t * TICK, TICK);
+		}
+		return tail;
+	}
+
+	@Test
+	void anEngineThatDidNotCatchRocksOnItsCompression() {
+		short[] stalled = letGo(new StarterSynth(17), false);
+		short[] running = letGo(new StarterSynth(17), true);
+		// Ticks 2 and 5: the first two rocks, at 0.12 and 0.27 s, the second fainter
+		int first = peak(stalled, TICK * 2, TICK * 4), second = peak(stalled, TICK * 5, TICK * 7);
+		assertTrue(first > 5000 && second > 1000, "the rocks are heard: " + first + ", " + second);
+		assertTrue(second < 0.8 * first, "and die away: " + first + ", " + second);
+		assertTrue(peak(stalled, TICK * 4 + TICK / 2, TICK * 5) < 0.2 * first, "with quiet between them");
+		assertTrue(peak(running, TICK * 2, TICK * 16) < 0.1 * first, "a running engine does not rock");
+	}
+
+	@Test
+	void theGearIsHeardAndNotAHum() {
+		// Set beside recordings: a real starter is loudest from 500 Hz to 2 kHz, with little under 250. Before that the voice was
+		// mostly a hum round 100 Hz at the speeds the game cranks at
+		float[][] engines = { { 32, 4 }, { 48, 4 }, { 48, 8 }, { 48, 1 }, { 150, 8 }, { 250, 4 } };
+		for (float[] engine : engines)
+			for (boolean diesel : new boolean[] { false, true }) {
+				double[] all = toDouble(crank(new StarterSynth(7), engine[0], (int) engine[1], diesel, 3), SR / 2);
+				double whole = energy(all);
+				String what = (int) engine[1] + " cylinders at " + (int) engine[0] + " rpm, diesel " + diesel;
+				assertTrue(energy(band(all, 400, 2500)) > 0.45 * whole, what + ": the gear is " + energy(band(all, 400, 2500)) / whole);
+				assertTrue(energy(band(all, 30, 200)) < 0.35 * whole, what + ": the hum is " + energy(band(all, 30, 200)) / whole);
+			}
+	}
+
+	@Test
+	void itNeverFallsSilentBetweenStrokes() {
+		// The recordings fall 8 to 12 dB between strokes, and never away to nothing
+		for (float[] engine : new float[][] { { 32, 4 }, { 48, 8 }, { 250, 4 } }) {
+			double[] windows = rms(toDouble(crank(new StarterSynth(7), engine[0], (int) engine[1], false, 3), SR), SR / 50);
+			double loudest = 0, quietest = Double.MAX_VALUE;
+			for (double w : windows) {
+				loudest = Math.max(loudest, w);
+				quietest = Math.min(quietest, w);
+			}
+			assertTrue(20 * Math.log10(loudest / quietest) < 25, "falls " + 20 * Math.log10(loudest / quietest) + " dB");
+		}
+	}
+
+	@Test
+	void noEngineBringsItNearFullScale() {
+		// The old voice reached 0.98 of it on a straight six diesel
+		for (int seed = 1; seed < 6; seed++)
+			for (int cylinders : new int[] { 1, 4, 6, 12, 32 })
+				for (float rpm : new float[] { 16, 48, 256, 600 }) {
+					short[] x = crank(new StarterSynth(seed * 7919), rpm, cylinders, seed % 2 == 0, 2);
+					assertTrue(peak(x, 0, x.length) < Short.MAX_VALUE * 0.9, cylinders + " at " + rpm + ": " + peak(x, 0, x.length));
+				}
+	}
+
+	@Test
+	void tenMinutesOfWildOrdersLeaveItSounding() {
+		StarterSynth synth = new StarterSynth(23);
+		java.util.Random random = new java.util.Random(3);
+		short[] part = new short[TICK];
+		float[] speeds = { 0, -48, 48, 1e30f, Float.NaN, Float.NEGATIVE_INFINITY, 256 };
+		for (int t = 0; t < 12_000; t++) {
+			synth.setCaught(random.nextBoolean());
+			synth.set(speeds[random.nextInt(speeds.length)], random.nextInt(80) - 20, random.nextBoolean(), random.nextInt(3) > 0,
+				random.nextInt(9) == 0 ? Float.NaN : random.nextFloat() * 2 - 0.5f);
+			synth.render(part, 0, TICK);
+			assertTrue(peak(part, 0, TICK) < Short.MAX_VALUE * 0.92, "at tick " + t + ": " + peak(part, 0, TICK));
+		}
+		short[] after = crank(synth, 48, 4, false, 1);
+		assertTrue(peak(after, after.length / 2, after.length) > 6000, "still heard afterwards");
+	}
+
 	@Test
 	void garbageInIsSilenceOrSense() {
 		StarterSynth synth = new StarterSynth(11);

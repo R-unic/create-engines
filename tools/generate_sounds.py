@@ -19,8 +19,8 @@ Sounds:
                      echo off the pipe's end and the pipe ringing after
   starter_whir       a seamless loop of a starter motor turning over; the game bends its pitch with the motor's speed
                      (starter_sounds.py)
-  starter_engage, starter_release  the pinion thrown into the ring gear with the motor surging up, and backing out with
-                     the whine falling away (starter_sounds.py)
+  starter_engage, starter_release  the pinion thrown into the ring gear, one broad clank, and dropping back out of it
+                     (starter_sounds.py)
   turbo_whistle      a seamless loop of a spooling turbo: a breathy whistle over a little rushing air (boost_sounds.py)
   turbo_blowoff, turbo_blowoff2..3  the blow-off valve dumping boost: a hiss of air that starts to flutter as the
                      compressor surges; three takes, fluttering at their own rates (boost_sounds.py)
@@ -42,7 +42,7 @@ Sounds:
                      and a thud, some with a smaller pop or two (exhaust_pop_sounds)
   exhaust_spit1..3   a charge boost lit early, spat out of the pipe: a soft breath of burning gas and a small puff
                      (exhaust_pop_sounds)
-  metal_tick1..3     hot metal ticking as it cools: a small bright tink
+  metal_tick1..6     hot metal ticking as it cools: a small dry tick, of iron, pipe and thin sheet (tick_sounds.py)
   preignition_knock1..3  a charge lighting itself early under boost: a quick run of hard metallic knocks (at a cylinder, in wear mode)
   engine_clatter     a seamless loop of valve gear: soft tappet knocks over the hum of the gears (no longer played; the sound ID is kept)
   bearing_squeal     a seamless loop of bearings running dry: a stick-slip grind with a short rough chirp each turn
@@ -69,6 +69,7 @@ import failure_sounds
 import sound_levels
 import start_stall_sounds
 import starter_sounds
+import tick_sounds
 from sound_dsp import SR, band, finish, highpass, lowpass
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "assets",
@@ -196,20 +197,6 @@ def periodic_noise(rng, n, shape):
     spectrum = shape(freqs) * np.exp(1j * rng.uniform(0, 2 * np.pi, len(freqs)))
     spectrum[0] = 0
     return np.fft.irfft(spectrum, n)
-
-
-def metal_tick(seed, f0):
-    """Hot metal ticking as it shrinks: the partials of a small struck bar, gone in a few hundredths of a second."""
-    rng = np.random.default_rng(seed)
-    n = int(0.2 * SR)
-    t = np.arange(n) / SR
-    mix = np.zeros(n)
-    for ratio, level, decay in ((1.0, 1.0, 0.03), (2.76, 0.55, 0.018), (5.4, 0.3, 0.01), (8.93, 0.12, 0.006)):
-        mix += level * np.sin(2 * np.pi * f0 * ratio * t + rng.uniform(0, 2 * np.pi)) * np.exp(-t / decay)
-    click = band(rng.standard_normal(n), 2500, 9000, 2) * np.exp(-t / 0.0015)
-    mix = mix * np.minimum(t / 0.0004, 1) + 0.6 * click / np.max(np.abs(click))
-    mix *= np.clip((n - np.arange(n)) / (0.04 * SR), 0, 1)
-    return finish(mix, 0.7)
 
 
 def preignition_knock(seed, f0):
@@ -354,9 +341,7 @@ SOUNDS = {
     **nitrous_sounds.SOUNDS,
     **start_stall_sounds.SOUNDS,
     **exhaust_pop_sounds.SOUNDS,
-    "metal_tick1": lambda: metal_tick(67, 3000),
-    "metal_tick2": lambda: metal_tick(71, 3600),
-    "metal_tick3": lambda: metal_tick(73, 2500),
+    **tick_sounds.SOUNDS,
     "preignition_knock1": lambda: preignition_knock(103, 1150),
     "preignition_knock2": lambda: preignition_knock(107, 1380),
     "preignition_knock3": lambda: preignition_knock(109, 980),

@@ -1197,8 +1197,8 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   burst of white air when a blow-off valve opens.
 - **Machinery sounds** (`EngineAmbience`, kept by the primary crank on the client; levels in `MechanicalNoise`, pure).
   `engine_catch` on CRANKING or STALLED to RUNNING and `engine_stall` on a turning engine reaching STALLED, each at most
-  once in three seconds; `bearing_squeal` (below 30 percent lubrication) as a `MachineLoopSound` loop (since 2.5.0 a grind with a short rough chirp each turn, not the held 2.45 kHz shriek it was); `metal_tick` at random for about twenty
-  seconds after a warm engine stops, from a heat figure the client lets decay. All on the new `mechanicalVolume`
+  once in three seconds; `bearing_squeal` (below 30 percent lubrication) as a `MachineLoopSound` loop (since 2.5.0 a grind with a short rough chirp each turn, not the held 2.45 kHz shriek it was); `metal_tick` at random while a
+  stopped engine is warm, the more often the hotter it is (`Thermal.tickChance`; "Hot metal" below). All on the `mechanicalVolume`
   setting. Recordings are synthesized by `tools/generate_sounds.py`, which can now write WAV previews (`--wav DIR`).
   The catch and the stall are synthesized by `tools/start_stall_sounds.py`: uneven firings of the note's grains down its
   pipe. `StartStallTake` (pure) picks the set, three takes each, and its pitch and loudness. A catch is
@@ -1212,6 +1212,30 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   how hard the first firings hit and which miss (for at most 1.5 s, or 2.5 s for a hard one, and at least one firing); a
   stall winds the note down evenly from the speed it was last playing (0.9 s, lugged 1.2 s, starved 1.7 s),
   then the note rocks the crank to rest itself (see "One-shots in the note").
+- **The starter (set beside recordings 2026-12-25).** The author asked for the starter to be tuned to several real ones, as the
+  firings and blowers were. Nineteen takes were measured (seven fours, a straight six, a V8, a Land Rover, a tractor, a diesel taxi, van and
+  lorry, a fire engine, a mower, and long cranks that never catch), from the BBC sound effects archive and BigSoundBank; none ships.
+  - *What was wrong.* The voice was a motor's hum. At the speeds the game cranks at, its loudest band was 60 to 125 Hz and it had 15 to 20 dB
+    less than a real one from 1 to 2 kHz. A real starter is heard as its pinion's teeth on the ring gear: 490 to 630 strikes a
+    second at a car's 250 RPM, strongest from 500 Hz to 2 kHz.
+  - *The voice* (`StarterSynth`, pure). Each tooth is a strike with a weight and spacing of its own, nine to a pinion, ringing the bell
+    housing (`StarterHousing`, four fixed resonances; a diesel's 18% lower, each starter's a few percent its own). `270 + 1.12 * rpm`
+    strikes a second: a true count would be a rattle at 48 RPM. A stroke swells every band at once for about half its length, 12 dB at
+    1 to 2 kHz and less above, with a low grunt climbing under it, and strokes differ a little by cylinder. The gear comes in 35% high and is
+    pulled down to its pace in a tenth of a second, as the free motor meets the engine.
+  - *Letting go.* No whine winding down: in the recordings the gear is gone in a twentieth of a second. A crank that did not catch then rocks on its
+    compression, four clacks at 0.12, 0.27, 0.43 and 0.57 s, each fainter. One that caught does not (`setCaught`, from the engine's state).
+  - *The clanks.* `starter_engage` is a click and one broad clank as the teeth meet, `starter_release` the solenoid dropping and the
+    pinion stopping behind it (`tools/starter_sounds.py`). Neither has a motor in it now.
+  - *Level.* About 2 dB quieter by loudness than before, in the range small speakers carry, and never past 0.9 of full scale (a diesel six
+    reached 0.98). Tests: `StarterSynthTest`, whose earlier checks are unchanged.
+- **Hot metal (set beside recordings 2026-12-25).** A tick was one 3 kHz tone ringing for 17 ms, which is a glass. In recordings of a cast-iron stove, two
+  ovens, a flue pipe, a sheet-metal roof, a sauna stove and sheet metal in the sun (Internet Archive, BigSoundBank; none ships, and no
+  recording of an engine cooling was found that could be used) a tick is 20 to 90 modes spread evenly over 1.5 to 10 kHz, most gone in 2 ms.
+  `metal_tick` is now six takes of that, two each of a block's iron, an exhaust pipe and a thin heat shield (`tools/tick_sounds.py`).
+  `CoolingTicks` (pure) says when they play: most are faint and a few loud, some 18 dB apart, and 35% are answered 0.1 to 0.3 s later by a
+  fainter one from the same place. How often fresh ones come is as it was. Tests: `CoolingTicksTest`, `StruckMetalSoundsTest`. Neither this
+  nor the starter has been heard by the author yet.
 - **Checking it.** `./gradlew runVisualSmokeTest -PsmokeEffects --offline` builds a cold, a rich, a flooded and a dry
   engine and screenshots each effect (about a minute and a half).
 

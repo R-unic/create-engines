@@ -22,9 +22,9 @@ TARGETS = {
     # Failures and warnings, above the note. The warning is at the louder of what its takes were
     "rod_thrown": -8.5, "piston_seize": -10.0, "turbo_fail": -10.0, "apex_fail": -11.0, "gasket_blow": -11.0,
     "head_warp": -11.0, "seize_warning": -9.3,
-    # The rest, each at about what it was
-    "turbo_blowoff": -15.5, "preignition_knock": -18.0, "metal_tick": -21.0, "soot_catch": -21.0,
-    "flare_whoosh": -15.5, "nitrous_spray": -14.0, "nitrous_cutoff": -20.0, "starter_engage": -17.0, "starter_release": -20.0,
+    # The rest, each at about what it was. A tick is over in milliseconds and a clank has an edge: louder would flatten both
+    "turbo_blowoff": -15.5, "preignition_knock": -18.0, "metal_tick": -27.5, "soot_catch": -21.0,
+    "flare_whoosh": -15.5, "nitrous_spray": -14.0, "nitrous_cutoff": -20.0, "starter_engage": -21.0, "starter_release": -22.5,
 }
 
 # A little under full scale: the encoder overshoots
