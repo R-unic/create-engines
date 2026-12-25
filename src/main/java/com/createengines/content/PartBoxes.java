@@ -60,18 +60,17 @@ public final class PartBoxes {
 		{12, 3, 5.5, 15.5, 10, 10.5}};
 
 	/**
-	 * Air intake, a cone air filter: the back flange, the copper stub, the clamped boot, the clamp's screw, the base ring,
-	 * the cone's two lifts and the end cap. Mouth up.
+	 * Air intake, an air filter: the back flange, the copper stub, the clamped boot, the clamp's screw, the base plate,
+	 * the pleated cloth and the end cap. Mouth up.
 	 */
 	public static final double[][] AIR_INTAKE = {
 		{3.5, 0, 3.5, 12.5, 1.5, 12.5},
 		{4.5, 1.5, 4.5, 11.5, 3, 11.5},
 		{3.25, 3, 3.25, 12.75, 5, 12.75},
 		{6.5, 3.25, 2.25, 9.5, 4.75, 3.25},
-		{1, 5, 1, 15, 6.5, 15},
-		{1.5, 6.5, 1.5, 14.5, 8.75, 14.5},
-		{2.25, 8.75, 2.25, 13.75, 11, 13.75},
-		{3, 11, 3, 13, 14.5, 13}};
+		{1, 5, 1, 15, 7, 15},
+		{1.75, 7, 1.75, 14.25, 13, 14.25},
+		{1, 13, 1, 15, 15, 15}};
 
 	/** Exhaust outlet: the plate, the pipe with the band round it, the collar and the flared rim. Mouth up. */
 	public static final double[][] EXHAUST_OUTLET = {

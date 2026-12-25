@@ -276,8 +276,9 @@ changes how an existing engine behaves says so in its changelog. More on
   and red enamel have new paint wherever they are used. The Intake Manifold's tees now show its riveted junction. The Black
   Box's outline moves to match its new shape, as the Air Intake's does below, and no saved data or number changes. Resource
   packs that retexture these will show differences.
-- Changed (looks only), **the Air Intake** is a cone air filter: a red pleated cone with a chrome base ring and end cap,
-  clamped to a copper stub. Its outline moves to match. It works as before; cleaning polluted air is still the Air Filter's job.
+- Changed (looks only), **the Air Intake** is an air filter: a square drum of white pleated cloth between a copper base plate
+  and end cap, clamped to a copper stub. Its outline moves to match. It works as before; cleaning polluted air is still the
+  Air Filter's job.
 - Changed (looks only), **the Cylinder Head**: two copper rocker covers on an iron deck in place of its four panes, and riveted
   iron panels inside the copper casing of its sides, from art by Marcysto. The Precision Cylinder Head and both outlines are
   unchanged.

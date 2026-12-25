@@ -2,32 +2,34 @@
 
 from models.core import (
     BLACK, BRASS, BRASS_CASING, COPPER, COPPER_CASING, DARK, DARK_METAL, EXHAUST_FLANGE, INDUSTRIAL, INTAKE_BELL,
-    INTAKE_FLANGE, INTAKE_PIPE, IRON, IRON_BLOCK, LAVA, MAGMA, RED, box, flanged, write)
+    INTAKE_FLANGE, INTAKE_PIPE, IRON, IRON_BLOCK, LAVA, MAGMA, RED, FACES, box, flanged, write)
 
 
 # --- airflow -------------------------------------------------------------------------------------------------------
 
-def rounded(inset, y0, y1, tex, **overrides):
-    """A square lift, inset from the block's sides, with a pixel cut from each corner so that it reads as round."""
-    near, far = inset + 1, 15 - inset
-    return [box((inset, y0, near), (16 - inset, y1, far), tex, **overrides),
-            box((near, y0, inset), (far, y1, near), tex, **overrides),
-            box((near, y0, far), (far, y1, 16 - inset), tex, **overrides)]
+def around(near, far):
+    """The four walls round the air filter's opening (4.5 to 11.5), out to near and far, as (x0, z0, x1, z1)."""
+    return [(near, near, far, 4.5), (near, 11.5, far, far), (near, 4.5, 4.5, 11.5), (11.5, 4.5, far, 11.5)]
 
 
-def walls(x0, x1, y0, y1, tex):
-    """Four walls from x0 to x1 (and as deep) round the air filter's opening, which runs from 4.75 to 11.25."""
-    return [box((x0, y0, x0), (x1, y1, 4.75), tex), box((x0, y0, 11.25), (x1, y1, x1), tex),
-            box((x0, y0, 4.75), (4.75, y1, 11.25), tex), box((11.25, y0, 4.75), (x1, y1, 11.25), tex)]
+def pleats():
+    """The air filter's folds: five upright ridges a pixel wide and deep on each side of the cloth."""
+    ridges = []
+    for at in (3.5, 5.5, 7.5, 9.5, 11.5):
+        for front, a, b in (("north", (at, 1.75), (at + 1, 2.75)), ("south", (at, 13.25), (at + 1, 14.25)),
+                            ("west", (1.75, at), (2.75, at + 1)), ("east", (13.25, at), (14.25, at + 1))):
+            uv = {face: [0, 0, 1, 6] if face == front else [1, 0, 2, 6] for face in FACES}
+            ridges.append(box((a[0], 7, a[1]), (b[0], 13, b[1]), "cloth", uv=uv))
+    return ridges
 
 
 def air_intake():
-    """A cone air filter clamped on the pipe: a back flange, a copper stub, a rubber boot with a hose clamp, then a
-    chrome base ring, a red pleated cone that narrows in lifts and a chrome end cap open on a mesh."""
+    """An air filter clamped on the pipe: a back flange, a copper stub, a rubber boot with a hose clamp, then a square
+    drum of white pleated cloth between a copper base plate and a copper end cap, open on a mesh."""
     textures = {"flange": INTAKE_FLANGE, "pipe": INTAKE_BELL, "rubber": DARK, "clamp": IRON_BLOCK, "screw": BRASS,
-                "chrome": "create_engines:block/filter_chrome", "pleats": "create_engines:block/filter_pleats",
-                "grille": "create_engines:block/grille", "well": BLACK,
-                "particle": "create_engines:block/filter_pleats"}
+                "casing": "create_engines:block/filter_casing", "rim": "create_engines:block/filter_casing_side",
+                "cloth": "create_engines:block/filter_cloth", "grille": "create_engines:block/grille", "well": BLACK,
+                "particle": "create_engines:block/filter_casing"}
     elements = [
         flanged(box((3.5, 0, 3.5), (12.5, 1.5, 12.5), "flange")),
         box((4.5, 1.5, 4.5), (11.5, 3, 11.5), "pipe"),
@@ -36,14 +38,20 @@ def air_intake():
         box((3.25, 3.5, 3.25), (12.75, 4.5, 12.75), "clamp"),
         box((6.5, 3.25, 2.25), (9.5, 4.75, 3.25), "screw"),
     ]
-    elements += rounded(1, 5, 6.5, "chrome")
-    elements += rounded(1.5, 6.5, 8.75, "pleats")
-    elements += rounded(2.25, 8.75, 11, "pleats")
-    # the open end: the cone's last lift and the end cap's ring are hollow, with a mesh deep over the dark inside
-    elements += walls(3, 13, 11, 13, "pleats") + walls(3, 13, 13, 14.5, "chrome")
+    band = {face: [0, 0, 14, 2] for face in ("north", "south", "east", "west")}
+    elements.append(box((1, 5, 1), (15, 7, 15), "rim", uv={**band, "up": [0, 0, 14, 14], "down": [0, 0, 14, 14]},
+                        up="casing", down="casing"))
+    # the cloth, hollow so that the open end looks down into it, with its folds standing out of the sides
+    for x0, z0, x1, z1 in around(2.75, 13.25):
+        elements.append(box((x0, 7, z0), (x1, 13, z1), "cloth", uv={face: [2, 0, 3, 6] for face in FACES}))
+    elements += pleats()
+    for x0, z0, x1, z1 in around(1, 15):
+        across, along, top = [x0 - 1, 0, x1 - 1, 2], [z0 - 1, 0, z1 - 1, 2], [x0 - 1, z0 - 1, x1 - 1, z1 - 1]
+        uv = {"north": across, "south": across, "east": along, "west": along, "up": top, "down": top}
+        elements.append(box((x0, 13, z0), (x1, 15, z1), "rim", uv=uv, up="casing", down="casing"))
     elements += [
-        box((4.75, 11, 4.75), (11.25, 11.1, 11.25), "well"),
-        box((4.75, 11.6, 4.75), (11.25, 11.7, 11.25), "grille"),
+        box((4.5, 11, 4.5), (11.5, 11.1, 11.5), "well"),
+        box((4.5, 11.6, 4.5), (11.5, 11.7, 11.5), "grille"),
     ]
     write("air_intake/block", textures, elements, render_type="minecraft:cutout")
 
