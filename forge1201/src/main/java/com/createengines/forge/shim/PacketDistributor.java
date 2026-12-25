@@ -2,14 +2,15 @@ package com.createengines.forge.shim;
 
 import net.minecraft.server.level.ServerPlayer;
 
-/** Sending a payload, with the 1.20.5 names. A player without the mod is not sent to. */
+/** Sending a payload, with the 1.20.5 names. A player without the mod, or with no network channel, is not sent to. */
 public final class PacketDistributor {
 
 	private PacketDistributor() {
 	}
 
 	public static void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
-		if (PayloadRegistrar.channel()
+		// Forge throws, asking what a connection with no channel (a GameTest's mock player) has registered
+		if (player.connection.connection.channel() != null && PayloadRegistrar.channel()
 			.isRemotePresent(player.connection.connection))
 			PayloadRegistrar.channel()
 				.send(net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player), PayloadRegistrar.message(payload));

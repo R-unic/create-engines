@@ -9,6 +9,7 @@ import com.createengines.advancement.AdvancementSting;
 import com.createengines.config.WearModeSync;
 import com.createengines.content.blueprint.BlueprintImport;
 import com.createengines.content.pack.designer.DesignerAction;
+import com.createengines.content.pack.designer.DesignerTrialState;
 import com.createengines.forge.shim.CustomPacketPayload;
 import com.createengines.forge.shim.DataMapSync;
 import com.createengines.forge.shim.DataMapType;
@@ -49,6 +50,10 @@ public class PacketRoundTripGameTests {
 		out.add(new Sample(
 			new DesignerAction(1, DesignerAction.PRINT, 0, new BlockPos(15, 9, -3), 5, 0.25f, 1, 0.5f, -179.5f, 90, new BlockPos(2, 0, 7)),
 			true));
+		CompoundTag engine = new CompoundTag();
+		engine.putFloat("rpm", 1200);
+		out.add(new Sample(new DesignerTrialState(3, 1200, 64.5f, engine), false));
+		out.add(new Sample(new DesignerTrialState(3, 0, 0, new CompoundTag()), false));
 		return out;
 	}
 
