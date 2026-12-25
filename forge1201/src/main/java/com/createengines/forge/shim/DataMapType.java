@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.BiConsumer;
 
 import org.slf4j.Logger;
 
@@ -18,6 +19,8 @@ import com.mojang.serialization.JsonOps;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.PreparableReloadListener;
@@ -30,8 +33,8 @@ import net.minecraftforge.common.crafting.conditions.ICondition;
 /**
  * A NeoForge data map, read on 1.20.1 from the same files: {@code data/<namespace>/data_maps/<registry>/<name>.json}, with
  * {@code values} keyed by an id or a {@code #tag}, {@code replace}, per-entry {@code replace} wrappers and {@code remove}.
- * Packs are applied lowest first, as NeoForge does. Tags are matched when asked, so they may load after this. The maps are
- * filled on the server only; a client of a dedicated server is not sent them yet.
+ * Packs are applied lowest first, as NeoForge does. Tags are matched when asked, so they may load after this. The files are
+ * read on the server; a client of a dedicated server is sent the maps that say so ({@link DataMapSync}).
  */
 public final class DataMapType<R, T> {
 
@@ -41,6 +44,8 @@ public final class DataMapType<R, T> {
 	private final ResourceLocation id;
 	private final ResourceKey<Registry<R>> registry;
 	private final Codec<T> codec;
+	/** How an entry goes to a client, or null for a map only the server reads. */
+	private Codec<T> networkCodec;
 	private volatile Map<ResourceLocation, T> byId = Map.of();
 	private volatile Map<TagKey<R>, T> byTag = Map.of();
 
@@ -62,6 +67,7 @@ public final class DataMapType<R, T> {
 		}
 
 		public Builder<R, T> synced(Codec<T> networkCodec, boolean mandatory) {
+			type.networkCodec = networkCodec;
 			return this;
 		}
 
@@ -72,6 +78,53 @@ public final class DataMapType<R, T> {
 
 	static synchronized void register(DataMapType<?, ?> type) {
 		TYPES.add(type);
+	}
+
+	public ResourceLocation id() {
+		return id;
+	}
+
+	/** The maps a client is sent. */
+	public static List<DataMapType<?, ?>> synced() {
+		return TYPES.stream()
+			.filter(type -> type.networkCodec != null)
+			.toList();
+	}
+
+	/** Every entry as a client is sent it. */
+	public CompoundTag write() {
+		CompoundTag ids = new CompoundTag(), tags = new CompoundTag(), all = new CompoundTag();
+		byId.forEach((name, value) -> put(ids, name, value));
+		byTag.forEach((tag, value) -> put(tags, tag.location(), value));
+		all.put("ids", ids);
+		all.put("tags", tags);
+		return all;
+	}
+
+	private void put(CompoundTag into, ResourceLocation name, T value) {
+		networkCodec.encodeStart(NbtOps.INSTANCE, value)
+			.resultOrPartial(error -> LOGGER.error("Data map {}, entry {} cannot be sent: {}", id, name, error))
+			.ifPresent(tag -> into.put(name.toString(), tag));
+	}
+
+	/** Takes what a server sent in place of what this map held. An entry that does not read is left out and logged. */
+	public void receive(CompoundTag sent) {
+		Map<ResourceLocation, T> ids = new HashMap<>();
+		Map<TagKey<R>, T> tags = new HashMap<>();
+		each(sent.getCompound("ids"), ids::put);
+		each(sent.getCompound("tags"), (name, value) -> tags.put(TagKey.create(registry, name), value));
+		byId = Map.copyOf(ids);
+		byTag = Map.copyOf(tags);
+	}
+
+	private void each(CompoundTag from, BiConsumer<ResourceLocation, T> to) {
+		for (String key : from.getAllKeys()) {
+			ResourceLocation name = ResourceLocation.tryParse(key);
+			if (name != null)
+				networkCodec.parse(NbtOps.INSTANCE, from.get(key))
+					.resultOrPartial(error -> LOGGER.error("Data map {}, entry {} from the server: {}", id, key, error))
+					.ifPresent(value -> to.accept(name, value));
+		}
 	}
 
 	/** The entry for what the holder holds, by its id first and then by the tags it is in; null if neither names it. */

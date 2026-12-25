@@ -157,6 +157,10 @@ No limit was changed. If one fails again, record the figure here and look for th
   its checks pass there. Create: Bits 'n' Bobs 0.0.41 the same way (`bitsnbobs`): its checks passed; not run again after the
   fixes.
 - Not run: the client audit and compat rows locally (CI runs them on push), `port-jar`, `port-jar-neo`.
+- The synced data maps (`fuel`, `pack_figures`) go to a client who joins and after `/reload` (`shim/DataMapSync`); before, a client of a
+  dedicated server had neither. Held by `aSentDataMapSaysTheSame` and the payload round trip. No client has joined a dedicated
+  1.20.1 server to see it.
+- The reworked designer screen compiles here with two rules in `pack_rules.py` (the wheel, comparing stacks).
 
 ## Next
 

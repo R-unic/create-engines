@@ -10,11 +10,14 @@ import com.createengines.config.WearModeSync;
 import com.createengines.content.blueprint.BlueprintImport;
 import com.createengines.content.pack.designer.DesignerAction;
 import com.createengines.forge.shim.CustomPacketPayload;
+import com.createengines.forge.shim.DataMapSync;
+import com.createengines.forge.shim.DataMapType;
 import com.createengines.forge.shim.PayloadRegistrar;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -37,12 +40,37 @@ public class PacketRoundTripGameTests {
 		out.add(new Sample(new AdvancementSting.Payload(false), false));
 		out.add(new Sample(new WearModeSync.Payload(true), false));
 		out.add(new Sample(new WearModeSync.Payload(false), false));
+		for (DataMapType<?, ?> type : DataMapType.synced())
+			out.add(new Sample(DataMapSync.payload(type), false));
 		out.add(new Sample(new BlueprintImport.Payload(""), true));
 		out.add(new Sample(new BlueprintImport.Payload("{\"parts\":[]} é中"), true));
 		out.add(new Sample(new BlueprintImport.Payload("x".repeat(BlueprintImport.MAX_TEXT)), true));
 		out.add(new Sample(DesignerAction.button(3, DesignerAction.SIZE, 2), true));
 		out.add(new Sample(new DesignerAction(1, DesignerAction.PRINT, 0, new BlockPos(15, 9, -3), 5, 0.25f, 1, 0.5f, -179.5f, 90), true));
 		return out;
+	}
+
+	/** A client of a dedicated server has only what it is sent: each synced map, read back from its own payload, still says the same. */
+	@GameTest(template = "port_empty")
+	public static void aSentDataMapSaysTheSame(GameTestHelper helper) {
+		List<String> sent = new ArrayList<>();
+		for (DataMapType<?, ?> type : DataMapType.synced()) {
+			DataMapSync.Payload payload = (DataMapSync.Payload) PayloadRegistrar.roundTrip(DataMapSync.payload(type));
+			CompoundTag before = type.write();
+			if (before.getCompound("ids")
+				.isEmpty() && before.getCompound("tags")
+					.isEmpty())
+				helper.fail(type.id() + " has nothing to send");
+			type.receive(payload.entries());
+			if (!type.write()
+				.equals(before))
+				helper.fail(type.id() + " says something else once received: " + type.write());
+			sent.add(type.id()
+				.getPath());
+		}
+		if (!sent.containsAll(List.of("fuel", "pack_figures")))
+			helper.fail("Sent only " + sent);
+		helper.succeed();
 	}
 
 	@GameTest(template = "port_empty")

@@ -289,9 +289,8 @@ the size's **pack casing** item. New in 3.0. The mod ships these figures:
 | `fuel` | yes | 1 to 4 | fuel burned for each SU, against the full-size engine |
 | `cooling` | yes | 0.01 to 1 | the share of its cooling the pack sheds, from its block to the air and from its radiators |
 
-A size the files leave out keeps the mod's figures. The values are synced, so the designer's tooltips show a pack's numbers (on
-the Forge 1.20.1 build a dedicated server does not send them: tooltips and goggles there show the mod's figures, and the engine
-runs on the server's). A pack that is already running takes new figures when its chunk next loads.
+A size the files leave out keeps the mod's figures. The values are synced, so the designer's tooltips show a pack's numbers. A
+pack that is already running takes new figures when its chunk next loads.
 
 ## Refining recipes
 
