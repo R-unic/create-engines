@@ -103,20 +103,27 @@ public class SootAndCanGameTests {
 		if (trap.stored() != SootCollector.CAPACITY)
 			helper.fail("a full trap must not overfill");
 		helper.setBlock(TRAP, Blocks.AIR);
-		helper.runAfterDelay(2, () -> {
-			var items = helper.getLevel()
-				.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
-					new net.minecraft.world.phys.AABB(helper.absolutePos(TRAP)).inflate(3));
-			int count = items.stream()
-				.filter(e -> e.getItem()
-					.is(CEItems.SOOT.get()))
-				.mapToInt(e -> e.getItem()
-					.getCount())
-				.sum();
-			if (count != SootCollector.CAPACITY)
-				helper.fail("breaking the trap should spill 64 soot, found " + count);
-			helper.succeed();
+		// A drop is not found until its chunk's entities are read, which another thread does: wait in real time.
+		// The message says which it was: this has failed on 1.20.1 on CI only, two ticks after the trap broke
+		helper.succeedWhen(() -> {
+			NormalPace.hold(helper.getLevel());
+			int count = sootNear(helper, TRAP);
+			helper.assertTrue(count == SootCollector.CAPACITY, "breaking the trap should spill 64 soot, found " + count
+				+ "; entities loaded " + helper.getLevel()
+					.areEntitiesLoaded(new net.minecraft.world.level.ChunkPos(helper.absolutePos(TRAP)).toLong()));
 		});
+	}
+
+	private static int sootNear(GameTestHelper helper, BlockPos pos) {
+		return helper.getLevel()
+			.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+				new net.minecraft.world.phys.AABB(helper.absolutePos(pos)).inflate(3))
+			.stream()
+			.filter(e -> e.getItem()
+				.is(CEItems.SOOT.get()))
+			.mapToInt(e -> e.getItem()
+				.getCount())
+			.sum();
 	}
 
 	@GameTest(template = "empty")
