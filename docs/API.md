@@ -30,6 +30,8 @@ on 2.0, since the major version differs. The dependency range on the mod is `[3.
 - **Added in 1.1:** `PartBlocks` (make and register a cylinder or head block of your own, and read which part effect a block names) and
   `EngineBuilding` (time a cam lobe from code). They exist so that an addon names nothing of this mod outside `com.createengines.api`:
   anything an addon needs that is not here is a gap in the API to be filled with a new public surface, never an import of an internal class.
+- **Added in 2.0:** `EngineApi.firingOrder(level, pos)`: the firings of one cycle in order, each a `FiringStep` naming the
+  cylinder, where it sits and whether it fired (see [INTEGRATIONS.md](INTEGRATIONS.md), "Firing order").
 - **Added in 1.5:** three pieces for an engine made of an addon's own sources (see [ADDONS.md](ADDONS.md)).
   - *Animation:* `EngineApi.crankAngle(level, pos, renderTime)` and `crankDirection(level, pos)`: on the client, the angle at which
     the mod itself draws the crankshaft block at `pos` (0 up to 360, in step with the engine and with the phase lead between two

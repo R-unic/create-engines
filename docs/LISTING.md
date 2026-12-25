@@ -61,7 +61,8 @@ ideally coolant. Exhaust heat can be put to work on basins and Create boilers.
 - **Bank Builder** lays out a whole bank of cylinders in one click.
 - **Benchtop Designer** packs a whole engine into a small block, at a half, a quarter or an eighth of its size, running and drawn
   in miniature, and prints it as a plan for a Deployer line.
-- **Timing Tool** sets the firing order and can tune every injector at once.
+- **Timing Tool** sets the firing order and can tune every injector at once. A CC: Tweaked computer (`firingorder`) or a
+  Display Link shows the order it runs in.
 - **Blueprints** save an engine's layout and tune, to copy, rebuild, share as text or export as a Create schematic.
 - **Engineer's Goggles** say whether an engine is healthy and what to fix first.
 - **Dynamometer** draws torque and power curves.
@@ -222,6 +223,10 @@ changes how an existing engine behaves says so in its changelog. More on
   **Engine Plan**: a Deployer holding the plan to a casing on a belt or a Depot starts the engine, and Deployers holding the
   parts it asks for, all new ones, finish it; the part it takes next is drawn in the corner of its slot. A plan also builds by hand on the designer, and a half-built engine used on the
   designer comes apart again.
+- New, **see the firing order**: run `firingorder` on a CC: Tweaked computer and its screen or monitor draws the sequence,
+  the cylinders lighting up in turn where they sit on the crank, and where in the cycle each one fires, with a dead cylinder
+  marked. A Display Link has a new *Engine Firing Order* source (`1-3-4-2` on a board or nixie tubes), the peripheral a
+  `getFiringOrder()`, KubeJS `CreateEngines.firingOrder` and the API `EngineApi.firingOrder`.
 - **Breaking, for addons: API 2.0.** The types a provider returns (`TorqueSource`, `AbstractTorqueSource`, `Breather`,
   `StatusLine`, `FuelFeed` and `Chamber`) moved from `com.createengines.engine.sim` to `com.createengines.api.sim`, so
   everything an addon may name is now under `com.createengines.api`. `EngineEvents`, which only the mod called, left the

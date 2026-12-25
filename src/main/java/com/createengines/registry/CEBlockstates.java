@@ -281,7 +281,8 @@ final class CEBlockstates {
 			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_BOOST))
 			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_TORQUE))
 			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_FAULT))
-			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_SMOOTHNESS));
+			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_SMOOTHNESS))
+			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_FIRING_ORDER));
 	}
 
 	/** A pipe is a core with an arm model on each side it is connected through. */

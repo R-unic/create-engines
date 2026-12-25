@@ -143,7 +143,7 @@ The fields are in [DATA.md](DATA.md#refining-recipes). JEI and EMI list the rout
 
 KubeJS sees two events and one global (`CreateEnginesEvents.stateChanged`, `CreateEnginesEvents.milestone` and
 `CreateEngines.engineAt(level, pos)`), all read-only; see [INTEGRATIONS.md](INTEGRATIONS.md). A CC: Tweaked computer can read an
-engine through the `create_engines_engine` peripheral. Neither can change an engine, so neither can break a world.
+engine, and its firing order, through the `create_engines_engine` peripheral. Neither can change an engine, so neither can break a world.
 
 KubeJS can also write data pack files from a script, if you prefer to keep everything in one place; the file only has to end
 up at the paths above. See KubeJS's own documentation for its data-pack functions: this mod does not ship any script helpers for data.

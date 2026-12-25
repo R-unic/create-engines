@@ -1,6 +1,8 @@
 package com.createengines.compat.computercraft;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -8,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.api.EngineApi;
 import com.createengines.api.EngineView;
+import com.createengines.api.FiringStep;
 
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
@@ -153,6 +156,36 @@ public final class EnginePeripheral implements IPeripheral {
 	public @Nullable String getCause() {
 		EngineView view = view();
 		return view == null ? null : view.cause();
+	}
+
+	/**
+	 * The firings of one cycle in order, a table each: {@code angle}, {@code cylinder}, {@code line}, {@code throw},
+	 * {@code bank}, {@code rotor} and {@code fired} (see {@link FiringStep}). Nil like the rest; empty with nothing timed. The
+	 * ROM program {@code firingorder} draws it.
+	 */
+	@LuaFunction(mainThread = true)
+	public @Nullable List<Map<String, Object>> getFiringOrder() {
+		Level level = block.getLevel();
+		if (view() == null || level == null)
+			return null;
+		return steps(EngineApi.firingOrder(level, block.getBlockPos()));
+	}
+
+	/** Firing steps as Lua tables' contents. Package-visible so a test can compare them with the steps they came from. */
+	static List<Map<String, Object>> steps(List<FiringStep> steps) {
+		List<Map<String, Object>> list = new ArrayList<>(steps.size());
+		for (FiringStep step : steps) {
+			Map<String, Object> map = new LinkedHashMap<>();
+			map.put("angle", step.angle());
+			map.put("cylinder", step.cylinder());
+			map.put("line", step.line());
+			map.put("throw", step.crankThrow());
+			map.put("bank", step.bank());
+			map.put("rotor", step.rotor());
+			map.put("fired", step.fired());
+			list.add(map);
+		}
+		return list;
 	}
 
 	/** The view as a Lua table's contents. Package-visible so a test can compare it with the view it came from. */

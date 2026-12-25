@@ -118,6 +118,7 @@ create_cold_sweat.makes-ours | None of its recipes, or Cold Sweat's, makes this 
 
 [computercraft] CC: Tweaked
 computercraft.engine | A computer's program reads a running engine
+computercraft.firing-order | A computer draws an engine's firing order
 computercraft.battery | A computer reads a battery's charge
 computercraft.sump | A computer reads an oil sump's tanks
 computercraft.transmission | A computer reads a transmission's gear | gap: a transmission offers a computer no method

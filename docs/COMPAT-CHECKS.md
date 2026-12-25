@@ -173,6 +173,7 @@ No known gap.
 | | Check | Why not |
 |---|---|---|
 | ✅ | A computer's program reads a running engine |  |
+| ✅ | A computer draws an engine's firing order |  |
 | ✅ | A computer reads a battery's charge |  |
 | ✅ | A computer reads an oil sump's tanks |  |
 | ❌ | A computer reads a transmission's gear | a transmission offers a computer no method |

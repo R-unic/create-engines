@@ -62,7 +62,7 @@ final class CrankLines {
 		return isThrow;
 	}
 
-	private static boolean[] lineStarts(EngineLayout layout) {
+	static boolean[] lineStarts(EngineLayout layout) {
 		List<EngineLayout.Segment> segments = layout.segments();
 		boolean[] startsLine = new boolean[segments.size()];
 		Direction up = Direction.fromAxisAndDirection(layout.axis(), Direction.AxisDirection.POSITIVE);

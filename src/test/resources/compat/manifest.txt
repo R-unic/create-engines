@@ -907,6 +907,7 @@ reg:displaySource:differential_speed_a
 reg:displaySource:differential_speed_b
 reg:displaySource:engine_boost
 reg:displaySource:engine_fault
+reg:displaySource:engine_firing_order
 reg:displaySource:engine_load
 reg:displaySource:engine_oil
 reg:displaySource:engine_power

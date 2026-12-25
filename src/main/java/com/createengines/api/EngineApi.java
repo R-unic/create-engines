@@ -1,5 +1,6 @@
 package com.createengines.api;
 
+import java.util.List;
 import java.util.Optional;
 
 import com.createengines.engine.ApiBridge;
@@ -22,6 +23,15 @@ public final class EngineApi {
 	 */
 	public static Optional<EngineView> viewAt(Level level, BlockPos pos) {
 		return ApiBridge.viewAt(level, pos);
+	}
+
+	/**
+	 * <b>Added in API 2.0.</b> The firings of one 720 degree cycle of the engine the block at {@code pos} belongs to, in the
+	 * order they happen: the cylinders a camshaft times and the rotors. Empty if the block is not part of a built engine, the
+	 * engine has not reported yet, nothing is timed, or {@code level} is on the client. The list cannot be changed.
+	 */
+	public static List<FiringStep> firingOrder(Level level, BlockPos pos) {
+		return ApiBridge.firingOrder(level, pos);
 	}
 
 	/**

@@ -1,0 +1,8 @@
+firingorder draws the firing order of a Create: Engine Engineer engine, on a monitor if one is connected.
+
+Usage:
+  firingorder            animate it, slowed down; press q to stop
+  firingorder once       draw it once and exit
+  firingorder <name>     pick the engine peripheral, as listed by "peripherals"
+
+Put the computer, or a wired modem, against a crankshaft, cylinder or cylinder head. An engine drawn on the terminal or a monitor shows the sequence of cylinder numbers, the cylinders where they sit (U up, D down, N S E W sides; each crank runs left to right from throw 1) and the 720 degree cycle. A red x is a cylinder that did not fire.

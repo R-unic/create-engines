@@ -57,6 +57,7 @@ Chamber.Geometry :: double exhaustOpening(double cycleAngle)
 Chamber.Geometry :: double intakeOpening(double cycleAngle)
 Chamber.Geometry :: double volume(double cycleAngle)
 EngineApi :: public final class EngineApi
+EngineApi :: public static List<FiringStep> firingOrder(Level level, BlockPos pos)
 EngineApi :: public static Optional<EngineView> viewAt(Level level, BlockPos pos)
 EngineApi :: public static float crankAngle(Level level, BlockPos pos, float renderTime)
 EngineApi :: public static int crankDirection(Level level, BlockPos pos)
@@ -89,6 +90,7 @@ EngineStateChangeEvent :: public boolean started()
 EngineStateChangeEvent :: public class EngineStateChangeEvent extends Event
 EngineStatus :: public enum EngineStatus
 EngineView :: public record EngineView(EngineStatus status, float rpm, float availableTorque, float loadTorque, int cylinders, int firing, float temperature, float oilCondition, float boost, String health, String cause)
+FiringStep :: public record FiringStep(float angle, int cylinder, int line, int crankThrow, String bank, boolean rotor, boolean fired)
 FuelFeed :: FuelFeed NONE = new FuelFeed()
 FuelFeed :: String fuelId()
 FuelFeed :: double draw(double mb)

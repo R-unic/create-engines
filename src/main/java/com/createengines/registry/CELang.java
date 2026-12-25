@@ -711,6 +711,7 @@ public final class CELang {
 		raw("display_source.engine_torque", "Engine Rated Torque");
 		raw("display_source.battery_charge", "Battery Charge");
 		raw("display_source.engine_fault", "Engine Fault");
+		raw("display_source.engine_firing_order", "Engine Firing Order");
 		raw("display_source.engine_smoothness", "Engine Smoothness");
 		raw("display_source.transmission_gear", "Transmission Gear");
 		raw("display.engine.fault.none", "No fault");

@@ -8,6 +8,7 @@ import com.createengines.content.display.DifferentialSpeedDisplaySource;
 import com.createengines.content.display.EngineBoostDisplaySource;
 import com.createengines.content.display.EngineFaultDisplaySource;
 import com.createengines.content.display.EngineFillDisplaySource;
+import com.createengines.content.display.EngineFiringOrderDisplaySource;
 import com.createengines.content.display.EngineHorsepowerDisplaySource;
 import com.createengines.content.display.EngineReadout;
 import com.createengines.content.display.EngineSpeedDisplaySource;
@@ -85,6 +86,9 @@ public final class CEDisplaySources {
 
 	public static final RegistryEntry<DisplaySource, EngineFaultDisplaySource> ENGINE_FAULT =
 		REGISTRATE.displaySource("engine_fault", EngineFaultDisplaySource::new)
+			.register();
+	public static final RegistryEntry<DisplaySource, EngineFiringOrderDisplaySource> ENGINE_FIRING_ORDER =
+		REGISTRATE.displaySource("engine_firing_order", EngineFiringOrderDisplaySource::new)
 			.register();
 	public static final RegistryEntry<DisplaySource, TransmissionGearDisplaySource> TRANSMISSION_GEAR =
 		REGISTRATE.displaySource("transmission_gear", TransmissionGearDisplaySource::new)

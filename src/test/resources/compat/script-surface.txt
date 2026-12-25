@@ -42,6 +42,7 @@ data part_stats injector_flow optional 1.0 range 0.1..10
 data part_stats intake_flow optional 1.0 range 0.1..10
 data part_stats max_fuel_per_shot optional 1.0 range 0.1..10
 script CreateEngines.engineAt(Level level, BlockPos pos) -> EngineView
+script CreateEngines.firingOrder(Level level, BlockPos pos) -> List<FiringStep>
 script event group CreateEnginesEvents
 script event milestone server EngineMilestoneKubeEvent
 script event stateChanged server EngineStateKubeEvent

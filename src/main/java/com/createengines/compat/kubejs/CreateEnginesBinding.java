@@ -1,9 +1,12 @@
 package com.createengines.compat.kubejs;
 
+import java.util.List;
+
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.api.EngineApi;
 import com.createengines.api.EngineView;
+import com.createengines.api.FiringStep;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -21,5 +24,13 @@ public final class CreateEnginesBinding {
 	public static @Nullable EngineView engineAt(Level level, BlockPos pos) {
 		return EngineApi.viewAt(level, pos)
 			.orElse(null);
+	}
+
+	/**
+	 * The firings of one cycle of that engine in order, each with its {@code angle()}, {@code cylinder()} and the rest of
+	 * {@link FiringStep}; empty if there is no engine there or nothing in it is timed.
+	 */
+	public static List<FiringStep> firingOrder(Level level, BlockPos pos) {
+		return EngineApi.firingOrder(level, pos);
 	}
 }

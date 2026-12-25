@@ -138,7 +138,8 @@ turns it off. The biome at the intake also sets the air temperature, so cold bio
 Engineer's Goggles call an engine Healthy, Running rough or Failing and name the one cause to fix first. The
 **Dynamometer** draws torque and power curves and compares a run with the last one. The **Black Box** keeps ten minutes of
 speed, load and temperature and says why an engine stalled. Display Links read an engine's state, speed, load,
-temperature, oil, boost, rated torque, fault and gear and a battery's charge, and comparators read the sump tanks.
+temperature, oil, boost, rated torque, fault, firing order and gear and a battery's charge, and comparators read the sump
+tanks. A CC: Tweaked computer draws the firing order with the `firingorder` program.
 
 ## Sound and looks
 

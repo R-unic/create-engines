@@ -28,6 +28,7 @@ returns `nil` when the block is not part of a built engine or the engine has not
 | `getBoost()` | highest boost of any turbocharger or supercharger, 0 with none |
 | `getHealth()` | `healthy`, `rough` or `failing` |
 | `getCause()` | the one thing most responsible for the health, or `none` |
+| `getFiringOrder()` | the firings of one cycle in order, a table for each (below) |
 
 ```lua
 local engine = peripheral.find("create_engines_engine")
@@ -39,6 +40,29 @@ while true do
   sleep(1)
 end
 ```
+
+## Firing order
+
+`getFiringOrder()` lists what fires in one 720 degree cycle, soonest first: every cylinder a camshaft times, and every rotor
+(twice, since it fires once a turn). It is empty when nothing is timed.
+
+| Field | Meaning |
+|---|---|
+| `angle` | crank degrees into the cycle, 0 up to 720 |
+| `cylinder` | the cylinder's number, from 1, counted along the first crank from its west or north end and then along the next. One with no firing keeps its number. The Timing Tool counts only the cylinders it times, so its numbers differ after one it left out |
+| `line` | which crankshaft, from 1; more than 1 only with cranks geared together |
+| `throw` | which throw along that crankshaft, from 1 |
+| `bank` | where the cylinder sits from its throw: `up`, `down`, `north`, `south`, `east`, `west`, two joined as `up-east` in a V, or `rotor` |
+| `rotor` | whether it is a Wankel rotor |
+| `fired` | whether it burned in its last cycle; false while the engine stands |
+
+To draw it, run **`firingorder`** on the computer: a program that comes with the mod, on every computer's ROM. It shows the
+sequence (`1-3-4-2`), the cylinders where they sit on the crank, lighting up in turn, and where in the cycle each firing
+falls, slowed to one cycle every three seconds. A cylinder that did not fire is marked. It draws on a monitor if one is
+connected and otherwise on the screen; press `q` to stop. `firingorder once` draws it once and ends, `firingorder <name>`
+picks one of several engines, and `help firingorder` says the same in game.
+
+A **Display Link** shows the order with no computer at all: set it against a crankshaft and pick *Engine Firing Order*.
 
 ## KubeJS
 
@@ -56,6 +80,9 @@ CreateEnginesEvents.milestone(event => {
 // A read-only look at the engine a block belongs to, or null
 let view = CreateEngines.engineAt(level, block.pos)
 if (view) console.log(view.status() + ' at ' + view.rpm() + ' rpm')
+
+// The firing order, each firing with the fields above (angle(), cylinder(), crankThrow() for `throw`, and so on)
+console.log(CreateEngines.firingOrder(level, block.pos).stream().map(step => step.cylinder()).toList())
 ```
 
 `stateChanged` has `level`, `pos` (the engine's primary crankshaft), `from` and `to` (lower case state names), `started` and

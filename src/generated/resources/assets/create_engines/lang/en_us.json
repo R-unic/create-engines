@@ -455,6 +455,7 @@
   "create_engines.display_source.differential_speed_b": "Differential: East, South or Rear Speed",
   "create_engines.display_source.engine_boost": "Engine Boost",
   "create_engines.display_source.engine_fault": "Engine Fault",
+  "create_engines.display_source.engine_firing_order": "Engine Firing Order",
   "create_engines.display_source.engine_load": "Engine Load",
   "create_engines.display_source.engine_oil": "Engine Oil Condition",
   "create_engines.display_source.engine_power": "Engine Horsepower",

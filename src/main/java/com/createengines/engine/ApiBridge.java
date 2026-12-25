@@ -1,5 +1,6 @@
 package com.createengines.engine;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
@@ -8,6 +9,7 @@ import java.util.function.Supplier;
 import com.createengines.api.EngineSourceProvider;
 import com.createengines.api.EngineStatus;
 import com.createengines.api.EngineView;
+import com.createengines.api.FiringStep;
 import com.createengines.content.EnginePoses;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
@@ -46,6 +48,17 @@ public final class ApiBridge {
 		return Optional.of(new EngineView(EngineStatus.valueOf(summary.state()
 			.name()), summary.rpm(), summary.availableTorque(), summary.loadTorque(), summary.cylinders(), summary.firing(),
 			summary.temperature(), summary.condition(), summary.boost(), lower(summary.health()), lower(summary.cause())));
+	}
+
+	public static List<FiringStep> firingOrder(Level level, BlockPos pos) {
+		if (level.isClientSide())
+			return List.of();
+		CrankshaftBlockEntity crank = engineAt(level, pos);
+		if (crank == null || crank.summary() == null || crank.controller() == null)
+			return List.of();
+		return FiringReadout.of(crank.controller(), crank.summary()
+			.state()
+			.turning());
 	}
 
 	public static float crankAngle(Level level, BlockPos pos, float renderTime) {

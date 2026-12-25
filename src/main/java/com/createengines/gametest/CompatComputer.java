@@ -59,6 +59,15 @@ final class CompatComputer {
 		    if method:lower():find("gear") then seen.transmission = true end
 		  end
 		end
+		-- The ROM program that draws the firing order, run as a player would, onto a window that is read back
+		local screen = window.create(term.current(), 1, 1, 51, 19, false)
+		local old = term.redirect(screen)
+		shell.run("firingorder", "once")
+		term.redirect(old)
+		local drawn = {}
+		for y = 1, 19 do drawn[y] = screen.getLine(y) end
+		drawn = table.concat(drawn, "\\n")
+		if drawn:find("Firing order", 1, true) and drawn:find("[x ]1 ") and drawn:find("720", 1, true) then seen.firing = true end
 		local file = fs.open("seen.txt", "w")
 		for key in pairs(seen) do file.writeLine(key) end
 		file.writeLine("done")
@@ -104,6 +113,8 @@ final class CompatComputer {
 			Map<String, String> results = new LinkedHashMap<>();
 			results.put("computercraft.engine", seen.contains("engine") ? null
 				: "a computer's program never reads the running engine");
+			results.put("computercraft.firing-order", seen.contains("firing") ? null
+				: "the firingorder program does not draw the running engine's firing order");
 			results.put("computercraft.battery", seen.contains("battery") ? null
 				: "a computer cannot read a battery's charge");
 			results.put("computercraft.sump", seen.contains("sump") ? null : "a computer cannot read an oil sump's tanks");

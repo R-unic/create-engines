@@ -1581,6 +1581,14 @@ Not started here: item 5 (wastegate and blow-off parts; later done as particles 
 (Auto shift profile, needed the author's call on a new dial; **approved and built 2026-11-20**, see the v2.0.0 record and the ROADMAP row) and item 9 (Black Box replay). Item 6 (cast flywheel) was done earlier; item 10 is partly done.
 Items 9 and 10 were finished next, below.
 
+### Firing order, drawn (3.0, 2026-12-25)
+
+`EngineApi.firingOrder` gives each firing with its cylinder named (`FiringReadout`, built on demand on the server from the
+cylinder models; the synced summary keeps only the angles, so nothing new is sent or saved). The CC peripheral, the KubeJS
+global and the *Engine Firing Order* Display Link source all read it. The drawing is a Lua program in the mod's data
+(`data/computercraft/lua/rom/programs/firingorder.lua`), which CC: Tweaked adds to every computer's ROM; it is slowed to one
+cycle every three seconds, since a computer cannot follow a crank in real time.
+
 ### Part depth, Black Box replay and the last two display fields (2.0, 2026-11-20)
 
 - **Display Link: gear and fault (item 10, finished).** Two more sources, each one line (`SingleLineDisplaySource`, so a board or a nixie tube
