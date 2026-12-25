@@ -181,6 +181,7 @@ neoForge {
             systemProperty 'create_engines.visualSmokeTest.casings', project.hasProperty('smokeCasings') ? 'true' : 'false'
             systemProperty 'create_engines.visualSmokeTest.rainCap', project.hasProperty('smokeRainCap') ? 'true' : 'false'
             systemProperty 'create_engines.visualSmokeTest.refinery', project.hasProperty('smokeRefinery') ? 'true' : 'false'
+            systemProperty 'create_engines.visualSmokeTest.designer', project.hasProperty('smokeDesigner') ? 'true' : 'false'
             systemProperty 'create_engines.visualSmokeTest.window', project.hasProperty('smokeWindow') ? 'true' : 'false'
             systemProperty 'create_engines.visualSmokeTest.sound', project.hasProperty('smokeSound') ? 'true' : 'false'
             systemProperty 'create_engines.visualSmokeTest.sound.scenes', project.findProperty('soundScenes') ?: ''

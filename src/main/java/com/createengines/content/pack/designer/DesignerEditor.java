@@ -7,8 +7,9 @@ import java.util.function.Consumer;
 
 import org.slf4j.Logger;
 
-import com.createengines.content.pack.PackRules;
+import com.createengines.content.tool.TimingToolItem;
 import com.mojang.logging.LogUtils;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.equipment.wrench.IWrenchable;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -76,6 +77,17 @@ public final class DesignerEditor {
 	 */
 	public static boolean apply(Player player, ServerLevel world, BlockPos origin, DesignerBuild build, Op op, Aim aim, Hand hand,
 		Consumer<ItemStack> back) {
+		return apply(player, world, origin, build, op, aim, 0, hand, back);
+	}
+
+	/**
+	 * As above, for a block turned before it is put down.
+	 *
+	 * @param turns for {@link Op#USE}: how many ways on from its own choice the placed block points; with a tool, anything but 0
+	 *              uses it as a sneaking player does
+	 */
+	public static boolean apply(Player player, ServerLevel world, BlockPos origin, DesignerBuild build, Op op, Aim aim, int turns, Hand hand,
+		Consumer<ItemStack> back) {
 		if (!DesignerGrid.holds(aim.cell()))
 			return false;
 		SchematicLevel design = build.level();
@@ -84,11 +96,10 @@ public final class DesignerEditor {
 		// The floor under the lowest block reads as dirt in a design level; only what stands here may be edited
 		boolean stands = build.blocks()
 			.contains(at);
-		BlockHitResult hit = new BlockHitResult(Vec3.atLowerCornerOf(at)
-			.add(aim.within()), aim.face(), at, false);
+		BlockHitResult hit = DesignerPlacing.hit(aim);
 		try {
 			boolean changed = switch (op) {
-				case USE -> use(player, design, stands ? state : null, hit, aim, hand, back);
+				case USE -> use(player, design, stands ? state : null, hit, aim, turns, hand);
 				case TAKE_BLOCK -> stands && takeOut(player, world, origin, design, at, back);
 				case TAKE_PART -> stands && takePart(player, design, state, hit, back);
 				case TURN -> stands && turn(player, design, state, hit);
@@ -103,35 +114,49 @@ public final class DesignerEditor {
 		}
 	}
 
-	private static boolean use(Player player, SchematicLevel design, BlockState there, BlockHitResult hit, Aim aim, Hand hand,
-		Consumer<ItemStack> back) {
+	private static boolean use(Player player, SchematicLevel design, BlockState there, BlockHitResult hit, Aim aim, int turns, Hand hand) {
 		if (hand.get()
 			.isEmpty())
 			return false;
+		if (there != null && isWrench(hand.get()))
+			return turn(player, design, there, hit);
+		if (there != null && hand.get()
+			.getItem() instanceof TimingToolItem)
+			return withStack(player, hand, () -> useTool(player, design, hit, turns != 0));
 		if (there != null && withStack(player, hand, () -> DesignerHands.use(player, design, there, hit)))
 			return true;
-		if (!(hand.get()
-			.getItem() instanceof BlockItem item))
-			return false;
 		ItemStack held = hand.get()
 			.copy();
-		DesignerPlaceContext context = new DesignerPlaceContext(design, player, held, hit, aim.yaw(), aim.pitch());
-		if (!context.canPlace())
+		DesignerPlacing placing = DesignerPlacing.of(design, player, held, aim, turns);
+		if (placing == null || !placing.fits() || !(held.getItem() instanceof BlockItem item))
 			return false;
-		BlockPos target = context.getClickedPos();
-		if (!DesignerGrid.holds(DesignerGrid.cellOf(target)))
-			return false;
-		BlockState placing = item.getBlock()
-			.getStateForPlacement(context);
-		if (placing == null || placing.is(PackRules.REFUSED) || !placing.canSurvive(design, target))
-			return false;
-		design.setBlock(target, placing, 3);
-		DesignerHands.placed(player, design, target, item, held);
+		design.setBlock(placing.target(), placing.state(), 3);
+		DesignerHands.placed(player, design, placing.target(), item, held);
 		if (!player.isCreative()) {
 			held.shrink(1);
 			hand.set(held);
 		}
 		return true;
+	}
+
+	/** Whether a stack turns a block it is used on, as Create's wrench does. */
+	public static boolean isWrench(ItemStack stack) {
+		return AllItems.WRENCH.isIn(stack);
+	}
+
+	/** A tool that works on the block it is used on, not through the block: the Timing Tool. */
+	private static boolean useTool(Player player, SchematicLevel design, BlockHitResult hit, boolean sneaking) {
+		ItemStack tool = player.getMainHandItem();
+		boolean stood = player.isShiftKeyDown();
+		player.setShiftKeyDown(sneaking);
+		try {
+			return tool.getItem()
+				.useOn(new UseOnContext(design, player, InteractionHand.MAIN_HAND, tool, hit) {
+				})
+				.consumesAction();
+		} finally {
+			player.setShiftKeyDown(stood);
+		}
 	}
 
 	/** Runs a use with the designer's stack in the player's own hand, then puts their own back; what is left goes back to the designer. */

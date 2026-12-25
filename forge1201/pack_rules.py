@@ -56,4 +56,8 @@ FILE_RULES = [
     (BASE + 'client/designer/BenchtopDesignerScreen.java', r'super\.mouseScrolled\(mouseX, mouseY, scrollX, scrollY\)',
      'super.mouseScrolled(mouseX, mouseY, scrollY)'),
     (BASE + 'client/designer/BenchtopDesignerScreen.java', r'scrollY != 0 \? scrollY : scrollX', 'scrollY'),
+    (BASE + 'client/VisualSmokeTestDesigner.java', r'mouseScrolled\(x\(screen\), y\(screen\), 0, notches\)',
+     'mouseScrolled(x(screen), y(screen), notches)'),
+    # The same item with the same data: components on 1.21, the tag on 1.20.1
+    (PACK + 'designer/DesignerHistory.java', r'\bItemStack\.isSameItemSameComponents\(', 'ItemStack.isSameItemSameTags('),
 ]

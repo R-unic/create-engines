@@ -49,6 +49,7 @@ public class CreateEnginesClient {
 		NeoForge.EVENT_BUS.addListener(FuelTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PartTooltips::onTooltip);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.BuildPreview::onRender);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.designer.DesignerNotes::hear);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.CreativeSectionHeaders::beforeRender);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.CreativeSectionHeaders::drawHeaders);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.ShaftClock::onRenderFrame);
@@ -77,6 +78,7 @@ public class CreateEnginesClient {
 		com.createengines.content.headphones.HeadphonesItem.filterAvailable = com.createengines.client.HeadphoneMuffle::filtering;
 		modEventBus.addListener(com.createengines.client.HeadphoneMuffle::onSoundEngineLoad);
 		modEventBus.addListener(CreateEnginesClient::onClientSetup);
+		modEventBus.addListener(com.createengines.client.AssemblyBadge::register);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.HeadphoneMuffle::onPlaySource);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.HeadphoneMuffle::onPlayStreaming);
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.HeadphoneMuffle::onClientTick);

@@ -197,7 +197,12 @@ changes how an existing engine behaves says so in its changelog. More on
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
   out blocks with the parts in your hand, and where it says why a build will not pack, marking the blocks at fault, or,
-  once a head has fuel, what it will make. A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
+  once a head has fuel, its torque, its power, the fuel it burns making it and whether its cylinders fire evenly.
+  The held block is shown in place before it is put down, and R turns it. Shift and drag lays a row, a middle click takes more
+  of the block pointed at, Ctrl and the wheel sets a block's dial (a throw's angle, a cam's lobe), and the wrench and the Timing
+  Tool work on the build. Undo and redo go back up to 32 steps, handing parts back and taking them again. The view turns, moves and
+  zooms, can be cut to one layer, and stays where you left it; the ? button lists the controls.
+  A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design
   that is not part of it.
   A fluid tank that pipes join to the engine is the pack's fuel tank. Gears, chain drives and belts of any mod that turns
@@ -206,7 +211,7 @@ changes how an existing engine behaves says so in its changelog. More on
   Every pack also takes a **pack casing** of its size, crafted from brass, with a precision mechanism for each smaller step and
   a sturdy sheet for the eighth; unpacking gives it back. For a sheet of paper the designer prints what stands on it as an
   **Engine Plan**: a Deployer holding the plan to a casing on a belt or a Depot starts the engine, and Deployers holding the
-  parts it asks for, all new ones, finish it. A plan also builds by hand on the designer, and a half-built engine used on the
+  parts it asks for, all new ones, finish it; the part it takes next is drawn in the corner of its slot. A plan also builds by hand on the designer, and a half-built engine used on the
   designer comes apart again.
 - **Breaking, for addons: API 2.0.** The types a provider returns (`TorqueSource`, `AbstractTorqueSource`, `Breather`,
   `StatusLine`, `FuelFeed` and `Chamber`) moved from `com.createengines.engine.sim` to `com.createengines.api.sim`, so

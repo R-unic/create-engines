@@ -1,7 +1,7 @@
 package com.createengines.client.designer;
 
 /**
- * The designer editor's camera: it circles the middle of the designer, looking straight along its line of sight (no perspective), and
+ * The designer editor's camera: it circles a point of the designer, looking straight along its line of sight (no perspective), and
  * turns a point of the screen into the ray through the design under it. Positions are in cells, screen places in pixels. Plain
  * arithmetic, so it can be tested without the game.
  */
@@ -11,19 +11,24 @@ public final class DesignerCamera {
 	public static final double MAX_PITCH = 85;
 	public static final double MIN_SCALE = 6;
 	public static final double MAX_SCALE = 64;
+	/** Closest {@link #frame} goes on its own: a single block is not blown up to fill the view. */
+	public static final double FRAME_SCALE = 22;
 
 	/** How far a ray starts in front of the middle and ends behind it, cells: more than the designer across. */
 	private static final double REACH = 64;
+	/** Share of the view {@link #frame} fills. */
+	private static final double FILL = 0.86;
 
-	private final double centreX, centreY, centreZ;
+	private final double startX, startY, startZ;
+	private double centreX, centreY, centreZ;
 	private double yaw = 35;
 	private double pitch = 30;
-	private double scale = 16;
+	private double scale = 12;
 
 	public DesignerCamera(double centreX, double centreY, double centreZ) {
-		this.centreX = centreX;
-		this.centreY = centreY;
-		this.centreZ = centreZ;
+		startX = this.centreX = centreX;
+		startY = this.centreY = centreY;
+		startZ = this.centreZ = centreZ;
 	}
 
 	/** Degrees the design is turned about the upright axis. */
@@ -58,8 +63,53 @@ public final class DesignerCamera {
 		pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, pitch + down));
 	}
 
+	/** On to the next of the four corners, from wherever the camera has been turned to. */
+	public void nextCorner() {
+		yaw = (Math.floor((yaw - 35) / 90 + 1e-6) + 1) * 90 + 35;
+		yaw %= 360;
+	}
+
 	public void zoom(double notches) {
 		scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * Math.pow(1.2, notches)));
+	}
+
+	/** Zooms with the point under a place of the view held still, so the wheel goes to what the mouse is on. */
+	public void zoom(double notches, double across, double down) {
+		double[] before = at(across, down, 0);
+		zoom(notches);
+		double[] after = at(across, down, 0);
+		look(centreX + before[0] - after[0], centreY + before[1] - after[1], centreZ + before[2] - after[2]);
+	}
+
+	/** Slides the design by so many pixels, as if held by the mouse. */
+	public void pan(double across, double down) {
+		double[] from = at(across, down, 0), to = at(0, 0, 0);
+		look(centreX - from[0] + to[0], centreY - from[1] + to[1], centreZ - from[2] + to[2]);
+	}
+
+	/** Looks at a point, held near the middle of the designer so that the build cannot be lost off the edge. */
+	private void look(double x, double y, double z) {
+		centreX = kept(x, startX);
+		centreY = kept(y, startY);
+		centreZ = kept(z, startZ);
+	}
+
+	private static double kept(double wanted, double start) {
+		return Math.max(start - 10, Math.min(start + 10, wanted));
+	}
+
+	/** Puts the box between two corners in the middle of a view of this size, as large as fits. The angle is kept. */
+	public void frame(double[] low, double[] high, double width, double height) {
+		look((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2);
+		double across = 0, down = 0;
+		for (int corner = 0; corner < 8; corner++) {
+			double[] seen = project((corner & 1) == 0 ? low[0] : high[0], (corner & 2) == 0 ? low[1] : high[1],
+				(corner & 4) == 0 ? low[2] : high[2]);
+			across = Math.max(across, Math.abs(seen[0]) / scale);
+			down = Math.max(down, Math.abs(seen[1]) / scale);
+		}
+		double fits = Math.min(width / 2 / Math.max(across, 1e-6), height / 2 / Math.max(down, 1e-6)) * FILL;
+		scale = Math.max(MIN_SCALE, Math.min(FRAME_SCALE, fits));
 	}
 
 	/**
@@ -97,6 +147,24 @@ public final class DesignerCamera {
 	/** And its far end. */
 	public double[] far(double across, double down) {
 		return at(across, down, -REACH);
+	}
+
+	/**
+	 * Where the ray through a place of the view crosses the plane {@code axis} (0 x, 1 y, 2 z) {@code = at}, or null when it runs
+	 * along it.
+	 */
+	public double[] onPlane(double across, double down, int axis, double at) {
+		double[] near = near(across, down), far = far(across, down);
+		double run = far[axis] - near[axis];
+		if (Math.abs(run) < 1e-6)
+			return null;
+		double along = (at - near[axis]) / run;
+		if (along < 0 || along > 1)
+			return null;
+		double[] point = new double[3];
+		for (int i = 0; i < 3; i++)
+			point[i] = i == axis ? at : near[i] + (far[i] - near[i]) * along;
+		return point;
 	}
 
 	/** The way the camera looks into the design, as a player's yaw: 0 south, 90 west. */

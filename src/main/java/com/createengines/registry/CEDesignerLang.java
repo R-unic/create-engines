@@ -27,6 +27,9 @@ final class CEDesignerLang {
 		raw("plan.more", "  and %1$s more kinds");
 		raw("assembly.next", "Next: %1$s");
 		raw("assembly.fitted", "%1$s of %2$s parts fitted");
+		raw("designer.none_left", "You have no more %1$s");
+		raw("designer.undo.missing", "To take that back you would have to give back:");
+		raw("designer.undo.free", "That was done in creative mode, so only a creative player can take it back");
 		status();
 		screen();
 	}
@@ -42,25 +45,80 @@ final class CEDesignerLang {
 	}
 
 	private static void screen() {
-		raw("designer.screen.layer", "Layer %1$s");
-		raw("designer.screen.layer_down", "Layer -");
-		raw("designer.screen.layer_up", "Layer +");
+		raw("designer.screen.layer", "Working on layer %1$s");
+		raw("designer.screen.all_layers", "All layers");
+		raw("designer.screen.layer_down", "Layer down");
+		raw("designer.screen.layer_up", "Layer up");
+		raw("designer.screen.undo", "Undo");
+		raw("designer.screen.redo", "Redo");
+		raw("designer.screen.frame", "Show all");
+		raw("designer.screen.corner", "Next corner");
+		raw("designer.screen.places", "Place %1$s");
+		raw("designer.screen.turns", " (R turns it)");
+		raw("designer.screen.blocked", "%1$s does not fit there");
+		raw("designer.screen.click_loads", "Click to load this onto the designer");
+		raw("designer.screen.more_dials", " (Tab: next)");
 		raw("designer.screen.pack", "Pack");
 		raw("designer.screen.load", "Load");
 		raw("designer.screen.record", "Record");
 		raw("designer.screen.clear", "Clear");
-		raw("designer.screen.print", "Print plan");
+		raw("designer.screen.print", "Print");
 		raw("designer.screen.empty", "Place parts on the floor of the grid");
 		raw("designer.screen.too_big", "Too big to pack at this size");
-		raw("designer.screen.cylinders", "Cylinders: %1$s");
-		raw("designer.screen.casing", "Casing: %1$s blocks");
-		raw("designer.screen.torque", "%1$s SU per RPM at %2$s RPM");
-		raw("designer.screen.power", "%1$s SU at %2$s RPM");
+		raw("designer.screen.faults", "%1$s, and %2$s more");
+		raw("designer.screen.no_shaft", "No shaft leaves the build: it would turn nothing");
+		raw("designer.screen.cylinders", "Cylinders");
+		raw("designer.screen.casing", "Casing");
+		raw("designer.screen.shaft", "Shaft");
+		raw("designer.screen.none", "None");
+		raw("designer.screen.torque", "Torque");
+		raw("designer.screen.per_rpm", "%1$s/RPM");
+		raw("designer.screen.power", "Power");
+		raw("designer.screen.fuel", "Fuel");
+		raw("designer.screen.per_minute", "%1$s mB/min");
+		raw("designer.screen.firing", "Firing");
+		raw("designer.screen.firing.even", "Even");
+		raw("designer.screen.firing.uneven", "Uneven");
+		raw("designer.screen.side.north", "North");
+		raw("designer.screen.side.east", "East");
+		raw("designer.screen.side.south", "South");
+		raw("designer.screen.side.west", "West");
+		raw("designer.screen.side.up", "Up");
+		raw("designer.screen.side.down", "Down");
 		raw("designer.screen.measuring", "Measuring the engine...");
 		raw("designer.screen.no_fuel", "Pour fuel into a head to see its figures");
 		raw("designer.screen.no_power", "Makes no power: check its timing and feed");
-		raw("designer.screen.help",
-			"Left click places or uses what you hold. Right click takes a block, with shift a part. Middle click or R turns a block. Drag to look around, wheel to zoom, shift and wheel to change layer.");
+		raw("designer.screen.help", String.join("\n", "Left click: place or use what you hold", "Shift and drag: lay a row of it",
+			"Right click: take a block, with shift a part", "Middle click: more of that block", "R: turn what you hold, or the block pointed at",
+			"Ctrl and wheel: set a block's dial (Tab: its next)", "Drag: look around. Right drag: move", "Wheel: zoom. Shift and wheel: layer",
+			"F: show all. Ctrl+Z, Ctrl+Y: undo, redo"));
+		tips();
+	}
+
+	private static void tips() {
+		raw("designer.screen.tip.casing", "%1$s blocks, packed into %2$s");
+		raw("designer.screen.tip.shaft", "The output shaft leaves to the %1$s");
+		raw("designer.screen.tip.no_shaft", "No shaft reaches the edge of the build");
+		raw("designer.screen.tip.torque", "Most torque: %1$s SU per RPM at %2$s RPM");
+		raw("designer.screen.tip.power", "Most power: %1$s SU at %2$s RPM");
+		raw("designer.screen.tip.fuel", "Burns %1$s mB of fuel a minute making it");
+		raw("designer.screen.tip.firing.even", "Fires evenly, every %1$s of the crank");
+		raw("designer.screen.tip.firing.uneven", "Fires unevenly, %1$s apart. Use a Timing Tool on the crank to even it out");
+		raw("designer.screen.tip.pack", "Pack it. Takes one %1$s");
+		raw("designer.screen.tip.pack.not", "Needs one working engine and nothing loose");
+		raw("designer.screen.tip.print", "Print an Engine Plan of it. Takes one paper");
+		raw("designer.screen.tip.load", "Hold a recorded Blueprint, an Engine Plan or a Packed Engine to lay it out here");
+		raw("designer.screen.tip.record", "Hold a Blueprint to record the engine in it");
+		raw("designer.screen.tip.undo", "Undo (Ctrl+Z)");
+		raw("designer.screen.tip.redo", "Redo (Ctrl+Y)");
+		raw("designer.screen.tip.layer_down", "A layer down (Page Down)");
+		raw("designer.screen.tip.layer_up", "A layer up (Page Up)");
+		raw("designer.screen.tip.layer", "Work on layer %1$s: hides the ones above, and blocks can stand on nothing");
+		raw("designer.screen.tip.frame", "Bring the whole build into view (F)");
+		raw("designer.screen.tip.corner", "Look from the next corner");
+		raw("designer.screen.tip.clear", "Take everything off, back into the stash");
+		raw("designer.screen.tip.clear.sure", "Click again to take everything off");
+		raw("designer.screen.tip.stash", "The designer's stash: parts taken off the build come here, and packing pays from here first");
 	}
 
 	private static void raw(String key, String value) {

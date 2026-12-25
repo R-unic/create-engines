@@ -78,6 +78,7 @@ public final class Dynamometer {
 		private final EngineSimulation engine;
 		private final double[] curve;
 		private final double[] ripples;
+		private final double[] fuel;
 		private final int points;
 		private final boolean asNew;
 		private int next;
@@ -99,6 +100,7 @@ public final class Dynamometer {
 			// Up to the usual limit the curve is the one with a point every 16 RPM, however far it is asked to go
 			curve = new double[Math.max(points, SPEEDS.length)];
 			ripples = new double[curve.length];
+			fuel = new double[curve.length];
 		}
 
 		/** Measures the next speed. Returns whether the curve is now complete. */
@@ -107,6 +109,7 @@ public final class Dynamometer {
 				double[] point = measure(engine, ALL_SPEEDS[next], asNew);
 				curve[next] = point[0];
 				ripples[next] = point[1];
+				fuel[next] = point[2];
 				next++;
 			}
 			return next >= points;
@@ -120,6 +123,11 @@ public final class Dynamometer {
 		/** The speed ripple the engine would have free at each speed of {@link #curve()}, for {@link Roughness}. */
 		public double[] ripples() {
 			return ripples;
+		}
+
+		/** The fuel the engine burns at each speed of {@link #curve()} with its racks fully open, mB a second. */
+		public double[] fuel() {
+			return fuel;
 		}
 	}
 
@@ -171,7 +179,7 @@ public final class Dynamometer {
 		return peak;
 	}
 
-	/** Net torque and free-running speed ripple at {@code rpm}. */
+	/** Net torque, free-running speed ripple and fuel rate at {@code rpm}. */
 	private static double[] measure(EngineSimulation engine, double rpm, boolean asNew) {
 		Map<Camshaft, Camshaft> camshafts = new IdentityHashMap<>();
 		Map<Breather, Breather> copyOf = new IdentityHashMap<>();
@@ -253,7 +261,7 @@ public final class Dynamometer {
 			+ (engine.turbos().isEmpty() ? 0 : TURBO_WARMUP_TICKS);
 		for (int t = 0; t < ticks; t++)
 			dyno.tickDriven(omega, engine.direction());
-		return new double[] {dyno.netTorque(), dyno.predictedRipple()};
+		return new double[] {dyno.netTorque(), dyno.predictedRipple(), dyno.fuelRate()};
 	}
 
 	/**

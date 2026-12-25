@@ -109,6 +109,27 @@ class DynamometerExactTest {
 		return engine;
 	}
 
+	@Test
+	void theFuelIsCountedAtEverySpeedWithTheRacksOpen() {
+		EngineSimulation engine = engine();
+		Dynamometer.Measurement measurement = new Dynamometer.Measurement(engine, 96);
+		assertEquals(measurement.curve().length, measurement.fuel().length);
+		while (!measurement.advance()) {
+		}
+		double[] fuel = measurement.fuel();
+		for (int i = 1; i < Dynamometer.pointCount(96); i++)
+			assertTrue(fuel[i] > fuel[i - 1], "Faster burns more: " + fuel[i - 1] + ", " + fuel[i]);
+		assertTrue(fuel[0] > 0);
+		assertEquals(0, fuel[Dynamometer.pointCount(96)], 0, "Not measured, not counted");
+
+		EngineSimulation dry = engine();
+		dry.cylinders().forEach(cylinder -> cylinder.fuelSupply = FuelSupply.NONE);
+		Dynamometer.Measurement none = new Dynamometer.Measurement(dry, 32);
+		while (!none.advance()) {
+		}
+		assertEquals(0, none.fuel()[0], 0);
+	}
+
 	private static double[] curve(EngineSimulation engine) {
 		return Dynamometer.torqueCurve(engine, 96);
 	}

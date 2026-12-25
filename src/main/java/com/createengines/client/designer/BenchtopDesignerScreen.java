@@ -2,109 +2,187 @@ package com.createengines.client.designer;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
+import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
+
+import com.createengines.content.blueprint.BlueprintItem;
 import com.createengines.content.pack.BenchtopDesigner;
 import com.createengines.content.pack.PackSize;
-import com.createengines.content.pack.designer.DesignerAction;
-import com.createengines.content.pack.designer.DesignerBuild;
-import com.createengines.content.pack.designer.DesignerEditor;
-import com.createengines.content.pack.designer.DesignerReport;
+import com.createengines.content.pack.assembly.EnginePlanItem;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.content.pack.designer.BenchtopDesignerMenu;
-import com.createengines.content.plate.MakerPlateBlockEntity;
-import com.createengines.engine.topology.CylinderFault;
+import com.createengines.content.pack.designer.DesignerAction;
+import com.createengines.content.pack.designer.DesignerBuild;
+import com.createengines.content.pack.designer.DesignerDials;
+import com.createengines.content.pack.designer.DesignerEditor;
+import com.createengines.content.pack.designer.DesignerGrid;
+import com.createengines.content.pack.designer.DesignerPlacing;
+import com.createengines.content.pack.designer.DesignerReport;
+import com.createengines.content.pack.designer.DesignerTurns;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
+import com.createengines.registry.CEPackBlocks;
+import com.createengines.registry.CEPackItems;
+import com.simibubi.create.foundation.gui.AllIcons;
 
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
- * The Benchtop Designer's editor: the build in the view, its buttons and the designer's verdict beside it, the stash and the player's
- * inventory below. The stack on the cursor is what an edit uses: left click uses or places it, right click takes a block out,
- * shift and right click a part, the middle button or R turns a block, a drag circles the build and the wheel zooms (with shift,
- * it changes the layer shown). Every edit is made by the server.
+ * The Benchtop Designer's editor: the build in the view, the designer's verdict and the jobs beside it, the player's inventory, the
+ * tools and the stash below. The stack on the cursor is what an edit uses, and a block on it is shown where it would go before it is
+ * put there. What each button and key does is in {@code designer.screen.help}. Every edit is made by the server.
  */
 public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesignerMenu> {
 
-	private static final int WIDTH = 276;
+	/** The least a scaled window can be, all of it used. */
+	private static final int WIDTH = 320;
 	private static final int HEIGHT = 240;
-	private static final int PANEL_X = 180;
-	private static final int PANEL_WIDTH = 90;
-	private static final int STATUS_Y = 98;
-	/** Most cylinder faults the panel names: the rest are on the goggles. */
-	private static final int FAULTS_TOLD = 2;
+	private static final int VIEW_X = 7, VIEW_Y = 17, VIEW_WIDTH = 198, VIEW_HEIGHT = 136;
+	private static final int PANEL_X = 222, PANEL_WIDTH = 91;
+	private static final int TOOLS_X = 176, TOOLS_Y = 157, TOOL = 18;
 	/** Pixels the mouse moves before a press is a drag, not a click. */
 	private static final double DRAG = 3;
+	/** Steps of a dial for a notch of the wheel with shift held as well. */
+	private static final int BIG_STEP = 6;
+	/** Ticks the Clear button waits for its second click. */
+	private static final int SURE_FOR = 60;
+
+	/** Where each player left the camera, so that opening the designer again carries on from there. */
+	private record Left(BlockPos designer, DesignerCamera camera, int layer) {
+	}
+
+	private static @Nullable Left left;
 
 	private DesignerViewport view;
-	private final List<Button> sizes = new ArrayList<>();
+	private DesignerPanel panel;
+	private DesignerLayers layers;
+	private final List<DesignerButton> buttons = new ArrayList<>();
 	private int drawn = -1;
+	private int sure;
 
 	/** The button held down over the view, or -1; and how far the mouse has moved since. */
 	private int pressed = -1;
 	private double moved;
+	private @Nullable DesignerRow row;
+	private @Nullable DesignerRow laying;
+
+	/** How far the held block has been turned from the way it would stand by itself, and for which item. */
+	private int turns;
+	private ItemStack turned = ItemStack.EMPTY;
+	/** Which dial of the block pointed at the wheel moves. */
+	private int dial;
+	private @Nullable BlockPos dialled;
 
 	public BenchtopDesignerScreen(BenchtopDesignerMenu menu, Inventory inventory, Component title) {
 		super(menu, inventory, title);
 		imageWidth = WIDTH;
 		imageHeight = HEIGHT;
-		titleLabelX = 8;
-		titleLabelY = 5;
+		titleLabelX = 9;
+		titleLabelY = 6;
+		DesignerNotes.clear();
+	}
+
+	private BenchtopDesignerBlockEntity designer() {
+		return menu.designer();
 	}
 
 	@Override
 	protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-		// Only the designer's name, light on the dark panel: the inventory needs none, and there is no room for one
-		graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFFE8E0C8, false);
+		// Only the designer's name: the inventory needs none, and there is no room for one
+		graphics.drawString(font, title, titleLabelX, titleLabelY, DesignerSkin.TEXT, false);
 	}
 
 	@Override
 	protected void init() {
 		super.init();
-		DesignerViewport old = view;
-		view = new DesignerViewport(leftPos + 6, topPos + 16, 170, 136);
-		if (old != null) {
-			view.camera.turn(old.camera.yaw() - view.camera.yaw(), old.camera.pitch() - view.camera.pitch());
-		}
+		BlockPos at = designer().getBlockPos();
+		Left before = left != null && left.designer()
+			.equals(at) ? left : null;
+		DesignerCamera camera = view != null ? view.camera : before != null ? before.camera() : DesignerViewport.newCamera();
+		int layer = view != null ? view.layer() : before != null ? before.layer() : -1;
+		boolean fresh = view == null && before == null;
+		view = new DesignerViewport(leftPos + VIEW_X, topPos + VIEW_Y, VIEW_WIDTH, VIEW_HEIGHT, camera, layer);
+		layers = new DesignerLayers(leftPos + VIEW_X + VIEW_WIDTH + 2, topPos + VIEW_Y, 8, VIEW_HEIGHT, view);
 		drawn = -1;
-		sizes.clear();
-		int x = leftPos + PANEL_X, y = topPos + 16;
-		for (PackSize size : PackSize.values()) {
-			Button chosen = button(x + size.ordinal() * 30, y, 30, Component.literal(BenchtopDesigner.sizeName(size)),
-				() -> send(DesignerAction.SIZE, size.ordinal()));
-			// What the size does to the engine inside, the line goggles give a pack
-			PackSize.Figures figures = CEDataMaps.packFigures(size);
-			chosen.setTooltip(Tooltip.create(CELang.translate("goggles.pack.figures", Math.round(figures.output() * 100),
-				Math.round((figures.fuel() - 1) * 100), Math.round(figures.cooling() * 100))
-				.component()));
-			sizes.add(chosen);
-		}
-		button(x, y + 16, 45, label("layer_down"), () -> view.slice(-1));
-		button(x + 45, y + 16, 45, label("layer_up"), () -> view.slice(1));
-		button(x, y + 32, 45, label("pack"), () -> send(DesignerAction.PACK, 0));
-		button(x + 45, y + 32, 45, label("load"), () -> send(DesignerAction.LOAD, 0));
-		button(x, y + 48, 45, label("record"), () -> send(DesignerAction.RECORD, 0));
-		button(x + 45, y + 48, 45, label("clear"), () -> send(DesignerAction.CLEAR, 0));
-		button(x, y + 64, PANEL_WIDTH, label("print"), () -> send(DesignerAction.PRINT, 0));
+		refresh();
+		if (fresh)
+			view.frame();
+		keep();
+
+		buttons.clear();
+		int x = leftPos + PANEL_X, y = topPos + VIEW_Y - 1;
+		for (PackSize size : PackSize.values())
+			text(x + size.ordinal() * 31, y, 29, Component.literal(BenchtopDesigner.sizeName(size)), () -> sizeHint(size),
+				() -> send(DesignerAction.SIZE, size.ordinal())).lit(() -> designer().packSize() == size);
+		panel = new DesignerPanel(x + 1, y + 17, PANEL_WIDTH - 2, 89);
+		int low = y + 109;
+		text(x, low, 45, label("pack"), () -> label(designer().report()
+			.packs() ? "tip.pack" : "tip.pack.not", new ItemStack(CEPackItems.casing(designer().packSize())).getHoverName()),
+			() -> send(DesignerAction.PACK, 0)).when(() -> designer().report()
+				.packs());
+		text(x + 46, low, 45, label("print"), () -> label(designer().report()
+			.packs() ? "tip.print" : "tip.pack.not", ""), () -> send(DesignerAction.PRINT, 0)).when(() -> designer().report()
+				.packs());
+		text(x, low + 15, 45, label("load"), () -> label("tip.load"), () -> send(DesignerAction.LOAD, 0)).when(() -> loadable(held()));
+		text(x + 46, low + 15, 45, label("record"), () -> label("tip.record"), () -> send(DesignerAction.RECORD, 0))
+			.when(() -> held().getItem() instanceof BlueprintItem && designer().report()
+				.cylinders() > 0);
+		tools();
 	}
 
-	private Button button(int x, int y, int width, Component text, Runnable press) {
-		return addRenderableWidget(Button.builder(text, pressed -> press.run())
-			.bounds(x, y, width, 14)
-			.build());
+	private void tools() {
+		tool(0, 0, AllIcons.I_CONFIG_RESET, "undo", () -> send(DesignerAction.UNDO, 0)).when(() -> designer().canUndo());
+		tool(1, 0, AllIcons.I_REFRESH, "redo", () -> send(DesignerAction.REDO, 0)).when(() -> designer().canRedo());
+		tool(0, 1, AllIcons.I_PRIORITY_LOW, "layer_down", () -> layer(-1));
+		tool(1, 1, AllIcons.I_PRIORITY_HIGH, "layer_up", () -> layer(1)).when(() -> view.layer() >= 0);
+		tool(0, 2, AllIcons.I_TARGET, "frame", this::frame);
+		tool(1, 2, AllIcons.I_TOOL_ROTATE, "corner", () -> view.camera.nextCorner());
+		buttons.add(addRenderableWidget(new DesignerButton(leftPos + TOOLS_X, topPos + TOOLS_Y + 3 * (TOOL + 1), TOOL, TOOL, label("clear"),
+			AllIcons.I_TRASH, () -> label(sure > 0 ? "tip.clear.sure" : "tip.clear"), this::clear).when(() -> !designer().report()
+				.empty())
+				.lit(() -> sure > 0)));
+		buttons.add(addRenderableWidget(new DesignerButton(leftPos + TOOLS_X + TOOL + 2, topPos + TOOLS_Y + 3 * (TOOL + 1), TOOL, TOOL,
+			Component.literal("?"), null, () -> label("help"), () -> {
+			})));
 	}
 
-	private static Component label(String key) {
-		return CELang.translate("designer.screen." + key)
+	private DesignerButton tool(int column, int line, AllIcons icon, String key, Runnable press) {
+		DesignerButton button = addRenderableWidget(new DesignerButton(leftPos + TOOLS_X + column * (TOOL + 2),
+			topPos + TOOLS_Y + line * (TOOL + 1), TOOL, TOOL, label(key), icon, () -> label("tip." + key), press));
+		buttons.add(button);
+		return button;
+	}
+
+	private DesignerButton text(int x, int y, int width, Component text, Supplier<Component> hint, Runnable press) {
+		DesignerButton button = addRenderableWidget(new DesignerButton(x, y, width, 14, text, null, hint, press));
+		buttons.add(button);
+		return button;
+	}
+
+	/** What a size does to the engine inside, the line goggles give a pack. */
+	private static Component sizeHint(PackSize size) {
+		PackSize.Figures figures = CEDataMaps.packFigures(size);
+		return CELang.translate("goggles.pack.figures", Math.round(figures.output() * 100), Math.round((figures.fuel() - 1) * 100),
+			Math.round(figures.cooling() * 100))
+			.component();
+	}
+
+	private static Component label(String key, Object... args) {
+		return CELang.translate("designer.screen." + key, args)
 			.component();
 	}
 
@@ -112,147 +190,367 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		PacketDistributor.sendToServer(DesignerAction.button(menu.containerId, kind, argument));
 	}
 
-	private void edit(DesignerEditor.Op op, double mouseX, double mouseY) {
-		DesignerEditor.Aim aim = view.aim(mouseX, mouseY);
+	private ItemStack held() {
+		return menu.getCarried();
+	}
+
+	/** Whether a click with this lays a whole design on the designer. */
+	private static boolean loadable(ItemStack stack) {
+		return stack.getItem() instanceof BlueprintItem && BlueprintItem.recorded(stack) != null || stack.getItem() instanceof EnginePlanItem
+			|| stack.is(CEPackBlocks.PACKED_ENGINE.asItem());
+	}
+
+	/** Clearing gives everything back, but it is a whole engine: it takes a second click. */
+	private void clear() {
+		if (sure > 0)
+			send(DesignerAction.CLEAR, 0);
+		sure = sure > 0 ? 0 : SURE_FOR;
+	}
+
+	private void frame() {
+		view.frame();
+	}
+
+	private void layer(int by) {
+		view.step(by);
+		keep();
+	}
+
+	private void keep() {
+		left = new Left(designer().getBlockPos(), view.camera, view.layer());
+	}
+
+	private void refresh() {
+		if (drawn != designer().sent() && minecraft != null && minecraft.level != null) {
+			boolean stood = view.box() != null;
+			boolean first = drawn < 0;
+			drawn = designer().sent();
+			view.show(DesignerBuild.view(designer().seen(), minecraft.level));
+			// A design loaded onto an empty designer is brought into view; one being built is left where the player has it
+			if (!first && !stood && designer().report()
+				.cylinders() > 0)
+				view.frame();
+		}
+	}
+
+	private DesignerEditor.@Nullable Aim aim(double mouseX, double mouseY) {
+		return view.aim(mouseX, mouseY, held().getItem() instanceof BlockItem && !loadable(held()));
+	}
+
+	/** An aim that puts the block straight in the cell it would go in, as every block of a row is. */
+	private static DesignerEditor.Aim inCell(DesignerEditor.Aim aim, BlockPos cell) {
+		return new DesignerEditor.Aim(cell, aim.face(), new Vec3(0.5, 0.5, 0.5), aim.yaw(), aim.pitch());
+	}
+
+	/** The held block where a click would put it, or null when there is none to put or nowhere to put it. */
+	private @Nullable DesignerPlacing placing(DesignerEditor.@Nullable Aim aim) {
+		if (aim == null || view.build() == null || minecraft == null || minecraft.player == null || loadable(held()))
+			return null;
+		try {
+			DesignerPlacing placing = DesignerPlacing.of(view.build(), minecraft.player, held(), aim, turns());
+			if (placing != null && placing.fits() && hasShiftDown())
+				placing = DesignerPlacing.of(view.build(), minecraft.player, held(), inCell(aim, placing.cell()), turns());
+			return placing;
+		} catch (RuntimeException e) {
+			// A block of another mod that cannot be asked on this side: the server still decides, there is only no preview
+			return null;
+		}
+	}
+
+	private int turns() {
+		if (!ItemStack.isSameItem(turned, held())) {
+			turned = held().copy();
+			turns = 0;
+		}
+		return turns;
+	}
+
+	private void edit(DesignerEditor.Op op, DesignerEditor.@Nullable Aim aim, int argument) {
 		if (aim != null)
-			PacketDistributor.sendToServer(DesignerAction.edit(menu.containerId, op, aim));
+			PacketDistributor.sendToServer(DesignerAction.edit(menu.containerId, op, aim, argument));
 	}
 
 	@Override
 	protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-		BenchtopDesignerBlockEntity designer = menu.designer();
-		if (drawn != designer.sent() && minecraft != null && minecraft.level != null) {
-			drawn = designer.sent();
-			view.show(DesignerBuild.view(designer.seen(), minecraft.level));
-		}
-		graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xF0303036);
-		graphics.renderOutline(leftPos, topPos, imageWidth, imageHeight, 0xFF8A7A55);
-		for (Slot slot : menu.slots) {
-			graphics.fill(leftPos + slot.x - 1, topPos + slot.y - 1, leftPos + slot.x + 17, topPos + slot.y + 17, 0xFF55555C);
-			graphics.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, 0xFF222226);
-		}
-		for (PackSize size : PackSize.values())
-			sizes.get(size.ordinal()).active = designer.packSize() != size;
-		List<BlockPos> marked = new ArrayList<>(designer.report()
-			.offenders());
-		marked.addAll(designer.report()
-			.faulty());
-		view.render(graphics, view.aim(mouseX, mouseY), marked);
-		graphics.drawString(font, CELang.translate("designer.screen.layer", view.slice() + 1)
-			.component(), view.x + 3, view.y + 3, 0xFFB0B0B0);
-		status(graphics, designer.report());
+		refresh();
+		DesignerReport report = designer().report();
+		DesignerSkin.frame(graphics, leftPos, topPos, imageWidth, imageHeight);
+		for (Slot slot : menu.slots)
+			DesignerSkin.slot(graphics, leftPos + slot.x, topPos + slot.y, slot.index < BenchtopDesignerBlockEntity.STASH_SLOTS);
+		DesignerSkin.sunk(graphics, view.x, view.y, view.width, view.height);
+		layers.render(graphics);
+		panel.render(graphics, font, report, designer().packSize(), view.box());
+
+		DesignerEditor.Aim aim = pressed >= 0 && moved > DRAG ? null : aim(mouseX, mouseY);
+		DesignerPlacing placing = row != null ? null : placing(aim);
+		List<BlockPos> marked = new ArrayList<>(report.offenders());
+		marked.addAll(report.faulty());
+		view.render(graphics, font, aim == null ? null : aim.cell(), placing, laying == null ? List.of() : laying.waiting(), marked);
+		caption(graphics, aim, placing);
+		DesignerNotes.render(graphics, font, view.x, view.y, view.width);
 	}
 
-	/** What the designer says of the build, under the buttons. */
-	private void status(GuiGraphics graphics, DesignerReport report) {
-		List<Component> said = new ArrayList<>();
-		if (report.empty())
-			said.add(label("empty"));
-		else if (!report.packs()) {
-			said.add(report.cells() < 0 ? label("too_big") : CELang.translate("designer.status." + report.reason()
-				.name()
-				.toLowerCase(java.util.Locale.ROOT))
-				.component());
+	/** The line along the bottom of the view: what is pointed at and what is wrong with it, or what a click would do. */
+	private void caption(GuiGraphics graphics, DesignerEditor.@Nullable Aim aim, @Nullable DesignerPlacing placing) {
+		Component text;
+		int colour = DesignerSkin.TEXT;
+		if (loadable(held()) && view.holds(mouseX(), mouseY()))
+			text = label("click_loads");
+		else if (placing != null) {
+			text = label(placing.fits() ? "places" : "blocked", held().getHoverName());
+			if (!placing.fits())
+				colour = DesignerSkin.BAD;
+			else if (DesignerTurns.ways(placing.state()) > 1)
+				text = text.copy()
+					.append(label("turns"));
 		} else {
-			said.add(CELang.translate("designer.screen.cylinders", report.cylinders())
-				.component());
-			// What is wrong with a cylinder, as goggles would say it; the cylinders at fault are marked in the view
-			int told = 0;
-			for (CylinderFault fault : CylinderFault.values())
-				if (fault.in(report.faults()) && told++ < FAULTS_TOLD)
-					said.add(CELang.translate(fault.langKey())
-						.component());
-			said.add(CELang.translate("designer.screen.casing", report.cells())
-				.component());
-			if (report.figures() != null) {
-				said.add(CELang.translate("designer.screen.torque", MakerPlateBlockEntity.compact(report.figures()
-					.peakTorque()), report.figures()
-						.torqueRpm())
-					.component());
-				said.add(CELang.translate("designer.screen.power", MakerPlateBlockEntity.compact(report.figures()
-					.peakPower()), report.figures()
-						.powerRpm())
-					.component());
-			} else
-				said.add(label(report.measured() ? "no_power" : report.fuelled() ? "measuring" : "no_fuel"));
-		}
-		int y = topPos + STATUS_Y;
-		for (Component line : said)
-			for (FormattedCharSequence part : font.split(line, PANEL_WIDTH)) {
-				graphics.drawString(font, part, leftPos + PANEL_X, y, report.packs() ? 0xFFD8D8D8 : 0xFFE0C080);
-				y += 9;
+			BlockState state = aim == null ? null : view.standing(aim.cell());
+			if (state == null) {
+				if (view.layer() < 0)
+					return;
+				text = label("layer", view.layer() + 1);
+				colour = DesignerSkin.DIM;
+			} else {
+				text = state.getBlock()
+					.getName();
+				List<Component> faults = DesignerPanel.faultsIn(designer().report(), aim.cell());
+				if (designer().report()
+					.offenders()
+					.contains(aim.cell()) || !faults.isEmpty())
+					colour = DesignerSkin.BAD;
+				if (!faults.isEmpty())
+					text = text.copy()
+						.append(": ")
+						.append(faults.get(0));
+				Component dials = dials(aim.cell());
+				if (dials != null)
+					text = text.copy()
+						.append(" - ")
+						.append(dials);
 			}
+		}
+		graphics.fill(view.x, view.y + view.height - 11, view.x + view.width, view.y + view.height, 0xB0141216);
+		DesignerSkin.cut(graphics, font, text, view.x + 3, view.y + view.height - 9, view.width - 6, colour);
+	}
+
+	/** The dial the wheel would move, and where it stands. */
+	private @Nullable Component dials(BlockPos cell) {
+		List<DesignerDials.Set> dials = dialsOf(cell);
+		if (dials.isEmpty())
+			return null;
+		var box = dials.get(chosen(cell, dials.size()))
+			.box();
+		Component said = Component.literal(box.label.getString() + " " + box.formatValue());
+		return dials.size() == 1 ? said : said.copy()
+			.append(label("more_dials"));
+	}
+
+	private List<DesignerDials.Set> dialsOf(BlockPos cell) {
+		return view.build() == null ? List.of() : DesignerDials.on(view.build(), DesignerGrid.at(cell));
+	}
+
+	private int chosen(BlockPos cell, int of) {
+		if (!cell.equals(dialled)) {
+			dialled = cell;
+			dial = 0;
+		}
+		return Math.floorMod(dial, of);
 	}
 
 	@Override
 	public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
 		super.render(graphics, mouseX, mouseY, partialTick);
 		renderTooltip(graphics, mouseX, mouseY);
-		// The controls, on the question mark beside the title
-		int help = leftPos + imageWidth - 14, top = topPos + 4;
-		graphics.drawString(font, "?", help, top, 0xFFB0B0B0);
-		if (mouseX >= help - 3 && mouseX < help + 9 && mouseY >= top - 2 && mouseY < top + 10)
-			graphics.renderTooltip(font, font.split(label("help"), 180), mouseX, mouseY);
+		if (!held().isEmpty())
+			return;
+		List<Component> said = List.of();
+		for (DesignerButton button : buttons)
+			if (button.under(mouseX, mouseY))
+				said = List.of(button.hint());
+		if (panel.holds(mouseX, mouseY))
+			said = panel.tooltip(designer().report(), designer().packSize(), view.box());
+		else if (layers.holds(mouseX, mouseY))
+			said = List.of(layers.hint(mouseY));
+		else if (hoveredSlot != null && !hoveredSlot.hasItem() && hoveredSlot.index < BenchtopDesignerBlockEntity.STASH_SLOTS)
+			said = List.of(label("tip.stash"));
+		List<FormattedCharSequence> lines = new ArrayList<>();
+		for (Component each : said)
+			for (String part : each.getString()
+				.split("\n"))
+				lines.addAll(font.split(Component.literal(part), 200));
+		if (!lines.isEmpty())
+			graphics.renderTooltip(font, lines, mouseX, mouseY);
+	}
+
+	@Override
+	protected void containerTick() {
+		super.containerTick();
+		if (sure > 0)
+			sure--;
+		if (laying == null)
+			return;
+		if (held().isEmpty() || !(held().getItem() instanceof BlockItem))
+			laying = null;
+		else {
+			laying.next()
+				.forEach(aim -> edit(DesignerEditor.Op.USE, aim, turns()));
+			if (laying.done() && row == null)
+				laying = null;
+		}
 	}
 
 	@Override
 	public boolean mouseClicked(double mouseX, double mouseY, int button) {
-		if (view.holds(mouseX, mouseY)) {
-			pressed = button;
-			moved = 0;
+		if (layers.holds(mouseX, mouseY)) {
+			layers.choose(mouseY);
+			keep();
 			return true;
 		}
-		return super.mouseClicked(mouseX, mouseY, button);
+		if (!view.holds(mouseX, mouseY)) {
+			boolean taken = super.mouseClicked(mouseX, mouseY, button);
+			// A button that keeps the focus would be pressed again by the space bar
+			setFocused(null);
+			return taken;
+		}
+		pressed = button;
+		moved = 0;
+		DesignerEditor.Aim aim = aim(mouseX, mouseY);
+		DesignerPlacing placing = button == 0 && hasShiftDown() ? placing(aim) : null;
+		if (placing != null && placing.fits())
+			row = laying = new DesignerRow(placing.cell(), aim);
+		return true;
 	}
 
 	@Override
 	public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-		if (pressed >= 0) {
-			moved += Math.abs(dragX) + Math.abs(dragY);
-			if (moved > DRAG)
-				view.camera.turn(dragX, dragY);
+		if (pressed < 0) {
+			if (layers.holds(mouseX, mouseY) && held().isEmpty()) {
+				layers.choose(mouseY);
+				keep();
+				return true;
+			}
+			return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+		}
+		if (row != null) {
+			row.to(view.along(row.from, row.face, mouseX, mouseY), cell -> view.standing(cell) == null);
 			return true;
 		}
-		return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+		moved += Math.abs(dragX) + Math.abs(dragY);
+		if (moved > DRAG)
+			if (pressed == 0)
+				view.camera.turn(dragX, dragY);
+			else
+				view.camera.pan(dragX, dragY);
+		return true;
 	}
 
 	@Override
 	public boolean mouseReleased(double mouseX, double mouseY, int button) {
 		if (pressed < 0)
 			return super.mouseReleased(mouseX, mouseY, button);
-		if (button == pressed && moved <= DRAG)
-			edit(switch (button) {
-				case 0 -> DesignerEditor.Op.USE;
-				case 1 -> hasShiftDown() ? DesignerEditor.Op.TAKE_PART : DesignerEditor.Op.TAKE_BLOCK;
-				default -> DesignerEditor.Op.TURN;
-			}, mouseX, mouseY);
+		if (button != pressed)
+			return true;
 		pressed = -1;
+		if (row != null)
+			row = null;
+		else if (moved <= DRAG)
+			click(button, aim(mouseX, mouseY));
 		return true;
+	}
+
+	/** A click on the view that was not a drag. */
+	private void click(int button, DesignerEditor.@Nullable Aim aim) {
+		if (button == 0 && loadable(held())) {
+			send(DesignerAction.LOAD, 0);
+			return;
+		}
+		if (aim == null)
+			return;
+		switch (button) {
+			case 0 -> {
+				if (hasShiftDown() && DesignerEditor.isWrench(held()))
+					edit(DesignerEditor.Op.TAKE_BLOCK, aim, 0);
+				else
+					edit(DesignerEditor.Op.USE, aim, held().getItem() instanceof BlockItem ? turns() : hasShiftDown() ? 1 : 0);
+			}
+			case 1 -> edit(hasShiftDown() ? DesignerEditor.Op.TAKE_PART : DesignerEditor.Op.TAKE_BLOCK, aim, 0);
+			case 2 -> PacketDistributor.sendToServer(DesignerAction.pick(menu.containerId, aim.cell()));
+			default -> {
+			}
+		}
 	}
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-		if (!view.holds(mouseX, mouseY))
+		if (!view.holds(mouseX, mouseY) && !layers.holds(mouseX, mouseY))
 			return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 		// With shift held some systems send the wheel sideways
 		double notches = scrollY != 0 ? scrollY : scrollX;
-		if (hasShiftDown())
-			view.slice((int) Math.signum(notches));
+		if (hasControlDown())
+			dial((int) Math.signum(notches) * (hasShiftDown() ? BIG_STEP : 1), aim(mouseX, mouseY));
+		else if (hasShiftDown() || layers.holds(mouseX, mouseY))
+			layer((int) Math.signum(notches));
 		else
-			view.camera.zoom(notches);
+			view.zoom(notches, mouseX, mouseY);
 		return true;
+	}
+
+	private void dial(int steps, DesignerEditor.@Nullable Aim aim) {
+		List<DesignerDials.Set> dials = aim == null ? List.of() : dialsOf(aim.cell());
+		if (!dials.isEmpty() && steps != 0)
+			PacketDistributor.sendToServer(DesignerAction.dial(menu.containerId, aim.cell(), chosen(aim.cell(), dials.size()), steps));
+	}
+
+	private double mouseX() {
+		return minecraft == null ? 0 : minecraft.mouseHandler.xpos() * width / minecraft.getWindow()
+			.getScreenWidth();
+	}
+
+	private double mouseY() {
+		return minecraft == null ? 0 : minecraft.mouseHandler.ypos() * height / minecraft.getWindow()
+			.getScreenHeight();
 	}
 
 	@Override
 	public boolean keyPressed(int key, int scan, int modifiers) {
-		if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_R && minecraft != null) {
-			double mouseX = minecraft.mouseHandler.xpos() * width / minecraft.getWindow()
-				.getScreenWidth();
-			double mouseY = minecraft.mouseHandler.ypos() * height / minecraft.getWindow()
-				.getScreenHeight();
-			edit(DesignerEditor.Op.TURN, mouseX, mouseY);
+		if (hasControlDown() && (key == GLFW.GLFW_KEY_Z || key == GLFW.GLFW_KEY_Y)) {
+			send(key == GLFW.GLFW_KEY_Y || hasShiftDown() ? DesignerAction.REDO : DesignerAction.UNDO, 0);
 			return true;
+		}
+		if (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN) {
+			layer(key == GLFW.GLFW_KEY_PAGE_UP ? 1 : -1);
+			return true;
+		}
+		if (view.holds(mouseX(), mouseY())) {
+			DesignerEditor.Aim aim = aim(mouseX(), mouseY());
+			switch (key) {
+				case GLFW.GLFW_KEY_R -> {
+					turn(aim);
+					return true;
+				}
+				case GLFW.GLFW_KEY_F -> {
+					frame();
+					return true;
+				}
+				case GLFW.GLFW_KEY_TAB -> {
+					if (aim != null && !dialsOf(aim.cell()).isEmpty())
+						dial = chosen(aim.cell(), Integer.MAX_VALUE) + 1;
+					return true;
+				}
+				default -> {
+				}
+			}
 		}
 		return super.keyPressed(key, scan, modifiers);
 	}
+
+	/** Turns the held block before it is put down, or with none in the hand the block pointed at. */
+	private void turn(DesignerEditor.@Nullable Aim aim) {
+		DesignerPlacing placing = placing(aim);
+		if (placing == null)
+			edit(DesignerEditor.Op.TURN, aim, 0);
+		else
+			turns = turns() + (hasShiftDown() ? -1 : 1);
+	}
+
 }

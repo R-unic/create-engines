@@ -40,6 +40,12 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	public static final int RECORD = 7;
 	public static final int CLEAR = 8;
 	public static final int PRINT = 9;
+	/** More of the block in {@link #cell} into the hand. */
+	public static final int PICK = 10;
+	public static final int UNDO = 11;
+	public static final int REDO = 12;
+	/** The dial {@link #face} of the block in {@link #cell} moved by {@link #argument} steps. */
+	public static final int DIAL = 13;
 
 	/** Most asks of one player answered in a tick: more than any hand makes, and no more work than a tick bears. */
 	static final int PER_TICK = 4;
@@ -52,12 +58,25 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	private static final Map<UUID, long[]> ASKED = new WeakHashMap<>();
 
 	public static DesignerAction edit(int container, DesignerEditor.Op op, DesignerEditor.Aim aim) {
-		return new DesignerAction(container, op.ordinal(), 0, aim.cell(), aim.face()
+		return edit(container, op, aim, 0);
+	}
+
+	/** An edit with the held block turned {@code turns} ways on; see {@link DesignerEditor#apply}. */
+	public static DesignerAction edit(int container, DesignerEditor.Op op, DesignerEditor.Aim aim, int turns) {
+		return new DesignerAction(container, op.ordinal(), turns, aim.cell(), aim.face()
 			.get3DDataValue(), (float) aim.within().x, (float) aim.within().y, (float) aim.within().z, aim.yaw(), aim.pitch());
 	}
 
 	public static DesignerAction button(int container, int kind, int argument) {
 		return new DesignerAction(container, kind, argument, BlockPos.ZERO, 0, 0, 0, 0, 0, 0);
+	}
+
+	public static DesignerAction pick(int container, BlockPos cell) {
+		return new DesignerAction(container, PICK, 0, cell, 0, 0, 0, 0, 0, 0);
+	}
+
+	public static DesignerAction dial(int container, BlockPos cell, int which, int steps) {
+		return new DesignerAction(container, DIAL, steps, cell, which, 0, 0, 0, 0, 0);
 	}
 
 	private static void write(RegistryFriendlyByteBuf buffer, DesignerAction action) {
@@ -95,7 +114,17 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 		BenchtopDesignerBlockEntity designer = menu.designer();
 		DesignerEditor.Hand hand = handOf(menu);
 		Consumer<ItemStack> back = drop -> give(player, designer, drop);
-		boolean changed = act(player, world, designer, hand, back);
+		boolean changed = switch (kind) {
+			case UNDO -> designer.history()
+				.undo(player, designer, hand);
+			case REDO -> designer.history()
+				.redo(player, designer, hand);
+			default -> designer.history()
+				.keep(player, designer, hand, () -> act(player, world, designer, hand, back));
+		};
+		// Whether there is anything to take back or do again is part of what the screen is sent
+		if (changed)
+			designer.sendData();
 		menu.broadcastChanges();
 		return changed;
 	}
@@ -126,13 +155,23 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			case PRINT -> {
 				return DesignerAssembly.print(player, designer);
 			}
+			case PICK -> {
+				return DesignerPick.pick(player, designer, cell, hand);
+			}
+			case DIAL -> {
+				if (!DesignerGrid.holds(cell) || !DesignerDials.move(designer.build()
+					.level(), DesignerGrid.at(cell), face, argument))
+					return false;
+				designer.changed();
+				return true;
+			}
 			default -> {
 				if (kind < 0 || kind >= DesignerEditor.Op.values().length || face < 0 || face >= Direction.values().length
 					|| !within(x) || !within(y) || !within(z) || !Float.isFinite(yaw) || !Float.isFinite(pitch))
 					return false;
 				DesignerEditor.Aim aim = new DesignerEditor.Aim(cell, Direction.from3DDataValue(face), new Vec3(x, y, z), yaw, pitch);
 				boolean changed = DesignerEditor.apply(player, world, designer.getBlockPos(), designer.build(), DesignerEditor.Op.values()[kind],
-					aim, hand, back);
+					aim, argument, hand, back);
 				if (changed)
 					designer.changed();
 				return changed;
@@ -168,7 +207,7 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	}
 
 	/** What comes off the designer goes to its stash, then to the player, then to the floor at their feet. */
-	private static void give(Player player, BenchtopDesignerBlockEntity designer, ItemStack drop) {
+	static void give(Player player, BenchtopDesignerBlockEntity designer, ItemStack drop) {
 		ItemStack left = drop;
 		for (int slot = 0; slot < designer.stash()
 			.getSlots() && !left.isEmpty(); slot++)

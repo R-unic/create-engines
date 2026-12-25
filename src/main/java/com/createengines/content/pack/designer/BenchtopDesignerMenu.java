@@ -22,7 +22,7 @@ public class BenchtopDesignerMenu extends AbstractContainerMenu {
 	/** Where the slots sit, from the screen's corner: the player's inventory below the view, the designer's stash beside it. */
 	public static final int PLAYER_X = 8;
 	public static final int PLAYER_Y = 158;
-	public static final int STASH_X = 180;
+	public static final int STASH_X = 223;
 	public static final int STASH_Y = 158;
 	public static final int STASH_COLUMNS = 5;
 

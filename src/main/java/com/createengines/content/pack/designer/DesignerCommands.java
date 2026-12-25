@@ -293,7 +293,7 @@ public final class DesignerCommands {
 		return true;
 	}
 
-	private static void list(Player player, List<Component> lines) {
+	static void list(Player player, List<Component> lines) {
 		for (Component line : lines)
 			player.displayClientMessage(Component.literal("  ")
 				.append(line)

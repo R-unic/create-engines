@@ -6,6 +6,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 
@@ -28,7 +29,7 @@ public final class DesignerBuild {
 
 	public DesignerBuild(Level world) {
 		this.world = world;
-		this.level = new SchematicLevel(PackedEngine.CORNER, world);
+		this.level = new DesignLevel(PackedEngine.CORNER, world);
 	}
 
 	public SchematicLevel level() {
@@ -70,7 +71,7 @@ public final class DesignerBuild {
 
 	/** Empties the designer. */
 	public void clear() {
-		level = new SchematicLevel(PackedEngine.CORNER, world);
+		level = new DesignLevel(PackedEngine.CORNER, world);
 	}
 
 	/** Puts a design on the designer, its lowest corner in {@code corner}, in place of what stood there. */

@@ -4000,6 +4000,30 @@ Stages (each one ships and commits alone):
    through a shaft, cogwheel or flywheel on the crank's end got no output face, so a multi-cell pack of the commonest build
    could turn nothing; those parts turning with the crank now carry the pack's shaft (`PackPorts`), and a pack with no shaft
    out of its design never faces into its own casing. The two shots were looked at; nothing else was, and nothing was listened to.
+   **The editor reworked, and what the stages above left open (author, 2026-12-24: "fix any visual issues in the benchtop designer
+   gui, make it more ergonomic to design an engine", then what is unfinished).** The old screen was photographed first
+   (`-PsmokeDesigner`): text ran into the stash's slots, the grid cut across the build from below, what the designer said when it
+   refused was hidden behind the screen, one stray click cleared the build, and nothing showed where a block would go.
+   - Screen (`DesignerSkin`, `DesignerPanel`, `DesignerFloor`, `DesignerLayers`, `DesignerNotes`): a floor sheet with a compass, a layer
+     strip, a pane of verdict and figures with the whole of it on hover, messages over the view, and a Clear that asks again. It
+     fits the smallest scaled window, 320 by 240.
+   - Working (`DesignerPlacing`, `DesignerGhost`, `DesignerTurns`, `DesignerPick`, `DesignerDials`, `DesignerHistory`): the held block is
+     shown where it would stand, by the rule the server places it by, and R turns it; rows by shift and drag; middle click for
+     more of a block; dials by Ctrl and the wheel, only the ones the block shows in the world; the wrench and the Timing Tool on
+     the build; undo and redo to 32 steps, paid for in parts (a step that would need parts the player lacks names them and does
+     nothing; a creative player's step is only a creative player's to take back); pan, zoom at the pointer, show all, next
+     corner. The camera and the layer are kept when the screen closes.
+   - Figures: fuel at the speed of peak power (`Dynamometer.Measurement.fuel`), the face the shaft leaves by, and whether the
+     cylinders fire evenly, from the gaps of the measured run.
+   - Fixed on the way: the build was a plain `SchematicLevel`, so a block put where another had stood kept the old one's block entity.
+     It is the `DesignLevel` made for that now, which until then only its own test used.
+   - Outside the screen: a packed turbo's wheel turns (`PackTurbos`: the pack sends the spool, the client turns the wheel); an engine
+     in assembly shows its next part in the corner of its slot (`AssemblyBadge`); a dedicated server on Forge 1.20.1 sends its
+     clients the synced data maps, `fuel` as well as `pack_figures` (`DataMapSync`). The catch, stall, squeal, roar and
+     afterfire of a pack, listed above as missing, had been made since (`EngineAmbience`, `PackEffects`).
+   - Tests: `DesignerToolsGameTests`, `PackTurboGameTests`, `DesignerCameraTest`, `DynamometerExactTest`, and
+     `aSentDataMapSaysTheSame` on the port. Not done: the miniature with Bits 'n' Bobs or Create: Connected blocks in it has still
+     not been looked at, nothing was listened to, and no client joined a dedicated 1.20.1 server.
 
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.

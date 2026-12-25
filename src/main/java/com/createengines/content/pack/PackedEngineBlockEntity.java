@@ -69,6 +69,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	/** How fast the crank inside turns, signed: what the client draws the moving parts by. */
 	private float turning;
+	/** How fast its turbos' wheels spin, as last sent. */
+	private float spool;
+	private @Nullable PackTurbos turbos;
 
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
@@ -222,12 +225,17 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		if (level != null && level.isClientSide) {
 			voice = PackVoiceCrank.speak(this, voice);
 			effects = PackEffects.show(this, voice, effects);
+			if (view != null) {
+				turbos = PackTurbos.of(turbos, view.level());
+				turbos.turn(spool);
+			}
 		}
 		if (level == null || level.isClientSide || design == null || refused)
 			return;
 		if (submerged()) {
-			if (turning != 0) {
+			if (turning != 0 || spool != 0) {
 				turning = 0;
+				spool = 0;
 				sendData();
 			}
 			offer(0, 0);
@@ -258,6 +266,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		boolean changed = Math.abs(crankSpeed - turning) >= 1 || (crankSpeed == 0) != (turning == 0);
 		if (changed)
 			turning = crankSpeed;
+		turbos = PackTurbos.of(turbos, engine.level());
+		if (PackTurbos.differs(turbos.spool(), spool)) {
+			spool = turbos.spool();
+			changed = true;
+		}
 		if (reported != null && (summary == null || reported.differsFrom(summary))) {
 			summary = reported;
 			changed = true;
@@ -413,6 +426,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			casing.save(tag);
 			tag.putBoolean("Refused", refused);
 			tag.putFloat("Turning", turning);
+			if (spool != 0)
+				tag.putFloat("Spool", spool);
 		}
 		CompoundTag packed = clientPacket ? null : packedTag();
 		if (packed != null)
@@ -444,6 +459,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	private void readSeen(CompoundTag tag, HolderLookup.Provider registries) {
 		refused = tag.getBoolean("Refused");
 		turning = SavedNumbers.read(tag, "Turning", 0);
+		spool = SavedNumbers.read(tag, "Spool", 0);
 		if (tag.contains("Look", Tag.TAG_COMPOUND) && level != null)
 			try {
 				view = new PackView(PackedDesign.load(tag.getCompound("Look"), registries), level);
@@ -457,6 +473,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	/** How fast the crank inside turns, signed, as last sent. */
 	public float turning() {
 		return turning;
+	}
+
+	/** How fast its turbos' wheels spin, as last sent; 0 with none. */
+	public float spool() {
+		return spool;
 	}
 
 	/** The miniature is drawn over the whole casing, from the pack's own block. */

@@ -203,9 +203,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	public void tick() {
 		super.tick();
 		if (level != null && level.isClientSide) {
-			float target = status == null ? 0 : status.spool() * WHEEL_DEGREES_PER_TICK;
-			wheelSpeed += (target - wheelSpeed) * 0.15f;
-			wheelAngle = (wheelAngle + wheelSpeed) % 360;
+			turnWheel(status == null ? 0 : status.spool());
 			if (status != null && status.antiLag() && level.random.nextInt(2) == 0)
 				antiLagPop();
 			if (showsSealLeak() && status != null && status.spool() > 0.02f)
@@ -376,6 +374,12 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		} else
 			level.addParticle(new GasParticleOptions(0.25f, 0.25f, 0.25f, 0.6f, 0.5f, 0.6f, 24), at.x, at.y, at.z,
 				out.x * 0.04 + (random.nextDouble() - 0.5) * 0.04, 0.03, out.z * 0.04 + (random.nextDouble() - 0.5) * 0.04);
+	}
+
+	/** One client tick of the wheel at this {@code spool}; a packed engine's turbo, which nothing ticks, is turned by its pack. */
+	public void turnWheel(float spool) {
+		wheelSpeed += (spool * WHEEL_DEGREES_PER_TICK - wheelSpeed) * 0.15f;
+		wheelAngle = (wheelAngle + wheelSpeed) % 360;
 	}
 
 	/** The wheel's angle, degrees, interpolated between ticks. */

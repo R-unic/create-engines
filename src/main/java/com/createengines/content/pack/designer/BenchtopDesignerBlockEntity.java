@@ -15,6 +15,8 @@ import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.EngineController;
+import com.createengines.engine.EngineFuelRate;
+import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.PlateFigures;
 import com.createengines.engine.topology.EngineLayout;
 import com.mojang.logging.LogUtils;
@@ -22,6 +24,7 @@ import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -65,6 +68,11 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	private int ran;
 	private int watched;
 
+	private final DesignerHistory history = new DesignerHistory();
+
+	/** On the client: how many steps the server says can be taken back and done again. */
+	private int undos, redos;
+
 	/** On the client: the build as the server last sent it, and a count of how often it has, so a view knows it is stale. */
 	private CompoundTag seen = new CompoundTag();
 	private int sent;
@@ -102,6 +110,25 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		if (!reported && level != null && !level.isClientSide)
 			assess();
 		return report;
+	}
+
+	DesignerHistory history() {
+		return history;
+	}
+
+	/** The build as last saved: a tag of its own each time the build changes, never written to after. */
+	CompoundTag saved() {
+		return saved;
+	}
+
+	/** On the client: whether a step can be taken back. */
+	public boolean canUndo() {
+		return undos > 0;
+	}
+
+	/** On the client: whether a step taken back can be made again. */
+	public boolean canRedo() {
+		return redos > 0;
 	}
 
 	/** Call after the build or the size changed: saves it, judges it again and sends it. */
@@ -143,21 +170,26 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			.size();
 		int faults = 0;
 		List<BlockPos> faulty = new ArrayList<>();
+		List<Integer> faultsAt = new ArrayList<>();
 		if (verdict.layout() != null)
 			for (EngineLayout.Cylinder cylinder : verdict.layout()
 				.cylinders())
 				if (cylinder.faults() != 0) {
 					faults |= cylinder.faults();
-					if (faulty.size() < DesignerReport.MAX_OFFENDERS)
+					if (faulty.size() < DesignerReport.MAX_OFFENDERS) {
 						faulty.add(DesignerGrid.cellOf(cylinder.pos()));
+						faultsAt.add(cylinder.faults());
+					}
 				}
 		int cells = 0;
+		Direction shaft = null;
 		if (verdict.accepted()) {
 			PackCasing casing = casingOf(standing, blocks);
 			cells = casing == null || casing.volume() > PackSize.MAX_CELLS ? -1 : (int) casing.volume();
+			shaft = casing == null ? null : casing.face();
 		}
-		report = new DesignerReport(false, verdict.reason(), offenders, cylinders, faults, faulty, cells, fuelled(standing, blocks), false,
-			null);
+		report = new DesignerReport(false, verdict.reason(), offenders, cylinders, faults, faulty, faultsAt, cells, shaft,
+			fuelled(standing, blocks), false, null, 0, List.of());
 	}
 
 	/** The casing the build would pack into, or null when it is more than a design may be. */
@@ -209,7 +241,10 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		if (!taken && ran < MEASURE_LIMIT)
 			return;
 		PlateFigures figures = taken ? PlateFigures.of(curve.rpm(), curve.torque()) : null;
-		report = report.withFigures(figures == null ? null : figures.at((float) EngineController.speedScale()));
+		EngineSummary said = preview.summary();
+		report = (figures == null ? report.withFigures(null, 0)
+			: report.withFigures(figures.at((float) EngineController.speedScale()), EngineFuelRate.at(engine, figures.powerRpm())))
+			.withFirings(said == null ? new float[0] : said.firingIntervals());
 		preview = null;
 		sendData();
 	}
@@ -230,6 +265,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			return;
 		}
 		tag.put("Report", report().save());
+		tag.putInt("Undo", history.undos());
+		tag.putInt("Redo", history.redos());
 		// The build is laid out in a level of its own, which needs the world's: none before the block is in one
 		if (level != null)
 			tag.put("Seen", build().seen());
@@ -247,6 +284,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		}
 		if (clientPacket) {
 			report = DesignerReport.load(tag.getCompound("Report"));
+			undos = tag.getInt("Undo");
+			redos = tag.getInt("Redo");
 			seen = tag.getCompound("Seen");
 			sent++;
 			return;
@@ -254,6 +293,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		saved = tag.getCompound("Build");
 		build = null;
 		reported = false;
+		history.forget();
 	}
 
 	/** On the client: the build as it is seen, and {@link #sent} to tell when it has changed. */

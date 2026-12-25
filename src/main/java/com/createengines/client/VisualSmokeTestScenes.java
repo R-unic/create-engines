@@ -149,7 +149,7 @@ final class VisualSmokeTestScenes {
 	}
 
 	/** The test engine's blocks as they stand, without the motor that turns it over. */
-	private static List<BlockPos> engineBlocks(net.minecraft.server.level.ServerLevel level) {
+	static List<BlockPos> engineBlocks(net.minecraft.server.level.ServerLevel level) {
 		List<BlockPos> blocks = new java.util.ArrayList<>();
 		for (BlockPos pos : BlockPos.betweenClosed(origin.offset(0, 1, 1), origin.offset(7, 6, 5)))
 			if (!level.getBlockState(pos)

@@ -131,50 +131,8 @@ public final class VisualSmokeTest {
 			});
 		}));
 
-		if (Boolean.getBoolean(ROTARY_ONLY)) {
-			rotaryBench(100);
+		if (VisualSmokeTestOnly.run())
 			return;
-		}
-
-		if (Boolean.getBoolean(PUSHRODS_ONLY)) {
-			pushrods(60);
-			return;
-		}
-
-		if (Boolean.getBoolean(CASINGS_ONLY)) {
-			casings(60);
-			return;
-		}
-
-		if (Boolean.getBoolean(REFINERY_ONLY)) {
-			refinery(60);
-			return;
-		}
-
-		if (Boolean.getBoolean(RAIN_CAP_ONLY)) {
-			rainCap(60);
-			return;
-		}
-
-		if (Boolean.getBoolean(WINDOW_ONLY)) {
-			windowCasing(60);
-			return;
-		}
-
-		if (Boolean.getBoolean(EFFECTS_ONLY)) {
-			effects(60);
-			return;
-		}
-
-		if (Boolean.getBoolean(WEAR_ONLY)) {
-			wear(60);
-			return;
-		}
-
-		if (Boolean.getBoolean(NEW_PARTS_ONLY)) {
-			newParts(100);
-			return;
-		}
 
 		if (Boolean.getBoolean(SCENES_ONLY)) {
 			// Goggle lines that used to run off the screen, then the new pages

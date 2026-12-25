@@ -266,7 +266,8 @@ public class DesignerEditorGameTests {
 		helper.succeedWhen(() -> helper.assertTrue(designer.report()
 			.figures() != null && designer.report()
 				.figures()
-				.peakTorque() > 0, "The build is rated: " + designer.report()));
+				.peakTorque() > 0 && designer.report()
+					.fuel() > 0, "The build is rated, its fuel too: " + designer.report()));
 	}
 
 	@GameTest(template = "empty_large", timeoutTicks = 600)

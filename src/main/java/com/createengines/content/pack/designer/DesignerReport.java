@@ -1,6 +1,7 @@
 package com.createengines.content.pack.designer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -9,6 +10,7 @@ import com.createengines.content.pack.PackRules;
 import com.createengines.engine.sim.PlateFigures;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 
 /**
@@ -22,27 +24,60 @@ import net.minecraft.nbt.CompoundTag;
  * @param cylinders cylinders (or rotor chambers) of the engine found, 0 with none
  * @param faults    what is wrong with any of them, as {@code CylinderFault} bits: a cylinder with no head, no injector and so on
  * @param faulty    the cells of the cylinders at fault
+ * @param faultsAt  the faults of each cylinder of {@code faulty}, in its order
  * @param cells     cells the packed engine would stand in, 0 when it would not pack; -1 when it is too big to pack
+ * @param shaft     the face of the build its output shaft leaves through, or null with none: such a pack turns nothing
  * @param fuelled   whether a head or rotor housing holds fuel: with none there is nothing to rate
  * @param measured  the engine has been run and its curve taken
  * @param figures   peak torque and power at the designer's size; null until measured, and for an engine that makes none
+ * @param fuel      fuel burnt at full load at the speed of peak power, mB a minute; 0 with no figures
+ * @param gaps      the different gaps between one firing and the next, degrees of the crank, shortest first: one of them for an
+ *                  engine that fires evenly, none until measured and for a single cylinder
  */
 public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockPos> offenders, int cylinders, int faults,
-	List<BlockPos> faulty, int cells, boolean fuelled, boolean measured, @Nullable PlateFigures figures) {
+	List<BlockPos> faulty, List<Integer> faultsAt, int cells, @Nullable Direction shaft, boolean fuelled, boolean measured,
+	@Nullable PlateFigures figures, float fuel, List<Integer> gaps) {
 
 	/** Most offending blocks the report names. */
 	public static final int MAX_OFFENDERS = 64;
 
-	public static final DesignerReport EMPTY = new DesignerReport(true, PackRules.Reason.NONE, List.of(), 0, 0, List.of(), 0, false,
-		false, null);
+	public static final DesignerReport EMPTY = new DesignerReport(true, PackRules.Reason.NONE, List.of(), 0, 0, List.of(), List.of(), 0,
+		null, false, false, null, 0, List.of());
 
 	/** Whether the designer would pack this. */
 	public boolean packs() {
 		return !empty && reason == PackRules.Reason.NONE && cells > 0;
 	}
 
-	public DesignerReport withFigures(@Nullable PlateFigures taken) {
-		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, cells, fuelled, true, taken);
+	public DesignerReport withFigures(@Nullable PlateFigures taken, float burnt) {
+		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, true, taken,
+			taken == null ? 0 : burnt, gaps);
+	}
+
+	/** Most gaps the report names: more than this many different ones only say that the firing is uneven. */
+	private static final int MOST_GAPS = 6;
+	/** Gaps closer together than this, degrees, are one: the Timing Tool counts an engine as even within half of it. */
+	private static final float SAME_GAP = 1;
+
+	/** The same, with how the engine fired as it was measured: {@code intervals} between one firing and the next, degrees. */
+	public DesignerReport withFirings(float[] intervals) {
+		float[] sorted = intervals.clone();
+		Arrays.sort(sorted);
+		List<Integer> different = new ArrayList<>();
+		float last = Float.NEGATIVE_INFINITY;
+		for (float gap : sorted)
+			if (gap - last >= SAME_GAP && different.size() < MOST_GAPS) {
+				different.add(Math.round(gap));
+				last = gap;
+			}
+		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, measured, figures,
+			fuel, List.copyOf(different));
+	}
+
+	/** What is wrong with the cylinder in {@code cell}, as {@code CylinderFault} bits; 0 for a sound one and for anything else. */
+	public int faultsIn(BlockPos cell) {
+		int at = faulty.indexOf(cell);
+		return at < 0 || at >= faultsAt.size() ? 0 : faultsAt.get(at);
 	}
 
 	public CompoundTag save() {
@@ -53,7 +88,10 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 		tag.putInt("cylinders", cylinders);
 		tag.putInt("faults", faults);
 		tag.putLongArray("faulty", longs(faulty));
+		tag.putIntArray("faults_at", faultsAt);
 		tag.putInt("cells", cells);
+		if (shaft != null)
+			tag.putString("shaft", shaft.getName());
 		tag.putBoolean("fuelled", fuelled);
 		tag.putBoolean("measured", measured);
 		if (figures != null) {
@@ -61,7 +99,9 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 			tag.putInt("torque_rpm", figures.torqueRpm());
 			tag.putFloat("power", figures.peakPower());
 			tag.putInt("power_rpm", figures.powerRpm());
+			tag.putFloat("fuel", fuel);
 		}
+		tag.putIntArray("gaps", gaps);
 		return tag;
 	}
 
@@ -92,7 +132,13 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 			? new PlateFigures(tag.getFloat("torque"), tag.getInt("torque_rpm"), tag.getFloat("power"), tag.getInt("power_rpm"))
 			: null;
 		return new DesignerReport(tag.getBoolean("empty"), reason, cells(tag.getLongArray("offenders")), tag.getInt("cylinders"),
-			tag.getInt("faults"), cells(tag.getLongArray("faulty")), tag.getInt("cells"), tag.getBoolean("fuelled"),
-			tag.getBoolean("measured"), figures);
+			tag.getInt("faults"), cells(tag.getLongArray("faulty")), Arrays.stream(tag.getIntArray("faults_at"))
+				.limit(MAX_OFFENDERS)
+				.boxed()
+				.toList(), tag.getInt("cells"), Direction.byName(tag.getString("shaft")), tag.getBoolean("fuelled"),
+			tag.getBoolean("measured"), figures, tag.getFloat("fuel"), Arrays.stream(tag.getIntArray("gaps"))
+				.limit(MOST_GAPS)
+				.boxed()
+				.toList());
 	}
 }

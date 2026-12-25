@@ -36,6 +36,8 @@ final class EngineRating {
 	double[] torqueCurve = new double[Dynamometer.SPEEDS.length];
 	/** The free-running speed ripple at each speed of {@link #torqueCurve}, which roughness holds the rating back by. */
 	double[] rippleCurve = new double[Dynamometer.SPEEDS.length];
+	/** Fuel burnt at full load at each speed of {@link #torqueCurve}, mB a second. */
+	private double[] fuelCurve = new double[Dynamometer.SPEEDS.length];
 	@Nullable List<Object> ratingKey;
 	/** The list the next {@link #ratingKey} is built in: the one before it, once it is out of date. */
 	@Nullable List<Object> ratingSpare;
@@ -49,6 +51,7 @@ final class EngineRating {
 	void carryFrom(EngineRating old) {
 		torqueCurve = old.torqueCurve;
 		rippleCurve = old.rippleCurve;
+		fuelCurve = old.fuelCurve;
 		rated = old.rated;
 	}
 
@@ -100,6 +103,7 @@ final class EngineRating {
 		if (done || !rated) {
 			torqueCurve = rating.curve();
 			rippleCurve = rating.ripples();
+			fuelCurve = rating.fuel();
 		}
 		if (done) {
 			rating = null;
@@ -125,6 +129,16 @@ final class EngineRating {
 		return new EngineController.Curve(rpm, torque, (float) (engine.sim.meanRpm() * speedScale),
 			(float) (ratedTorque() * CEConfig.STRESS_PER_TORQUE.get() / speedScale),
 			rated && rating == null);
+	}
+
+	/** See {@link EngineFuelRate#at}. */
+	float fuelAt(float rpm) {
+		double speedScale = EngineController.speedScale();
+		int nearest = 0;
+		for (int i = 1; i < fuelCurve.length; i++)
+			if (Math.abs(Dynamometer.speed(i) * speedScale - rpm) < Math.abs(Dynamometer.speed(nearest) * speedScale - rpm))
+				nearest = i;
+		return (float) (fuelCurve[nearest] * 60);
 	}
 
 	double ratedTorque() {
