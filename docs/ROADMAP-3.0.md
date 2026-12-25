@@ -4479,10 +4479,10 @@ piece or a data format) without breaking anything. Until then 3.0 is only the cl
 ### Two-strokes: the Ported Cylinder (author, 2026-12-25; planned)
 
 **The Declined entry is reopened by name.** Two-strokes are **a niche, as rotaries are, not a step on the progression**
-(author). One barrel gives two good choices: a cheap early engine with very little plumbing that runs on plant oil alone, and a
-late-game blown diesel in the manner of a Detroit. It goes into 3.0 beside the benchtop designer, which is the headline.
-Everything is additive: new blocks, no existing number moves, `compat/behaviour.txt` and `compat/trajectories.txt` stay
-untouched, `compat/manifest.txt` only gains lines.
+(author). One barrel gives three good choices: a cheap early engine with very little plumbing that runs on plant oil alone, a
+gasoline engine with a spark plug like a dirt bike's, and a late-game blown diesel in the manner of a Detroit. It goes into 3.0
+beside the benchtop designer, which is the headline. Everything is additive: new blocks, no existing number moves,
+`compat/behaviour.txt` and `compat/trajectories.txt` stay untouched, `compat/manifest.txt` only gains lines.
 
 **The part.** A **Ported Cylinder** goes where a Cylinder goes: same crank throw, same Cylinder Head on top. Its intake ports are
 cut in the barrel and it fires **every turn**, where a four-stroke fires every other one. A **Precision Ported Cylinder** is the
@@ -4491,13 +4491,13 @@ A crank line may mix it with other cylinders.
 
 **The camshaft decides which engine it is**, as it does in the real ones:
 
-| | Crankcase (no camshaft) | Uniflow (camshaft and Supercharger) |
-| --- | --- | --- |
-| For | Few parts, early on | A lot of torque from a short engine |
-| Needs | Head, injector, one pipe of plant oil. No spark plug, no battery | Camshaft at crank speed (1:1), blower, oil, fuel |
-| Breathes by | The crankcase pumping each charge through the ports | The blower in through the ports, exhaust valves in the head out |
-| Oil | Burns it, blue smoke | Keeps it, as a four-stroke does |
-| Weak at | Power and fuel economy under load | Does not run at all without the blower; more parts, blower stress |
+| | Plant oil (no camshaft) | Dirt bike (no camshaft) | Uniflow (camshaft and Supercharger) |
+| --- | --- | --- | --- |
+| For | Few parts, early on | A lot of power from a small engine, revving hard | A lot of torque from a short engine |
+| Needs | Head, injector, one pipe of plant oil. No spark plug, no battery | Head, injector, spark plug, battery, gasoline, oil | Camshaft at crank speed (1:1), blower, oil, fuel |
+| Breathes by | The crankcase pumping each charge through the ports | The same | The blower in through the ports, exhaust valves in the head out |
+| Oil | Burns it, blue smoke | Burns it, blue smoke | Keeps it, as a four-stroke does |
+| Weak at | Power and fuel economy under load | Low speed, fuel economy, soot and pollution | Does not run at all without the blower; more parts, blower stress |
 
 **Rules.**
 
@@ -4509,13 +4509,17 @@ A crank line may mix it with other cylinders.
   two tanks, and a burn-off oil already stays fresh. Any other fuel takes an oil line as well, from the ordinary oil supply (no
   premix, no new fluid).
 - **A camshaft locks at 1:1 for ported cylinders only.** A four-stroke geared 1:1 runs exactly as it does today.
-- **A spark plug still works** on the crankcase engine with a spark fuel. It loses part of each shot out of the exhaust (soot,
-  pollution), an explicit figure; an injected diesel or plant oil loses nothing.
+- **Gasoline and a spark plug are a first-class use** (author), not a leftover: the dirt-bike engine, on the usual spark rules
+  (ethanol and methanol work as they do elsewhere). It loses part of each shot out of the exhaust (soot, pollution), an
+  explicit figure; an injected diesel or plant oil loses nothing.
 - **The crankcase engine runs either way round**, its ports being symmetrical about bottom dead centre.
 
-**Targets to measure against, not promises** (the author settles the numbers from the Dynamometer table of stage 1): crankcase
-on plant oil, about a crude four-stroke cylinder's peak power or a little more, on more fuel per unit of work; blown diesel,
-about 1.6 times the torque of the same diesel four-stroke under the same boost.
+**Targets to measure against, not promises** (the author settles the numbers from the Dynamometer table of stage 1): plant
+oil, about a crude four-stroke cylinder's peak power or a little more, on more fuel per unit of work; dirt bike, about 1.3
+times a crude gasoline four-stroke's peak power on 1.5 times the fuel per unit of work, making it high up and weak low down;
+blown diesel, about 1.6 times the torque of the same diesel four-stroke under the same boost. One set of ports has to give
+both the slow plant-oil engine and the revving gasoline one; if the measurements show it cannot, that comes back to the
+author.
 
 **How it is built.** `CylinderModel.step` already takes the piston's angle and the cam's angle separately, and a camshaft at
 1:1 already moves the cam's cycle twice as fast as the crank, which is a two-stroke's cycle. So two new `CycleDrive`s (fixed
@@ -4527,8 +4531,8 @@ and MAF, boost, nitrous, wear, knock, cold starts, coils and injector assist). W
 2. **The end of a cycle** must fall at bottom dead centre, where the ports are open, never in the middle of a burn.
 3. **Timing.** `FiringPlanner` and `FiringScore` space firings over 720 degrees and choose which revolution a lobe fires on; a
    two-stroke fires once in 360 (an inline four is even at 90 degrees). Goggle firing intervals and the Bank Builder follow.
-4. **Sound.** The exhaust note's cycle is 720 degrees: a two-stroke puts two firings in it, with its own voice (a ringing pop
-   for the small engine, a howl over the blower for the diesel).
+4. **Sound.** The exhaust note's cycle is 720 degrees: a two-stroke puts two firings in it, with its own voices (a slow pop on
+   plant oil, the dirt bike's ring-ding, a howl over the blower for the diesel).
 5. **Brakes.** The uniflow engine takes the compression brake, as Detroits did. The crankcase engine has no valve for it. The
    Exhaust Brake is measured on both, because back-pressure stops a two-stroke's scavenging.
 
@@ -4538,17 +4542,18 @@ two-stroke of its own when the block ships. No API change is needed.
 **Stages**, each finished, tested and committed on its own:
 
 1. **Simulation.** The two drives, the lighting split, the blower and crankcase push, the oil burn. Unit tests (fires each
-   turn; the uniflow engine will not run without a blower and starts with one; the crankcase engine starts cold on plant oil;
-   rotors and four-strokes unchanged), the Dynamometer table against the Cylinder, then `pitest`. **The author signs off the
+   turn; the uniflow engine will not run without a blower and starts with one; the crankcase engine starts cold on plant oil
+   and runs on gasoline with a plug; rotors and four-strokes unchanged), the Dynamometer table against the Cylinder, then `pitest`. **The author signs off the
    numbers here.** If cold plant oil will not light by compression alone, a hot-bulb behaviour comes back to the author first.
 2. **The blocks.** Models and hitboxes (`PartBoxes`, `HitboxFitTest`), recipes, loot and tags, the scanner, goggle lines and
    faults, ratings, packing by the benchtop designer. GameTests, including the Forge 1.20.1 build.
 3. **Timing and readouts.** Timing Tool, firing intervals, Bank Builder, the brakes.
-4. **Sound and look.** The two voices, blue smoke, the drawn ports. Heard and seen by the author.
+4. **Sound and look.** The three voices, blue smoke, the drawn ports. Heard and seen by the author.
 5. **The page.** Ponder, advancements (for running each engine, not for crafting), a trailer pad, shot and caption, a
    `trailer-parts.txt` line, changelog, README, a [DESIGN.md](DESIGN.md) row and the translation harness.
 
-**Open:** the recipe. The author is unsure; one idea is to cut a Cylinder's ports on a Mechanical Saw.
+**Recipe (author, 2026-12-25):** a Mechanical Saw cuts the ports into a Cylinder, making a Ported Cylinder; a Precision
+Cylinder cut the same way makes the Precision Ported Cylinder.
 
 ## Not on this roadmap
 
