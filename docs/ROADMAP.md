@@ -986,6 +986,7 @@ would rebuild what Aeronautics already does, so it is only worth revisiting if t
 
 **Offered before and not taken:** Engine Panel, Load Bank, exhaust-fed fan blasting, gas turbine (the author, 2026-11-21: does not fit the mod's scope), two-stroke
 cylinder (no benefit, same day), a see-through cylinder (the existing cylinders already show their insides). The 2.0 platform is what would
-let a turbine or a two-stroke arrive as an addon instead of in the core.
+let a turbine or a two-stroke arrive as an addon instead of in the core. **Since 2026-12-25** the author has reopened the two-stroke:
+it is planned for 3.0 in [ROADMAP-3.0.md](ROADMAP-3.0.md).
 
 **Not planned:** other loaders, other Minecraft versions.

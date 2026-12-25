@@ -20,7 +20,7 @@ dual-mass flywheel; everything else is proposed, and each proposal says what nee
 - **Debts first.** 2.0 was tagged with five listed exceptions and nine open hands-on boxes (the author resolved them as
   exceptions on 2026-11-21). 2.0.x pays down what can be paid by test, and the rest is looked at by eye before 2.1 piles on.
 - The Declined list in [ROADMAP.md](ROADMAP.md) ("Not on this roadmap") stands: no new failure modes or wear in the default game (an opt-in wear mode is allowed, and is all of 2.3), no new fuels, no
-  knock outside that mode (approved for it 2026-11-24), cooling blocks (the Radiator alone reopened for 2.4, author 2026-11-25), snorkels, turbines or two-strokes, no mixins into Create's trains. Nothing below breaks it, except where the author reopened an entry by name (dated where it is).
+  knock outside that mode (approved for it 2026-11-24), cooling blocks (the Radiator alone reopened for 2.4, author 2026-11-25), snorkels, turbines or two-strokes (two-strokes reopened for 3.0, author, 2026-12-25), no mixins into Create's trains. Nothing below breaks it, except where the author reopened an entry by name (dated where it is).
 
 ## Rules every release keeps
 
@@ -43,9 +43,9 @@ question, not an obstacle ([CLAUDE.md](../CLAUDE.md)).
 | 2.6 | Stop and Go (working title) | A **compression brake** that lets an engine hold a network back, and **intake air from the biome** as an option, off by default (author, 2026-11-29); a **Create: Power Grid test row** (author, 2026-11-29); **engines in the dry hulls of Create: Atmospherics** (author, 2026-11-29) (biome air, Power Grid and the dry hulls moved to 2.5.1 and built, author, 2026-11-30); a **Variable Governor** that redstone moves between a low and a high idle (author, 2026-11-30); **a throttle that takes hold sooner** (author, 2026-11-30); an **Exhaust Brake** that stops and brakes rotaries (author, 2026-11-30); a **Create: Electro Energetics test row** and a **Create: Atmospherics test row** (author, 2026-11-30); a **Create: Low-Heated test row** (author, 2026-12-01; built, as is the reboiler support); the brakes, the governor and the throttle are built too; the baseline translations moved to 2.7 (author, 2026-12-01); **shipped as 2.6.0 (2026-12-01)** | Medium to large |
 | 2.7 | Laughing Gas (working title; was Many Tongues until 2026-12-02) | **The baseline translations** (author, 2026-11-29; moved here from 2.6 on 2026-12-01, below) and **a translation harness** that translates all new and changed text by machine (author, 2026-11-29; placed here rather than in 3.0 by choice, as the author left it open); **nitrous oxide**: a liquid, a vaporiser and a gas in the intake manifolds (author, 2026-11-23; moved from 2.6 on 2026-12-01); **shipped as 2.7.0 (2026-12-03), and 2.7.1 the same day**; nitrous went out whole, but the translations went out unfinished (Russian 491 lines, the other languages none, exception E6); Russian, Chinese and Turkish were completed in 2.8.0 and five languages are still to do | Medium to large |
 | 2.8 | Breathing Room (working title) | **a hi-flow intake and exhaust manifold pair**: drop-in blocks that breathe more at high flow, with the standard manifolds unchanged (author, 2026-12-02, made a pair 2026-12-03; built 2026-12-04); **a dyeable, deeper Maker's Plate**: dye for the face and rim, glow ink, torque on the plate, a stale-stamp note and a performance rating and class from D to X, scored from power and torque (author, 2026-12-02; built 2026-12-03), and plates that join into bigger plates (author, 2026-12-04; built); **shafts and cogwheels geared one to one are part of the engine** for flywheels and alternators, not starters (author, 2026-12-03; built); **differentials**: two engines summed onto one shaft, or one engine split across two loads, open, limited-slip or locked (author, 2026-12-03; splitting and summing blocks, with recipes, models and Ponder pages, built 2026-12-04); **shipped as 2.8.0 (2026-12-06), with 2.8.1 the same day** (a sound crash fix) | Medium |
-| 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode (the benchtop designer moved to 3.0 on 2026-12-20). **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design, the author is not confident). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
+| 2.9 | Loose Ends (working title) | **Tier 1, planned (author, 2026-12-06):** the Forge 1.20.1 port (its own release), the dry-engine capacity last case, a Fahrenheit toggle, subtitles for every sound, the rest of the addon API (API 1.5: fuel supply, combustion model, animation), a balanced crank throw block, and used oil into the Flare Stack. **Tier 2, designed, waiting for a yes:** split crank pins, a turbo-damage diesel runaway in wear mode (the benchtop designer moved to 3.0 on 2026-12-20). **Lowest priority:** a pinion-and-ring-gear starter; two-strokes (no design then; planned for 3.0 since 2026-12-25). **Won't do:** two-rod cranks. Also saved: faults heard by ear, the differentials' finish, five missing languages, stale Pocket Sized and Aeronautics rows; proposed | Medium |
 | 2.10 | (no title yet) | **Aeronautics prop wash cools a radiator** (author, 2026-12-16); a **carburetor** that mixes the fuel itself and a **Plasma Injection System**, a better spark plug (author, 2026-12-17); **an `rpmScale` pass** over everything that depends on RPM (author, 2026-12-17) | Medium |
-| 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0; **the benchtop designer** (author, 2026-12-20) | Large |
+| 3.0 | Clean Slate | The second breaking cleanup: drop 1.x migrations, regenerate baselines, API 2.0; **the benchtop designer**, the headline (author, 2026-12-20 and 2026-12-25); **two-strokes**, a Ported Cylinder (author, 2026-12-25) | Large |
 
 **Shipped so far (tags):** 2.0.0 (2026-11-21), 2.0.1 and 2.0.2 (2026-11-22), 2.1.0 (2026-11-23), 2.2.0 (2026-11-24), 2.3.0 (2026-11-25), 2.4.0 (2026-11-27), 2.5.0 (2026-11-29), 2.5.1 (2026-11-30), 2.6.0 (2026-12-01), 2.7.0 and 2.7.1 (2026-12-03), and 2.8.0 and 2.8.1 (2026-12-06). 2.9 is proposed and
 not started, and 3.0 is not started; 2.3.1 was dropped by the author on 2026-11-25 and its fixes go out in 2.4. Each shipped release has its sign-off record in [releases](releases), which lists what the machine gate did not see in a running
@@ -4193,6 +4193,8 @@ API above is the route that is being built either way, and it handles a cycle th
 **pony motor** is, as far as I can see, what a Starter and a battery do already. **Reopening the Declined entry is the author's call**
 and no part of this plan.
 
+**Reopened (author, 2026-12-25):** planned for 3.0, see "Two-strokes: the Ported Cylinder" under 3.0 below.
+
 ### Won't do
 
 - **Smaller engine with two rods on a crank pin** (SilverThorn, "smaller engine idea", 2026-11-20). **Won't do (author,
@@ -4458,6 +4460,8 @@ reviewed change with the author's decision on each line. **Candidates, collected
 own section once the author picks it, and it is picked early enough that 2.x can lay any groundwork it needs (for example an API
 piece or a data format) without breaking anything. Until then 3.0 is only the cleanup above.
 
+**The headline is the benchtop designer (author, 2026-12-25).** Two-strokes, below, are a further 3.0 feature.
+
 **Decided and built (the author, 2026-12-24).**
 
 - **1.x migrations: kept.** A 1.x world still opens straight in 3.0.
@@ -4472,9 +4476,75 @@ piece or a data format) without breaking anything. Until then 3.0 is only the cl
 - **Still open:** above about 1500 engine RPM the per-cycle net torque and fuel rate move with the step (the 2.0-era
   finding). Create's limit is far below it.
 
+### Two-strokes: the Ported Cylinder (author, 2026-12-25; planned)
+
+**The Declined entry is reopened by name.** One barrel with two lives, the author's choice over a small petrol engine alone or a
+blown diesel alone. It answers the old objection (an early engine that four-strokes overtake at once) with the second life. It
+goes into 3.0 beside the benchtop designer, which is the headline. Everything is additive: a new block, no existing number moves,
+`compat/behaviour.txt` and `compat/trajectories.txt` stay untouched, `compat/manifest.txt` only gains lines.
+
+**The part.** A **Ported Cylinder** goes where a Cylinder goes: same crank throw, same Cylinder Head on top, same pipes, injector,
+spark plug and oil line. Its ports are cut in the barrel, so it needs **no camshaft**. It fires **every turn**, where a
+four-stroke fires every other one. A crank line may mix it with other cylinders, as it may mix rotors and pistons.
+
+| | With a spark plug, no blower | With injectors and a Supercharger |
+| --- | --- | --- |
+| For | Early game: cheap, few parts, light, starts cold | Late game: far more torque from the same length of engine |
+| Breathes by | Its own crankcase push, weak | The blower |
+| Costs | Loses part of each shot out of the exhaust (soot, pollution); burns oil, blue smoke | The blower's stress; more heat and wear |
+| Weak at | Fuel economy, high load | Needs the blower, the pipes and a fuel that lights by compression |
+
+**Rules.**
+
+- **Crankcase push** is always there (the addon example uses 1.3 atmospheres), so a blown diesel can crank and start before the
+  blower makes anything. A blower takes over when it pushes harder; the two do not add.
+- **Oil burns only when the crankcase does the breathing** (the author's choice: from the ordinary oil line, no premix and no new
+  fluid). Fed by a blower it keeps its oil as a four-stroke does.
+- **The lost share** applies to a mixed charge (spark plug fitted). An injected diesel goes in after the ports close and loses
+  nothing. It is an explicit figure: the gas model does not carry unburnt fuel out of the exhaust by itself.
+- **It runs either way round**, since the ports are symmetrical about bottom dead centre.
+
+**Targets to measure against, not promises** (the author settles the numbers from the Dynamometer table of stage 1): spark fired,
+about 1.3 times a crude four-stroke cylinder's peak power on 1.5 times the fuel per unit of work, and weaker than it at low
+speed; blown diesel, about 1.6 times the torque of the same diesel four-stroke under the same boost.
+
+**How it is built.** `CylinderModel.step` already takes the piston's angle and the cam's angle separately, so a new `CycleDrive`
+runs the valve events twice as fast as a camshaft would, with a fixed port profile, and every system that works on a cylinder
+(fuels, metering and MAF, boost, nitrous, wear, knock, cold starts, coils and injector assist) keeps working. What assumes a
+four-stroke and has to change:
+
+1. **Lighting.** `ported()` now means both "no camshaft" and "spark only" (the Wankel). Split them, so a ported diesel can light
+   by compression and rotors stay as they are.
+2. **The end of a cycle** must fall at bottom dead centre, where the ports are open, never in the middle of a burn.
+3. **Timing.** `FiringPlanner` and `FiringScore` space firings over 720 degrees and choose which revolution a lobe fires on; a
+   two-stroke has no lobe and fires once in 360 (an inline four is even at 90 degrees). Goggle firing intervals and the Bank
+   Builder follow.
+4. **Sound.** The exhaust note's cycle is 720 degrees: a two-stroke puts two firings in it, with its own voice (a ringing
+   crackle for the petrol engine, a howl over the blower for the diesel).
+5. **Brakes.** There is no exhaust valve for a compression brake to open. The Exhaust Brake stays, and is measured, because
+   back-pressure stops a two-stroke's scavenging.
+
+The addon route and `examples/opposed-piston-addon` stay as they are; [ADDONS.md](ADDONS.md) stops saying the mod has no
+two-stroke of its own when the block ships. No API change is needed.
+
+**Stages**, each finished, tested and committed on its own:
+
+1. **Simulation.** The drive, the lighting split, crankcase push, lost share, oil burn. Unit tests (fires each turn, will not
+   sweep without push, a diesel lights, rotors and four-strokes unchanged), the Dynamometer table against the Cylinder, then
+   `pitest`. **The author signs off the numbers here.**
+2. **The block.** Model and hitbox (`PartBoxes`, `HitboxFitTest`), recipe, loot and tags, the scanner, goggle lines and faults
+   (no camshaft wanted), ratings, packing by the benchtop designer. GameTests, including the Forge 1.20.1 build.
+3. **Timing and readouts.** Timing Tool, firing intervals, Bank Builder, the brakes.
+4. **Sound and look.** The two voices, blue smoke, the drawn ports. Heard and seen by the author.
+5. **The page.** Ponder, advancements (for running each life, not for crafting), a trailer pad, shot and caption, a
+   `trailer-parts.txt` line, changelog, README, a [DESIGN.md](DESIGN.md) row and the translation harness.
+
+**Open:** the recipe and its place in the ladder (below the Cylinder's cost is the guess); whether the precision pistons and rings
+fit it; whether an unblown diesel should run at all, once stage 1 shows how well it does.
+
 ## Not on this roadmap
 
-The Declined list in [ROADMAP.md](ROADMAP.md) stands. Nothing new is added to it. Two things to *not* assume from this draft:
+The Declined list in [ROADMAP.md](ROADMAP.md) stands, less two-strokes (reopened 2026-12-25). Nothing new is added to it. Two things to *not* assume from this draft:
 
 - **The dual-mass flywheel is not a clutch.** A part that disengages the crank from the network is a different feature with its own
   consequence (a stalling or slipping drivetrain) and would need the author's say against rule 3. It is offered here only as a
