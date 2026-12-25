@@ -121,17 +121,21 @@ final class VisualSmokeTestDesigner {
 			com.createengines.registry.CELang.translate("designer.not_empty")
 				.component(), true))));
 		STEPS.add(new Step(start + 346, () -> shot("designer_faults")));
+		// Their outlines from underneath, where the sheet lies over the build
+		drag(start + 347, 0, 0, -60);
+		STEPS.add(new Step(start + 352, () -> shot("designer_faults_below")));
+		drag(start + 353, 0, 0, 60);
 
 		// The sizes a player's window gives: the smallest scaled screen there is, and a full high definition one
-		STEPS.add(new Step(start + 350, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 356, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(1280, 720)));
-		STEPS.add(new Step(start + 370, () -> shot("designer_1280")));
-		STEPS.add(new Step(start + 372, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 376, () -> shot("designer_1280")));
+		STEPS.add(new Step(start + 378, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(640, 480)));
-		STEPS.add(new Step(start + 390, () -> shot("designer_640")));
-		STEPS.add(new Step(start + 400, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 396, () -> shot("designer_640")));
+		STEPS.add(new Step(start + 406, () -> Minecraft.getInstance()
 			.stop()));
 	}
 
