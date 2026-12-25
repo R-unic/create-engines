@@ -8,9 +8,11 @@ import java.util.Set;
 import com.createengines.advancement.AdvancementSting;
 import com.createengines.config.WearModeSync;
 import com.createengines.content.blueprint.BlueprintImport;
+import com.createengines.content.pack.designer.DesignerAction;
 import com.createengines.forge.shim.CustomPacketPayload;
 import com.createengines.forge.shim.PayloadRegistrar;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
@@ -38,6 +40,8 @@ public class PacketRoundTripGameTests {
 		out.add(new Sample(new BlueprintImport.Payload(""), true));
 		out.add(new Sample(new BlueprintImport.Payload("{\"parts\":[]} é中"), true));
 		out.add(new Sample(new BlueprintImport.Payload("x".repeat(BlueprintImport.MAX_TEXT)), true));
+		out.add(new Sample(DesignerAction.button(3, DesignerAction.SIZE, 2), true));
+		out.add(new Sample(new DesignerAction(1, DesignerAction.PRINT, 0, new BlockPos(15, 9, -3), 5, 0.25f, 1, 0.5f, -179.5f, 90), true));
 		return out;
 	}
 

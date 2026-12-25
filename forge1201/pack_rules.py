@@ -33,7 +33,9 @@ FILE_RULES = [
     (BASE + 'gametest/PackedBlockGameTests.java', r'placed\.applyComponentsFromItemStack\(drops\.get\(0\)\);',
      'placed.applyImplicitComponents(new ' + SHIM + 'CarriedData(drops.get(0)));'),
     (PACK + 'BenchtopDesignerBlock.java', r'player\.openMenu\(menu, buffer -> buffer\.writeBlockPos\(pos\)\);',
-     'net.minecraftforge.network.NetworkHooks.openScreen((net.minecraft.server.level.ServerPlayer) player, menu, pos);'),
+     # A GameTest's mock player is no ServerPlayer, and has no screen to open
+     'if (player instanceof net.minecraft.server.level.ServerPlayer serving) '
+     'net.minecraftforge.network.NetworkHooks.openScreen(serving, menu, pos);'),
     (BASE + 'registry/CEMenus.java', r'common\.extensions\.IMenuTypeExtension',
      'common.extensions.IForgeMenuType'),
     (BASE + 'registry/CEMenus.java', r'IMenuTypeExtension\.create\(', 'IForgeMenuType.create('),

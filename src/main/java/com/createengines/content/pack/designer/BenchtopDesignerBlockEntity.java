@@ -16,6 +16,7 @@ import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.sim.PlateFigures;
+import com.createengines.engine.topology.EngineLayout;
 import com.mojang.logging.LogUtils;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
@@ -140,12 +141,23 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		int cylinders = verdict.layout() == null ? 0 : verdict.layout()
 			.cylinders()
 			.size();
+		int faults = 0;
+		List<BlockPos> faulty = new ArrayList<>();
+		if (verdict.layout() != null)
+			for (EngineLayout.Cylinder cylinder : verdict.layout()
+				.cylinders())
+				if (cylinder.faults() != 0) {
+					faults |= cylinder.faults();
+					if (faulty.size() < DesignerReport.MAX_OFFENDERS)
+						faulty.add(DesignerGrid.cellOf(cylinder.pos()));
+				}
 		int cells = 0;
 		if (verdict.accepted()) {
 			PackCasing casing = casingOf(standing, blocks);
 			cells = casing == null || casing.volume() > PackSize.MAX_CELLS ? -1 : (int) casing.volume();
 		}
-		report = new DesignerReport(false, verdict.reason(), offenders, cylinders, cells, fuelled(standing, blocks), false, null);
+		report = new DesignerReport(false, verdict.reason(), offenders, cylinders, faults, faulty, cells, fuelled(standing, blocks), false,
+			null);
 	}
 
 	/** The casing the build would pack into, or null when it is more than a design may be. */
@@ -218,7 +230,9 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			return;
 		}
 		tag.put("Report", report().save());
-		tag.put("Seen", build().seen());
+		// The build is laid out in a level of its own, which needs the world's: none before the block is in one
+		if (level != null)
+			tag.put("Seen", build().seen());
 	}
 
 	@Override

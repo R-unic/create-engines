@@ -283,13 +283,18 @@ public class PackCompatGameTests {
 			refused(helper, "create_connected.pack-refused", CONNECTED + ":crank_wheel", CONNECTED + ":large_crank_wheel");
 	}
 
-	/** The designer refuses the test engine with any of {@code ids} against it. */
+	/**
+	 * The designer refuses the test engine with any of {@code ids} against it. The first must be there; an older build of a mod
+	 * may lack the others (Bits 'n' Bobs has no chain carriage on 1.20.1).
+	 */
 	private static void refused(GameTestHelper helper, String check, String... ids) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
 		BlockPos beside = new BlockPos(6, 2, 2);
 		String wrong = null;
 		for (String id : ids) {
+			if (!id.equals(ids[0]) && !BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(id)))
+				continue;
 			BlockState state = block(helper, id).defaultBlockState();
 			// Without neighbour updates, so that nothing that wants a support falls off
 			helper.getLevel()
