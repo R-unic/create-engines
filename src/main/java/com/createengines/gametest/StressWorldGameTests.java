@@ -416,8 +416,11 @@ public class StressWorldGameTests {
 	// Environment
 	// ---------------------------------------------------------------------------------------------------------------
 
-	/** Rain, thunder and the dead of night make no difference to an engine in the open. */
-	@GameTest(template = LARGE, timeoutTicks = 1000)
+	/**
+	 * Rain, thunder and the dead of night make no difference to an engine in the open. A batch of its own: the storm is over
+	 * every test running, and rain puts fires out.
+	 */
+	@GameTest(template = LARGE, batch = "weather", timeoutTicks = 1000)
 	public static void weatherAndNightDoNotStopAnEngine(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
 		BlockPos origin = helper.absolutePos(new BlockPos(20, 10, 20));
