@@ -38,13 +38,24 @@ public final class BenchRun {
 	private void measure() {
 		if (fullLoad > 0 || !measured.advance())
 			return;
-		double[] curve = measured.curve();
-		double most = 0;
-		for (int i = 0; i < curve.length && i < Dynamometer.SPEEDS.length; i++)
-			if (curve[i] * Dynamometer.speed(i) > most) {
-				most = curve[i] * Dynamometer.speed(i);
-				fullLoad = curve[i];
-			}
+		fullLoad = torqueAtMostPower(measured.curve());
+	}
+
+	/** The torque of a curve at the speed it makes its most power, however fast that is. */
+	static double torqueAtMostPower(double[] curve) {
+		double most = 0, torque = 0;
+		for (int i = 0; i < curve.length; i++) {
+			double power = curve[i] * Dynamometer.speed(i);
+			most = Math.max(most, power);
+			if (power == most)
+				torque = curve[i];
+		}
+		return torque;
+	}
+
+	/** The torque the brake holds fully on; 0 until the curve is whole. */
+	double fullLoad() {
+		return fullLoad;
 	}
 
 	private void start(int direction) {
@@ -63,14 +74,13 @@ public final class BenchRun {
 		for (CylinderModel cylinder : engine.cylinders())
 			cylinder.rack = share(throttle);
 		engine.tickFree(share(load) * fullLoad, maxOmega);
-		if (engine.rpm() >= STALLED_RPM)
-			stalled = 0;
-		else if (++stalled >= RESTART_AFTER && throttle > 0)
+		stalled = engine.rpm() < STALLED_RPM ? stalled + 1 : 0;
+		if (stalled >= RESTART_AFTER && throttle > 0)
 			start(engine.direction());
 	}
 
 	private static double share(double of) {
-		return of > 0 ? Math.min(1, of) : 0;
+		return Double.isNaN(of) ? 0 : SimMath.clamp(of, 0, 1);
 	}
 
 	public double rpm() {
@@ -78,7 +88,7 @@ public final class BenchRun {
 	}
 
 	public boolean stalled() {
-		return engine.rpm() < STALLED_RPM;
+		return stalled > 0;
 	}
 
 	/** The temperature of its block, in the simulation's own units ({@link Thermal}). */

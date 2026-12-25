@@ -27,7 +27,7 @@ final class DesignerRunControls {
 
 	/** Ticks between asks while nothing is touched, well within the server's patience. */
 	private static final int ASK_EVERY = 10;
-	private static final int PAD = 3, ROW = 11, NAME = 46, VALUE = 28;
+	private static final int PAD = 3, ROW = 11, NAME = 50, VALUE = 28;
 	private static final int HEIGHT = 3 * ROW + PAD;
 
 	private final int container;
