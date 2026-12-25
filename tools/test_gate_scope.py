@@ -52,6 +52,12 @@ class Releases(unittest.TestCase):
         self.assertIn('Pollution', running(result))
         self.assertNotIn('Sable', running(result))
 
+    def test_chains_packs_and_the_designer_run_the_bits_n_bobs_row(self):
+        for path in ['compat/bits/BitsChains.java', 'content/pack/designer/DesignerEditor.java',
+                     'client/designer/DesignerFloor.java']:
+            self.assertIn('BitsNBobs', running(g.plan(diff({g.JAVA + path: ['+int x;']}), 'patch')), path)
+        self.assertEqual('runGameTestServerBitsNBobs', g.row_task('BitsNBobs'))
+
     def test_rendering_runs_the_rendering_rows(self):
         result = running(g.plan(diff({CONTENT + 'crankshaft/CrankshaftVisual.java': ['+int x;']}), 'patch'))
         self.assertTrue({'FlywheelOff', 'Sodium', 'Iris'} <= result)
