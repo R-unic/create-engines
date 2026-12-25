@@ -197,7 +197,9 @@ public final class PackedDesign {
 		for (Entry entry : entries) {
 			BlockEntity target = design.getBlockEntity(corner.offset(entry.offset()));
 			if (target != null && entry.data() != null)
-				target.loadWithComponents(PackedPositions.absolute(entry.data(), corner, size), template.registryAccess());
+				// Not how it turned when it was recorded: a crank that remembers another level's network joins none here
+				target.loadWithComponents(PackUnpacker.scrubbed(PackedPositions.absolute(entry.data(), corner, size)),
+					template.registryAccess());
 		}
 	}
 

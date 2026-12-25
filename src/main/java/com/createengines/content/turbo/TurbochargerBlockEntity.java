@@ -6,13 +6,14 @@ import java.util.Locale;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEClientConfig;
+import com.createengines.content.BoostSounds;
 import com.createengines.content.EffectRate;
 import com.createengines.content.EngineNoteSound;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.LoopSource;
 import com.createengines.content.MachineLoopSound;
 import com.createengines.content.WearReadout;
-import com.createengines.content.effects.BlowOffCrowd;
+import com.createengines.content.effects.BlowOffValve;
 import com.createengines.content.effects.EngineEffects;
 import com.createengines.content.effects.ExhaustFire;
 import com.createengines.content.effects.ExhaustLook;
@@ -45,7 +46,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -70,9 +70,8 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	/** Wheel degrees turned per tick at design speed. */
 	private static final float WHEEL_DEGREES_PER_TICK = 60;
 
-	/** Client only: the blow-offs and the wastegate chuffs heard lately, so many turbos together do not add up. */
-	private static final BlowOffCrowd BLOW_OFFS = new BlowOffCrowd();
-	private static final BlowOffCrowd CHUFFS = new BlowOffCrowd();
+	/** The whistle's volume at its loudest. */
+	public static final float LOUDEST_WHISTLE = 0.09f;
 
 	public ScrollValueBehaviour limit;
 	/** Anti-lag, 0 (off) to {@link Turbocharger#MAX_ANTI_LAG}. */
@@ -83,20 +82,13 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	private @Nullable BlockPos engine;
 	private float wheelAngle;
 	private float wheelSpeed;
-	/** Client only: whether the wastegate was being held open by redstone at the last tick, and the best boost lately. */
-	private boolean wasVenting;
-	private boolean wasRegulating;
-	private final EffectRate chuffRate = new EffectRate(40);
-	/** Client only: whether the engine was off the throttle at the last tick; true while there is no status to go on. */
-	private boolean wasLifted = true;
-	private float heldBoost;
+	/** Client only: when its valves are heard to open. */
+	private final BlowOffValve valve = new BlowOffValve();
 	/** Client only: the blow-off jet still to be thrown, in ticks, out of how many it started with, and the boost it carries. */
 	private int ventLeft;
 	private int ventTotal;
 	private float ventBoost;
 	private final EffectRate popRate = new EffectRate(EffectRate.BANG_INTERVAL * 2);
-	/** The valve opens at most about once a second on a throttle lift, however the driver blips it. */
-	private final EffectRate liftRate = new EffectRate(20);
 
 	public TurbochargerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -208,8 +200,8 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 				antiLagPop();
 			if (showsSealLeak() && status != null && status.spool() > 0.02f)
 				SealLeakEffects.smoke(level, worldPosition, status.outlets());
-			if (loopLevel() > 0.02f && !EngineNoteSound.carryTurbo(engine, this, worldPosition, 0.09f))
-				MachineLoopSound.ensurePlaying(this, worldPosition, CESounds.TURBO_WHISTLE.get(), 0.09f, this);
+			if (loopLevel() > 0.02f && !EngineNoteSound.carryTurbo(engine, this, worldPosition, LOUDEST_WHISTLE))
+				MachineLoopSound.ensurePlaying(this, worldPosition, CESounds.TURBO_WHISTLE.get(), LOUDEST_WHISTLE, this);
 			blowOff();
 			ventJet();
 		}
@@ -218,18 +210,25 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	/** The whistle is as loud as the wheel is fast, and silent while it is barely turning; it eases in rather than ramping. */
 	@Override
 	public float loopLevel() {
-		if (status == null)
-			return 0;
-		float x = Math.clamp((status.spool() - 0.06f) * 1.2f, 0, 1);
+		return status == null ? 0 : whistleLevel(status.spool());
+	}
+
+	/** How loud a wheel at {@code spool} whistles, 0 to 1. */
+	public static float whistleLevel(float spool) {
+		float x = Math.max(0, Math.min(1, (spool - 0.06f) * 1.2f));
 		return x * x * (3 - 2 * x);
 	}
 
 	/** From a low breath at a slow wheel to a whistle at design speed, climbing well over an octave on the way. */
 	@Override
 	public float loopPitch() {
-		float pitch = Pitches.turboWhistle(status == null ? 0 : status.spool());
-		// A leaking seal whines above its wheel's own note
-		return showsSealLeak() ? Math.min(2, pitch * 1.25f) : pitch;
+		return whistlePitch(status == null ? 0 : status.spool(), showsSealLeak());
+	}
+
+	/** The pitch a wheel at {@code spool} whistles at; a leaking seal whines above its wheel's own note. */
+	public static float whistlePitch(float spool, boolean leaking) {
+		float pitch = Pitches.turboWhistle(spool);
+		return leaking ? Math.min(2, pitch * 1.25f) : pitch;
 	}
 
 	/** The wheel is slower to come up to its whistle than the gauge is to say so, and it coasts on after the exhaust lets go. */
@@ -251,38 +250,21 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	 */
 	private void blowOff() {
 		float boost = status == null ? 0 : status.boost();
-		heldBoost = Math.max(boost, heldBoost - 0.01f);
-		boolean venting = status != null && status.wastegate() > 0.5f && dumping();
-		boolean lifted = status == null || status.offThrottle();
-		boolean opens = venting && !wasVenting;
-		if (!opens && lifted && !wasLifted && heldBoost >= 0.25f && liftRate.allow(level))
-			opens = true;
-		wasLifted = lifted;
-		// The wastegate swinging open to hold the limit chuffs too: a softer, higher flutter, at most every couple of seconds.
-		boolean regulating = status != null && status.wastegate() > 0.5f && !dumping();
-		boolean chuffs = !opens && regulating && !wasRegulating && boost >= 0.25f && chuffRate.allow(level);
-		wasRegulating = regulating;
-		if (chuffs && CEClientConfig.particles())
-			wastegateChuff(boost);
-		if (chuffs && CEClientConfig.boostVolume() > 0)
-			valveSound(CHUFFS, Math.min(0.9f, 0.3f + boost * 0.5f), 1.2f);
-		if (opens && heldBoost >= 0.25f) {
-			if (CEClientConfig.boostVolume() > 0)
-				valveSound(BLOW_OFFS, Math.min(1.2f, 0.4f + heldBoost), 1);
-			if (CEClientConfig.particles())
-				ventCharge(heldBoost);
+		BlowOffValve.Act act = valve.step(level.getGameTime(), CEClientConfig.effectDensity(), boost,
+			status != null && status.wastegate() > OPEN_WASTEGATE, dumping(), status == null || status.offThrottle());
+		if (act == BlowOffValve.Act.NOTHING)
+			return;
+		if (CEClientConfig.particles()) {
+			if (act == BlowOffValve.Act.OPENS)
+				ventCharge(valve.held());
+			else
+				wastegateChuff(boost);
 		}
-		wasVenting = venting;
+		BoostSounds.valve(level, worldPosition, act, valve, boost, 1, 1);
 	}
 
-	/** The blow-off recording at about {@code pitch}, softer or not at all when others by it have only just played. */
-	private void valveSound(BlowOffCrowd crowd, float volume, float pitch) {
-		float share = crowd.share(level.getGameTime(), worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
-		if (share > 0)
-			level.playLocalSound(worldPosition, CESounds.TURBO_BLOWOFF.get(), SoundSource.BLOCKS,
-				volume * share * CEClientConfig.boostVolume(),
-				Pitches.near(pitch, level.random.nextFloat()), false);
-	}
+	/** The share of the exhaust let past the turbine from which the wastegate counts as standing open. */
+	public static final float OPEN_WASTEGATE = 0.5f;
 
 	/**
 	 * The dumped charge, seen: a burst of cold white air off the compressor end, bigger for more boost, which then goes on

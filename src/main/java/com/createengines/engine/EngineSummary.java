@@ -102,6 +102,13 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			intakeDirt, intakeCelsius);
 	}
 
+	/** The same engine brought to a stop by {@code why}: what a client is told of an engine that is held still from outside. */
+	public EngineSummary heldBy(Diagnosis.Cause why) {
+		return new EngineSummary(EngineState.STALLED, 0, 0, 0, 0, 0, 0, cylinders, inertia, lubrication, false, firingAngles, lines,
+			thinning, roughness, condition, temperature, 0, false, filtered, flex, longestLine, Diagnosis.Health.FAILING, why, muffling,
+			0, sourceLines, 0, wear, failures, sound, intakeDirt, intakeCelsius);
+	}
+
 	/** Whether the block is still giving up its heat with the crank stopped. */
 	public boolean cooling() {
 		return com.createengines.engine.sim.Thermal.isCooling(temperature, state.turning());

@@ -5,6 +5,8 @@
 // Every run is told where the list of checks is
 neoForge.runs.configureEach {
     systemProperty 'create_engines.compatChecks', file('src/smoke/compat-checks.txt').absolutePath
+    // A few GameTests alone, while working on them (tools/ce_run.py gametest --tests REGEX)
+    systemProperty 'create_engines.onlyGameTests', project.findProperty('onlyGameTests') ?: ''
 }
 
 // No GameTest server watches its config files. NeoForge reads a saved file back about half a second later, inside whichever
@@ -122,5 +124,26 @@ def kubeScriptsDir = file('src/smoke/kubejs')
                 }
             }
         }
+    }
+}
+
+// Packed engines with other mods' blocks in them, looked at and listened to in a client (VisualSmokeTestPacks, docs/SMOKE.md):
+// Create: Bits 'n' Bobs and Create: Connected loaded together
+def packPhotoDir = file('run/pack-photos')
+def packPhotoMods = [configurations.bitsNBobsRuntime.incoming.files, configurations.connectedRuntime.incoming.files]
+neoForge.runs.create('visualSmokeTestPacks') {
+    client()
+    gameDirectory = packPhotoDir
+    systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+    systemProperty 'create_engines.visualSmokeTest', 'true'
+    systemProperty 'create_engines.visualSmokeTest.packs', 'true'
+}
+tasks.matching { it.name == 'runVisualSmokeTestPacks' }.configureEach {
+    timeout = java.time.Duration.ofMinutes(10)
+    doFirst {
+        def modsDir = new File(packPhotoDir, 'mods')
+        modsDir.deleteDir()
+        modsDir.mkdirs()
+        packPhotoMods.each { jars -> jars.files.each { jar -> new File(modsDir, jar.name).bytes = jar.bytes } }
     }
 }

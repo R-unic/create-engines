@@ -4024,6 +4024,18 @@ Stages (each one ships and commits alone):
    - Tests: `DesignerToolsGameTests`, `PackTurboGameTests`, `DesignerCameraTest`, `DynamometerExactTest`, and
      `aSentDataMapSaysTheSame` on the port. Not done: the miniature with Bits 'n' Bobs or Create: Connected blocks in it has still
      not been looked at, nothing was listened to, and no client joined a dedicated 1.20.1 server.
+   **Tested with other mods, and the packs put right (author, 2026-12-25: "continue the benchtop designer and test it with bits n
+   bobs and other mods, and make sure sounds and packed engines work properly too").** `runVisualSmokeTestPacks` photographs and
+   logs packs with Create: Bits 'n' Bobs and Create: Connected blocks in them; the results are in [COMPAT.md](COMPAT.md).
+   - Designer: belts and Bits 'n' Bobs chains by clicks (`DesignerLinks`, `BitsChains`), its sounds (`DesignOutlet`).
+   - Faults found in packs and fixed: one recorded from an engine at work stood still for part of every two seconds, its
+     crank remembering the old world's network, so that `GhostRotation` took it for a shaft nothing drives (`PackedDesign.fill`
+     drops what was saved of the rotation); a drowned pack went on showing and sounding as if it ran; one that had run dry never
+     started again (`PackStarter`); a thrown rod went on firing and was neither heard nor seen (`PackedEngine.rebuild`);
+     turbos, superchargers and nitrous were silent (`PackBlowers`); the level of every pack and measuring stayed in memory for
+     the session, in Create's table of networks (`DesignLevel.forget`); small packs smoked as far as large engines.
+   - Not done: what a pack sounds like was checked by which sounds start, how long they last and their levels in the code, not
+     by ear, and no client joined a dedicated 1.20.1 server.
 
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.

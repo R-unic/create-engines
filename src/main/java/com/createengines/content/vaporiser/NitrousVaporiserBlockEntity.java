@@ -5,12 +5,11 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEClientConfig;
+import com.createengines.content.BoostSounds;
 import com.createengines.content.LoopSource;
 import com.createengines.content.MachineLoopSound;
 import com.createengines.content.GoggleLines;
-import com.createengines.content.effects.BlowOffCrowd;
 import com.createengines.content.effects.GlowParticleOptions;
-import com.createengines.content.effects.Pitches;
 import com.createengines.content.airflow.IntakeCoreBlock;
 import com.createengines.engine.sim.Nitrous;
 import com.createengines.engine.sim.TankSignal;
@@ -29,7 +28,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -43,16 +41,13 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 
 	public static final int CAPACITY = 1000;
 
-	/** Client only: the sprays heard lately, so a bank of vaporisers switched together does not add up to a roar. */
-	private static final BlowOffCrowd SPRAYS = new BlowOffCrowd();
-
 	protected SmartFluidTankBehaviour liquid;
 	/** Client only: whether it was spraying when last looked at; {@code null} until the first look, which makes no sound. */
 	private @Nullable Boolean spraying;
 	/** How long after an engine last drew liquid it still counts as feeding, ticks: firings at a slow idle are this far apart. */
 	private static final int FEEDING_TICKS = 14;
 	/** The loop's volume at its loudest. */
-	private static final float LOUDEST_FLOW = 0.3f;
+	public static final float LOUDEST_FLOW = 0.3f;
 	/** Server: the tick an engine last drew liquid. */
 	private long lastDraw = Long.MIN_VALUE / 2;
 	/** Whether an engine is drawing liquid now: kept on the server and sent to the client when it changes. */
@@ -82,11 +77,16 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 				MachineLoopSound.ensurePlaying(this, worldPosition, CESounds.NITROUS_FLOW.get(), LOUDEST_FLOW, this);
 			return;
 		}
-		boolean now = level.getGameTime() - lastDraw <= FEEDING_TICKS;
+		boolean now = drawnOn();
 		if (now != feeding) {
 			feeding = now;
 			sendData();
 		}
+	}
+
+	/** On the server: whether an engine is drawing liquid now. */
+	public boolean drawnOn() {
+		return level != null && level.getGameTime() - lastDraw <= FEEDING_TICKS;
 	}
 
 	/** The gas runs for as long as an engine is taking it, not only at the moment of opening. */
@@ -152,12 +152,8 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 		boolean now = ready();
 		Boolean before = spraying;
 		spraying = now;
-		if (before == null || before == now || CEClientConfig.boostVolume() <= 0)
-			return;
-		float share = SPRAYS.share(level.getGameTime(), worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
-		if (share > 0)
-			level.playLocalSound(worldPosition, (now ? CESounds.NITROUS_SPRAY : CESounds.NITROUS_CUTOFF).get(), SoundSource.BLOCKS,
-				share * CEClientConfig.boostVolume(), Pitches.near(1, level.random.nextFloat()), false);
+		if (before != null && before != now)
+			BoostSounds.spray(level, worldPosition, now, 1, 1);
 	}
 
 	public SmartFluidTank tank() {

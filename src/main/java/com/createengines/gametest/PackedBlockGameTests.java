@@ -25,6 +25,8 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -135,6 +137,36 @@ public class PackedBlockGameTests {
 					.getFluidAmount() <= burnt, "It carries on from the fuel it had burnt down to, not a full tank");
 				helper.succeed();
 			});
+		});
+	}
+
+	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 3000)
+	public static void aPackThatRanDryStartsAgainOnceItHasFuel(GameTestHelper helper) {
+		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.HALF);
+		FluidStack[] fuel = new FluidStack[1];
+		helper.runAfterDelay(2, () -> {
+			var tank = headOf(pack.engine()).tank();
+			fuel[0] = tank.getFluid()
+				.copy();
+			fuel[0].setAmount(100);
+			tank.drain(tank.getFluidAmount(), IFluidHandler.FluidAction.EXECUTE);
+		});
+		// The flywheel keeps a dry engine turning for a good while
+		boolean[] refilled = new boolean[1];
+		EveryTick.run(helper, () -> {
+			if (refilled[0] || fuel[0] == null || pack.summary() == null || pack.summary()
+				.state() != EngineState.STALLED)
+				return;
+			refilled[0] = true;
+			helper.assertTrue(pack.getSpeed() == 0, "A dry pack stands still");
+			helper.assertTrue(pack.fluidCapability(null)
+				.fill(fuel[0], IFluidHandler.FluidAction.EXECUTE) == 100, "It takes fuel standing still");
+		});
+		helper.succeedWhen(() -> {
+			helper.assertTrue(refilled[0], "A dry pack stops: " + pack.summary());
+			helper.assertTrue(pack.summary()
+				.state() == EngineState.RUNNING && pack.getSpeed() != 0, "Fuelled again, it runs again: " + pack.summary()
+					.state());
 		});
 	}
 

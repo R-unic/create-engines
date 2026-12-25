@@ -11,6 +11,7 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineSummary;
+import com.createengines.engine.WearKeeper;
 import com.createengines.engine.sim.EngineSimulation;
 import com.createengines.engine.sim.Thermal;
 import com.createengines.engine.sim.Tuning;
@@ -24,6 +25,7 @@ import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
@@ -46,13 +48,13 @@ public final class PackedEngine {
 	/** Where the design level's cells are: far from every loaded chunk, so nothing in it is also in the world. */
 	public static final BlockPos CORNER = new BlockPos(1_000_000, 64, 1_000_000);
 
-	/** Revolutions a minute a pack's crank is turning at when it starts: what its own starter will do. */
+	/** Revolutions a minute a pack's crank is turning at when it starts, or is started again: what its own starter does. */
 	public static final double STARTING_RPM = 300;
 
 	/** Most kinetic blocks looked through for the drive line, as the designer's check does. */
 	private static final int DRIVE_LIMIT = PackRules.DRIVE_LIMIT;
 
-	private final SchematicLevel design;
+	private final DesignLevel design;
 	private final PackSize size;
 	private final CrankshaftBlockEntity crank;
 	private final Map<BlockPos, Float> ratios;
@@ -64,8 +66,15 @@ public final class PackedEngine {
 	private @Nullable IFluidHandler fluids;
 	/** The wear mode the engine was built under: its controller reads each part's faults once, when it is built. */
 	private final boolean builtWithWear = Tuning.wearMode;
+	private final PackStarter starter = new PackStarter();
+	/** What had failed in the engine when it was last built, and how often it has been built again since it started. */
+	private Map<BlockPos, Integer> failed = Map.of();
+	private int failedTurbos;
+	private int rebuilds;
+	private int ticks;
+	private boolean closed;
 
-	private PackedEngine(SchematicLevel design, List<BlockPos> blocks, PackSize size, CrankshaftBlockEntity crank,
+	private PackedEngine(DesignLevel design, List<BlockPos> blocks, PackSize size, CrankshaftBlockEntity crank,
 		Map<BlockPos, Float> ratios, PackPorts ports, PackStores stores) {
 		this.ports = ports;
 		this.stores = stores;
@@ -78,6 +87,8 @@ public final class PackedEngine {
 		for (BlockPos pos : ratios.keySet())
 			if (!pos.equals(crank.getBlockPos()) && design.getBlockEntity(pos) instanceof KineticBlockEntity be)
 				driven.add(be);
+		if (builtWithWear)
+			readFailures();
 	}
 
 	/**
@@ -86,11 +97,17 @@ public final class PackedEngine {
 	 * @return the running pack, or null if the design holds no working engine (the designer refuses those before it packs)
 	 */
 	public static @Nullable PackedEngine start(Level world, BlockPos anchor, PackedDesign design, PackSize size) {
-		SchematicLevel level = design.build(world, CORNER);
+		DesignLevel level = new DesignLevel(CORNER, world);
+		design.fill(level, CORNER, world);
 		List<BlockPos> blocks = new ArrayList<>(design.entries()
 			.size());
-		for (PackedDesign.Entry entry : design.entries())
-			blocks.add(CORNER.offset(entry.offset()));
+		for (PackedDesign.Entry entry : design.entries()) {
+			BlockPos at = CORNER.offset(entry.offset());
+			blocks.add(at);
+			// One recorded at work still says it drives the network, and would not say so again to the pack's own
+			if (level.getBlockEntity(at) instanceof CrankshaftBlockEntity crank)
+				crank.detachFromEngine();
+		}
 		PackRules.Result verdict = PackRules.check(level, blocks);
 		EngineLayout layout = verdict.layout();
 		if (!verdict.accepted() || layout == null
@@ -99,6 +116,7 @@ public final class PackedEngine {
 
 		crank.anchorTo(new EngineAnchor(world, anchor, CEDataMaps.packFigures(size)
 			.scale()));
+		// Its crank already turning, warmed through and oiled
 		EngineController.Motion spinning = new EngineController.Motion(0, EngineSimulation.rpmToOmega(STARTING_RPM), 1, 1, 0, 1,
 			Thermal.NORMAL, false, null);
 		crank.adoptLayout(layout, spinning);
@@ -161,15 +179,82 @@ public final class PackedEngine {
 			be.setSpeed(turning * ratios.get(be.getBlockPos()));
 		stores.tick();
 		crank.tick();
+		ticks++;
+		if (ticks % PackStarter.LOOK_EVERY == 0)
+			startAgain(turning != 0);
+		if (builtWithWear && ticks % WearKeeper.INTERVAL == 0 && readFailures())
+			rebuild();
+	}
+
+	/** Turns a stopped engine over when {@link PackStarter} says so: the same engine, as warm and as oily as it stands. */
+	private void startAgain(boolean turning) {
+		EngineSummary said = crank.summary();
+		EngineController engine = crank.controller();
+		if (said == null || engine == null || !starter.look(said.state(), said.cause(), turning, stores.fuel(), signals.given()))
+			return;
+		EngineController.Motion still = engine.motion();
+		if (still == null)
+			return;
+		EngineLayout layout = engine.layout();
+		crank.releaseEngine();
+		crank.adoptLayout(layout, new EngineController.Motion(still.angle(), EngineSimulation.rpmToOmega(STARTING_RPM), still.direction(),
+			still.film(), still.dilution(), still.condition(), still.temperature(), still.motored(), still.source()));
+	}
+
+	/** Looks at what has failed in the engine: true if that is not what it was built with. */
+	private boolean readFailures() {
+		EngineController engine = crank.controller();
+		if (engine == null)
+			return false;
+		Map<BlockPos, Integer> now = WearKeeper.wearFaults(design, engine.layout());
+		int turbos = WearKeeper.failedTurbos(design, engine.layout());
+		if (now.equals(failed) && turbos == failedTurbos)
+			return false;
+		failed = now;
+		failedTurbos = turbos;
+		return true;
 	}
 
 	/**
-	 * Whether the wear mode has been switched since this engine was built. An engine in the world is then rebuilt by the world's
+	 * Builds the engine again round a part that has failed, turning as it was. The world's topology index does it for an engine in
+	 * the world, and knows nothing of a design level: a thrown rod's cylinder would go on firing.
+	 */
+	private void rebuild() {
+		rebuilds++;
+		EngineLayout now = PackRules.check(design, blocks)
+			.layout();
+		EngineLayout was = crank.controller()
+			.layout();
+		if (now == null || now.equals(was) || !now.primary()
+			.equals(was.primary()))
+			crank.rebuildEngine();
+		else
+			crank.adoptLayout(now, null);
+	}
+
+	/** How often a failed part has had the engine built again: the design no longer looks as it did when this grows. */
+	public int rebuilds() {
+		return rebuilds;
+	}
+
+	/** What is heard and seen in the design comes out in the world from here on, at the pack's size; until then nobody notices it. */
+	public void open(Level world, BlockPos corner) {
+		design.open(new DesignOutlet(world, CORNER, Vec3.atLowerCornerOf(corner), 1.0 / size.divisor(), size.loudness(), size.pitch()));
+	}
+
+	/** The pack is gone from the world, or measured: lets go of what the game keeps of its level. It does nothing from then on. */
+	public void close() {
+		closed = true;
+		design.forget();
+	}
+
+	/**
+	 * Whether this engine is done with, closed or because the wear mode has been switched since it was built. An engine in the world is then rebuilt by the world's
 	 * topology index; a design level is in none, so the packed block starts the pack again from {@link #snapshot} instead, and until
 	 * it does the engine does nothing.
 	 */
 	public boolean stale() {
-		return builtWithWear != Tuning.wearMode;
+		return closed || builtWithWear != Tuning.wearMode;
 	}
 
 	public PackSize size() {

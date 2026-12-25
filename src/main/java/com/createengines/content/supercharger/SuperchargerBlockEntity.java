@@ -98,7 +98,7 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 	}
 
 	/** The whine's volume at its loudest: low, for a tone that is heard as long as the shaft turns. */
-	private static final float LOUDEST_WHINE = 0.14f;
+	public static final float LOUDEST_WHINE = 0.14f;
 
 	@Override
 	public void tick() {
@@ -111,10 +111,12 @@ public class SuperchargerBlockEntity extends KineticBlockEntity implements Engin
 	/** The whine rises with the shaft, and is much quieter while the blower is turning but not pushing any engine's air. */
 	@Override
 	public float loopLevel() {
-		double rpm = shaftRpm();
-		if (rpm < 6)
-			return 0;
-		return (float) Math.min(1, rpm / 96) * (onEngine() ? 1 : 0.35f);
+		return whineLevel(shaftRpm()) * (onEngine() ? 1 : 0.35f);
+	}
+
+	/** How loud a blower pushing an engine's air whines with its shaft at {@code rpm}, 0 to 1. */
+	public static float whineLevel(double rpm) {
+		return rpm < 6 ? 0 : (float) Math.min(1, rpm / 96);
 	}
 
 	@Override

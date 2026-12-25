@@ -7,7 +7,9 @@ import com.createengines.CreateEngines;
 import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackRules.Role;
+import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedEngine;
+import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
@@ -85,5 +87,30 @@ public class PackDesignLevelGameTests {
 		helper.assertTrue(result.roles()
 			.get(at(tank.east())) == Role.FLUID, "The far end of the tank is on the fluid line");
 		helper.succeed();
+	}
+
+	/** A pack that is broken leaves nothing of its level in Create's table of rotation networks, which is kept for the whole session. */
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void aPackThatIsGoneIsForgottenByCreate(GameTestHelper helper) {
+		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		helper.runAtTickTime(60, () -> {
+			var level = pack.engine()
+				.level();
+			helper.assertTrue(networks().containsKey(level), "A pack at work has a network of its own");
+			helper.getLevel()
+				.removeBlock(pack.getBlockPos(), false);
+			helper.assertTrue(!networks().containsKey(level), "and takes it along when it goes");
+			helper.succeed();
+		});
+	}
+
+	private static java.util.Map<?, ?> networks() {
+		try {
+			var table = com.simibubi.create.content.kinetics.TorquePropagator.class.getDeclaredField("networks");
+			table.setAccessible(true);
+			return (java.util.Map<?, ?>) table.get(null);
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException(e);
+		}
 	}
 }

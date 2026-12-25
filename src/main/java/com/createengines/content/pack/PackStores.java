@@ -143,6 +143,21 @@ final class PackStores {
 		return new CombinedTankWrapper(all.toArray(IFluidHandler[]::new));
 	}
 
+	/** The fuel in the engine and its stores, mB. */
+	int fuel() {
+		return fuel(holders) + fuel(stores);
+	}
+
+	private static int fuel(List<IFluidHandler> tanks) {
+		int held = 0;
+		for (IFluidHandler tank : tanks)
+			for (int i = 0; i < tank.getTanks(); i++)
+				if (CEDataMaps.isFuel(tank.getFluidInTank(i)))
+					held += tank.getFluidInTank(i)
+						.getAmount();
+		return held;
+	}
+
 	/** One tick: now and then the holders are topped up from the stores. */
 	void tick() {
 		if (--wait > 0)

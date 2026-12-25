@@ -13,6 +13,7 @@ and failures. Do not run `gradlew` by hand and then grep the log.
 | One unit test class while iterating | `python tools/ce_run.py unit --tests "*WearTest"` |
 | Does it compile | `python tools/ce_run.py compile` |
 | All unit tests | `python tools/ce_run.py unit` |
+| A few GameTests while iterating (`,` for or; part of the name, any case; about 40 s) | `python tools/ce_run.py gametest --tests "pack,designer" --copy NAME`, also with a mod's row (`runGameTestServerBitsNBobs`). It says it was not the whole suite |
 | GameTests (shipped config, clean world) | `python tools/ce_run.py gametest --copy NAME` |
 | Generated files | `python tools/ce_run.py data` |
 | Mutation gate, after changing `engine/sim` | `python tools/ce_run.py pitest --copy NAME`, then `python tools/pit_survivors.py ../create-engines-NAME/build/reports/pitest/mutations.xml --lines`. Reuses earlier results (docs/STABILITY.md 2.1) |

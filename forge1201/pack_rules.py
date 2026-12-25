@@ -16,8 +16,8 @@ FILE_RULES = [
     (PACK + 'PackedDesign.java', r'var blocks = registries\.lookupOrThrow\(Registries\.BLOCK\);',
      'var blocks = net.minecraft.core.registries.BuiltInRegistries.BLOCK.asLookup();'),
     # loadWithComponents is load by now, with the registries still after the tag
-    (PACK + 'PackedDesign.java', r'target\.load\(PackedPositions\.absolute\(entry\.data\(\), corner, size\), template\.registryAccess\(\)\);',
-     'target.load(PackedPositions.absolute(entry.data(), corner, size));'),
+    (PACK + 'PackedDesign.java', r'target\.load\(PackUnpacker\.scrubbed\(PackedPositions\.absolute\(entry\.data\(\), corner, size\)\),\s+template\.registryAccess\(\)\);',
+     'target.load(PackUnpacker.scrubbed(PackedPositions.absolute(entry.data(), corner, size)));'),
     (PACK + 'PackedDesign.java', r'target\.handleUpdateTag\(PackedPositions\.absolute\(entry\.data\(\), corner, size\), template\.registryAccess\(\)\);',
      'target.handleUpdateTag(PackedPositions.absolute(entry.data(), corner, size));'),
     (PACK + 'PackedEngineBlockEntity.java', r'readPacked\(packed, level\.registryAccess\(\)\);', 'readPacked(packed);'),
@@ -60,4 +60,5 @@ FILE_RULES = [
      'mouseScrolled(x(screen), y(screen), notches)'),
     # The same item with the same data: components on 1.21, the tag on 1.20.1
     (PACK + 'designer/DesignerHistory.java', r'\bItemStack\.isSameItemSameComponents\(', 'ItemStack.isSameItemSameTags('),
+    (BASE + 'gametest/OnlyGameTests.java', r'\.testName\(\)', '.getTestName()'),
 ]

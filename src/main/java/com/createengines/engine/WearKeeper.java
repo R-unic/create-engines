@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlock;
+import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.turbo.TurbochargerBlockEntity;
 import com.createengines.engine.sim.TurboWear;
@@ -34,7 +35,6 @@ import com.createengines.registry.CESounds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -282,8 +282,7 @@ public final class WearKeeper {
 	private static void leak(Level level, BlockPos pos, TurbochargerBlockEntity be) {
 		be.startSealLeak();
 		level.playSound(null, pos, CESounds.TURBO_FAIL.get(), SoundSource.BLOCKS, 0.7f, 1.5f);
-		if (level instanceof ServerLevel server)
-			server.sendParticles(ParticleTypes.SQUID_INK, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 20, 0.3, 0.3, 0.3, 0.05);
+		DesignLevel.burst(level, ParticleTypes.SQUID_INK, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 20, 0.3, 0.3, 0.3, 0.05);
 	}
 
 	/** Gives every working cylinder the state its saved wear says. */
@@ -459,8 +458,7 @@ public final class WearKeeper {
 		BlockPos pos = cylinder.pos();
 		level.playSound(null, pos, CESounds.APEX_FAIL.get(), SoundSource.BLOCKS, 1.2f, 1.0f);
 		smoke(level, pos);
-		if (level instanceof ServerLevel server)
-			server.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 20, 0.35, 0.35, 0.35, 0.2);
+		DesignLevel.burst(level, ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 20, 0.35, 0.35, 0.35, 0.2);
 	}
 
 	/** A dry piston crying out before it seizes: higher the nearer it is, {@code share} being how far it has got. */
@@ -473,8 +471,7 @@ public final class WearKeeper {
 		body.seize();
 		BlockPos pos = cylinder.pos();
 		level.playSound(null, pos, CESounds.PISTON_SEIZE.get(), SoundSource.BLOCKS, 1.2f, 1.0f);
-		if (level instanceof ServerLevel server)
-			server.sendParticles(ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 16, 0.3, 0.3, 0.3, 0.02);
+		DesignLevel.burst(level, ParticleTypes.LARGE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 16, 0.3, 0.3, 0.3, 0.02);
 	}
 
 	/** The roll a failure is decided by, 0 to 1; null is the level's own random. A test sets it to force or forbid a failure. */
@@ -505,15 +502,13 @@ public final class WearKeeper {
 			head.breakHead();
 		level.playSound(null, pos, CESounds.ROD_THROWN.get(), SoundSource.BLOCKS, 1.6f, 1.0f);
 		smoke(level, pos);
-		if (level instanceof ServerLevel server) {
-			BlockPos at = cylinder.head() != null ? cylinder.head() : pos;
-			double x = at.getX() + 0.5, y = at.getY() + 0.7, z = at.getZ() + 0.5;
-			server.sendParticles(ParticleTypes.ELECTRIC_SPARK, x, y, z, 30, 0.35, 0.35, 0.35, 0.25);
-			server.sendParticles(ParticleTypes.LAVA, x, y, z, 6, 0.3, 0.3, 0.3, 0);
-			server.sendParticles(ParticleTypes.SQUID_INK, x, y, z, 24, 0.3, 0.3, 0.3, 0.15);
-			if (fuel && Tuning.fuelFire)
-				server.sendParticles(ParticleTypes.FLAME, x, y, z, 18, 0.25, 0.25, 0.25, 0.06);
-		}
+		BlockPos at = cylinder.head() != null ? cylinder.head() : pos;
+		double x = at.getX() + 0.5, y = at.getY() + 0.7, z = at.getZ() + 0.5;
+		DesignLevel.burst(level, ParticleTypes.ELECTRIC_SPARK, x, y, z, 30, 0.35, 0.35, 0.35, 0.25);
+		DesignLevel.burst(level, ParticleTypes.LAVA, x, y, z, 6, 0.3, 0.3, 0.3, 0);
+		DesignLevel.burst(level, ParticleTypes.SQUID_INK, x, y, z, 24, 0.3, 0.3, 0.3, 0.15);
+		if (fuel && Tuning.fuelFire)
+			DesignLevel.burst(level, ParticleTypes.FLAME, x, y, z, 18, 0.25, 0.25, 0.25, 0.06);
 	}
 
 	/** Whether this cylinder's head holds fuel, which is what a flame would burn. */
@@ -538,9 +533,7 @@ public final class WearKeeper {
 
 	/** The smoke of a failure: a bang's worth of dark cloud (the sound is the caller's, which is its own). */
 	private static void smoke(Level level, BlockPos at) {
-		if (level instanceof ServerLevel server) {
-			server.sendParticles(ParticleTypes.LARGE_SMOKE, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0.02);
-			server.sendParticles(ParticleTypes.CLOUD, at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 8, 0.3, 0.2, 0.3, 0.05);
-		}
+		DesignLevel.burst(level, ParticleTypes.LARGE_SMOKE, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0.02);
+		DesignLevel.burst(level, ParticleTypes.CLOUD, at.getX() + 0.5, at.getY() + 0.8, at.getZ() + 0.5, 8, 0.3, 0.2, 0.3, 0.05);
 	}
 }

@@ -19,7 +19,7 @@ is configured (tools/gate_translations.py); that never fails the gate, and --no-
 --copy NAME   mirror this checkout into ../create-engines-NAME and run there (no shared build/ or run/ with other sessions).
               The copy's GameTest world and config are deleted first, so tests see shipped defaults and a clean world.
               Only a folder this script created (it holds .ce-copy) is ever mirrored over.
---tests F     JUnit filter, for the unit step only.
+--tests F     JUnit filter for the unit step; for a GameTest step, a regular expression some of the tests' names match.
 --max N       most failures to print per step (default 12).
 
 --online      let Gradle download (a fresh checkout, as CI's is).
@@ -185,6 +185,9 @@ def gametest_results(root, task, since, limit):
         out.append(f'  ... and {len(names) - limit} more failed tests')
     if passed:
         out.insert(0, f'  All {passed} required tests passed')
+        only = next((m.group(0) for l in lines if (m := re.search(r'ONLY \d+ of \d+ GameTests', l))), None)
+        if only:
+            out.insert(1, f'  {only}: not the whole suite')
     else:
         count = next((m.group(1) for l in lines if (m := re.search(r'(\d+) required tests failed', l))), None)
         out.insert(0, f'  {count} required tests failed' if count else
@@ -282,6 +285,9 @@ def run_step(root, word, args, log_dir):
             command.append('--rerun')
         if t == 'test' and args.tests:
             command += ['--tests', args.tests]
+        elif args.tests and t.startswith('runGameTestServer'):
+            # A | would end the command in gradlew.bat: the game reads a comma as one
+            command += ['-PonlyGameTests=' + args.tests.replace('|', ',')]
     if port:
         command += port_steps.gradle_args(word)
     command += ['--console=plain'] + ([] if args.online else ['--offline'])

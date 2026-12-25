@@ -56,6 +56,14 @@ final class PackSignals {
 		return signals;
 	}
 
+	/** The signals the faces were last given, four bits to a face. */
+	long given() {
+		long all = 0;
+		for (int signal : given)
+			all = all << 4 | Math.min(15, signal);
+		return all;
+	}
+
 	/**
 	 * Hands the design what the pack's faces receive now.
 	 *

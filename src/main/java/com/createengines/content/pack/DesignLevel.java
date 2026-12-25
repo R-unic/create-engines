@@ -1,7 +1,17 @@
 package com.createengines.content.pack;
 
+import org.jetbrains.annotations.Nullable;
+
+import com.simibubi.create.Create;
+
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -13,8 +23,46 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class DesignLevel extends SchematicLevel {
 
+	/** Where its sounds and particles come out, or null for a level nobody is to notice, such as one only being measured. */
+	private @Nullable DesignOutlet outlet;
+
 	public DesignLevel(BlockPos corner, Level world) {
 		super(corner, world);
+	}
+
+	/** From here on what is heard in this level is heard in the world through {@code outlet}; null for nothing more. */
+	public void open(@Nullable DesignOutlet outlet) {
+		this.outlet = outlet;
+	}
+
+	@Override
+	public void playSound(@Nullable Player except, double x, double y, double z, SoundEvent sound, SoundSource source, float volume,
+		float pitch) {
+		playSeededSound(except, x, y, z, Holder.direct(sound), source, volume, pitch, 0);
+	}
+
+	@Override
+	public void playSeededSound(@Nullable Player except, double x, double y, double z, Holder<SoundEvent> sound, SoundSource source,
+		float volume, float pitch, long seed) {
+		if (outlet != null)
+			outlet.sound(x, y, z, sound, source, volume, pitch);
+	}
+
+	/**
+	 * Call when this level is done with. Create keeps a table of every level's rotation networks for as long as the game runs, and
+	 * takes a level out of it only when a world unloads, so each pack and each measuring would stay in memory with all its blocks.
+	 */
+	public void forget() {
+		Create.TORQUE_PROPAGATOR.onUnloadWorld(this);
+	}
+
+	/** Particles from the server, in the world or, for a block of a design, where the design stands in it. */
+	public static void burst(Level level, ParticleOptions particle, double x, double y, double z, int count, double wide, double tall,
+		double deep, double speed) {
+		if (level instanceof ServerLevel server)
+			server.sendParticles(particle, x, y, z, count, wide, tall, deep, speed);
+		else if (level instanceof DesignLevel design && design.outlet != null)
+			design.outlet.particles(particle, x, y, z, count, wide, tall, deep, speed);
 	}
 
 	@Override

@@ -6,6 +6,8 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEClientConfig;
+import com.createengines.content.EffectRate;
+import com.createengines.content.EngineNoteSound;
 import com.createengines.content.airflow.PortKind;
 import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.effects.EngineEffects;
@@ -13,15 +15,18 @@ import com.createengines.content.effects.ExhaustFire;
 import com.createengines.content.effects.ExhaustJet;
 import com.createengines.content.effects.ExhaustLook;
 import com.createengines.content.effects.GasParticleOptions;
+import com.createengines.content.effects.Pitches;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.CycleResult;
 import com.createengines.engine.sim.Muffling;
+import com.createengines.registry.CESounds;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
@@ -51,6 +56,9 @@ final class PackEffects {
 	private final PackView view;
 	private final List<Mouth> exhausts;
 	private final List<Mouth> intakes;
+	/** One bang, and one of anti-lag's pops, at a time: see {@link EffectRate}. */
+	private final EffectRate bangs = new EffectRate(EffectRate.BANG_INTERVAL);
+	private final EffectRate pops = new EffectRate(EffectRate.BANG_INTERVAL * 2);
 	private double owed;
 	private @Nullable EngineState last;
 
@@ -82,26 +90,55 @@ final class PackEffects {
 		last = state;
 		Level level = pack.getLevel();
 		BlockPos at = pack.getBlockPos();
-		if (level == null || !CEClientConfig.particles()
+		if (level == null
 			|| level.getNearestPlayer(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, SEEN_WITHIN, EngineEffects.SPECTATORS_TOO) == null)
 			return;
 		double scale = 1.0 / pack.size()
 			.divisor();
-		if (broke)
+		boolean shown = CEClientConfig.particles();
+		if (broke && shown)
 			for (Mouth mouth : exhausts)
 				for (int i = 0; i < 8; i++)
 					level.addParticle(ParticleTypes.LARGE_SMOKE, mouth.at().x, mouth.at().y, mouth.at().z, mouth.normal().x * 0.02, 0.02,
 						mouth.normal().z * 0.02);
 		boolean burning = state == EngineState.RUNNING || state == EngineState.OVERLOADED;
-		if (!burning || exhausts.isEmpty())
+		if (pack.boost()
+			.has(PackBoost.ANTI_LAG) && !exhausts.isEmpty() && pops.allow(level)) {
+			Mouth mouth = exhausts.get(level.random.nextInt(exhausts.size()));
+			pop(pack, engine, mouth, ExhaustLook.ANTI_LAG_LOUDNESS, 1.25f);
+		}
+		if (!burning)
 			return;
 		owed = Math.min(MOST_A_TICK, owed + engine.cylinders() * Math.abs(engine.rpm()) / 120 / 20);
-		for (; owed >= 1; owed--)
-			fire(level, engine, catching, scale, pack.turning());
+		for (; owed >= 1; owed--) {
+			bang(level, pack, engine);
+			if (!exhausts.isEmpty())
+				fire(level, pack, engine, catching, scale, shown);
+		}
+	}
+
+	/** A firing's bang, for a pack not heard through a note: its cylinders are not in the world to make their own. */
+	private void bang(Level level, PackedEngineBlockEntity pack, EngineSummary engine) {
+		float volume = CEClientConfig.bangVolume() * Muffling.volume(engine.muffling()) * pack.size()
+			.loudness();
+		if (volume > 0 && !EngineNoteSound.heard(pack.getBlockPos()) && bangs.allow(level))
+			level.playLocalSound(pack.getBlockPos(), CESounds.CYLINDER_FIRE.get(), SoundSource.BLOCKS, volume, Pitches.near(pack.size()
+				.pitch(), level.random.nextFloat()), false);
+	}
+
+	/** Fuel going off in the pipe, as loud as the pack is. A note that plays it is that quiet already. */
+	private static void pop(PackedEngineBlockEntity pack, EngineSummary engine, Mouth mouth, float loudness, float pitch) {
+		BlockPos at = pack.getBlockPos();
+		float quiet = EngineNoteSound.isPlayingFor(at) ? 1 : pack.size()
+			.loudness();
+		EngineEffects.afterfire(pack.getLevel(), at, mouth.at(), mouth.normal(), loudness * quiet * Muffling.volume(engine.muffling()),
+			pitch * pack.size()
+				.pitch(), () -> {
+				});
 	}
 
 	/** One firing out of one of the openings. */
-	private void fire(Level level, EngineSummary engine, boolean catching, double scale, float turning) {
+	private void fire(Level level, PackedEngineBlockEntity pack, EngineSummary engine, boolean catching, double scale, boolean shown) {
 		RandomSource random = level.random;
 		Mouth mouth = exhausts.get(random.nextInt(exhausts.size()));
 		float load = engine.availableTorque() > 0 ? Mth.clamp(engine.loadTorque() / engine.availableTorque(), 0, 1.3f) : 0;
@@ -109,13 +146,21 @@ final class PackEffects {
 			Math.abs(engine.rpm()) / TOP_RPM, engine.temperature(), engine.thinning(), engine.firing() > 0, catching));
 		if (look.puffs() == 0)
 			return;
+		float roll = random.nextFloat();
+		if (roll < look.pop())
+			pop(pack, engine, mouth, ExhaustLook.BACKFIRE_LOUDNESS, 1);
+		if (!shown)
+			return;
 		float small = (float) (0.25 + scale);
+		// Smaller puffs are gone sooner and rise less, or an eighth-size engine smokes as far as a full-size one
 		GasParticleOptions gas = new GasParticleOptions(look.red(), look.green(), look.blue(), look.scale() * small, look.alpha(),
-			look.lift(), look.lifetime())
+			look.lift() * small, Math.max(6, Math.round(look.lifetime() * (0.4f + 0.6f * small))))
 				.blown(ExhaustJet.decay(ExhaustJet.firingsPerSecond(engine.cylinders(), engine.rpm(), exhausts.size())));
+		// Blown out as far as the pack is small, or an eighth-size engine's smoke starts beside it
+		double thrown = look.speed() * scale;
 		int puffs = Math.min(2, look.puffs());
 		for (int i = 0; i < puffs; i++) {
-			double speed = look.speed() * small * (1.1 - 0.4 * i / puffs + random.nextDouble() * 0.15);
+			double speed = thrown * (1.1 - 0.4 * i / puffs + random.nextDouble() * 0.15);
 			Vec3 velocity = mouth.normal()
 				.scale(speed)
 				.add(jitter(random, 0.35 * speed));
@@ -123,12 +168,7 @@ final class PackEffects {
 				.add(jitter(random, 0.2 * scale));
 			level.addParticle(gas, at.x, at.y, at.z, velocity.x, velocity.y, velocity.z);
 		}
-		float roll = random.nextFloat();
-		if (roll < look.pop())
-			EngineEffects.afterfire(level, BlockPos.containing(mouth.at()), mouth.at(), mouth.normal(),
-				ExhaustLook.BACKFIRE_LOUDNESS * (float) scale * Muffling.volume(engine.muffling()), 1 + 0.4f * (float) (1 - scale), () -> {
-				});
-		else if (roll < look.pop() + look.flame())
+		if (roll >= look.pop() && roll < look.pop() + look.flame())
 			ExhaustFire.flames(level, mouth.at(), mouth.normal(), 1, 0.13 * small);
 	}
 

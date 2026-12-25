@@ -122,6 +122,8 @@ RULES = [(pattern, SHIM + r'\1') for pattern in SHIMMED] + [
     (r'\bmodContainer\.registerConfig\(', 'net.minecraftforge.fml.ModLoadingContext.get().registerConfig('),
 
     # packages that moved between NeoForge 21.1 and Forge 47
+    # an annotation of its own there, one inside Mod here
+    (r'import net\.neoforged\.fml\.common\.EventBusSubscriber;', 'import net.minecraftforge.fml.common.Mod;'),
     (r'net\.neoforged\.neoforge\.', 'net.minecraftforge.'),
     (r'net\.neoforged\.bus\.api\.', 'net.minecraftforge.eventbus.api.'),
     (r'net\.neoforged\.fml\.', 'net.minecraftforge.fml.'),

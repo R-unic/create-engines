@@ -9,6 +9,7 @@ import com.createengines.advancement.Milestone;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.Diagnosis;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CEDataMaps;
@@ -69,9 +70,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	/** How fast the crank inside turns, signed: what the client draws the moving parts by. */
 	private float turning;
-	/** How fast its turbos' wheels spin, as last sent. */
-	private float spool;
+	/** Its turbos, blowers and nitrous, as last sent. */
+	private PackBoost boost = PackBoost.NONE;
 	private @Nullable PackTurbos turbos;
+	/** How often the engine inside had been built again round a failed part when the look was last taken. */
+	private int rebuilds;
 
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
@@ -82,13 +85,19 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			ports[i] = new PackedFluidPort(i == 6 ? null : Direction.values()[i], () -> engine);
 	}
 
+	private void stopEngine() {
+		if (engine != null)
+			engine.close();
+		engine = null;
+	}
+
 	/** Puts a design in this block, at a size, replacing what it held; it starts running on the next tick. */
 	public void pack(PackedDesign design, PackSize size) {
 		clearCasing();
 		this.design = design;
 		this.size = size;
 		this.casing = level == null ? null : PackedEngine.casing(level, design, size);
-		this.engine = null;
+		stopEngine();
 		this.refused = false;
 		newLook();
 		layCasing();
@@ -218,33 +227,50 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	private @Nullable PackVoiceCrank voice;
 	/** Client only: the pack's smoke and flame. */
 	private @Nullable PackEffects effects;
+	/** Client only: its turbos, superchargers and nitrous, heard. */
+	private @Nullable PackBlowers blowers;
+
+	/** One client tick: what is heard and seen of a pack, by what the server last sent. */
+	private void show() {
+		voice = PackVoiceCrank.speak(this, voice);
+		effects = PackEffects.show(this, voice, effects);
+		if (blowers == null)
+			blowers = new PackBlowers(this);
+		blowers.tick(boost);
+		if (view != null) {
+			turbos = PackTurbos.of(turbos, view.level());
+			turbos.turn(boost.spool());
+		}
+	}
+
+	/** Under water the engine is not ticked, so what it said last is not so: the client is told of one that stands still. */
+	private void drown() {
+		offer(0, 0);
+		if (turning == 0 && boost.equals(PackBoost.NONE) && (summary == null || !summary.state()
+			.turning()))
+			return;
+		turning = 0;
+		boost = PackBoost.NONE;
+		if (summary != null)
+			summary = summary.heldBy(Diagnosis.Cause.WATER);
+		sendData();
+	}
 
 	@Override
 	public void tick() {
 		super.tick();
-		if (level != null && level.isClientSide) {
-			voice = PackVoiceCrank.speak(this, voice);
-			effects = PackEffects.show(this, voice, effects);
-			if (view != null) {
-				turbos = PackTurbos.of(turbos, view.level());
-				turbos.turn(spool);
-			}
-		}
+		if (level != null && level.isClientSide)
+			show();
 		if (level == null || level.isClientSide || design == null || refused)
 			return;
 		if (submerged()) {
-			if (turning != 0 || spool != 0) {
-				turning = 0;
-				spool = 0;
-				sendData();
-			}
-			offer(0, 0);
+			drown();
 			return;
 		}
 		if (engine != null && engine.stale()) {
 			// The wear mode was switched: start again from what it has run, as a rebuilt engine in the world would carry on
 			design = engine.snapshot();
-			engine = null;
+			stopEngine();
 		}
 		if (engine == null) {
 			engine = PackedEngine.start(level, worldPosition, design, size);
@@ -253,6 +279,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 				sendData();
 				return;
 			}
+			if (casing != null)
+				engine.open(level, casing.corner(worldPosition));
+			rebuilds = 0;
 			// The engine's blocks now know which crank they belong to, which drawing them needs
 			newLook();
 			sendData();
@@ -266,9 +295,16 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		boolean changed = Math.abs(crankSpeed - turning) >= 1 || (crankSpeed == 0) != (turning == 0);
 		if (changed)
 			turning = crankSpeed;
+		if (engine.rebuilds() != rebuilds) {
+			// A part has failed: a rod is gone, a head is broken, and the miniature shows it
+			rebuilds = engine.rebuilds();
+			newLook();
+			changed = true;
+		}
 		turbos = PackTurbos.of(turbos, engine.level());
-		if (PackTurbos.differs(turbos.spool(), spool)) {
-			spool = turbos.spool();
+		PackBoost blowing = turbos.read();
+		if (blowing.differsFrom(boost)) {
+			boost = blowing;
 			changed = true;
 		}
 		if (reported != null && (summary == null || reported.differsFrom(summary))) {
@@ -353,6 +389,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 		super.invalidate();
 		if (voice != null)
 			voice.silence();
+		if (blowers != null)
+			blowers.silence();
+		// Kept, since what it held may still be asked for; it starts again from that if this block should be ticked after all
+		if (engine != null)
+			engine.close();
 	}
 
 	/** The design as it has run and its size, the one tag a save and the packed block's item both hold. Null when it holds none. */
@@ -385,7 +426,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	private void readPacked(CompoundTag tag, HolderLookup.Provider registries) {
 		int saved = tag.getInt("PackSize");
 		size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
-		engine = null;
+		stopEngine();
 		refused = false;
 		newLook();
 		try {
@@ -426,8 +467,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 			casing.save(tag);
 			tag.putBoolean("Refused", refused);
 			tag.putFloat("Turning", turning);
-			if (spool != 0)
-				tag.putFloat("Spool", spool);
+			boost.write(tag);
 		}
 		CompoundTag packed = clientPacket ? null : packedTag();
 		if (packed != null)
@@ -459,7 +499,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 	private void readSeen(CompoundTag tag, HolderLookup.Provider registries) {
 		refused = tag.getBoolean("Refused");
 		turning = SavedNumbers.read(tag, "Turning", 0);
-		spool = SavedNumbers.read(tag, "Spool", 0);
+		boost = PackBoost.read(tag);
 		if (tag.contains("Look", Tag.TAG_COMPOUND) && level != null)
 			try {
 				view = new PackView(PackedDesign.load(tag.getCompound("Look"), registries), level);
@@ -477,7 +517,12 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity {
 
 	/** How fast its turbos' wheels spin, as last sent; 0 with none. */
 	public float spool() {
-		return spool;
+		return boost.spool();
+	}
+
+	/** Its turbos, blowers and nitrous, as last sent. */
+	PackBoost boost() {
+		return boost;
 	}
 
 	/** The miniature is drawn over the whole casing, from the pack's own block. */
