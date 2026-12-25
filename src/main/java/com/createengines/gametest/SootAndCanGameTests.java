@@ -266,6 +266,21 @@ public class SootAndCanGameTests {
 	}
 
 	@GameTest(template = "empty")
+	public static void emptyCansStackLikeBucketsAndFullOnesDoNot(GameTestHelper helper) {
+		ItemStack empty = new ItemStack(CEItems.JERRY_CAN.get());
+		if (empty.getMaxStackSize() != 16)
+			helper.fail("empty cans should stack to 16, was " + empty.getMaxStackSize());
+		ItemStack stack = new ItemStack(CEItems.JERRY_CAN.get());
+		stack.set(com.createengines.registry.CEComponents.CAN_FLUID,
+			net.neoforged.neoforge.fluids.SimpleFluidContent.copyOf(fs(CEFluids.DIESEL.getSource(), 1000)));
+		if (stack.getMaxStackSize() != 1)
+			helper.fail("a can with fluid should stack to 1, was " + stack.getMaxStackSize());
+		if (ItemStack.isSameItemSameComponents(empty, stack))
+			helper.fail("an empty and a filled can must not merge");
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty")
 	public static void aDamagedOverfullCanReadsAsAtMostItsCapacity(GameTestHelper helper) {
 		ItemStack stack = new ItemStack(CEItems.JERRY_CAN.get());
 		stack.set(com.createengines.registry.CEComponents.CAN_FLUID,

@@ -257,11 +257,15 @@ FILE_RULES = [
     # 1.20.1's fill is private and takes a command source: the shim runs the same command
     ('com/createengines/gametest/BiomeAirGameTests.java', r'\bFillBiomeCommand\.fill\(level,',
      'com.createengines.forge.shim.GameTestBiomes.fill(level,'),
-    # an over-full can: the component holds a plain fluid stack on the port
+    # a can with fluid: the component holds a plain fluid stack on the port
     ('com/createengines/gametest/SootAndCanGameTests.java',
      r'stack\.set\(com\.createengines\.registry\.CEComponents\.CAN_FLUID,\s*net\.minecraftforge\.fluids\.SimpleFluidContent\.copyOf\('
      r'fs\(CEFluids\.DIESEL\.getSource\(\), 90_000\)\)\)',
      'com.createengines.registry.CEComponents.CAN_FLUID.get().set(stack, fs(CEFluids.DIESEL.getSource(), 90_000))'),
+    ('com/createengines/gametest/SootAndCanGameTests.java',
+     r'stack\.set\(com\.createengines\.registry\.CEComponents\.CAN_FLUID,\s*net\.minecraftforge\.fluids\.SimpleFluidContent\.copyOf\('
+     r'fs\(CEFluids\.DIESEL\.getSource\(\), 1000\)\)\)',
+     'com.createengines.registry.CEComponents.CAN_FLUID.get().set(stack, fs(CEFluids.DIESEL.getSource(), 1000))'),
     # 1.20.1's recipes are not held: the repair recipe and the recipe manager's entries are the recipes themselves
     ('com/createengines/gametest/WearCreativeKitGameTests.java', r'(?<=WearRepairRecipes\.repair\(worn, kit\(\)\))\s*\.value\(\)',
      ''),

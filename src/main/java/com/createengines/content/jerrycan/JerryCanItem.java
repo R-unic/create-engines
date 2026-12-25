@@ -17,7 +17,7 @@ import net.neoforged.neoforge.fluids.capability.templates.FluidHandlerItemStack;
 /**
  * A jerry can: a few buckets of one fluid in one item, for carrying fuel to where there is no pipe. It takes and gives
  * fluid the way a bucket does for every tank, Create Spouts and Item Drains included, because it is an ordinary fluid
- * container item. It stacks to one.
+ * container item. Empty cans stack to 16 like empty buckets; a can holding fluid stacks to one.
  */
 public class JerryCanItem extends BlockItem {
 
@@ -40,6 +40,15 @@ public class JerryCanItem extends BlockItem {
 		if (player != null && player.isShiftKeyDown() && contents(context.getItemInHand()).getAmount() >= BUCKET)
 			return net.minecraft.world.InteractionResult.PASS;
 		return super.useOn(context);
+	}
+
+	/** How many empty cans share a slot, like empty buckets. A can with fluid in it never stacks. */
+	public static final int EMPTY_STACK = 16;
+
+	/** Empty cans stack to {@link #EMPTY_STACK}; a can holding fluid stacks to one, so its contents stay its own. */
+	@Override
+	public int getMaxStackSize(ItemStack stack) {
+		return contents(stack).isEmpty() ? EMPTY_STACK : 1;
 	}
 
 	/** The fluid handler for a can; registered as the item's fluid capability. */
