@@ -43,6 +43,9 @@ public final class EngineAmbience {
 	private static final int MOUTH_TICKS = 40;
 
 	private final CrankshaftBlockEntity crank;
+	private final CoolingTicks ticks = new CoolingTicks();
+	private double tickX, tickY, tickZ;
+	private float tickPitch = 1;
 	/** How loud the engine's noises are beside a full-size one's, 1 for an engine built in the world. */
 	private final float loudness;
 	private final Squeal squeal = new Squeal();
@@ -155,21 +158,28 @@ public final class EngineAmbience {
 
 	/**
 	 * A stopped engine's metal shrinking as it cools, following the engine's real temperature: a tick now and then, softer
-	 * and further apart as the block gives up its heat, and none once it has.
+	 * and further apart as the block gives up its heat, and none once it has. {@link CoolingTicks} says when and how loudly.
 	 */
 	private void cool(Level level, BlockPos at, RandomSource random, float temperature) {
 		float volume = CEClientConfig.mechanicalVolume() * this.loudness;
-		if (volume <= 0 || random.nextDouble() >= Thermal.tickChance(temperature))
+		if (volume <= 0)
+			return;
+		volume *= ticks.next(Thermal.tickChance(temperature), random.nextDouble(), random.nextFloat(), random.nextFloat());
+		if (volume <= 0)
 			return;
 		float warmth = Mth.clamp((temperature - (float) Thermal.COOLING_FROM) / (float) (Thermal.NORMAL - Thermal.COOLING_FROM), 0, 1);
 		volume *= 0.35f + 0.65f * warmth;
-		double x = at.getX() + 0.5 + (random.nextDouble() - 0.5) * 3;
-		double y = at.getY() + 0.5 + random.nextDouble() * 2;
-		double z = at.getZ() + 0.5 + (random.nextDouble() - 0.5) * 3;
-		if (level.getNearestPlayer(x, y, z, TICKING_RANGE, false) == null)
+		// Each joint has a place and a pitch of its own, which its answering tick keeps
+		if (!ticks.answering()) {
+			tickX = at.getX() + 0.5 + (random.nextDouble() - 0.5) * 3;
+			tickY = at.getY() + 0.5 + random.nextDouble() * 2;
+			tickZ = at.getZ() + 0.5 + (random.nextDouble() - 0.5) * 3;
+			tickPitch = 0.85f + 0.35f * random.nextFloat();
+		}
+		if (level.getNearestPlayer(tickX, tickY, tickZ, TICKING_RANGE, false) == null)
 			return;
-		level.playLocalSound(x, y, z, CESounds.METAL_TICK.get(), SoundSource.BLOCKS, (0.2f + random.nextFloat() * 0.3f) * volume,
-			Pitches.near(1.25f, random.nextFloat()), false);
+		level.playLocalSound(tickX, tickY, tickZ, CESounds.METAL_TICK.get(), SoundSource.BLOCKS, volume,
+			Pitches.near(tickPitch, random.nextFloat()), false);
 	}
 
 	private BlockPos at() {

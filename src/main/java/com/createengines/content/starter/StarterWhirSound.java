@@ -12,6 +12,7 @@ import com.createengines.content.LoopSanity;
 import com.createengines.content.MachineLoopSound;
 import com.createengines.content.VoiceClock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.registry.CESounds;
 
@@ -91,7 +92,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		sounds.play(whir);
 		// The pinion throws in with the voice's first moment, not on every replacement of a declined instance
 		if (current == null)
-			oneShot(starter, CESounds.STARTER_ENGAGE.get(), 0.7f);
+			oneShot(starter, CESounds.STARTER_ENGAGE.get(), 1);
 	}
 
 	/** Forgets every voice, for when the player leaves a world: the sound engine has already dropped them. */
@@ -119,7 +120,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		}
 		boolean turning = update();
 		if (meshed && !turning)
-			oneShot(starter, CESounds.STARTER_RELEASE.get(), 0.6f);
+			oneShot(starter, CESounds.STARTER_RELEASE.get(), 0.8f);
 		meshed = turning;
 		idle = turning ? 0 : idle + 1;
 		if (idle > WIND_DOWN_TICKS)
@@ -132,12 +133,14 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		boolean turning = starter.isTurning() && heard;
 		int cylinders = 4;
 		boolean diesel = false;
+		boolean caught = false;
 		BlockPos primary = starter.primaryPos();
 		if (primary != null && starter.getLevel() != null
 			&& starter.getLevel()
 				.getBlockEntity(primary) instanceof CrankshaftBlockEntity crank) {
 			EngineSummary summary = crank.summary();
 			if (summary != null) {
+				caught = summary.state() == EngineState.RUNNING || summary.state() == EngineState.OVERLOADED;
 				if (summary.cylinders() > 0)
 					cylinders = summary.cylinders();
 				diesel = summary.sound() != null && summary.sound()
@@ -146,6 +149,7 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 		}
 		// The starter sets the crank's speed while it turns it, steadier than the engine's own report. The level stays up
 		// after letting go, so the motor is heard winding down
+		synth.setCaught(caught);
 		synth.set((float) starter.crankRpm(), cylinders, diesel, turning, heard ? LEVEL : 0);
 		return turning;
 	}

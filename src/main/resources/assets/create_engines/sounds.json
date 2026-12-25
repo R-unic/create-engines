@@ -459,6 +459,18 @@
       {
         "name": "create_engines:metal_tick3",
         "attenuation_distance": 12
+      },
+      {
+        "name": "create_engines:metal_tick4",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "create_engines:metal_tick5",
+        "attenuation_distance": 12
+      },
+      {
+        "name": "create_engines:metal_tick6",
+        "attenuation_distance": 12
       }
     ]
   },
