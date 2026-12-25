@@ -126,17 +126,108 @@ final class VisualSmokeTestDesigner {
 		STEPS.add(new Step(start + 352, () -> shot("designer_faults_below")));
 		drag(start + 353, 0, 0, 60);
 
+		tabs(start + 356);
+		rowsAndDraft(start + 800);
+
 		// The sizes a player's window gives: the smallest scaled screen there is, and a full high definition one
-		STEPS.add(new Step(start + 356, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 940, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(1280, 720)));
-		STEPS.add(new Step(start + 376, () -> shot("designer_1280")));
-		STEPS.add(new Step(start + 378, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 960, () -> shot("designer_1280")));
+		STEPS.add(new Step(start + 962, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(640, 480)));
-		STEPS.add(new Step(start + 396, () -> shot("designer_640")));
-		STEPS.add(new Step(start + 406, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 980, () -> shot("designer_640")));
+		STEPS.add(new Step(start + 990, () -> Minecraft.getInstance()
 			.stop()));
+	}
+
+	/** The view's other uses, by their tabs: the curves of every size, then a test run on its sliders. */
+	private static void tabs(int start) {
+		STEPS.add(new Step(start, () -> withDesigner(designer -> load(designer, pos -> false))));
+		over(start + 2, 159, 10);
+		click(start + 3, 0);
+		STEPS.add(new Step(start + 20, () -> shot("designer_dyno_running")));
+		STEPS.add(new Step(start + 300, () -> shot("designer_dyno")));
+		// Pinned, then the pointer on the graph
+		over(start + 302, 188, 24);
+		click(start + 303, 0);
+		over(start + 304, 90, 60);
+		STEPS.add(new Step(start + 306, () -> shot("designer_dyno_pinned")));
+		over(start + 308, 190, 10);
+		click(start + 309, 0);
+		over(start + 310, 90, 60);
+		STEPS.add(new Step(start + 340, () -> shot("designer_run_starting")));
+		STEPS.add(new Step(start + 420, () -> shot("designer_run")));
+		over(start + 422, 128, 10);
+		click(start + 423, 0);
+		over(start + 424, 260, 60);
+		STEPS.add(new Step(start + 426, () -> shot("designer_tip_flat_out")));
+	}
+
+	/** A row being drawn, then a draft: its parts, a search among them, one set down, and the inventory asked back. */
+	private static void rowsAndDraft(int start) {
+		STEPS.add(new Step(start, () -> withDesigner(designer -> {
+			designer.build()
+				.clear();
+			designer.changed();
+		})));
+		carry(start + 5, () -> CEBlocks.CYLINDER.asStack(16));
+		onScreen(start + 8, screen -> {
+			double[] from = guiPoint(screen, 75, 95), to = guiPoint(screen, 140, 105);
+			screen.mouseClicked(from[0], from[1], 0);
+			screen.mouseDragged(to[0], to[1], 0, to[0] - from[0], to[1] - from[1]);
+		});
+		over(start + 9, 140, 105);
+		STEPS.add(new Step(start + 14, () -> shot("designer_row_drawn")));
+		onScreen(start + 16, screen -> screen.mouseReleased(x(screen), y(screen), 0));
+		STEPS.add(new Step(start + 24, () -> shot("designer_row_laid")));
+		carry(start + 26, () -> ItemStack.EMPTY);
+		STEPS.add(new Step(start + 28, () -> withDesigner(designer -> {
+			designer.build()
+				.clear();
+			designer.changed();
+		})));
+		over(start + 36, 238, 9);
+		click(start + 38, 0);
+		over(start + 44, 100, 90);
+		STEPS.add(new Step(start + 48, () -> shot("designer_draft")));
+		over(start + 50, 60, 163);
+		click(start + 51, 0);
+		onScreen(start + 53, screen -> "cylinder".chars()
+			.forEach(letter -> screen.charTyped((char) letter, 0)));
+		over(start + 55, 17, 180);
+		STEPS.add(new Step(start + 58, () -> shot("designer_draft_search")));
+		click(start + 60, 0);
+		over(start + 62, 100, 95);
+		STEPS.add(new Step(start + 66, () -> shot("designer_draft_held")));
+		click(start + 68, 0);
+		over(start + 70, 130, 100);
+		click(start + 72, 0);
+		STEPS.add(new Step(start + 80, () -> shot("designer_draft_placed")));
+		over(start + 82, 271, 9);
+		STEPS.add(new Step(start + 86, () -> shot("designer_tip_buy")));
+		over(start + 88, 300, 9);
+		click(start + 90, 0);
+		STEPS.add(new Step(start + 96, () -> shot("designer_draft_bag")));
+	}
+
+	/** Where a place on the designer's screen, from its corner, is on the whole screen. */
+	private static double[] guiPoint(Screen screen, double x, double y) {
+		var gui = (net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?>) screen;
+		return new double[] {gui.getGuiLeft() + x, gui.getGuiTop() + y};
+	}
+
+	/** {@link #point}, in places of the designer's screen. */
+	private static void over(int tick, double x, double y) {
+		onScreen(tick, screen -> {
+			Minecraft minecraft = Minecraft.getInstance();
+			double[] at = guiPoint(screen, x, y);
+			pointer("xpos", at[0] * minecraft.getWindow()
+				.getScreenWidth() / screen.width);
+			pointer("ypos", at[1] * minecraft.getWindow()
+				.getScreenHeight() / screen.height);
+		});
 	}
 
 	/** Runs {@code task} on the designer the pictures are of, on the server, setting it down first if need be. */

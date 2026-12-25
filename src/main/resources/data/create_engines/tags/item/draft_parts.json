@@ -1,0 +1,34 @@
+{
+	"values": [
+		"create:shaft",
+		"create:cogwheel",
+		"create:large_cogwheel",
+		"create:gearbox",
+		"create:vertical_gearbox",
+		"create:gearshift",
+		"create:clutch",
+		"create:encased_chain_drive",
+		"create:belt_connector",
+		"create:fluid_pipe",
+		"create:mechanical_pump",
+		"create:fluid_valve",
+		"create:smart_fluid_pipe",
+		"create:fluid_tank",
+		"create:andesite_casing",
+		"create:brass_casing",
+		"create:copper_casing",
+		"create:wrench",
+		"minecraft:water_bucket",
+		"minecraft:chain",
+		"minecraft:lever",
+		"create:analog_lever",
+		{
+			"id": "bits_n_bobs:small_flanged_cogwheel",
+			"required": false
+		},
+		{
+			"id": "bits_n_bobs:large_flanged_cogwheel",
+			"required": false
+		}
+	]
+}

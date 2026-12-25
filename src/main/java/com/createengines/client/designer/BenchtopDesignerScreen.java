@@ -25,6 +25,7 @@ import com.createengines.content.pack.designer.DesignerLinks;
 import com.createengines.content.pack.designer.DesignerPlacing;
 import com.createengines.content.pack.designer.DesignerReport;
 import com.createengines.content.pack.designer.DesignerTurns;
+import com.createengines.content.pack.designer.DraftPalette;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEPackBlocks;
@@ -33,6 +34,7 @@ import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.foundation.gui.AllIcons;
 
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 
@@ -86,6 +88,12 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private Mode mode = Mode.BUILD;
 	private DesignerDyno dyno;
 	private DesignerRunControls run;
+
+	/** A draft's parts, and whether the player's own inventory is shown in their place. */
+	private final DesignerParts parts = new DesignerParts(
+		item -> PacketDistributor.sendToServer(DesignerAction.hold(this.menu.containerId, item)));
+	private EditBox search;
+	private boolean bag;
 
 	/** The button held down over the view, or -1; and how far the mouse has moved since. */
 	private int pressed = -1;
@@ -154,18 +162,49 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 				() -> send(DesignerAction.SIZE, size.ordinal())).lit(() -> designer().packSize() == size);
 		panel = new DesignerPanel(x + 1, y + 17, PANEL_WIDTH - 2, 89);
 		int low = y + 109;
-		text(x, low, 45, label("pack"), () -> label(designer().report()
+		text(x, low, 45, label("pack"), () -> label(designer().drafting() ? "tip.pack.draft" : designer().report()
 			.packs() ? "tip.pack" : "tip.pack.not", new ItemStack(CEPackItems.casing(designer().packSize())).getHoverName()),
 			() -> send(DesignerAction.PACK, 0)).when(() -> designer().report()
-				.packs());
+				.packs() && !designer().drafting());
 		text(x + 46, low, 45, label("print"), () -> label(designer().report()
 			.packs() ? "tip.print" : "tip.pack.not", ""), () -> send(DesignerAction.PRINT, 0)).when(() -> designer().report()
 				.packs());
 		text(x, low + 15, 45, label("load"), () -> label("tip.load"), () -> send(DesignerAction.LOAD, 0)).when(() -> loadable(held()));
 		text(x + 46, low + 15, 45, label("record"), () -> label("tip.record"), () -> send(DesignerAction.RECORD, 0))
-			.when(() -> held().getItem() instanceof BlueprintItem && designer().report()
-				.cylinders() > 0);
+			.when(() -> menu.getCarried()
+				.getItem() instanceof BlueprintItem && designer().report()
+					.cylinders() > 0);
+		draftButtons(x, topPos + 3);
+		search = addRenderableWidget(parts.place(font, leftPos + BenchtopDesignerMenu.PLAYER_X, topPos + BenchtopDesignerMenu.PLAYER_Y - 1));
+		pockets();
 		tools();
+	}
+
+	/** Above the size buttons: begin or end a draft, buy what it holds, and reach the inventory it covers. */
+	private void draftButtons(int x, int y) {
+		tab(x, y, 33, label("draft"), () -> label(!designer().drafting() ? designer().report()
+			.empty() ? "tip.draft" : "tip.draft.not_empty" : designer().report()
+				.empty() ? "tip.draft.leave" : "tip.draft.buy_first"),
+			() -> send(DesignerAction.DRAFT, designer().drafting() ? 0 : 1)).when(() -> designer().report()
+				.empty())
+				.lit(() -> designer().drafting());
+		tab(x + 35, y, 28, label("buy"), () -> label("tip.buy"), () -> send(DesignerAction.DRAFT, 0))
+			.shown(() -> designer().drafting() && !designer().report()
+				.empty());
+		tab(x + 65, y, 26, label("bag"), () -> label("tip.bag"), () -> {
+			bag = !bag;
+			pockets();
+		}).lit(() -> bag)
+			.shown(() -> designer().drafting());
+	}
+
+	/** While drafting the parts stand where the inventory does, unless it is asked for. */
+	private void pockets() {
+		boolean covered = designer().drafting() && !bag;
+		menu.hidePockets(covered);
+		search.visible = covered;
+		if (!covered && getFocused() == search)
+			setFocused(null);
 	}
 
 	/** A small button of the title row or the view's corner. */
@@ -237,8 +276,15 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		PacketDistributor.sendToServer(DesignerAction.button(menu.containerId, kind, argument));
 	}
 
+	/** What an edit uses: the stack on the cursor, or while drafting the part picked. */
 	private ItemStack held() {
-		return menu.getCarried();
+		ItemStack carried = menu.getCarried();
+		if (!designer().drafting())
+			return carried;
+		// A draft is built from the parts alone; a design may still be loaded onto it from the cursor
+		if (carried.isEmpty())
+			return parts.held();
+		return loadable(carried) ? carried : ItemStack.EMPTY;
 	}
 
 	/** Whether a click with this lays a whole design on the designer. */
@@ -329,7 +375,10 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		DesignerReport report = designer().report();
 		DesignerSkin.frame(graphics, leftPos, topPos, imageWidth, imageHeight);
 		for (Slot slot : menu.slots)
-			DesignerSkin.slot(graphics, leftPos + slot.x, topPos + slot.y, slot.index < BenchtopDesignerBlockEntity.STASH_SLOTS);
+			if (slot.isActive())
+				DesignerSkin.slot(graphics, leftPos + slot.x, topPos + slot.y, slot.index < BenchtopDesignerBlockEntity.STASH_SLOTS);
+		if (search.visible)
+			parts.render(graphics, mouseX, mouseY);
 		DesignerSkin.sunk(graphics, view.x, view.y, view.width, view.height);
 		layers.render(graphics);
 		panel.render(graphics, font, report, designer().packSize(), view.box());
@@ -465,13 +514,19 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		buttons.forEach(DesignerButton::check);
 		super.render(graphics, mouseX, mouseY, partialTick);
 		renderTooltip(graphics, mouseX, mouseY);
-		if (!held().isEmpty())
+		if (!menu.getCarried()
+			.isEmpty())
 			return;
+		// A part held over the view rides beside the mouse, as a stack on the cursor would
+		if (designer().drafting() && mode == Mode.BUILD && view.holds(mouseX, mouseY) && !held().isEmpty())
+			graphics.renderItem(held(), mouseX + 6, mouseY + 6);
 		List<Component> said = List.of();
 		for (DesignerButton button : buttons)
 			if (button.under(mouseX, mouseY))
 				said = List.of(button.hint());
-		if (panel.holds(mouseX, mouseY))
+		if (search.visible && parts.holds(mouseX, mouseY))
+			said = parts.tooltip(mouseX, mouseY);
+		else if (panel.holds(mouseX, mouseY))
 			said = panel.tooltip(designer().report(), designer().packSize(), view.box());
 		else if (said.isEmpty() && mode == Mode.DYNO && view.holds(mouseX, mouseY))
 			said = dyno.tooltip(designer().report(), designer().packSize(), mouseX, mouseY);
@@ -491,6 +546,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	@Override
 	protected void containerTick() {
 		super.containerTick();
+		pockets();
 		if (sure > 0)
 			sure--;
 		if (mode == Mode.RUN && minecraft != null && minecraft.level != null)
@@ -525,12 +581,20 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			keep();
 			return true;
 		}
+		if (search.visible && menu.getCarried()
+			.isEmpty() && parts.holds(mouseX, mouseY)) {
+			parts.click(mouseX, mouseY);
+			setFocused(null);
+			return true;
+		}
 		if (!view.holds(mouseX, mouseY)) {
 			boolean taken = super.mouseClicked(mouseX, mouseY, button);
-			// A button that keeps the focus would be pressed again by the space bar
-			setFocused(null);
+			// A button that keeps the focus would be pressed again by the space bar; the search box wants it
+			if (getFocused() != search || !search.isMouseOver(mouseX, mouseY))
+				setFocused(null);
 			return taken;
 		}
+		setFocused(null);
 		// The right button while a row is being drawn gives it up
 		if (row != null) {
 			row = null;
@@ -596,6 +660,15 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	/** A click on the view that was not a drag. */
 	private void click(int button, DesignerEditor.@Nullable Aim aim) {
+		if (button == 2 && designer().drafting()) {
+			// More of a part is never short in a draft: pointing at a block picks its kind
+			BlockState there = aim == null ? null : view.standing(aim.cell());
+			if (there != null && DraftPalette.offers(there.getBlock()
+				.asItem()))
+				parts.choose(there.getBlock()
+					.asItem());
+			return;
+		}
 		if (button == 0 && loadable(held())) {
 			send(DesignerAction.LOAD, 0);
 			return;
@@ -618,6 +691,10 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+		if (search.visible && parts.holds(mouseX, mouseY)) {
+			parts.scroll(scrollY);
+			return true;
+		}
 		if (!view.holds(mouseX, mouseY) && !layers.holds(mouseX, mouseY))
 			return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 		// With shift held some systems send the wheel sideways
@@ -651,6 +728,11 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	@Override
 	public boolean keyPressed(int key, int scan, int modifiers) {
+		// Typing a part's name must not close the screen or turn a block
+		if (search.isFocused() && key != GLFW.GLFW_KEY_ESCAPE) {
+			search.keyPressed(key, scan, modifiers);
+			return true;
+		}
 		if (hasControlDown() && (key == GLFW.GLFW_KEY_Z || key == GLFW.GLFW_KEY_Y)) {
 			send(key == GLFW.GLFW_KEY_Y || hasShiftDown() ? DesignerAction.REDO : DesignerAction.UNDO, 0);
 			return true;

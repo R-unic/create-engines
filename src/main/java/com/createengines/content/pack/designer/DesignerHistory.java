@@ -53,21 +53,23 @@ final class DesignerHistory {
 	/** Makes an edit and keeps the way back. Returns what the edit returned. */
 	boolean keep(Player player, BenchtopDesignerBlockEntity designer, DesignerEditor.Hand hand, BooleanSupplier edit) {
 		CompoundTag before = designer.saved();
+		// A draft moves nothing between the build and the player, whoever edits it
 		boolean free = player.isCreative();
-		List<ItemStack> held = free ? List.of() : count(player, designer, hand);
+		boolean uncounted = free || DesignerBuild.drafted(before);
+		List<ItemStack> held = uncounted ? List.of() : count(player, designer, hand);
 		boolean changed = edit.getAsBoolean();
 		if (designer.saved() == before || designer.saved()
 			.equals(before))
 			return changed;
 		redo.clear();
-		if (!free && player.getInventory()
+		if (!uncounted && player.getInventory()
 			.getFreeSlot() < 0) {
 			// Something may have gone to the floor, where it was not counted: going back would make a second one
 			forget();
 			return changed;
 		}
-		List<ItemStack> now = free ? List.of() : count(player, designer, hand);
-		push(undo, new Step(before, beyond(now, held), beyond(held, now), free));
+		List<ItemStack> now = uncounted ? List.of() : count(player, designer, hand);
+		push(undo, new Step(before, beyond(now, held), beyond(held, now), free && !DesignerBuild.drafted(before)));
 		return changed;
 	}
 
@@ -85,7 +87,8 @@ final class DesignerHistory {
 			return false;
 		if (step.free() && !player.isCreative())
 			return DesignerCommands.refuse(player, "designer.undo.free");
-		boolean pays = !step.free() && !player.isCreative();
+		boolean drafted = DesignerBuild.drafted(step.build());
+		boolean pays = !step.free() && !player.isCreative() && !drafted;
 		if (pays) {
 			List<ItemStack> missing = beyond(step.wants(), count(player, designer, hand));
 			if (!missing.isEmpty()) {
@@ -117,7 +120,7 @@ final class DesignerHistory {
 			step.gives()
 				.forEach(each -> give(player, designer, hand, each.copy()));
 		}
-		push(to, new Step(now, step.gives(), step.wants(), step.free() || player.isCreative()));
+		push(to, new Step(now, step.gives(), step.wants(), step.free() || player.isCreative() && !drafted));
 		designer.changed();
 		return true;
 	}

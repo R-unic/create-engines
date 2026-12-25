@@ -27,6 +27,10 @@ public class BenchtopDesignerMenu extends AbstractContainerMenu {
 	public static final int STASH_COLUMNS = 5;
 
 	private final BenchtopDesignerBlockEntity designer;
+	/** On the server: what this screen builds a draft with. */
+	private final DesignerDraft draft = new DesignerDraft();
+	/** On the client: the player's slots are under the draft's parts. */
+	private boolean pocketsHidden;
 
 	public BenchtopDesignerMenu(MenuType<?> type, int id, Inventory inventory, BenchtopDesignerBlockEntity designer) {
 		super(type, id);
@@ -35,9 +39,27 @@ public class BenchtopDesignerMenu extends AbstractContainerMenu {
 			addSlot(new SlotItemHandler(designer.stash(), slot, STASH_X + slot % STASH_COLUMNS * 18, STASH_Y + slot / STASH_COLUMNS * 18));
 		for (int row = 0; row < 3; row++)
 			for (int column = 0; column < 9; column++)
-				addSlot(new Slot(inventory, 9 + row * 9 + column, PLAYER_X + column * 18, PLAYER_Y + row * 18));
+				addSlot(pocket(inventory, 9 + row * 9 + column, PLAYER_X + column * 18, PLAYER_Y + row * 18));
 		for (int column = 0; column < 9; column++)
-			addSlot(new Slot(inventory, column, PLAYER_X + column * 18, PLAYER_Y + 58));
+			addSlot(pocket(inventory, column, PLAYER_X + column * 18, PLAYER_Y + 58));
+	}
+
+	private Slot pocket(Inventory inventory, int slot, int x, int y) {
+		return new Slot(inventory, slot, x, y) {
+			@Override
+			public boolean isActive() {
+				return !pocketsHidden;
+			}
+		};
+	}
+
+	/** On the client: hides the player's slots, or shows them again. */
+	public void hidePockets(boolean hidden) {
+		pocketsHidden = hidden;
+	}
+
+	DesignerDraft draft() {
+		return draft;
 	}
 
 	/** The client's copy, from the designer the server named. */

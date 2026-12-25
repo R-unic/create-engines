@@ -6,12 +6,16 @@ import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.Consumer;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.createengines.CreateEngines;
 import com.createengines.content.pack.BenchtopDesignerBlock;
 import com.createengines.content.pack.PackSize;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -52,6 +56,10 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	public static final int ROW = 14;
 	/** Try the build out, {@link #x} the throttle and {@link #y} the load, or with {@link #argument} 0 stop. Sent again while it runs. */
 	public static final int TRY = 15;
+	/** Begin a draft, or with {@link #argument} 0 end it, buying what stands on it. */
+	public static final int DRAFT = 16;
+	/** Build a draft with the item whose registry number is {@link #argument}, or with -1 with nothing. */
+	public static final int HOLD = 17;
 
 	/** Most asks of one player answered in a tick: more than any hand makes, and no more work than a tick bears. */
 	static final int PER_TICK = 4;
@@ -79,6 +87,10 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 
 	public static DesignerAction tryOut(int container, boolean on, float throttle, float load) {
 		return new DesignerAction(container, TRY, on ? 1 : 0, BlockPos.ZERO, 0, throttle, load, 0, 0, 0, BlockPos.ZERO);
+	}
+
+	public static DesignerAction hold(int container, @Nullable Item item) {
+		return button(container, HOLD, item == null ? -1 : BuiltInRegistries.ITEM.getId(item));
 	}
 
 	private static DesignerAction aimed(int container, int kind, int argument, DesignerEditor.Aim aim, BlockPos to) {
@@ -133,6 +145,24 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			|| !(player.level() instanceof ServerLevel world) || !allow(player, world.getGameTime()))
 			return false;
 		BenchtopDesignerBlockEntity designer = menu.designer();
+		if (kind == HOLD) {
+			Item item = argument < 0 ? null : BuiltInRegistries.ITEM.byId(argument);
+			if (item == null || DraftPalette.offers(item))
+				menu.draft()
+					.choose(item);
+			return false;
+		}
+		// No step to take back either, and none before it can be: they are of the other kind of build
+		if (kind == DRAFT) {
+			boolean drafted = DesignerCommands.draft(player, designer, argument != 0);
+			if (drafted) {
+				designer.history()
+					.forget();
+				designer.changed();
+			}
+			menu.broadcastChanges();
+			return drafted;
+		}
 		// Trying the build out changes nothing, so it is no step to take back
 		if (kind == TRY) {
 			if (!(player instanceof ServerPlayer asking) || !within(x) || !within(y))
@@ -148,7 +178,7 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			case REDO -> designer.history()
 				.redo(player, designer, hand);
 			default -> designer.history()
-				.keep(player, designer, hand, () -> act(player, world, designer, hand, back));
+				.keep(player, designer, hand, () -> act(player, world, menu, hand, back));
 		};
 		// Whether there is anything to take back or do again is part of what the screen is sent
 		if (changed)
@@ -157,8 +187,8 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 		return changed;
 	}
 
-	private boolean act(Player player, ServerLevel world, BenchtopDesignerBlockEntity designer, DesignerEditor.Hand hand,
-		Consumer<ItemStack> back) {
+	private boolean act(Player player, ServerLevel world, BenchtopDesignerMenu menu, DesignerEditor.Hand hand, Consumer<ItemStack> back) {
+		BenchtopDesignerBlockEntity designer = menu.designer();
 		switch (kind) {
 			case SIZE -> {
 				if (argument < 0 || argument >= PackSize.values().length)
@@ -199,15 +229,29 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 					|| !within(x) || !within(y) || !within(z) || !Float.isFinite(yaw) || !Float.isFinite(pitch))
 					return false;
 				DesignerEditor.Aim aim = new DesignerEditor.Aim(cell, Direction.from3DDataValue(face), new Vec3(x, y, z), yaw, pitch);
-				boolean changed = row
-					? DesignerStroke.draw(player, world, designer.getBlockPos(), designer.build(), aim, to, argument, hand, back)
-					: DesignerEditor.apply(player, world, designer.getBlockPos(), designer.build(), DesignerEditor.Op.values()[kind], aim,
-						argument, hand, back);
+				boolean changed;
+				if (designer.build()
+					.draft()) {
+					// The player's own stacks stay out of a draft: see DesignerDraft
+					DesignerDraft draft = menu.draft();
+					changed = edit(draft.standFor(player, world), world, designer, aim, draft.hand(), drop -> {
+					});
+					draft.settle();
+				} else
+					changed = edit(player, world, designer, aim, hand, back);
 				if (changed)
 					designer.changed();
 				return changed;
 			}
 		}
+	}
+
+	private boolean edit(Player editor, ServerLevel world, BenchtopDesignerBlockEntity designer, DesignerEditor.Aim aim,
+		DesignerEditor.Hand hand, Consumer<ItemStack> back) {
+		return kind == ROW
+			? DesignerStroke.draw(editor, world, designer.getBlockPos(), designer.build(), aim, to, argument, hand, back)
+			: DesignerEditor.apply(editor, world, designer.getBlockPos(), designer.build(), DesignerEditor.Op.values()[kind], aim, argument,
+				hand, back);
 	}
 
 	private static boolean within(float share) {

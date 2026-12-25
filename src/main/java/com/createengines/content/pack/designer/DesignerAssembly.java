@@ -3,6 +3,8 @@ package com.createengines.content.pack.designer;
 import java.util.List;
 import java.util.Map;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.createengines.content.blueprint.BlueprintBuilder;
 import com.createengines.content.blueprint.BlueprintRecorder;
 import com.createengines.content.blueprint.PartPayment;
@@ -50,26 +52,9 @@ public final class DesignerAssembly {
 			return DesignerCommands.refuseDesign(player, verdict);
 
 		SchematicLevel fresh = new SchematicLevel(PackedEngine.CORNER, designer.getLevel());
-		for (BlockPos at : blocks) {
-			BlockState state = build.level()
-				.getBlockState(at);
-			if (state.hasProperty(BlockStateProperties.WATERLOGGED))
-				state = state.setValue(BlockStateProperties.WATERLOGGED, false);
-			fresh.setBlock(at, state, 3);
-		}
-		PartPayment bill = new PartPayment();
-		for (BlockPos at : blocks) {
-			BlockState state = build.level()
-				.getBlockState(at);
-			String id = BuiltInRegistries.BLOCK.getKey(state.getBlock())
-				.toString();
-			Map<String, Integer> dials = BlueprintRecorder.dials(build.level(), at, id);
-			BlueprintBuilder.setDials(fresh, at, new Blueprint.Part(0, 0, 0, id, Map.of(), dials));
-			// A part left off the bill would be one a Deployer line fits for nothing
-			if (!bill.add(state, dials))
-				return DesignerCommands.refuse(player, "blueprint.build.unbuildable", state.getBlock()
-					.getName());
-		}
+		PartPayment bill = asNew(player, designer, fresh);
+		if (bill == null)
+			return false;
 
 		PackSize size = designer.packSize();
 		PackedDesign design;
@@ -89,6 +74,59 @@ public final class DesignerAssembly {
 			return false;
 		DesignerCommands.give(player, PackPlan.plan(PackPlan.write(PackedEngineBlockEntity.packedTag(design, size, casing), bill)));
 		return say(player, "designer.printed");
+	}
+
+	/**
+	 * Pays for a draft's parts and stands them on the designer as new: as printed on a plan, without what was poured in. The
+	 * build is then an ordinary one.
+	 */
+	static boolean buy(Player player, BenchtopDesignerBlockEntity designer) {
+		DesignerBuild build = designer.build();
+		BlockPos corner = build.corner();
+		if (corner == null)
+			return false;
+		SchematicLevel fresh = new SchematicLevel(PackedEngine.CORNER, designer.getLevel());
+		PartPayment bill = asNew(player, designer, fresh);
+		if (bill == null)
+			return false;
+		PackedDesign bought = PackedDesign.kept(fresh, build.blocks());
+		if (!DesignerCommands.pays(player, designer, bill))
+			return false;
+		build.load(bought, corner);
+		build.draft(false);
+		return say(player, "designer.draft.bought");
+	}
+
+	/**
+	 * Lays what stands on the designer out in {@code fresh} as its parts make it, turned and set the same, and adds up what they
+	 * are. Null, with the player told why, when a part of it cannot be bought that way.
+	 */
+	private static @Nullable PartPayment asNew(Player player, BenchtopDesignerBlockEntity designer, SchematicLevel fresh) {
+		DesignerBuild build = designer.build();
+		List<BlockPos> blocks = build.blocks();
+		for (BlockPos at : blocks) {
+			BlockState state = build.level()
+				.getBlockState(at);
+			if (state.hasProperty(BlockStateProperties.WATERLOGGED))
+				state = state.setValue(BlockStateProperties.WATERLOGGED, false);
+			fresh.setBlock(at, state, 3);
+		}
+		PartPayment bill = new PartPayment();
+		for (BlockPos at : blocks) {
+			BlockState state = build.level()
+				.getBlockState(at);
+			String id = BuiltInRegistries.BLOCK.getKey(state.getBlock())
+				.toString();
+			Map<String, Integer> dials = BlueprintRecorder.dials(build.level(), at, id);
+			BlueprintBuilder.setDials(fresh, at, new Blueprint.Part(0, 0, 0, id, Map.of(), dials));
+			// A part left off the bill would be one handed over for nothing
+			if (!bill.add(state, dials) || DesignerLinks.chained(build.level(), at)) {
+				DesignerCommands.refuse(player, "blueprint.build.unbuildable", state.getBlock()
+					.getName());
+				return null;
+			}
+		}
+		return bill;
 	}
 
 	/** Builds a plan's pack by hand: its parts and a casing from the designer's stash and the player. The plan is kept. */

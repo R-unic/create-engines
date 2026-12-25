@@ -130,6 +130,11 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		return saved;
 	}
 
+	/** On the client: whether the build is a draft. */
+	public boolean drafting() {
+		return DesignerBuild.drafted(seen);
+	}
+
 	/** On the client: whether a step can be taken back. */
 	public boolean canUndo() {
 		return undos > 0;

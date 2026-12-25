@@ -61,6 +61,8 @@ public final class DesignerCommands {
 		List<BlockPos> blocks = build.blocks();
 		if (blocks.isEmpty())
 			return refuse(player, "designer.empty");
+		if (build.draft())
+			return refuse(player, "designer.draft.no_pack");
 		PackRules.Result verdict = PackRules.check(build.level(), blocks);
 		if (!verdict.accepted())
 			return refuseDesign(player, verdict);
@@ -113,7 +115,9 @@ public final class DesignerCommands {
 			return refuse(player, "designer.too_big");
 		designer.build()
 			.load(design, corner);
-		if (!player.isCreative()) {
+		// A draft only copies the engine: it stays in the hand
+		if (!player.isCreative() && !designer.build()
+			.draft()) {
 			ItemStack left = held.copy();
 			left.shrink(1);
 			hand.set(left);
@@ -134,7 +138,8 @@ public final class DesignerCommands {
 		BlockPos corner = centred(design.size());
 		if (corner == null)
 			return refuse(player, "designer.too_big");
-		if (!pays(player, designer, PackPlan.bill(packed)))
+		if (!designer.build()
+			.draft() && !pays(player, designer, PackPlan.bill(packed)))
 			return false;
 		designer.build()
 			.load(design, corner);
@@ -171,7 +176,8 @@ public final class DesignerCommands {
 			return refuse(player, "designer.too_big");
 
 		PartPayment bill = new PartPayment();
-		boolean free = player.isCreative();
+		boolean free = player.isCreative() || designer.build()
+			.draft();
 		for (Blueprint.Part part : blueprint.parts()) {
 			BlockState state = BlueprintBuilder.stateOf(part);
 			if (state == null)
@@ -244,6 +250,22 @@ public final class DesignerCommands {
 		return true;
 	}
 
+	/**
+	 * Begins a draft on an empty designer, or ends one: an empty draft just stops, one with something on it has its parts
+	 * bought ({@link DesignerAssembly#buy}).
+	 */
+	public static boolean draft(Player player, BenchtopDesignerBlockEntity designer, boolean on) {
+		DesignerBuild build = designer.build();
+		if (on == build.draft())
+			return false;
+		if (!on && !build.isEmpty())
+			return DesignerAssembly.buy(player, designer);
+		if (on && !build.isEmpty())
+			return refuse(player, "designer.draft.not_empty");
+		build.draft(on);
+		return true;
+	}
+
 	/** Takes everything off the designer, parts into the stash. */
 	public static boolean clear(Player player, ServerLevel world, BenchtopDesignerBlockEntity designer, Consumer<ItemStack> back) {
 		DesignerBuild build = designer.build();
@@ -259,7 +281,7 @@ public final class DesignerCommands {
 				.isAir())
 				continue;
 			List<ItemStack> drops = DesignerLinks.breakOff(world, build.level(), at, designer.getBlockPos(), player);
-			if (!player.isCreative())
+			if (!player.isCreative() && !build.draft())
 				drops.forEach(back);
 		}
 		build.clear();

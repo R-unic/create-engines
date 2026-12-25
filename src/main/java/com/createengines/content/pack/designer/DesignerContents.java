@@ -5,7 +5,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 
-/** What a broken designer leaves behind: its stash, and every block of its build as breaking that block would. */
+/** What a broken designer leaves behind: its stash, and every block of its build as breaking that block would, save a draft's. */
 public final class DesignerContents {
 
 	private DesignerContents() {
@@ -15,6 +15,8 @@ public final class DesignerContents {
 		BlockPos at = designer.getBlockPos();
 		for (BlockPos block : designer.highestFirst())
 			if (!designer.build()
+				.draft()
+				&& !designer.build()
 				.level()
 				.getBlockState(block)
 				.isAir())

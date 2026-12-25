@@ -24,8 +24,11 @@ public final class DesignerBuild {
 
 	private static final String DESIGN = "design";
 	private static final String AT = "at";
+	private static final String DRAFT = "draft";
 
 	private final Level world;
+	/** A draft's parts are no one's: see {@link DesignerDraft}. Kept with the build, so that the two cannot come apart. */
+	private boolean draft;
 	private final DesignerLinks links = new DesignerLinks();
 	private final @Nullable DesignOutlet heard;
 	private DesignLevel level;
@@ -39,6 +42,20 @@ public final class DesignerBuild {
 		this.world = world;
 		this.heard = heard;
 		clear();
+	}
+
+	/** Whether what stands here was set down without being paid for, so none of it may leave the designer. */
+	public boolean draft() {
+		return draft;
+	}
+
+	void draft(boolean draft) {
+		this.draft = draft;
+	}
+
+	/** Whether a tag {@link #save} or {@link #seen} wrote is of a draft. */
+	public static boolean drafted(CompoundTag tag) {
+		return tag.getBoolean(DRAFT);
 	}
 
 	/** The belt or chain being run through it. */
@@ -88,7 +105,7 @@ public final class DesignerBuild {
 		level.forget();
 	}
 
-	/** Empties the designer. */
+	/** Empties the designer; a draft stays one. */
 	public void clear() {
 		if (level != null)
 			level.forget();
@@ -109,6 +126,8 @@ public final class DesignerBuild {
 	/** The build as the designer saves it; empty with nothing standing. */
 	public CompoundTag save() {
 		CompoundTag tag = new CompoundTag();
+		if (draft)
+			tag.putBoolean(DRAFT, true);
 		BlockPos corner = corner();
 		if (corner == null)
 			return tag;
@@ -125,6 +144,7 @@ public final class DesignerBuild {
 	 */
 	public void read(CompoundTag tag) {
 		clear();
+		draft = drafted(tag);
 		if (!tag.contains(DESIGN))
 			return;
 		int[] at = tag.getIntArray(AT);
@@ -136,6 +156,8 @@ public final class DesignerBuild {
 	/** The same as a client is told of it: each block entity's update tag, not what it saves. Empty with nothing standing. */
 	public CompoundTag seen() {
 		CompoundTag tag = new CompoundTag();
+		if (draft)
+			tag.putBoolean(DRAFT, true);
 		BlockPos corner = corner();
 		if (corner == null)
 			return tag;

@@ -4045,6 +4045,10 @@ Stages (each one ships and commits alone):
    - Heat forecast: each size is run flat out until its block settles (`SustainedRating`, `DesignerMeasuring`).
    - Dyno tab: curves, a pinned run to compare with, the three sizes (`DesignerDyno`).
    - Run tab: a live copy on a throttle and a load, with its sound (`DesignerTrial`, `BenchRun`, `DesignerRunControls`).
+   - Draft mode: a whole build is a draft or it is not. It starts on an empty designer, its parts come from a list on the
+     screen (`DraftPalette`, the `draft_parts` tag) and are used by a stand-in that pays and receives nothing
+     (`DesignerDraft`). It cannot be packed and drops nothing when the designer is broken; leaving it with something built
+     buys every part as a printed plan counts them.
 
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.

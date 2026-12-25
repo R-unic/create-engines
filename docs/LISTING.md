@@ -204,7 +204,10 @@ changes how an existing engine behaves says so in its changelog. More on
   once a head has fuel, its torque, its power, the fuel it burns making it, whether its cylinders fire evenly, and how
   much of its power it keeps once worked flat out until its block stops warming. A **Dyno** tab draws its torque and
   power curves, keeps one pinned to compare the next against, and lists all three sizes side by side. A **Run** tab turns
-  the model on a throttle and a load of your own, with its sound, speed and temperature; nothing is used up.
+  the model on a throttle and a load of your own, with its sound, speed and temperature; nothing is used up. **Draft**, on
+  an empty designer, builds with parts you do not have, picked from a searchable list: every figure, test and printed plan
+  works, but a draft cannot be packed and nothing comes out of it until **Buy** takes all its parts, without the fuel.
+  Packs and addons add parts to the list with the `create_engines:draft_parts` item tag.
   The held block is shown in place before it is put down, and R turns it. Dragging with a block draws a straight row or
   column of it, shown before you let go and taken back as one step; dragging with a part fits one to each block it crosses.
   A middle click takes more of the block pointed at, Ctrl and the wheel sets a block's dial (a throw's angle, a cam's lobe), and the wrench and the Timing

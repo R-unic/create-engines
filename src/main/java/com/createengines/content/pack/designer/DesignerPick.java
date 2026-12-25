@@ -16,7 +16,9 @@ final class DesignerPick {
 	}
 
 	static boolean pick(Player player, BenchtopDesignerBlockEntity designer, BlockPos cell, DesignerEditor.Hand hand) {
-		if (!DesignerGrid.holds(cell))
+		// A draft's parts are picked on the screen, from its palette
+		if (!DesignerGrid.holds(cell) || designer.build()
+			.draft())
 			return false;
 		SchematicLevel design = designer.build()
 			.level();

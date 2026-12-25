@@ -47,6 +47,22 @@ final class CEDesignerLang {
 		raw("designer.screen.mode.run.tip", "Try it: a throttle, a load, and how it sounds. Nothing is used up");
 		raw("designer.screen.pin", "Pin");
 		raw("designer.screen.tip.pin", "Keep this curve on the graph to compare the next with; click again to let it go");
+		REGISTRATE.addRawLang("tag.item.create_engines.draft_parts", "Draft Parts");
+		raw("designer.screen.draft", "Draft");
+		raw("designer.screen.tip.draft", "Design with parts you do not have. They cost nothing, and nothing built of them can be taken out");
+		raw("designer.screen.tip.draft.not_empty", "Clear the designer to start a draft");
+		raw("designer.screen.tip.draft.leave", "Leave the draft");
+		raw("designer.screen.tip.draft.buy_first", "Buy its parts, or clear it, to leave the draft");
+		raw("designer.screen.buy", "Buy");
+		raw("designer.screen.tip.buy",
+			"Pay for its parts from the stash and your pockets and make it real. Fuel and other contents are not kept");
+		raw("designer.screen.bag", "Bag");
+		raw("designer.screen.tip.bag", "Your own inventory, to take a blueprint or a plan from");
+		raw("designer.screen.search", "Search parts");
+		raw("designer.screen.tip.pack.draft", "A draft cannot be packed: buy its parts first");
+		raw("designer.draft.not_empty", "Clear the designer to start a draft");
+		raw("designer.draft.no_pack", "A draft cannot be packed: buy its parts first");
+		raw("designer.draft.bought", "Parts bought: the design is real");
 		raw("designer.screen.flat_out", "Flat out");
 		raw("designer.screen.tip.flat_out", "Worked flat out its block settles at %1$s and it keeps %2$s%% of its power");
 		raw("designer.screen.tip.flat_out.cool", "Radiators in the design give it more back");
@@ -87,7 +103,7 @@ final class CEDesignerLang {
 		raw("designer.screen.corner", "Next corner");
 		raw("designer.screen.places", "Place %1$s");
 		raw("designer.screen.turns", " (R turns it)");
-		raw("designer.screen.row", "Let go to lay %1$s: %2$s (right click gives up)");
+		raw("designer.screen.row", "%1$s x %2$s, right click cancels");
 		raw("designer.screen.blocked", "%1$s does not fit there");
 		raw("designer.screen.link.start", "Click to start it here");
 		raw("designer.screen.link.on", "Click to run it on to here");
