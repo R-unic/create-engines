@@ -417,6 +417,12 @@ public class StressWorldGameTests {
 	// ---------------------------------------------------------------------------------------------------------------
 
 	/**
+	 * The clear spell the GameTest server itself starts with. A shorter one ends inside the run on 1.20.1, whose test world
+	 * keeps the weather cycle on: it rains the moment the spell is over, and puts out other tests' fires.
+	 */
+	private static final int CLEAR_FOR_GOOD = 20_000_000;
+
+	/**
 	 * Rain, thunder and the dead of night make no difference to an engine in the open. A batch of its own: the storm is over
 	 * every test running, and rain puts fires out.
 	 */
@@ -432,7 +438,7 @@ public class StressWorldGameTests {
 		helper.runAtTickTime(800, () -> {
 			CrankshaftBlockEntity crank = (CrankshaftBlockEntity) level.getBlockEntity(origin.offset(TestEngine.PRIMARY));
 			EngineSummary summary = crank == null ? null : crank.summary();
-			level.setWeatherParameters(6000, 0, false, false);
+			level.setWeatherParameters(CLEAR_FOR_GOOD, CLEAR_FOR_GOOD, false, false);
 			helper.assertTrue(summary != null && summary.state() == EngineState.RUNNING,
 				"A thunderstorm at night should not stop an engine: " + summary);
 			helper.succeed();

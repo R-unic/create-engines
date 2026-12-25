@@ -71,6 +71,9 @@ GameTest server and rewrites the server toml in a loop, flipping `Tuning` toggle
 - The GameTest server does not wait between ticks (an idle batch runs 20 ticks in 13 ms), so a tick count is no measure of
   work on other threads. Call `NormalPace.hold(level)` on each tick a test waits on chunk loading, saving or generation, and
   never on the ticks it measures an engine over.
+- The 1.20.1 GameTest world runs with default game rules, unlike NeoForge's: weather cycles, fire ticks and burns out, mobs
+  spawn. A test that changes the weather must put back a clear spell longer than the run (`StressWorldGameTests`), and a test
+  that needs a flame must use it within a few seconds.
 
 ## In-game looks and sound
 
