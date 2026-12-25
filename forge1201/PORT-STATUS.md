@@ -148,6 +148,16 @@ No limit was changed. If one fails again, record the figure here and look for th
 - The audit plays sound and saves the game's options in its run folder: muting the game in its own menu fails the `threads`
   checks, and the saved volume of 0 then fails every later run of that row until its `options.txt` is deleted.
 
+## Run of 2026-12-24
+
+- The Benchtop Designer's stages 2 to 5 and the 3.0 behaviour changes are on 1.20.1: `port-build` passes and all 1179
+  GameTests. Fixed on the way: the designer's screen and save on a mock player and a level-less block entity, and the port's
+  own `fuel.json` reader, which had dropped `mixture_tolerance` and `heat_factor`.
+- Create: Connected 1.2.4 needs Forge 47.4.0 (`ORG_GRADLE_PROJECT_connected=true`, `ORG_GRADLE_PROJECT_forge_version=47.4.0`);
+  its checks pass there. Create: Bits 'n' Bobs 0.0.41 the same way (`bitsnbobs`): its checks passed; not run again after the
+  fixes.
+- Not run: the client audit and compat rows locally (CI runs them on push), `port-jar`, `port-jar-neo`.
+
 ## Next
 
 1. At 2.9.0: the release record's port section, and the author's hands-on checks of the port.
