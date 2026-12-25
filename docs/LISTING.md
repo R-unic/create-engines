@@ -271,6 +271,11 @@ changes how an existing engine behaves says so in its changelog. More on
   rotor chamber's goggle status are worked out in one place, three tanks share one comparator formula, and the JEI refinery
   page draws its arrow with JEI's current call in place of one marked for removal. Nothing a player sees or a world saves
   changes.
+- Changed (looks only), **new art by Marcysto**: the Black Box and the Radiator are redrawn, the intake pipes are repainted
+  (Intake Manifold, Hi-flow Intake Manifold, and the joints of the Throttle, Carburetor and MAF Sensor), and the mod's cast iron
+  and red enamel have new paint wherever they are used. The Intake Manifold's tees now show its riveted junction. The Black
+  Box's outline moves to match its new shape; no other outline does, and no saved data or number changes. Resource packs that
+  retexture these will show differences.
 
 ## Changelog for 2.10.0
 

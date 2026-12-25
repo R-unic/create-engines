@@ -1,8 +1,8 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/intake_pipe",
-    "flange": "create_engines:block/intake_flange",
+    "pipe": "create_engines:block/hi_flow_intake_pipe",
+    "flange": "create_engines:block/hi_flow_intake_flange",
     "band": "create_engines:block/brass",
     "particle": "create_engines:block/copper"
   },
@@ -23,54 +23,54 @@
           "texture": "#pipe",
           "uv": [
             0,
-            6,
-            7,
-            13
+            8,
+            8,
+            16
           ]
         },
         "south": {
           "texture": "#pipe",
           "uv": [
             0,
-            6,
-            7,
-            13
+            8,
+            8,
+            16
           ]
         },
         "east": {
           "texture": "#pipe",
           "uv": [
             0,
-            6,
-            7,
-            13
+            8,
+            8,
+            16
           ]
         },
         "west": {
           "texture": "#pipe",
           "uv": [
             0,
-            6,
-            7,
-            13
+            8,
+            8,
+            16
           ]
         },
         "up": {
           "texture": "#pipe",
           "uv": [
             0,
-            6,
-            7,
-            13
+            8,
+            8,
+            16
           ]
         },
         "down": {
           "texture": "#pipe",
           "uv": [
             0,
-            6,
-            7,
-            13
+            8,
+            8,
+            16
           ]
         }
       }

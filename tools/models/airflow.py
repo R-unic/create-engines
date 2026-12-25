@@ -255,29 +255,38 @@ INTAKE_STYLES = ("intake", "throttle", "maf", "carb", "wide_intake")
 WIDE = {"wide_intake": (4.5, 4, 3.5), "wide_exhaust": (4, 3.5, 3)}
 
 
-def skinned(element, axis):
+def skinned(element, axis, wide=False):
     """Gives an intake pipe's box the hand drawn patch for what it is, laid so that it runs with the pipe, which lies
-    along axis (0 x, 1 y, 2 z; None for a junction): see intake_flange() and intake_pipe() in generate_textures.py. A
-    flange keeps its own texture only where it is a thin plate; the collar of a tee takes the pipe's."""
+    along axis (0 x, 1 y, 2 z; None for a junction). The patches are cut to the pipe's own pixel sizes, from
+    textures/block/intake_pipe and intake_flange, or the Hi-flow's hi_flow_intake_pipe and hi_flow_intake_flange. A
+    flange keeps its own texture only where it is a thin plate; a collar takes the pipe's, except on a Hi-flow pipe."""
     size = [element["to"][i] - element["from"][i] for i in range(3)]
     kind = element["faces"]["up"]["texture"][1:]
     plate = kind == "flange" and axis is not None and size[axis] <= 2
+    # A Hi-flow's brass band is not one of its drawn patches
+    wide = wide and kind != "band"
     for name, face in element["faces"].items():
         across, down = FACE_AXES[name]
         end_on = axis is not None and axis not in (across, down)
         if plate:
-            patch = [0, 0, 9, 9] if end_on else [0, 9, 9, 11]
+            if wide:
+                patch = [0, 0, 10, 10] if end_on else [0, 10, 10, 12]
+            else:
+                patch = [0, 0, 9, 9] if end_on else [0, 9, 9, 11]
         elif kind == "flange":
-            patch = [8, 8, 16, 16] if end_on else [8, 0, 12, 8]
+            if wide:
+                patch = [0, 0, 9, 9] if end_on else [0, 0, 3, 9]
+            else:
+                patch = [8, 8, 16, 16] if end_on else [8, 0, 12, 8]
         elif axis is None or end_on:
-            patch = [0, 6, 7, 13]
+            patch = ([0, 8, 8, 16] if axis is None else [0, 8, 7, 15]) if wide else [0, 6, 7, 13]
         else:
-            patch = [0, 0, min(7, size[axis]), 6]
+            patch = [0, 0, min(8, size[axis]), 7] if wide else [0, 0, min(7, size[axis]), 6]
         face["uv"] = patch
         # A flange edge patch runs across the pipe, the tube patch along it
         if not end_on and axis is not None and axis == (across if plate else down):
             face["rotation"] = 90
-        if kind == "flange" and not plate:
+        if kind == "flange" and not plate and not wide:
             face["texture"] = "#pipe"
     return element
 
@@ -287,7 +296,8 @@ PIPE_STYLES = {
                                    "bolt": BRASS, "particle": COPPER}),
     "exhaust_manifold": ("exhaust", {"pipe": DARK_METAL, "flange": EXHAUST_FLANGE, "collar": INDUSTRIAL,
                                      "particle": DARK_METAL}),
-    "hi_flow_intake_manifold": ("wide_intake", {"pipe": INTAKE_PIPE, "flange": INTAKE_FLANGE, "band": BRASS,
+    "hi_flow_intake_manifold": ("wide_intake", {"pipe": "create_engines:block/hi_flow_intake_pipe",
+                                                "flange": "create_engines:block/hi_flow_intake_flange", "band": BRASS,
                                                 "particle": COPPER}),
     "hi_flow_exhaust_manifold": ("wide_exhaust", {"pipe": DARK_METAL, "flange": EXHAUST_FLANGE,
                                                   "collar": INDUSTRIAL, "band": BRASS, "particle": DARK_METAL}),
@@ -331,7 +341,7 @@ def pipes():
         skin = style in ("intake", "wide_intake")
         core_elements = core(style)
         if skin:
-            core_elements = [skinned(e, None) for e in core_elements]
+            core_elements = [skinned(e, None, wide) for e in core_elements]
         write(name + "/core", textures, core_elements)
         if style == "heat":
             for level, glow in (("kindled", MAGMA), ("seething", LAVA)):
@@ -340,7 +350,7 @@ def pipes():
         if name.endswith("_manifold"):
             # Fittings for the shapes a run takes, drawn along z (the north-south axis) and turned for the others
             elbow = core(style)[0] if wide else box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")
-            write(name + "/core_elbow", textures, [skinned(elbow, None) if skin else elbow])
+            write(name + "/core_elbow", textures, [skinned(elbow, None, wide) if skin else elbow])
             for axis, direction in (("x", "east"), ("y", "up"), ("z", "north")):
                 if wide:
                     tube, node, collar = WIDE[style]
@@ -352,14 +362,17 @@ def pipes():
                 for shape, pieces in (("straight", straight), ("tee", tee)):
                     pieces = [oriented(e, direction) for e in pieces]
                     if skin:
-                        pieces = [skinned(e, "xyz".index(axis)) for e in pieces]
+                        pieces = [skinned(e, "xyz".index(axis), wide) for e in pieces]
+                    if shape == "tee" and name == "intake_manifold":
+                        # The intake's tee is its riveted junction (Marcysto's design, PR #16)
+                        pieces = core_elements
                     write(name + "/core_" + shape + "_" + axis, textures, [ironed(style, e) for e in pieces])
         arms = {}
         for direction in ("north", "south", "east", "west", "up", "down"):
             arms[direction] = [oriented(e, direction) for e in arm(arm_style)]
             if style in INTAKE_STYLES:
                 along = {"east": 0, "west": 0, "up": 1, "down": 1, "north": 2, "south": 2}[direction]
-                arms[direction] = [skinned(e, along) for e in arms[direction]]
+                arms[direction] = [skinned(e, along, wide) for e in arms[direction]]
             arms[direction] = [ironed(style, e) for e in arms[direction]]
             write(name + "/arm_" + direction, textures, arms[direction])
             if name in ("exhaust_manifold", "hi_flow_exhaust_manifold"):
@@ -370,5 +383,5 @@ def pipes():
             tube, node, _ = WIDE[style]
             core_elements = [oriented(box((tube, tube, node), (16 - tube, 16 - tube, 16 - node), "pipe"), "east")]
             if skin:
-                core_elements = [skinned(e, 0) for e in core_elements]
+                core_elements = [skinned(e, 0, wide) for e in core_elements]
         write(name + "/item", textures, core_elements + arms["east"] + arms["west"])
