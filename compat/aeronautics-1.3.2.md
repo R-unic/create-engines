@@ -4,10 +4,11 @@
 something you never use, or something only the test machine runs into. And 100% does not mean you will see none: a score
 covers only what its checks try, not every way of playing the two together.
 
-[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/51848832129), with its logs and reports.
+[The run that made this score](https://github.com/R-unic/create-engines/actions/runs/51877645191), with its logs and reports.
 
 ## Failed GameTests
 
 ~~~text
-adesignenginereadstheworldatitsanchor failed at -748883, -60, 6661425! Air at the design cell should be full: 0.9860938450892236
+ashaftputbackintoarevvinglineturnsatthecurrentspeed failed at 3751625, -60, -6765992! At tick 1502 the engine stopped: engine 0.0 rpm, STALLED
+adesignenginereadstheworldatitsanchor failed at 3751441, -60, -6764654! Air at the design cell should be full: 0.9860938450892236
 ~~~
