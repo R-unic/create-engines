@@ -1,12 +1,12 @@
-# Arabic (`ar_sa`): 88% translated
+# Arabic (`ar_sa`): 87% translated
 
 | | Lines |
 |---|---|
-| In the English | 1838 |
+| In the English | 1861 |
 | Translated and shipped | 1631 |
 | of which written by people | 0 |
 | of which made by the machine | 1631 |
-| Still English | 207 |
+| Still English | 230 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 

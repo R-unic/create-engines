@@ -1,12 +1,12 @@
-# Simplified Chinese (`zh_cn`): 88% translated
+# Simplified Chinese (`zh_cn`): 87% translated
 
 | | Lines |
 |---|---|
-| In the English | 1838 |
+| In the English | 1861 |
 | Translated and shipped | 1631 |
 | of which written by people | 34 |
 | of which made by the machine | 1597 |
-| Still English | 207 |
+| Still English | 230 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
