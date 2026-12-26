@@ -23,3 +23,4 @@ _skip('needs Sable, which has no 1.20.1 build',
 _skip('drives the tutorial video, recorded on the main build only',
       'TutorialGameTests', 'TutorialHotbar', 'TutorialParts', 'TutorialScript', 'TutorialSteps')
 _skip('fuzzes 1.21 codecs the port does not have', 'CodecFuzzGameTests')
+_skip('script-made parts and the data event are KubeJS 7 only', 'CompatScriptContentGameTests')

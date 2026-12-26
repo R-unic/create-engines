@@ -188,6 +188,10 @@ No known gap.
 | ✅ | A server script can ask about a running engine |  |
 | ✅ | A script can add a refining recipe as JSON |  |
 | ✅ | A script can add a refining recipe by its name, given as one object |  |
+| ✅ | A script can add a refining recipe argument by argument |  |
+| ✅ | A script can make a fuel and give its own blocks numbers, and is told of a bad one |  |
+| ✅ | A startup script can make a cylinder, a head and a flywheel of its own |  |
+| ✅ | An engine with a script's cylinder and head runs and takes their part effect |  |
 
 ## Curios
 

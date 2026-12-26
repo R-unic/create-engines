@@ -86,6 +86,7 @@ in `serverconfig/create-server.toml`. Engine torque follows the limit. For faste
 
 The server config is grouped by topic, and every feature that changes balance can be tuned without code. Three presets ship
 in the jar (casual, standard, expert), applied with `/ce preset <name>`. Fuels, parts and refining recipes are data packs.
+On 1.21.1, KubeJS scripts can write them and make cylinders, heads and flywheels of a pack's own.
 See [PACKS.md](https://github.com/R-unic/create-engines/blob/master/docs/PACKS.md), [CONFIG.md](https://github.com/R-unic/create-engines/blob/master/docs/CONFIG.md) and [DATA.md](https://github.com/R-unic/create-engines/blob/master/docs/DATA.md).
 
 Featured modpacks: [Create Aeronautics Skyforge Chronicles](https://www.curseforge.com/minecraft/modpacks/create-aeronautics-skyforge-chronicles)
@@ -186,6 +187,11 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- New, **more for KubeJS** (1.21.1; the 1.20.1 build does not have these): a startup script can make cylinders, cylinder
+  heads and flywheels of a pack's own (`create_engines:cylinder`, `cylinder_head` and `flywheel` block types) with their own
+  textures, part effects and masses. A server script's `CreateEnginesEvents.data` adds fuels, retunes cylinders and precision
+  parts and sets pack sizes and valve timing without a JSON file, and says which entry is wrong. Refining recipes gain a typed
+  form, `event.recipes.create_engines.refining(product, feed).heat().speed().catalyst()`; the one-object form works as before.
 - New, **small engines: the Benchtop Designer and the Packed Engine**. The designer packs a whole engine into
   a **Packed Engine**, a block that takes the engine's shape at a half, a quarter or an eighth of its size, shows it running
   in miniature, takes fuel from a pipe and turns a shaft. It makes 60, 35 or 20 percent of the full engine's output, burns

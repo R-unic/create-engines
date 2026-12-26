@@ -270,7 +270,8 @@ def as_it_is(value, where):
 
 # Folders the build copies itself, or that belong to a mod with no 1.20.1 build: (namespace, folder) -> why
 NOT_HERE = {('create_engines', 'data_maps'): 'build.gradle copies it',
-            ('sable', 'physics_block_properties'): 'Sable has no 1.20.1 build'}
+            ('sable', 'physics_block_properties'): 'Sable has no 1.20.1 build',
+            ('create_engines', 'kubejs'): 'KubeJS 6, which the 1.20.1 build runs with, has no recipe schemas'}
 
 
 def ported_path(rel):

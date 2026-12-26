@@ -2,14 +2,19 @@ package com.createengines.gametest;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import com.createengines.CreateEngines;
+import com.createengines.api.EngineMilestoneEvent;
+import com.createengines.api.EngineStateChangeEvent;
 import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackRules.Role;
 import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.engine.EngineState;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
@@ -21,6 +26,8 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -86,6 +93,35 @@ public class PackDesignLevelGameTests {
 		helper.assertTrue(result.accepted(), "Nothing here is loose: " + result.reason() + " " + result.offenders());
 		helper.assertTrue(result.roles()
 			.get(at(tank.east())) == Role.FLUID, "The far end of the tank is on the fluid line");
+		helper.succeed();
+	}
+
+	/**
+	 * The public events are about engines that stand in the world. A pack's own engine runs in a design level, which has no
+	 * server and whose positions mean nothing outside it, so no addon's or script's listener is told of it.
+	 */
+	@GameTest(template = "empty", batch = "pack-design-level", timeoutTicks = 600)
+	public static void aPacksOwnEngineIsNotReportedToListeners(GameTestHelper helper) {
+		PackedDesign design = PackedEngineGameTests.design(helper);
+		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(new BlockPos(0, 1, 0)), design, PackSize.HALF);
+		helper.assertTrue(pack != null, "The design should start");
+		List<Event> heard = new ArrayList<>();
+		// Lambdas, not method references: the bus reads which event each one wants from its parameter
+		Consumer<EngineStateChangeEvent> onChange = event -> heard.add(event);
+		Consumer<EngineMilestoneEvent> onMilestone = event -> heard.add(event);
+		NeoForge.EVENT_BUS.addListener(onChange);
+		NeoForge.EVENT_BUS.addListener(onMilestone);
+		try {
+			// Ticked by hand, so nothing but this pack can post in between
+			for (int i = 0; i < 400; i++)
+				pack.tick();
+		} finally {
+			NeoForge.EVENT_BUS.unregister(onChange);
+			NeoForge.EVENT_BUS.unregister(onMilestone);
+		}
+		helper.assertTrue(pack.summary() != null && pack.summary()
+			.state() == EngineState.RUNNING, "The pack should run, or this checks nothing: " + pack.summary());
+		helper.assertTrue(heard.isEmpty(), "A listener was told of a pack's own engine " + heard.size() + " times");
 		helper.succeed();
 	}
 

@@ -15,6 +15,8 @@ import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
+import com.google.gson.JsonParser;
+
 /**
  * The parts of the public surface that {@link ApiSurfaceTest} cannot see: what a KubeJS script can name (the
  * {@code CreateEngines} global, the two script events and what an event gives a script) and the keys of the two data maps a
@@ -59,7 +61,35 @@ class ScriptAndDataSurfaceTest {
 			out.add("script CreateEngines." + method.group(2) + "(" + method.group(3).replaceAll("\\s+", " ").trim() + ") -> "
 				+ method.group(1).replaceAll("@\\w+ ", "").trim());
 
-		String events = Files.readString(ROOT.resolve("compat/kubejs/CreateEnginesEvents.java"));
+		String content = Files.readString(ROOT.resolve("compat/kubejs/CreateEnginesContentPlugin.java"));
+		Matcher builder = Pattern.compile("blocks\\.add\\(CreateEngines\\.asResource\\(\"(\\w+)\"\\),\\s*(\\w+)\\.class").matcher(content);
+		while (builder.find()) {
+			out.add("script block type create_engines:" + builder.group(1));
+			// The methods a script chains on it, its own and those of the mod's classes it extends
+			for (String type = builder.group(2); !type.equals("BlockBuilder");) {
+				String source = read("compat/kubejs/" + type + ".java");
+				Matcher chained = Pattern.compile("public \\w*(?:Builder) (\\w+)\\(([^)]*)\\)").matcher(source);
+				while (chained.find())
+					if (!chained.group(1).equals(type))
+						out.add("script block create_engines:" + builder.group(1) + "." + chained.group(1) + "("
+							+ chained.group(2).replaceAll("\\s+", " ").trim() + ")");
+				Matcher parent = Pattern.compile("class " + type + " extends (\\w+)").matcher(source);
+				assertTrue(parent.find(), type + " extends nothing");
+				type = parent.group(1);
+			}
+		}
+
+		Matcher data = Pattern.compile("public void (\\w+)\\(([^)]*)\\)")
+			.matcher(read("compat/kubejs/EngineDataKubeEvent.java"));
+		while (data.find())
+			out.add("script data event." + data.group(1) + "(" + data.group(2).replaceAll("\\s+", " ").trim() + ")");
+
+		String schema = Files.readString(Path.of("src/main/resources/data/create_engines/kubejs/recipe_schema/refining.json"));
+		for (var key : JsonParser.parseString(schema).getAsJsonObject().getAsJsonArray("keys"))
+			out.add("script recipe create_engines.refining key " + key.getAsJsonObject().get("name").getAsString());
+
+		String events = Files.readString(ROOT.resolve("compat/kubejs/CreateEnginesEvents.java"))
+			+ Files.readString(ROOT.resolve("compat/kubejs/CreateEnginesDataEvents.java"));
 		Matcher group = Pattern.compile("EventGroup\\.of\\(\"(\\w+)\"\\)").matcher(events);
 		while (group.find())
 			out.add("script event group " + group.group(1));
@@ -148,6 +178,12 @@ class ScriptAndDataSurfaceTest {
 		assertTrue(now.contains("script event stateChanged server EngineStateKubeEvent"), "" + now);
 		assertTrue(now.contains("script event milestone server EngineMilestoneKubeEvent"), "" + now);
 		assertTrue(now.contains("script field EngineStateKubeEvent.stalled : boolean"), "" + now);
+		assertTrue(now.contains("script event data server EngineDataKubeEvent"), "" + now);
+		assertTrue(now.contains("script block type create_engines:flywheel"), "" + now);
+		assertTrue(now.contains("script block create_engines:cylinder.partEffect(Object value)"), "" + now);
+		assertTrue(now.contains("script block create_engines:flywheel.inertia(double primary)"), "" + now);
+		assertEquals(7, now.stream().filter(l -> l.startsWith("script data event.")).count());
+		assertEquals(7, now.stream().filter(l -> l.startsWith("script recipe ")).count());
 		assertTrue(now.contains("data fuel energy_per_mb required"), "" + now);
 		assertTrue(now.contains("data fuel sulfur optional"), "" + now);
 		assertTrue(now.contains("data part_stats inertia optional 1.0 range 0.1..10"), "" + now);

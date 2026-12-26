@@ -24,6 +24,11 @@ public enum CasingStyle implements StringRepresentable {
 		return name;
 	}
 
+	/** The model folder of the casing block this plate is made of (plain casing keeps its original folder). */
+	public String modelFolder() {
+		return this == PLAIN ? "engine_casing" : "engine_" + name + "_casing";
+	}
+
 	/** The casing block item that clads a part in this style, and that taking the casing off gives back. */
 	public ItemStack casingStack() {
 		return switch (this) {

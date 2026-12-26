@@ -128,6 +128,10 @@ kubejs.events | A server script is told when an engine starts running
 kubejs.engine-at | A server script can ask about a running engine
 kubejs.recipe-custom | A script can add a refining recipe as JSON
 kubejs.recipe-named | A script can add a refining recipe by its name, given as one object
+kubejs.recipe-typed | A script can add a refining recipe argument by argument
+kubejs.data | A script can make a fuel and give its own blocks numbers, and is told of a bad one
+kubejs.parts | A startup script can make a cylinder, a head and a flywheel of its own
+kubejs.parts-run | An engine with a script's cylinder and head runs and takes their part effect
 
 [curios] Curios
 curios.slot | A player has a Curios head slot for the headphones

@@ -16,9 +16,11 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.CommandSource;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
@@ -77,6 +79,11 @@ public class PackCommandGameTests {
 			.anyMatch(line -> line.contains(text));
 	}
 
+	/** Whether this is the KubeJS compatibility run, whose scripts (src/smoke/kubejs) are a pack with parts of its own. */
+	private static boolean scripted() {
+		return BuiltInRegistries.BLOCK.containsKey(ResourceLocation.fromNamespaceAndPath("kubejs", "ce_compat_cylinder"));
+	}
+
 	@GameTest(template = "empty")
 	public static void theFuelReportListsTheShippedFuelsAndFindsNothingWrongWithThem(GameTestHelper helper) throws Exception {
 		List<String> lines = run(helper, "ce fuels", 2);
@@ -127,7 +134,16 @@ public class PackCommandGameTests {
 	@GameTest(template = "empty")
 	public static void withNoAddonNoBlockNamesAPartOfItsOwn(GameTestHelper helper) throws Exception {
 		List<String> lines = run(helper, "ce parts", 2);
-		if (!mentions(lines, "none: no block names a part effect"))
+		if (scripted()) {
+			// Exactly the script's parts, and none of this mod's blocks
+			List<String> listed = lines.stream()
+				.filter(line -> line.contains(" -> "))
+				.map(line -> line.strip()
+					.split(" ")[0])
+				.toList();
+			if (!listed.equals(List.of("kubejs:ce_compat_bare_cylinder", "kubejs:ce_compat_cylinder", "kubejs:ce_compat_head")))
+				helper.fail("only the script's cylinders and head name a part effect: " + listed);
+		} else if (!mentions(lines, "none: no block names a part effect"))
 			helper.fail("with no addon the own-parts section should say none: " + lines);
 		helper.succeed();
 	}

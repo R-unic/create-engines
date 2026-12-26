@@ -1,0 +1,62 @@
+{
+	"keys": [
+		{
+			"name": "product",
+			"role": "output",
+			"type": "fluid_stack"
+		},
+		{
+			"name": "feed",
+			"role": "input",
+			"type": "flat_sized_fluid_ingredient"
+		},
+		{
+			"name": "heat",
+			"role": "other",
+			"type": "string",
+			"optional": "heated"
+		},
+		{
+			"name": "speed",
+			"role": "other",
+			"type": "double",
+			"optional": 1.0
+		},
+		{
+			"name": "catalyst",
+			"role": "input",
+			"type": {
+				"type": "custom_object",
+				"keys": [
+					{
+						"name": "ingredient",
+						"component": "ingredient"
+					},
+					{
+						"name": "feed_per_item",
+						"component": "positive_int"
+					}
+				]
+			},
+			"default_optional": true
+		},
+		{
+			"name": "compression",
+			"role": "other",
+			"type": "boolean",
+			"optional": false
+		},
+		{
+			"name": "bed",
+			"role": "other",
+			"type": "boolean",
+			"optional": false
+		}
+	],
+	"unique": ["product"],
+	"constructors": [
+		{
+			"keys": ["product", "feed"]
+		}
+	]
+}

@@ -282,7 +282,8 @@ Optional<EngineView> view = EngineApi.viewAt(level, pos);   // any block of the 
 `EngineView` is a record: `status`, `rpm`, `availableTorque`, `loadTorque`, `cylinders`, `firing`, `temperature`, `oilCondition`,
 `boost`, `health` and `cause`. It is a read-only snapshot and changes nothing.
 
-Two events are posted on `NeoForge.EVENT_BUS`, on the server thread, and cannot be cancelled:
+Two events are posted on `NeoForge.EVENT_BUS`, on the server thread, and cannot be cancelled (neither is posted for the engine
+inside a Packed Engine, which does not stand in the world):
 
 ```java
 NeoForge.EVENT_BUS.addListener((EngineStateChangeEvent e) -> {
@@ -368,7 +369,8 @@ addon to it. Copy it to start an addon that is more than a retuned part.
 
 ## A cylinder of your own
 
-A third tier of cylinder (or a head) is a block, a model and two data files, and no simulation code:
+A third tier of cylinder (or a head) is a block, a model and two data files, and no simulation code. A pack with KubeJS needs
+no Java for it at all ([INTEGRATIONS.md](INTEGRATIONS.md#blocks-of-your-own)); a mod does it like this:
 
 1. Make the block with `PartBlocks.cylinder(properties)` (or `PartBlocks.cylinderHead(properties)`), register it with the game under
    your own id with your own model and texture, and tell the mod about it with `PartBlocks.register(modBus, () -> yourBlock)`. The

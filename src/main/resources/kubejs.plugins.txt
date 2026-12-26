@@ -1,1 +1,2 @@
 com.createengines.compat.kubejs.CreateEnginesKubePlugin
+com.createengines.compat.kubejs.CreateEnginesContentPlugin
