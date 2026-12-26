@@ -9,6 +9,8 @@ import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.tool.TimingToolItem;
+import com.createengines.engine.EngineSound;
+import com.createengines.engine.EngineSummary;
 import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.registry.CEBlocks;
@@ -121,6 +123,46 @@ public class ThrottleResponseGameTests {
 			helper.assertTrue(since <= 4, "the note was told " + since + " ticks after the stab, at most 4");
 			helper.succeed();
 		});
+	}
+
+	/**
+	 * The test engine has next to nothing on its shaft, so its load never says it is being revved: the note is told how far the
+	 * throttle is open as well, and an engine with no throttle says it has none.
+	 */
+	@GameTest(template = "empty", timeoutTicks = 700, batch = "throttle-response")
+	public static void theNoteIsToldHowFarTheThrottleIsOpen(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		BlockPos body = TestEngine.AIR_INTAKE;
+		helper.runAtTickTime(60, () -> {
+			float bare = heardThrottle(helper);
+			helper.assertTrue(bare == EngineSound.NO_THROTTLE, "an engine with no throttle told of one " + bare + " open");
+			helper.setBlock(body, Blocks.AIR);
+			helper.setBlock(body, EngineRigs.placePipe(helper, CEBlocks.THROTTLE.get(), body));
+			helper.setBlock(body.west(), CEBlocks.AIR_INTAKE.getDefaultState()
+				.setValue(PortOpeningBlock.FACING, Direction.WEST));
+			signal(helper, body.above(), 6);
+		});
+		float[] before = new float[1];
+		helper.runAtTickTime(CHANGE, () -> {
+			before[0] = heardThrottle(helper);
+			helper.assertTrue(before[0] > 0 && before[0] < 0.75f, "part throttle was told as " + before[0]);
+			signal(helper, body.above(), 15);
+		});
+		helper.runAtTickTime(CHANGE + 6, () -> {
+			float open = heardThrottle(helper);
+			helper.assertTrue(open > 0.99f, "wide open was told as " + open + " after " + before[0]);
+			helper.succeed();
+		});
+	}
+
+	/** The throttle in the summary as a client reads it, back from the tag it is sent in. */
+	private static float heardThrottle(GameTestHelper helper) {
+		CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+		helper.assertTrue(crank.summary() != null, "The engine should have a summary");
+		return EngineSummary.read(crank.summary()
+			.write())
+			.sound()
+			.throttle();
 	}
 
 	/**

@@ -973,6 +973,38 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   - It changes how existing builds sound, at the author's request: a release exception to record for the next release.
     Not heard by the author yet; the sound bench was not run.
   - Tests: `NoteShockTest`; the earlier note tests kept every limit they had.
+- **A low, thumpy idle and a growl on the throttle (2026-12-25).** The author asked for idling and revving to differ more and
+  vary more: idles low and thumpy, and a growl with more high end as the throttle opens. Two things stood in the way.
+  - *The note did not know the throttle.* It went by the load alone, what the network asks against what the engine could give,
+    so an engine revved with little on its shaft kept its idle voice. The summary now carries how far the throttle is open
+    (`EngineSound.throttle`, key `SoundThrottle`, written only for an engine that has one): the mean over the cylinders of
+    throttle opening, fuel rack and governor. `NoteThrottle.worked` hears an engine wide open on an empty shaft as 85%
+    worked, and one a quarter open or less by its load as before. An engine with no Throttle, no governor and no rack that
+    redstone has moved has nothing to rev it with, and still goes by its load. The rack is remembered only while loaded.
+  - *What changes in the note* (`NoteGrowl`, after `NoteExit`). At idle the thump near 105 Hz is raised and what lies over 420 Hz
+    lowered; a diesel's edge, which is its knock, is not. From 45% load the body of the note, 130 to 500 Hz, is torn by its
+    own strength into overtones over about 520 Hz, and the deepest bass gives way. They are the firings' own overtones and not
+    noise laid on them. A muffler, cladding and distance take the growl and leave the thump. Both fade as firings run
+    together, and a dense engine, which has a growl of its own (`NoteDense`) and never ticks over, gets neither.
+  - *Variation.* Each cylinder has its own share of both, a firing that hits harder growls more, and both drift over about
+    0.6 s, an idle's thump furthest.
+  - *Level.* Both ends are held as loud as they came, so an idle is as far under a pull as it was. A running engine is
+    0.9 dB quieter at any load, which is the room the growl's crests need.
+  - *Measured offline* at 256 RPM, nine builds from a single to a V12 and two rotors. From idle to full load what lies over
+    1 kHz now rises 24 to 27 dB (it was 16 to 19), a diesel six's 9 (3). The mean frequency at idle went from 81 to 264 Hz to
+    74 to 157, at full load from 113 to 511 Hz to 145 to 573. An idle's level wanders 0.7 to 1.5 dB (0.5 to 1.1). Half load is
+    as it was, and a held pull is no less steady than before. At 80 RPM the idle's mean frequency was already low and moves by
+    50 Hz down (the diesel) to 13 up, as the thump is raised where speakers play it. A diesel's idle is still the brightest by
+    10 dB, but its knock is about 5 dB lower than it was: with less thump to keep it, its idle was as bright as its pull.
+  - *Cost.* It took the most costly voice over its budget in the whole suite (765 ns a sample of 691; the old note, 665). So a
+    note with neither end skips the work, and `NoteWhistle`, `NoteTipIn` and `ExhaustPipe` do theirs for less, with the same
+    samples out: 656 and 677 in two runs. A bark that had died away also sat in the subnormal numbers from about 40 s of
+    steady running, and no longer does.
+  - *Tried and dropped*: a narrower thump (it rang into the gaps between a V-twin's slow firings, `NoteContinuityTest`), a
+    growl from middling loads (the kinds of engine sounded more alike), and turning the growl's phase (it dulled the top).
+  - It changes how existing builds sound, at the author's request: a release exception to record for 3.0.0. Not heard by the
+    author yet; the sound bench was not run.
+  - Tests: `NoteGrowlTest`, `EngineSoundTest`, `ThrottleResponseGameTests`; the earlier note tests kept every limit they had.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a

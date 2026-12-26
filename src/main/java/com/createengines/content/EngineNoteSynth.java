@@ -248,6 +248,7 @@ public final class EngineNoteSynth {
 	/** How much more each firing cracks at the height of a tip-in bark. */
 	private static final float TIP_CRACK = 0.6f;
 	private final NoteBed bed = new NoteBed();
+	private final NoteGrowl growl;
 	private float firingsASecond;
 	private int random;
 	/** The slow drift in how hard the cylinders pull, and how far it strays ({@link NoteWander}). */
@@ -277,6 +278,7 @@ public final class EngineNoteSynth {
 		faults = new NoteFaults(seed);
 		wander = new NoteWander(seed);
 		burbles = new NoteBurbles(seed);
+		growl = new NoteGrowl(seed);
 		tune(0.5f, Voice.PLAIN);
 	}
 
@@ -680,6 +682,7 @@ public final class EngineNoteSynth {
 			reset();
 			return 0;
 		}
+		out = growl.next(out);
 		out += bed.next(out, state.strokes(), phase, rpm, combustion, firingsASecond,
 			Math.max(listening.most, 1 - highShare), exhaust.note(0)) * slam.between(1 - listening.most);
 		if (bangs.idle())
@@ -761,6 +764,8 @@ public final class EngineNoteSynth {
 		float clad = p.voice().enclosure();
 		highShare = (1 - 0.8f * listening.far) * (1 - 0.7f * clad);
 		exit.dulledBy(clad, listening.far);
+		growl.follow(load, combustion, highShare * (1 - firingMuffle), p.voice().ignition() == Ignition.COMPRESSION,
+			dense.share());
 		bangs.dulledBy(clad, listening.far);
 		burbles.follow(SLOW_EVERY / (float) SAMPLE_RATE, load, rpm / Math.max(1, topRpm),
 			p.voice().ignition() == Ignition.SPARK && brakes.idle() && combustion > 0.1f && gesture == null);
@@ -799,6 +804,7 @@ public final class EngineNoteSynth {
 		nextJitter = 0;
 		exit.clear();
 		tipIn.clear();
+		growl.clear();
 		dense.clear();
 		slam.clear();
 		firingMuffle = 0;
@@ -888,6 +894,7 @@ public final class EngineNoteSynth {
 		}
 		if (lit) {
 			slam.strike(strength * burn);
+			growl.fired(index, strength);
 			// A bigger cylinder thumps lower, and each has its own pitch within that
 			// A long run takes it lower, a stub higher
 			float run = (float) Math.sqrt(NotePitch.pipeTone(p.voice().pipe(firingOutlet)));

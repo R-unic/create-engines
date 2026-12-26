@@ -71,6 +71,8 @@ final class EngineInputs {
 	boolean mafReading;
 	boolean governing;
 	boolean commanded;
+	/** Whether redstone has moved a fuel rack since the engine was built: from then on its racks are a throttle to hear. */
+	private boolean racked;
 	/** Whether a throttle, a fuel rack or a governed speed was asked to move since {@link #takeThrottleMoved} last asked. */
 	private boolean throttleMoved;
 	private double governedTarget = Double.MAX_VALUE;
@@ -220,6 +222,7 @@ final class EngineInputs {
 			double rack = 1 - signal / 15d;
 			throttleMoved |= rack != engine.racks[i];
 			engine.racks[i] = rack;
+			racked |= rack < 1;
 		}
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
@@ -229,6 +232,35 @@ final class EngineInputs {
 			if (model != null && line >= 0)
 				model.rack = engine.racks[line];
 		}
+	}
+
+	/**
+	 * How far the engine's throttle is open for its sound ({@link EngineSound#throttle}): the mean share of a whole charge its
+	 * throttle bodies, racks and governor leave the cylinders, or none where it has nothing to hold it back.
+	 */
+	float heardThrottle() {
+		boolean fitted = racked || !engine.layout.governors()
+			.isEmpty();
+		for (int port = 0; port < engine.portOpening.length && !fitted; port++)
+			fitted = !engine.layout.ports()
+				.get(port)
+				.throttles()
+				.isEmpty();
+		if (!fitted)
+			return EngineSound.NO_THROTTLE;
+		double open = 0;
+		int counted = 0;
+		for (int i = 0; i < engine.models.size(); i++) {
+			CylinderModel model = engine.models.get(i);
+			if (model == null)
+				continue;
+			int port = engine.layout.cylinders()
+				.get(i)
+				.intake();
+			open += model.rack * model.governor * (port >= 0 ? Math.min(1, engine.portOpening[port]) : 1);
+			counted++;
+		}
+		return counted == 0 ? EngineSound.NO_THROTTLE : (float) (open / counted);
 	}
 
 	/** The racks, and with them what changes only when a player sets it: each injector's metering and MAF target. */

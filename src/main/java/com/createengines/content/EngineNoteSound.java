@@ -541,8 +541,11 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 			EngineNoteSynth.Voice.of(summary.sound()));
 	}
 
+	/** How hard the engine works, as far as it is heard: what the network asks of it, and how far its throttle is open. */
 	static float load(EngineSummary summary) {
-		return summary.availableTorque() > 0 ? Mth.clamp(summary.loadTorque() / summary.availableTorque(), 0, 1.3f) : 0;
+		float asked = summary.availableTorque() > 0 ? Mth.clamp(summary.loadTorque() / summary.availableTorque(), 0, 1.3f) : 0;
+		return NoteThrottle.worked(asked, summary.sound()
+			.throttle());
 	}
 
 	/** An idling, naturally aspirated engine cracks softly; load and boost make each firing hit harder. */

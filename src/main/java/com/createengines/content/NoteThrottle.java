@@ -23,7 +23,25 @@ final class NoteThrottle {
 	static final float COASTING = 0.5f;
 	static final float WORKING = 0.85f;
 
+	/** How open a throttle still is at an idle, and how hard an engine wide open is heard to work with nothing on its shaft. */
+	static final float SHUT = 0.25f;
+	static final float REVVED = 0.85f;
+
 	private NoteThrottle() {
+	}
+
+	/**
+	 * How hard an engine is heard to work. Its load alone does not say: revved with nothing on its shaft an engine takes a
+	 * whole charge at every firing and is as loud and hard as it sounds in life, and by its load it was still idling.
+	 *
+	 * @param asked    what the network asks of the engine against what it could give, 0 to 1.3
+	 * @param throttle how far its throttle is open, 0 to 1, or less than 0 for an engine with none, which goes by its load
+	 */
+	static float worked(float asked, float throttle) {
+		if (!(throttle > SHUT))
+			return asked;
+		float open = Math.min(1f, (throttle - SHUT) / (1 - SHUT));
+		return Math.max(asked, asked + (1 - asked) * REVVED * open);
 	}
 
 	/**

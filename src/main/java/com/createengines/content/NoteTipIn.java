@@ -30,12 +30,15 @@ final class NoteTipIn {
 
 	/** Takes up the load of this sample and gives what the level is multiplied by now, 1 or more, up to {@link #CEILING}. */
 	float next(float load, float level) {
+		// Held steady, as it is most of the time, with the last bark and dip long gone
+		if (load == last && bark == 0 && dip == 0)
+			return level;
 		float rise = Float.isNaN(last) ? 0 : (load - last) * EngineNoteSynth.SAMPLE_RATE;
 		last = load;
 		float stab = Math.max(0f, Math.min(1f, rise / FULL_STAB));
-		bark = Math.max(bark * LET_GO, stab);
+		bark = Denormals.flush(Math.max(bark * LET_GO, stab));
 		float lift = Math.max(0f, Math.min(1f, -rise / FULL_LIFT));
-		dip = Math.max(dip * DIP_LET_GO, lift);
+		dip = Denormals.flush(Math.max(dip * DIP_LET_GO, lift));
 		float turned = level * (1 + MOST * bark) * (1 - DIP * dip);
 		return Math.min(turned, Math.max(level, CEILING));
 	}

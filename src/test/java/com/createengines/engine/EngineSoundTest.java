@@ -134,6 +134,24 @@ class EngineSoundTest {
 		assertTrue(new EngineSound(new int[0], new float[0], false, 1, 0).plain());
 	}
 
+	/** The throttle is kept by every change to the shape, and one that moves is worth telling. */
+	@Test
+	void aThrottleIsPartOfTheShapeAndHeldInRange() {
+		EngineSound none = new EngineSound(new int[] {0}, new float[] {0.5f}, false, 1, 0);
+		assertEquals(EngineSound.NO_THROTTLE, none.throttle());
+		EngineSound shut = none.throttled(0);
+		EngineSound open = none.throttled(1);
+		assertFalse(none.sameAs(shut), "a shut throttle is not no throttle");
+		assertFalse(shut.sameAs(open));
+		assertTrue(open.sameAs(none.throttled(0.98f)));
+		assertEquals(1, open.asRotary(true).braking(0.5f).choked(new float[] {0.5f}).faulted(new int[] {3}).shrunk(2).throttle());
+		assertFalse(new EngineSound(new int[0], new float[0], false, 1, 0).throttled(0).plain());
+		assertEquals(1, none.throttled(40).throttle());
+		assertEquals(1, none.throttled(Float.POSITIVE_INFINITY).throttle());
+		for (float bad : new float[] {Float.NaN, -3, Float.NEGATIVE_INFINITY})
+			assertEquals(EngineSound.NO_THROTTLE, none.throttled(bad).throttle());
+	}
+
 	@Test
 	void hostileValuesAreHeldInRange() {
 		EngineSound read = EngineSound.held(new int[] {99, -5, 2}, new int[] {-400, 9000, 50, 50, 50, 50, 50}, false, Float.NaN,

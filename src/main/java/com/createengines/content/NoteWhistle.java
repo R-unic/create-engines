@@ -20,9 +20,15 @@ final class NoteWhistle {
 	/** How fast a harmonic's strength is followed: about a thirtieth of a second, a few hertz either side of it. */
 	private static final float FOLLOW = (float) (1 - Math.exp(-1 / (0.03 * EngineNoteSynth.SAMPLE_RATE)));
 
+	/** What one harmonic may keep against the rest of the sound, for {@link #MOST} of the whole. */
+	private static final float AGAINST_REST = MOST / (1 - MOST);
+	/** How many samples go by between two looks for harmonics too faint to follow: far fewer than one takes to fade to a subnormal. */
+	private static final int SETTLED_EVERY = 256;
+
 	private final float[] real = new float[LAST + 1];
 	private final float[] imaginary = new float[LAST + 1];
 	private float power;
+	private int unsettled;
 
 	/**
 	 * The sample with any harmonic that stands out turned down.
@@ -32,7 +38,11 @@ final class NoteWhistle {
 	 * @param share          how much of the excess to take, 0 to 1
 	 */
 	float next(float sample, double turns, float firingsASecond, float share) {
-		power = Denormals.flush(power + FOLLOW * (sample * sample - power));
+		if (++unsettled >= SETTLED_EVERY)
+			settle();
+		float[] real = this.real;
+		float[] imaginary = this.imaginary;
+		power += FOLLOW * (sample * sample - power);
 		double angle = 2 * Math.PI * (turns - Math.floor(turns));
 		float stepCos = NoteMath.sin(angle + Math.PI / 2);
 		float stepSin = NoteMath.sin(angle);
@@ -43,19 +53,28 @@ final class NoteWhistle {
 			float turned = cos * stepCos - sin * stepSin;
 			sin = sin * stepCos + cos * stepSin;
 			cos = turned;
-			float re = real[harmonic] = Denormals.flush(real[harmonic] + FOLLOW * (sample * cos - real[harmonic]));
-			float im = imaginary[harmonic] = Denormals.flush(imaginary[harmonic]
-				+ FOLLOW * (sample * sin - imaginary[harmonic]));
+			float re = real[harmonic] += FOLLOW * (sample * cos - real[harmonic]);
+			float im = imaginary[harmonic] += FOLLOW * (sample * sin - imaginary[harmonic]);
 			float hz = harmonic * firingsASecond;
 			if (hz < LOWEST_HZ || hz > HIGHEST_HZ)
 				continue;
 			float own = 2 * (re * re + im * im);
 			// Against the rest of the sound, as that is what is left beside it once its excess has gone
-			float most = Math.max(0, power - own) * MOST / (1 - MOST);
+			float rest = power - own;
+			float most = rest > 0 ? rest * AGAINST_REST : 0;
 			if (own > most)
 				taken += (1 - (float) Math.sqrt(most / own)) * 2 * (re * cos + im * sin);
 		}
 		return sample - share * taken;
+	}
+
+	private void settle() {
+		unsettled = 0;
+		power = Denormals.flush(power);
+		for (int harmonic = FIRST; harmonic <= LAST; harmonic++) {
+			real[harmonic] = Denormals.flush(real[harmonic]);
+			imaginary[harmonic] = Denormals.flush(imaginary[harmonic]);
+		}
 	}
 
 	void clear() {

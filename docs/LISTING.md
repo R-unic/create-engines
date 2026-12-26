@@ -256,6 +256,12 @@ changes how an existing engine behaves says so in its changelog. More on
   clatters instead of ticking on one note, and the steady hum under fast engines is gone. A long exhaust takes the edge off
   a diesel's knock and a spark engine's crack. Existing engines sound different;
   nothing else about them changes. No ID, key or setting changed.
+- Changed (existing engines sound different), **idles thump and throttle growls**: an idle is lower and softer, with more thump
+  and less edge, and no two firings are quite alike. On the throttle the note tears into a growl with much more high end,
+  with a share of its own for each cylinder. An engine with a Throttle, a governor or a redstone-set fuel rack is now heard to
+  open up when it is revved with nothing on its shaft, where it used to keep its idle voice until it was loaded. A muffler
+  takes the growl and leaves the thump. A diesel growls less, and still clatters at idle, a little further back. A running engine is about 1 dB
+  quieter at any load, to leave room for the growl. No ID or setting changed. New synced key `SoundThrottle`.
 - Changed, **turbos and superchargers breathe**: a turbo's whistle was close to a pure tone and is now singing air, never quite
   still, with the blades chopping the rush round it; a supercharger's whir comes a lobeful at a time under the same whine.
   Letting off the throttle, or opening a wastegate, now makes the compressor flutter: a quick run of soft bursts that slows

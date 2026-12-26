@@ -105,7 +105,10 @@ final class ExhaustPipe {
 		at = (at + 1) & (LINE - 1);
 		lows = Denormals.flush(RADIATE_POLE * lows + (1 - RADIATE_POLE) * wave);
 		float out = wave - RADIATE_LOSS * lows;
-		quiet = Denormals.flush(Math.max(Math.abs(out), quiet * 0.999f));
+		float size = Math.abs(out);
+		float fading = quiet * 0.999f;
+		// Math.max would pay here, for every pipe of every sample, to order a zero against a negative one
+		quiet = Denormals.flush(fading > size ? fading : size);
 		return out;
 	}
 
