@@ -95,6 +95,33 @@ class CombustionSettleTest {
 	}
 
 	@Test
+	void aMafSensorsShotIsReadAgainstWhatTheLinkageAndGovernorLetASparkEngineHave() {
+		Shot shot = new Shot(0.8);
+		shot.model.airMatch = 1;
+		shot.model.fuelTrim = 0.8;
+		shot.model.governor = 0.5;
+		double governed = shot.model.governedFuel();
+		assertEquals(true, governed < 0.99, "the governor is holding fuel back: " + governed);
+		shot.combustion.inject();
+		double matched = 0.8 / FUEL.airPerMb();
+		double metered = shot.model.usualShot(FUEL) * 0.8 * governed;
+		assertEquals(true, matched > metered, "more air than the linkage lets fuel for: " + matched + " " + metered);
+		assertEquals(1 - metered / matched, shot.stats.mafAdded, EPS);
+	}
+
+	@Test
+	void aMafSensorsShotIsReadAgainstWhatTheGovernorLetsACompressionEngineHave() {
+		Shot shot = new Shot(0.5);
+		shot.model.ignition = IgnitionSource.NONE;
+		shot.model.airMatch = 1;
+		shot.model.governor = 0.5;
+		shot.combustion.inject();
+		double matched = 0.5 * 0.5 / FUEL.airPerMb();
+		double metered = shot.model.usualShot(FUEL) * 0.5;
+		assertEquals(1 - matched / metered, shot.stats.mafCut, EPS);
+	}
+
+	@Test
 	void theThinAirRuleNeedsAMafSensorAShotAndAPlug() {
 		Shot noSensor = new Shot(CylinderModel.MIN_FRESH_AIR / 2);
 		noSensor.combustion.inject();

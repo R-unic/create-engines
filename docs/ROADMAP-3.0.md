@@ -4571,6 +4571,46 @@ two-stroke of its own when the block ships. No API change is needed.
 **Recipe (author, 2026-12-25):** a Mechanical Saw cuts the ports into a Cylinder, making a Ported Cylinder; a Precision
 Cylinder cut the same way makes the Precision Ported Cylinder.
 
+#### Stage 1 measured (2026-12-25; the numbers await the author)
+
+The simulation is built (`PortedDrive`); no block exists yet. `TwoStrokeTableTest` writes the full table to
+`build/reports/two-stroke.md`. Four cylinders on one crank, MAF sensor, injectors wide. Power and fuel per unit of work are
+against the Cylinder on the same fuel and parts.
+
+| Engine | Peak SU (Cylinder) | at RPM (Cylinder) | Power | Fuel per work |
+| --- | --- | --- | --- | --- |
+| Crude, plant oil | 14,200 (12,000) | 80 (80) | 1.19x | 1.12x |
+| Crude, gasoline | 26,100 (19,900) | 128 (96) | 1.31x | 1.57x |
+| Crude, ethanol | 26,300 (18,700) | 128 (96) | 1.40x | 1.49x |
+| Crude uniflow diesel, supercharger 0.5 | 40,100 (25,100) | 144 (112) | 1.59x | 1.03x |
+| Crude uniflow diesel, supercharger 1.0 | 53,400 (27,500) | 176 (144) | 1.94x | 0.98x |
+| Precision, plant oil | 23,100 (20,900) | 112 (128) | 1.11x | 1.10x |
+| Precision, gasoline | 47,500 (33,900) | 176 (160) | 1.40x | 1.29x |
+| Precision uniflow diesel, supercharger 0.5 | 65,700 (41,700) | 192 (176) | 1.57x | 0.95x |
+
+- **Low down**, crude gasoline: torque 3.65 at 16 RPM and 3.62 at 64 against the Cylinder's 5.46 and 3.43; at 128, 2.60
+  against 1.88.
+- **Untuned** (no MAF sensor): with Fuel Metering at its best setting the crude gasoline engine makes 1.32x at a 75% shot
+  and plant oil 0.94x at 100%. Left at 100%, the gasoline engine stops pulling by 128 RPM.
+- **Cold:** a stone cold crankcase engine starts untuned on the starter alone, on plant oil by compression and on gasoline
+  with a plug. No hot bulb is needed to light it.
+- **Heat**, five minutes flat out with no coolant: gasoline 0.81 against 0.71, uniflow diesel 0.98 against 0.79. Both are
+  under overheating (1.2).
+
+**Figures this stage had to choose, which the design did not name** (each a constant in `PortedDrive`):
+
+- Ports flow 2x a valve's (crankcase) and 3.2x (uniflow); the crankcase pumps at 1.43 atmospheres; a turning blower
+  sends at least 1.15.
+- A spark fuel loses 30% of its shot out of the port, drawn **on top of** the shot, so tuning and lighting are unchanged.
+- One set of ports does **not** give both crankcase engines on its own. Two further figures separate them:
+  - a charge lit by compression burns three times longer, which is what keeps plant oil slow;
+  - a spark-lit charge loses up to half at a standstill, fading to none at 163 RPM, which makes the dirt bike weak low
+    down.
+- A crankcase engine burns oil as two more moving parts would. The engine does not draw it until the blocks exist.
+
+**Left for stage 3:** timing error and firing order assume a four-stroke, and the compression brake still acts on a
+crankcase engine, which has no valve.
+
 ### Temperature mods (author, 2026-12-25; planned)
 
 **Asked for by the author on 2026-12-25** as part of 3.0. **Nothing is built.** The hooks below were read from each mod's

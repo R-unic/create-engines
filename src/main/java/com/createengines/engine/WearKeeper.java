@@ -270,7 +270,7 @@ public final class WearKeeper {
 			return false;
 		for (int i = 0; i < models.size(); i++) {
 			CylinderModel model = models.get(i);
-			if (model != null && !model.ported() && !model.ignition.installed() && layout.cylinders()
+			if (model != null && !model.sparkOnly() && !model.ignition.installed() && layout.cylinders()
 				.get(i)
 				.intake() == port)
 				return true;

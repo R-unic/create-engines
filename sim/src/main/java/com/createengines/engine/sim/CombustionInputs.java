@@ -43,8 +43,17 @@ interface CombustionInputs {
 
 	double lightingHeat();
 
-	/** Whether its valves are ports, as a rotor chamber's are: it never lights itself. */
-	boolean ported();
+	/** Whether only a spark lights it, as in a rotor chamber: it never lights itself. */
+	boolean sparkOnly();
+
+	/** Share of a spark fuel's shot that leaves through the exhaust as it goes in. */
+	double shortCircuit();
+
+	/** How many times longer than usual a charge burns when nothing but compression (or a pilot) lit it. */
+	double compressionBurn();
+
+	/** Share of a spark-lit charge lost, at the speed the engine is turning now, to an exhaust port off its tune. */
+	double offTuneLoss();
 
 	/** Whether a worn plug that misses {@code share} of its sparks drops this one; counts it, so ask once a spark. */
 	boolean missesSpark(double share);

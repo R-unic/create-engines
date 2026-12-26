@@ -103,7 +103,8 @@ final class Combustion {
 	void settle() {
 		if (!burning || burningFuel == null || !hasFuel())
 			return;
-		double surplus = Math.max(0, current.fuelInjected + current.oilBled - current.freshAirAtInjection / burningFuel.airPerMb());
+		double surplus = Math.max(0,
+			current.fuelInjected - current.fuelShort + current.oilBled - current.freshAirAtInjection / burningFuel.airPerMb());
 		current.fuelLate = Math.max(0, fuelPending - surplus);
 	}
 
@@ -196,8 +197,14 @@ final class Combustion {
 			current.mafCut = 1;
 			shot = 0;
 		}
-		double delivered = fuel == null ? 0 : inputs.fuelSupply().draw(shot);
+		// A crankcase two-stroke's fresh charge takes part of a spark fuel straight out of the open exhaust port. That part is
+		// drawn on top of the shot, so what stays in the cylinder, and so what the plug can light, is the shot as it was set
+		double out = fuel != null && fuel.needsSpark() ? inputs.shortCircuit() : 0;
+		double delivered = fuel == null ? 0 : inputs.fuelSupply().draw(shot / (1 - out));
 		current.fuelInjected += delivered;
+		double lost = delivered * out;
+		current.fuelShort += lost;
+		double kept = delivered - lost;
 		current.freshAirAtInjection = air;
 		current.compressionTemp = Math.max(current.compressionTemp, charge.temperature);
 		// Oil past a turbo's seal: nothing that meters the shot has a say in it, so it comes even when the shot is nothing
@@ -208,13 +215,13 @@ final class Combustion {
 				return;
 		} else {
 			if (air >= CylinderModel.MIN_FRESH_AIR)
-				current.equivalence = delivered * fuel.airPerMb() / air;
+				current.equivalence = kept * fuel.airPerMb() / air;
 			evaporativeCooling = fuel.chargeCooling() * Math.min(current.equivalence, MAX_COOLED_EQUIVALENCE);
-			fuelPending += delivered;
+			fuelPending += kept;
 			burningFuel = fuel;
 		}
 		if (oil > 0)
-			addSealOil(usable(inputs.sealFuel()), oil, delivered, air);
+			addSealOil(usable(inputs.sealFuel()), oil, kept, air);
 		timeSinceInjection = 0;
 	}
 
@@ -303,9 +310,17 @@ final class Combustion {
 		double air = charge.fresh * charge.moles;
 		burnEquivalence = air < CylinderModel.MIN_FRESH_AIR ? CylinderModel.RICH_LIMIT
 			: fuelPending * burningFuel.airPerMb() / air;
+		// Below the speed its exhaust is tuned for, a spark two-stroke loses some of a charge the plug has already judged
+		if (inputs.ignition().installed()) {
+			double offTune = fuelPending * inputs.offTuneLoss();
+			fuelPending -= offTune;
+			current.fuelShort += offTune;
+		}
 		burnRate = fuelPending
 			/ InjectorAssist.burn(PlasmaIgnition.burn(IgnitionCoil.burn(inputs.burnDuration(), coiledBurn), plasmaBurn), assisted)
 			* Mixture.flameSpeed(burnEquivalence, burningFuel.mixtureTolerance());
+		if (!inputs.ignition().installed())
+			burnRate /= inputs.compressionBurn();
 		// A spark engine's charge that the boost has already squeezed past its autoignition point burns early and loses
 		// power for it. A compression engine lights itself on purpose, so it loses nothing, and neither does an unboosted
 		// engine: a charge runs hotter with speed alone, and that is the engine's business, not the boost's.
@@ -326,7 +341,7 @@ final class Combustion {
 		if (!burning) {
 			timeSinceInjection += dt;
 			// A rotor's long, thin chamber loses too much heat to its walls for the charge to light itself: only a plug will
-			if (inputs.ported() || timeSinceInjection < InjectorAssist.delay(inputs.ignitionDelay(), assisted))
+			if (inputs.sparkOnly() || timeSinceInjection < InjectorAssist.delay(inputs.ignitionDelay(), assisted))
 				return;
 			boolean piloted = false;
 			// A spark fuel in an engine with no plug is lit by a pilot shot or not at all, however hot boost has made the

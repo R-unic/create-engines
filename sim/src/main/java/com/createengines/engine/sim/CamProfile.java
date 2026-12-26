@@ -26,6 +26,19 @@ public record CamProfile(double intakeOpen, double intakeClose, double exhaustOp
 	 */
 	public static final CamProfile ROTARY = new CamProfile(700, 230, 500, 20, 340, 350);
 
+	/**
+	 * A crankcase two-stroke's ports, in cycle degrees of 720 to one turn of the crank (0 at bottom dead centre): the transfer
+	 * port is open for 55 degrees of crank either side of it and the exhaust port for 80. Both are cut in the barrel, so they
+	 * are even about bottom dead centre and the engine runs either way round.
+	 */
+	public static final CamProfile CRANKCASE = new CamProfile(610, 110, 560, 160, 330, 340);
+
+	/**
+	 * A uniflow two-stroke, in the same degrees: intake ports for 50 degrees of crank either side of bottom dead centre, and
+	 * exhaust valves that open 85 degrees before it and shut with the ports.
+	 */
+	public static final CamProfile UNIFLOW = new CamProfile(620, 100, 550, 100, 330, 340);
+
 	/** The tables built so far, the {@link TableCache#LIMIT} most recently asked for (every distinct profile makes its own). */
 	private static final Map<CamProfile, Curve[]> CURVES = TableCache.create();
 

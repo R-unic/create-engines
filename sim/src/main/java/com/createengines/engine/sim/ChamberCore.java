@@ -362,8 +362,23 @@ public final class ChamberCore {
 		}
 
 		@Override
-		public boolean ported() {
+		public boolean sparkOnly() {
 			return false;
+		}
+
+		@Override
+		public double shortCircuit() {
+			return 0;
+		}
+
+		@Override
+		public double compressionBurn() {
+			return 1;
+		}
+
+		@Override
+		public double offTuneLoss() {
+			return 0;
 		}
 
 		@Override

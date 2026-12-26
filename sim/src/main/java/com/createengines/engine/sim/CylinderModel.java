@@ -125,6 +125,11 @@ public final class CylinderModel implements Breather {
 	public double intakePressure = 1;
 	/** How many times the air's own oxygen the charge holds: 1 unless a {@link Nitrous} vaporiser is feeding this cylinder. */
 	double nitrousCharge = 1;
+	/**
+	 * The density of the air a turning blower is feeding this cylinder from, 0 with no turning blower. Only a uniflow two-stroke
+	 * reads it: it passes no air without one.
+	 */
+	public double scavengeDensity = 0;
 	/** Temperature of that air: compressing it heats it, which costs some of the density the pressure bought. */
 	public double intakeTemperature = 1;
 	/**
@@ -177,8 +182,8 @@ public final class CylinderModel implements Breather {
 		this(spec, profile, tdcCrankAngle, camshaft, lobeAngle, CycleDrive.PISTON);
 	}
 
-	private CylinderModel(CylinderSpec spec, CamProfile profile, double tdcCrankAngle, @Nullable Camshaft camshaft,
-						  double lobeAngle, CycleDrive drive) {
+	CylinderModel(CylinderSpec spec, CamProfile profile, double tdcCrankAngle, @Nullable Camshaft camshaft,
+				  double lobeAngle, CycleDrive drive) {
 		this.spec = spec;
 		this.geometry = spec.geometry();
 		this.profile = profile;
@@ -189,7 +194,21 @@ public final class CylinderModel implements Breather {
 		this.dialAngle = lobeAngle;
 		this.lobeAngle = lobeAngle;
 		this.drive = drive;
+		drive.fit(camshaft);
 		resetGas();
+	}
+
+	/** A two-stroke that the crankcase pumps, with both ports cut in its barrel and no camshaft (see {@link PortedDrive}). */
+	public static CylinderModel crankcase(CylinderSpec spec, double tdcCrankAngle) {
+		return new CylinderModel(spec, CamProfile.CRANKCASE, tdcCrankAngle, null, 0, PortedDrive.CRANKCASE);
+	}
+
+	/**
+	 * A two-stroke with intake ports in its barrel and exhaust valves and an injector on a camshaft geared 1:1, which runs
+	 * only while a blower turns. Its lobe is in time set to the piston's own top dead centre angle.
+	 */
+	public static CylinderModel uniflow(CylinderSpec spec, double tdcCrankAngle, @Nullable Camshaft camshaft, double lobeAngle) {
+		return new CylinderModel(spec, CamProfile.UNIFLOW, tdcCrankAngle, camshaft, lobeAngle, PortedDrive.UNIFLOW);
 	}
 
 	/**
@@ -220,6 +239,32 @@ public final class CylinderModel implements Breather {
 		return drive.ported();
 	}
 
+	/** Whether only a spark lights a charge here, as in a rotor chamber. */
+	public boolean sparkOnly() {
+		return drive.sparkOnly();
+	}
+
+	/** The oil burned with the charge, as the {@link Lubrication} demand of this many moving parts beyond the oiled ones. */
+	public double burntOilParts() {
+		return drive.burntOilParts();
+	}
+
+	double shortCircuit() {
+		return drive.shortCircuit();
+	}
+
+	double compressionBurn() {
+		return drive.compressionBurn();
+	}
+
+	double offTuneLoss() {
+		// Only a two-stroke piston answers, and its step is in crank degrees
+		return drive.offTuneLoss(stepDelta / stepDt / 6);
+	}
+
+	/** The degrees and seconds of the step being taken, for the speed the engine is turning at. */
+	private double stepDelta, stepDt = 1;
+
 	/** How many degrees of this cylinder's own cycle go by for each degree the shaft turns. */
 	public double angleScale() {
 		return drive.scale();
@@ -230,7 +275,7 @@ public final class CylinderModel implements Breather {
 		return drive.timed(camshaft);
 	}
 
-	/** Shaft degrees one four-stroke cycle of this cylinder takes: two turns for a piston, three for a rotary chamber. */
+	/** Shaft degrees one cycle of this cylinder takes: two turns for a four-stroke piston, three for a rotary chamber, one for a two-stroke. */
 	public double cycleDegrees() {
 		return drive.cycleDegrees();
 	}
@@ -364,6 +409,7 @@ public final class CylinderModel implements Breather {
 		copy.exhaustLowSpeedLoss = exhaustLowSpeedLoss;
 		copy.intakePressure = intakePressure;
 		copy.intakeTemperature = intakeTemperature;
+		copy.scavengeDensity = scavengeDensity;
 		copy.airChill = airChill;
 		copy.coldness = coldness;
 		copy.hotness = hotness;
@@ -522,7 +568,9 @@ public final class CylinderModel implements Breather {
 			double fullShot = airMatch > 0
 				? Math.min(airLimit * airMatch, InjectorAssist.limit(injectorLimit(fuel), last.assistedShots))
 				: usualShot(fuel) * metering * fuelTrim;
-			scale = Math.max(1, Math.min(fullShot, airLimit) / last.fuelBurned);
+			// A two-stroke that lost part of its shot out of the exhaust loses that part of a full one too
+			double kept = last.fuelShort > 0 ? (1 - last.fuelShort / last.fuelInjected) / (1 - drive.shortCircuit()) : 1;
+			scale = Math.max(1, Math.min(fullShot * kept, airLimit) / last.fuelBurned);
 		}
 		// A rotary chamber takes a turn and a half of the shaft to do what a piston does in two
 		return last.work * scale * SimMath.CYCLE / cycleDegrees();
@@ -584,6 +632,8 @@ public final class CylinderModel implements Breather {
 	 */
 	double step(double pistonFrom, double delta, double camFrom, double camDelta, double dt) {
 		final Charge charge = this.charge;
+		stepDelta = delta;
+		stepDt = dt;
 		double v0 = geometry.volume(pistonFrom);
 		double v1 = geometry.volume(pistonFrom + delta);
 
@@ -593,19 +643,26 @@ public final class CylinderModel implements Breather {
 		double p1 = charge.pressure(v1);
 		double work = (0.5 * (p0 + p1) - 1) * (v1 - v0);
 
+		// A two-stroke's intake ports follow its piston whatever its cam says; every other cylinder's intake follows the cam
+		double portFrom = drive.portAngle(camFrom, pistonFrom);
+		double portDelta = drive.portDelta(camDelta, delta);
+
 		// Rule 3: valves, opened by the cam
 		if (timed()) {
 			double mid = SimMath.wrap(camFrom + camDelta / 2);
+			double port = SimMath.wrap(portFrom + portDelta / 2);
 			// A wide run's slower air rams less in at low speed; a thin run (every run before 2.8) is left untouched
 			double slow = intakeLowSpeedLoss == 0 && exhaustLowSpeedLoss == 0 ? 0
 				: PipeBore.lowSpeedShare(delta / angleScale() / dt / 6);
-			double push = intakeLowSpeedLoss == 0 ? intakePressure : intakePressure * (1 - intakeLowSpeedLoss * slow);
+			double manifold = drive.push(intakePressure, scavengeDensity);
+			double push = intakeLowSpeedLoss == 0 ? manifold : manifold * (1 - intakeLowSpeedLoss * slow);
 			double freshBefore = charge.fresh * charge.moles;
-			ports.exchangeIntake(charge, v1, spec.intakeFlow() * intakeCurve.at(mid) * intakeFactor * governedAir(), dt,
+			ports.exchangeIntake(charge, v1,
+				spec.intakeFlow() * intakeCurve.at(port) * intakeFactor * governedAir() * drive.intakeFlow(scavengeDensity), dt,
 				push, intakeTemperature, combustion.evaporativeCooling());
 			combustion.breathed(charge.fresh * charge.moles - freshBefore);
 			if (Tuning.quickThrottle)
-				topUp(mid, v1, intakePressure);
+				topUp(port, v1, manifold);
 			double exhaustLift = exhaustCurve.at(mid);
 			if (brake != 0)
 				exhaustLift += CompressionBrake.lift(mid, brake);
@@ -614,7 +671,8 @@ public final class CylinderModel implements Breather {
 				behind += ExhaustBrake.backPressure(choke);
 			if (exhaustLowSpeedLoss != 0)
 				behind += exhaustLowSpeedLoss * slow;
-			ports.exchangeExhaust(charge, v1, spec.exhaustFlow() * exhaustLift * exhaustFactor, dt, behind, current, last);
+			ports.exchangeExhaust(charge, v1, spec.exhaustFlow() * exhaustLift * exhaustFactor * drive.exhaustFlow(), dt, behind,
+				current, last);
 		}
 
 		// Rule 4: injection (triggered by the cam), ignition, combustion
@@ -629,9 +687,10 @@ public final class CylinderModel implements Breather {
 		current.peakPressure = Math.max(current.peakPressure, charge.pressure(v1));
 		current.work += work;
 
-		// A cycle ends when the cam starts the next intake stroke, or after two revolutions if the cam isn't turning
+		// A cycle ends when the cam starts the next intake stroke (a two-stroke's at bottom dead centre), or after two
+		// revolutions if the cam isn't turning
 		travelSinceCycle += delta;
-		boolean camWrapped = timed() && SimMath.crosses(camFrom, camDelta, 0);
+		boolean camWrapped = timed() && SimMath.crosses(portFrom, portDelta, 0);
 		if (camWrapped || travelSinceCycle >= SimMath.CYCLE)
 			finishCycle();
 		return work;

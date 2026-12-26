@@ -182,14 +182,14 @@ public final class Dynamometer {
 	/** Net torque, free-running speed ripple and fuel rate at {@code rpm}. */
 	private static double[] measure(EngineSimulation engine, double rpm, boolean asNew) {
 		EngineSimulation dyno = rig(engine, asNew);
-		boolean ported = false;
+		boolean longCycle = false;
 		for (CylinderModel cylinder : engine.cylinders())
-			ported |= cylinder.ported();
+			longCycle |= cylinder.cycleDegrees() > SimMath.CYCLE;
 
 		double omega = EngineSimulation.rpmToOmega(rpm);
 		double degreesPerTick = Math.toDegrees(omega * EngineSimulation.TICK);
 		// A rotary chamber's cycle is a turn and a half longer, so its first has to be spent filling and settling too
-		int ticks = (int) Math.ceil((CYCLES + (ported ? 1 : 0)) * SimMath.CYCLE / degreesPerTick) + 1
+		int ticks = (int) Math.ceil((CYCLES + (longCycle ? 1 : 0)) * SimMath.CYCLE / degreesPerTick) + 1
 			+ (engine.turbos().isEmpty() ? 0 : TURBO_WARMUP_TICKS);
 		for (int t = 0; t < ticks; t++)
 			dyno.tickDriven(omega, engine.direction());
@@ -206,7 +206,7 @@ public final class Dynamometer {
 		List<CylinderModel> copies = new ArrayList<>();
 		for (CylinderModel cylinder : engine.cylinders()) {
 			Camshaft live = cylinder.camshaft();
-			Camshaft camshaft = live == null ? null : camshafts.computeIfAbsent(live, c -> new Camshaft());
+			Camshaft camshaft = live == null ? null : camshafts.computeIfAbsent(live, Camshaft::rig);
 			CylinderModel copy = cylinder.copyOnto(camshaft);
 			copyOf.put(cylinder, copy);
 			copy.rack = 1;

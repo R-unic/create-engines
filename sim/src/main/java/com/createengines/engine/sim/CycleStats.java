@@ -11,6 +11,8 @@ public final class CycleStats {
 	 * exhaust before a slow burn is done), which is not fuel the mixture could not burn. Set as the cycle ends.
 	 */
 	public double fuelLate;
+	/** Part of {@link #fuelInjected} that left through a two-stroke's open exhaust port as it went in, never to burn. */
+	public double fuelShort;
 	/** Oil a leaking turbo seal added to the charge, in the mB of the burning fuel that holds the same energy; not drawn from any fuel tank. */
 	public double oilBled;
 	/** Charge temperature from injection until ignition: what compression achieved, compared with autoignition. */
@@ -57,11 +59,20 @@ public final class CycleStats {
 	 */
 	public double washedFraction() {
 		double fuel = fuelInjected + oilBled;
-		return fuel <= 0 ? 0 : Math.max(0, 1 - (fuelBurned + fuelLate) / fuel);
+		return fuel <= 0 ? 0 : Math.max(0, 1 - (fuelBurned + fuelLate + fuelShort) / fuel);
+	}
+
+	/**
+	 * As {@link #unburnedFraction}, of the fuel that stayed in the cylinder: what a plug and the goggles judge a mixture by,
+	 * however much a two-stroke's port let out.
+	 */
+	public double chargeUnburnedFraction() {
+		double fuel = fuelInjected - fuelShort + oilBled;
+		return fuel <= 0 ? 0 : Math.max(0, 1 - fuelBurned / fuel);
 	}
 
 	public boolean rich() {
-		return result.fired() && unburnedFraction() > Mixture.RICH_UNBURNED;
+		return result.fired() && chargeUnburnedFraction() > Mixture.RICH_UNBURNED;
 	}
 
 	/** Fired with air to spare: more than a third of the charge's air went unused. */
@@ -74,6 +85,7 @@ public final class CycleStats {
 		fuelInjected = other.fuelInjected;
 		fuelBurned = other.fuelBurned;
 		fuelLate = other.fuelLate;
+		fuelShort = other.fuelShort;
 		oilBled = other.oilBled;
 		compressionTemp = other.compressionTemp;
 		peakPressure = other.peakPressure;
@@ -99,6 +111,7 @@ public final class CycleStats {
 		fuelInjected = 0;
 		fuelBurned = 0;
 		fuelLate = 0;
+		fuelShort = 0;
 		oilBled = 0;
 		compressionTemp = 0;
 		peakPressure = 0;

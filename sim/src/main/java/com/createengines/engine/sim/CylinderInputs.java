@@ -61,7 +61,7 @@ record CylinderInputs(CylinderModel model) implements CombustionInputs {
 	@Override
 	public double drawSealOil() {
 		// A spark engine's burn is limited by its air and its plug, and a rotor chamber never lights itself
-		if (!(model.sealLeak > 0) || model.sealFuel == null || model.ignition.installed() || model.ported())
+		if (!(model.sealLeak > 0) || model.sealFuel == null || model.ignition.installed() || model.sparkOnly())
 			return 0;
 		return model.sealOil.draw(model.sealLeak * model.spec.maxFuelPerShot());
 	}
@@ -92,8 +92,23 @@ record CylinderInputs(CylinderModel model) implements CombustionInputs {
 	}
 
 	@Override
-	public boolean ported() {
-		return model.ported();
+	public boolean sparkOnly() {
+		return model.sparkOnly();
+	}
+
+	@Override
+	public double shortCircuit() {
+		return model.shortCircuit();
+	}
+
+	@Override
+	public double compressionBurn() {
+		return model.compressionBurn();
+	}
+
+	@Override
+	public double offTuneLoss() {
+		return model.offTuneLoss();
 	}
 
 	@Override

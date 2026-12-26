@@ -168,6 +168,7 @@ final class Induction {
 			cylinder.airChill = Math.min(1, airTemperature);
 			cylinder.exhaustPressure = 1;
 			cylinder.nitrousCharge = 1;
+			cylinder.scavengeDensity = 0;
 		}
 		for (int attachedI = 0, attachedN = attached.size(); attachedI < attachedN; attachedI++) {
 			Breather source = attached.get(attachedI);
@@ -220,6 +221,9 @@ final class Induction {
 			double temperature = Tuning.blend(blower.chargeTemperature(), strength);
 			for (int cylinderI = 0, cylinderN = blower.compressor().size(); cylinderI < cylinderN; cylinderI++) {
 				Breather cylinder = blower.compressor().get(cylinderI);
+				// A turning blower sweeps a two-stroke out whether or not the server lets it boost anything
+				if (blower.rpm > 0 && cylinder instanceof CylinderModel model)
+					model.scavengeDensity = density;
 				if (blower.parallel)
 					intake.add(cylinder, pressure, temperature);
 				else {

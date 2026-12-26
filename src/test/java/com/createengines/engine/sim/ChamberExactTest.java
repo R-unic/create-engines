@@ -413,7 +413,10 @@ class ChamberExactTest {
 		assertEquals(1, in.ringSeal());
 		assertEquals(0, in.rotorEarlyLoss());
 		assertEquals(0, in.rotorBoostGain());
-		assertFalse(in.ported());
+		assertFalse(in.sparkOnly());
+		assertEquals(0, in.shortCircuit());
+		assertEquals(1, in.compressionBurn());
+		assertEquals(0, in.offTuneLoss());
 		assertFalse(in.missesSpark(1));
 		assertTrue(in.sealFuel() == null);
 		assertTrue(in.assist() == InjectorAssist.NONE);

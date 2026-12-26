@@ -85,7 +85,7 @@ final class Soiling {
 		}
 
 		if (sparkPlug && current.fuelInjected > 0) {
-			double unburned = current.unburnedFraction();
+			double unburned = current.chargeUnburnedFraction();
 			if (!Tuning.sparkFouling || plasma)
 				fouling = 0;
 			else if (current.fuelBurned <= 0) {
