@@ -1,8 +1,9 @@
-"""Writes the textures of the pistons, the Wankel rotor, the oil filter and the plasma coil, drawn the way tools/generate_textures.py draws the metals.
+"""Writes the textures of the pistons, the Wankel rotor, the oil filter, the plasma coil and the precision head's cover, drawn the way tools/generate_textures.py draws the metals.
 
 Run from the repository root: python tools/part_textures.py
 """
-from generate_textures import BLUE, BRASS, CERAMIC, OXIDE, RED, SIZE, STEEL, hashed, pick, write_png
+from generate_textures import BLUE, BRASS, CERAMIC, COPPER, OXIDE, RED, ROOT, SIZE, STEEL, hashed, pick, write_png
+from preview_models import read_png
 
 # Rows of a piston's side, counted down from the top of its crown (y 6): one pixel to a row
 GROOVES = (1, 3)
@@ -125,8 +126,32 @@ def plasma_coil():
     return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
 
 
+def retoned(rows, source, target):
+    """Art drawn in one metal, redrawn in another: a pixel as light as a point along the source ramp takes the colour at the
+    same point along the target, between two steps where it falls between them."""
+    def light(colour):
+        return 0.299 * colour[0] + 0.587 * colour[1] + 0.114 * colour[2]
+
+    steps = [light(colour) for colour in source]
+
+    def pixel(p):
+        value = min(max(light(p), steps[0]), steps[-1])
+        low = next(i for i in range(len(steps) - 1) if value <= steps[i + 1])
+        part = (value - steps[low]) / (steps[low + 1] - steps[low])
+        colour = tuple(round(a + (b - a) * part) for a, b in zip(target[low], target[low + 1]))
+        return colour + (p[3],)
+
+    return [[pixel(p) for p in row] for row in rows]
+
+
+def precision_head_cover():
+    """The standard head's hand-made rocker cover, in brass."""
+    return retoned(read_png(ROOT + "/block/cylinder_head_cover.png"), COPPER, BRASS)
+
+
 def main():
     for name, rows in (
+            ("precision_cylinder_head_cover", precision_head_cover()),
             ("piston_steel", piston_side(STEEL, 7.5)), ("piston_forged", piston_side(OXIDE, 5.0)),
             ("piston_top", piston_crown(STEEL, (9.0, 9.0, 9.5, 6.0, 9.0, 10.0, 7.0, 5.0))),
             ("piston_forged_top", piston_crown(OXIDE, (5.0, 5.0, 5.5, 2.0, 5.0, 6.5, 4.0, 3.0))),

@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Two faces that point the same way, lie in the same plane and overlap fight over the pixels (z-fighting). The precision
- * head's plug and injector were first drawn for the standard head and sat flush with the cam covers and bolts on this one.
+ * head's plug and injector were first drawn for the standard head and sat flush with the covers and bolts on this one.
  * Fix a failure in {@code tools/generate_models.py}, never by loosening {@link #EPS}.
  */
 class PrecisionHeadZFightTest {
@@ -87,7 +87,9 @@ class PrecisionHeadZFightTest {
 
 	@Test
 	void noFacesOnThePrecisionHeadModelsShareAPlane() throws IOException {
-		for (String name : new String[] {"block", "block_injector", "block_plug", "block_injector_plug"}) {
+		for (String name : new String[] {"block", "block_injector", "block_plug", "block_injector_plug", "block_injector_assist",
+			"block_injector_assist_plug", "block_plug_coil", "block_injector_plug_coil", "block_injector_assist_plug_coil",
+			"block_plasma", "block_injector_plasma", "block_injector_assist_plasma"}) {
 			List<String> found = fights(read(DIR.resolve(name + ".json")));
 			assertTrue(found.isEmpty(), name + " has z-fighting faces: " + found);
 		}

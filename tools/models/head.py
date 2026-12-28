@@ -18,9 +18,10 @@ def side_panels():
     return panels
 
 
-def head_base():
-    return [box((0, 0, 0), (16, 14, 16), "side", up="top")] + side_panels() + [
-        # a copper lip round an iron deck, and two rocker covers a pixel proud of it
+def head_body(panels):
+    """The shape both heads share, round the given side panels; each head gives it its own metals."""
+    return [box((0, 0, 0), (16, 14, 16), "side", up="top")] + panels + [
+        # a lip of the casing's metal round an iron deck, and two rocker covers a pixel proud of it
         box((1, 14, 1), (15, 15, 15), "top", up="deck"),
         box((2, 15, 2), (14, 16, 7), "cover"),
         box((2, 15, 9), (14, 16, 14), "cover"),
@@ -94,7 +95,7 @@ def coil_elements(x0, x1, z0, z1, y):
 
 
 def head():
-    base = head_base()
+    base = head_body(side_panels())
     write("cylinder_head/block", HEAD_TEXTURES, base)
     write("cylinder_head/block_injector", HEAD_TEXTURES, base + injector_elements())
     write("cylinder_head/block_plug", HEAD_TEXTURES, base + plug_elements())

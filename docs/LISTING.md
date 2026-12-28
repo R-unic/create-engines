@@ -402,8 +402,10 @@ changes how an existing engine behaves says so in its changelog. More on
   it, or with water on all four sides; water at its end or beside it no longer floods it. Its outline moves to match the
   new shape. Cleaning polluted air is still the Air Filter's job.
 - Changed (looks only), **the Cylinder Head**: two copper rocker covers on an iron deck in place of its four panes, and riveted
-  iron panels inside the copper casing of its sides, from art by Marcysto. The Precision Cylinder Head and both outlines are
-  unchanged.
+  iron panels inside the copper casing of its sides, from art by Marcysto. Its outline is unchanged.
+- Changed (looks only), **the Precision Cylinder Head** now matches the Cylinder Head: two brass rocker covers, each held by
+  three bolts, on an iron deck in a brass lip, and the same iron panels inside its brass casing, running up to the lip. Its
+  injector, plug and the other fittings sit lower to suit the flatter covers. Its outline is unchanged.
 
 ## Changelog for 2.10.0
 

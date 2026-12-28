@@ -3,7 +3,7 @@
 from models.core import (
     BLACK, BLUE, BRASS, BRASS_CASING, COIL_CAN, DARK, GLASS, IRON, IRON_BLOCK, QUARTZ, RED, box, write, write_item)
 from models.cylinder import glass_panels
-from models.head import PLASMA_TEXTURES, assist_elements, coil_elements, plasma_body
+from models.head import PLASMA_TEXTURES, assist_elements, coil_elements, head_body, plasma_body
 
 
 # --- precision parts and the governor ------------------------------------------------------------------------------
@@ -27,36 +27,45 @@ def precision_cylinder():
     write_item("precision_cylinder/item", "precision_cylinder/block")
 
 
-PRECISION_HEAD_TEXTURES = {"side": BRASS_CASING, "top": BRASS, "cover": DARK, "injector": BRASS, "ceramic": QUARTZ,
-                           "terminal": IRON, "bolt": IRON_BLOCK, "particle": BRASS_CASING}
+PRECISION_HEAD_TEXTURES = {"side": BRASS_CASING, "top": BRASS, "panel": "create_engines:block/cylinder_head_panel",
+                           "deck": IRON, "cover": "create_engines:block/precision_cylinder_head_cover", "injector": BRASS,
+                           "ceramic": QUARTZ, "terminal": IRON, "bolt": IRON_BLOCK, "particle": BRASS_CASING}
+
+
+def precision_side_panels():
+    """The standard head's iron panels, run up to the lip: above y 12 Create's brass casing is dark wood, which would read
+    as a gap. One thin slab to a side, showing only its outer face, so no two boxes share a plane."""
+    panels = []
+    for face, a, b in (("north", (2, 2, -0.1), (14, 14, 0)), ("south", (2, 2, 16), (14, 14, 16.1)),
+                       ("east", (16, 2, 2), (16.1, 14, 14)), ("west", (-0.1, 2, 2), (0, 14, 14))):
+        panel = box(a, b, "panel", uv={face: [0, 4, 16, 16]})
+        panel["faces"] = {face: panel["faces"][face]}
+        panels.append(panel)
+    return panels
 
 
 def precision_head_base():
-    elements = [
-        box((0, 0, 0), (16, 14, 16), "side", up="top"),
-        box((1, 14, 1), (15, 16, 15), "top"),
-        # Two cam covers over the four valves, each held down by its bolts
-        box((2.5, 16, 2.5), (6.5, 17.5, 13.5), "cover"),
-        box((9.5, 16, 2.5), (13.5, 17.5, 13.5), "cover"),
-    ]
-    for x in (4.5, 11.5):
-        for z in (3.5, 8, 12.5):
-            elements.append(box((x - 0.5, 17.5, z - 0.5), (x + 0.5, 18.1, z + 0.5), "bolt"))
+    """The standard head's body in brass, with each rocker cover held down by three bolts."""
+    elements = head_body(precision_side_panels())
+    for x in (3.5, 8, 12.5):
+        for z in (4.5, 11.5):
+            elements.append(box((x - 0.5, 16, z - 0.5), (x + 0.5, 16.6, z + 0.5), "bolt"))
     return elements
 
 
 def precision_injector_elements():
-    """Sunk 0.2 into the cam cover and clear of its edges, so no face lies in the same plane as a cover or bolt face
-    (the standard head's injector does, which z-fights on this head). It stands taller than the bolt it swallows."""
-    return [box((10.5, 17.3, 2), (13, 18.6, 5), "injector"), box((11, 18.6, 2.5), (12.5, 19.2, 4.5), "terminal")]
+    """Sunk 0.2 into the rocker cover, clear of its edges and round the bolt it swallows, so no face lies in the same plane
+    as a cover or bolt face."""
+    return [box((10.75, 15.8, 2.25), (13.25, 17.1, 5.25), "injector"),
+            box((11.25, 17.1, 2.75), (12.75, 17.7, 4.75), "terminal")]
 
 
 def precision_plug_elements():
     """Same rule as the injector: a collar sunk into the cover with the bolt inside it, ceramic standing on that."""
     return [
-        box((3, 17.3, 11), (6, 18.3, 14), "terminal"),
-        box((3.5, 18, 11.5), (5.5, 20.5, 13.5), "ceramic"),
-        box((4, 20.5, 12), (5, 22, 13), "terminal"),
+        box((2.75, 15.8, 10.75), (5.75, 16.8, 13.75), "terminal"),
+        box((3.25, 16.5, 11.25), (5.25, 19, 13.25), "ceramic"),
+        box((3.75, 19, 11.75), (4.75, 20.5, 12.75), "terminal"),
     ]
 
 
@@ -69,12 +78,12 @@ def precision_head():
     write("precision_cylinder_head/block_plug", textures, base + plug)
     write("precision_cylinder_head/block_injector_plug", textures, base + injector + plug)
     # The assist stands above the injector's terminal, which it swallows, so that box is left out under it
-    assist = assist_elements(18.4, 10.1, 13.4, 1.7, 5.3)
+    assist = assist_elements(16.9, 10.4, 13.65, 1.9, 5.55)
     assisted = dict(textures, assist=COIL_CAN)
     write("precision_cylinder_head/block_injector_assist", assisted, base + injector[:1] + assist)
     write("precision_cylinder_head/block_injector_assist_plug", assisted, base + injector[:1] + assist + plug)
     # The coil stands on the plug's ceramic and swallows its terminal and the one that tops the collar, so those are left out under it
-    coil = coil_elements(3.5, 5.5, 11.5, 13.5, 20.5)
+    coil = coil_elements(3.25, 5.25, 11.25, 13.25, 19)
     coiled = dict(textures, assist=COIL_CAN)
     write("precision_cylinder_head/block_plug_coil", coiled, base + plug[:2] + coil)
     write("precision_cylinder_head/block_injector_plug_coil", coiled, base + injector + plug[:2] + coil)
@@ -82,11 +91,11 @@ def precision_head():
           base + injector[:1] + assist + plug[:2] + coil)
     # A plasma system, on the plug's sunk collar: taller than the plug, with its two electrodes over the top
     plasma = [
-        box((3, 17.3, 11), (6, 18.3, 14), "terminal"),
-        plasma_body((3.25, 18.3, 11.25), (5.75, 20.8, 13.75)),
-        box((3.5, 20.8, 11.5), (5.5, 22, 13.5), "ceramic"),
-        box((3.25, 22, 12.25), (3.95, 23.25, 12.75), "terminal"),
-        box((5.05, 22, 12.25), (5.75, 23.25, 12.75), "terminal"),
+        box((2.75, 15.8, 10.75), (5.75, 16.8, 13.75), "terminal"),
+        plasma_body((3, 16.8, 11), (5.5, 19.3, 13.5)),
+        box((3.25, 19.3, 11.25), (5.25, 20.5, 13.25), "ceramic"),
+        box((3, 20.5, 12), (3.7, 21.75, 12.5), "terminal"),
+        box((4.8, 20.5, 12), (5.5, 21.75, 12.5), "terminal"),
     ]
     charged = dict(textures, **PLASMA_TEXTURES)
     write("precision_cylinder_head/block_plasma", charged, base + plasma)
