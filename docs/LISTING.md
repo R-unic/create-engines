@@ -366,6 +366,11 @@ changes how an existing engine behaves says so in its changelog. More on
   differential on an engine was offered its whole rating, so two on one crankshaft, or one beside machines on the engine's
   own shaft, took more than the engine made, and the overstressed engine then burned fuel for none of it. A side now gives
   only what its engine has left. A load switched on only between the differential's looks at its engines is charged too.
+- Fixed, **a Summing Differential giving one input's torque at another speed** (existing builds can be affected): an engine
+  that a faster source on its own line was turning gave its rating at that source's speed, four times its power in one test. An
+  output kept at its old speed while its inputs slowed did the same, by up to 4% all the time, and by far more while the change
+  waited for a flickering line. Inputs that stopped, slowed or were overloaded went on giving for up to half a second. A side
+  now gives no more than its line makes, the output no more than its inputs make, and a weakened input is noticed at once.
 - Fixed, **free charge from a dry engine on its batteries** (existing builds can be affected): an Alternator further along
   the line of an engine that a battery starter was cranking made several times what the starter drew. Every Alternator on
   that line now makes nothing until the engine fires, and a Summing Differential gets nothing from the starter's carry.

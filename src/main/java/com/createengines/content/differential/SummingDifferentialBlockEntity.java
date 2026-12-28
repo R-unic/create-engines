@@ -60,6 +60,8 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	/** What clients were last sent, so a look that changes none of it sends nothing. */
 	private Readout sent;
 	private int lookTicks;
+	/** The inputs as the last look found them. */
+	private final SideWatch sides = new SideWatch(this);
 	/** The most stress the output has had since the last look: a load there for less than that is still charged. */
 	private float peakStress;
 	/** What a side that is not an engine is charged. */
@@ -207,7 +209,10 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 	@Override
 	public void tick() {
 		super.tick();
-		if (level == null || level.isClientSide || ++lookTicks < LOOK_INTERVAL)
+		if (level == null || level.isClientSide)
+			return;
+		// An input that slowed or gave out since the last look has less to give already
+		if (++lookTicks < LOOK_INTERVAL && (capacity == 0 || !sides.weakened()))
 			return;
 		lookTicks = 0;
 		look();
@@ -221,6 +226,7 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 
 	/** Reads the two engines, moves the output and hands each its share of the load. */
 	private void look() {
+		sides.note();
 		Direction.Axis axis = inputs();
 		Direction faceA = Direction.get(Direction.AxisDirection.NEGATIVE, axis);
 		Direction faceB = Direction.get(Direction.AxisDirection.POSITIVE, axis);
@@ -257,6 +263,10 @@ public class SummingDifferentialBlockEntity extends GeneratingKineticBlockEntity
 			speed = wantedSpeed;
 			updateGeneratedRotation();
 		}
+		// The output may turn faster than the inputs make it, by the deadband or while a change waits for the flicker budget:
+		// the same torque at that speed would be more power than goes in
+		if (Math.abs(speed) > wantedSpeed)
+			wantedCapacity *= wantedSpeed / Math.abs(speed);
 		if (wantedCapacity != capacity) {
 			capacity = wantedCapacity;
 			if (hasNetwork() && speed != 0)
