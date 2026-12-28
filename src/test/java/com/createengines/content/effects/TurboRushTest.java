@@ -71,6 +71,6 @@ class TurboRushTest {
 			assertTrue(TurboRush.gain(air) >= last);
 			last = TurboRush.gain(air);
 		}
-		assertTrue(last <= 1.4f);
+		assertTrue(last <= 1.8f);
 	}
 }

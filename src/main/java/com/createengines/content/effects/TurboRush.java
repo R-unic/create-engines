@@ -18,11 +18,11 @@ public final class TurboRush {
 	public static final float MOST = 2;
 
 	/** The whistle's loudness while coasting, against its loudness at a cruise. */
-	private static final float COASTING_GAIN = 0.55f;
+	private static final float COASTING_GAIN = 0.3f;
 	/** The same while charging its hardest. */
-	private static final float MOST_GAIN = 1.35f;
+	private static final float MOST_GAIN = 1.8f;
 	/** How much more air for each share of design speed the wheel is ahead of where it lately was. */
-	private static final float CHARGE = 3.5f;
+	private static final float CHARGE = 5f;
 	/** The share of the way the lately figure closes on the wheel each tick: about half a second behind it. */
 	private static final float FOLLOWS = 0.08f;
 	/** The share of the way the air moves each tick, building and dying. */

@@ -298,8 +298,8 @@ changes how an existing engine behaves says so in its changelog. More on
   Letting off the throttle, or opening a wastegate, now makes the compressor flutter: a quick run of soft bursts that slows
   down, with the blades heard in each one, dropping as the wheel runs down. There are three takes. No ID or setting changed.
 - Changed (existing turbocharged engines sound different), **turbos answer the throttle**: while the wheel is climbing the
-  whistle rushes with air and is louder than at a cruise, and off the throttle it drops to a thin whine at about half that
-  loudness as the wheel coasts down. It keeps closer behind the wheel, and reaches from lower at an idle to higher at full
+  whistle rushes with air and is much louder than at a cruise, and off the throttle it drops to a faint, thin whine as the
+  wheel coasts down. It keeps closer behind the wheel, and reaches from lower at an idle to higher at full
   boost. A blow-off after a little boost is now softer and quicker, and after a lot deeper and longer; one at the default
   limit sounds about as it did. Packed engines too. No ID, key or setting changed.
 - Changed, **backfires tear instead of thud**: a backfire is a double blast with a ragged, darkening tail, where it had a falling

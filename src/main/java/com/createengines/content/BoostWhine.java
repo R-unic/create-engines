@@ -95,9 +95,9 @@ final class BoostWhine {
 	private final Wander turboGusts = new Wander(9);
 
 	/** The share of the rush of air that is left with none going through, the wheel only churning. */
-	private static final float IDLE_AIR = 0.2f;
+	private static final float IDLE_AIR = 0.05f;
 	/** How much the overtones at 4 kHz come up for each share of air beyond a cruise's: a wheel charging hard brightens. */
-	private static final float BRIGHTENS = 0.6f;
+	private static final float BRIGHTENS = 1.1f;
 
 	/**
 	 * A whistle that is mostly breath, never still, in a wide rush of air the blades chop. Real ones stand only some 10 dB
