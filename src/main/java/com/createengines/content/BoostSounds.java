@@ -28,14 +28,14 @@ public final class BoostSounds {
 	}
 
 	/**
-	 * What {@code valve} just did, at the turbo's own loudness and pitch times these.
+	 * What {@code valve} just did, at its loudness and pitch for the boost that went, times these.
 	 *
 	 * @param boost what the compressor makes now, atmospheres
 	 */
 	public static void valve(Level level, BlockPos at, BlowOffValve.Act act, BlowOffValve valve, float boost, float loudness, float pitch) {
 		if (act == BlowOffValve.Act.OPENS)
 			play(level, at, BLOW_OFFS, CESounds.TURBO_BLOWOFF.get(), CEClientConfig.turboVolume(),
-				BlowOffValve.loudness(valve.held()) * loudness, pitch);
+				BlowOffValve.loudness(valve.held()) * loudness, BlowOffValve.pitch(valve.held()) * pitch);
 		else if (act == BlowOffValve.Act.CHUFFS)
 			play(level, at, CHUFFS, CESounds.TURBO_BLOWOFF.get(), CEClientConfig.turboVolume(),
 				BlowOffValve.chuffLoudness(boost) * loudness, CHUFF_PITCH * pitch);

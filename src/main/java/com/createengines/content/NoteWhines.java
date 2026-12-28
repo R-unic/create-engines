@@ -1,5 +1,7 @@
 package com.createengines.content;
 
+import com.createengines.content.effects.TurboRush;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
@@ -103,12 +105,13 @@ final class NoteWhines {
 				float pitch = LoopSanity.finite(source.loopPitch(), BoostWhine.LOWEST_PITCH, BoostWhine.HIGHEST_PITCH, 1);
 				one.pitch += (pitch - one.pitch) * (pitch > one.pitch ? spinsUp : spinsDown);
 			}
-			float asLoop = gone ? 0 : Mth.clamp(one.blower.loudest() * source.loopVolume() * one.level, 0, 1)
+			float rush = gone ? TurboRush.CRUISE : source.loopRush();
+			float asLoop = gone ? 0 : Mth.clamp(one.blower.loudest() * source.loopVolume() * one.level * TurboRush.gain(rush), 0, 1)
 				* reach(one.blower.at()
 					.getCenter(), one.blower.kind().range);
 			// The note's own volume and fall-off will come on top, so they are divided out
 			float level = volume > 0 && noteReach >= FAINTEST_NOTE ? asLoop / (volume * noteReach) : 0;
-			mix.setWhine(s, one.blower.kind(), level * NoteHandover.noteGain(one.fade), one.pitch);
+			mix.setWhine(s, one.blower.kind(), level * NoteHandover.noteGain(one.fade), one.pitch, rush);
 			any = true;
 		}
 		return any;

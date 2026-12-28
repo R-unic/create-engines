@@ -11,6 +11,7 @@ import com.createengines.content.LoopSource;
 import com.createengines.content.MachineLoopSound;
 import com.createengines.content.effects.BlowOffValve;
 import com.createengines.content.effects.Pitches;
+import com.createengines.content.effects.TurboRush;
 import com.createengines.content.supercharger.SuperchargerBlockEntity;
 import com.createengines.content.turbo.TurbochargerBlockEntity;
 import com.createengines.content.vaporiser.NitrousVaporiserBlockEntity;
@@ -32,6 +33,7 @@ final class PackBlowers {
 	private final Loop whine;
 	private final Loop flow;
 	private final BlowOffValve valve = new BlowOffValve();
+	private final TurboRush rush = new TurboRush();
 	private PackBoost boost = PackBoost.NONE;
 	/** Whether nitrous was spraying when last looked at; null until the first look, which makes no sound. */
 	private @Nullable Boolean spraying;
@@ -40,12 +42,13 @@ final class PackBlowers {
 	PackBlowers(PackedEngineBlockEntity pack) {
 		this.pack = pack;
 		whistle = new Loop(() -> TurbochargerBlockEntity.whistleLevel(boost.spool()),
-			() -> TurbochargerBlockEntity.whistlePitch(boost.spool(), boost.has(PackBoost.LEAKING)), 0.06f, 0.03f, true,
-			CEClientConfig::turboVolume);
+			() -> TurbochargerBlockEntity.whistlePitch(boost.spool(), boost.has(PackBoost.LEAKING)), rush::rush,
+			TurbochargerBlockEntity.WHISTLE_SPIN_UP, TurbochargerBlockEntity.WHISTLE_SPIN_DOWN, true, CEClientConfig::turboVolume);
 		whine = new Loop(() -> SuperchargerBlockEntity.whineLevel(boost.blower()),
-			() -> Pitches.superchargerWhine(boost.blower(), boost.blowerBoost() / (float) Supercharger.FULL_BOOST), 0.045f, 0.025f, true,
-			CEClientConfig::superchargerVolume);
-		flow = new Loop(() -> boost.has(PackBoost.FEEDING) ? 1 : 0, () -> 1, 0.25f, 0.2f, false, CEClientConfig::boostVolume);
+			() -> Pitches.superchargerWhine(boost.blower(), boost.blowerBoost() / (float) Supercharger.FULL_BOOST), () -> TurboRush.CRUISE,
+			0.045f, 0.025f, true, CEClientConfig::superchargerVolume);
+		flow = new Loop(() -> boost.has(PackBoost.FEEDING) ? 1 : 0, () -> 1, () -> TurboRush.CRUISE, 0.25f, 0.2f, false,
+			CEClientConfig::boostVolume);
 	}
 
 	/** One client tick, by what the server last sent. */
@@ -59,6 +62,7 @@ final class PackBlowers {
 			.loudness();
 		float pitch = pack.size()
 			.pitch();
+		rush.step(now.spool(), now.has(PackBoost.LIFTED), now.has(PackBoost.ANTI_LAG));
 		if (whistle.loopLevel() > 0.02f
 			&& !EngineNoteSound.carryTurbo(at, whistle, at, TurbochargerBlockEntity.LOUDEST_WHISTLE * loudness))
 			MachineLoopSound.ensurePlaying(whistle, at, CESounds.TURBO_WHISTLE.get(), TurbochargerBlockEntity.LOUDEST_WHISTLE * loudness,
@@ -87,14 +91,17 @@ final class PackBlowers {
 
 		private final DoubleSupplier level;
 		private final DoubleSupplier pitch;
+		private final DoubleSupplier air;
 		private final float spinUp;
 		private final float spinDown;
 		private final boolean coasts;
 		private final DoubleSupplier volume;
 
-		Loop(DoubleSupplier level, DoubleSupplier pitch, float spinUp, float spinDown, boolean coasts, DoubleSupplier volume) {
+		Loop(DoubleSupplier level, DoubleSupplier pitch, DoubleSupplier air, float spinUp, float spinDown, boolean coasts,
+			 DoubleSupplier volume) {
 			this.level = level;
 			this.pitch = pitch;
+			this.air = air;
 			this.spinUp = spinUp;
 			this.spinDown = spinDown;
 			this.coasts = coasts;
@@ -120,6 +127,11 @@ final class PackBlowers {
 		public float loopPitch() {
 			return Math.min(2, (float) pitch.getAsDouble() * pack.size()
 				.pitch());
+		}
+
+		@Override
+		public float loopRush() {
+			return (float) air.getAsDouble();
 		}
 
 		@Override

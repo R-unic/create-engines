@@ -567,11 +567,20 @@ and regular rattles are what made the first takes sound like a cartoon (`Failure
   no pure tone, and the stream is never shut off (hard, separate bursts were heard as parts striking).
   `MachineLoopSound` (client only, like `StarterWhirSound`) plays a loop for any block entity that implements `LoopSource`:
   it fades in and out and takes its volume and pitch from `loopLevel()` and `loopPitch()` every tick. The turbo's loop level
-  eases in from 6 percent of its wheel speed and its pitch is 0.4 plus 0.7 times that speed, up to 1.24
-  (`Pitches.turboWhistle`); the supercharger's level is its shaft speed
+  eases in from 6 percent of its wheel speed and its pitch is 0.3 plus 0.9 times that speed, up to 1.38
+  (`Pitches.turboWhistle`). **The whistle answers the throttle** (2026-12-27): `TurboRush` (pure) makes a figure for the air
+  going through from the wheel's speed, `offThrottle` and `antiLag`: 1 on the throttle at a steady speed, up to 2 while the
+  wheel is ahead of where it was half a second ago, 0.1 once lifted off (0.7 with anti-lag). The loudness follows it, 0.55
+  coasting to 1.35 charging, and a voice carried in an engine's note also has its rush, hollow and whoosh of air swell and
+  die with it (from 0.28 of a cruise's coasting), and its 4 kHz overtones come up when charging; a cruise is the recording. A
+  loop playing the recording can only follow in loudness and pitch. The whistle's own lag behind the wheel is 14 percent a
+  tick climbing and 4 coasting, where it was 6 and 3, on top of the wheel's own. The author has not heard any of this in
+  game yet. The supercharger's level is its shaft speed
   over 96 RPM (a third as loud when it feeds no engine) and its pitch 0.6 to 1.8 by 200 RPM. The blow-off plays when redstone
   holds the wastegate open, or when the engine lifts off the throttle (`TurboStatus.offThrottle`, at most once a second), with
-  at least 0.25 bar on the gauge a moment before, louder for more boost. `BlowOffCrowd` (pure, one count for blow-offs and
+  at least 0.25 bar on the gauge a moment before, louder for more boost (to the game's full volume at the default limit)
+  and played slower and deeper the more there was, 1.12 times as fast after a little to 0.84 after a lot
+  (`BlowOffValve.pitch`). `BlowOffCrowd` (pure, one count for blow-offs and
   one for wastegate chuffs) keeps many valves from adding up: of those within 10 ticks and 16 blocks of each other, the
   first plays in full, the next two at 0.5 and 0.3, and the rest not at all (`BlowOffCrowdTest`). Anti-lag pops are the
   backfire (`afterfire`), quieter and higher, at half the rate of the particles. The client config `boostVolume` scales the

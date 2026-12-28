@@ -1,12 +1,15 @@
 package com.createengines.content;
 
+import com.createengines.content.effects.TurboRush;
+
 /**
  * A turbo's whistle or a supercharger's whine made as it is heard, to the same recipe as the {@code turbo_whistle} and
  * {@code supercharger_whine} recordings (tools/boost_sounds.py), so an engine with a note carries its blowers in the same
  * stream: the pitch glides with no stairs, no loop seam and no limit of one octave either way, and no channel is used.
  * Every tone of a recording is a whole number of hertz and the recording a second long, so one clock that runs as fast as
  * the pitch drives them all. The noise, the air's and the slow one that makes the shaft unsteady, is made fresh instead of
- * looped. Pure Java, so it is tested.
+ * looped, and a turbo's rush of air swells and dies with what its engine is doing ({@link TurboRush}). Pure Java, so it is
+ * tested.
  */
 final class BoostWhine {
 
@@ -60,6 +63,11 @@ final class BoostWhine {
 
 	/** The next sample at {@code pitch}, about -0.8 to 0.8, as the recording is. */
 	float next(float pitch) {
+		return next(pitch, TurboRush.CRUISE);
+	}
+
+	/** The same with a turbo moving this much air ({@link TurboRush}; a cruise is the recording), which a blower takes no notice of. */
+	float next(float pitch, float rush) {
 		if (since == 0)
 			for (int i = 0; i < bands.length; i++)
 				bands[i].tune(spread[i][0], spread[i][1], spread[i][2], pitch);
@@ -67,7 +75,7 @@ final class BoostWhine {
 		clock += pitch / (double) RATE;
 		if (clock >= 1)
 			clock -= Math.floor(clock);
-		return kind == Kind.TURBO ? turbo(pitch) : blower(pitch);
+		return kind == Kind.TURBO ? turbo(pitch, rush) : blower(pitch);
 	}
 
 	/**
@@ -86,21 +94,30 @@ final class BoostWhine {
 	private final Wander turboFlicker = new Wander(22);
 	private final Wander turboGusts = new Wander(9);
 
+	/** The share of the rush of air that is left with none going through, the wheel only churning. */
+	private static final float IDLE_AIR = 0.2f;
+	/** How much the overtones at 4 kHz come up for each share of air beyond a cruise's: a wheel charging hard brightens. */
+	private static final float BRIGHTENS = 0.6f;
+
 	/**
 	 * A whistle that is mostly breath, never still, in a wide rush of air the blades chop. Real ones stand only some 10 dB
-	 * out of the noise round them; a pure tone is a beep.
+	 * out of the noise round them; a pure tone is a beep. The tone stays with the wheel; the rush and the whoosh under it are
+	 * the air's, and come and go with it.
 	 */
-	private float turbo(float pitch) {
+	private float turbo(float pitch, float rush) {
+		float moved = rush >= 0 ? Math.min(TurboRush.MOST, rush) : TurboRush.CRUISE;
+		float rushing = IDLE_AIR + (1 - IDLE_AIR) * moved;
+		float bright = 1 + BRIGHTENS * Math.max(0, moved - TurboRush.CRUISE);
 		float stray = STRAYS * turboStray.next(noise());
 		float flicker = Math.max(0.1f, 1 + FLICKERS * turboFlicker.next(noise()));
 		float blades = tone(2000, stray, pitch);
-		float core = (blades + 0.2f * tone(4000, 2 * stray + 0.2f, pitch)) * flicker;
+		float core = (blades + 0.2f * bright * tone(4000, 2 * stray + 0.2f, pitch)) * flicker;
 		float buzz = 0;
 		for (float[] order : TURBO_BUZZ)
 			buzz += order[1] * tone((int) order[0], order[0] / 2000 * stray + order[2], pitch);
 		float air = band(3) * (1 + 0.45f * blades) * (1 + 0.2f * turboGusts.next(noise()));
-		float mix = 0.3f * core + 0.42f * buzz + 0.3f * band(0) + 0.1f * band(1) + 0.08f * band(2) + 0.21f * air
-			+ 0.13f * band(4);
+		float mix = 0.3f * core + 0.42f * buzz + 0.3f * band(0) + 0.1f * bright * band(1)
+			+ rushing * (0.08f * band(2) + 0.21f * air + 0.13f * band(4));
 		return NoteMath.tanh(TURBO_DRIVE * mix) * TURBO_LEVEL;
 	}
 

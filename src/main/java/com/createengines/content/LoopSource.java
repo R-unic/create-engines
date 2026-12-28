@@ -3,6 +3,7 @@ package com.createengines.content;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.config.CEClientConfig;
+import com.createengines.content.effects.TurboRush;
 
 import net.minecraft.world.phys.Vec3;
 
@@ -21,6 +22,14 @@ public interface LoopSource {
 
 	/** The loop's pitch: 1 plays the recording as it is. Kept between 0.5 and 2 by the sound. */
 	float loopPitch();
+
+	/**
+	 * The air a turbo is moving ({@link TurboRush}), which its whistle's rush and loudness follow at once, with none of the
+	 * loop's spin lag; anything else stays at a cruise.
+	 */
+	default float loopRush() {
+		return TurboRush.CRUISE;
+	}
 
 	/**
 	 * Share of the way to a louder or higher figure that the loop's own spin closes each tick, 0 to 1: small for a heavy

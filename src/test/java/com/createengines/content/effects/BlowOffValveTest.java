@@ -1,6 +1,7 @@
 package com.createengines.content.effects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
@@ -51,6 +52,19 @@ class BlowOffValveTest {
 					opened++;
 			assertEquals(density == 1 ? 10 : 5, opened);
 		}
+	}
+
+	@Test
+	void aBigChargeGoesLouderAndDeeperThanASmallOne() {
+		float small = BlowOffValve.HEARD_FROM;
+		assertTrue(BlowOffValve.loudness(small) < 0.6f);
+		assertTrue(BlowOffValve.loudness(0.6f) >= 1, "The default limit's blow-off is not as loud as the game plays");
+		assertTrue(BlowOffValve.pitch(small) > BlowOffValve.pitch(0.6f));
+		assertTrue(BlowOffValve.pitch(0.6f) > BlowOffValve.pitch(1.2f));
+		assertEquals(1, BlowOffValve.pitch(0.6f), 0.02f);
+		assertEquals(BlowOffValve.pitch(1.5f), BlowOffValve.pitch(100), 0);
+		assertEquals(BlowOffValve.pitch(small), BlowOffValve.pitch(0), 0);
+		assertEquals(1.2f, BlowOffValve.loudness(100), 0);
 	}
 
 	@Test

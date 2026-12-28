@@ -12,6 +12,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import com.createengines.content.effects.Pitches;
+import com.createengines.content.effects.TurboRush;
 import com.createengines.content.effects.VorbisSamples;
 
 /**
@@ -390,6 +391,34 @@ class BoostSoundsTest {
 			assertTrue(sounds.contains("\"create_engines:" + take + "\""), take + " is not played");
 		assertTrue(chuffs(recording(TAKES[0])).size() != chuffs(recording(TAKES[1])).size());
 		assertTrue(chuffs(recording(TAKES[1])).size() != chuffs(recording(TAKES[2])).size());
+	}
+
+	private static float[] turbo(float rush) {
+		BoostWhine voice = new BoostWhine(BoostWhine.Kind.TURBO, 7);
+		float[] out = new float[3 * LIVE];
+		for (int i = 0; i < out.length; i++)
+			out[i] = voice.next(1, rush);
+		return out;
+	}
+
+	/** The rush of air is the engine's doing and the tone the wheel's: coasting it thins to the whistle, charging it roars. */
+	@Test
+	void theTurbosAirComesAndGoesWithTheThrottle() {
+		float[] coasting = turbo(TurboRush.COASTING);
+		float[] cruising = turbo(TurboRush.CRUISE);
+		float[] charging = turbo(TurboRush.MOST);
+		// As heard: the voice at the loudness the same air gives it
+		double thin = loudness(coasting, 0, coasting.length) * TurboRush.gain(TurboRush.COASTING);
+		double steady = loudness(cruising, 0, cruising.length);
+		double full = loudness(charging, 0, charging.length) * TurboRush.gain(TurboRush.MOST);
+		assertTrue(thin < 0.55 * steady, "Coasting is " + thin / steady + " of a cruise");
+		assertTrue(full > 1.5 * steady, "Charging is " + full / steady + " of a cruise");
+		assertTrue(share(coasting, LIVE, 1900, 2100) > 1.2 * share(cruising, LIVE, 1900, 2100),
+			"Coasting is not the thinner whistle");
+		assertTrue(share(charging, LIVE, 1900, 2100) < share(cruising, LIVE, 1900, 2100), "Charging adds no air");
+		assertTrue(share(charging, LIVE, 3500, LIVE / 2.0) > 0.1, "Charging lost the turbo's high end");
+		for (float sample : charging)
+			assertTrue(Math.abs(sample) <= 1);
 	}
 
 	@Test
