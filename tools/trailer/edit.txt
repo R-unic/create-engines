@@ -1,5 +1,6 @@
 # The edit of the full trailer: which shots it uses, in what order, for how long. post.py reads it; TrailerCoverageTest checks
 # that every shot of client/ShowcaseRun is here exactly once and nothing else is. The words are in captions.txt.
+# Composing a new trailer? Read docs/TRAILER.md first: the next one is a story in a built place, not this cut's montage.
 #
 #   <shot> <seconds> [at=<s>] [speed=<x>] [lift=<0..1>] [engine] [quiet] [cold] [end]
 #

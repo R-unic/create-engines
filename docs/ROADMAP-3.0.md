@@ -4524,6 +4524,9 @@ piece or a data format) without breaking anything. Until then 3.0 is only the cl
 **The headline is the benchtop designer (author, 2026-12-25).** Two-strokes and temperature mods, below, are further 3.0
 features.
 
+**The trailer waits until 3.0 is nearly ready (author, 2026-12-28).** It has to be much cooler than the ones before it: the
+direction, the reference and what the harness needs first are in [TRAILER.md](TRAILER.md).
+
 **Decided and built (the author, 2026-12-24).**
 
 - **1.x migrations: kept.** A 1.x world still opens straight in 3.0.

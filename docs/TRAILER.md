@@ -1,0 +1,102 @@
+# Trailer direction
+
+What the next trailers should feel like. How they are recorded and cut, and the rules on openings, outros and length, are in
+[SMOKE.md](SMOKE.md), "The trailer".
+
+**The author, 2026-12-28:** trailers from here on need to be way cooler, with the trailer below as the reference. The 3.0
+trailer is not started until 3.0 is nearly ready; read this page first when it is.
+
+## The reference
+
+[Bits 'n' Tracks Community Edition 3.2.0](https://www.youtube.com/watch?v=bm2HjgtSxgA), by The_Atmerek (2:12). It is a reference
+for craft. Our trailer takes its methods, not its shots, its logo animation or its pink.
+
+Measured from the video on 2026-12-28 (frames every half second, the cuts and the loudness; nobody has judged the music by ear
+for this page):
+
+| | The reference | Our 2.7 cut (`tools/trailer/edit.txt`) |
+| --- | --- | --- |
+| Mean shot | 3.3 s up to the title (34 shots) | 2 s (45 pieces, 36 of them 1.5 s) |
+| Place | One valley built for the film: workshop, village, bridge, river, snow, quarry | Separate walled courtyards, one engine in each |
+| People | Two builders and a cat, from start to finish | None |
+| Story | Parts, build a tank, drive it, test it, bring it home at dusk | A list of features by version |
+| Words | One idea a shot, 2 to 8 words, a heading only when a chapter starts | A chapter name over every caption |
+| Title | At 1:54, built up piece by piece as a machine from the mod | First frame |
+| Picture | Full 16:9, no shaders | 2.2:1 bars, shaders |
+
+## Why it works
+
+1. **One machine is the hero.** The pink tank is in the first frame, is built on screen, drives out of the door, is put through
+   everything, and is parked at the end. Every feature is something that happens to it, so nothing reads as a list.
+2. **It is a place, not a test bench.** The background is always worth looking at: windows, lamps, mountains, a mill wheel,
+   another vehicle passing. Later shots go back to places seen earlier.
+3. **People do things.** The builders lay the hull, fit the wheels, pull the lever and drive. They give scale and make each
+   caption an action ("Pull the lever, and it is a vehicle").
+4. **Something changes in every shot.** The wheels run through every dye in one held shot (0:10); the belt wraps wheel by wheel,
+   then becomes a tread, then changes colour (0:18); the hull grows from bare frame to finished tank (0:27 to 0:41). It is shown
+   before and after without a cut.
+5. **The camera is close, low and always moving.** Wheels fill the frame, things pass near the lens, the tank drives at the
+   viewer. Each move is one slow, simple path. A close-up is followed by a wide shot, so the scale keeps changing.
+6. **Every cut is on the music.** The cuts sit on a 104 beats a minute grid, nearly all of them a bar or a bar and a half apart
+   (2.3 s and 3.5 s), and the longest shot is two or three bars, kept for a transformation.
+7. **The music has a shape.** It starts near silence and climbs for 45 seconds, drops away for exactly the bar before the doors
+   open (0:46), and lands at full level on "Drive it" (0:48). It breathes once more when the subject changes (1:35).
+8. **The light tells the time.** Day all the way through, then dusk for the last act: headlights come on one vehicle at a
+   time (1:46), then the whole valley at night.
+9. **The title is a payoff.** The last shot blurs, a track rolls in, and the letters drop onto it one by one with the beat. The
+   version and the two download sites follow in one line each.
+10. **It ends on a joke.** After the title a loose wheel rolls past the cat, and a builder runs after it with a wrench (2:06).
+
+## What ours does next
+
+Ours has things the reference does not: engines that sound like themselves, flames, glowing exhausts and shaders. Keep those
+and put them in a film.
+
+- **Pick the hero first.** One engine or machine, chosen for the version's headline, carries the trailer from the first frame to
+  the last. Write its story in one sentence before naming a shot. A shot that does not move that sentence on is cut.
+- **Build a set.** One connected place with a background in every direction, instead of a courtyard a pad. The engine does a
+  real job there (drives a mill, a crane, a vehicle), and the work is in frame.
+- **Put people in it.** Player figures who place, crank, tune, flinch and drive.
+- **Show each feature as a change.** Off to on, cold to glowing, stock to boosted, broken to mended, held in one shot. A part
+  sitting on a slab with the camera going round it is not a shot.
+- **Fewer, longer shots.** Two bars or less for most, and none under one bar outside a single deliberate burst. Montages of
+  1.5 s pieces go. Older parts are seen working in the set, where one honest shot can cover many of them in
+  `src/smoke/trailer-parts.txt`; the cut does not stop to name them.
+- **Fill the frame.** The engine takes half the picture or more in most shots, with something near the lens. Drop the letterbox.
+- **Let the engine play the drop.** The music climbs, cuts out for a bar, the starter turns in the silence, and the engine
+  catches on the downbeat. The reference has nothing like it.
+- **Go from day to dusk to night once,** so the flames and glowing metal are the last act.
+- **Make the title a machine.** Built from the mod's own parts and started up, over the blurred last shot, at the end. The
+  opening is the hero already running.
+- **Short captions.** A heading and one line when a chapter starts, then one line a shot: an action or a result, under nine words.
+- **End on a small joke** after the title, a few seconds long, with the AI notice and links already shown.
+
+The [length budget](SMOKE.md#the-trailer) still holds until the author changes it: viewers of our long trailers left at about a
+minute, and the reference's length is no evidence that they would not again. With a story, that means fewer features, not
+shorter shots.
+
+## What the harness needs first
+
+Work for when the next trailer starts, in this order. None of it is built.
+
+1. **A set in place of pads.** `ShowcaseRun` builds walled courtyards from code. A film set is better built by hand in a world
+   and loaded, with the engines placed and run by the harness as now.
+2. **Actors.** Player figures that walk, hold an item, swing and sit, on cue. The run films in spectator mode with nobody in it.
+3. **Changes on camera.** Cues that place blocks and swap parts one at a time in a held shot, on the beat.
+4. **Camera paths through a place.** `ShowcaseRunFraming` stands off until a whole box fits, which is why engines look small.
+   Hero shots need a path given by hand, and one that follows a moving vehicle.
+5. **Music with acts.** `tools/trailer/music.py` builds steadily at 80 beats a minute. It needs a chosen tempo, a climb, a
+   silent bar and a drop, at times the edit names; the bar length is also in `tools/trailer/plan.py` and `TrailerCoverageTest`.
+   A finished track from a musician also works: the tool already takes a file.
+6. **An animated end title,** the 16:9 frame and the two-line caption, in `tools/trailer/cards.py` and `tools/trailer/render.py`.
+
+## Before it is posted
+
+Watch the cut once with the sound off and once with the picture off, then ask:
+
+- Can someone who has never seen the mod say what the story was?
+- Pause anywhere: is it a picture worth a thumbnail?
+- Does something change in every shot?
+- Is there one moment that makes you want to play it again?
+
+A "no" goes back to the edit, or to the set. More effects will not fix it.
