@@ -18,9 +18,13 @@ final class NoteShock {
 	static final float MOST = 46;
 	/** The steepest a front gets, in times as fast as it came, and the slowest a tail is drawn out. */
 	private static final float STEEPEST = 5;
+	/**
+	 * The steepest with firings run together ({@link NoteDense}). Reading a wave faster than it was written folds its top
+	 * back down as grit, which one firing's bark hides and hundreds a second turn into a crackle.
+	 */
+	private static final float DENSE_STEEPEST = 3;
 	private static final float SLOWEST = 0.25f;
 	private static final float MOST_MOVE = 1 - SLOWEST;
-	private static final float LEAST_MOVE = 1 - STEEPEST;
 	private static final int EVERY = 32;
 	/** How long the wave's usual height is remembered, which the lean is measured against. */
 	private static final float FORGET = (float) Math.exp(-EVERY / (0.12 * RATE));
@@ -32,6 +36,7 @@ final class NoteShock {
 	private int at;
 	private float height;
 	private float lean;
+	private float leastMove = 1 - STEEPEST;
 	private float perHeight;
 	private float delay = MIDDLE;
 	private float last;
@@ -39,7 +44,13 @@ final class NoteShock {
 
 	/** Leans the waves by {@code share} of the most, 0 (they leave as they came, a moment later) to 1. */
 	void lean(float share) {
+		lean(share, 0);
+	}
+
+	/** The same for an engine {@code dense} of the way to firings run together, 0 to 1. */
+	void lean(float share, float dense) {
 		lean = MOST * Math.clamp(share, 0f, 1f);
+		leastMove = 1 - (STEEPEST + (DENSE_STEEPEST - STEEPEST) * dense);
 	}
 
 	float next(float in) {
@@ -56,7 +67,7 @@ final class NoteShock {
 		}
 		// The place read may only move forward: a crest that overtook the trough before it would fold the wave over itself
 		float move = MIDDLE - perHeight * last - delay;
-		delay += move > MOST_MOVE ? MOST_MOVE : move < LEAST_MOVE ? LEAST_MOVE : move;
+		delay += move > MOST_MOVE ? MOST_MOVE : move < leastMove ? leastMove : move;
 		// It never goes under one sample or over the line's length: the lean is held to less than MIDDLE
 		int whole = (int) delay;
 		float near = line[(now - whole) & (LINE - 1)];

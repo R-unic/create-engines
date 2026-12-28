@@ -298,6 +298,15 @@ changes how an existing engine behaves says so in its changelog. More on
   open up when it is revved with nothing on its shaft, where it used to keep its idle voice until it was loaded. A muffler
   takes the growl and leaves the thump. A diesel growls less, and still clatters at idle, a little further back. A running engine is about 1 dB
   quieter at any load, to leave room for the growl. No ID or setting changed. New synced key `SoundThrottle`.
+- Changed (existing engines sound different at idle), **a diesel idles like a truck**: a shaft here idles at about 60 RPM,
+  where a six fires three times a second and sounded like a stationary engine tapping. A diesel of four cylinders or more is
+  now heard with softer beats between its firings, up to what it would fire at 600 RPM, so a six pulses about thirty times a
+  second with its own firings still standing out. They go as the engine takes up work, so a pull is as it was, and no flame or
+  flash goes with them. Each engine's cylinders also differ in their own way at idle, the same every cycle, so two engines of
+  one build do not sound quite alike. No ID, key or setting changed.
+- Fixed, **less crackle**: a fast or large engine's note could jump most of the way across its range from one sample to the
+  next, heard as clicks and grit over the firings. Such jumps are now held, and very fast engines (packs and a raised
+  `power.rpmScale`) lean their waves less steeply.
 - Changed (existing engines sound different), **the note swells and dies away with the throttle**: a pressure plate or a lever
   on a Throttle used to turn the note up and down all at once, like a brake switching in. It now swells over about a second as
   the throttle opens and dies down over about two as it shuts, its crack and growl with it. A load coming onto or off the

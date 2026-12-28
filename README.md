@@ -154,7 +154,8 @@ tanks. A CC: Tweaked computer draws the firing order with the `firingorder` prog
 ## Sound and looks
 
 The exhaust note is generated from the engine's speed, firing order and build. A V-twin lopes, a six hums, a crossplane V8
-burbles where a flat-plane one does not, a diesel knocks and a dead cylinder limps. Idles are low and thumpy, and opening the
+burbles where a flat-plane one does not, a diesel knocks and a dead cylinder limps. Idles are low and thumpy, a diesel of
+four cylinders or more idles with a truck's steady pulse and a lope of its own, and opening the
 throttle turns the note to a growl. Open exhausts are louder and raspier
 than muffled ones, slow big engines hit hard on each firing, and a passing engine shifts in pitch. Turbos rush as they
 spool, thin to a coasting whine off the throttle and flutter as you lift off, and an open exhaust burbles on the

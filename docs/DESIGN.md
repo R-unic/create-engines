@@ -1028,6 +1028,28 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   0.4 s; now it takes about 0.7 s up and 2 s down, and the loudest sample falls from about 0.9 to 0.8.
   - It changes how existing builds sound, at the author's request: a release exception to record for 3.0.0. Not heard in game.
   - Tests: `NoteSwellTest`, `NoteBurblesTest`.
+- **A diesel's idle, and no crackle (2026-12-28).** The author found some engines crackly, maybe clipping, and a diesel
+  straight six built like a truck's nothing like one at idle, though right under a pull.
+  - *Why it was not a truck.* A shaft here idles near 60 RPM, so a six fired 3.2 times a second: a tick, a gap, a tick. A
+    truck idles near 600 RPM and fires about thirty times a second.
+  - *Filled beats* (`NoteIdleFill`). A compression engine of four cylinders or more, at idle (all of it up to 15% load, gone
+    by 38%), is struck again between its firings, evenly, up to what it would fire at 600 RPM and at most about 32 times a
+    second. A filled beat has 55% of a firing's strength, so the firings, still on the crank's time with their flames, are
+    the accent. Everything that goes by the firing rate is told the rate it is struck at. A brake, a start or a stall has
+    none. Measured offline at 64 RPM: the six's pulse moved from 3.2 to 29 a second, and its level falls about 7 dB between
+    pulses, where it fell 16.
+  - *Each engine's own.* At idle every piston engine's cylinders differ by up to 18% or so, by a pattern from the engine's
+    seed, the same every cycle and evened out so that it changes no engine's loudness.
+  - *Crackle.* The leaning waves (below) and the drive after them could step a sample up to 0.7 of full scale from the one
+    before. A step past 0.2 is now bent over and none passes 0.3 (`NoteDeclick`, before the bangs, which start as sharply as
+    they did); smaller ones are untouched. Past 36 firings a second a front is also read at most 3 times as fast as it
+    came, where it was 5, as that aliased into grit. Measured offline, a V12 diesel at 1024 RPM went from 21 sharp
+    transients a second to 6.
+  - *Not ruled out.* Each engine's stream stays under full scale, but several engines are summed by the game, which this
+    does not touch.
+  - Crank timing moved out of `EngineNoteSynth` into `NoteCrankLock`, unchanged.
+  - Not heard by the author yet; the sound bench was not run.
+  - Tests: `NoteIdleFillTest`, `NoteDeclickTest`; the earlier note tests kept every limit they had.
 - **Dense engines (2026-11-28).** The author found many cylinders at high revs, above all with `rpmScale`, one rough,
   airy tone no louder than a modest engine, with a whistle. Offline renders: past about 30 firings a second the level
   stayed near -10 dB, up to 70% of the sound was not periodic with the engine's cycle, and one firing harmonic on a

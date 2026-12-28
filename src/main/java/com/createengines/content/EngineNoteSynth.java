@@ -239,6 +239,8 @@ public final class EngineNoteSynth {
 	private float load;
 	private float combustion;
 	private final NoteUndertone under = new NoteUndertone();
+	/** The beats between an idling diesel's firings, and what makes each engine's idle its own. */
+	private final NoteIdleFill idling;
 	/** The one-offs played in this note's own stream: backfires, spits and a stopped crank rocking to rest. */
 	private final NoteBangs bangs = new NoteBangs();
 	final NoteBurbles burbles;
@@ -248,6 +250,7 @@ public final class EngineNoteSynth {
 	/** How much more each firing cracks at the height of a tip-in bark. */
 	private static final float TIP_CRACK = 0.6f;
 	private final NoteBed bed = new NoteBed();
+	private final NoteDeclick declick = new NoteDeclick();
 	private final NoteGrowl growl;
 	private float firingsASecond;
 	private int random;
@@ -276,6 +279,7 @@ public final class EngineNoteSynth {
 	public EngineNoteSynth(int seed) {
 		random = seed == 0 ? 0x2545F491 : seed;
 		faults = new NoteFaults(seed);
+		idling = new NoteIdleFill(seed);
 		wander = new NoteWander(seed);
 		burbles = new NoteBurbles(seed);
 		growl = new NoteGrowl(seed);
@@ -323,58 +327,29 @@ public final class EngineNoteSynth {
 	 * ({@link EngineNotePcm#CHUNK}) queued with the sound engine. The game thread aims the cycle this far ahead of the engine, so a firing is heard as the engine fires.
 	 */
 	public static final double OUTPUT_LATENCY = EngineNoteClock.LEAD;
-	/** Per-sample share of a phase error closed: about a fifth of a second, so the correction is a glide and never a click. */
-	private static final double LOCK_FOLLOW = 1 / (0.2 * SAMPLE_RATE);
-	/** The most the cycle may be sped up or slowed by catching up, as a share of its own speed; it never runs backwards. */
-	private static final double LOCK_SLEW = 0.35;
-	/** An error this large is a different place in the cycle, not drift, and the cycle jumps there. */
-	private static final double LOCK_SNAP = 180;
-
-	private volatile double lockTarget = Double.NaN;
-	private boolean locked;
-	private double correction;
+	/** What keeps this note's cycle in step with the engine's crank. */
+	private final NoteCrankLock lock = new NoteCrankLock();
 
 	/**
 	 * Called by the game thread with where the engine's cycle will be, in degrees, at the moment the sound now being
-	 * rendered is heard. The synthesizer keeps its own clock, which would otherwise wander against the engine's real
-	 * crank (a speed it follows a tenth of a second late, the stream's own delay, a start at any angle) so firings were
-	 * heard off from the flames and puffs that follow the cam. It closes the gap smoothly and snaps only on the first
-	 * call or a large error.
+	 * rendered is heard ({@link NoteCrankLock}).
 	 */
 	public void lockTo(double cycleDegrees) {
-		if (Double.isFinite(cycleDegrees))
-			lockTarget = ((cycleDegrees % CYCLE) + CYCLE) % CYCLE;
+		lock.lockTo(cycleDegrees);
 	}
-
-	/** Where the cam was, and when: what the game thread saw, aimed ahead by the audio thread when it takes it up. */
-	private record Sighting(double degrees, long atNanos) {
-	}
-
-	private volatile Sighting sighting;
-	private final EngineNoteClock clock = new EngineNoteClock();
-	private long rendered;
-	/** Sightings in a row that put the cycle somewhere else altogether. */
-	private int astray;
-	/** The share of the way to what a sighting says, so one read late or between frames moves the cycle only part way. */
-	private static final double TRUST = 0.5;
 
 	/**
 	 * Called by the game thread with where the engine's cam was, in cycle degrees, at {@code atNanos}. The audio thread
 	 * works out how long after that the sample it is rendering is heard, and aims there at the engine's speed.
 	 */
 	public void sight(double cycleDegrees, long atNanos) {
-		if (Double.isFinite(cycleDegrees))
-			sighting = new Sighting(cycleDegrees, atNanos);
+		lock.sight(cycleDegrees, atNanos);
 	}
 
 	/** For a synthesizer put into a stream already going; on the audio thread, before its first sample. */
 	void joinRunningStream() {
-		clock.joinRunningStream();
+		lock.joinRunningStream();
 	}
-
-	/** The pitch the sound engine plays this voice at, and how far its sound is behind, in seconds ({@link NoteDoppler}). */
-	private volatile float dopplerPitch = 1;
-	private volatile double dopplerLag;
 
 	/**
 	 * Called by the game thread with the pitch its sound instance now plays at for a Doppler shift, and the lag that goes with
@@ -383,56 +358,31 @@ public final class EngineNoteSynth {
 	 * shifted keeps 1 and 0, and aims exactly as before.
 	 */
 	public void setDoppler(float pitch, double lagSeconds) {
-		if (Float.isFinite(pitch) && pitch > 0 && Double.isFinite(lagSeconds)) {
-			dopplerPitch = pitch;
-			dopplerLag = lagSeconds;
-		}
+		lock.setDoppler(pitch, lagSeconds);
 	}
 
 	/** Takes up what the game thread last saw or asked for; on the audio thread, before each block of samples. */
 	void applyLock(long nowNanos) {
 		applyLock();
-		float pitch = dopplerPitch;
-		long heard = clock.heardAt(rendered, nowNanos, pitch);
-		blockSample = rendered;
-		blockHeard = heard;
-		blockPitch = pitch;
-		Sighting seen = sighting;
+		boolean seen = lock.startBlock(nowNanos);
 		// A stall winds the cycle down itself: the cam has already stopped, or is about to
 		if (dying())
 			return;
 		// Until it has locked, the speed has not caught up from standstill, and aiming ahead with part of it lands short
-		if (seen != null && !locked)
+		if (seen && !lock.locked())
 			rpm = prepared.params().rpm;
-		if (seen == null || rpm < 1)
+		if (!seen || rpm < 1)
 			return;
-		sighting = null;
-		double lag = dopplerLag;
-		double target = lag == 0 ? seen.degrees + rpm * 6.0 * (heard - seen.atNanos) * 1e-9
-			: seen.degrees + rpm * 6.0 * ((heard - seen.atNanos) * 1e-9 - lag);
-		target = (target % CYCLE + CYCLE) % CYCLE;
-		double error = ((target - phase) % CYCLE + CYCLE * 1.5) % CYCLE - CYCLE / 2;
-		if (!locked)
-			jump(target);
-		else if (Math.abs(error) <= LOCK_SNAP) {
-			astray = 0;
-			correction = error * TRUST;
-		} else if (++astray >= 2)
-			// One wild reading is a hitch; two are a different place in the cycle
+		double target = lock.follow(rpm, phase);
+		if (!Double.isNaN(target))
 			jump(target);
 	}
-
-	/** The first sample of the block being rendered, and when it is heard. */
-	private long blockSample;
-	private long blockHeard;
-	/** The pitch the block is played at: shifted, its samples go by faster or slower than their count. */
-	private float blockPitch = 1;
 
 	/** Says when a bang that went off with the sample just rendered is heard. */
 	private void cueStarted() {
 		NoteCue cue = bangs.takeStarted();
 		if (cue != null)
-			cue.heardAt(blockHeard + (long) ((rendered - blockSample) * 1e9 / SAMPLE_RATE / blockPitch));
+			cue.heardAt(lock.heardAt());
 	}
 
 	/** Where in its 720 degree cycle the next sample is. */
@@ -441,10 +391,8 @@ public final class EngineNoteSynth {
 	}
 
 	private void jump(double target) {
-		astray = 0;
-		locked = true;
+		lock.jumped();
 		phase = target;
-		correction = 0;
 		nextEvent = NoteFirings.firstAfter(angles, phase);
 		nextJitter = drawJitter(nextEvent);
 		faults.seek(phase);
@@ -452,15 +400,9 @@ public final class EngineNoteSynth {
 
 	/** Takes up a new aim from the game thread; on the audio thread, once per block of samples. */
 	void applyLock() {
-		double target = lockTarget;
-		if (Double.isNaN(target))
-			return;
-		lockTarget = Double.NaN;
-		double error = ((target - phase) % CYCLE + CYCLE * 1.5) % CYCLE - CYCLE / 2;
-		if (!locked || Math.abs(error) > LOCK_SNAP)
+		double target = lock.takeAim(phase);
+		if (!Double.isNaN(target))
 			jump(target);
-		else
-			correction = error;
 	}
 
 	/** Called by the game thread; takes effect over the next tenth of a second. Ignored while a stall is being played out. */
@@ -570,7 +512,7 @@ public final class EngineNoteSynth {
 
 	/** One sample, -1 to 1. */
 	public float next() {
-		rendered++;
+		lock.rendered();
 		EngineNoteGesture playing = gesture;
 		if (playing != null) {
 			playing.advance();
@@ -579,8 +521,7 @@ public final class EngineNoteSynth {
 					// The crank has stopped: quiet at once, and not back up to speed before the game thread next says so
 					prepared = NotePrepared.of(Params.SILENT, null);
 					rpm = voiceRpm = combustion = 0;
-					locked = false;
-					correction = 0;
+					lock.unlock();
 					bangs.rest(playing.kind.slam, playing.kind.sigh);
 				}
 				if (gesture == playing)
@@ -618,10 +559,7 @@ public final class EngineNoteSynth {
 
 		faults.take(wantedFaults, phase);
 		double advance = rpm * 6.0 / SAMPLE_RATE;
-		// Clamped by hand: Math.clamp goes the long way round when both bounds are zero, as they are while nothing turns
-		double trim = Math.min(LOCK_SLEW * advance, Math.max(correction * LOCK_FOLLOW, -LOCK_SLEW * advance));
-		correction -= trim;
-		phase += advance + trim;
+		phase += advance + lock.trim(advance);
 		fireDue(p);
 		if (rpm > 1)
 			faults.strikeDue(phase, combustion, load);
@@ -636,6 +574,11 @@ public final class EngineNoteSynth {
 				faults.strikeDue(phase, combustion, load);
 		}
 		faultSample = faults.next();
+		if (idling.filling()) {
+			int after = idling.due(phase, angles);
+			if (after >= 0)
+				fillBeat(after, p);
+		}
 
 		boolean breathing = !flow.isStill();
 		if (breathing)
@@ -685,6 +628,8 @@ public final class EngineNoteSynth {
 		out = growl.next(out);
 		out += bed.next(out, state.strokes(), phase, rpm, combustion, firingsASecond,
 			Math.max(listening.most, 1 - highShare), exhaust.note(0)) * slam.between(1 - listening.most);
+		// Before the bangs, which are meant to start as sharply as they do
+		out = declick.next(out);
 		if (bangs.idle())
 			return EngineRoomMix.limit(out);
 		out = EngineRoomMix.limit(out + bangs.next());
@@ -711,7 +656,11 @@ public final class EngineNoteSynth {
 
 	private void refreshSlow() {
 		rev(NoteRev.of(voiceRpm, topRpm));
-		float eventsPerSecond = angles.length * rpm / 120f;
+		Params asked = prepared.params();
+		idling.follow(angles.length, rpm, load, combustion, asked.voice().ignition() == Ignition.COMPRESSION,
+			!asked.voice().rotary() && asked.voice().brake() <= 0 && gesture == null);
+		// What the mix goes by is how often it is struck, filled beats and all
+		float eventsPerSecond = angles.length * rpm / 120f * idling.crowd();
 		firingsASecond = eventsPerSecond;
 		float stretch = Math.clamp(RINGS_ON_BELOW / (eventsPerSecond + 0.01f), 1f, MOST_STRETCH);
 		under.ring(stretch);
@@ -760,7 +709,7 @@ public final class EngineNoteSynth {
 		listening.follow(p.voice().muffle(), p.voice().choke(), outlets);
 		brakes.follow(p.voice().choke(), listening.lined, outlets, p.combustion() > 0 && p.rpm() > 1);
 		exit.barks(NoteStraight.bark(listening.asked, outlets, p.voice()), dense.share());
-		exhaust.follow(listening.muffled, load, p.sharpness());
+		exhaust.follow(listening.muffled, load, p.sharpness(), dense.share());
 		float clad = p.voice().enclosure();
 		highShare = (1 - 0.8f * listening.far) * (1 - 0.7f * clad);
 		exit.dulledBy(clad, listening.far);
@@ -812,8 +761,7 @@ public final class EngineNoteSynth {
 		phase = 0;
 		nextEvent = 0;
 		gesture = null;
-		locked = false;
-		correction = 0;
+		lock.unlock();
 		rpm = voiceRpm = load = combustion = 0;
 		under.clear();
 		bed.clear();
@@ -824,6 +772,8 @@ public final class EngineNoteSynth {
 		shutBody.clear();
 		bangs.clear();
 		burbles.clear();
+		idling.clear();
+		declick.clear();
 	}
 
 	/** Strikes every firing whose crank angle the cycle has now reached. */
@@ -855,8 +805,7 @@ public final class EngineNoteSynth {
 		float[] lope = taken.lope();
 		if (index < lope.length)
 			strength *= lope[index];
-		strength *= dense.strength(index);
-		float depth = taken.depth();
+		strength *= dense.strength(index) * idling.cylinder(index);
 		float brake = p.voice().brake();
 		if (brake > 0) {
 			// The squeezed charge leaves at the top of its stroke, whatever is burning
@@ -878,33 +827,50 @@ public final class EngineNoteSynth {
 		float burn = combustion * (lit ? 1f : 0.18f);
 		if (burn <= 0)
 			return;
+		blowDown(index, firingOutlet, strength, burn, lit, p);
+		if (lit) {
+			slam.strike(strength * burn);
+			growl.fired(index, strength);
+		}
+	}
+
+	/** A softer beat between the firings of an idling diesel ({@link NoteIdleFill}): no flame, flash or bang goes with it. */
+	private void fillBeat(int index, Params p) {
+		boolean lit = (noise() + 1) * 0.5f < p.firingShare;
+		float burn = combustion * (lit ? 1f : 0.18f);
+		if (burn > 0)
+			blowDown(index, index < outletOf.length ? outletOf[index] : 0, idling.beat(), burn, lit, p);
+	}
+
+	/** The sound of one cylinder emptying into its outlet: the blow-down, its rush, the thump, the knock and the crack. */
+	private void blowDown(int index, int outlet, float strength, float burn, boolean lit, Params p) {
+		float depth = taken.depth();
+		float brake = p.voice().brake();
 		under.pressure(strength * burn);
 		boolean compression = p.voice().ignition() == Ignition.COMPRESSION;
-		strikeBlow(firingOutlet, compression, p.size, lit ? p.load() : 0, strength * burn * BODY_WEIGHT);
+		strikeBlow(outlet, compression, p.size, lit ? p.load() : 0, strength * burn * BODY_WEIGHT);
 		// A hard-worked cylinder empties with more of a rush than an idling one
-		flow.breathe(firingOutlet, strength * burn * BODY_WEIGHT * (lit ? 0.3f + 0.8f * Math.min(1f, p.load()) : 0.3f));
+		flow.breathe(outlet, strength * burn * BODY_WEIGHT * (lit ? 0.3f + 0.8f * Math.min(1f, p.load()) : 0.3f));
 		if (depth > 0)
-			exhaust.boom(firingOutlet, strength * burn);
+			exhaust.boom(outlet, strength * burn);
 		if (lit && compression) {
 			// A diesel knocks hardest at idle and light load, where the charge lights all at once
 			// A braked cylinder has no fuel to knock
 			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load()))) * (1 - brake);
 			knockTake = NoteFirings.nextTake(knockTake, unitNoise());
-			raps.knock(grains.knock(knockTake), knock, listening.muffled[firingOutlet], p.voice().pipe(firingOutlet));
+			raps.knock(grains.knock(knockTake), knock, listening.muffled[outlet], p.voice().pipe(outlet));
 		}
 		if (lit) {
-			slam.strike(strength * burn);
-			growl.fired(index, strength);
 			// A bigger cylinder thumps lower, and each has its own pitch within that
 			// A long run takes it lower, a stub higher
-			float run = (float) Math.sqrt(NotePitch.pipeTone(p.voice().pipe(firingOutlet)));
+			float run = (float) Math.sqrt(NotePitch.pipeTone(p.voice().pipe(outlet)));
 			under.thump((0.92f + 0.16f * (NoteFirings.cylinderGain(index) - 0.88f) / 0.24f) * (1.22f - 0.44f * p.size) * run
 				* revved);
 			// A small, hot cylinder cracks harder than a big, cool one, and the grains by size crack higher
 			float crack = strength * (CRACK_FLOOR + (1 - CRACK_FLOOR) * p.sharpness) * (0.4f + 0.7f * Math.min(1f, p.load)) * (1 + TIP_CRACK * tipIn.bark()) * burn;
 			crackTake = NoteFirings.nextTake(crackTake, unitNoise());
 			raps.crack(grains.crack(NoteFirings.sizeSet(p.size), crackTake), crack * crackShare * CRACK_WEIGHT * (1 - DEEP_SOFTER * depth),
-				listening.muffled[firingOutlet], p.voice().pipe(firingOutlet));
+				listening.muffled[outlet], p.voice().pipe(outlet));
 		}
 	}
 
