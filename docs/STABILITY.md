@@ -68,8 +68,9 @@ These apply to every commit, not just at release time. The author does not need 
 
 - Claude reports what ran and what did not. "Compiled" is not "tested", "tests passed" is not "works in game", and a
   green `smoke` is not "looks right". A check that was skipped is said to be skipped.
-- `runGameTestServer` counts only if the log says "All N required tests passed". Exit code 0 is not enough (another
-  session's server can hold the world lock and the task still succeeds).
+- A GameTest run counts only if the log says "All N required tests passed", in every shard's log when the suite is split
+  (`gameTests`, which also checks the shards add up to it). Exit code 0 is not enough (another session's server can hold
+  the world lock and the task still succeeds).
 
 ---
 
@@ -115,8 +116,8 @@ the commit each result ran on.
 ### 2.1 Machine checks (all that run must be green, no unexplained WARN)
 
 - [ ] `./gradlew test --offline`: all unit tests, including `CompatManifestTest` and `BehaviourBaselineTest`.
-- [ ] `./gradlew runGameTestServer --offline`: "All N required tests passed", including `LegacyWorldGameTests`, the
-      lifecycle sweep, the 16-engine fleet and every tuning setting at both ends.
+- [ ] `./gradlew gameTests --offline`: "All N required tests passed in S shards", including `LegacyWorldGameTests`, the
+      lifecycle sweep, the 16-engine fleet and every tuning setting at both ends. `smoke` runs it.
 - [ ] `./gradlew runSmokeAudit --offline`: every model, sprite, translation, sound and particle; the whole Ponder sweep;
       the fleet run with heap, direct memory, voices and frame-time trends; the walk-away-and-back.
 - [ ] Log check: no ERROR, no stack trace, no `OutOfMemoryError`, no missing model, texture, sound or recipe message,
@@ -127,7 +128,10 @@ the commit each result ran on.
       the run was fresh. Delete the history file whenever pitest's settings, its test exclusions or the PIT version change.
       `partEffectsSwappedFromAnotherThreadNeverBreaksAnEngine` is left out of pitest, because it kills a few mutants
       only by luck and made the count swing by about 3. It still runs as a unit test. Both rules approved by the author
-      on 2026-11-25.
+      on 2026-11-25. The fuzz, sweep and timing tests are left out too (the list is in `gradle/pitest.gradle`): they are
+      slow, and leaving a test out can only let more mutants live, never fewer.
+      `-PpitChanged` (`python tools/ce_run.py pitest --changed`), which mutates only the classes that changed since the
+      last full run that passed, is for use while working and does not tick this box.
       The build keeps that history itself, under the Gradle home (`create-engines-pit/`), written only by a passing run.
       Its name holds a hash of the settings and tool jars, so a change to either starts afresh without anyone deleting
       anything. `-PpitFresh` forces a fresh run.

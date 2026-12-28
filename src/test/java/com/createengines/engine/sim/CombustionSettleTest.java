@@ -137,4 +137,45 @@ class CombustionSettleTest {
 		closed.combustion.inject();
 		assertEquals(0, closed.stats.mafCut, 0, "a shut rack was no shot to cut");
 	}
+
+	@Test
+	void aSensorsCutToNothingIsNoFuelWithJustEnoughAirToBurn() {
+		CycleStats stats = new CycleStats();
+		stats.mafCut = 0.5;
+		stats.freshAirAtInjection = CylinderModel.MIN_FRESH_AIR;
+		CycleOutcome.settle(stats);
+		assertEquals(CycleResult.NO_FUEL, stats.result);
+		stats.freshAirAtInjection = Math.nextDown(CylinderModel.MIN_FRESH_AIR);
+		CycleOutcome.settle(stats);
+		assertEquals(CycleResult.NO_AIR, stats.result);
+	}
+
+	@Test
+	void aMafSensorWithNothingToCompareRecordsNoChange() {
+		Shot shot = new Shot(0);
+		shot.model.ignition = IgnitionSource.NONE;
+		shot.model.airMatch = 1;
+		// The linkage is shut while the air comes in and open again by the injection: nothing was asked for, and with no
+		// fresh air left in the cylinder nothing is matched either
+		shot.model.fuelTrim = 0;
+		shot.combustion.breathed(0.5);
+		shot.model.fuelTrim = 1;
+		shot.combustion.inject();
+		assertEquals(0, shot.stats.mafCut, 0);
+		assertEquals(0, shot.stats.mafAdded, 0);
+	}
+
+	@Test
+	void airDrawnBeforeASensorIsFittedIsNotReadByIt() {
+		Shot shot = new Shot(0.8);
+		shot.model.fuelTrim = 0.5;
+		shot.combustion.breathed(0.5);
+		shot.model.airMatch = 1;
+		shot.model.fuelTrim = 1;
+		shot.combustion.inject();
+		double matched = 0.8 / FUEL.airPerMb();
+		double metered = shot.model.usualShot(FUEL);
+		assertEquals(true, matched > metered, "more air than the linkage lets fuel for: " + matched + " " + metered);
+		assertEquals(1 - metered / matched, shot.stats.mafAdded, EPS);
+	}
 }

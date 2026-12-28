@@ -1080,15 +1080,17 @@ tasks.register('jarServer', JavaExec) {
 
 // The compatibility GameTest runs behind the README's scores (docs/COMPAT.md)
 apply from: 'gradle/compat-rows.gradle'
+// The suite split over several GameTest servers at once (gradlew gameTests); after compat-rows, for the doFirst order
+apply from: 'gradle/gametest-shards.gradle'
 
 // One command for everything unattended: unit tests, the GameTests with their log check, and the client audit.
 tasks.register('smoke') {
     group = 'verification'
     description = 'Runs unit tests, GameTests and the client audit, each verified, with coverage; fails if any of them found a problem or the combined coverage fell.'
-    dependsOn 'test', 'runGameTestServer', 'runSmokeAudit', 'coverageMerged'
+    dependsOn 'test', 'gameTests', 'runSmokeAudit', 'coverageMerged'
 }
 tasks.matching { it.name == 'runGameTestServer' }.configureEach { mustRunAfter 'test' }
-tasks.matching { it.name == 'runSmokeAudit' }.configureEach { mustRunAfter 'runGameTestServer' }
+tasks.matching { it.name == 'runSmokeAudit' }.configureEach { mustRunAfter 'runGameTestServer', gameTestShardRuns }
 
 idea {
     module {
@@ -1146,8 +1148,8 @@ tasks.named('check') { dependsOn 'coverageRatchet' }
 // The merged half of item 12. The GameTest server and the client audit each write build/jacoco/<task>.exec, limited to this
 // mod's own classes (the agent would otherwise instrument Minecraft and NeoForge too). The audit's harness packages are
 // left out of the measure on every side, so the number says how much of the mod runs and not how much of the test code does.
-def coverageRuns = ['test', 'runGameTestServer', 'runSmokeAudit']
-['runGameTestServer', 'runSmokeAudit'].each { runName ->
+def coverageRuns = ['test'] + gameTestShardRuns + ['runSmokeAudit']
+['runGameTestServer', *gameTestShardRuns, 'runSmokeAudit'].each { runName ->
     tasks.matching { it.name == runName }.configureEach { runTask ->
         jacoco.applyTo(runTask)
         def agent = runTask.extensions.getByType(JacocoTaskExtension)
@@ -1180,7 +1182,7 @@ def mergedFloorFile = file('src/smoke/coverage-floor-merged.txt')
 tasks.register('coverageMerged', JacocoCoverageVerification) {
     group = 'verification'
     description = 'Runs the unit tests, the GameTests and the client audit with coverage and fails if their combined instruction coverage falls below src/smoke/coverage-floor-merged.txt.'
-    dependsOn 'test', 'runGameTestServer', 'runSmokeAudit'
+    dependsOn 'test', gameTestShardRuns, 'runSmokeAudit'
     finalizedBy 'coverageMergedReport'
     executionData.from(mergedExecutionData)
     classDirectories.from(mergedClasses)
@@ -1196,94 +1198,5 @@ tasks.register('coverageMerged', JacocoCoverageVerification) {
     }
 }
 
-// Verification track item 1: mutation testing of the simulation. PIT changes the code in small ways (a flipped
-// comparison, a dropped term) and reruns the tests; a mutant no test kills is an assertion that never bites.
-// ./gradlew pitest writes build/reports/pitest/mutations.xml and index.html, and fails if more mutants live than
-// src/smoke/mutation-ratchet.txt allows. The ratchet is lowered by hand as survivors are killed, never raised.
-// Run through PIT's command line, not its Gradle plugin, which does not work with Gradle 9. The slow fuzz and timing
-// tests are left out of the mutant runs (each mutant would repeat their whole length); the fast tests that name exact
-// values are what a mutant has to get past.
-configurations {
-    pitest
-}
-
-dependencies {
-    pitest platform('org.junit:junit-bom:5.11.4')
-    pitest 'org.junit.platform:junit-platform-launcher'
-    pitest 'org.pitest:pitest-command-line:1.17.4'
-    pitest 'org.pitest:pitest-junit5-plugin:1.2.1'
-}
-
-def pitestReports = layout.buildDirectory.dir('reports/pitest')
-def survivorLimitFile = file('src/smoke/mutation-ratchet.txt')
-
-tasks.register('pitest', JavaExec) {
-    group = 'verification'
-    description = 'Mutation-tests com.createengines.engine.sim and fails if more mutants live than the ratchet allows.'
-    dependsOn 'testClasses'
-    classpath = configurations.pitest
-    mainClass = 'org.pitest.mutationtest.commandline.MutationCoverageReport'
-    // PIT mutates classes only from folders, and the tests see the sim module as its jar: its class folders go first
-    def testClasspath = simOutput.classesDirs + sourceSets.test.runtimeClasspath
-    def sourceDirs = sourceSets.main.allJava.srcDirs + simSourceDirs
-    // The settings that decide what a mutant's result means. They are also part of the history file's name.
-    // api.sim is the addon-facing half of the simulation, mutated with the rest of it
-    def settings = ['--targetClasses', 'com.createengines.engine.sim.*,com.createengines.api.sim.*',
-                '--targetTests', 'com.createengines.engine.sim.*',
-                '--excludedClasses', 'com.createengines.engine.sim.*Test,com.createengines.engine.sim.*Test$*',
-                '--excludedTestClasses', 'com.createengines.engine.sim.SimStressTest,com.createengines.engine.sim.PerfBudgetTest,com.createengines.engine.sim.ConfigMatrixTest,com.createengines.engine.sim.SimPropertyTest',
-                '--threads', '4',
-                '--timeoutConst', '10000',
-                '--failWhenNoMutations=false']
-    // Incremental history (docs/STABILITY.md 2.1): PIT keeps a mutant's earlier result while its class and covering tests
-    // are unchanged. Kept under the Gradle home so every private copy shares it. The name holds a hash of the settings and of
-    // every tool jar, so changing either starts a fresh history. -PpitFresh ignores it and writes a new one.
-    def toolJars = configurations.pitest
-    def historyDir = new File(gradle.gradleUserHomeDir, 'create-engines-pit')
-    def historyOut = layout.buildDirectory.file('pit-history.bin')
-    def fresh = providers.gradleProperty('pitFresh').isPresent()
-    def sharedHistory = { ->
-        def key = (settings + toolJars.files.collect { it.name }.sort()).join('|')
-        def hash = java.security.MessageDigest.getInstance('SHA-256').digest(key.getBytes('UTF-8')).encodeHex().toString()
-        new File(historyDir, "history-${hash.take(16)}.bin")
-    }
-    doFirst {
-        def shared = sharedHistory()
-        def out = historyOut.get().asFile
-        out.delete()
-        args(['--reportDir', pitestReports.get().asFile.path] + settings + [
-                '--sourceDirs', sourceDirs.collect { it.path }.join(','),
-                '--classPath', testClasspath.files.collect { it.path }.join(','),
-                '--outputFormats', 'XML,HTML',
-                '--timestampedReports=false',
-                '--historyOutputLocation', out.path])
-        if (!fresh && shared.exists()) {
-            args '--historyInputLocation', shared.path
-            println "PIT: history read from ${shared}"
-        } else {
-            println 'PIT: fresh run, no history read'
-        }
-        new File(pitestReports.get().asFile, 'mutations.xml').delete()
-    }
-    doLast {
-        def xml = pitestReports.get().file('mutations.xml').asFile
-        if (!xml.exists())
-            throw new GradleException('PIT wrote no ' + xml)
-        def text = xml.getText('UTF-8')
-        def survived = (text =~ /status='SURVIVED'/).count
-        def noCoverage = (text =~ /status='NO_COVERAGE'/).count
-        def killed = (text =~ /status='KILLED'/).count
-        def limit = survivorLimitFile.text.trim() as int
-        if (killed == 0)
-            throw new GradleException('PIT killed no mutant, so it mutated nothing: check that the sim classes are on its path')
-        println "PIT: killed ${killed}, survived ${survived}, no test reaches ${noCoverage} (limit ${limit})"
-        if (survived + noCoverage > limit)
-            throw new GradleException("PIT: ${survived + noCoverage} mutants live, more than the ${limit} allowed by ${survivorLimitFile.name}")
-        // Only a run that passed is remembered
-        def out = historyOut.get().asFile
-        if (out.exists()) {
-            historyDir.mkdirs()
-            sharedHistory().bytes = out.bytes
-        }
-    }
-}
+// Mutation testing of the simulation (gradlew pitest)
+apply from: 'gradle/pitest.gradle'

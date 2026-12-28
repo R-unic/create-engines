@@ -19,7 +19,7 @@ Run it in a private copy of the checkout (see "Running it"): other Gradle runs a
 | Layer | Command | Time | Catches |
 |---|---|---|---|
 | Unit tests | `./gradlew test` | seconds | simulation maths, parsers, sound synthesis, **the harness's own logic** (the tests in the `smoke` package) |
-| GameTests | `./gradlew runGameTestServer` (verified by `verifyGameTests`) | ~1 min | engine behaviour; **every block, item, fluid, recipe, loot table and advancement complete; every block entity placed, ticked, saved, loaded, fed garbage and broken in every sampled state; 16 engines at once under a tick budget; engines whose chunks unload, load staggered, stop ticking, or straddle a border; every tuning and config setting at both ends of its range (a setting left out of the sweep fails it); the lifecycle sweep again with the wear mode on; NaN, infinities and the ends of each number type in place of every saved number, on single blocks and on running diesel, spark and rotary engines** |
+| GameTests | `./gradlew gameTests` (each server verified, and the split by `verifyGameTestShards`) | ~3 min | engine behaviour; **every block, item, fluid, recipe, loot table and advancement complete; every block entity placed, ticked, saved, loaded, fed garbage and broken in every sampled state; 16 engines at once under a tick budget; engines whose chunks unload, load staggered, stop ticking, or straddle a border; every tuning and config setting at both ends of its range (a setting left out of the sweep fails it); the lifecycle sweep again with the wear mode on; NaN, infinities and the ends of each number type in place of every saved number, on single blocks and on running diesel, spark and rotary engines** |
 | Client audit | `./gradlew runSmokeAudit` (verified by `verifyClientSmoke`) | ~2 min | **every item's tooltip with the wear mode both ways; every goggle and hover readout of the fleet and the gallery; every block state's model and sprites, every item model, translation, sound, particle sheet and Flywheel partial; every Ponder storyboard played to its end; six engines, a refinery, a turbo and a supercharger run for a minute with heap, direct memory, particles, sound voices and frame times tracked; the player walking 3000 blocks away and back; screenshots judged by pixels; then about a minute of thread churn (below)** |
 | Jar server | `./gradlew jarServer` (not part of `smoke`, see "The jar server") | 2-10 min | **a real NeoForge dedicated server booted from the built jar with Create alone: every block the jar has a blockstate for is placed and left ticking, the three newest engine fixtures are built from console commands and must turn, and a second boot must find the same blocks and engines; both logs are scanned** |
 | Log check | automatic after each run above | seconds | errors the game does not call failures: missing model/texture/sound/recipe messages, stack traces, `OutOfMemoryError`, stale classes, anything logged at ERROR, a crash report |
@@ -199,9 +199,14 @@ cd <copy>
 ```
 
 `--continue` lets every layer run even if an earlier one fails. Individually: `./gradlew test`,
-`./gradlew runGameTestServer`, `./gradlew runSmokeAudit` (each verified automatically). The GameTest server and the audit
-now use their own folders (`run/gametest`, `run/smoke-client`), so they start from shipped default settings and never share
-a log or config with a development client. The client audit opens a real window for about two minutes.
+`./gradlew gameTests`, `./gradlew runSmokeAudit` (each verified automatically). The GameTest servers and the audit
+now use their own folders (`run/gametest-shard-N`, `run/smoke-client`), so they start from shipped default settings and
+never share a log or config with a development client. The client audit opens a real window for about two minutes.
+
+**The GameTests run on several servers at once** (`gradle/gametest-shards.gradle`): a server ticks on one thread, so each
+takes a share of the suite in its own process and world (`GameTestShards`), one for every three processors and at most
+three (`-PgameTestShards=N` to choose; each may use up to 2 GB). `verifyGameTestShards` fails unless every test was in
+exactly one share and passed. `./gradlew runGameTestServer` still runs all of them in one server, in `run/gametest`.
 
 **Two things hold every GameTest server still** (`HarnessGameTests` checks both). It does not watch its config files: NeoForge
 reads a saved file back about half a second later, by then inside another test, whose settings it undid

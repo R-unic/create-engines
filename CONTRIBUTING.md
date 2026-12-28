@@ -48,7 +48,7 @@ You need a Java 21 JDK. From a clone of the repository:
 ```
 
 - `./gradlew test` runs the unit tests (the simulation, the parsers, the sound synthesis, the harness's own checks).
-- `./gradlew runGameTestServer` runs the in-world GameTests.
+- `./gradlew gameTests` runs the in-world GameTests, on several servers at once.
 - `./gradlew smoke` runs both and the client audit. It opens a game window and shares `run/` and `build/` with anything else, so
   run it in a private copy of the checkout ([docs/SMOKE.md](docs/SMOKE.md)).
 - `python tools/ce_run.py unit` (or `gametest`, `data`, `check`, `--copy NAME` for a private copy) runs the same Gradle tasks and

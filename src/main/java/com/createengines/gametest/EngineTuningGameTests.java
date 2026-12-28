@@ -300,9 +300,9 @@ public class EngineTuningGameTests {
 	/**
 	 * An exhaust heat exchanger in the exhaust of a running cylinder takes the exhaust's heat, shows it as a blaze burner
 	 * heat level on its own block (which is where a basin above it looks), and goes cold again when the server's config
-	 * switches heat recovery off.
+	 * switches heat recovery off. A batch of its own: the setting is global, and other exchangers are heating.
 	 */
-	@GameTest(template = "empty", timeoutTicks = 1300)
+	@GameTest(batch = "heatRecovery", template = "empty", timeoutTicks = 1300)
 	public static void anExhaustHeatExchangerWarmsItsBlock(GameTestHelper helper) {
 		buildSingleCylinder(helper, true);
 		helper.setBlock(EXHAUST, Blocks.AIR);

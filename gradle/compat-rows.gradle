@@ -22,6 +22,8 @@ tasks.matching { it.name.startsWith('runGameTestServer') }.configureEach {
     // register callbacks" for one of Create's own blocks, before any test ran: 5 of 60 launches, against 0 of 40 loading on
     // one thread and 0 of 30 without Power Grid (2026-12-02, docs/COMPAT.md). A race between the two mods, not this one's
     def oneThread = it.name == 'runGameTestServerPowerGrid'
+    // Crash reports without the hardware in them (GameTestReportMixin)
+    jvmArgs '-Dcreate_engines.bareCrashReports=true'
     doFirst {
         fml.parentFile.mkdirs()
         // FML fills in every other setting with its default

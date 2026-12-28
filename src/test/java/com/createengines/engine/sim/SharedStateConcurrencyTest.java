@@ -20,6 +20,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.ToDoubleFunction;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import com.createengines.engine.sim.PartEffects.Effect;
@@ -163,6 +164,8 @@ class SharedStateConcurrencyTest {
 
 	/** A data pack reload swaps the part effects while cylinders are being built from them and run. */
 	@Test
+	// Left out of the mutation runs (gradle/pitest.gradle): which mutants it kills depends on how the threads fall
+	@Tag("chance")
 	void partEffectsSwappedFromAnotherThreadNeverBreaksAnEngine() throws Exception {
 		ConcurrentLinkedQueue<Throwable> thrown = new ConcurrentLinkedQueue<>();
 		AtomicBoolean stop = new AtomicBoolean();

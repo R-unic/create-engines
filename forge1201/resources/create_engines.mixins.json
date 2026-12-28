@@ -11,6 +11,7 @@
     "BlockItemCarriedDataMixin",
     "CreateSpeedToleranceMixin",
     "GameTestBatchMixin",
+    "GameTestReportMixin",
     "GameTestStartMixin",
     "KineticFlickerAccess",
     "KineticLentStressMixin",

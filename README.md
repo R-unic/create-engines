@@ -285,7 +285,7 @@ and take more SU, so a build can overstress where it did not before.
 ./gradlew build
 ```
 
-`./gradlew test` runs the simulation unit tests, `./gradlew runGameTestServer` the in-world GameTests,
+`./gradlew test` runs the simulation unit tests, `./gradlew gameTests` the in-world GameTests,
 `./gradlew runVisualSmokeTest` builds an engine and saves screenshots to `run/screenshots/`, and `./gradlew smoke` runs the
 tests, GameTests and client audit (use a private copy of the checkout, see [docs/SMOKE.md](docs/SMOKE.md)).
 

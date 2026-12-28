@@ -63,4 +63,7 @@ FILE_RULES = [
     # The same item with the same data: components on 1.21, the tag on 1.20.1
     (PACK + 'designer/DesignerHistory.java', r'\bItemStack\.isSameItemSameComponents\(', 'ItemStack.isSameItemSameTags('),
     (BASE + 'gametest/OnlyGameTests.java', r'\.testName\(\)', '.getTestName()'),
+    (BASE + 'gametest/GameTestShards.java', r'\.testName\(\)', '.getTestName()'),
+    (BASE + 'gametest/GameTestShards.java', r'\.batchName\(\)', '.getBatchName()'),
+    (BASE + 'gametest/GameTestShards.java', r'\.maxTicks\(\)', '.getMaxTicks()'),
 ]

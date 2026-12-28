@@ -1,0 +1,189 @@
+// Verification track item 1: mutation testing of the simulation. PIT changes the code in small ways (a flipped
+// comparison, a dropped term) and reruns the tests; a mutant no test kills is an assertion that never bites.
+// ./gradlew pitest writes build/reports/pitest/mutations.xml and index.html, and fails if more mutants live than
+// src/smoke/mutation-ratchet.txt allows. The ratchet is lowered by hand as survivors are killed, never raised.
+// -PpitChanged mutates only the classes that changed since the last full run that passed, for use while working.
+// Run through PIT's command line, not its Gradle plugin, which does not work with Gradle 9. The slow fuzz, sweep and
+// timing tests are left out of the mutant runs (each surviving mutant would repeat their whole length); the fast tests
+// that name exact values are what a mutant has to get past. BalanceMatrixTest, BalanceSweepTest and
+// EngineSpeedMatrixTest were never the first to kill a mutant (2026-12-28) and were half of a survivor's run. A test
+// tagged "chance" is left out too: what it kills depends on luck (docs/STABILITY.md 2.1).
+configurations {
+    pitest
+}
+
+dependencies {
+    pitest platform('org.junit:junit-bom:5.11.4')
+    pitest 'org.junit.platform:junit-platform-launcher'
+    pitest 'org.pitest:pitest-command-line:1.17.4'
+    pitest 'org.pitest:pitest-junit5-plugin:1.2.1'
+}
+
+def simOutput = project(':sim').sourceSets.main.output
+def simSourceDirs = project(':sim').sourceSets.main.allJava.srcDirs
+def pitestReports = layout.buildDirectory.dir('reports/pitest')
+def survivorLimitFile = file('src/smoke/mutation-ratchet.txt')
+
+tasks.register('pitest', JavaExec) {
+    group = 'verification'
+    description = 'Mutation-tests com.createengines.engine.sim and fails if more mutants live than the ratchet allows.'
+    dependsOn 'testClasses'
+    classpath = configurations.pitest
+    mainClass = 'org.pitest.mutationtest.commandline.MutationCoverageReport'
+    // PIT mutates classes only from folders, and the tests see the sim module as its jar: its class folders go first
+    def testClasspath = simOutput.classesDirs + sourceSets.test.runtimeClasspath
+    def sourceDirs = sourceSets.main.allJava.srcDirs + simSourceDirs
+    // The simulation's sources, by which a -PpitChanged run sees what changed
+    def mutatedSources = files(simSourceDirs).asFileTree.matching {
+        include 'com/createengines/engine/sim/**/*.java', 'com/createengines/api/sim/**/*.java'
+    }
+    def testSources = fileTree('src/test/java/com/createengines/engine/sim')
+    // The settings that decide what a mutant's result means. They are also part of the history file's name.
+    // api.sim is the addon-facing half of the simulation, mutated with the rest of it
+    def slowTests = ['SimStressTest', 'PerfBudgetTest', 'ConfigMatrixTest', 'SimPropertyTest', 'BalanceMatrixTest',
+            'BalanceSweepTest', 'EngineSpeedMatrixTest']
+    def targets = 'com.createengines.engine.sim.*,com.createengines.api.sim.*'
+    def settings = ['--targetTests', 'com.createengines.engine.sim.*',
+            '--excludedClasses', 'com.createengines.engine.sim.*Test,com.createengines.engine.sim.*Test$*',
+            '--excludedTestClasses', slowTests.collect { 'com.createengines.engine.sim.' + it }.join(','),
+            '--excludedGroups', 'chance',
+            '--timeoutConst', '10000',
+            '--failWhenNoMutations=false']
+    // How fast the machine gets through them, which changes no result
+    def threads = Math.max(4, Runtime.runtime.availableProcessors().intdiv(3) * 2)
+    def speed = ['--threads', threads as String, '--jvmArgs', '-Xmx1g,-XX:+UseSerialGC']
+    // Incremental history (docs/STABILITY.md 2.1): PIT keeps a mutant's earlier result while its class and covering tests
+    // are unchanged. Kept under the Gradle home so every private copy shares it. The name holds a hash of the settings and of
+    // every tool jar, so changing either starts a fresh history. -PpitFresh ignores it and writes a new one.
+    def toolJars = configurations.pitest
+    def historyDir = new File(gradle.gradleUserHomeDir, 'create-engines-pit')
+    def historyOut = layout.buildDirectory.file('pit-history.bin')
+    def fresh = providers.gradleProperty('pitFresh').isPresent()
+    def changedOnly = providers.gradleProperty('pitChanged').isPresent()
+    def shared = { String kind, String suffix ->
+        def key = (targets + '|' + settings.join('|') + '|' + toolJars.files.collect { it.name }.sort().join('|'))
+        def hash = java.security.MessageDigest.getInstance('SHA-256').digest(key.getBytes('UTF-8')).encodeHex().toString()
+        new File(historyDir, "${kind}-${hash.take(16)}.${suffix}")
+    }
+    def digest = { File f ->
+        java.security.MessageDigest.getInstance('SHA-256')
+                .digest(f.getText('UTF-8').replace('\r\n', '\n').getBytes('UTF-8')).encodeHex().toString()
+    }
+    // Every simulation source and test, by its class name, and its contents' hash
+    def snapshot = {
+        def now = new TreeMap<String, String>()
+        (mutatedSources.files + testSources.files).each { f ->
+            def path = f.path.replace('\\', '/')
+            now[path.substring(path.indexOf('com/createengines/'))] = digest(f)
+        }
+        now
+    }
+    // The classes whose mutants may have changed: each changed or deleted source's own, and a changed test's namesake
+    def changedClasses = { Properties before ->
+        def now = snapshot()
+        def names = new TreeSet<String>()
+        def all = now.keySet() + before.stringPropertyNames()
+        all.findAll { now[it] != before.getProperty(it) }.each { path ->
+            def name = path - '.java'
+            if (name.endsWith('Test')) name = name - ~/Test$/
+            if (now.containsKey(name + '.java') || before.containsKey(name + '.java')) names << name.replace('/', '.')
+        }
+        names
+    }
+    // Live mutants of a report: "class method: what was done", one entry each
+    def live = { File xml ->
+        new groovy.xml.XmlSlurper().parse(xml).mutation
+                .findAll { it.@status.text() in ['SURVIVED', 'NO_COVERAGE'] }
+                .collect { "${it.mutatedClass.text()} ${it.mutatedMethod.text()}: ${it.description.text()}".toString() }
+    }
+    def topClass = { String mutant -> mutant.substring(0, mutant.indexOf(' ')).split('\\$')[0] }
+    // Written as a -PpitChanged run starts, for its end to read: the changed classes
+    def scopeFile = layout.buildDirectory.file('pit-scope.txt')
+
+    doFirst {
+        def out = historyOut.get().asFile
+        out.delete()
+        def history = shared('history', 'bin')
+        def base = shared('baseline', 'properties')
+        def mutate = targets
+        scopeFile.get().asFile.delete()
+        if (changedOnly) {
+            if (!base.exists() || !shared('baseline', 'xml').exists())
+                throw new GradleException('PIT: -PpitChanged needs a full run that passed with these settings first: ' +
+                        'run pitest without it once')
+            def before = new Properties()
+            base.withInputStream { before.load(it) }
+            def changed = changedClasses(before)
+            def present = changed.findAll { name ->
+                simSourceDirs.any { new File(it, name.replace('.', '/') + '.java').exists() }
+            }
+            if (present.isEmpty()) {
+                println 'PIT: no simulation class changed since the last full run that passed, nothing to mutate'
+                throw new org.gradle.api.tasks.StopExecutionException()
+            }
+            println "PIT: changed since the last full run: ${changed.collect { it.tokenize('.').last() }.join(', ')}"
+            mutate = present.collectMany { [it, it + '$*'] }.join(',')
+            scopeFile.get().asFile.text = changed.join('\n')
+            // PIT hands a thread a whole class's mutants unless told otherwise, which leaves the other threads idle when
+            // few classes are mutated. A unit is a new JVM that starts cold, so small units cost more than they save:
+            // Combustion alone took 428 s unsplit, 364 s in units of 8, 224 s in units of 30 (2026-12-28). Not for a
+            // full run, which split in units of 8 took more than twice as long
+            args '--mutationUnitSize', '30'
+        }
+        args(['--reportDir', pitestReports.get().asFile.path, '--targetClasses', mutate] + settings + speed + [
+                '--sourceDirs', sourceDirs.collect { it.path }.join(','),
+                '--classPath', testClasspath.files.collect { it.path }.join(','),
+                '--outputFormats', 'XML,HTML',
+                '--timestampedReports=false',
+                '--historyOutputLocation', out.path])
+        if (!fresh && history.exists()) {
+            args '--historyInputLocation', history.path
+            println "PIT: history read from ${history}"
+        } else {
+            println 'PIT: fresh run, no history read'
+        }
+        new File(pitestReports.get().asFile, 'mutations.xml').delete()
+    }
+    doLast {
+        def xml = pitestReports.get().file('mutations.xml').asFile
+        if (!xml.exists())
+            throw new GradleException('PIT wrote no ' + xml)
+        def text = xml.getText('UTF-8')
+        def survived = (text =~ /status='SURVIVED'/).count
+        def noCoverage = (text =~ /status='NO_COVERAGE'/).count
+        def killed = (text =~ /status='KILLED'/).count
+        def limit = survivorLimitFile.text.trim() as int
+        def scope = changedOnly ? scopeFile.get().asFile.readLines() as Set : [] as Set
+        // A few changed classes may hold nothing a test can kill; the whole simulation never does
+        if (killed == 0 && !changedOnly)
+            throw new GradleException('PIT killed no mutant, so it mutated nothing: check that the sim classes are on its path')
+        if (changedOnly) {
+            // The whole simulation's count, as the last full run had it with these classes' share replaced by today's
+            def before = live(shared('baseline', 'xml'))
+            def then = before.findAll { topClass(it) in scope }
+            def now = live(xml)
+            def total = before.size() - then.size() + now.size()
+            def added = new ArrayList(now)
+            then.each { added.remove(it) }
+            added.each { println "PIT: newly live: ${it}" }
+            println "PIT: changed classes only: killed ${killed}, live ${now.size()} (was ${then.size()}); " +
+                    "about ${total} live in all (limit ${limit})"
+            if (total > limit)
+                throw new GradleException("PIT: about ${total} mutants live, more than the ${limit} allowed by ${survivorLimitFile.name}")
+            return
+        }
+        println "PIT: killed ${killed}, survived ${survived}, no test reaches ${noCoverage} (limit ${limit})"
+        if (survived + noCoverage > limit)
+            throw new GradleException("PIT: ${survived + noCoverage} mutants live, more than the ${limit} allowed by ${survivorLimitFile.name}")
+        // Only a full run that passed is remembered
+        def out = historyOut.get().asFile
+        if (out.exists()) {
+            historyDir.mkdirs()
+            shared('history', 'bin').bytes = out.bytes
+            shared('baseline', 'xml').bytes = xml.bytes
+            def props = new Properties()
+            props.putAll(snapshot())
+            shared('baseline', 'properties').withOutputStream { props.store(it, 'sources of the last full PIT run that passed') }
+        }
+    }
+}

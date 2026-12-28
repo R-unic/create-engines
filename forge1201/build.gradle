@@ -314,6 +314,8 @@ if (project.hasProperty('generated')) {
 // Forge 1.20.1 also makes that world from server.properties, a normal one by default, where the tests sit underground
 // beside caves of water and lava in whatever biome is there; vanilla's GameTest server, and 1.21's, make a flat one.
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    // Crash reports without the hardware in them (GameTestReportMixin)
+    jvmArgs '-Dcreate_engines.bareCrashReports=true'
     doFirst {
         project.file("run/gametest${devSuffix}/world").deleteDir()
         project.file("run/gametest${devSuffix}/logs/latest.log").delete()

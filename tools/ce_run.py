@@ -1,13 +1,16 @@
 """Runs Gradle for this repo and prints only the verdict. The full output goes to a log file.
 
     python tools/ce_run.py unit [--tests '*WearTest']
-    python tools/ce_run.py gametest --copy NAME
+    python tools/ce_run.py gametest --copy NAME          (every test, on several servers at once)
     python tools/ce_run.py unit gametest data --copy NAME
     python tools/ce_run.py gate --copy gate240
     python tools/ce_run.py gate --copy gate240 --since COMMIT --failed Sable    (rerun after a fix)
     python tools/ce_run.py parse gametest            (re-read the last run's results, run nothing)
 
 Words: compile, unit, gametest, data, pitest, smoke, check, build, gate. Any other word is passed to Gradle as a task name.
+
+For a change just made: gametest --tests with the tests that cover it (one server), and pitest --changed (only the
+simulation classes changed since the last full pitest run that passed). The full runs are for the finished change.
 
 Forge 1.20.1 (tools/port_steps.py): port-compile (quick), port (build, GameTests, client audit), port-rows (optional mods),
 port-jar, port-jar-neo, or one row such as port-jei.
@@ -20,6 +23,7 @@ is configured (tools/gate_translations.py); that never fails the gate, and --no-
               The copy's GameTest world and config are deleted first, so tests see shipped defaults and a clean world.
               Only a folder this script created (it holds .ce-copy) is ever mirrored over.
 --tests F     JUnit filter for the unit step; for a GameTest step, a regular expression some of the tests' names match.
+--changed     pitest mutates only what changed since its last full run that passed (gradle/pitest.gradle).
 --max N       most failures to print per step (default 12).
 
 --online      let Gradle download (a fresh checkout, as CI's is).
@@ -48,7 +52,7 @@ MARKER = '.ce-copy'
 ALIASES = {
     'compile': ['compileJava', 'compileTestJava'],
     'unit': ['test'],
-    'gametest': ['runGameTestServer'],
+    'gametest': ['gameTests', '--continue'],  # one shard failing must not stop the others' checks
     'data': ['runData'],
     'pitest': ['pitest'],
     'smoke': ['smoke', '--continue'],
@@ -56,7 +60,9 @@ ALIASES = {
     'build': ['build'],
 }
 RERUN = re.compile(r'^(test|pitest|runSmokeAudit\w*|runGameTestServer\w*)$')
-GAMETEST_DIRS = {'runGameTestServer': 'run/gametest', 'smoke': 'run/gametest',
+# The GameTest tasks that run the whole suite in shards, each in run/gametest-shard-N (gradle/gametest-shards.gradle)
+SHARDED = ('gameTests', 'smoke')
+GAMETEST_DIRS = {'runGameTestServer': 'run/gametest',
                  'runGameTestServerPollution': 'run/gametest-pollution', 'runGameTestServerSable': 'run/gametest-sable',
                  'runGameTestServerTfmg': 'run/gametest-tfmg', 'runGameTestServerCopycats': 'run/gametest-copycats', 'runGameTestServerPetrochem': 'run/gametest-petrochem',
                  'runGameTestServerEnergy': 'run/gametest-energy', 'runGameTestServerPocket': 'run/gametest-pocket',
@@ -102,6 +108,9 @@ def sync_copy(name):
     for run_dir in set(GAMETEST_DIRS.values()):
         for leftover in ('world', 'config'):
             shutil.rmtree(os.path.join(dest, run_dir, leftover), ignore_errors=True)
+    # A shard empties its own folder as it starts; this only keeps old worlds off the disk
+    for shard_dir in glob.glob(os.path.join(dest, 'run', 'gametest-shard-*')):
+        shutil.rmtree(os.path.join(shard_dir, 'world'), ignore_errors=True)
     return dest
 
 
@@ -161,8 +170,42 @@ def unit_results(root, since, limit):
     return total, failed, skipped, shown
 
 
-def gametest_results(root, task, since, limit):
-    log = os.path.join(root, GAMETEST_DIRS[task], 'logs', 'latest.log')
+def shard_results(root, since, limit):
+    """The shards of the last gameTests run, as one verdict."""
+    logs = glob.glob(os.path.join(root, 'run', 'gametest-shard-*', 'logs', 'latest.log'))
+    fresh = [p for p in logs if os.path.getmtime(p) >= since]
+    count = 0
+    if fresh:
+        # An earlier run with more shards leaves their folders behind: the newest log says how many this one had
+        newest = max(fresh, key=os.path.getmtime)
+        count = next((int(m.group(1)) for l in read_lines(newest, 'latin-1')
+                      if (m := re.search(r'SHARD \d+/(\d+):', l))), 0)
+    if not count:
+        return False, ['  no fresh GameTest shard log: no server ran']
+    ok, passed, suite, failures = True, 0, set(), []
+    for index in range(1, count + 1):
+        folder = os.path.join('run', f'gametest-shard-{index}')
+        log = os.path.join(root, folder, 'logs', 'latest.log')
+        good, text = gametest_results(root, folder, since, limit)
+        ok &= good
+        for line in read_lines(log, 'latin-1') if os.path.exists(log) else []:
+            if m := re.search(r'SHARD \d+/\d+: \d+ of (\d+) GameTests, list (\w+)', line):
+                suite.add((int(m.group(1)), m.group(2)))
+        if m := re.match(r'\s*All (\d+) required', text[0] if text else ''):
+            passed += int(m.group(1))
+            text = text[1:]
+        failures += [f'  shard {index}: {line.strip()}' for line in text]
+    total = next(iter(suite))[0] if len(suite) == 1 else 0
+    if ok and passed == total:
+        return True, [f'  All {passed} required tests passed, in {count} shards'] + failures
+    head = f'  {passed} of {total or "?"} tests passed in shards that passed'
+    if ok:
+        head += ': the shards do not add up to the suite'
+    return False, [head] + failures[:limit]
+
+
+def gametest_results(root, folder, since, limit):
+    log = os.path.join(root, folder, 'logs', 'latest.log')
     if not os.path.exists(log) or os.path.getmtime(log) < since:
         return False, [f'  no fresh GameTest log at {log}: the server never ran']
     lines = read_lines(log, 'latin-1')
@@ -211,8 +254,9 @@ def report(root, task, lines, since, limit):
         elif task == 'test' and not errors:
             bad = True
             out.append('  no unit test results were written')
-    if task in GAMETEST_DIRS and not errors:
-        ok, text = gametest_results(root, task, since, limit)
+    if (task in GAMETEST_DIRS or task in SHARDED) and not errors:
+        ok, text = (shard_results(root, since, limit) if task in SHARDED
+                    else gametest_results(root, GAMETEST_DIRS[task], since, limit))
         bad |= not ok
         out += text
     out += ['  ' + clip(l) for l in lines if l.startswith('PIT: ') or 'Incremental analysis reduced' in l]
@@ -275,6 +319,8 @@ def gate_steps(plan):
 def run_step(root, word, args, log_dir):
     port = word in port_steps.STEPS
     tasks = list(port_steps.STEPS[word] if port else ALIASES.get(word, [word]))
+    if word == 'gametest' and args.tests:
+        tasks = ['runGameTestServer']  # a few tests are quickest in one server
     task = tasks[0]
     # Where this build leaves its results
     results_root = os.path.join(root, port_steps.FOLDER) if port else root
@@ -288,6 +334,8 @@ def run_step(root, word, args, log_dir):
         elif args.tests and t.startswith('runGameTestServer'):
             # A | would end the command in gradlew.bat: the game reads a comma as one
             command += ['-PonlyGameTests=' + args.tests.replace('|', ',')]
+        if t == 'pitest' and args.changed:
+            command.append('-PpitChanged')
     if port:
         command += port_steps.gradle_args(word)
     command += ['--console=plain'] + ([] if args.online else ['--offline'])
@@ -326,6 +374,7 @@ def main():
     parser.add_argument('words', nargs='+')
     parser.add_argument('--copy')
     parser.add_argument('--tests')
+    parser.add_argument('--changed', action='store_true', help='pitest: only what changed since its last full run')
     parser.add_argument('--max', type=int, default=12)
     parser.add_argument('--since')
     parser.add_argument('--base')
@@ -343,6 +392,11 @@ def main():
         for word in args.words[1:] or ['unit', 'gametest']:
             port = word in port_steps.STEPS
             task = (port_steps.STEPS if port else ALIASES).get(word, [word])[0]
+            if task == 'gameTests':
+                # The last run may have been of a few tests, in one server: whichever wrote last
+                logs = {'runGameTestServer': glob.glob(os.path.join(root, 'run', 'gametest', 'logs', 'latest.log')),
+                        'gameTests': glob.glob(os.path.join(root, 'run', 'gametest-shard-*', 'logs', 'latest.log'))}
+                task = max(logs, key=lambda t: max(map(os.path.getmtime, logs[t]), default=0))
             bad, detail = report(os.path.join(root, port_steps.FOLDER) if port else root, task, [], 0, args.max)
             print(f'{word} (last results on disk, nothing was run; their age is not checked)')
             print('\n'.join(detail) or '  nothing found')

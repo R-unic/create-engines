@@ -1,0 +1,83 @@
+// The whole GameTest suite, split over several servers that run at once: ./gradlew gameTests. A GameTest server ticks on
+// one thread, so one server leaves the rest of the machine idle. Each shard is a process with its own game folder
+// (run/gametest-shard-N) and takes its share of the tests (GameTestShards); the split is checked afterwards, so a test
+// cannot drop out between them. Tasks of one project run side by side because the configuration cache is on
+// (gradle.properties). runGameTestServer still runs everything in one server.
+// -PgameTestShards=N sets how many; by default one for every three processors, at most three: on a 6-core machine with
+// 16 GB, three took 2.7 minutes, two 3.1, and four were slower than three, fighting over memory as they booted (2026-12-28).
+def shards = project.hasProperty('gameTestShards') ? (project.property('gameTestShards') as int) :
+        Math.max(1, Math.min(3, Runtime.runtime.availableProcessors().intdiv(3)))
+
+def verifyOutput = sourceSets.main.output + project(':sim').sourceSets.main.output
+def allowlist = file('src/smoke/log-allowlist.txt')
+
+ext.gameTestShardRuns = (1..shards).collect { "runGameTestServerShard${it}" as String }
+
+(1..shards).each { index ->
+    def shardDir = file("run/gametest-shard-${index}")
+    neoForge.runs.create("gameTestServerShard${index}") {
+        type = 'gameTestServer'
+        gameDirectory = shardDir
+        systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+        systemProperty 'create_engines.gameTestShard', "${index}/${shards}"
+        // One server holding every test peaks near 1.2 GB; the default (a quarter of the machine each) would be too much.
+        // Nobody is watching it tick, so the collector that gets the most done, not the one that pauses least
+        jvmArgument '-Xmx2G'
+        jvmArgument '-XX:+UseParallelGC'
+    }
+    def verifyName = "verifyGameTestsShard${index}"
+    tasks.register(verifyName, JavaExec) {
+        group = 'verification'
+        description = "Fails unless the last runGameTestServerShard${index} passed every test and logged no errors."
+        classpath = verifyOutput
+        mainClass = 'com.createengines.smoke.SmokeVerify'
+        args '--run', 'gametest', '--gametest', '--log', new File(shardDir, 'logs/latest.log').path, '--allow', allowlist.path
+        dependsOn 'classes'
+    }
+    tasks.matching { it.name == "runGameTestServerShard${index}" }.configureEach {
+        timeout = java.time.Duration.ofMinutes(20)
+        finalizedBy verifyName
+        mustRunAfter 'test'
+        // The coverage agent gives the task an output, so Gradle would call it up to date and judge the last run's log
+        outputs.upToDateWhen { false }
+        doFirst {
+            // A clean world and shipped settings, and nothing of the last run's to be judged by
+            ['smoke', 'crash-reports', 'world', 'config'].each { new File(shardDir, it).deleteDir() }
+            new File(shardDir, 'logs/latest.log').delete()
+        }
+    }
+}
+
+def shardLogs = (1..shards).collect { file("run/gametest-shard-${it}/logs/latest.log") }
+def shardRuns = ext.gameTestShardRuns
+
+tasks.register('verifyGameTestShards') {
+    group = 'verification'
+    description = 'Fails unless the shards of the last gameTests run took every GameTest exactly once between them and passed.'
+    mustRunAfter shardRuns
+    doLast {
+        def splits = shardLogs.collect { log ->
+            if (!log.exists())
+                throw new GradleException("No log at ${log}: that shard never ran")
+            def text = log.getText('ISO-8859-1')
+            def split = text =~ /SHARD \d+\/\d+: (\d+) of (\d+) GameTests, list (\w+)/
+            def passed = text =~ /All (\d+) required tests passed/
+            if (!split.find() || !passed.find())
+                throw new GradleException("${log} does not say its shard ran and passed")
+            def share = split.group(1) as int
+            if ((passed.group(1) as int) != share)
+                throw new GradleException("${log}: ${passed.group(1)} tests passed, not the shard's ${share}")
+            [share: share, of: split.group(2) as int, list: split.group(3)]
+        }
+        def sum = splits.sum { it.share }
+        if (splits.collect { it.of + ' ' + it.list }.unique().size() != 1 || sum != splits[0].of)
+            throw new GradleException("The shards do not add up to the suite: ${splits}")
+        println "All ${sum} GameTests passed in ${splits.size()} shards"
+    }
+}
+
+tasks.register('gameTests') {
+    group = 'verification'
+    description = 'Runs every GameTest, split over several servers at once, and checks the split.'
+    dependsOn shardRuns, 'verifyGameTestShards'
+}

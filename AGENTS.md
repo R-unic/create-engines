@@ -4,8 +4,9 @@
 
 ## Work cheaply
 
-- Build and test with `python tools/ce_run.py` (skill `ce-verify`), not raw `gradlew`. Iterate with `--tests`; run GameTests,
-  pitest and smoke in the background and wait for the notice, no sleep loops.
+- Build and test with `python tools/ce_run.py` (skill `ce-verify`), not raw `gradlew`. Iterate with `--tests`; after changing
+  the simulation use `pitest --changed` (the full run is for the release gate). Run GameTests, pitest and smoke in the
+  background and wait for the notice, no sleep loops.
 - Big file: `python tools/ce_outline.py NAME`, then read only the range. Library code: `python tools/ce_lib.py`, never `find` in
   `~/.gradle` or unzipping jars. Many edits: `python tools/ce_patch.py`, not a new patch script (skill `ce-code-tools`).
 - Release gate: skill `ce-release-gate`.
@@ -79,7 +80,7 @@ When the change is the point (balance pass, retuned sound, redrawn model):
 3. **Record it** under Exceptions in `docs/releases/vX.Y.Z.md`, with who approved it.
 4. **Ratchets move only by hand, after measuring:** coverage floor `src/smoke/coverage-floor.txt`, mutation limit
    `src/smoke/mutation-ratchet.txt` (from `./gradlew pitest`). Improvements get written in; loosening only when the change
-   deleted tested code, and the commit says so. Re-run `pitest` after changing `engine/sim`.
+   deleted tested code, and the commit says so. Re-run `pitest --changed` after changing `engine/sim`.
 5. **New behaviour gets new tests**; new guard entries are appended, never edited.
 
 ## The simulation stays loader-free
