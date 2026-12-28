@@ -69,9 +69,20 @@ public final class BlowOffValve {
 		return held;
 	}
 
-	/** How loud the blow-off is for the boost that goes with it. */
+	/**
+	 * How loud the blow-off is for the boost that goes with it: a small lift is a soft one. The game plays nothing above 1,
+	 * which the default limit of 0.6 reaches, so what is past it only carries further.
+	 */
 	public static float loudness(float held) {
-		return Math.min(1.2f, 0.4f + held);
+		return Math.min(1.2f, 0.2f + 1.35f * held);
+	}
+
+	/**
+	 * The speed the blow-off is played at for the boost that goes with it: a little charge gets out quickly and high, a lot of
+	 * it takes longer and sounds bigger, its flutter slower and deeper.
+	 */
+	public static float pitch(float held) {
+		return Math.max(0.84f, Math.min(1.12f, 1.22f - 0.35f * held));
 	}
 
 	/** How loud the wastegate's chuff is. */

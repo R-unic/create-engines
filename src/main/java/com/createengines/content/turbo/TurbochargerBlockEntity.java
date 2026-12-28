@@ -19,6 +19,7 @@ import com.createengines.content.effects.ExhaustFire;
 import com.createengines.content.effects.ExhaustLook;
 import com.createengines.content.effects.GasParticleOptions;
 import com.createengines.content.effects.Pitches;
+import com.createengines.content.effects.TurboRush;
 import com.createengines.content.effects.VentJet;
 import com.createengines.engine.Signals;
 import com.createengines.engine.TurboStatus;
@@ -70,8 +71,11 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	/** Wheel degrees turned per tick at design speed. */
 	private static final float WHEEL_DEGREES_PER_TICK = 60;
 
-	/** The whistle's volume at its loudest. */
+	/** The whistle's volume at a cruise, its wheel at full speed; charging hard it goes a little over. */
 	public static final float LOUDEST_WHISTLE = 0.09f;
+	/** The shares of the way the whistle moves each tick to the wheel's figures, climbing and coasting down. */
+	public static final float WHISTLE_SPIN_UP = 0.14f;
+	public static final float WHISTLE_SPIN_DOWN = 0.04f;
 
 	public ScrollValueBehaviour limit;
 	/** Anti-lag, 0 (off) to {@link Turbocharger#MAX_ANTI_LAG}. */
@@ -84,6 +88,8 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 	private float wheelSpeed;
 	/** Client only: when its valves are heard to open. */
 	private final BlowOffValve valve = new BlowOffValve();
+	/** Client only: the air it is heard to move. */
+	private final TurboRush rush = new TurboRush();
 	/** Client only: the blow-off jet still to be thrown, in ticks, out of how many it started with, and the boost it carries. */
 	private int ventLeft;
 	private int ventTotal;
@@ -196,6 +202,7 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		super.tick();
 		if (level != null && level.isClientSide) {
 			turnWheel(status == null ? 0 : status.spool());
+			hearAir();
 			if (status != null && status.antiLag() && level.random.nextInt(2) == 0)
 				antiLagPop();
 			if (showsSealLeak() && status != null && status.spool() > 0.02f)
@@ -205,6 +212,18 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 			blowOff();
 			ventJet();
 		}
+	}
+
+	private void hearAir() {
+		if (status == null)
+			rush.reset();
+		else
+			rush.step(status.spool(), status.offThrottle(), status.antiLag());
+	}
+
+	@Override
+	public float loopRush() {
+		return rush.rush();
 	}
 
 	/** The whistle is as loud as the wheel is fast, and silent while it is barely turning; it eases in rather than ramping. */
@@ -231,10 +250,15 @@ public class TurbochargerBlockEntity extends SmartBlockEntity
 		return leaking ? Math.min(2, pitch * 1.25f) : pitch;
 	}
 
-	/** The wheel is slower to come up to its whistle than the gauge is to say so, and it coasts on after the exhaust lets go. */
+	/** The wheel has its own lag in the engine already, so the whistle keeps close behind it, and it coasts on after the exhaust lets go. */
+	@Override
+	public float loopSpinUp() {
+		return WHISTLE_SPIN_UP;
+	}
+
 	@Override
 	public float loopSpinDown() {
-		return 0.03f;
+		return WHISTLE_SPIN_DOWN;
 	}
 
 	@Override

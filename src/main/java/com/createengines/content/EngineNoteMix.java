@@ -1,5 +1,7 @@
 package com.createengines.content;
 
+import com.createengines.content.effects.TurboRush;
+
 /**
  * What an engine's own stream plays: its {@link EngineNoteSynth} at a gain applied sample by sample, so a fade, the share
  * the chorus gives it and its casing glide instead of moving in 20 steps a second as a source's volume does, and the
@@ -42,8 +44,10 @@ final class EngineNoteMix implements EngineNotePcm.Renderer {
 		final BoostWhine voice;
 		volatile float wantedLevel;
 		volatile float wantedPitch = 1;
+		volatile float wantedRush = TurboRush.CRUISE;
 		float level;
 		float pitch;
+		float rush = TurboRush.CRUISE;
 
 		Slot(BoostWhine voice, float pitch) {
 			this.voice = voice;
@@ -68,16 +72,23 @@ final class EngineNoteMix implements EngineNotePcm.Renderer {
 		wanted = unit(share);
 	}
 
-	/**
-	 * Plays the blower in {@code slot} at {@code level} (the amplitude of its recording to play, 0 to 1) and
-	 * {@code pitch}; on the game thread. The first call for a slot brings its voice in from nothing.
-	 */
+	/** The same at a cruise's air, as a blower's always is. */
 	void setWhine(int slot, BoostWhine.Kind kind, float level, float pitch) {
+		setWhine(slot, kind, level, pitch, TurboRush.CRUISE);
+	}
+
+	/**
+	 * Plays the blower in {@code slot} at {@code level} (the amplitude of its recording to play, 0 to 1), {@code pitch} and,
+	 * for a turbo, moving {@code rush} of air ({@link TurboRush}); on the game thread. The first call for a slot brings its
+	 * voice in from nothing.
+	 */
+	void setWhine(int slot, BoostWhine.Kind kind, float level, float pitch, float rush) {
 		float bent = Float.isFinite(pitch) ? Math.clamp(pitch, BoostWhine.LOWEST_PITCH, BoostWhine.HIGHEST_PITCH) : 1;
 		synchronized (slots) {
 			if (slots[slot] == null || slots[slot].voice.kind != kind)
 				slots[slot] = new Slot(new BoostWhine(kind, 0x6C8E9CF5 + slot), bent);
 			slots[slot].wantedPitch = bent;
+			slots[slot].wantedRush = Float.isFinite(rush) ? Math.clamp(rush, 0f, TurboRush.MOST) : TurboRush.CRUISE;
 			slots[slot].wantedLevel = unit(level);
 		}
 	}
@@ -127,14 +138,18 @@ final class EngineNoteMix implements EngineNotePcm.Renderer {
 		float pitch = slot.pitch;
 		float toLevel = slot.wantedLevel;
 		float toPitch = slot.wantedPitch;
+		float rush = slot.rush;
+		float toRush = slot.wantedRush;
 		if (level < 1e-5f && toLevel <= 0)
 			return;
 		for (int i = 0; i < count; i++) {
 			level += (toLevel - level) * GLIDE;
 			pitch += (toPitch - pitch) * BEND;
-			mix[i] += slot.voice.next(pitch) * level * WHINE_SCALE;
+			rush += (toRush - rush) * GLIDE;
+			mix[i] += slot.voice.next(pitch, rush) * level * WHINE_SCALE;
 		}
 		slot.level = level;
 		slot.pitch = pitch;
+		slot.rush = rush;
 	}
 }

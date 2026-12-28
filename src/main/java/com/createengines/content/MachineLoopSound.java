@@ -4,6 +4,7 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 
 import com.createengines.compat.sable.SableCompat;
+import com.createengines.content.effects.TurboRush;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
@@ -178,7 +179,7 @@ public final class MachineLoopSound extends AbstractTickableSoundInstance {
 			stop();
 			return;
 		}
-		volume = loudest * source.loopVolume() * level * fade * NoteHandover.roomGain(handover);
+		volume = loudest * source.loopVolume() * level * TurboRush.gain(source.loopRush()) * fade * NoteHandover.roomGain(handover);
 		Minecraft minecraft = Minecraft.getInstance();
 		pitch = Mth.clamp(currentPitch * doppler.step(EngineNoteSound.heardFrom(minecraft.level, new Vec3(x, y, z))), 0.5f, 2f);
 		SoundProbe.level(getLocation().getPath(), this, volume, pitch);

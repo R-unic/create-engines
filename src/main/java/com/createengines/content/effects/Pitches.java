@@ -11,10 +11,10 @@ public final class Pitches {
 
 	/**
 	 * The pitch of a turbo's whistle with its wheel at {@code spool} of design speed (1 is design speed; past 1.2 it climbs no
-	 * further): from a low breath at a slow wheel to a whistle, climbing well over an octave on the way.
+	 * further): from a low breath at a slow wheel to a whistle, climbing an octave and a half on the way.
 	 */
 	public static float turboWhistle(float spool) {
-		return 0.4f + 0.7f * Math.min(1.2f, spool);
+		return 0.3f + 0.9f * Math.min(1.2f, spool);
 	}
 
 	/**
