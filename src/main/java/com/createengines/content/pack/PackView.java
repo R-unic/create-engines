@@ -111,7 +111,7 @@ public final class PackView {
 	}
 
 	/** The full-size design's own boxes, counted from its lowest corner. */
-	private synchronized List<double[]> boxes() {
+	synchronized List<double[]> boxes() {
 		if (boxes == null) {
 			List<double[]> found = new ArrayList<>();
 			BlockPos corner = PackedEngine.CORNER;

@@ -92,6 +92,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	private final PackStarters starters = new PackStarters(this);
 	/** The controllers against the casing, the only way redstone reaches the design. */
 	private final PackControls controls = new PackControls(this);
+	/** The flanges and runs that join what stands against the casing to the engine inside. */
+	private final PackFittings fittings = new PackFittings(this);
 
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
@@ -108,6 +110,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		if (engine != null)
 			engine.close();
 		engine = null;
+		fittings.stopped();
 	}
 
 	/** Puts a design in this block, at a size, replacing what it held; it stands still until a starter against it cranks it. */
@@ -155,7 +158,14 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			return Shapes.block();
 		VoxelShape shape = look.outline(size, cell.subtract(stands.corner(worldPosition)));
 		// The pack's own cell can always be aimed at, wrenched and broken
-		return shape.isEmpty() && cell.equals(worldPosition) ? Shapes.block() : shape;
+		if (shape.isEmpty() && cell.equals(worldPosition))
+			return Shapes.block();
+		return Shapes.or(shape, fittings.outline(cell.subtract(stands.corner(worldPosition))));
+	}
+
+	/** The flanges and runs that join what stands against the casing to the engine inside. */
+	public PackFittings fittings() {
+		return fittings;
 	}
 
 	/** The cells the pack stands in, or null when it holds no design. */
@@ -295,6 +305,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	@Override
 	public void tick() {
 		super.tick();
+		fittings.tick();
 		if (level != null && level.isClientSide)
 			show();
 		if (level == null || level.isClientSide || design == null || refused)
@@ -317,6 +328,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			}
 			if (casing != null)
 				engine.open(level, casing.corner(worldPosition));
+			fittings.started(engine);
 			rebuilds = 0;
 			// The engine's blocks now know which crank they belong to, which drawing them needs
 			newLook();
@@ -571,6 +583,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			tag.putBoolean("Refused", refused);
 			tag.putFloat("Turning", turning);
 			boost.write(tag);
+			fittings.write(tag);
 			if (engine != null)
 				PackGovernors.of(governors, engine.level())
 					.write(tag);
@@ -606,6 +619,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		refused = tag.getBoolean("Refused");
 		turning = SavedNumbers.read(tag, "Turning", 0);
 		boost = PackBoost.read(tag);
+		fittings.read(tag);
 		if (tag.contains("Look", Tag.TAG_COMPOUND) && level != null)
 			try {
 				view = new PackView(PackedDesign.load(tag.getCompound("Look"), registries), level);

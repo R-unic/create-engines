@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * A packed engine as it looks (benchtop designer, docs/ROADMAP-3.0.md): the design itself at its size, over the whole casing.
  * Blocks that stand still are one mesh, built once, as Create's schematic preview builds it; the moving parts are drawn by
  * their own renderers, the ones Ponder uses, with the drive line turning as the engine inside does. A pack holding no design is
- * drawn as its casing.
+ * drawn as its casing. What stands against the casing is joined to the design ({@link PackFittingRenderer}).
  */
 public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBlockEntity> {
 
@@ -82,6 +82,7 @@ public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBl
 			miniature.parts(ms, buffer, light);
 		}
 		ms.popPose();
+		PackFittingRenderer.draw(pack, from, ms, buffer, light);
 	}
 
 	/** Each block of the drive line at its own share of the crank's speed, which is all its renderer poses it by. */

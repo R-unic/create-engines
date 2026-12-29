@@ -187,6 +187,13 @@ public final class CEPartialModels {
 	public static final PartialModel GOVERNOR_WEIGHT = block("governor/weight");
 	public static final PartialModel VARIABLE_GOVERNOR_LEVER = block("variable_governor/lever");
 
+	/** A packed engine's fittings, each standing up from its block's floor: a flange, the runs stretched to length and a joint. */
+	public static final PartialModel PACK_FLANGE = block("pack_fitting/flange");
+	public static final PartialModel PACK_PIPE_RUN = block("pack_fitting/pipe");
+	public static final PartialModel PACK_SHAFT_RUN = block("pack_fitting/shaft");
+	public static final PartialModel PACK_LINK_RUN = block("pack_fitting/link");
+	public static final PartialModel PACK_JOINT = block("pack_fitting/joint");
+
 	private static PartialModel block(String path) {
 		return PartialModel.of(CreateEngines.asResource("block/" + path));
 	}

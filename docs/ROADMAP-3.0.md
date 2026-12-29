@@ -4098,6 +4098,13 @@ Stages (each one ships and commits alone):
    has been under water, stands. Packs are in no release, so nothing is migrated. The designer's figures and test run still
    start their copy turning. Tests: `PackStartingGameTests`.
 
+   **Fittings (author, 2026-12-29: pipes and shafts "sit loosely next to the packed engine"; chose automatic fittings over an
+   adapter block).** A shaft on the pack's shaft face, a Create pipe or pump open towards any face, a Starter and a Pack
+   Controller each get a flange on that face and a run straight in and then across to the engine; a shaft's to where the
+   design's own shaft leaves (`PackFittings`, `PackFittingPath`). Nothing is placed or saved. Both sides work them out from
+   the neighbours and they are part of the outline. Pipes of mods that do not use Create's pipe behaviour get none. Tests:
+   `PackFittingPathTest`, `PackFittingGameTests`.
+
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 

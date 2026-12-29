@@ -56,7 +56,8 @@ unpacks to full size with a sneak and wrench, into a space outlined while you ho
 how to use it. An Alternator in the design charges its batteries and takes its share of the pack's output; a flat battery
 needs a drive or a Hand Crank on the starter. Gearing on its shaft changes its speed, not the stress it offers. Radiators
 in it are blown by an Encased Fan in the design or at an open side of the casing, and a Black Box in it records until you
-unpack and read it. Its goggles also show what its Oil Sump and batteries hold, and a Display Link on any cell reads
+unpack and read it. A shaft, pipe, Starter or Pack Controller against it is visibly joined to the engine inside by a
+flange and a link. Its goggles also show what its Oil Sump and batteries hold, and a Display Link on any cell reads
 Sump Levels and Battery Charge. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
 bucket or Jerry Can works by hand. With Create: Pipes'n Physics, tanks above or beside a pack fill it and nothing runs back
 out but used oil, through the underside or to a pump sucking on it, and an Oil Sump in the world does the same; heads, rotor housings and Radiators fill

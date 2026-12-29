@@ -1,0 +1,98 @@
+package com.createengines.gametest;
+
+import java.util.List;
+
+import com.createengines.CreateEngines;
+import com.createengines.content.pack.PackCasing;
+import com.createengines.content.pack.PackFittingPath;
+import com.createengines.content.pack.PackFittings;
+import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackedEngineBlock;
+import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.registry.CEPackBlocks;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
+import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+/** A packed engine's fittings: what stands against its casing is joined to the engine inside, and only that. */
+@GameTestHolder(CreateEngines.MOD_ID)
+@PrefixGameTestTemplate(false)
+public class PackFittingGameTests {
+
+	private static final BlockPos PACK = new BlockPos(12, 2, 5);
+
+	@GameTest(template = "empty_large", batch = "pack-fittings", timeoutTicks = 200)
+	public static void aShaftAndAPipeAgainstAPackGetFittings(GameTestHelper helper) {
+		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState());
+		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
+		pack.pack(PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackCasing casing = pack.casing();
+		helper.assertTrue(casing != null && casing.face() != null, "The test engine has a shaft out of its box: " + casing);
+		Direction out = pack.getBlockState()
+			.getValue(PackedEngineBlock.FACING);
+		BlockPos shaft = PACK.relative(out);
+		helper.setBlock(shaft, AllBlocks.SHAFT.getDefaultState()
+			.setValue(RotatedPillarKineticBlock.AXIS, out.getAxis()));
+		// On top of the casing, above the pack's own column
+		BlockPos pipe = PACK.above(casing.cells()
+			.getY() - casing.shaft()
+				.getY());
+		BlockState upright = AllBlocks.FLUID_PIPE.getDefaultState();
+		for (Direction side : Direction.values())
+			upright = upright.setValue(FluidPipeBlock.PROPERTY_BY_DIRECTION.get(side), side.getAxis() == Direction.Axis.Y);
+		// Placed without neighbour updates, which would turn a pipe with one neighbour
+		helper.getLevel()
+			.setBlock(helper.absolutePos(pipe), upright, 2 | 16);
+
+		helper.runAfterDelay(20, () -> {
+			PackFittings.Fitting turning = fitting(helper, pack, PackFittings.Kind.SHAFT);
+			helper.assertTrue(turning.face() == out && !turning.runs()
+				.isEmpty(), "The shaft is fitted on the pack's shaft face: " + turning.face());
+			PackFittingPath.Run last = turning.runs()
+				.get(turning.runs()
+					.size() - 1);
+			helper.assertTrue(inside(last.to(), casing), "Its run ends inside the casing");
+			PackFittings.Fitting fed = fitting(helper, pack, PackFittings.Kind.PIPE);
+			helper.assertTrue(fed.face() == Direction.UP, "The pipe is fitted on top: " + fed.face());
+			BlockPos cell = helper.absolutePos(pipe.below());
+			double top = pack.outline(cell)
+				.max(Direction.Axis.Y);
+			helper.assertTrue(top == 1, "The flange is part of the outline, up to the face: " + top);
+
+			helper.setBlock(pipe, Blocks.AIR);
+			helper.runAfterDelay(10, () -> {
+				List<PackFittings.Fitting> left = pack.fittings()
+					.all();
+				helper.assertTrue(left.size() == 1 && left.get(0)
+					.kind() == PackFittings.Kind.SHAFT, "Only the shaft is left: " + left.size());
+				helper.succeed();
+			});
+		});
+	}
+
+	private static PackFittings.Fitting fitting(GameTestHelper helper, PackedEngineBlockEntity pack, PackFittings.Kind kind) {
+		for (PackFittings.Fitting fitting : pack.fittings()
+			.all())
+			if (fitting.kind() == kind)
+				return fitting;
+		helper.fail("No " + kind + " fitting among " + pack.fittings()
+			.all()
+			.size());
+		return null;
+	}
+
+	private static boolean inside(double[] point, PackCasing casing) {
+		BlockPos cells = casing.cells();
+		return point[0] >= 0 && point[1] >= 0 && point[2] >= 0 && point[0] <= cells.getX() && point[1] <= cells.getY()
+			&& point[2] <= cells.getZ();
+	}
+}
