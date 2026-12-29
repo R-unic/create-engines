@@ -7,9 +7,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.TreeSet;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 import com.createengines.CreateEngines;
@@ -25,6 +28,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
@@ -51,8 +55,10 @@ import net.neoforged.neoforge.common.NeoForge;
 final class ShowcaseRunFilm {
 
 	private static final String STAGE = "tools/trailer/film/stage.txt";
-	/** Ticks between two stills: the camera arrives, the chunks round it are drawn, the picture is taken. */
+	/** Ticks a shot takes: the camera is there from the first, the chunks round it are drawn, the picture is taken. */
 	private static final int STILL = 60;
+	/** Ticks between two pictures of a burst, which shows how somebody moves. */
+	private static final int BURST = 5;
 	/** How long the truck drives, which takes it across the yard. */
 	private static final int DRIVE = 110;
 
@@ -63,7 +69,7 @@ final class ShowcaseRunFilm {
 	 * A picture, taken so many ticks after the one before. The eye of one that is taken beside something that moves is
 	 * counted from that, and not from the engine's corner.
 	 */
-	record Still(String name, int after, Eye eye, double x, double y, double z, float yaw, float pitch, double fov, int time) {
+	record Still(String name, int after, int burst, Eye eye, double x, double y, double z, float yaw, float pitch, double fov, int time) {
 	}
 
 	/** Where a picture is taken from: a fixed place, beside the locomotive or the truck, or over the Benchtop Designer's open screen. */
@@ -74,6 +80,8 @@ final class ShowcaseRunFilm {
 	private static final List<ShowcaseRun.Step> STEPS = new ArrayList<>();
 	private static final List<Place> PLACES = new ArrayList<>();
 	private static final List<Still> STILLS = new ArrayList<>();
+	/** What is done after the picture before the still of that number: somebody is put to a job, a cover comes off. */
+	private static final Map<Integer, List<Consumer<ServerLevel>>> CUES = new HashMap<>();
 	/** How many of the stills are taken before the train leaves; all of them if it never does. */
 	private static int leavesAfter = Integer.MAX_VALUE;
 	/** The same for the truck. */
@@ -93,6 +101,8 @@ final class ShowcaseRunFilm {
 	private static volatile double fov;
 	private static boolean worldRequested;
 	private static int ticks = -1;
+	/** When the camera last cut to another shot. */
+	private static int cut = -1;
 	/** The server's tick at the film's last one. */
 	private static int serverTick = -1;
 
@@ -109,6 +119,7 @@ final class ShowcaseRunFilm {
 			throw new IllegalStateException("The film stage could not be read (" + STAGE + ")", e);
 		}
 		schedule();
+		ShowcaseRunFilmActor.register();
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunFilm::onClientTick);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunFilm::onFov);
 		return true;
@@ -123,7 +134,9 @@ final class ShowcaseRunFilm {
 			throw new IOException("no " + STAGE + " above the game folder");
 		folder = root.resolve(STAGE)
 			.getParent();
+		ShowcaseRunFilmJobs.read(folder.resolve("jobs.txt"));
 		int wait = 0;
+		int burst = 0;
 		for (String line : Files.readAllLines(root.resolve(STAGE))) {
 			String text = line.split("#", 2)[0].trim();
 			if (text.isEmpty())
@@ -160,16 +173,57 @@ final class ShowcaseRunFilm {
 				trainPower = Integer.parseInt(word[1]);
 			}
 			case "drive" -> drivesAfter = STILLS.size();
+			case "mark" -> {
+				ShowcaseRunFilmCast.Mark mark = ShowcaseRunFilmCast.read(word);
+				cue(level -> ShowcaseRunFilmCast.send(level, engine, mark));
+			}
+			case "work" -> {
+				ShowcaseRunFilmJobs.Job job = ShowcaseRunFilmJobs.job(word[2]);
+				int done = word.length > 3 ? Integer.parseInt(word[3]) : 0;
+				cue(level -> ShowcaseRunFilmCast.work(level, engine, word[1], job, done));
+			}
+			case "open", "shut" -> {
+				boolean on = word[0].equals("shut");
+				switch (word[1]) {
+				case "truck" -> cue(level -> {
+					if (hall && ShowcaseRunFilmTruck.present())
+						ShowcaseRunFilmTruckDriver.bonnet(level, on);
+				});
+				case "locomotive" -> cue(level -> {
+					if (hall && ShowcaseRunFilmTrain.present())
+						ShowcaseRunFilmTrainDriver.hatches(level, on);
+				});
+				default -> throw new IllegalArgumentException("nothing that opens: " + text);
+				}
+			}
 			case "wait" -> wait = Integer.parseInt(word[1]);
+			case "burst" -> burst = Integer.parseInt(word[1]);
 			case "still", "chase", "follow", "screen" -> {
-				STILLS.add(new Still(word[1], STILL + wait, Eye.valueOf(word[0].toUpperCase(Locale.ROOT)), Double.parseDouble(word[2]), Double.parseDouble(word[3]),
+				STILLS.add(new Still(word[1], STILL + wait, burst, Eye.valueOf(word[0].toUpperCase(Locale.ROOT)), Double.parseDouble(word[2]), Double.parseDouble(word[3]),
 				Double.parseDouble(word[4]), Float.parseFloat(word[5]), Float.parseFloat(word[6]),
 				word.length > 7 ? Double.parseDouble(word[7]) : 60, word.length > 8 ? Integer.parseInt(word[8]) : -1));
 				wait = 0;
+				burst = 0;
 			}
 			default -> throw new IllegalArgumentException("not a line of the stage: " + text);
 			}
 		}
+	}
+
+	/** Whether the camera cuts just now, which is when somebody may be moved without being seen to be. */
+	static boolean cutting() {
+		return ticks - cut <= 3;
+	}
+
+	/** Where the stage is read from. */
+	static Path folder() {
+		return folder;
+	}
+
+	/** Something for the server to do before the still that is read next. */
+	private static void cue(Consumer<ServerLevel> action) {
+		CUES.computeIfAbsent(STILLS.size(), still -> new ArrayList<>())
+			.add(action);
 	}
 
 	private static void step(int tick, Runnable action) {
@@ -241,6 +295,8 @@ final class ShowcaseRunFilm {
 		for (int tick : new int[] {410, 500, 560, 620, 670, 730, 790, 900, 1000, 1200, 1500, 1900, leave - 1, end - 20})
 			step(tick, () -> server(server -> {
 				ShowcaseRunFilmWorks.report(server.overworld(), engine);
+				ShowcaseRunFilmCast.report(engine);
+				ShowcaseRunFilmAnimals.report();
 				if (!hall)
 					return;
 				ShowcaseRunFilmTrainEngine.report(server.overworld(), engine);
@@ -248,10 +304,13 @@ final class ShowcaseRunFilm {
 				ShowcaseRunFilmShop.report(server.overworld(), engine);
 				ShowcaseRunFilmSawmill.report(server.overworld(), engine);
 			}));
+		if (hall)
+			step(1200, () -> server(server -> ShowcaseRunFilmAnimals.release(server.overworld(), engine)));
 		int tick = first;
-		for (Still still : STILLS) {
-			tick += still.after();
-			still(still, tick - STILL);
+		for (int i = 0; i < STILLS.size(); i++) {
+			still(STILLS.get(i), CUES.getOrDefault(i, List.of()), tick);
+			tick += STILLS.get(i)
+				.after();
 		}
 		step(end, () -> Minecraft.getInstance()
 			.stop());
@@ -313,42 +372,57 @@ final class ShowcaseRunFilm {
 		step(1170, () -> server(server -> ShowcaseRunFilmTrainDriver.assemble(server.overworld(), server.getPlayerList()
 			.getPlayers()
 			.get(0), engine)));
-		step(leave, () -> server(server -> ShowcaseRunFilmTrainDriver.drive(trainPower)));
+		step(leave, () -> server(server -> {
+			ShowcaseRunFilmTrainDriver.obstacles(server.overworld(), engine);
+			ShowcaseRunFilmTrainDriver.drive(trainPower);
+		}));
 		for (int tick = 1190; tick < end; tick += tick < leave ? 200 : 20)
 			step(tick, () -> server(server -> ShowcaseRunFilmTrainDriver.report(server.overworld(), engine)));
 		for (int tick = leave; tick < end; tick += 5)
 			step(tick, () -> server(server -> ShowcaseRunFilmTrainDriver.watch(engine)));
 	}
 
-	private static void look(Still still) {
-		server(server -> {
-			double[] from = {engine.getX(), engine.getY(), engine.getZ()};
-			double[] moving = still.eye() == Eye.CHASE && ShowcaseRunFilmTrain.present() ? ShowcaseRunFilmTrainDriver.position()
-				: still.eye() == Eye.FOLLOW && ShowcaseRunFilmTruck.present() ? ShowcaseRunFilmTruckDriver.position() : null;
-			if (moving != null)
-				from = moving;
-			command(server, String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f %.1f", from[0] + still.x(), from[1] + still.y() - 1.62,
-				from[2] + still.z(), still.yaw(), still.pitch()));
-		});
+	private static void look(MinecraftServer server, Still still) {
+		double[] from = {engine.getX(), engine.getY(), engine.getZ()};
+		double[] moving = still.eye() == Eye.CHASE && ShowcaseRunFilmTrain.present() ? ShowcaseRunFilmTrainDriver.position()
+			: still.eye() == Eye.FOLLOW && ShowcaseRunFilmTruck.present() ? ShowcaseRunFilmTruckDriver.position() : null;
+		if (moving != null)
+			from = moving;
+		command(server, String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f %.1f", from[0] + still.x(), from[1] + still.y() - 1.62,
+			from[2] + still.z(), still.yaw(), still.pitch()));
 	}
 
-	private static void still(Still still, int tick) {
+	/**
+	 * A shot. It begins with a cut, in which everybody is put in their place and then the camera, all in one go: whoever is not on foot
+	 * is never seen on the way. The picture is its last.
+	 */
+	private static void still(Still still, List<Consumer<ServerLevel>> cues, int tick) {
+		int picture = tick + still.after() - 10;
 		step(tick, () -> {
+			cut = tick;
 			fov = still.fov();
-			server(server -> command(server, "time set " + (still.time() < 0 ? time : still.time())));
-			look(still);
+			server(server -> {
+				for (Consumer<ServerLevel> cue : cues)
+					cue.accept(server.overworld());
+				command(server, "time set " + (still.time() < 0 ? time : still.time()));
+				look(server, still);
+			});
 		});
 		// The last look is a few ticks before the picture, so the client has drawn it from there
 		if (still.eye() == Eye.SCREEN) {
 			step(tick + 5, () -> server(server -> ShowcaseRunFilmShop.open(server.overworld(), server.getPlayerList()
 				.getPlayers()
 				.get(0), engine)));
-			step(tick + STILL - 5, () -> Minecraft.getInstance().player.closeContainer());
+			step(picture + 5, () -> Minecraft.getInstance().player.closeContainer());
 		}
 		if (still.eye() == Eye.CHASE || still.eye() == Eye.FOLLOW)
-			for (int again = 5; again < STILL - 10; again += 2)
-				step(tick + again, () -> look(still));
-		step(tick + STILL - 10, () -> ShowcaseRun.shot("film_" + still.name()));
+			for (int again = tick + 2; again < picture; again += 2)
+				step(again, () -> server(server -> look(server, still)));
+		step(picture, () -> ShowcaseRun.shot("film_" + still.name()));
+		for (int i = 1; i <= still.burst(); i++) {
+			String frame = String.format(Locale.ROOT, "film_%s_%02d", still.name(), still.burst() - i);
+			step(picture - i * BURST, () -> ShowcaseRun.shot(frame));
+		}
 	}
 
 	/** Two pictures of each place the scout chose, from the air and from where a camera would stand; then the run ends. */
@@ -432,6 +506,10 @@ final class ShowcaseRunFilm {
 			return;
 		serverTick = now;
 		ticks++;
+		server(server -> {
+			ShowcaseRunFilmCast.tick(server.overworld(), engine);
+			ShowcaseRunFilmAnimals.tick(server.overworld(), engine);
+		});
 		// A step may add later ones (the scout's pictures), so this walks a copy
 		for (ShowcaseRun.Step step : List.copyOf(STEPS))
 			if (step.tick() == ticks)

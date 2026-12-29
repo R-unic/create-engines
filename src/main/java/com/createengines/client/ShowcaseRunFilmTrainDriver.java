@@ -11,6 +11,7 @@ import com.createengines.CreateEngines;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.contraptions.actors.seat.SeatBlock;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
@@ -25,6 +26,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -137,6 +139,38 @@ final class ShowcaseRunFilmTrainDriver {
 		rolling = power != 0;
 		while (lever.getState() != power)
 			lever.changeState(lever.getState() > power);
+	}
+
+	/** Takes the sheets off the engine room's side away from the dock, or hangs them again. */
+	static void hatches(ServerLevel level, boolean on) {
+		if (lever != null)
+			ShowcaseRunFilmTrainBody.hatches(level, origin(), 1, on);
+	}
+
+	/** Somebody takes the driver's seat. */
+	static void seat(ServerLevel level, Entity driver) {
+		if (lever != null)
+			SeatBlock.sitDown(level, origin().offset(ShowcaseRunFilmTrain.SEAT), driver);
+	}
+
+	/** What the engine's corner is to the locomotive's blocks where they are now. */
+	private static BlockPos origin() {
+		return lever.getBlockPos()
+			.subtract(ShowcaseRunFilmTrain.LEVER);
+	}
+
+	/** Names what still stands in the way of a train as wide as this one, where only air should be once it is put together. */
+	static void obstacles(ServerLevel level, BlockPos at) {
+		Map<String, Integer> found = new TreeMap<>();
+		for (BlockPos pos : BlockPos.betweenClosed(at.offset(ShowcaseRunFilmTrain.LOCO_WEST - 60, 1, ShowcaseRunFilmRails.RAIL - 2),
+			at.offset(ShowcaseRunFilmRails.EAST_END, ShowcaseRunFilmTrain.ROOF + 3, ShowcaseRunFilmRails.RAIL + 2)))
+			if (!level.getBlockState(pos)
+				.getCollisionShape(level, pos)
+				.isEmpty())
+				found.merge(level.getBlockState(pos)
+					.getBlock() + " from " + pos.subtract(at)
+						.toShortString(), 1, Integer::sum);
+		CreateEngines.LOGGER.info("Film train: in its way: {}", found);
 	}
 
 	/** Holds the train again before the end of the track. */

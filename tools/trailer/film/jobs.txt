@@ -1,0 +1,288 @@
+# What the two people of the film do. `work <who> <job>` in stage.txt puts one of them to a job; client/ShowcaseRunFilmHand does it,
+# at a player's pace and by the game's own rules: a block is dug with the tool for it and drops, one that is put down has to fit there.
+# Whoever is too far off to do a thing walks there first, round whatever stands in the way, and never over the railway or the truck's lane.
+# Every job is work the place needs: it feeds a machine, loads what then leaves, looks after what runs, or finishes a thing one knows. A few
+# blocks put down beside something are no job. It has a point that is seen: `set` leaves the place half done, the job takes it further, and what is done stays done. Nobody digs
+# a thing up to put it back. At the end of a job somebody stands and looks about. Places are from the engine's corner, blocks by their lowest corner;
+# a `~` for y is the top of the ground.
+#
+#   job <name> <x> <y> <z> <yaw>       a job, and where somebody begins it when the camera was elsewhere
+#   set <x> <y> <z> <block>            how the place is before the job begins; nobody does this
+#   hold <item|nothing>
+#   go <x> <z>                         walks there; runs and leaps when it is far
+#   look <x> <y> <z> [ticks]           looks at a point (not a block)
+#   sneak <x> <y> <z> [ticks]          the same, crouching
+#   hop
+#   wait [ticks]                       looks about
+#   watch [ticks]                      follows the locomotive with the eyes
+#   dig <x> <y> <z>
+#   put <x> <y> <z> <item> [side]      against the block on that side (down, north, ...), or whatever is there
+#   use <x> <y> <z> [times]            a click on a block with what is held
+#   tend <creature> [times]            a click on the nearest one with what is held
+#   toss <x> <y> <z> <item>            throws one on to a belt
+#   fill <x> <y> <z> <item> <count>    opens a barrel and puts them in
+#   take <x> <y> <z> <item> <count>    opens a barrel and takes them out, which it held already
+#   load <x> <y> <z> <block>           puts one on the truck's bed; the place is from the truck's tail
+#   open, shut truck                   the sheets of the truck's bonnet, one by one
+
+# Paving along the engine's plinth, laid in a bed that is dug out already, by the two of them from both ends
+job paving 9.5 0 -2.5 0
+  set 9 -1 0 air
+  set 9 -1 -1 air
+  set 8 -1 0 air
+  set 8 -1 -1 air
+  set 7 -1 0 air
+  set 7 -1 -1 air
+  set 6 -1 0 air
+  set 6 -1 -1 air
+  set 10 -1 0 polished_andesite
+  set 10 -1 -1 polished_andesite
+  put 9 -1 0 minecraft:polished_andesite
+  put 9 -1 -1 minecraft:polished_andesite
+  put 8 -1 0 minecraft:polished_andesite
+  put 8 -1 -1 minecraft:polished_andesite
+  look 8.5 5 5 10
+  put 7 -1 0 minecraft:polished_andesite
+  put 7 -1 -1 minecraft:polished_andesite
+  put 6 -1 0 minecraft:polished_andesite
+  put 6 -1 -1 minecraft:polished_andesite
+
+job paving_west 3.5 0 -2.5 -30
+  set 2 -1 0 polished_andesite
+  set 2 -1 -1 polished_andesite
+  set 3 -1 0 air
+  set 3 -1 -1 air
+  set 4 -1 0 air
+  set 4 -1 -1 air
+  set 5 -1 0 air
+  set 5 -1 -1 air
+  put 3 -1 0 minecraft:polished_andesite
+  put 3 -1 -1 minecraft:polished_andesite
+  put 4 -1 0 minecraft:polished_andesite
+  put 4 -1 -1 minecraft:polished_andesite
+  put 5 -1 0 minecraft:polished_andesite
+  put 5 -1 -1 minecraft:polished_andesite
+
+# Reads the running engine through goggles: along it, down to the crank, up to the stack
+job rounds 7.5 0 8.5 90
+  go 5.5 8.5
+  sneak 5.5 3 5.5 35
+  look 5.5 5.3 5.5 25
+  go 3.5 8.5
+  look 3.5 4.6 5.5 25
+  look 8.5 9 6.5 25
+  go 7.5 8.5
+  sneak 7.5 3 5.5 25
+  look 13.5 3.5 5.5 40
+
+# A can of oil from the drums by the tank, across the yard to the packed engine in the shop. Create lets nobody fill or empty a Fluid Tank by
+# hand, but an engine takes a can
+job deliver 4.5 0 9.9 90
+  hold create_engines:jerry_can[create_engines:can_fluid={id:"create_engines:engine_oil",amount:1000}]
+  look 1.5 3.5 11 30
+  go 9.5 -10.4
+  use 9 1 -12
+  look 9.5 1.5 -11.5 60
+
+# Lights along the front of the plinth, as the sun goes down
+job lamps 12.5 0 -3.5 90
+  put 11 0 -2 minecraft:polished_deepslate_wall
+  put 11 1 -2 minecraft:lantern
+  put 8 0 -2 minecraft:polished_deepslate_wall
+  put 8 1 -2 minecraft:lantern
+  put 5 0 -2 minecraft:polished_deepslate_wall
+  put 5 1 -2 minecraft:lantern
+  put 2 0 -2 minecraft:polished_deepslate_wall
+  put 2 1 -2 minecraft:lantern
+  look 6 5 5 60
+
+# Coal from the heap into the stoker's barrel, which the arm feeds the fire from
+job stoke -10.5 0 -9.5 120
+  set -12 1 -12 coal_block
+  set -12 0 -12 coal_block
+  set -12 0 -11 coal_block
+  dig -12 1 -12
+  dig -12 0 -11
+  dig -12 0 -12
+  fill -13 2 -14 minecraft:coal 27
+  look -14.5 3 -11.5 60
+
+# A lamp post for the yard, like the others: a foot, a post, an arm and the lantern under it
+job lamp_post -7.5 0 -4.5 -120
+  put -6 0 -3 minecraft:cobblestone_wall
+  put -6 1 -3 minecraft:spruce_fence
+  put -6 2 -3 minecraft:spruce_fence
+  put -6 3 -3 minecraft:spruce_fence
+  put -6 4 -3 minecraft:spruce_fence
+  put -6 4 -2 minecraft:spruce_fence north
+  put -6 3 -2 minecraft:lantern up
+  look -6 3.4 -1.5 60
+
+# Along the presses with a wrench: each one, the shaft over them, the belt under them
+job presses -4.6 0 2.7 60
+  hold create:wrench
+  look -5.5 3 5.5 25
+  sneak -6.5 1.5 5.5 25
+  go -8.4 3.4
+  look -7.5 3 5.5 25
+  look -8.5 5 5.5 20
+  sneak -8.5 1.5 5.5 60
+
+# Plate that was made before the train came: out of its barrel on the dock and on to the output belt, which takes it to the train's hatch
+job send -1.4 1 11.4 60
+  set 0 1 12 air
+  set -1 1 12 barrel[facing=up]
+  take -1 1 12 create:iron_sheet 4
+  toss -3 1 9 create:iron_sheet
+  toss -3 1 9 create:iron_sheet
+  toss -3 1 9 create:iron_sheet
+  toss -3 1 9 create:iron_sheet
+  look -2.5 2.5 11.5 25
+  take -1 1 12 create:iron_sheet 3
+  toss -3 1 9 create:iron_sheet
+  toss -3 1 9 create:iron_sheet
+  toss -3 1 9 create:iron_sheet
+  look -2.5 2.5 12.5 60
+
+# Once along the locomotive before it leaves, a look at each bogey
+job inspect -21.5 0 18.5 200
+  sneak -20.5 0.7 16.6 35
+  look -20 3.5 16.5 20
+  go -16.5 18.5
+  look -16 3.5 16.5 25
+  go -11 18.5
+  sneak -11 0.7 16.6 40
+  look -20 3.5 16.5 60
+
+# Ballast that the trains have shaken out of the line's shoulder, made good
+job ballast -44.2 0 18.8 100
+  set -45 0 17 air
+  set -46 0 17 air
+  set -47 0 17 air
+  set -48 0 17 air
+  set -49 0 17 air
+  set -45 -1 17 air
+  set -46 -1 17 air
+  set -47 -1 17 air
+  set -48 -1 17 air
+  set -49 -1 17 air
+  put -45 -1 17 minecraft:gravel
+  put -46 -1 17 minecraft:gravel
+  put -47 -1 17 minecraft:gravel
+  put -48 -1 17 minecraft:gravel
+  put -49 -1 17 minecraft:gravel
+  look -60 0.5 15.5 60
+
+# Feeding time in the paddock
+job feed -9.5 0 24.5 0
+  hold minecraft:wheat
+  tend minecraft:cow 2
+  tend minecraft:sheep 2
+  tend minecraft:horse 2
+  wait 40
+  tend minecraft:sheep
+
+# Logs on to the mill's belt
+job saw 25.5 0 12.4 180
+  set 24 1 11 dark_oak_log[axis=x]
+  set 25 1 11 dark_oak_log[axis=x]
+  set 26 1 11 dark_oak_log[axis=x]
+  dig 25 1 11
+  hold minecraft:dark_oak_log
+  toss 25 2 8 minecraft:dark_oak_log
+  dig 26 1 11
+  hold minecraft:dark_oak_log
+  toss 26 2 8 minecraft:dark_oak_log
+  dig 24 1 11
+  hold minecraft:dark_oak_log
+  toss 25 2 8 minecraft:dark_oak_log
+  look 28.5 2.6 8.5 60
+
+# The sleeper mill read through goggles while it saws: the cylinder, the crank, the saw, and what has come off it
+job mill 32.6 0 11.6 160
+  look 30.5 3.8 6.5 25
+  go 32.8 9.4
+  sneak 30.5 2.4 6.5 30
+  look 28.5 3 8.5 30
+  look 33.5 3.5 8.5 20
+  look 30.5 4.5 6.5 60
+
+# An engine on the Benchtop Designer, and a look at the one that was made on it
+job design 5.5 0 -10.4 180
+  use 5 1 -12
+  look 5.5 2.2 -11.5 35
+  use 5 1 -12
+  look 5.3 2 -11.5 25
+  go 9.5 -10.4
+  sneak 9.5 1.5 -11.5 35
+  look 11.5 1.5 -13.5 25
+  go 5.5 -10.4
+  use 5 1 -12
+  look 5.5 2.2 -11.5 60
+
+# Ported Cylinders from the shop's pallet on to the truck, over its tailboard
+job castings 12.6 0 -9.4 -90
+  set 13 1 -11 create_engines:ported_cylinder[facing=up]
+  set 14 1 -11 create_engines:ported_cylinder[facing=up]
+  dig 14 1 -11
+  dig 13 1 -11
+  load 2 3 0 create_engines:ported_cylinder[facing=up]
+  load 1 3 0 create_engines:ported_cylinder[facing=up]
+  look 19 3 -4.5 60
+
+# The rest of the truck's load, from beside it on to its bed
+job goods 22.8 0 1.4 150
+  set 21 0 0 barrel[facing=up]
+  set 22 0 0 barrel[facing=up]
+  set 21 1 0 barrel[facing=up]
+  dig 21 1 0
+  load 3 3 1 minecraft:barrel[facing=up]
+  dig 22 0 0
+  load 2 3 1 minecraft:barrel[facing=up]
+  dig 21 0 0
+  load 1 3 1 minecraft:barrel[facing=up]
+  look 19 3 -4.5 60
+
+# The truck's engine is in and the bonnet still off (`open truck` in stage.txt): one look over it, and the sheets go on, the side and then the lid
+job bonnet 27.5 0 -0.5 180
+  hold create:copycat_panel
+  look 27.5 2 -4.5 12
+  shut truck
+  look 27 2.8 -3.5 60
+
+# Along the brake van before it leaves, with a wrench: the bogeys and the couplings
+job couplings 20.4 0 18.6 100
+  hold create:wrench
+  sneak 19 0.8 16.8 25
+  look 18 2.6 16.8 15
+  go 15.6 18.6
+  sneak 14.5 0.8 16.8 25
+  look 12.5 2 16.5 15
+  go 12.4 18.6
+  sneak 11 1.2 15.5 60
+
+# Young trees where the land by the pond is bare
+job planting -31.6 0 -2.6 130
+  set -32 ~ -4 air
+  set -33 ~ -6 air
+  set -34 ~ -4 air
+  put -32 ~ -4 minecraft:spruce_sapling
+  look -30 0.5 -9 14
+  put -33 ~ -6 minecraft:spruce_sapling
+  put -34 ~ -4 minecraft:spruce_sapling
+  sneak -33.5 0.4 -3.5 22
+  look -30 0 -12 60
+
+# Plant oil from a can into the donkey engine, which both burns it and is oiled by it
+job oil -13.5 0 8 0
+  hold create_engines:jerry_can[create_engines:can_fluid={id:"create_engines:plant_oil",amount:1000}]
+  look -13.5 1.8 10.5 25
+  use -13 1 10
+  sneak -13.5 1.5 10.5 40
+  look -14.5 2.2 10.5 60
+
+# Out of the way, to see it go
+job farewell -30.5 0 12.2 -80
+  watch 90
+  hop
+  watch 400

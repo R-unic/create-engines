@@ -7,13 +7,17 @@ import java.util.Locale;
 import com.createengines.CreateEngines;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 
+import com.simibubi.create.content.contraptions.actors.seat.SeatBlock;
+
 import dev.ryanhcode.sable.api.SubLevelAssemblyHelper;
 import dev.ryanhcode.sable.companion.math.BoundingBox3i;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Lifts {@link ShowcaseRunFilmTruck}'s blocks into one moving structure and drives it off. Only loaded in a run that has Sable. Part
@@ -56,6 +60,38 @@ final class ShowcaseRunFilmTruckDriver {
 	static void drive(ServerLevel level, boolean on) {
 		if (lever != null)
 			ShowcaseRunFilmWater.lever(level, lever, !on);
+	}
+
+	/** Takes the near sheets of the bonnet off the lifted truck, so the engine is seen and somebody can fit them, or puts them on. */
+	static void bonnet(ServerLevel level, boolean on) {
+		for (ShowcaseRunFilmTruckBody.Sheet sheet : sheets())
+			sheet(level, sheet, on);
+	}
+
+	/** The sheets of the bonnet that somebody beside the truck, on the side of the works, gets at: all but those past the engine. */
+	static List<ShowcaseRunFilmTruckBody.Sheet> sheets() {
+		return lever == null ? List.of() : ShowcaseRunFilmTruckBody.bonnet()
+			.stream()
+			.filter(sheet -> sheet.at()
+				.getZ() >= 0)
+			.toList();
+	}
+
+	static void sheet(ServerLevel level, ShowcaseRunFilmTruckBody.Sheet sheet, boolean on) {
+		sheet.set(level, lever.subtract(ShowcaseRunFilmTruck.LEVER), on);
+	}
+
+	/** Puts something on the bed, or takes it off; {@code at} is from the truck's tail. False when there is no truck. */
+	static boolean load(ServerLevel level, BlockPos at, BlockState load) {
+		return lever != null && level.setBlockAndUpdate(lever.subtract(ShowcaseRunFilmTruck.LEVER)
+			.offset(at), load);
+	}
+
+	/** Somebody takes the seat behind the steering wheel. */
+	static void seat(ServerLevel level, Entity driver) {
+		if (lever != null)
+			SeatBlock.sitDown(level, lever.subtract(ShowcaseRunFilmTruck.LEVER)
+				.offset(ShowcaseRunFilmTruckBody.SEAT), driver);
 	}
 
 	/** Where the truck is in the world, or null when there is none. */

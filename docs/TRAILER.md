@@ -82,11 +82,13 @@ catches and the factory wakes before 1:00, and the time after that is spent on l
 
 ## What the harness needs first
 
-Work for when the next trailer starts, in this order. Only the first is built.
+Work for when the next trailer starts, in this order. The first is built, and the second for stills.
 
 1. **A set in place of pads.** Built: the film stage puts the machines on real terrain, in a copy of a saved world, or among
    schematics ([TRAILER-SCENE.md](TRAILER-SCENE.md)). It takes stills; it does not record yet.
-2. **Actors.** Player figures that walk, hold an item, swing and sit, on cue. The run films in spectator mode with nobody in it.
+2. **Actors.** Built: two people who move as players do and do the jobs written in `tools/trailer/film/jobs.txt`, and a cat
+   ([TRAILER-SCENE.md](TRAILER-SCENE.md)). They change places only as the camera cuts. A recorded shot still needs its jobs timed
+   to the beat, and must start a few frames after the cut.
 3. **Changes on camera.** Cues that place blocks and swap parts one at a time in a held shot, on the beat.
 4. **Camera paths through a place.** `ShowcaseRunFraming` stands off until a whole box fits, which is why engines look small.
    Hero shots need a path given by hand, and one that follows a moving vehicle.

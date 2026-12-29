@@ -104,6 +104,7 @@ final class ShowcaseRunFilmWorks {
 			ShowcaseRunFilmTrainWagons.yard(level, at);
 		ShowcaseRunFilmPacks.lay(level, player, at);
 		ShowcaseRunFilmLineside.build(level, at);
+		ShowcaseRunFilmAnimals.paddock(level, at);
 	}
 
 	static void time(ServerLevel level, BlockPos at) {

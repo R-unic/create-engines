@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.SlabType;
 
 /** What lies about where people work, each heap where it would be used. Part of {@link ShowcaseRunFilm}. */
 final class ShowcaseRunFilmClutter {
@@ -55,7 +56,7 @@ final class ShowcaseRunFilmClutter {
 		// Finished plate on a pallet, waiting
 		for (int x = -7; x <= -6; x++)
 			for (int z = CZ - 4; z <= CZ - 3; z++) {
-				set(level, at, x, 0, z, Blocks.SPRUCE_SLAB.defaultBlockState());
+				set(level, at, x, 0, z, ShowcaseRunFilmTrain.slab(Blocks.SPRUCE_SLAB, SlabType.TOP));
 				if (x == -7 || z == CZ - 3)
 					set(level, at, x, 1, z, Blocks.HEAVY_WEIGHTED_PRESSURE_PLATE.defaultBlockState());
 			}

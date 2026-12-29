@@ -217,7 +217,7 @@ final class ShowcaseRunFilmYard {
 		ShowcaseRunFilmHall.frames(level, at);
 		ShowcaseRunFilmClutter.build(level, at);
 		ShowcaseRunFilmHall.lights(level, at);
-		for (int[] lamp : new int[][] {{18, CZ - 5}, {18, CZ + 6}, {1, CZ - 8}, {-6, CZ - 8}, {-8, -11}, {-32, 1}})
+		for (int[] lamp : new int[][] {{18, CZ - 5}, {18, CZ + 6}, {1, CZ - 8}, {-8, -11}, {-32, 1}})
 			lamp(level, at, lamp[0], lamp[1]);
 		if (!ShowcaseRunFilm.hall)
 			return;

@@ -5,14 +5,14 @@ import static com.createengines.client.ShowcaseRunFilmRails.RAIL;
 import static com.createengines.client.ShowcaseRunFilmTrain.DECK;
 import static com.createengines.client.ShowcaseRunFilmTrain.LOCO_EAST;
 import static com.createengines.client.ShowcaseRunFilmTrain.ROOF;
-import static com.createengines.client.ShowcaseRunFilmTrain.arch;
-import static com.createengines.client.ShowcaseRunFilmTrain.body;
 import static com.createengines.client.ShowcaseRunFilmTrain.bogey;
 import static com.createengines.client.ShowcaseRunFilmTrain.frame;
 import static com.createengines.client.ShowcaseRunFilmTrain.row;
 import static com.createengines.client.ShowcaseRunFilmTrain.slab;
 import static com.createengines.client.ShowcaseRunFilmTrain.theirs;
-import static com.createengines.client.ShowcaseRunFilmTrain.windows;
+import static com.createengines.client.ShowcaseRunFilmTrainBody.RED;
+import static com.createengines.client.ShowcaseRunFilmTrainBody.WINDOWS;
+import static com.createengines.client.ShowcaseRunFilmTrainBody.roof;
 import static com.createengines.client.ShowcaseRunFilmYard.shaped;
 
 import com.simibubi.create.AllBlocks;
@@ -91,12 +91,13 @@ final class ShowcaseRunFilmTrainWagons {
 		set(level, at, west - 1, 1, RAIL, theirs("knuckle", "facing", "west"));
 	}
 
-	/** A flat wagon: a thin deck on its running gear, a hand brake at one end, and the containers one block apart. */
+	/** A flat wagon: planks between two long black sills, a hand brake at one end, and the containers one block apart. */
 	private static void flat(ServerLevel level, BlockPos at, int west, Load... loads) {
 		int east = west + WAGON - 1;
 		chassis(level, at, west, east);
 		for (int x = west; x <= east; x++)
-			row(level, at, x, DECK, slab(Blocks.POLISHED_DEEPSLATE_SLAB, SlabType.TOP));
+			row(level, at, x, DECK, slab(Blocks.DARK_OAK_SLAB, SlabType.TOP));
+		sills(level, at, west, east, ShowcaseRunFilmTrainBody.BLACK);
 		set(level, at, east + 1, 1, RAIL, theirs("knuckle", "facing", "east"));
 		set(level, at, east, DECK + 1, RAIL + 1, theirs("handbrake", "facing", "east"));
 		int from = west + 1;
@@ -106,6 +107,14 @@ final class ShowcaseRunFilmTrainWagons {
 					row(level, at, x, y, container(load.dye()));
 			from += load.length() + 1;
 		}
+	}
+
+	/** A carriage's side sheets over its running gear, left out where the works' hatch is met. */
+	private static void sills(ServerLevel level, BlockPos at, int west, int east, BlockState look) {
+		for (int x = west; x <= east; x++)
+			for (int side : new int[] {-1, 1})
+				if (side > 0 || x != ShowcaseRunFilmWorks.HATCH.getX())
+					ShowcaseRunFilmPanels.panel(level, at.offset(x, DECK, RAIL + 2 * side), ShowcaseRunFilmTrainBody.out(side), look);
 	}
 
 	/** The brake van: a red cabin between two verandas under one long roof, a lookout and a stove pipe over it, and a lamp at each end. */
@@ -118,24 +127,24 @@ final class ShowcaseRunFilmTrainWagons {
 			set(level, at, east + 1, 1, RAIL + side, theirs("red_buffer", "facing", "east"));
 		for (int x = VAN; x <= east; x++)
 			row(level, at, x, DECK, frame());
+		sills(level, at, VAN, east, ShowcaseRunFilmTrainBody.RIVETS);
 		for (int x = first; x <= last; x++) {
 			boolean end = x == first || x == last;
 			for (int side : new int[] {-1, 1}) {
-				set(level, at, x, DECK + 1, RAIL + side, body());
-				set(level, at, x, DECK + 2, RAIL + side, windows());
-				set(level, at, x, DECK + 3, RAIL + side, body());
+				set(level, at, x, DECK + 1, RAIL + side, RED);
+				set(level, at, x, DECK + 2, RAIL + side, WINDOWS);
+				set(level, at, x, DECK + 3, RAIL + side, RED);
 			}
 			if (end) {
-				set(level, at, x, DECK + 1, RAIL, body());
-				set(level, at, x, DECK + 2, RAIL, windows());
-				set(level, at, x, DECK + 3, RAIL, body());
+				set(level, at, x, DECK + 1, RAIL, RED);
+				set(level, at, x, DECK + 2, RAIL, WINDOWS);
+				set(level, at, x, DECK + 3, RAIL, RED);
 			}
 		}
 		set(level, at, first + 1, DECK + 1, RAIL, theirs("create:red_seat"));
 		set(level, at, first + 1, DECK + 3, RAIL, Blocks.LANTERN.defaultBlockState()
 			.setValue(LanternBlock.HANGING, true));
-		for (int x = VAN; x <= east; x++)
-			arch(level, at, x, ROOF);
+		roof(level, at, VAN, east, ROOF);
 		BlockState rail = theirs("create:brass_bars");
 		for (int x : new int[] {VAN, east}) {
 			for (int side : new int[] {-1, 1})
@@ -148,8 +157,8 @@ final class ShowcaseRunFilmTrainWagons {
 		}
 		// The lookout the guard sits up in to see over the containers
 		for (int x = first + 1; x < last; x++) {
-			row(level, at, x, ROOF + 1, windows());
-			row(level, at, x, ROOF + 2, slab(Blocks.POLISHED_DEEPSLATE_SLAB, SlabType.BOTTOM));
+			row(level, at, x, ROOF + 1, WINDOWS);
+			row(level, at, x, ROOF + 2, theirs("create:polished_cut_deepslate_slab"));
 		}
 		for (int y = ROOF + 1; y <= ROOF + 2; y++)
 			set(level, at, last + 1, y, RAIL - 1, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState());

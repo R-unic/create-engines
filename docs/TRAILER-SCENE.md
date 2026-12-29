@@ -1,8 +1,8 @@
 # The next trailer's scene
 
 The set and the story for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
-chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs. The film itself (people,
-camera moves, music, captions) is not started; what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
+chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs. The film itself (its
+camera moves, music and captions) is not started; what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
 
 **The story in one sentence:** a dead mill in the woods comes back to life, one machine at a time, because somebody finishes its
 engine.
@@ -23,18 +23,40 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | x 22 to 35, z 2 to 12 | The sleeper mill at the end of the siding: one big crude two-stroke on plant oil, sawing logs for the railway |
 | x 2 to 46, z -7 to -3 | The rutted track past the shop, where the works' truck stands |
 | z 15 | The railway: a siding past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct |
-| beside it | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove, a diesel stand, stacks of sleepers and rail, an old fence |
+| x -20 to 0, z 21 to 31 | A paddock on the meadow across the line, with two cows, two sheep and a horse |
+| beside the railway | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove, a diesel stand, stacks of sleepers and rail, an old fence |
 
 **The drive** is one shaft at the crank's own height, through the clutch and the presses to a gearbox, where it turns the corner into
 the ore wing. It changes height or side only in Encased Chain Drives, and the belts carry goods and nothing else.
 
 **The output leaves by train.** The locomotive is built with [Create: Loconautics](https://modrinth.com/mod/loconautics) and driven
-by an engine of ours: chain drive, Loconautics' Transmission and Bearing Axle, front bogey. It pulls two flat wagons with shipping
-containers from [Create: Vibrant Vaults](https://modrinth.com/mod/create-vibrant-vaults) and a brake van. It stands at the dock, takes the
-plate through the interface, and leaves over the viaduct. Nothing on it is wider than three blocks.
+by an engine of ours: chain drive, Loconautics' Transmission and Bearing Axle, front bogey. It is one closed red body with a white band
+right round it, a low nose, windows and louvres, and a rounded roof; the sheets over its engine room come off to show the engine. It pulls two flat
+wagons with shipping containers from [Create: Vibrant Vaults](https://modrinth.com/mod/create-vibrant-vaults) and a brake van. It stands at the dock, takes the
+plate through the interface, and leaves over the viaduct. Its frame is three blocks wide, and only
+the body's thin sheets go outside that.
 
 **The truck** is a green lorry on wheels from [Create Aeronautics](https://modrinth.com/mod/create-aeronautics)' Offroad, with the
-shop's Ported Cylinders on its bed. Its whole engine is one half-size packed engine behind the radiator, with the hand crank out in front.
+shop's Ported Cylinders on its bed. Its whole engine is one half-size packed engine under a long bonnet with louvred sides, with the hand crank out
+in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the shot begins and shut in at its end.
+
+**The sheet metal** of both is Create's Copycat Panels and Steps copying painted Engine Casings. They are three sixteenths of a block thick, so
+they close an engine in without making the vehicle wider.
+
+**Two people and a cat** are in it from start to finish, as in the reference: the *builder*, in denim overalls and Engineer's Goggles, and the *fitter*, in
+an orange work vest and a teal cap. They look like players, in skins of their own (`python tools/trailer/film_skins.py` paints them), and move like
+players: keys, the game's own physics and a mouse. Each has jobs to do, which take the place further as it is looked at: laying paving, sending
+plate down the output belt to the train, loading the truck that then drives off, making good the ballast, putting up a lamp post, throwing logs on to the mill's belt, stoking the fire, carrying oil in a Jerry Can, fitting the bonnet over the
+truck's engine, feeding the cows. A job has a point that shows, and nobody undoes their own work. What they do goes by a player's rules: a block takes as long to
+dig as the tool does, and drops. They lay two blocks a second or so, and no two moves are alike: flicks of the mouse differ in speed, bow and
+overshoot, the eyes wander on the way, there are steps to the side, runs, halts and hops, and the fitter is the more restless of the two. Neither sets foot on the railway or in the truck's lane. The cat is an orange one that turns up wherever they are.
+
+**Nobody is seen to teleport.** People, cat and camera are put in place in one go, as the camera cuts to a shot, and never in the middle of one; from
+the cut on they go on foot. What a job needs set out is set out in that same tick, so a recording should leave out the first few frames after a cut,
+while the chunks are drawn again.
+
+**The animals** are few: the paddock's five, which cannot get over its fence, and three salmon in the pond. What the world brought of its own is taken
+away round the set.
 
 All of these mods are other people's work, and the video credits them.
 
@@ -111,17 +133,26 @@ says `drive` and the train where it says `leave`, and quits. The log's `Film wor
 machine's speed and what is on the belts, so a line that has stopped working shows without looking at a picture. `Film power:` gives the
 wheel, the hero, the fuel in its tank and heads, the fire and the ore that is left, and `Film train:` where the train is, how its engine
 runs, its fuel and what is aboard. `Film locomotive:`, `Film donkey:`, `Film shop:`, `Film sawmill:` and `Film truck:` say the same of
-the other engines and what each has cut.
+the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT.png NAME...` puts stills side by side on one sheet.
 
 - `ShowcaseRunFilm` reads the stage and runs it; `ShowcaseRunFilmScout` finds building sites in a generated world (`scout` in the
   stage).
 - `ShowcaseRunFilmHero` is the engine and its tank, `ShowcaseRunFilmWater` the ponds, the race, the wheel and the shaft to the starter.
 - `ShowcaseRunFilmWorks` is the line shaft, the presses and the output, `ShowcaseRunFilmWing` the ore wing's machines,
   `ShowcaseRunFilmHall` the frames, roofs and walls over both.
+- `ShowcaseRunFilmCast` puts the people to the jobs, and the cat in the places, that `stage.txt` gives them. The jobs are in
+  `tools/trailer/film/jobs.txt`, read by `ShowcaseRunFilmJobs`. `ShowcaseRunFilmHand` does them, `ShowcaseRunFilmDeeds` is what they change in the
+  world, `ShowcaseRunFilmPath` the way there on foot. `ShowcaseRunFilmManner` is how somebody carries themselves meanwhile (where they look as they
+  walk, their steps aside, what they do when idle) and `ShowcaseRunFilmMouse` their hand on the mouse. `ShowcaseRunFilmActor` is a person's body, an entity type that exists in this run only, and
+  `ShowcaseRunFilmActorLook` draws it. The log's `Film cast:` lines say where everybody is and how far with a job; a thing that could not be
+  done is an error there, and so is somebody who stands in a block or is seen to jump from place to place; one who got stuck on
+  the way is a warning.
+- `ShowcaseRunFilmAnimals` is the paddock and its animals. `Film animals:` counts any that got out.
 - `ShowcaseRunFilmYard` is the ground and what grows on it, `ShowcaseRunFilmClutter` what lies about.
 - `ShowcaseRunFilmRails` is the track, the viaduct and the dock, `ShowcaseRunFilmLineside` what stands beside the line,
-  `ShowcaseRunFilmTrain` the locomotive's blocks, `ShowcaseRunFilmTrainEngine` its engine, `ShowcaseRunFilmTrainWagons` what it
+  `ShowcaseRunFilmTrain` the locomotive's frame, `ShowcaseRunFilmTrainBody` its body, `ShowcaseRunFilmTrainEngine` its engine, `ShowcaseRunFilmTrainWagons` what it
   pulls, `ShowcaseRunFilmDonkey` the engine that starts it, and `ShowcaseRunFilmTrainDriver` what assembles and drives it.
 - `ShowcaseRunFilmPacks` lays out and packs the packed engines. `ShowcaseRunFilmShop` is the fitter's shop, `ShowcaseRunFilmSawmill` the
-  sleeper mill, `ShowcaseRunFilmSawLine` the saw and belts of both, `ShowcaseRunFilmTruck` the truck, and `ShowcaseRunFilmTruckDriver` what
+  sleeper mill, `ShowcaseRunFilmSawLine` the saw and belts of both, `ShowcaseRunFilmTruck` the truck's running gear, `ShowcaseRunFilmTruckBody` its bodywork,
+  `ShowcaseRunFilmPanels` the sheets both vehicles are clad in, and `ShowcaseRunFilmTruckDriver` what
   lifts it onto its wheels and drives it.

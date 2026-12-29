@@ -19,7 +19,13 @@
 #   follow <name> ...             the same from the works' truck
 #   screen <name> ...             the same, with the Benchtop Designer in the fitter's shop open
 #   wait <ticks>                  that much later than the picture before (they are three seconds apart), for the train to load
+#   burst <count>                 and that many pictures more, a quarter of a second apart, up to that one: how somebody moves
 #   drive                         the truck's clutch is let in and it drives off
+#   work <who> <job> [done]      `builder` or `fitter` is put to a job of jobs.txt, with so many lines of it done already. Whatever stands
+#                                 before a picture is done as the camera cuts to it: nobody is ever moved in the middle of a shot
+#   mark <who> truck|locomotive|away    in the driver's seat, or out of the film
+#   mark cat <x> <y> <z> <yaw> sit|lie|stand    the cat's place, on whatever is under it
+#   open, shut truck|locomotive   the truck's bonnet, or the sheets of the locomotive's engine room, come off or go on
 #   leave <notches>               the train leaves: the driver's lever is moved that far, of 15
 
 world natural 20261228
@@ -30,58 +36,111 @@ footing
 hall
 time 2500
 
-still hero_north     13    5    -3    40   7   55
+work builder paving 11
+work fitter paving_west
+mark cat             10.5  1     1.6  150  sit
+still hero_north     15.2  5.2  -6    41  11   55
+work builder rounds
+work fitter deliver 1
 still hero_south     12    5.5  10.5 132  12   60
-still fuel            5    8    12   128  28   60
+work fitter deliver 1
+still fuel            9    5     9    101  20   60
+work builder lamp_post
+work fitter presses
+mark cat             -5.5  0    -6.5  -60  sit
 still works_north     0    6   -10    45   8   70
+work fitter inspect
 still works_south     2    8    21   135  12   70
+work builder rounds
+work fitter deliver 1
 still wide           36   18   -22    50  22   70
 still elbow          -7    6    -3    72  14   75
 still presses        -7    3.6  -2     0   4   60
-still crusher        -8    5   -12    65  10   65
+work builder stoke
+still crusher        -6.5  4.6 -12    65  12   65
 still stoker         -10    5    -9.5 127  22   65
 still wing_inside    -16    6.8   2   180  14   75
 still kiln          -11    4    -8    60   8   65
-still output         -7    5    13  -112  18   65
+work fitter send
+still output         -7    6.4  13  -112  27   65
 still wheel          -31    3.5   9  -125  8    70
 still wheel_down     -29    8    -3   -25  32   70
+work fitter planting
+mark cat            -24.6  1    -7.7  100  sit
 still pond           -41    6    -3   -122 16   65
 still from_west      -46    15   -4   -76  17   65
+work fitter feed 1
 still from_south    -10   16    40   170  15   70
 still bridge         -31.5  2    19.4 -132 18   70
+mark builder        locomotive
+work fitter inspect
+mark cat             -9    1    12     0   sit
 still loco          -15    4    27   180   3    60
 still loco_front    -29    3    19  -115   2    55
+open locomotive
 still loco_engine   -13    5    20   170  14    55
+shut locomotive
+work fitter oil 1
 still donkey        -10    4     6    40  18    60
+work fitter couplings
 still van            27    4    21   125   6    60
+work fitter feed 1
 still whole_train     1    6    36   180   6    70
 still lineside       -28    9    27   113  14   70
+work fitter ballast 10
+mark cat            -51.5  1    18.8  170  lie
 still hut            -41    5    13    42  8    65
 still track         -45    1.6  15    88   4   60
 still track_down     -42    8    15   90   22   65
 still viaduct       -60   16    30   107  16   70
 # What 3.0 adds: the designer and the engine made on it, a two-stroke of one cylinder, and three packed in a truck
+work builder design
+work fitter castings
+mark cat              7.5  1   -16    20   lie
 still shop            8    3    -4   180   8    70
 still shop_near       7    3.6  -8  -170  20    60
 screen designer       5.5  3.4  -8.5 175  25    50
+work fitter saw
+work builder mill
+mark cat             33    1    3    -20   sit
 still sawmill        30    4    17   175   3    65
 still sawmill_near   33    4    12   150  12    65
-still truck          24    3     1   170   8    65
+work builder design 5
+work fitter goods
+mark cat             20    0    -1    170  sit
+# The bonnet is fitted as it is looked at, and is on in the pictures after
+open truck
+work builder bonnet
+wait 90
+still truck_engine   33    4.6   3.5  131  20   55
+shut truck
+work builder rounds
+still truck        34.5  3.6   1.6 128  12   60
 still truck_nose     36    2.5  -3   105   5    55
 
+work builder lamps 1
+work fitter deliver 2
+mark cat              7    1     1.6  170  sit
 still wide_dusk      36   18   -22    50  22   70  12700
-still hero_dusk      13    5    -3    40   7   55  13200
+still hero_dusk      15.2  5.2  -6    41  11   55  13200
 still elbow_dusk     -7    6    -3    72  14   75  13200
 
+mark builder truck
+work fitter deliver 1
 drive
 wait 40
 follow truck_off      4    2     6   145   5    65
+follow truck_cab     -1.2  1.2   3.6 160   6    50
 
+mark builder locomotive
+work fitter send
+mark cat            -18    1    11.6  -20  sit
 still cab           -29    4    20  -127   0   45  12200
 wait 600
 still loaded        -8    4.2  12.2  -76  18   70  12200
 
 leave 4
+work fitter farewell
 still leaving        -41    3.2  12.6 -80  2    65  12300
 chase beside        -11    1.5  -6    -62  2   70  12400
 chase ahead         -17    1.5   0    -90  2   55  12500
