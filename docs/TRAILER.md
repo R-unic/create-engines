@@ -82,16 +82,16 @@ catches and the factory wakes before 1:00, and the time after that is spent on l
 
 ## What the harness needs first
 
-Work for when the next trailer starts, in this order. The first is built, and the second for stills.
+Work for when the next trailer starts, in this order. The first two are built.
 
 1. **A set in place of pads.** Built: the film stage puts the machines on real terrain, in a copy of a saved world, or among
-   schematics ([TRAILER-SCENE.md](TRAILER-SCENE.md)). It takes stills; it does not record yet.
+   schematics ([TRAILER-SCENE.md](TRAILER-SCENE.md)). It takes stills, and records takes with the game's sound.
 2. **Actors.** Built: two people who move as players do and do the jobs written in `tools/trailer/film/jobs.txt`, and a cat
-   ([TRAILER-SCENE.md](TRAILER-SCENE.md)). They change places only as the camera cuts. A recorded shot still needs its jobs timed
-   to the beat, and must start a few frames after the cut.
+   ([TRAILER-SCENE.md](TRAILER-SCENE.md)). They change places only as the camera cuts. A take leaves 1.5 s after each cut
+   unused; its jobs are not yet timed to the beat.
 3. **Changes on camera.** Cues that place blocks and swap parts one at a time in a held shot, on the beat.
-4. **Camera paths through a place.** `ShowcaseRunFraming` stands off until a whole box fits, which is why engines look small.
-   Hero shots need a path given by hand, and one that follows a moving vehicle.
+4. **Camera paths through a place.** Built in part: a take's camera is placed by hand, moves along a straight line, and can
+   go with the locomotive or the truck. Paths that curve, and a move round the engine, are not built.
 5. **Music with acts.** `tools/trailer/music.py` builds steadily at 80 beats a minute. It needs a chosen tempo, a climb, a
    silent bar and a drop, at times the edit names; the bar length is also in `tools/trailer/plan.py` and `TrailerCoverageTest`.
    A finished track from a musician also works: the tool already takes a file.

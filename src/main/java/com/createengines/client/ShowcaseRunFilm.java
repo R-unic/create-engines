@@ -98,7 +98,7 @@ final class ShowcaseRunFilm {
 	/** Whether the works get a roof, a railway and a train of the harness's own, for a place where no building stands round them. */
 	static boolean hall;
 	private static int time = 2500;
-	private static volatile double fov;
+	static volatile double fov;
 	private static boolean worldRequested;
 	private static int ticks = -1;
 	/** When the camera last cut to another shot. */
@@ -118,6 +118,12 @@ final class ShowcaseRunFilm {
 		} catch (IOException | RuntimeException e) {
 			throw new IllegalStateException("The film stage could not be read (" + STAGE + ")", e);
 		}
+		if (ShowcaseRunFilmTake.wanted())
+			try {
+				ShowcaseRunFilmTake.read(folder);
+			} catch (IOException | RuntimeException e) {
+				throw new IllegalStateException("The film's take could not be read", e);
+			}
 		schedule();
 		ShowcaseRunFilmActor.register();
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunFilm::onClientTick);
@@ -173,28 +179,9 @@ final class ShowcaseRunFilm {
 				trainPower = Integer.parseInt(word[1]);
 			}
 			case "drive" -> drivesAfter = STILLS.size();
-			case "mark" -> {
-				ShowcaseRunFilmCast.Mark mark = ShowcaseRunFilmCast.read(word);
-				cue(level -> ShowcaseRunFilmCast.send(level, engine, mark));
-			}
-			case "work" -> {
-				ShowcaseRunFilmJobs.Job job = ShowcaseRunFilmJobs.job(word[2]);
-				int done = word.length > 3 ? Integer.parseInt(word[3]) : 0;
-				cue(level -> ShowcaseRunFilmCast.work(level, engine, word[1], job, done));
-			}
-			case "open", "shut" -> {
-				boolean on = word[0].equals("shut");
-				switch (word[1]) {
-				case "truck" -> cue(level -> {
-					if (hall && ShowcaseRunFilmTruck.present())
-						ShowcaseRunFilmTruckDriver.bonnet(level, on);
-				});
-				case "locomotive" -> cue(level -> {
-					if (hall && ShowcaseRunFilmTrain.present())
-						ShowcaseRunFilmTrainDriver.hatches(level, on);
-				});
-				default -> throw new IllegalArgumentException("nothing that opens: " + text);
-				}
+			case "mark", "work", "open", "shut" -> {
+				Consumer<ServerLevel> cue = cueOf(word, text);
+				cue(cue);
 			}
 			case "wait" -> wait = Integer.parseInt(word[1]);
 			case "burst" -> burst = Integer.parseInt(word[1]);
@@ -208,6 +195,54 @@ final class ShowcaseRunFilm {
 			default -> throw new IllegalArgumentException("not a line of the stage: " + text);
 			}
 		}
+	}
+
+	/** What a `mark`, `work`, `open` or `shut` line does, or null for a line that is none of these. */
+	static Consumer<ServerLevel> cueOf(String[] word, String text) {
+		switch (word[0]) {
+		case "mark" -> {
+			ShowcaseRunFilmCast.Mark mark = ShowcaseRunFilmCast.read(word);
+			return level -> ShowcaseRunFilmCast.send(level, engine, mark);
+		}
+		case "work" -> {
+			ShowcaseRunFilmJobs.Job job = ShowcaseRunFilmJobs.job(word[2]);
+			int done = word.length > 3 ? Integer.parseInt(word[3]) : 0;
+			return level -> ShowcaseRunFilmCast.work(level, engine, word[1], job, done);
+		}
+		case "open", "shut" -> {
+			boolean on = word[0].equals("shut");
+			return switch (word[1]) {
+			case "truck" -> level -> {
+				if (hall && ShowcaseRunFilmTruck.present())
+					ShowcaseRunFilmTruckDriver.bonnet(level, on);
+			};
+			case "locomotive" -> level -> {
+				if (hall && ShowcaseRunFilmTrain.present())
+					ShowcaseRunFilmTrainDriver.hatches(level, on);
+			};
+			default -> throw new IllegalArgumentException("nothing that opens: " + text);
+			};
+		}
+		default -> {
+			return null;
+		}
+		}
+	}
+
+	static BlockPos corner() {
+		return engine;
+	}
+
+	static int ticks() {
+		return ticks;
+	}
+
+	static int time() {
+		return time;
+	}
+
+	static void cutNow() {
+		cut = ticks;
 	}
 
 	/** Whether the camera cuts just now, which is when somebody may be moved without being seen to be. */
@@ -226,16 +261,25 @@ final class ShowcaseRunFilm {
 			.add(action);
 	}
 
-	private static void step(int tick, Runnable action) {
+	static void step(int tick, Runnable action) {
 		STEPS.add(new ShowcaseRun.Step(tick, action));
 	}
 
 	private static void schedule() {
 		step(20, () -> {
 			Minecraft.getInstance().options.hideGui = true;
-			// Pictures only, so the machine it runs on is left quiet
-			Minecraft.getInstance().options.getSoundSourceOptionInstance(SoundSource.MASTER)
-				.set(0.0);
+			if (ShowcaseRunFilmTake.wanted()) {
+				// The take is recorded off the whole screen, and a window of 1920x1080 does not fit on one
+				if (!Minecraft.getInstance()
+					.getWindow()
+					.isFullscreen())
+					Minecraft.getInstance()
+						.getWindow()
+						.toggleFullScreen();
+			} else
+				// Pictures only, so the machine it runs on is left quiet
+				Minecraft.getInstance().options.getSoundSourceOptionInstance(SoundSource.MASTER)
+					.set(0.0);
 			server(server -> {
 				for (String rule : new String[] {"sendCommandFeedback false", "doDaylightCycle false", "doWeatherCycle false",
 					"doMobSpawning false", "announceAdvancements false", "randomTickSpeed 0"})
@@ -278,8 +322,15 @@ final class ShowcaseRunFilm {
 			if (hall)
 				ShowcaseRunFilmPacks.time(server.overworld(), engine);
 		}));
+		if (ShowcaseRunFilmTake.wanted()) {
+			// What starts on camera is left to the shot that shows it
+			if (hall)
+				step(340, () -> server(server -> ShowcaseRunFilmAnimals.release(server.overworld(), engine)));
+			ShowcaseRunFilmTake.schedule(engine);
+			return;
+		}
 		if (hall)
-			small();
+			small(310);
 		// The wheel cranks the hero on its own diesel; the works are let in when it runs
 		step(420, () -> server(server -> ShowcaseRunFilmWater.starter(server.overworld(), engine, true)));
 		step(680, () -> server(server -> ShowcaseRunFilmWater.starter(server.overworld(), engine, false)));
@@ -293,17 +344,7 @@ final class ShowcaseRunFilm {
 		if (hall && ShowcaseRunFilmTrain.present())
 			train(leave, end);
 		for (int tick : new int[] {410, 500, 560, 620, 670, 730, 790, 900, 1000, 1200, 1500, 1900, leave - 1, end - 20})
-			step(tick, () -> server(server -> {
-				ShowcaseRunFilmWorks.report(server.overworld(), engine);
-				ShowcaseRunFilmCast.report(engine);
-				ShowcaseRunFilmAnimals.report();
-				if (!hall)
-					return;
-				ShowcaseRunFilmTrainEngine.report(server.overworld(), engine);
-				ShowcaseRunFilmDonkey.report(server.overworld());
-				ShowcaseRunFilmShop.report(server.overworld(), engine);
-				ShowcaseRunFilmSawmill.report(server.overworld(), engine);
-			}));
+			step(tick, () -> server(server -> report(server.overworld())));
 		if (hall)
 			step(1200, () -> server(server -> ShowcaseRunFilmAnimals.release(server.overworld(), engine)));
 		int tick = first;
@@ -316,6 +357,21 @@ final class ShowcaseRunFilm {
 			.stop());
 	}
 
+	/** Each machine's line in the log, so one that has stopped working shows without looking at a picture. */
+	static void report(ServerLevel level) {
+		ShowcaseRunFilmWorks.report(level, engine);
+		ShowcaseRunFilmCast.report(engine);
+		ShowcaseRunFilmAnimals.report();
+		if (!hall)
+			return;
+		ShowcaseRunFilmTrainEngine.report(level, engine);
+		ShowcaseRunFilmDonkey.report(level);
+		ShowcaseRunFilmShop.report(level, engine);
+		ShowcaseRunFilmSawmill.report(level, engine);
+		if (ShowcaseRunFilmTruck.present())
+			ShowcaseRunFilmTruckDriver.report(engine);
+	}
+
 	private static int ticksOf(int stills) {
 		return STILLS.stream()
 			.limit(stills)
@@ -324,21 +380,21 @@ final class ShowcaseRunFilm {
 	}
 
 	/** The packed engines are set down where they work, and they and the sleeper mill's are cranked by hand until they catch. */
-	private static void small() {
-		step(310, () -> server(server -> {
+	static void small(int from) {
+		step(from, () -> server(server -> {
 			ShowcaseRunFilmPacks.take(server.overworld(), engine);
 			ShowcaseRunFilmShop.fit(server.overworld(), engine);
 			ShowcaseRunFilmTruck.build(server.overworld(), engine);
 			ShowcaseRunFilmDonkey.build(server.overworld(), engine);
 		}));
 		// Pistons and pipes shaken out of the full-size engines as they were cleared away
-		step(320, () -> server(server -> command(server, "kill @e[type=item]")));
-		step(330, () -> server(server -> {
+		step(from + 10, () -> server(server -> command(server, "kill @e[type=item]")));
+		step(from + 20, () -> server(server -> {
 			ShowcaseRunFilmShop.prime(server.overworld());
 			ShowcaseRunFilmTruck.prime(server.overworld(), engine);
 			ShowcaseRunFilmDonkey.prime(server.overworld());
 		}));
-		for (int tick = 340; tick < 700; tick += 5)
+		for (int tick = from + 30; tick < from + 390; tick += 5)
 			step(tick, () -> server(server -> {
 				ShowcaseRunFilmShop.crank(server.overworld(), engine);
 				ShowcaseRunFilmSawmill.crank(server.overworld(), engine);
@@ -510,6 +566,7 @@ final class ShowcaseRunFilm {
 			ShowcaseRunFilmCast.tick(server.overworld(), engine);
 			ShowcaseRunFilmAnimals.tick(server.overworld(), engine);
 		});
+		ShowcaseRunFilmTake.tick();
 		// A step may add later ones (the scout's pictures), so this walks a copy
 		for (ShowcaseRun.Step step : List.copyOf(STEPS))
 			if (step.tick() == ticks)

@@ -355,6 +355,8 @@ neoForge {
             systemProperty 'create_engines.showcase', 'true'
             systemProperty 'create_engines.showcase.set', project.hasProperty('showcaseSet') ? project.property('showcaseSet') : 'engines'
             systemProperty 'create_engines.showcase.trailerShots', project.hasProperty('trailerShots') ? project.property('trailerShots') : ''
+            // -PfilmTake shoots the film stage in motion, with sound, for tools/trailer/film_take.py
+            systemProperty 'create_engines.showcase.filmTake', project.hasProperty('filmTake') ? 'true' : 'false'
             programArguments.addAll '--width', '1920', '--height', '1080'
             additionalRuntimeClasspathConfiguration.extendsFrom(configurations.sodiumRuntime)
         }

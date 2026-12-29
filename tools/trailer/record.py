@@ -224,7 +224,7 @@ def find_clap(sound_path, expected):
         return None
     level = np.abs(data[lo:hi]).max(axis=1)
     peak = float(level.max())
-    if peak < 0.05:
+    if peak < 0.02:  # a take made with Windows' volume low is still measured
         return None
     # The clap is the loudest thing in the stretch (the engine's own pulses are quieter). Its start is the first sample within
     # 40 ms before that peak that is at least half as loud, so the measure is of the onset and not of the top of the wave
@@ -337,13 +337,13 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", con
     return picture, (first_shot - sound_started) if sound_started else None
 
 
-def record_take(ffmpeg, take, task, run_dir, extra):
+def record_take(ffmpeg, take, task, run_dir, extra, **how):
     """Records a take (the main one in OUT, or a pickup's folder). It is made in a folder of its own and moved into `take`
     only when the recording has worked, so a failed run leaves the last good take, and its pickups, as they were."""
     staging = OUT / "recording"
     shutil.rmtree(staging, ignore_errors=True)  # what a failed run left
     staging.mkdir(parents=True)
-    offset, audio_offset = record(ffmpeg, staging / "raw.mp4", staging / "game.wav", task, run_dir, extra)
+    offset, audio_offset = record(ffmpeg, staging / "raw.mp4", staging / "game.wav", task, run_dir, extra, **how)
     (staging / "meta.json").write_text(json.dumps({"offset": offset, "audio_offset": audio_offset}), encoding="utf-8")
     keep_take(staging, take)
     print(f"first shot begins {offset:.2f} s into the picture"

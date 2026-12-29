@@ -303,6 +303,9 @@ silent, or a step never reached its goal (an engine that did not start). The aut
 
 ## The trailer
 
+The next trailer's set, its takes and its rough cut are in [TRAILER-SCENE.md](TRAILER-SCENE.md), "Recording a take". What
+follows is the harness of the walled pads, which made the trailers up to 2.7.
+
 The mod's trailer is made by a harness, so it can be cut again when the mod changes. It is a development aid, not a check, and is
 kept out of the jar and the coverage count like the rest of the picture-taking code.
 

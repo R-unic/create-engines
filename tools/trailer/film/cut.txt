@@ -1,0 +1,50 @@
+# The rough cut of a film take (tools/trailer/film_cut.py): the take's shots in the story's order (docs/TRAILER-SCENE.md,
+# "The beat"). The music runs at 96 beats a minute, so a beat is 0.625 s and a bar 2.5 s.
+#
+#   <shot> <seconds> [at=<s>] [zoom=<x>] [engine|silent] | caption
+#
+# at=      where in the shot's usable part the piece starts (default: its middle)
+# zoom=    crops to the middle of the frame and fills it with that
+# engine   the engine is the point: the music drops and the game's sound comes up
+# silent   the music stops: the game's sound only
+
+# Cold open: night, the engine at work, cut dead
+night_engine    5      engine
+# Dawn: the mill is still
+dawn_wide       5             | The mill has stood still for years
+cold_hero       5             | Its engine is cold
+cold_crank      2.5
+cold_wheel      2.5    silent
+# It starts
+start           5      silent
+catches         5      engine at=1.0 | It runs
+# The works wake, one a bar
+clutch          2.5    engine at=1.0 | Now give it work
+crusher         2.5
+stoker          2.5
+kiln            2.5
+output          5
+# What 3.0 adds
+designer        2.5    zoom=1.6 | Draw an engine on a bench
+shop_near       5             | Pack it to a quarter of its size
+sawmill_near    5             | One cylinder, one pipe of plant oil
+truck_engine    5      at=3.0
+truck           2.5           | Three of them fit a truck
+truck_off       2.5    engine at=2.5
+# Trouble
+ore_again       2.5           | Too much ore
+governor        2.5    engine
+turbo           2.5    engine
+exhaust         5      engine
+holds           5      engine | It holds
+# Dusk: the train leaves
+output_dusk     2.5
+donkey          5      engine | A small engine starts the big one
+whole_train     2.5
+cab             2.5
+leaving         5      engine at=2.0
+crossing        2.5    at=0.0
+ahead           2.5    engine at=0.5
+over            5
+wide_dusk       5
+hero_dusk       5      engine

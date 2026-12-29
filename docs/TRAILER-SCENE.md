@@ -1,8 +1,9 @@
 # The next trailer's scene
 
 The set and the story for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
-chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs. The film itself (its
-camera moves, music and captions) is not started; what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
+chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a first take of it has
+been recorded and rough cut (below). The film's music, title and end piece are not started; what is missing is in
+[TRAILER.md](TRAILER.md), "What the harness needs first".
 
 **The story in one sentence:** a dead mill in the woods comes back to life, one machine at a time, because somebody finishes its
 engine.
@@ -183,6 +184,41 @@ The hero's fuel pump turns with the water wheel, so the rail can only fill in sh
 
 The short vertical cut takes the lever and the wake-up (0:45 to 1:15), and has its own opening.
 
+## Recording a take
+
+```
+python tools/trailer/film_take.py           # plays the set and records screen and sound: leave the machine alone
+python tools/trailer/film_cut.py --sheet    # stills of every shot, to check the framing
+python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/rough.mp4
+```
+
+`tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, the jobs the people have, and
+what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the train leaving). Its order is
+the order the set can be brought to life in; `film/cut.txt` puts the pieces in the story's order, at 96 beats a minute, with
+a caption each and a temporary track. The take runs about five minutes, plus the game's start.
+
+## What the first take showed
+
+Recorded 2026-12-29 at the author's asking; the rough cut runs about two minutes. It holds 60 frames a second, and the mill, the
+people, the truck and the train read on camera. To change, the story's gaps first:
+
+| What | Why it matters |
+| --- | --- |
+| The engine is never put together on camera, and nothing fills it (shots 4 to 11) | 8 bars of the story are missing, and the take opens on a finished engine |
+| The hero is never loaded hard: no glowing exhaust, no flames, no turbo or governor to see | The night opening and "Trouble" look like any other shot of the engine |
+| No title and no joke (shots 35 and 36) | The cut has no ending |
+| The Benchtop Designer's screen says "No fuel (x4)" | It reads as a broken design |
+| The fitter stands idle before the output belt, at day and at dusk | A job with no point |
+| The clutch lever is not in its shot, so the works start with no visible cause | The turning point of the story does not show |
+| The donkey engine is small and dark in frame | "A small engine starts the big one" does not show |
+| The hero's close-ups repeat one angle | Four shots read as one |
+
+Changed in `take.txt` after that take and not yet seen: the truck is lifted before it is loaded (it had no cargo), the truck
+drives past a standing camera, the viaduct is watched before the chase from ahead, the governor, the catch, the crusher and the
+night opening are framed afresh, and Create's value boxes and the autosave mark are kept off the picture. The recording was
+also about six times quieter than 2.7's (Windows' volume, going by the sync clap): `film_cut.py` brings it up, but turn the
+volume up for a take that is meant to be posted.
+
 ## Running the set
 
 `runShowcaseShaders -PshowcaseSet=film`, in a private copy of the checkout ([SMOKE.md](SMOKE.md), "The trailer", has the shader
@@ -197,7 +233,7 @@ runs, its fuel and what is aboard. `Film locomotive:`, `Film donkey:`, `Film sho
 the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT.png NAME...` puts stills side by side on one sheet.
 
 - `ShowcaseRunFilm` reads the stage and runs it; `ShowcaseRunFilmScout` finds building sites in a generated world (`scout` in the
-  stage).
+  stage). `ShowcaseRunFilmTake` (`-PfilmTake`) plays `take.txt` in place of the stage's stills.
 - `ShowcaseRunFilmHero` is the engine and its tank, `ShowcaseRunFilmWater` the ponds, the race, the wheel and the shaft to the starter.
 - `ShowcaseRunFilmWorks` is the line shaft, the presses and the output, `ShowcaseRunFilmWing` the ore wing's machines,
   `ShowcaseRunFilmHall` the frames, roofs and walls over both.

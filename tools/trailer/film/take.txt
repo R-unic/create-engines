@@ -1,0 +1,102 @@
+# A take of the film set in motion (tools/trailer/film_take.py records it; client/ShowcaseRunFilmTake plays it). The shots are
+# in the order the set can be brought to life, not the order of the cut: cut.txt puts them in the story's order.
+#
+#   shot <name> <seconds> <x> <y> <z> <yaw> <pitch> <fov> [option=value ...]
+#       the camera in the MIDDLE of the shot, from the engine's corner, and how long the part that may be used is. The game adds
+#       1.5 s before it and 1 s after it. Options: push= (blocks forward, over the whole shot), slide= (right), rise= (up),
+#       turn= (yaw, degrees), tilt= (pitch), lens= (change of fov), time=<ticks> or time=<from>><to> (the day passes),
+#       eye=chase|follow|screen (from the locomotive, from the truck, over the Benchtop Designer's screen)
+#   at <seconds> <action>   in the shot above: starter on|off, clutch, gate, packs (the small engines are set down and cranked,
+#                           some 20 s), lift (the truck goes on its wheels), drive on|off, donkey on|off (off also puts the
+#                           train together), leave <notches>
+#   work, mark, open, shut  as in stage.txt, done as the camera cuts to the shot below
+
+# -- Cold: nothing turns but the water wheel
+work builder rounds
+mark cat             10.5  1     1.6  150  sit
+shot dawn_wide      6    36   18   -22    50  22   70   push=4 time=23000>23400
+shot cold_hero      6    15.2  5.2  -6    41  11   55   push=2.5 time=23200>23600
+shot cold_crank     5    12    5.5  10.5 132  12   60   slide=3 time=23400>23800
+shot cold_wheel     4   -31    3.5   9  -125   8   70   push=1 time=23600>23900
+
+# -- The engine starts
+shot start          8     9    4.5   0    39   9   50   push=1.5 time=0>400
+at 1.0 starter on
+shot catches        7     9    6     11  160  18   60   push=-3 rise=1 time=400>900
+at 3.5 starter off
+at 3.5 packs
+
+# -- The works wake
+work fitter presses
+shot clutch         5    -7    3.6  -2     0   4   60   push=1
+at 1.5 clutch
+work fitter inspect
+shot line           5     0    6   -10    45   8   70   slide=-3
+work builder stoke
+shot crusher        5    -10.7 4.3 -11.4  57  10   65   push=1.5
+at 0.5 gate
+shot stoker         4   -10    5    -9.5 127  22   65   push=1
+shot kiln           4   -11    4    -8    60   8   65   turn=12
+at 0.0 lift
+shot elbow          4   -12.2  6    -3.4  24  18   75   slide=2
+work fitter send
+shot output         6    -1.6  4.8   6.6   5  26   48   push=-2
+
+# -- What 3.0 adds
+work builder design
+work fitter castings
+mark cat              7.5  1   -16    20   lie
+shot designer       4     5.5  3.4  -8.5 175  25   50   eye=screen
+work fitter saw
+shot shop_near      5     7    3.6  -8  -170  20   60   push=1.5
+work builder mill
+mark cat             33    1     3    -20  sit
+shot sawmill_near   5    32    4    12    150  12   65   push=1.5
+open truck
+work builder bonnet
+shot truck_engine  10    33    4.6   3.5  131  20   55   push=1
+work builder rounds
+shut truck
+shot truck          4    34.5  3.6   1.6  128  12   60   push=1.5
+mark builder truck
+work fitter deliver 1
+shot truck_off      7    45    3    -1    105   3   55   turn=6
+at 1.0 drive on
+at 6.5 drive off
+
+# -- The donkey engine starts the locomotive
+mark builder away
+work fitter oil 1
+shot donkey        10   -10    4     6     40  18   60   push=2
+at 1.0 donkey on
+
+# -- Trouble: the engine under load
+work builder stoke
+shot ore_again      4    -10.7 4.3 -11.4  57  10   50   push=1.5
+at 2.0 donkey off
+shot governor       5    10    5.8   3     31  24   42   push=0.5
+shot turbo          5    11.5  7     9    125  20   42   turn=8
+shot exhaust        5     4    6.2   9.2  180  16   55   slide=3
+shot holds          6    12    5.5  10.5  132  12   60   push=-4 rise=1.5
+
+# -- Dusk: the train leaves
+work fitter send
+shot output_dusk    5    -1.6  4.8   6.6    5  26   48   push=1 time=12300
+work builder lamps 1
+shot wide_dusk      6    36   18   -22     50  22   70   slide=4 time=12500>12900
+shot whole_train    6     1    6    36    180   6   70   slide=4 time=12200
+mark builder locomotive
+shot cab            5   -29    4    20   -127   0   45   push=1 time=12200
+work fitter farewell
+mark cat            -18    1    11.6  -20  sit
+shot leaving        7   -41    3.2  12.6  -80   2   65   time=12300
+at 0.5 leave 4
+shot crossing       8   -70   14    42    143  18   60   turn=14 time=12500
+shot ahead          5   -17    2.5   0    -90   2   55   eye=chase push=1 time=12400
+shot over           6    18   12   -16     48  27   70   eye=chase rise=2 time=12600
+
+# -- Night
+work builder rounds
+mark cat             10.5  1     1.6  150  sit
+shot hero_dusk      5    15.2  5.2  -6     41  11   55   push=1.5 time=13000
+shot night_engine   6     0.5  4.8   2.5  -65   6   55   push=2.5 time=18000
