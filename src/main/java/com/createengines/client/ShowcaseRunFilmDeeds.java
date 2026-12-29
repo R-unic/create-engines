@@ -3,15 +3,17 @@ package com.createengines.client;
 import java.util.UUID;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.CopycatPaint;
 import com.createengines.content.jerrycan.JerryCanItem;
 import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.simibubi.create.content.decoration.copycat.CopycatBlockEntity;
 
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.commands.arguments.item.ItemParser;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -23,11 +25,13 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -85,17 +89,28 @@ final class ShowcaseRunFilmDeeds {
 		}
 	}
 
-	/** Lifts a thing on to the truck's bed, or puts it there by nobody's hand when it is not {@code seen}. */
-	boolean load(ServerLevel level, BlockPos at, String text, Vec3 seen) {
+	/** Puts a thing on the truck by nobody's hand, while the camera was away. */
+	void loaded(ServerLevel level, BlockPos pos, String text) {
 		BlockState load = block(level, text);
-		if (!ShowcaseRunFilmTruckDriver.load(level, at, load))
-			return false;
-		if (seen != null) {
-			actor.swing(InteractionHand.MAIN_HAND);
-			level.playSound(null, seen.x, seen.y, seen.z, load.getSoundType()
-				.getPlaceSound(), SoundSource.BLOCKS, 1, 0.8f);
-		}
-		return true;
+		if (!level.getBlockState(pos)
+			.is(load.getBlock()))
+			level.setBlockAndUpdate(pos, load);
+	}
+
+	/** Has a click on the truck done by nobody's hand: a sheet filled with a casing or dyed, or a board put up. */
+	void pressed(ServerLevel level, BlockPos pos, String text) {
+		ItemStack held = item(level, text);
+		BlockState state = level.getBlockState(pos);
+		if (level.getBlockEntity(pos) instanceof CopycatBlockEntity sheet && held.getItem() instanceof BlockItem casing) {
+			if (sheet.hasCustomMaterial())
+				return;
+			sheet.setMaterial(casing.getBlock()
+				.defaultBlockState());
+			sheet.setConsumedItem(held);
+		} else if (state.getBlock() instanceof TrapDoorBlock)
+			level.setBlock(pos, state.setValue(TrapDoorBlock.OPEN, true), Block.UPDATE_ALL);
+		else
+			CopycatPaint.apply(held, level, pos);
 	}
 
 	private FakePlayer hands(ServerLevel level, boolean sneaking) {
@@ -146,47 +161,33 @@ final class ShowcaseRunFilmDeeds {
 			.orElse(null);
 	}
 
-	/** The side of a place that a block can be put against, the ground first. */
-	private static Direction against(ServerLevel level, BlockPos pos, String side) {
-		if (side != null)
-			return Direction.byName(side);
-		for (Direction way : new Direction[] {Direction.DOWN, Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST, Direction.UP})
-			if (!level.getBlockState(pos.relative(way))
-				.canBeReplaced())
-				return way;
-		return Direction.DOWN;
-	}
-
 	/** Whether one has to crouch to put a block there, because a click on what it goes against does something else. */
-	boolean sneaks(ServerLevel level, BlockPos pos, String side) {
-		return level.getBlockEntity(pos.relative(against(level, pos, side))) != null;
+	boolean sneaks(ServerLevel level, BlockHitResult click, boolean panel) {
+		return level.getBlockEntity(click.getBlockPos()) != null && !(panel && ShowcaseRunFilmReach.carriesOn(level, click.getBlockPos()));
 	}
 
-	boolean put(ServerLevel level, BlockPos pos, String side) {
-		Direction way = against(level, pos, side);
-		FakePlayer player = hands(level, sneaks(level, pos, side));
-		player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos)
-			.relative(way, 0.5), way.getOpposite(), pos.relative(way), false));
+	/** Makes that click with what is held; true when there is a block in that place then. */
+	boolean put(ServerLevel level, BlockPos pos, BlockHitResult click, boolean sneaking) {
+		FakePlayer player = hands(level, sneaking);
+		player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, click);
 		actor.swing(InteractionHand.MAIN_HAND);
 		return !level.getBlockState(pos)
 			.canBeReplaced();
 	}
 
 	/** A click on a block with what is held, which may change it: a can is fuller after, or emptier. */
-	boolean use(ServerLevel level, BlockPos pos) {
+	boolean use(ServerLevel level, BlockHitResult click) {
 		FakePlayer player = hands(level, false);
-		Vec3 eyes = actor.getEyePosition();
-		Direction face = Direction.getNearest(eyes.subtract(Vec3.atCenterOf(pos)));
-		InteractionResult result = player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND,
-			new BlockHitResult(Vec3.atCenterOf(pos)
-				.relative(face, 0.5), face, pos, false));
+		InteractionResult result = player.gameMode.useItemOn(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND, click);
 		actor.swing(InteractionHand.MAIN_HAND);
 		ItemStack after = player.getMainHandItem()
 			.copy();
-		if (after.getItem() instanceof JerryCanItem)
-			CreateEngines.LOGGER.info("Film can: at {} {}, now {}", level.getBlockState(pos)
+		// Of anything else there is a stack in hand, and one less is not seen
+		if (after.getItem() instanceof JerryCanItem) {
+			CreateEngines.LOGGER.info("Film can: at {} {}, now {}", level.getBlockState(click.getBlockPos())
 				.getBlock(), result, JerryCanItem.contents(after));
-		actor.setItemSlot(EquipmentSlot.MAINHAND, after);
+			actor.setItemSlot(EquipmentSlot.MAINHAND, after);
+		}
 		return result.consumesAction();
 	}
 

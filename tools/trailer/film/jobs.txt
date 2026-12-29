@@ -1,5 +1,7 @@
 # What the two people of the film do. `work <who> <job>` in stage.txt puts one of them to a job; client/ShowcaseRunFilmHand does it,
-# at a player's pace and by the game's own rules: a block is dug with the tool for it and drops, one that is put down has to fit there.
+# at a player's pace and by the game's own rules: a block is dug with the tool for it and drops, one that is put down has to fit there. A click
+# falls only on a side of a block that is seen from where they stand and is within arm's length (client/ShowcaseRunFilmReach); a job nobody
+# could do that way is an error in the log. So what goes on top of something over their eyes takes a `climb` first.
 # Whoever is too far off to do a thing walks there first, round whatever stands in the way, and never over the railway or the truck's lane.
 # Every job is work the place needs: it feeds a machine, loads what then leaves, looks after what runs, or finishes a thing one knows. A few
 # blocks put down beside something are no job. It has a point that is seen: `set` leaves the place half done, the job takes it further, and what is done stays done. Nobody digs
@@ -22,8 +24,11 @@
 #   toss <x> <y> <z> <item>            throws one on to a belt
 #   fill <x> <y> <z> <item> <count>    opens a barrel and puts them in
 #   take <x> <y> <z> <item> <count>    opens a barrel and takes them out, which it held already
-#   load <x> <y> <z> <block>           puts one on the truck's bed; the place is from the truck's tail
-#   open, shut truck                   the sheets of the truck's bonnet, one by one
+#   climb <x> <y> <z> <item> <count>   goes there, and jumps up on so many blocks put underfoot
+#   descend <x> <y> <z> <count>        digs them away again from the top
+#   load <x> <y> <z> <block> [side]    the same as `put`, on the truck; the place is from the truck's tail. A Copycat Panel is empty when it is
+#                                      put on, and carries on from the one on that side
+#   press <x> <y> <z> <item|nothing>   a click on a block of the truck: a casing fills a panel, a dye paints it, a bare hand puts up a board
 
 # Paving along the engine's plinth, laid in a bed that is dug out already, by the two of them from both ends
 job paving 9.5 0 -2.5 0
@@ -107,14 +112,17 @@ job stoke -10.5 0 -9.5 120
   fill -13 2 -14 minecraft:coal 27
   look -14.5 3 -11.5 60
 
-# A lamp post for the yard, like the others: a foot, a post, an arm and the lantern under it
+# A lamp post for the yard, like the others: a foot, a post, an arm and the lantern under it. The post is higher than its builder, who gets up on
+# some dirt for the rest of it
 job lamp_post -7.5 0 -4.5 -120
   put -6 0 -3 minecraft:cobblestone_wall
   put -6 1 -3 minecraft:spruce_fence
+  climb -8 0 -2 minecraft:dirt 3
   put -6 2 -3 minecraft:spruce_fence
   put -6 3 -3 minecraft:spruce_fence
   put -6 4 -3 minecraft:spruce_fence
   put -6 4 -2 minecraft:spruce_fence north
+  descend -8 0 -2 3
   put -6 3 -2 minecraft:lantern up
   look -6 3.4 -1.5 60
 
@@ -220,7 +228,7 @@ job design 5.5 0 -10.4 180
   use 5 1 -12
   look 5.5 2.2 -11.5 60
 
-# Ported Cylinders from the shop's pallet on to the truck, over its tailboard
+# Ported Cylinders from the shop's pallet on to the truck, from the loading bank beside it
 job castings 12.6 0 -9.4 -90
   set 13 1 -11 create_engines:ported_cylinder[facing=up]
   set 14 1 -11 create_engines:ported_cylinder[facing=up]
@@ -230,24 +238,53 @@ job castings 12.6 0 -9.4 -90
   load 1 3 0 create_engines:ported_cylinder[facing=up]
   look 19 3 -4.5 60
 
-# The rest of the truck's load, from beside it on to its bed
-job goods 22.8 0 1.4 150
-  set 21 0 0 barrel[facing=up]
-  set 22 0 0 barrel[facing=up]
-  set 21 1 0 barrel[facing=up]
-  dig 21 1 0
-  load 3 3 1 minecraft:barrel[facing=up]
-  dig 22 0 0
-  load 2 3 1 minecraft:barrel[facing=up]
-  dig 21 0 0
-  load 1 3 1 minecraft:barrel[facing=up]
+# The rest of the truck's load, off the loading bank on to its bed; then the boards of its side are put up
+job goods 20.5 3 -0.5 150
+  set 22 3 -1 barrel[facing=up]
+  set 22 3 0 barrel[facing=up]
+  set 22 4 0 barrel[facing=up]
+  dig 22 4 0
+  load 3 3 1 minecraft:barrel[facing=south]
+  dig 22 3 -1
+  load 2 3 1 minecraft:barrel[facing=south]
+  dig 22 3 0
+  load 1 3 1 minecraft:barrel[facing=south]
+  press 3 3 2 nothing
+  press 2 3 2 nothing
+  press 1 3 2 nothing
+  press 0 3 2 nothing
   look 19 3 -4.5 60
 
-# The truck's engine is in and the bonnet still off (`open truck` in stage.txt): one look over it, and the sheets go on, the side and then the lid
+# The truck's engine is in and the bonnet still off (`open truck` in stage.txt): the sheets go on, the side from the ground and then the lid from
+# some dirt. They are empty Copycat Panels, then a casing goes in each; one is dyed, and the next in the row take its paint, as Create has it
 job bonnet 27.5 0 -0.5 180
-  hold create:copycat_panel
-  look 27.5 2 -4.5 12
-  shut truck
+  load 8 2 2 create:copycat_panel[facing=south] west
+  load 9 2 2 create:copycat_panel[facing=south] west
+  load 10 2 2 create:copycat_panel[facing=south] west
+  load 11 2 2 create:copycat_panel[facing=south] west
+  press 11 2 2 create_engines:engine_louvred_casing
+  press 11 2 2 minecraft:green_dye
+  press 10 2 2 create_engines:engine_louvred_casing
+  press 9 2 2 create_engines:engine_louvred_casing
+  press 8 2 2 create_engines:engine_louvred_casing
+  climb 26 0 -1 minecraft:dirt 2
+  load 11 3 1 create:copycat_panel[facing=up] east
+  load 10 3 1 create:copycat_panel[facing=up] east
+  load 9 3 1 create:copycat_panel[facing=up] east
+  load 8 3 1 create:copycat_panel[facing=up] east
+  load 8 3 0 create:copycat_panel[facing=up] south
+  load 9 3 0 create:copycat_panel[facing=up] south
+  load 10 3 0 create:copycat_panel[facing=up] south
+  load 11 3 0 create:copycat_panel[facing=up] south
+  press 11 3 0 create_engines:engine_casing
+  press 10 3 0 create_engines:engine_casing
+  press 9 3 0 create_engines:engine_casing
+  press 8 3 0 create_engines:engine_casing
+  press 8 3 1 create_engines:engine_casing
+  press 9 3 1 create_engines:engine_casing
+  press 10 3 1 create_engines:engine_casing
+  press 11 3 1 create_engines:engine_casing
+  descend 26 0 -1 2
   look 27 2.8 -3.5 60
 
 # Along the brake van before it leaves, with a wrench: the bogeys and the couplings
@@ -277,7 +314,7 @@ job planting -31.6 0 -2.6 130
 job oil -13.5 0 8 0
   hold create_engines:jerry_can[create_engines:can_fluid={id:"create_engines:plant_oil",amount:1000}]
   look -13.5 1.8 10.5 25
-  use -13 1 10
+  use -13 1 11
   sneak -13.5 1.5 10.5 40
   look -14.5 2.2 10.5 60
 

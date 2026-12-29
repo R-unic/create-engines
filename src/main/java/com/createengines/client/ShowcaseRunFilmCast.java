@@ -153,7 +153,7 @@ final class ShowcaseRunFilmCast {
 		level.addFreshEntity(cat);
 	}
 
-	/** The nearest place on the same floor where no part of the cat is in a wall: it is far longer than the game holds it to be. */
+	/** The nearest dry place on the same floor where no part of the cat is in a wall: it is far longer than the game holds it to be. */
 	private static Vec3 lair(ServerLevel level, Vec3 at, float yaw) {
 		for (double far = 0; far < 1.2; far += 0.05)
 			for (int turn = 0; turn < 16; turn++) {
@@ -161,16 +161,17 @@ final class ShowcaseRunFilmCast {
 				if (Math.abs(floor(level, there.x, at.y, there.z) - at.y) < 0.01 && fits(level, there, yaw))
 					return there;
 			}
-		CreateEngines.LOGGER.error("Film: the cat is in a block at {}", at);
+		CreateEngines.LOGGER.error("Film: the cat is in a block or in water at {}", at);
 		return at;
 	}
 
-	/** Whether there is room from the tip of its tail to its nose. */
+	/** Whether there is room from the tip of its tail to its nose, and no water. */
 	private static boolean fits(ServerLevel level, Vec3 at, float yaw) {
 		Vec3 ahead = Vec3.directionFromRotation(0, yaw);
 		for (double along = -0.8; along <= 0.5; along += 0.1) {
 			Vec3 part = at.add(ahead.scale(along));
-			if (!level.noCollision(new AABB(part.x - 0.2, at.y + 0.02, part.z - 0.2, part.x + 0.2, at.y + 0.6, part.z + 0.2)))
+			AABB room = new AABB(part.x - 0.2, at.y + 0.02, part.z - 0.2, part.x + 0.2, at.y + 0.6, part.z + 0.2);
+			if (!level.noCollision(room) || level.containsAnyLiquid(room))
 				return false;
 		}
 		return true;

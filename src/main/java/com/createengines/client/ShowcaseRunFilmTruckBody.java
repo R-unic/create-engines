@@ -118,7 +118,10 @@ final class ShowcaseRunFilmTruckBody {
 			ShowcaseRunFilmPanels.remove(level, pos);
 	}
 
-	/** Bearers and a plank floor that reaches out over the wheels, boards round three sides, and the first of the load: the rest is put on as it is looked at. */
+	/**
+	 * Bearers and a plank floor that reaches out over the wheels, boards round three sides, and the first of the load: the rest is put on as it
+	 * is looked at, over the boards of the near side, which lie folded down until it is.
+	 */
 	private static void bed(ServerLevel level, BlockPos at) {
 		BlockState board = Blocks.SPRUCE_TRAPDOOR.defaultBlockState()
 			.setValue(TrapDoorBlock.OPEN, true);
@@ -126,7 +129,8 @@ final class ShowcaseRunFilmTruckBody {
 			ShowcaseRunFilmYard.across(level, at, x, FLOOR, Blocks.SPRUCE_PLANKS.defaultBlockState());
 			for (int side : new int[] {-1, 1}) {
 				set(level, at, x, FLOOR, 2 * side, slab(Blocks.SPRUCE_SLAB, SlabType.TOP));
-				set(level, at, x, FLOOR + 1, 2 * side, board.setValue(TrapDoorBlock.FACING, out(-side)));
+				set(level, at, x, FLOOR + 1, 2 * side, board.setValue(TrapDoorBlock.FACING, out(-side))
+					.setValue(TrapDoorBlock.OPEN, side < 0));
 			}
 		}
 		for (int z = -1; z <= 1; z++)

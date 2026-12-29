@@ -10,6 +10,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.phys.Vec3;
 
@@ -20,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 final class ShowcaseRunFilmJobs {
 
 	enum Kind {
-		SET, HOLD, GO, LOOK, SNEAK, HOP, WAIT, WATCH, DIG, PUT, USE, TEND, TOSS, FILL, TAKE, LOAD, OPEN, SHUT
+		SET, HOLD, GO, LOOK, SNEAK, HOP, WAIT, WATCH, DIG, PUT, USE, TEND, TOSS, FILL, TAKE, CLIMB, DESCEND, LOAD, PRESS
 	}
 
 	/** One thing done. {@code y} is NaN for the top of the ground, {@code text} an item, a block or a creature, {@code count} times or ticks. */
@@ -31,6 +32,26 @@ final class ShowcaseRunFilmJobs {
 			int up = Double.isNaN(y) ? ShowcaseRunFilmYard.top(level, corner, (int) Math.floor(x), (int) Math.floor(z)) - (kind == Kind.PUT || kind == Kind.SET ? 0 : 1)
 				: (int) Math.floor(y);
 			return corner.offset((int) Math.floor(x), up, (int) Math.floor(z));
+		}
+
+		/** Whether a block is put down, on the ground or on the truck. */
+		boolean puts() {
+			return kind == Kind.PUT || kind == Kind.LOAD;
+		}
+
+		/** What is in hand for it: a thing for the truck is named as a block, with its state. */
+		String item() {
+			return kind == Kind.LOAD ? text.split("\\[", 2)[0] : text;
+		}
+
+		/** Whether that is a sheet, which carries on from the next one when it is clicked on that. */
+		boolean panel() {
+			return kind == Kind.LOAD && item().equals("create:copycat_panel");
+		}
+
+		/** The side of the place that it is put against, or null for any. */
+		Direction against() {
+			return side == null ? null : Direction.byName(side);
 		}
 
 		Vec3 point(BlockPos corner) {
@@ -79,14 +100,15 @@ final class ShowcaseRunFilmJobs {
 
 	private static Step step(Kind kind, String[] word) {
 		return switch (kind) {
-		case HOLD, TEND, OPEN, SHUT -> new Step(kind, 0, 0, 0, word[1], null, count(word, 2, 1));
+		case HOLD, TEND -> new Step(kind, 0, 0, 0, word[1], null, count(word, 2, 1));
 		case HOP -> new Step(kind, 0, 0, 0, null, null, 1);
 		case WAIT, WATCH -> new Step(kind, 0, 0, 0, null, null, count(word, 1, 40));
 		case GO -> new Step(kind, number(word[1]), 0, number(word[2]), null, null, 1);
 		case LOOK, SNEAK, DIG, USE -> at(kind, word, null, null, count(word, 4, kind == Kind.DIG || kind == Kind.USE ? 1 : 30));
-		case SET, TOSS, LOAD -> at(kind, word, word[4], null, 1);
-		case PUT -> at(kind, word, word[4], word.length > 5 ? word[5] : null, 1);
-		case FILL, TAKE -> at(kind, word, word[4], null, count(word, 5, 1));
+		case SET, TOSS, PRESS -> at(kind, word, word[4], null, 1);
+		case PUT, LOAD -> at(kind, word, word[4], word.length > 5 ? word[5] : null, 1);
+		case FILL, TAKE, CLIMB -> at(kind, word, word[4], null, count(word, 5, 1));
+		case DESCEND -> at(kind, word, null, null, count(word, 4, 1));
 		};
 	}
 

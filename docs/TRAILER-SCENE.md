@@ -21,7 +21,7 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | x -18 to 6, z 11 to 12 | The loading dock, where the output belt's funnel feeds a Portable Storage Interface. The donkey engine that starts locomotives stands at its west end |
 | x 1 to 16, z -19 to -9 | The fitter's shop, across the yard from the hero: a Benchtop Designer on its bench with an engine drawn up on it, and that same engine at quarter size on a stand, turning a saw that cuts plain Cylinders into Ported ones |
 | x 22 to 35, z 2 to 12 | The sleeper mill at the end of the siding: one big crude two-stroke on plant oil, sawing logs for the railway |
-| x 2 to 46, z -7 to -3 | The rutted track past the shop, where the works' truck stands |
+| x 2 to 46, z -7 to -3 | The rutted track past the shop, where the works' truck stands, with a loading bank as high as its bed beside its tail |
 | z 15 | The railway: a siding past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct |
 | x -20 to 0, z 21 to 31 | A paddock on the meadow across the line, with two cows, two sheep and a horse |
 | beside the railway | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove and a kitchen garden, a diesel stand, stacks of sleepers and rail, an old fence |
@@ -48,7 +48,9 @@ the body's thin sheets go outside that.
 
 **The truck** is a green lorry on wheels from [Create Aeronautics](https://modrinth.com/mod/create-aeronautics)' Offroad, with the
 shop's Ported Cylinders on its bed. Its whole engine is one half-size packed engine under a long bonnet with louvred sides, with the hand crank out
-in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the shot begins and shut in at its end.
+in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the job begins and shut in at its end. That takes some 16
+seconds, so a short shot begins part of the way in. The truck is loaded from the loading bank, over the boards of that side, which lie folded
+down until the last barrel is on.
 
 **The sheet metal** of both is Create's Copycat Panels and Steps copying painted Engine Casings. They are three sixteenths of a block thick, so
 they close an engine in without making the vehicle wider.
@@ -58,8 +60,10 @@ an orange work vest and a teal cap. They look like players, in skins of their ow
 players: keys, the game's own physics and a mouse. Each has jobs to do, which take the place further as it is looked at: laying paving, sending
 plate down the output belt to the train, loading the truck that then drives off, making good the ballast, putting up a lamp post, throwing logs on to the mill's belt, stoking the fire, carrying oil in a Jerry Can, fitting the bonnet over the
 truck's engine, feeding the cows. A job has a point that shows, and nobody undoes their own work. What they do goes by a player's rules: a block takes as long to
-dig as the tool does, and drops. They lay two blocks a second or so, and no two moves are alike: flicks of the mouse differ in speed, bow and
-overshoot, the eyes wander on the way, there are steps to the side, runs, halts and hops, and the fitter is the more restless of the two. Neither sets foot on the railway or in the truck's lane. The cat is an orange one that turns up wherever they are.
+dig as the tool does, and drops. A click counts only on a side of a block that is seen from where they stand, within arm's length, so for a
+post taller than they are they get up on dirt first, and dig that away after. A Copycat Panel is empty when it is put on; then a casing goes in it, then the dye,
+and the next ones in the row take the paint from it. They lay two blocks a second or so, and no two moves are alike: flicks of the mouse differ in speed, bow and
+overshoot, the eyes wander on the way, there are steps to the side, runs, halts and hops, and the fitter is the more restless of the two. Neither sets foot on the railway or in the truck's lane. The cat is an orange one that turns up wherever they are, on dry ground.
 
 **Nobody is seen to teleport.** People, cat and camera are put in place in one go, as the camera cuts to a shot, and never in the middle of one; from
 the cut on they go on foot. What a job needs set out is set out in that same tick, so a recording should leave out the first few frames after a cut,
@@ -161,7 +165,7 @@ has one move, one change and at most one caption.
 | 21 | 1 | `designer` | The bench, then its screen | An engine is drawn | Draw an engine on a bench |
 | 22 | 2 | `shop_near` | Down the stand to the saw | The same engine a quarter the size, cutting Cylinders | Pack it to a quarter of its size |
 | 23 | 2 | `sawmill_near` | Along the belt with a log | One cylinder squares it | One cylinder, one pipe of plant oil |
-| 24 | 1 | `truck_engine` | Still | The bonnet goes on, sheet by sheet | |
+| 24 | 1 | `truck_engine` | Still | The last of the bonnet goes on: a casing in each sheet of the lid, and it is green | |
 | 25 | 2 | `truck_off` | Behind the truck, out of the yard | The lever, and it drives | |
 | 26 | 2 | `crusher` | Up to the bunker and down again | The ore will not stop | Too much ore |
 | 27 | 2 | - | Close on the governor, then the turbo | The speed sags; the governor opens, the vanes close | |
@@ -199,10 +203,11 @@ the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT
   `ShowcaseRunFilmHall` the frames, roofs and walls over both.
 - `ShowcaseRunFilmCast` puts the people to the jobs, and the cat in the places, that `stage.txt` gives them. The jobs are in
   `tools/trailer/film/jobs.txt`, read by `ShowcaseRunFilmJobs`. `ShowcaseRunFilmHand` does them, `ShowcaseRunFilmDeeds` is what they change in the
-  world, `ShowcaseRunFilmPath` the way there on foot. `ShowcaseRunFilmManner` is how somebody carries themselves meanwhile (where they look as they
+  world, `ShowcaseRunFilmReach` what they can click on from where they stand, `ShowcaseRunFilmPillar` how they get up to what is over their head, and
+  `ShowcaseRunFilmPath` the way there on foot. `ShowcaseRunFilmManner` is how somebody carries themselves meanwhile (where they look as they
   walk, their steps aside, what they do when idle) and `ShowcaseRunFilmMouse` their hand on the mouse. `ShowcaseRunFilmActor` is a person's body, an entity type that exists in this run only, and
   `ShowcaseRunFilmActorLook` draws it. The log's `Film cast:` lines say where everybody is and how far with a job; a thing that could not be
-  done is an error there, and so is somebody who stands in a block or is seen to jump from place to place; one who got stuck on
+  done is an error there, and so is somebody who stands in a block or is seen to jump from place to place, or a cat in water; one who got stuck on
   the way is a warning.
 - `ShowcaseRunFilmAnimals` is the paddock and its animals. `Film animals:` counts any that got out.
 - `ShowcaseRunFilmYard` is the ground, `ShowcaseRunFilmGarden` what grows on it and what people have made of it, `ShowcaseRunFilmClutter` what lies
@@ -212,5 +217,5 @@ the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT
   pulls, `ShowcaseRunFilmDonkey` the engine that starts it, and `ShowcaseRunFilmTrainDriver` what assembles and drives it.
 - `ShowcaseRunFilmPacks` lays out and packs the packed engines. `ShowcaseRunFilmShop` is the fitter's shop, `ShowcaseRunFilmSawmill` the
   sleeper mill, `ShowcaseRunFilmSawLine` the saw and belts of both, `ShowcaseRunFilmTruck` the truck's running gear, `ShowcaseRunFilmTruckBody` its bodywork,
-  `ShowcaseRunFilmPanels` the sheets both vehicles are clad in, and `ShowcaseRunFilmTruckDriver` what
+  `ShowcaseRunFilmPanels` the sheets both vehicles are clad in, `ShowcaseRunFilmBank` the loading bank, and `ShowcaseRunFilmTruckDriver` what
   lifts it onto its wheels and drives it.

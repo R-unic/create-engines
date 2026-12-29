@@ -198,8 +198,8 @@ final class ShowcaseRunFilmPath {
 		List<Vec3> corners = new ArrayList<>();
 		Vec3 at = from;
 		int i = 0;
-		// Out from beside a wall first, if the wall is in the way
-		if (cells.size() > 1 && !clear(from, cells.get(1))) {
+		// Out from beside a wall first, if the wall is in the way; and where they are is the place, but only its middle has been looked at
+		if (cells.size() == 1 || !clear(from, cells.get(1))) {
 			at = cells.get(0);
 			corners.add(at);
 		}

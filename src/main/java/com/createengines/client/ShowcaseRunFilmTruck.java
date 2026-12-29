@@ -70,6 +70,7 @@ final class ShowcaseRunFilmTruck {
 		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK, 1, -1), ShowcaseRunFilmPacks.triple, PackSize.HALF);
 		drive(level, at);
 		ShowcaseRunFilmTruckBody.build(level, at);
+		ShowcaseRunFilmBank.build(level, corner);
 	}
 
 	/** Its first fuel, and its lamps lit. */

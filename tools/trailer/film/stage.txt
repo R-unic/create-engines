@@ -66,7 +66,7 @@ still output         -1.6  4.8   6.6   5  26   48
 still wheel          -31    3.5   9  -125  8    70
 still wheel_down     -29    8    -3   -25  32   70
 work fitter planting
-mark cat            -24.6  1    -7.7  100  sit
+mark cat            -28.5  1    -4.8  170  sit
 still pond           -41    6    -3   -122 16   65
 still from_west      -46    15   -4   -76  17   65
 still mill_end       -37    4.6   8  -100   0   70
@@ -110,11 +110,11 @@ still sawmill        30    4    17   175   3    65
 still sawmill_near   33    4    12   150  12    65
 work builder design 5
 work fitter goods
-mark cat             20    0    -1    170  sit
+mark cat             23.8  0    -0.3  -60  sit
 # The bonnet is fitted as it is looked at, and is on in the pictures after
 open truck
 work builder bonnet
-wait 90
+wait 150
 still truck_engine   33    4.6   3.5  131  20   55
 shut truck
 work builder rounds

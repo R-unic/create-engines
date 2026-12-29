@@ -17,7 +17,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Lifts {@link ShowcaseRunFilmTruck}'s blocks into one moving structure and drives it off. Only loaded in a run that has Sable. Part
@@ -28,6 +28,21 @@ final class ShowcaseRunFilmTruckDriver {
 	private static ServerSubLevel truck;
 	private static PackedEngineBlockEntity pack;
 	private static BlockPos lever;
+
+	/** From the world to the truck's blocks, which lie far away from where it is seen. */
+	static final ShowcaseRunFilmReach.Place PLACE = new ShowcaseRunFilmReach.Place() {
+		@Override
+		public Vec3 in(Vec3 seen) {
+			return truck.logicalPose()
+				.transformPositionInverse(seen);
+		}
+
+		@Override
+		public Vec3 out(Vec3 lies) {
+			return truck.logicalPose()
+				.transformPosition(lies);
+		}
+	};
 
 	private ShowcaseRunFilmTruckDriver() {
 	}
@@ -65,33 +80,32 @@ final class ShowcaseRunFilmTruckDriver {
 	/** Takes the near sheets of the bonnet off the lifted truck, so the engine is seen and somebody can fit them, or puts them on. */
 	static void bonnet(ServerLevel level, boolean on) {
 		for (ShowcaseRunFilmTruckBody.Sheet sheet : sheets())
-			sheet(level, sheet, on);
+			sheet.set(level, cell(BlockPos.ZERO), on);
 	}
 
-	/** The sheets of the bonnet that somebody beside the truck, on the side of the works, gets at: all but those past the engine. */
+	/**
+	 * The sheets of the bonnet that somebody beside the truck, on the side of the works, gets at: all but those past the engine, and those over
+	 * the radiator, which the lid is carried on from.
+	 */
 	static List<ShowcaseRunFilmTruckBody.Sheet> sheets() {
 		return lever == null ? List.of() : ShowcaseRunFilmTruckBody.bonnet()
 			.stream()
 			.filter(sheet -> sheet.at()
-				.getZ() >= 0)
+				.getZ() >= 0 && sheet.at()
+					.getX() < ShowcaseRunFilmTruck.NOSE)
 			.toList();
 	}
 
-	static void sheet(ServerLevel level, ShowcaseRunFilmTruckBody.Sheet sheet, boolean on) {
-		sheet.set(level, lever.subtract(ShowcaseRunFilmTruck.LEVER), on);
-	}
-
-	/** Puts something on the bed, or takes it off; {@code at} is from the truck's tail. False when there is no truck. */
-	static boolean load(ServerLevel level, BlockPos at, BlockState load) {
-		return lever != null && level.setBlockAndUpdate(lever.subtract(ShowcaseRunFilmTruck.LEVER)
-			.offset(at), load);
+	/** Where a block of the truck lies, counted from its tail, or null when there is no truck. */
+	static BlockPos cell(BlockPos at) {
+		return lever == null ? null : lever.subtract(ShowcaseRunFilmTruck.LEVER)
+			.offset(at);
 	}
 
 	/** Somebody takes the seat behind the steering wheel. */
 	static void seat(ServerLevel level, Entity driver) {
 		if (lever != null)
-			SeatBlock.sitDown(level, lever.subtract(ShowcaseRunFilmTruck.LEVER)
-				.offset(ShowcaseRunFilmTruckBody.SEAT), driver);
+			SeatBlock.sitDown(level, cell(ShowcaseRunFilmTruckBody.SEAT), driver);
 	}
 
 	/** Where the truck is in the world, or null when there is none. */
@@ -105,7 +119,8 @@ final class ShowcaseRunFilmTruckDriver {
 
 	static void report(BlockPos at) {
 		double[] where = position();
-		CreateEngines.LOGGER.info("Film truck: at {}, pack {}", where == null ? "nowhere" : String.format(Locale.ROOT, "%.1f %.1f %.1f",
-			where[0] - at.getX(), where[1] - at.getY(), where[2] - at.getZ()), pack == null ? "MISSING" : ShowcaseRunFilmPacks.report(pack));
+		double bed = where == null ? 0 : PLACE.out(Vec3.atLowerCornerOf(cell(new BlockPos(0, 3, 0)))).y - at.getY();
+		CreateEngines.LOGGER.info("Film truck: at {}, its bed {} up, pack {}", where == null ? "nowhere" : String.format(Locale.ROOT, "%.1f %.1f %.1f",
+			where[0] - at.getX(), where[1] - at.getY(), where[2] - at.getZ()), String.format(Locale.ROOT, "%.2f", bed), pack == null ? "MISSING" : ShowcaseRunFilmPacks.report(pack));
 	}
 }

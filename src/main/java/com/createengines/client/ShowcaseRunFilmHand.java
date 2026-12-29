@@ -8,14 +8,13 @@ import com.createengines.CreateEngines;
 import com.createengines.client.ShowcaseRunFilmJobs.Job;
 import com.createengines.client.ShowcaseRunFilmJobs.Kind;
 import com.createengines.client.ShowcaseRunFilmJobs.Step;
-import com.createengines.client.ShowcaseRunFilmTruckBody.Sheet;
+import com.createengines.client.ShowcaseRunFilmReach.Place;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -35,13 +34,15 @@ import net.minecraft.world.phys.Vec3;
 final class ShowcaseRunFilmHand {
 
 	private static final double EYES = 1.62;
-	/** How far a player reaches, less a little; and over the truck's bonnet, where there is no standing nearer. */
-	private static final double REACH = 4;
+	/** How far a thing is thrown from, and from where it still is when there is no standing nearer. */
+	private static final double THROW = 4;
 	private static final double FAR = 5.3;
 	/** From here on it jumps as it runs. */
 	private static final double LEAP = 6;
 	/** Farther apart than this are only corners with a clear way between them. */
 	private static final double NEXT = 1.8;
+	/** How far from the place they went to somebody may come to stand. */
+	private static final double OFF = 0.25;
 	/** How many degrees off a click still falls on a block at arm's length. */
 	private static final float CLICK = 9;
 
@@ -50,6 +51,7 @@ final class ShowcaseRunFilmHand {
 	private final RandomSource random = RandomSource.create();
 	private final ShowcaseRunFilmDeeds deeds;
 	private final ShowcaseRunFilmManner manner;
+	private final ShowcaseRunFilmPillar pillar;
 	private Job job;
 	private int index;
 	/** Ticks on this step, and until the next. */
@@ -69,6 +71,10 @@ final class ShowcaseRunFilmHand {
 	private Vec3 before = Vec3.ZERO;
 	private int stuck;
 	private Vec3 aim;
+	/** The block it is at work on, where that lies, and the click that is about to be made. */
+	private BlockPos cell;
+	private Place place = ShowcaseRunFilmReach.WORLD;
+	private BlockHitResult click;
 	private LivingEntity tended;
 	/** What the last block left when it broke, and for how long it has been gone after. */
 	private ItemEntity dropped;
@@ -79,6 +85,7 @@ final class ShowcaseRunFilmHand {
 		this.corner = corner;
 		deeds = new ShowcaseRunFilmDeeds(actor);
 		manner = new ShowcaseRunFilmManner(actor, corner, random, restless);
+		pillar = new ShowcaseRunFilmPillar(actor, deeds);
 	}
 
 	/**
@@ -109,14 +116,30 @@ final class ShowcaseRunFilmHand {
 			switch (step.kind()) {
 			case SET -> deeds.set(level, step.cell(level, corner), step.text());
 			// The bed is still empty there, and the barrel is not
-			case LOAD -> deeds.load(level, BlockPos.containing(step.x(), step.y(), step.z()), "air", null);
+			case LOAD -> {
+				BlockPos at = aboard(step);
+				if (at != null)
+					ShowcaseRunFilmPanels.remove(level, at);
+			}
 			case TAKE -> deeds.fill(level, step.cell(level, corner), step.text(), step.count());
 			default -> {
 			}
 			}
-		for (; index < skip; index++)
-			already(level, job.steps()
-				.get(index));
+		Vec3 perch = null;
+		for (; index < skip; index++) {
+			Step step = job.steps()
+				.get(index);
+			already(level, step);
+			if (step.kind() == Kind.CLIMB)
+				perch = Vec3.atBottomCenterOf(step.cell(level, corner)
+					.above(step.count()));
+			else if (step.kind() == Kind.DESCEND)
+				perch = null;
+		}
+		if (perch != null) {
+			actor.cut(perch, job.yaw());
+			return;
+		}
 		double x = corner.getX() + job.x();
 		double z = corner.getZ() + job.z();
 		actor.cut(ShowcaseRunFilmPath.room(level, corner, new Vec3(x, ShowcaseRunFilmCast.floor(level, x, corner.getY() + job.y(), z), z)), job.yaw());
@@ -127,10 +150,26 @@ final class ShowcaseRunFilmHand {
 		case HOLD -> actor.setItemSlot(EquipmentSlot.MAINHAND, deeds.item(level, step.text()));
 		case DIG -> deeds.set(level, step.cell(level, corner), "air");
 		case PUT -> deeds.set(level, step.cell(level, corner), step.text());
-		case LOAD -> deeds.load(level, BlockPos.containing(step.x(), step.y(), step.z()), step.text(), null);
+		case CLIMB, DESCEND -> {
+			for (int up = 0; up < step.count(); up++)
+				deeds.set(level, step.cell(level, corner)
+					.above(up), step.kind() == Kind.CLIMB ? step.text() : "air");
+		}
+		case LOAD, PRESS -> {
+			BlockPos at = aboard(step);
+			if (at != null && step.kind() == Kind.LOAD)
+				deeds.loaded(level, at, step.text());
+			else if (at != null)
+				deeds.pressed(level, at, step.text());
+		}
 		default -> {
 		}
 		}
+	}
+
+	/** The block on the truck that is meant, or null when there is no truck. */
+	private static BlockPos aboard(Step step) {
+		return ShowcaseRunFilmTruck.present() ? ShowcaseRunFilmTruckDriver.cell(BlockPos.containing(step.x(), step.y(), step.z())) : null;
 	}
 
 	private void clear() {
@@ -140,6 +179,8 @@ final class ShowcaseRunFilmHand {
 		tries = 0;
 		way = null;
 		aim = null;
+		cell = null;
+		click = null;
 		tended = null;
 		dropped = null;
 		gathering = 0;
@@ -229,9 +270,8 @@ final class ShowcaseRunFilmHand {
 				next();
 		}
 		case TEND -> tend(level, step);
-		case OPEN, SHUT -> sheets(level, step.kind() == Kind.SHUT);
-		case LOAD -> load(level, step);
-		case DIG, PUT, USE, TOSS, FILL, TAKE -> block(level, step);
+		case CLIMB, DESCEND -> climb(level, step);
+		case DIG, PUT, USE, TOSS, FILL, TAKE, LOAD, PRESS -> block(level, step);
 		}
 	}
 
@@ -248,36 +288,99 @@ final class ShowcaseRunFilmHand {
 			next();
 	}
 
-	private void block(ServerLevel level, Step step) {
-		BlockPos pos = way == null && aim == null ? step.cell(level, corner) : BlockPos.containing(aim);
-		if (aim == null) {
-			if (step.kind() == Kind.DIG && level.getBlockState(pos)
-				.isAir() || step.kind() == Kind.PUT && !level.getBlockState(pos)
-					.canBeReplaced()) {
-				skip("it is " + level.getBlockState(pos));
+	/** Gets up on blocks put underfoot, or down off them again. */
+	private void climb(ServerLevel level, Step step) {
+		BlockPos foot = step.cell(level, corner);
+		if (since > 400) {
+			skip("it takes too long");
+			return;
+		}
+		if (done == 0) {
+			Vec3 on = Vec3.atBottomCenterOf(foot);
+			if (step.kind() == Kind.CLIMB && Math.hypot(actor.getX() - on.x, actor.getZ() - on.z) > 0.3) {
+				if (way == null && !route(level, on, at -> Math.hypot(at.x - on.x, at.z - on.z) < 0.1))
+					return;
+				if (walk(level, null))
+					way = null;
 				return;
 			}
-			// Nobody aims at the very middle of a thing
-			aim = Vec3.atCenterOf(pos)
-				.add(random.nextDouble() * 0.4 - 0.2, random.nextDouble() * 0.3 - 0.1, random.nextDouble() * 0.4 - 0.2);
+			done = 1;
+			way = null;
 		}
-		if (step.kind() == Kind.PUT && done == 0)
-			actor.setItemSlot(EquipmentSlot.MAINHAND, deeds.item(level, step.text()));
-		if (done == 0 && !reach(level, aim, at -> sees(level, at, pos)))
-			return;
+		boolean there = step.kind() == Kind.CLIMB ? pillar.up(level, foot, deeds.item(level, step.text()), step.count()) : pillar.down(level, foot, step.count());
+		if (there)
+			next();
+	}
+
+	/** The click that does it from where the eyes are, or null when a player there could not. */
+	private BlockHitResult click(ServerLevel level, Step step, Vec3 eyes) {
+		Vec3 from = place.in(eyes);
+		return step.puts() ? ShowcaseRunFilmReach.against(level, from, cell, step.against(), step.panel()) : ShowcaseRunFilmReach.on(level, from, cell);
+	}
+
+	/** Whether it could be done from about there, for nobody stops right where they meant to. */
+	private boolean surely(ServerLevel level, Step step, Vec3 feet) {
+		return can(level, step, feet, true) && (step.kind() == Kind.TOSS || can(level, step, feet.add(OFF, 0, 0), false) && can(level, step, feet.add(-OFF, 0, 0), false)
+			&& can(level, step, feet.add(0, 0, OFF), false) && can(level, step, feet.add(0, 0, -OFF), false));
+	}
+
+	/** Whether it could be done by somebody who stood there; {@code spare} asks for more room. */
+	private boolean can(ServerLevel level, Step step, Vec3 feet, boolean spare) {
+		if (step.kind() == Kind.TOSS)
+			return sees(level, feet, cell);
+		return !(place == ShowcaseRunFilmReach.WORLD && under(feet, cell, spare ? 0.5 : 0.31, spare ? 1.15 : 0.9)) && click(level, step, feet.add(0, EYES, 0)) != null;
+	}
+
+	private void block(ServerLevel level, Step step) {
+		if (cell == null) {
+			boolean aboard = step.kind() == Kind.LOAD || step.kind() == Kind.PRESS;
+			cell = aboard ? aboard(step) : step.cell(level, corner);
+			if (cell == null) {
+				skip("there is no truck");
+				return;
+			}
+			if (step.kind() == Kind.DIG && level.getBlockState(cell)
+				.isAir() || step.puts() && !level.getBlockState(cell)
+					.canBeReplaced()) {
+				skip("it is " + level.getBlockState(cell));
+				return;
+			}
+			place = aboard ? ShowcaseRunFilmTruckDriver.PLACE : ShowcaseRunFilmReach.WORLD;
+			// Nobody throws at the very middle of a thing
+			aim = place.out(Vec3.atCenterOf(cell))
+				.add(random.nextDouble() * 0.4 - 0.2, random.nextDouble() * 0.3 - 0.1, random.nextDouble() * 0.4 - 0.2);
+			if (step.puts() || step.kind() == Kind.PRESS)
+				actor.setItemSlot(EquipmentSlot.MAINHAND, deeds.item(level, step.item()));
+		}
+		if (done == 0) {
+			if (!reach(level, aim, at -> can(level, step, at, false), at -> surely(level, step, at), step.kind() == Kind.TOSS))
+				return;
+			if (step.kind() != Kind.TOSS) {
+				click = click(level, step, actor.getEyePosition());
+				if (click == null)
+					return;
+				aim = place.out(click.getLocation());
+			}
+		}
 		actor.lookAt(aim);
-		if (step.kind() == Kind.PUT) {
-			crouched |= deeds.sneaks(level, pos, step.side());
+		if (step.puts()) {
+			crouched |= deeds.sneaks(level, click, step.panel());
 			actor.sneak(crouched);
 		}
 		// Nobody puts a block where they stand
 		boolean close = step.kind() == Kind.PUT && done == 0 && actor.getBoundingBox()
 			.inflate(0.18, 0, 0.18)
-			.intersects(new AABB(pos));
-		actor.walk(close ? new Vec3(actor.getX() - aim.x, 0, actor.getZ() - aim.z).normalize() : manner.shuffle(level, aim), false);
+			.intersects(new AABB(cell));
+		actor.walk(close ? new Vec3(actor.getX() - cell.getX() - 0.5, 0, actor.getZ() - cell.getZ() - 0.5).normalize() : manner.shuffle(level, aim), false);
 		if (close || done == 0 && !actor.on(CLICK))
 			return;
 		done++;
+		work(level, step);
+	}
+
+	/** What is done to the block once the eyes are on it, tick by tick. */
+	private void work(ServerLevel level, Step step) {
+		BlockPos pos = cell;
 		switch (step.kind()) {
 		case DIG -> {
 			if (dropped != null) {
@@ -292,16 +395,27 @@ final class ShowcaseRunFilmHand {
 			} else if (done > 200)
 				skip("it does not break");
 		}
-		case PUT -> {
-			if (done == 2 && !deeds.put(level, pos, step.side()))
-				skip("it will not go there");
-			else if (done > 4)
+		case PUT, LOAD -> {
+			if (done == 2) {
+				click = click(level, step, actor.getEyePosition());
+				if (click == null)
+					// A step aside too many: they look again
+					done = 0;
+				else if (!deeds.put(level, pos, click, crouched))
+					skip("it will not go there");
+			} else if (done > 4) {
+				if (step.kind() == Kind.LOAD && !step.panel())
+					actor.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
 				next();
+			}
 		}
-		case USE -> {
-			if (done % 11 == 1 && !deeds.use(level, pos))
+		case USE, PRESS -> {
+			boolean again = done % 11 == 1;
+			BlockHitResult now = again ? click(level, step, actor.getEyePosition()) : null;
+			click = now == null ? click : now;
+			if (again && !deeds.use(level, click))
 				skip("it does nothing");
-			else if (done >= 11 * step.count())
+			else if (done >= (step.kind() == Kind.PRESS ? 5 : 11 * step.count()))
 				next();
 		}
 		case TOSS -> {
@@ -339,34 +453,6 @@ final class ShowcaseRunFilmHand {
 			actor.walk(Vec3.ZERO, false);
 	}
 
-	/** Lifts what is in hand over the boards on to the truck's bed. */
-	private void load(ServerLevel level, Step step) {
-		BlockPos cell = BlockPos.containing(step.x(), step.y(), step.z());
-		if (aim == null) {
-			aim = Vec3.atCenterOf(corner.offset(ShowcaseRunFilmTruck.TAIL)
-				.offset(cell));
-			actor.setItemSlot(EquipmentSlot.MAINHAND, deeds.item(level, step.text()
-				.split("\\[", 2)[0]));
-		}
-		Vec3 to = aim;
-		if (done == 0 && !reach(level, to, spot -> spot.add(0, EYES, 0)
-			.distanceTo(to) < FAR - 0.6))
-			return;
-		actor.lookAt(aim);
-		actor.walk(manner.shuffle(level, aim), false);
-		if (done == 0 && !actor.on(CLICK))
-			return;
-		done++;
-		if (done == 2) {
-			if (!deeds.load(level, cell, step.text(), aim)) {
-				skip("there is no truck");
-				return;
-			}
-			actor.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-		} else if (done > 5)
-			next();
-	}
-
 	private void tend(ServerLevel level, Step step) {
 		if (tended == null) {
 			EntityType<?> type = BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse(step.text()));
@@ -401,58 +487,36 @@ final class ShowcaseRunFilmHand {
 			next();
 	}
 
-	/** Fits the sheets of the truck's bonnet one by one, its side first and then the lid, or takes them off again. */
-	private void sheets(ServerLevel level, boolean on) {
-		List<Sheet> all = ShowcaseRunFilmTruckDriver.sheets();
-		if (tries >= all.size()) {
-			next();
-			return;
-		}
-		Sheet sheet = all.get(on ? tries : all.size() - 1 - tries);
-		Vec3 at = Vec3.atCenterOf(corner.offset(ShowcaseRunFilmTruck.TAIL)
-			.offset(sheet.at()));
-		if (way != null || actor.getEyePosition()
-			.distanceTo(at) > FAR) {
-			if (way == null && !route(level, at, spot -> spot.add(0, EYES, 0)
-				.distanceTo(at) < FAR - 0.2))
-				return;
-			if (walk(level, at))
-				way = null;
-			return;
-		}
-		actor.lookAt(at);
-		actor.walk(manner.shuffle(level, at), false);
-		if (!actor.on(CLICK) || done++ < length)
-			return;
-		actor.swing(InteractionHand.MAIN_HAND);
-		ShowcaseRunFilmTruckDriver.sheet(level, sheet, on);
-		done = 0;
-		length = 2 + manner.pause(true);
-		tries++;
+	/** Whether somebody who stands there has the block in their body or under their feet. */
+	private static boolean under(Vec3 feet, BlockPos pos, double wide, double beside) {
+		return new AABB(feet.x - wide, feet.y - 0.1, feet.z - wide, feet.x + wide, feet.y + 1.9, feet.z + wide).intersects(new AABB(pos))
+			|| pos.getY() < feet.y && Math.hypot(pos.getX() + 0.5 - feet.x, pos.getZ() + 0.5 - feet.z) < beside;
 	}
 
+	/** Whether a thing thrown from there comes down in that place. */
 	private boolean sees(ServerLevel level, Vec3 feet, BlockPos pos) {
 		Vec3 eyes = feet.add(0, EYES, 0);
 		Vec3 middle = Vec3.atCenterOf(pos);
-		if (eyes.distanceTo(middle) > REACH || new AABB(feet.x - 0.5, feet.y - 0.1, feet.z - 0.5, feet.x + 0.5, feet.y + 1.9, feet.z + 0.5)
-			.intersects(new AABB(pos)) || pos.getY() < feet.y && Math.hypot(middle.x - feet.x, middle.z - feet.z) < 0.9)
+		if (eyes.distanceTo(middle) > THROW || under(feet, pos, 0.5, 0.9))
 			return false;
 		BlockHitResult hit = level.clip(new ClipContext(eyes, middle, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, actor));
 		return hit.getType() == HitResult.Type.MISS || hit.getBlockPos()
 			.distManhattan(pos) <= 1;
 	}
 
-	/** Whether it stands where that can be done from; it is on its way there until then. */
-	private boolean reach(ServerLevel level, Vec3 point, Predicate<Vec3> there) {
+	/** Whether it stands {@code there}; until then it is on its way to a place that is {@code good}. {@code near} will do when that comes to nothing. */
+	private boolean reach(ServerLevel level, Vec3 point, Predicate<Vec3> there, Predicate<Vec3> good, boolean near) {
 		if (way == null) {
-			if (there.test(actor.position()) || tries > 2 && actor.getEyePosition()
+			if (there.test(actor.position()) || near && tries > 2 && actor.getEyePosition()
 				.distanceTo(point) < FAR)
 				return true;
-			if (++tries > 4) {
+			if (++tries > 6) {
 				skip("it cannot be reached");
 				return false;
 			}
-			if (!route(level, point, there))
+			// Where there is no such place, one that is only just good
+			boolean sure = tries < 5 && ShowcaseRunFilmPath.find(level, corner, actor.position(), point, good) != null;
+			if (!route(level, point, sure ? good : there))
 				return false;
 		}
 		// What is come by is done in passing, once it is near enough for comfort
