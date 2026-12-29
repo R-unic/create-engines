@@ -54,7 +54,9 @@ its size: it is cranked by a Starter put against it, runs, shows itself in minia
 power and sheds much less heat, and
 unpacks to full size with a sneak and wrench, into a space outlined while you hold the wrench; an empty-hand right-click says
 how to use it. An Alternator in the design charges its batteries and takes its share of the pack's output; a flat battery
-needs a drive or a Hand Crank on the starter. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
+needs a drive or a Hand Crank on the starter. Gearing on its shaft changes its speed, not the stress it offers. Radiators
+in it are blown by an Encased Fan in the design or at an open side of the casing, and a Black Box in it records until you
+unpack and read it. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
 bucket or Jerry Can works by hand. With Create: Pipes'n Physics, tanks above or beside a pack fill it and nothing runs back
 out but used oil, through the underside or to a pump sucking on it, and an Oil Sump in the world does the same; heads, rotor housings and Radiators fill
 the same way, and pipes draw nothing back out of them. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:

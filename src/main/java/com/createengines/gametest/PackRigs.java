@@ -1,6 +1,8 @@
 package com.createengines.gametest;
 
 import com.createengines.content.pack.PackCasing;
+import com.createengines.content.pack.PackedDesign;
+import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.content.starter.StarterBlock;
 import com.createengines.registry.CEBlocks;
@@ -65,6 +67,17 @@ final class PackRigs {
 				.getBlockState(at.relative(side))
 				.is(Blocks.REDSTONE_BLOCK) || side == Direction.UP)
 				set(helper, at.relative(side), Blocks.AIR.defaultBlockState());
+	}
+
+	/** The block entity of {@code type} in a running pack of {@code design}. */
+	static <T> T inside(PackedDesign design, PackedEngine pack, Class<T> type) {
+		for (PackedDesign.Entry entry : design.entries()) {
+			Object found = pack.level()
+				.getBlockEntity(PackedEngine.CORNER.offset(entry.offset()));
+			if (type.isInstance(found))
+				return type.cast(found);
+		}
+		throw new IllegalStateException("No " + type.getSimpleName() + " in the design");
 	}
 
 	static void set(GameTestHelper helper, BlockPos at, BlockState state) {

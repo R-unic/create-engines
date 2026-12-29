@@ -11,6 +11,8 @@ import com.createengines.content.pack.PackedEngine;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 
+import com.simibubi.create.AllBlocks;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -30,6 +32,20 @@ public class PackedEngineGameTests {
 
 	static PackedDesign design(GameTestHelper helper) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		return capture(helper);
+	}
+
+	/** {@link #design} with a shaft out of its other end, geared up from the crank two to one. */
+	private static PackedDesign gearedUp(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(new BlockPos(4, 2, 2), TestEngine.axisX(AllBlocks.LARGE_COGWHEEL.getDefaultState()));
+		helper.setBlock(new BlockPos(4, 3, 3), TestEngine.axisX(AllBlocks.COGWHEEL.getDefaultState()));
+		for (int x = 0; x < 4; x++)
+			helper.setBlock(new BlockPos(x, 3, 3), TestEngine.axisX(AllBlocks.SHAFT.getDefaultState()));
+		return capture(helper);
+	}
+
+	private static PackedDesign capture(GameTestHelper helper) {
 		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
 		List<BlockPos> blocks = new ArrayList<>();
 		for (int x = 0; x <= 7; x++)
@@ -65,6 +81,31 @@ public class PackedEngineGameTests {
 			previous = capacity;
 		}
 		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)
+	public static void aPackGearedDownOffersTheStressItsEngineMakes(GameTestHelper helper) {
+		sameStress(helper, run(helper, design(helper), PackSize.HALF), 0.5f);
+		helper.succeed();
+	}
+
+	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)
+	public static void aPackGearedUpOffersTheStressItsEngineMakes(GameTestHelper helper) {
+		sameStress(helper, run(helper, gearedUp(helper), PackSize.HALF), 2);
+		helper.succeed();
+	}
+
+	/** Gears change the speed a shaft turns at and nothing else: the stress on offer is the capacity times that speed. */
+	private static void sameStress(GameTestHelper helper, PackedEngine pack, float gearing) {
+		float ratio = Math.abs(pack.ports()
+			.ratio());
+		helper.assertTrue(Math.abs(ratio - gearing) < 1e-3f, "The rig's shaft should be geared " + gearing + ": " + ratio);
+		float made = pack.crank()
+			.publishedCapacity() * Math.abs(pack.crank()
+				.getTheoreticalSpeed());
+		float offered = pack.capacity() * Math.abs(pack.speed());
+		helper.assertTrue(made > 0 && Math.abs(offered - made) < made * 1e-4f,
+			"A pack geared " + gearing + " should offer the " + made + " SU its engine makes, not " + offered);
 	}
 
 	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)

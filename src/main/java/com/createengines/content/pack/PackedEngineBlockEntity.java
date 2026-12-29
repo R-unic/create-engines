@@ -5,6 +5,7 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
+import com.createengines.content.radiator.AirAbout;
 import com.createengines.advancement.Achievements;
 import com.createengines.advancement.Milestone;
 import com.createengines.content.GoggleLines;
@@ -318,6 +319,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		}
 		starters.look();
 		engine.signals(this::signal);
+		if (casing != null && engine.cooled() && level.getGameTime() % AIR_EVERY == 0)
+			engine.air(this::blowing, carried.speed(level, worldPosition, AIR_EVERY));
 		// An overstressed line has stopped everything on it, so nothing draws on the engine
 		engine.mountedStress(isOverStressed() ? 0 : stress);
 		engine.tick();
@@ -370,32 +373,52 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			&& engine.loadTorque() >= 0.5f * engine.availableTorque();
 	}
 
+	/** How often, in ticks, a pack with radiators looks at the air outside it. */
+	private static final int AIR_EVERY = 20;
+
+	/** How fast the pack is carried, for its radiators. */
+	private final AirAbout carried = new AirAbout();
+
 	/** Where the casing's cells and those beside it are read from, moved for each: water and signals are asked for every tick. */
 	private final BlockPos.MutableBlockPos beside = new BlockPos.MutableBlockPos();
 
 	/** The strongest redstone signal any cell of the casing receives on its {@code face} side. */
 	private int signal(Direction face) {
+		int best = 0;
+		for (int i = 0; outside(face, i); i++)
+			if (level.isLoaded(beside) && !starters.claims(beside))
+				best = Math.max(best, level.getSignal(beside, face));
+		return best;
+	}
+
+	/** The fastest fan or propeller blowing at any cell of the casing's {@code face} side, RPM. */
+	private double blowing(Direction face) {
+		double best = 0;
+		for (int i = 0; outside(face, i); i++)
+			best = Math.max(best, AirAbout.blowingFrom(level, beside.relative(face.getOpposite()), face));
+		return best;
+	}
+
+	/** Moves {@link #beside} to cell {@code index} of the layer just outside that face of the casing; false past the last. */
+	private boolean outside(Direction face, int index) {
 		if (casing == null)
-			return 0;
+			return false;
 		BlockPos corner = casing.corner(worldPosition);
 		BlockPos cells = casing.cells();
 		Direction.Axis axis = face.getAxis();
 		boolean far = face.getAxisDirection() == Direction.AxisDirection.POSITIVE;
-		// The layer of cells just outside that face of the casing
 		int out = far ? axis.choose(cells.getX(), cells.getY(), cells.getZ()) : -1;
 		int wide = axis == Direction.Axis.X ? 1 : cells.getX();
 		int tall = axis == Direction.Axis.Y ? 1 : cells.getY();
 		int deep = axis == Direction.Axis.Z ? 1 : cells.getZ();
-		int best = 0;
-		for (int x = 0; x < wide; x++)
-			for (int y = 0; y < tall; y++)
-				for (int z = 0; z < deep; z++) {
-					beside.set(corner.getX() + (axis == Direction.Axis.X ? out : x), corner.getY() + (axis == Direction.Axis.Y ? out : y),
-						corner.getZ() + (axis == Direction.Axis.Z ? out : z));
-					if (level.isLoaded(beside) && !starters.claims(beside))
-						best = Math.max(best, level.getSignal(beside, face));
-				}
-		return best;
+		if (index >= wide * tall * deep)
+			return false;
+		int x = index / (tall * deep);
+		int y = index / deep % tall;
+		int z = index % deep;
+		beside.set(corner.getX() + (axis == Direction.Axis.X ? out : x), corner.getY() + (axis == Direction.Axis.Y ? out : y),
+			corner.getZ() + (axis == Direction.Axis.Z ? out : z));
+		return true;
 	}
 
 	@Override

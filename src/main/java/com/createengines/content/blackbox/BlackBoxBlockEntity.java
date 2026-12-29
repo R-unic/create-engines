@@ -33,6 +33,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
@@ -152,7 +153,8 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		engineFound = found;
 		if (found)
 			setChanged();
-		if (!awarded && recorder.caughtAStall()) {
+		// Nobody is in a packed engine's own level to be told: a box in one keeps the stall until it is unpacked
+		if (!awarded && level instanceof ServerLevel && recorder.caughtAStall()) {
 			awarded = true;
 			setChanged();
 			Achievements.award(level, List.of(worldPosition), Milestone.STALL_RECORDED);

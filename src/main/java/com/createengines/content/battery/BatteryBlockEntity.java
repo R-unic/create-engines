@@ -404,14 +404,21 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		Float forced = biomeTemperatureOverride;
 		if (forced != null)
 			return forced;
+		// A battery in a packed engine is in no world: its cold is that of the block the pack stands in
+		net.minecraft.world.level.Level read = level;
+		BlockPos at = worldPosition;
+		if (level instanceof com.createengines.content.pack.DesignLevel design && design.site() != null) {
+			read = design.world();
+			at = design.site();
+		}
 		// The biome of the one cell the battery is in, from a chunk that is already loaded: level.getBiome blends with the cells
 		// round it, which at a chunk's edge reads the next chunk and loads it
 		// On a moving structure (Sable) the battery's own cell is in a plot far from the world, so the cold is the world's where
 		// the structure is; if that chunk is not loaded the plot cell answers, as it always did
-		BlockPos where = com.createengines.compat.sable.SableCompat.worldBlockPos(level, worldPosition);
-		if (where != worldPosition && !level.isLoaded(where))
-			where = worldPosition;
-		return level.getNoiseBiome(QuartPos.fromBlock(where.getX()), QuartPos.fromBlock(where.getY()), QuartPos.fromBlock(where.getZ()))
+		BlockPos where = com.createengines.compat.sable.SableCompat.worldBlockPos(read, at);
+		if (where != at && !read.isLoaded(where))
+			where = at;
+		return read.getNoiseBiome(QuartPos.fromBlock(where.getX()), QuartPos.fromBlock(where.getY()), QuartPos.fromBlock(where.getZ()))
 			.value()
 			.getBaseTemperature();
 	}

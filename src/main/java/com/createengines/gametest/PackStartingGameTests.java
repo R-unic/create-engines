@@ -9,7 +9,6 @@ import com.createengines.content.alternator.AlternatorBlockEntity;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
-import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.content.starter.StarterBlockEntity;
 import com.createengines.engine.EngineState;
@@ -181,13 +180,14 @@ public class PackStartingGameTests {
 			// A starter that is still holding the engine leaves it little to offer
 			PackRigs.clear(helper, starter);
 			helper.runAfterDelay(40, () -> {
-				// The alternator turns with the crank, and the shaft this design offers need not: what it takes is the same SU either way
-				float drawn = inside(pack, AlternatorBlockEntity.class).calculateStressApplied() / Math.abs(pack.engine()
+				// The alternator turns with the crank, and the shaft this design offers need not: both are counted at the shaft's speed
+				float ratio = Math.abs(pack.engine()
 					.ports()
 					.ratio());
+				float drawn = inside(pack, AlternatorBlockEntity.class).calculateStressApplied() / ratio;
 				float made = pack.engine()
 					.crank()
-					.publishedCapacity();
+					.publishedCapacity() / ratio;
 				helper.assertTrue(drawn > 0 && made > drawn && Math.abs(made - drawn - pack.calculateAddedStressCapacity()) < 0.01f,
 					"A charging pack offers what its engine makes less what its alternator takes: " + pack.calculateAddedStressCapacity()
 						+ " of " + made + " less " + drawn);
@@ -217,15 +217,7 @@ public class PackStartingGameTests {
 	}
 
 	private static <T> T inside(PackedEngineBlockEntity pack, Class<T> type) {
-		for (PackedDesign.Entry entry : pack.design()
-			.entries()) {
-			Object found = pack.engine()
-				.level()
-				.getBlockEntity(PackedEngine.CORNER.offset(entry.offset()));
-			if (type.isInstance(found))
-				return type.cast(found);
-		}
-		throw new IllegalStateException("No " + type.getSimpleName() + " in the design");
+		return PackRigs.inside(pack.design(), pack.engine(), type);
 	}
 
 	@GameTest(template = "empty_large", batch = "pack-start", timeoutTicks = 900)

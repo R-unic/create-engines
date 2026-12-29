@@ -3,7 +3,6 @@ package com.createengines.content.radiator;
 import java.util.List;
 import java.util.Locale;
 
-import com.createengines.compat.sable.PropWash;
 import com.createengines.compat.sable.SableCompat;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
@@ -18,8 +17,6 @@ import com.createengines.registry.CEFluids;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
-import com.simibubi.create.content.kinetics.fan.EncasedFanBlock;
-import com.simibubi.create.content.kinetics.fan.EncasedFanBlockEntity;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
@@ -35,10 +32,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
@@ -56,8 +50,6 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private static final int AIR_INTERVAL = 20;
 	/** Ticks without a word from an engine before it counts itself off it. */
 	private static final int ENGINE_TIMEOUT = 40;
-	/** Faster than this, blocks a second, is a teleport and not a flight. */
-	private static final double TELEPORT_SPEED = 200;
 	/** Share of the gap to the heat being shed that its own heat closes each tick, as a heat exchanger's does. */
 	private static final double SMOOTHING = 0.04;
 
@@ -70,8 +62,10 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private int sinceEngine = ENGINE_TIMEOUT;
 	private int sinceSignal;
 	private int signal;
-	private Vec3 lastWorldPos;
+	private final AirAbout carried = new AirAbout();
 	private double fanRpm;
+	private double outsideFanRpm;
+	private double outsideSpeed;
 	/** Whether the air counted in {@link #fanRpm} is a Sable propeller's wash, not an Encased Fan's. */
 	private boolean washed;
 	private double speed;
@@ -179,7 +173,7 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			airDue = airSeen ? AIR_INTERVAL : 1 + Math.floorMod(worldPosition.hashCode(), AIR_INTERVAL);
 			airSeen = true;
 			fanRpm = lookForFan();
-			speed = measureSpeed(ticks);
+			speed = Math.max(carried.speed(level, worldPosition, ticks), outsideSpeed);
 		}
 		if (sinceEngine < ENGINE_TIMEOUT && ++sinceEngine == ENGINE_TIMEOUT) {
 			goCold();
@@ -206,101 +200,40 @@ public class RadiatorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		}
 	}
 
-	/** The speed of the fastest Encased Fan (or Sable propeller, see {@link SableCompat#propWashRpm}) blowing straight at it through clear air, 0 with none. */
+	/** The speed of the fastest Encased Fan (or Sable propeller, see {@link SableCompat#propWashRpm}) blowing at it, 0 with none. */
 	private double lookForFan() {
 		double best = 0;
 		boolean fromProp = false;
-		for (Direction side : Direction.values())
-			for (int distance = 1; distance <= FAN_REACH; distance++) {
-				BlockPos at = worldPosition.relative(side, distance);
-				if (!level.isLoaded(at))
-					break;
-				BlockState state = level.getBlockState(at);
-				if (state.isAir())
-					continue;
-				if (state.getBlock() instanceof EncasedFanBlock
-					&& state.getValue(BlockStateProperties.FACING) == side.getOpposite()
-					&& level.getBlockEntity(at) instanceof EncasedFanBlockEntity fan
-					&& fan.getSpeed() != 0 && fan.getAirFlowDirection() == side.getOpposite()) {
-					double rpm = Math.abs(fan.getSpeed());
-					if (rpm > best) {
-						best = rpm;
-						fromProp = false;
-					}
-				} else {
-					// Only the strongest source counts and nothing stacks, a propeller's wash included
-					double rpm = SableCompat.propWashRpm(level.getBlockEntity(at), side.getOpposite());
-					if (rpm > best) {
-						best = rpm;
-						fromProp = true;
-					}
-				}
-				break;
+		for (Direction side : Direction.values()) {
+			// Only the strongest source counts and nothing stacks, a propeller's wash included
+			AirAbout.Blow blow = AirAbout.inLine(level, worldPosition, side);
+			if (blow.rpm() > best) {
+				best = blow.rpm();
+				fromProp = blow.wash();
 			}
-		if (SableCompat.installed() && Tuning.propWash) {
-			double beside = lookBesideLine();
+		}
+		for (Direction side : Direction.values()) {
+			double beside = AirAbout.besideLine(level, worldPosition, side);
 			if (beside > best) {
 				best = beside;
 				fromProp = true;
 			}
+		}
+		if (outsideFanRpm > best) {
+			best = outsideFanRpm;
+			fromProp = false;
 		}
 		washed = fromProp;
 		return best;
 	}
 
 	/**
-	 * The wash of a propeller that is not in line with this radiator but whose air is as wide as to reach it (a Propeller Bearing's
-	 * sails blow a disc): the propeller is up to {@link #FAN_REACH} blocks off along a side and up to {@link PropWash#MAX_SPREAD}
-	 * across it, and the air between it and the radiator must be clear. 0 with none.
+	 * The air outside the packed engine it is in, which its design level cannot show it: the fan blowing at the casing and how
+	 * fast the pack is carried. It takes both in at its next look.
 	 */
-	private double lookBesideLine() {
-		double best = 0;
-		int spread = PropWash.MAX_SPREAD;
-		// Thousands of cells are looked at, so they are one position, moved
-		BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-		for (Direction side : Direction.values()) {
-			Direction.Axis[] across = java.util.Arrays.stream(Direction.Axis.values())
-				.filter(a -> a != side.getAxis())
-				.toArray(Direction.Axis[]::new);
-			for (int distance = 1; distance <= FAN_REACH; distance++) {
-				BlockPos column = worldPosition.relative(side, distance);
-				if (!level.isLoaded(column))
-					break;
-				for (int a = -spread; a <= spread; a++)
-					for (int b = -spread; b <= spread; b++) {
-						if (a == 0 && b == 0)
-							continue;
-						at.set(column)
-							.move(Direction.get(Direction.AxisDirection.POSITIVE, across[0]), a)
-							.move(Direction.get(Direction.AxisDirection.POSITIVE, across[1]), b);
-						if (!level.isLoaded(at) || !level.getBlockState(at).hasBlockEntity())
-							continue;
-						BlockEntity entity = level.getBlockEntity(at);
-						double rpm = SableCompat.propWashRpm(entity, side.getOpposite());
-						if (rpm > best && PropWash.reaches(a, b, SableCompat.propWashRadius(entity)))
-							best = rpm;
-					}
-				// Everything straight out from here to the propeller's distance has to be clear, so the first block ends it
-				if (!level.getBlockState(column).isAir())
-					break;
-			}
-		}
-		return best;
-	}
-
-	/** How fast a moving structure is carrying it, blocks a second; 0 off one. */
-	private double measureSpeed(int ticks) {
-		if (!SableCompat.onStructure(level, worldPosition)) {
-			lastWorldPos = null;
-			return 0;
-		}
-		Vec3 now = SableCompat.worldPosition(level, worldPosition);
-		Vec3 before = lastWorldPos;
-		lastWorldPos = now;
-		if (before == null || ticks <= 0)
-			return 0;
-		double moved = now.distanceTo(before) * 20 / ticks;
-		return moved > TELEPORT_SPEED ? 0 : moved;
+	public void outsideAir(double fanRpm, double speed) {
+		outsideFanRpm = fanRpm;
+		outsideSpeed = speed;
 	}
 
 	private void showLevel(int next) {

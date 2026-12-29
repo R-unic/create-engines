@@ -25,9 +25,26 @@ public class DesignLevel extends SchematicLevel {
 
 	/** Where its sounds and particles come out, or null for a level nobody is to notice, such as one only being measured. */
 	private @Nullable DesignOutlet outlet;
+	/** The world a pack stands in and the block it is in it; both null for a design that stands nowhere. */
+	private @Nullable Level world;
+	private @Nullable BlockPos site;
 
 	public DesignLevel(BlockPos corner, Level world) {
 		super(corner, world);
+	}
+
+	/** Where the parts of this design are, for one that asks about its surroundings. */
+	void standsAt(Level world, BlockPos site) {
+		this.world = world;
+		this.site = site;
+	}
+
+	public @Nullable Level world() {
+		return world;
+	}
+
+	public @Nullable BlockPos site() {
+		return site;
 	}
 
 	/** From here on what is heard in this level is heard in the world through {@code outlet}; null for nothing more. */
