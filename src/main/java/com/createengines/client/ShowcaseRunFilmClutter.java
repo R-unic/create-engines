@@ -41,8 +41,8 @@ final class ShowcaseRunFilmClutter {
 		heap(level, at, Blocks.COBBLESTONE_SLAB, new int[][] {{line - 1, 0, -19}, {line - 4, 0, -19}, {line - 2, 1, -18}});
 		set(level, at, line + 2, 0, -18, barrel(Direction.UP));
 		set(level, at, line + 3, 0, -18, barrel(Direction.NORTH));
-		// Coal by the stoker
-		heap(level, at, Blocks.COAL_BLOCK, new int[][] {{line + 4, 0, -11}, {line + 4, 0, -12}, {line + 4, 1, -12}});
+		// Raw iron by the arm's barrel
+		heap(level, at, Blocks.RAW_IRON_BLOCK, new int[][] {{line + 4, 0, -11}, {line + 4, 0, -12}, {line + 4, 1, -12}});
 		// The kiln's woodpile, under the eaves on the open side
 		for (int z = -6; z <= -5; z++)
 			for (int i = 0; i < 3; i++)

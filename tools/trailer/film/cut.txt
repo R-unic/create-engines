@@ -12,23 +12,24 @@
 night_engine    5      engine
 # Dawn: the mill is still
 dawn_wide       5             | The mill has stood still for years
-cold_hero       5             | Its engine is cold
+cold_hero       5             | Its engine is in pieces
 cold_crank      2.5
 cold_wheel      2.5    silent
+assemble        10     at=1.0 | Build it
 # It starts
 start           5      silent
 catches         5      engine at=1.0 | It runs
 # The works wake, one a bar
 clutch          2.5    engine at=1.0 | Now give it work
 crusher         2.5
-stoker          2.5
+arm             2.5
 kiln            2.5
 output          5
 # What 3.0 adds
 designer        2.5    zoom=1.6 | Draw an engine on a bench
 shop_near       5             | Pack it to a quarter of its size
 sawmill_near    5             | One cylinder, one pipe of plant oil
-truck_engine    5      at=3.0
+truck_engine    7.5    at=2.5
 truck           2.5           | Three of them fit a truck
 truck_off       2.5    engine at=2.5
 # Trouble

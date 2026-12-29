@@ -17,13 +17,13 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | --- | --- |
 | x 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open, so the crank is always in sight. Beside it is the fuel tank with its pump |
 | x -23 to 1, along the crank's line | The press hall: timber frames under a copper roof gone green, with a raised vent. Closed and windowed at its west end, open towards the engine and the dock |
-| x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that stokes the fire from a barrel of coal. A tower roof stands over the crusher |
+| x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that takes ore off a depot under a barrel of raw iron and drops it between the wheels. A tower roof stands over the crusher |
 | x -26, along the west wall | The mill race: a pond, a sluice, a water wheel two blocks wide, and the stream that runs on under the railway to a pool |
 | x -18 to 6, z 11 to 12 | The loading dock, where the output belt's funnel feeds a Portable Storage Interface. The donkey engine that starts locomotives stands at its west end |
 | x 1 to 16, z -19 to -9 | The fitter's shop, across the yard from the hero: a Benchtop Designer on its bench with an engine drawn up on it, and that same engine at quarter size on a stand, turning a saw that cuts plain Cylinders into Ported ones |
-| x 22 to 35, z 2 to 12 | The sleeper mill at the end of the siding: one big crude two-stroke on plant oil, sawing logs for the railway |
+| x 22 to 35, z 2 to 12 | The sleeper mill beside the line, east of the yard: one big crude two-stroke on plant oil, sawing logs for the railway |
 | x 2 to 46, z -7 to -3 | The rutted track past the shop, where the works' truck stands, with a loading bank as high as its bed beside its tail |
-| z 15 | The railway: a siding past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct |
+| z 15 | The railway: past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct. It runs on 460 blocks west and 230 east of the engine's corner, past anything a camera draws, so neither end is ever seen |
 | x -20 to 0, z 21 to 31 | A paddock on the meadow across the line, with two cows, two sheep and a horse |
 | beside the railway | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove and a kitchen garden, a diesel stand, stacks of sleepers and rail, an old fence |
 | x -48 to -11, z 19 to 21 | A trodden path from the paddock's gate to the hut, over the stream by a plank footbridge |
@@ -49,8 +49,8 @@ the body's thin sheets go outside that.
 
 **The truck** is a green lorry on wheels from [Create Aeronautics](https://modrinth.com/mod/create-aeronautics)' Offroad, with the
 shop's Ported Cylinders on its bed. Its whole engine is one half-size packed engine under a long bonnet with louvred sides, with the hand crank out
-in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the job begins and shut in at its end. That takes some 16
-seconds, so a short shot begins part of the way in. The truck is loaded from the loading bank, over the boards of that side, which lie folded
+in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the job begins and shut in at its end. That takes longer
+than a shot, so the take's shot begins with the sides on and the first of the lid, and ends on the last casing and the builder coming down. The truck is loaded from the loading bank, over the boards of that side, which lie folded
 down until the last barrel is on.
 
 **The sheet metal** of both is Create's Copycat Panels and Steps copying painted Engine Casings. They are three sixteenths of a block thick, so
@@ -59,7 +59,7 @@ they close an engine in without making the vehicle wider.
 **Two people and a cat** are in it from start to finish, as in the reference: the *builder*, in denim overalls and Engineer's Goggles, and the *fitter*, in
 an orange work vest and a teal cap. They look like players, in skins of their own (`python tools/trailer/film_skins.py` paints them), and move like
 players: keys, the game's own physics and a mouse. Each has jobs to do, which take the place further as it is looked at: laying paving, sending
-plate down the output belt to the train, loading the truck that then drives off, making good the ballast, putting up a lamp post, throwing logs on to the mill's belt, stoking the fire, carrying oil in a Jerry Can, fitting the bonnet over the
+plate down the output belt to the train, loading the truck that then drives off, making good the ballast, putting up a lamp post, throwing logs on to the mill's belt, putting the hero's crankshaft in, filling the arm's barrel with ore, carrying oil in a Jerry Can, fitting the bonnet over the
 truck's engine, feeding the cows. A job has a point that shows, and nobody undoes their own work. What they do goes by a player's rules: a block takes as long to
 dig as the tool does, and drops. A click counts only on a side of a block that is seen from where they stand, within arm's length, so for a
 post taller than they are they get up on dirt first, and dig that away after. A Copycat Panel is empty when it is put on; then a casing goes in it, then the dye,
@@ -100,12 +100,13 @@ in survival:
 - **The packed engines and the sleeper mill's engine** are started by a hand crank on a Starter. Each is filled once from a Jerry Can to get
   it going, and then pumps its own fuel from its own tank. The packs are real designs: each engine is laid out full size and packed as
   the Benchtop Designer does it.
-- **Ore** falls from a barrel through a brass funnel, four at a time, on a Pulse Timer. The arm keeps the fire in coal.
+- **Ore** is let down from a barrel through a brass funnel on to a depot, a lump at a time, on a Pulse Timer, and the arm drops each
+  between the crushing wheels. The fire is given one block of coal by hand as the ore starts, which outlasts the film.
 - **Driving.** The Analog Lever in the cab sets the transmission by a Redstone Link. The wagons are coupled because their couplers were
   built touching.
 
 What the harness still does is what a player's hands would: it places the blocks, fills the tanks, sumps, radiators and barrels once,
-uses the Timing Tool, pulls the hand cranks, tunes the link, throws the levers, takes out the dock's shaft and assembles the train at its station. The only thing
+uses the Timing Tool, shows the arm its two places, feeds the burner, turns the governor's dial, pulls the hand cranks, tunes the link, throws the levers, takes out the dock's shaft and assembles the train at its station. The only thing
 no player could place is light: unseen light blocks under the roofs and round the engine, so that the machines read on camera.
 
 ## A building by somebody else
@@ -161,7 +162,7 @@ has one move, one change and at most one caption.
 | 16 | 2 | `presses` | West with the line shaft | Three presses come down in turn | |
 | 17 | 1 | `elbow` | On round the corner | The kiln's fire, seen through the gearbox and shafts | |
 | 18 | 1 | `crusher` | Still | Ore drops between the wheels | |
-| 19 | 1 | `stoker` | A short push in | The arm feeds the fire and the fan blows it down the belt | |
+| 19 | 1 | `stoker` | A short push in | The arm drops ore between the wheels and the fan blows the fire down the belt | |
 | 20 | 2 | `output` | Backs away before the plate | Plate rides out to the dock and into the train | |
 | 21 | 1 | `designer` | The bench, then its screen | An engine is drawn | Draw an engine on a bench |
 | 22 | 2 | `shop_near` | Down the stand to the saw | The same engine a quarter the size, cutting Cylinders | Pack it to a quarter of its size |
@@ -187,15 +188,18 @@ The short vertical cut takes the lever and the wake-up (0:45 to 1:15), and has i
 ## Recording a take
 
 ```
+python tools/trailer/film_take.py --proof   # plays the take in a window for pictures only: run/trailer/film/proof
 python tools/trailer/film_take.py           # plays the set and records screen and sound: leave the machine alone
 python tools/trailer/film_cut.py --sheet    # stills of every shot, to check the framing
 python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/rough.mp4
 ```
 
 `tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, the jobs the people have, and
-what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the train leaving). Its order is
+what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the governor, the train leaving). Its order is
 the order the set can be brought to life in; `film/cut.txt` puts the pieces in the story's order, at 96 beats a minute, with
-a caption each and a temporary track. The take runs about five minutes, plus the game's start.
+a caption each and a temporary track. The take runs about five minutes, plus the game's start. A proof run first costs the same
+time and not the screen, and shows a shot that is badly framed or a job that does not finish in it (the log says when each job is
+done).
 
 ## What the first take showed
 
@@ -213,11 +217,19 @@ people, the truck and the train read on camera. To change, the story's gaps firs
 | The donkey engine is small and dark in frame | "A small engine starts the big one" does not show |
 | The hero's close-ups repeat one angle | Four shots read as one |
 
-Changed in `take.txt` after that take and not yet seen: the truck is lifted before it is loaded (it had no cargo), the truck
-drives past a standing camera, the viaduct is watched before the chase from ahead, the governor, the catch, the crusher and the
-night opening are framed afresh, and Create's value boxes and the autosave mark are kept off the picture. The recording was
-also about six times quieter than 2.7's (Windows' volume, going by the sync clap): `film_cut.py` brings it up, but turn the
-volume up for a take that is meant to be posted.
+Since that take, checked by a proof run and not yet recorded:
+
+- The author's four notes: the line runs past the view both ways; the arm feeds the crusher; the train stands at the dock before
+  the plate is sent, and one high camera takes in the fitter at the barrel, the belt and the wagon it runs into; and the bonnet
+  is finished inside its shot.
+- The crankshaft goes in on camera: the builder puts in the six throws and sets the firing order with the Timing Tool.
+- The hero's governor is turned from 96 to 160 rpm in "Trouble" and back, so the turbo and the engine's note rise under the
+  works' load. Nothing in the set comes near the engine's full load: that would need another works.
+- The truck is lifted before it is loaded, drives past a standing camera, and the viaduct, the governor, the catch, the crusher and
+  the night opening are framed afresh, with Create's value boxes and the autosave mark kept off the picture.
+
+The first take was also about six times quieter than 2.7's (Windows' volume, going by the sync clap): `film_cut.py` brings it
+up, but turn the volume up for a take that is meant to be posted.
 
 ## Running the set
 

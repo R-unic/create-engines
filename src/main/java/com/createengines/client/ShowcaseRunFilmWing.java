@@ -8,8 +8,9 @@ import static com.createengines.client.ShowcaseRunFilmYard.stairs;
 import static com.createengines.client.ShowcaseRunWorks.axisState;
 
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
+import com.simibubi.create.content.logistics.depot.DepotBlockEntity;
 import com.simibubi.create.content.kinetics.speedController.SpeedControllerBlockEntity;
-import com.simibubi.create.content.logistics.funnel.BeltFunnelBlock;
 import com.simibubi.create.content.logistics.funnel.FunnelBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.redstone.diodes.BrassDiodeBlock;
@@ -38,9 +39,9 @@ import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
- * The ore wing of the film's works, at a right angle to the press hall. Ore waits in a bunker at its north end; a timed funnel lets a
- * little at a time down between the crushing wheels, and the conveyor carries it south through a fan's fire and a kiln to the presses.
- * A mechanical arm stokes the fire from a barrel of coal. Part of {@link ShowcaseRunFilm}.
+ * The ore wing of the film's works, at a right angle to the press hall. A barrel at its north end lets raw iron down on to a depot,
+ * a lump at a time, and a mechanical arm takes each one and drops it between the crushing wheels; the conveyor carries what comes out
+ * south through a fan's fire and a kiln to the presses. Part of {@link ShowcaseRunFilm}.
  *
  * <p>Places here are counted in blocks north of the line shaft and blocks west of the conveyor.
  */
@@ -60,12 +61,11 @@ final class ShowcaseRunFilmWing {
 	private static final int KILN_SOUTH = 8;
 	private static final int STOCK_Y = CY + 3;
 
-	/**
-	 * How much ore goes in at once, and how often in ticks. A fan needs four times as long for a full stack as for these, and the
-	 * presses take them one by one, about fifty ticks each.
-	 */
-	private static final int BATCH = 4;
-	private static final int BATCH_TICKS = 220;
+	/** How often in ticks a lump of ore is let down for the arm: the presses take them one by one, about fifty ticks each. */
+	private static final int ORE_TICKS = 55;
+	/** Where the ore is let down from, in blocks north of the line shaft and west of the conveyor: the barrel over its depot. */
+	private static final int STOCK_NORTH = BELT_NORTH + 1;
+	private static final int STOCK_WEST = -3;
 
 	private ShowcaseRunFilmWing() {
 	}
@@ -90,7 +90,7 @@ final class ShowcaseRunFilmWing {
 		conveyor(level, at);
 		crusher(level, at);
 		bunker(level, at);
-		stoker(level, at);
+		feeder(level, at);
 	}
 
 	/**
@@ -144,10 +144,7 @@ final class ShowcaseRunFilmWing {
 		}
 	}
 
-	/**
-	 * The timber bunker that hangs in the tower, a barrel in the middle of it, and the brass funnel under that. A pulse timer opens the
-	 * funnel for an instant every few seconds, which lets out one batch, and a lever holds it shut.
-	 */
+	/** The timber bunker of ore that hangs in the tower over the wheels. */
 	private static void bunker(ServerLevel level, BlockPos at) {
 		for (int side : new int[] {-1, 1}) {
 			// It hangs from the frame over it, so nothing stands in front of the wheels
@@ -161,20 +158,40 @@ final class ShowcaseRunFilmWing {
 			for (int north : new int[] {CRUSHER, CRUSHER + side})
 				put(level, at, north, STOCK_Y + 1, side, Blocks.RAW_IRON_BLOCK.defaultBlockState());
 			put(level, at, CRUSHER + side, STOCK_Y, 0, stairs(Blocks.SPRUCE_STAIRS, side < 0 ? Direction.NORTH : Direction.SOUTH, true));
-			put(level, at, CRUSHER + side, STOCK_Y - 2, 0, Blocks.SPRUCE_PLANKS.defaultBlockState());
 		}
-		barrel(level, pos(at, CRUSHER, STOCK_Y, 0), Direction.UP, Items.RAW_IRON);
-		BlockPos funnel = pos(at, CRUSHER, STOCK_Y - 1, 0);
+		put(level, at, CRUSHER, STOCK_Y, 0, Blocks.RAW_IRON_BLOCK.defaultBlockState());
+	}
+
+	/**
+	 * The ore's barrel over a brass funnel, which a pulse timer opens for an instant at a time and a lever holds shut; the depot the
+	 * lump lands on; and the mechanical arm, turned off the fan's drive, that takes it from there to the crushing wheels.
+	 */
+	private static void feeder(ServerLevel level, BlockPos at) {
+		int north = BELT_NORTH;
+		put(level, at, FAN + 1, CY, -1, shaft());
+		put(level, at, north, CY, -1, axisState(AllBlocks.GEARBOX.get(), Axis.X));
+		put(level, at, north, CY - 1, -1, axisState(AllBlocks.COGWHEEL.get(), Axis.Y));
+		put(level, at, north, 0, -2, AllBlocks.ANDESITE_CASING.getDefaultState());
+		put(level, at, north, 1, -2, AllBlocks.BRASS_CASING.getDefaultState());
+		put(level, at, STOCK_NORTH, 0, STOCK_WEST, AllBlocks.ANDESITE_CASING.getDefaultState());
+		put(level, at, STOCK_NORTH, 1, STOCK_WEST, AllBlocks.DEPOT.getDefaultState());
+		// The lever's and the timer's stands: casings, since the yard's felling takes a leafless log for a dead tree
+		for (int y = 0; y < 2; y++)
+			for (int beside : new int[] {-1, 1})
+				put(level, at, STOCK_NORTH + beside, y, STOCK_WEST, AllBlocks.ANDESITE_CASING.getDefaultState());
+		// Partly full: the builder has somewhere to put more
+		barrel(level, pos(at, STOCK_NORTH, 3, STOCK_WEST), Direction.UP, Items.RAW_IRON, 6);
 		level.setBlock(lever(at), Blocks.LEVER.defaultBlockState()
 			.setValue(LeverBlock.FACE, AttachFace.FLOOR)
 			.setValue(LeverBlock.FACING, Direction.EAST)
 			.setValue(LeverBlock.POWERED, true), Block.UPDATE_ALL);
-		BlockPos timer = pos(at, CRUSHER - 1, STOCK_Y - 1, 0);
+		BlockPos timer = pos(at, STOCK_NORTH - 1, 2, STOCK_WEST);
 		level.setBlock(timer, AllBlocks.PULSE_TIMER.getDefaultState()
 			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH)
 			.setValue(BrassDiodeBlock.INVERTED, true), Block.UPDATE_ALL);
 		if (BlockEntityBehaviour.get(level, timer, ScrollValueBehaviour.TYPE) instanceof ScrollValueBehaviour every)
-			every.setValue(BATCH_TICKS);
+			every.setValue(ORE_TICKS);
+		BlockPos funnel = pos(at, STOCK_NORTH, 2, STOCK_WEST);
 		level.setBlock(funnel, AllBlocks.BRASS_FUNNEL.getDefaultState()
 			.setValue(BlockStateProperties.FACING, Direction.DOWN)
 			.setValue(FunnelBlock.EXTRACTING, true)
@@ -182,25 +199,48 @@ final class ShowcaseRunFilmWing {
 		FilteringBehaviour filter = BlockEntityBehaviour.get(level, funnel, FilteringBehaviour.TYPE);
 		if (filter != null) {
 			filter.setFilter(new ItemStack(Items.RAW_IRON));
-			filter.count = BATCH;
+			filter.count = 1;
 			filter.upTo = false;
 		}
+		level.setBlock(arm(at), AllBlocks.MECHANICAL_ARM.getDefaultState(), Block.UPDATE_ALL);
+	}
+
+	private static BlockPos arm(BlockPos at) {
+		return pos(at, BELT_NORTH, 2, -2);
 	}
 
 	private static BlockPos lever(BlockPos at) {
-		return pos(at, CRUSHER + 1, STOCK_Y - 1, 0);
+		return pos(at, STOCK_NORTH + 1, 2, STOCK_WEST);
 	}
 
-	/** Throws the lever off, so the timer lets ore down: the wheels should be turning by then. */
+	/**
+	 * Starts the ore: the arm is shown its two places, the fire is given a block of coal by hand, which lasts a quarter of an hour,
+	 * and the lever is thrown off. The wheels must be turning by then, or the arm finds nothing between them to feed.
+	 */
 	static void openGate(ServerLevel level, BlockPos at) {
+		BlockPos arm = arm(at);
+		ListTag points = new ListTag();
+		points.add(point("depot", "TAKE", pos(at, STOCK_NORTH, 1, STOCK_WEST).subtract(arm)));
+		points.add(point("crushing_wheels", "DEPOSIT", pos(at, CRUSHER, CY, 0).subtract(arm)));
+		BlockEntity placed = level.getBlockEntity(arm);
+		CompoundTag tag = placed.saveWithoutMetadata(level.registryAccess());
+		tag.put("InteractionPoints", points);
+		placed.loadWithComponents(tag, level.registryAccess());
+		placed.setChanged();
+		// Loading a turning block's saved data takes it off its shafts, as far as it knows: without this it stands still
+		if (placed instanceof KineticBlockEntity turned)
+			turned.attachKinetics();
+		BlockPos burner = pos(at, BURNER, BELT_Y + 1, 0);
+		BlazeBurnerBlock.tryInsert(level.getBlockState(burner), level, burner, new ItemStack(Items.COAL_BLOCK), false, false, false);
 		ShowcaseRunFilmWater.lever(level, lever(at), false);
 	}
 
-	/** The fire's heat, and what is left of the ore and the coal. */
+	/** The fire's heat, what is left of the ore, and what the arm has not yet taken. */
 	static String report(ServerLevel level, BlockPos at) {
 		return "fire " + level.getBlockState(pos(at, BURNER, BELT_Y + 1, 0))
-			.getValue(BlazeBurnerBlock.HEAT_LEVEL) + ", ore " + left(level, pos(at, CRUSHER, STOCK_Y, 0)) + ", coal "
-			+ left(level, pos(at, BELT_NORTH + 2, 2, -3));
+			.getValue(BlazeBurnerBlock.HEAT_LEVEL) + ", ore " + left(level, pos(at, STOCK_NORTH, 3, STOCK_WEST)) + ", on the depot "
+			+ (level.getBlockEntity(pos(at, STOCK_NORTH, 1, STOCK_WEST)) instanceof DepotBlockEntity depot ? depot.getHeldItem()
+				.getCount() : -1);
 	}
 
 	private static int left(ServerLevel level, BlockPos pos) {
@@ -212,35 +252,6 @@ final class ShowcaseRunFilmWing {
 		return left;
 	}
 
-	/** Coal from a barrel by a funnel to a depot, and a mechanical arm, turned off the fan's drive, that takes it to the burner. */
-	private static void stoker(ServerLevel level, BlockPos at) {
-		int north = BELT_NORTH;
-		put(level, at, FAN + 1, CY, -1, shaft());
-		put(level, at, north, CY, -1, axisState(AllBlocks.GEARBOX.get(), Axis.X));
-		put(level, at, north, CY - 1, -1, axisState(AllBlocks.COGWHEEL.get(), Axis.Y));
-		put(level, at, north, 0, -2, AllBlocks.ANDESITE_CASING.getDefaultState());
-		put(level, at, north, 1, -2, AllBlocks.BRASS_CASING.getDefaultState());
-		put(level, at, north + 1, 0, -3, AllBlocks.ANDESITE_CASING.getDefaultState());
-		put(level, at, north + 1, 1, -3, AllBlocks.DEPOT.getDefaultState());
-		for (int y = 0; y < 2; y++)
-			put(level, at, north + 2, y, -3, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y));
-		barrel(level, pos(at, north + 2, 2, -3), Direction.UP, Items.COAL);
-		put(level, at, north + 1, 2, -3, AllBlocks.ANDESITE_BELT_FUNNEL.getDefaultState()
-			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.SOUTH)
-			.setValue(BeltFunnelBlock.SHAPE, BeltFunnelBlock.Shape.PUSHING));
-
-		BlockPos arm = pos(at, north, 2, -2);
-		level.setBlock(arm, AllBlocks.MECHANICAL_ARM.getDefaultState(), Block.UPDATE_ALL);
-		ListTag points = new ListTag();
-		points.add(point("depot", "TAKE", pos(at, north + 1, 1, -3).subtract(arm)));
-		points.add(point("blaze_burner", "DEPOSIT", pos(at, BURNER, BELT_Y + 1, 0).subtract(arm)));
-		BlockEntity placed = level.getBlockEntity(arm);
-		CompoundTag tag = placed.saveWithoutMetadata(level.registryAccess());
-		tag.put("InteractionPoints", points);
-		placed.loadWithComponents(tag, level.registryAccess());
-		placed.setChanged();
-	}
-
 	/** One place an arm was told of, as it is saved when a player points it out with the arm in hand. */
 	private static CompoundTag point(String type, String mode, BlockPos from) {
 		CompoundTag point = new CompoundTag();
@@ -250,12 +261,12 @@ final class ShowcaseRunFilmWing {
 		return point;
 	}
 
-	/** A barrel filled to the top once, which is all it is given. */
-	private static void barrel(ServerLevel level, BlockPos pos, Direction facing, Item item) {
+	/** A barrel with so many stacks in it, which is all it is given. */
+	private static void barrel(ServerLevel level, BlockPos pos, Direction facing, Item item, int stacks) {
 		level.setBlock(pos, Blocks.BARREL.defaultBlockState()
 			.setValue(BlockStateProperties.FACING, facing), Block.UPDATE_ALL);
 		if (level.getBlockEntity(pos) instanceof Container barrel)
-			for (int slot = 0; slot < barrel.getContainerSize(); slot++)
+			for (int slot = 0; slot < stacks; slot++)
 				barrel.setItem(slot, new ItemStack(item, 64));
 	}
 

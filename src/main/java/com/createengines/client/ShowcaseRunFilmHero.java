@@ -11,6 +11,7 @@ import static com.createengines.client.ShowcaseRunWorks.axisState;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.createengines.CreateEngines;
 import com.createengines.content.CasingPaint;
 import com.createengines.content.Encasing;
 import com.createengines.content.EngineCasingBlock;
@@ -130,6 +131,14 @@ final class ShowcaseRunFilmHero {
 		level.setBlock(pos, CEBlocks.GOVERNOR.getDefaultState(), Block.UPDATE_ALL);
 		if (level.getBlockEntity(pos) instanceof GovernorBlockEntity held)
 			held.target.setValue(rpm);
+	}
+
+	/** Turns the hero's governor to another speed, as a hand does its dial. */
+	static void turn(ServerLevel level, BlockPos at, int rpm) {
+		if (level.getBlockEntity(at.offset(THROWS + 2, CY + 1, CZ)) instanceof GovernorBlockEntity held)
+			held.target.setValue(rpm);
+		else
+			CreateEngines.LOGGER.error("Film: the hero has no governor");
 	}
 
 	/** The engine's red: its cylinders, the bed plate it stands on and the pillars that carry the crank. The throws stay open. */

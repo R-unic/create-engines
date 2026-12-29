@@ -34,9 +34,14 @@ final class ShowcaseRunFilmRails {
 
 	/** The track's line. The dock's edge is three blocks north of it, so a train three wide passes with a block to spare. */
 	static final int RAIL = CZ + 10;
-	/** Where the siding ends at a buffer, and how far west the track goes. */
-	static final int EAST_END = 32;
-	static final int WEST_END = -205;
+	/**
+	 * Where the line ends at a buffer, and how far west it goes: both past what any camera draws (12 chunks), so neither end is ever
+	 * in a picture. The train is held at {@link ShowcaseRunFilmTrainDriver}'s mark, well short of the western one.
+	 */
+	static final int EAST_END = 230;
+	static final int WEST_END = -460;
+	/** Where the yard's open ground ends to the east; the line goes on alone past it. */
+	private static final int YARD_EAST = 35;
 	/** The hall's eaves and the dock end east of this. */
 	private static final int WEST_OF_HALL = -28;
 	private static final int DOCK_EDGE = RAIL - 3;
@@ -70,7 +75,7 @@ final class ShowcaseRunFilmRails {
 		// Everything within the verge west of the hall, on the far side of the race too
 		ShowcaseRunFilmYard.fell(level, at.offset(WEST_END, -20, RAIL - VERGE), at.offset(WEST_OF_HALL, 34, RAIL + VERGE));
 		ShowcaseRunFilmYard.fell(level, at.offset(EAST_OF_YARD, -20, RAIL - VERGE), at.offset(EAST_END + 3, 34, RAIL + VERGE));
-		ShowcaseRunFilmYard.fell(level, at.offset(WEST_OF_HALL, -20, RAIL + VERGE), at.offset(EAST_END + 3, 34, RAIL + MEADOW));
+		ShowcaseRunFilmYard.fell(level, at.offset(WEST_OF_HALL, -20, RAIL + VERGE), at.offset(YARD_EAST, 34, RAIL + MEADOW));
 		for (int x = WEST_END; x <= EAST_END; x++) {
 			clear(level, at, x);
 			bed(level, at, x, random);

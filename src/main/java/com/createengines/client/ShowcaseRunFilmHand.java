@@ -199,6 +199,10 @@ final class ShowcaseRunFilmHand {
 				.get(index)
 				.kind() == was;
 		crouched &= same;
+		// The log's time against the shot's says whether a job is over before the camera leaves
+		if (index == job.steps()
+			.size())
+			CreateEngines.LOGGER.info("Film: {} has done {}", actor.skin(), job.name());
 		actor.sneak(crouched);
 		pause = manner.pause(same);
 	}

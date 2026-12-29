@@ -85,7 +85,7 @@ catches and the factory wakes before 1:00, and the time after that is spent on l
 Work for when the next trailer starts, in this order. The first two are built.
 
 1. **A set in place of pads.** Built: the film stage puts the machines on real terrain, in a copy of a saved world, or among
-   schematics ([TRAILER-SCENE.md](TRAILER-SCENE.md)). It takes stills, and records takes with the game's sound.
+   schematics ([TRAILER-SCENE.md](TRAILER-SCENE.md)). It takes stills, records takes with the game's sound, and plays a take for pictures only to check it.
 2. **Actors.** Built: two people who move as players do and do the jobs written in `tools/trailer/film/jobs.txt`, and a cat
    ([TRAILER-SCENE.md](TRAILER-SCENE.md)). They change places only as the camera cuts. A take leaves 1.5 s after each cut
    unused; its jobs are not yet timed to the beat.

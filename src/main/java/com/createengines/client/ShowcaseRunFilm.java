@@ -268,7 +268,7 @@ final class ShowcaseRunFilm {
 	private static void schedule() {
 		step(20, () -> {
 			Minecraft.getInstance().options.hideGui = true;
-			if (ShowcaseRunFilmTake.wanted()) {
+			if (ShowcaseRunFilmTake.wanted() && !ShowcaseRunFilmTake.proof()) {
 				// The take is recorded off the whole screen, and a window of 1920x1080 does not fit on one
 				if (!Minecraft.getInstance()
 					.getWindow()

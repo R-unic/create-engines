@@ -30,6 +30,28 @@
 #                                      put on, and carries on from the one on that side
 #   press <x> <y> <z> <item|nothing>   a click on a block of the truck: a casing fills a panel, a dye paints it, a bare hand puts up a board
 
+# The hero before it is built: its six throws are not in yet. Done as the film begins (`work builder strip`, then another job)
+job strip 7.5 0 8.5 90
+  set 2 3 5 air
+  set 3 3 5 air
+  set 4 3 5 air
+  set 5 3 5 air
+  set 6 3 5 air
+  set 7 3 5 air
+
+# The crankshaft goes in: a throw at a time from the first journal on, then the Timing Tool sets the firing order
+job assemble 2.6 0 7.6 180
+  hold create_engines:crank_throw
+  put 2 3 5 create_engines:crank_throw west
+  put 3 3 5 create_engines:crank_throw west
+  put 4 3 5 create_engines:crank_throw west
+  put 5 3 5 create_engines:crank_throw west
+  put 6 3 5 create_engines:crank_throw west
+  put 7 3 5 create_engines:crank_throw west
+  hold create_engines:timing_tool
+  use 1 3 5
+  look 5 3.5 5.5 60
+
 # Paving along the engine's plinth, laid in a bed that is dug out already, by the two of them from both ends
 job paving 9.5 0 -2.5 0
   set 9 -1 0 air
@@ -101,16 +123,16 @@ job lamps 12.5 0 -3.5 90
   put 2 1 -2 minecraft:lantern
   look 6 5 5 60
 
-# Coal from the heap into the stoker's barrel, which the arm feeds the fire from
-job stoke -10.5 0 -9.5 120
-  set -12 1 -12 coal_block
-  set -12 0 -12 coal_block
-  set -12 0 -11 coal_block
+# Raw iron from the heap into the barrel that the arm's depot is fed from
+job ore -10.5 0 -9.5 120
+  set -12 1 -12 raw_iron_block
+  set -12 0 -12 raw_iron_block
+  set -12 0 -11 raw_iron_block
   dig -12 1 -12
   dig -12 0 -11
   dig -12 0 -12
-  fill -13 2 -14 minecraft:coal 27
-  look -14.5 3 -11.5 60
+  fill -13 3 -13 minecraft:raw_iron 27
+  look -13.5 2.5 -11.5 60
 
 # A lamp post for the yard, like the others: a foot, a post, an arm and the lantern under it. The post is higher than its builder, who gets up on
 # some dirt for the rest of it
@@ -136,20 +158,20 @@ job presses -4.6 0 2.7 60
   look -8.5 5 5.5 20
   sneak -8.5 1.5 5.5 60
 
-# Plate that was made before the train came: out of its barrel on the dock and on to the output belt, which takes it to the train's hatch
-job send -1.4 1 11.4 60
-  set 0 1 12 air
-  set -1 1 12 barrel[facing=up]
-  take -1 1 12 create:iron_sheet 4
-  toss -3 1 9 create:iron_sheet
-  toss -3 1 9 create:iron_sheet
-  toss -3 1 9 create:iron_sheet
-  toss -3 1 9 create:iron_sheet
-  look -2.5 2.5 11.5 25
-  take -1 1 12 create:iron_sheet 3
-  toss -3 1 9 create:iron_sheet
-  toss -3 1 9 create:iron_sheet
-  toss -3 1 9 create:iron_sheet
+# Plate that was made before the train came: out of its barrel and on to the output belt, well up it from the dock, so that it is
+# seen to ride down into the train's hatch
+job send -1.4 1 9 60
+  set -1 1 9 barrel[facing=up]
+  take -1 1 9 create:iron_sheet 4
+  toss -3 1 8 create:iron_sheet
+  toss -3 1 8 create:iron_sheet
+  toss -3 1 8 create:iron_sheet
+  toss -3 1 8 create:iron_sheet
+  look -2.5 2.5 12.5 25
+  take -1 1 9 create:iron_sheet 3
+  toss -3 1 8 create:iron_sheet
+  toss -3 1 8 create:iron_sheet
+  toss -3 1 8 create:iron_sheet
   look -2.5 2.5 12.5 60
 
 # Once along the locomotive before it leaves, a look at each bogey

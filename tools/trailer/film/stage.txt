@@ -56,13 +56,13 @@ work fitter deliver 1
 still wide           36   18   -22    50  22   70
 still elbow          -12.2  6    -3.4  24  18   75
 still presses        -7    3.6  -2     0   4   60
-work builder stoke
+work builder ore
 still crusher        -9    4.6 -12.5  57  10   65
 still stoker         -10    5    -9.5 127  22   65
 still wing_inside    -13.2  4.8   2.2 167  12   75
 still kiln          -11    4    -8    60   8   65
 work fitter send
-still output         -1.6  4.8   6.6   5  26   48
+still output         -2.2  7.6   5.2   8  42   62
 still wheel          -31    3.5   9  -125  8    70
 still wheel_down     -29    8    -3   -25  32   70
 work fitter planting

@@ -33,6 +33,9 @@ import net.neoforged.neoforge.common.NeoForge;
  * game's sound, by the list in {@code tools/trailer/film/take.txt}, for {@code tools/trailer/film_take.py} to record. What has
  * to happen on camera (the starter, the clutch, the train leaving) is left out of the set's own timetable and done by the shot
  * that shows it. Part of {@link ShowcaseRun}, and like it kept out of the jar.
+ *
+ * <p>{@code -PfilmTake=proof} plays the same take without a recording: the window is left as it is, nothing is heard, and a
+ * picture is taken every {@link #PROOF_EVERY} seconds of each shot, to check the take before the screen is given up to it.
  */
 final class ShowcaseRunFilmTake {
 
@@ -47,6 +50,7 @@ final class ShowcaseRunFilmTake {
 	private static final double FIRST = 8;
 	/** How far off an engine is still heard, in blocks. The shared engine voice has no fall-off of its own. */
 	private static final double EARSHOT = 30;
+	private static final double PROOF_EVERY = 1.5;
 
 	/** Something done {@code at} seconds into a shot's usable part. */
 	private record Action(double at, String what, Runnable run) {
@@ -70,6 +74,7 @@ final class ShowcaseRunFilmTake {
 	private static long shotStart;
 	private static int shot = -1;
 	private static int done;
+	private static int pictured;
 	private static boolean flashed;
 	private static boolean over;
 	private static long firstMillis;
@@ -84,7 +89,12 @@ final class ShowcaseRunFilmTake {
 	}
 
 	static boolean wanted() {
-		return Boolean.getBoolean(ShowcaseRun.PROPERTY + ".filmTake");
+		return Boolean.getBoolean(ShowcaseRun.PROPERTY + ".filmTake") || proof();
+	}
+
+	/** Whether the take is only being tried out: pictures, no recording. */
+	static boolean proof() {
+		return "proof".equals(System.getProperty(ShowcaseRun.PROPERTY + ".filmTake"));
 	}
 
 	static void read(Path folder) throws IOException {
@@ -163,6 +173,7 @@ final class ShowcaseRunFilmTake {
 		case "gate" -> () -> server(server -> ShowcaseRunFilmWing.openGate(server.overworld(), engine));
 		// The packed engines and the sleeper mill's are set down and cranked by hand, which takes some twenty seconds
 		case "packs" -> () -> ShowcaseRunFilm.small(ShowcaseRunFilm.ticks() + 1);
+		case "governor" -> () -> server(server -> ShowcaseRunFilmHero.turn(server.overworld(), engine, Integer.parseInt(on)));
 		case "lift" -> () -> server(server -> ShowcaseRunFilmTruckDriver.lift(server.overworld(), engine));
 		case "drive" -> () -> server(server -> ShowcaseRunFilmTruckDriver.drive(server.overworld(), on.equals("on")));
 		case "donkey" -> on.equals("on")
@@ -299,7 +310,7 @@ final class ShowcaseRunFilmTake {
 		minecraft.gui.getChat()
 			.clearMessages(false);
 		double since = seconds(ready);
-		if (!flashed && since >= FLASH && minecraft.screen == null) {
+		if (!proof() && !flashed && since >= FLASH && minecraft.screen == null) {
 			flashed = true;
 			minecraft.setScreen(new ShowcaseRunCamera.SyncFlash());
 		}
@@ -317,6 +328,8 @@ final class ShowcaseRunFilmTake {
 			action.run()
 				.run();
 		}
+		if (proof() && pictured * PROOF_EVERY < take.seconds && t >= pictured * PROOF_EVERY)
+			ShowcaseRun.shot(String.format(Locale.ROOT, "film_proof_%02d_%s_%02d", shot + 1, take.name, pictured++));
 		double[] pose = pose(take, t);
 		camera = pose;
 		ShowcaseRunFilm.fov = pose[5];
@@ -344,6 +357,7 @@ final class ShowcaseRunFilmTake {
 		Take take = TAKES.get(shot);
 		TAKES.get(shot).actions.sort((a, b) -> Double.compare(a.at(), b.at()));
 		done = 0;
+		pictured = 0;
 		shotStart = System.nanoTime();
 		long usable = System.currentTimeMillis() + Math.round(LEAD * 1000);
 		if (shot == 0)
