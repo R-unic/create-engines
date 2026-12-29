@@ -188,7 +188,7 @@ public class GovernorBlockEntity extends SmartBlockEntity
 		if (level == null)
 			return;
 		if (level.isClientSide) {
-			motion.tick(rpm, held, leverCommand());
+			animate(true);
 			if (loopLevel() > 0.02f)
 				MachineLoopSound.ensurePlaying(this, worldPosition, CESounds.GOVERNOR_WHIRR.get(), LOUDEST_WHIRR, this);
 			return;
@@ -206,6 +206,32 @@ public class GovernorBlockEntity extends SmartBlockEntity
 	/** How the moving parts stand, for the renderer. */
 	public GovernorMotion motion() {
 		return motion;
+	}
+
+	/** One client tick of the moving parts. In a miniature of an engine that stands still, not {@code running}, they run down. */
+	public void animate(boolean running) {
+		motion.tick(running ? Math.abs(rpm) : 0, held, leverCommand());
+	}
+
+	/** The speed the engine last told it, RPM; 0 off one. */
+	public float readSpeed() {
+		return rpm;
+	}
+
+	/** The speed it was holding when the engine last told it. */
+	public float readHeld() {
+		return held;
+	}
+
+	/** Takes what was read of this governor elsewhere, for one drawn in a miniature, which nothing syncs. */
+	public void show(float rpm, float held, int command) {
+		this.rpm = rpm;
+		this.held = held;
+		showCommand(command);
+	}
+
+	/** The redstone signal that goes with {@link #show}, which only a hand throttle draws. */
+	protected void showCommand(int command) {
 	}
 
 	/** The redstone strength a hand throttle's lever is drawn at; a Governor has none. */

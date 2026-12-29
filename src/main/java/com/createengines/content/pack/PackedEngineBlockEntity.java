@@ -84,6 +84,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	/** Its turbos, blowers and nitrous, as last sent. */
 	private PackBoost boost = PackBoost.NONE;
 	private @Nullable PackTurbos turbos;
+	private @Nullable PackGovernors governors;
 	/** How often the engine inside had been built again round a failed part when the look was last taken. */
 	private int rebuilds;
 
@@ -269,6 +270,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			turbos = PackTurbos.of(turbos, view.level());
 			turbos.turn(boost.spool());
 			PackTanks.ease(view.level());
+			PackGovernors.animate(view.level(), turning != 0);
 		}
 	}
 
@@ -340,6 +342,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			newLook();
 			changed = true;
 		}
+		governors = PackGovernors.of(governors, engine.level());
+		if (level.getGameTime() % PackTanks.LOOK_EVERY == 0 && governors.look())
+			changed = true;
 		turbos = PackTurbos.of(turbos, engine.level());
 		PackBoost blowing = turbos.read();
 		if (blowing.differsFrom(boost)) {
@@ -566,6 +571,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			tag.putBoolean("Refused", refused);
 			tag.putFloat("Turning", turning);
 			boost.write(tag);
+			if (engine != null)
+				PackGovernors.of(governors, engine.level())
+					.write(tag);
 		}
 		CompoundTag packed = clientPacket ? null : packedTag();
 		if (packed != null)
@@ -605,8 +613,10 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 				view = null;
 			}
 		casing = view == null ? null : PackCasing.load(tag, view.seen(), size);
-		if (view != null)
+		if (view != null) {
 			PackTanks.read(tag, view, registries);
+			PackGovernors.read(tag, view);
+		}
 		invalidateRenderBoundingBox();
 	}
 

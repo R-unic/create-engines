@@ -135,6 +135,11 @@ public class VariableGovernorBlockEntity extends GovernorBlockEntity {
 	}
 
 	@Override
+	protected void showCommand(int command) {
+		heard = command;
+	}
+
+	@Override
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
 		tag.putInt("Command", heard);
