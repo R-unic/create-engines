@@ -348,8 +348,13 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			changed = true;
 		}
 		if (level.getGameTime() % PackTanks.LOOK_EVERY == 0 && engine.tanks()
-			.look())
+			.look()) {
+			// A battery's lamps are its block state, which only the design as seen carries
+			if (engine.tanks()
+				.relit())
+				newLook();
 			changed = true;
+		}
 		if (changed)
 			sendData();
 		if (changed || crankSpeed != 0 && level.getGameTime() % KEEP_EVERY == 0)
@@ -692,6 +697,10 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 				GoggleLines.add(CELang.translate("goggles.pack.stopped")
 					.style(ChatFormatting.GOLD), tooltip, 1);
 		}
+		PackView look = view();
+		if (look != null)
+			PackReadouts.goggles(tooltip, look.level()
+				.getBlockEntities(), isPlayerSneaking);
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		PackGuide.goggles(tooltip, design != null ? design : view.seen());
 		return true;

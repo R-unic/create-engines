@@ -7,6 +7,7 @@ import com.createengines.content.pack.BenchtopDesignerBlock;
 import com.createengines.content.pack.PackedEngineBlock;
 import com.createengines.content.pack.PackedEngineItem;
 import com.createengines.content.pack.PackedPartBlock;
+import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
 import com.simibubi.create.foundation.data.ModelGen;
@@ -35,6 +36,8 @@ public final class CEPackBlocks {
 			.transform(TagGen.pickaxeOnly())
 			.blockstate((c, p) -> BlockStateGen.directionalBlockIgnoresWaterlogged(c, p, s -> AssetLookup.partialBaseModel(c, p)))
 			.loot(CEBlockstates::keepsDesign)
+			.transform(DisplaySource.displaySource(CEDisplaySources.SUMP_LEVELS))
+			.transform(DisplaySource.displaySource(CEDisplaySources.BATTERY_CHARGE))
 			.item(PackedEngineItem::new)
 			.transform(ModelGen.customItemModel())
 			.register();
@@ -54,6 +57,8 @@ public final class CEPackBlocks {
 					.modelFile(p.models()
 						.getExistingFile(p.modLoc("block/packed_engine/block")))
 					.build(), ProperWaterloggedBlock.WATERLOGGED))
+			.transform(DisplaySource.displaySource(CEDisplaySources.SUMP_LEVELS))
+			.transform(DisplaySource.displaySource(CEDisplaySources.BATTERY_CHARGE))
 			.lang("Packed Engine")
 			.register();
 

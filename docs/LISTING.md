@@ -230,7 +230,9 @@ changes how an existing engine behaves says so in its changelog. More on
   the pack's shaft change the speed it turns at, not the stress it offers. An Encased Fan built into the design blows on
   its Radiators, and its stress comes off the pack's too; a Radiator with a clear line out of the design also takes the air
   from a fan at that side of the casing, and every Radiator in a pack on a moving Sable structure takes its wind. A Black
-  Box in the design records the engine, to be read once it is unpacked. It
+  Box in the design records the engine, to be read once it is unpacked. The pack's goggles carry the readouts of the Oil
+  Sump and battery banks inside it, its miniature batteries light their lamps by their charge, and a Display Link against
+  any cell of the casing reads Sump Levels and Battery Charge (several sumps or batteries added up). It
   then runs on, through saves too. One that stalls, runs dry or goes under water stands until it is cranked again,
   and so does one just put down. In the wear mode a part that fails in a pack is heard and seen at the pack. A datapack can
   retune what each size costs, and there is an advancement for working an eighth-size pack.

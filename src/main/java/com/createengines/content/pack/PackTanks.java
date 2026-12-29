@@ -5,6 +5,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.createengines.content.battery.BatteryBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -14,13 +15,16 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
- * The tanks a packed engine's miniature shows (benchtop designer, docs/ROADMAP-3.0.md). The design as seen is sent only when it
- * changes shape, so what the tanks hold is sent on its own: the server looks at them now and then and tells of each whose level
- * has moved, and the client hands that to the tank it draws and eases its level along, as a ticking tank in the world does.
+ * The tanks a packed engine's miniature shows, and the sumps and batteries its goggles read (benchtop designer,
+ * docs/ROADMAP-3.0.md). The design as seen is sent only when it changes shape, so what these hold is sent on its own: the server
+ * looks at them now and then and tells of each that has moved, and the client hands that to the block it has in the miniature,
+ * easing a tank's level along as a ticking tank in the world does. A battery's lamps are its block state, which only the design as
+ * seen carries, so a change of those is told apart ({@link #relit}).
  */
 final class PackTanks {
 
@@ -37,34 +41,73 @@ final class PackTanks {
 	private final SchematicLevel level;
 	/** The design's edges, which its positions are counted within. */
 	private final BlockPos size;
-	/** Each store once, a tank of several cells at the cell that holds its fluid. */
+	/** Each store once, a tank of several cells at the cell that holds its fluid, then each sump and battery. */
 	private final List<BlockPos> tanks;
-	/** What each tank held when clients were last told of it. */
-	private final List<List<FluidStack>> told = new ArrayList<>();
-	/** The tanks the next update has to carry. */
+	/** What each held when clients were last told of it: a {@link Charge} for a battery, else its fluids. */
+	private final List<Object> told = new ArrayList<>();
+	/** The blocks the next update has to carry. */
 	private final Set<BlockPos> due = new LinkedHashSet<>();
+	/** A battery's lamps have changed since {@link #relit} was last asked. */
+	private boolean relit;
+
+	/** What a battery's goggles read, and its lamps. */
+	private record Charge(BlockState lamps, float charge, float capacity, float rate, float cold, boolean reserve) {
+
+		private static Charge of(BatteryBlockEntity battery) {
+			return new Charge(battery.getBlockState(), battery.charge(), battery.capacity(), battery.rate(), battery.coldness(),
+				battery.isReserve());
+		}
+
+		/** Whether it has moved as far as a battery in the world moves before it tells its own clients. */
+		private boolean movedFrom(Charge then) {
+			return lamps != then.lamps || capacity != then.capacity || reserve != then.reserve
+				|| Math.abs(charge - then.charge) >= capacity * 0.01f || Math.abs(rate - then.rate) >= 0.05f
+				|| Math.abs(cold - then.cold) >= 0.02f;
+		}
+	}
 
 	PackTanks(SchematicLevel level, BlockPos size, List<BlockPos> tanks) {
 		this.level = level;
 		this.size = size;
 		this.tanks = tanks;
 		for (BlockPos pos : tanks)
-			told.add(held(pos));
+			told.add(reading(pos));
 	}
 
-	/** On the server: whether any tank has moved since clients were told, which the next {@link #writeDue} then carries. */
+	/** On the server: whether anything has moved since clients were told, which the next {@link #writeDue} then carries. */
 	boolean look() {
 		boolean moved = false;
 		for (int i = 0; i < tanks.size(); i++) {
 			BlockPos pos = tanks.get(i);
-			List<FluidStack> now = held(pos);
-			if (!differs(pos, now, told.get(i)))
+			Object now = reading(pos);
+			Object then = told.get(i);
+			if (now instanceof Charge charge && then instanceof Charge before) {
+				if (!charge.movedFrom(before))
+					continue;
+				relit |= charge.lamps() != before.lamps();
+			} else if (!differs(pos, fluids(now), fluids(then)))
 				continue;
 			told.set(i, now);
 			due.add(pos);
 			moved = true;
 		}
 		return moved;
+	}
+
+	/** On the server: whether a battery's lamps have changed, asked once, for which the design as seen has to be sent again. */
+	boolean relit() {
+		boolean was = relit;
+		relit = false;
+		return was;
+	}
+
+	private Object reading(BlockPos pos) {
+		return level.getBlockEntity(pos) instanceof BatteryBlockEntity battery ? Charge.of(battery) : held(pos);
+	}
+
+	@SuppressWarnings("unchecked")
+	private static List<FluidStack> fluids(Object reading) {
+		return reading instanceof List<?> held ? (List<FluidStack>) held : List.of();
 	}
 
 	/** Puts the tanks that have moved in an update, once. */

@@ -1433,6 +1433,8 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   A battery offers Battery Charge (`BatteryDisplaySource`, a percentage or progress bar like the fill sources, from
   the battery's charge over its capacity; it does not credit Instrument Panel). The oil sump offers Oil Sump Levels, one tank to a line. Every source refreshes every second
   (`EngineReadout.REFRESH_TICKS`). The figures come from the synced `EngineSummary`, so they cost the engine nothing.
+  A Packed Engine and its casing offer Battery Charge and Oil Sump Levels for what is inside, added up (`PackReadouts`),
+  and its goggles carry the inner sumps' and battery banks' own readouts, kept current on the client by `PackTanks`.
   Advancement: Instrument Panel (`ENGINE_DISPLAYED`, a link reading a running engine). A Display Link has not been set up
   through its screen in play: the GameTest checks that every source is attached to the right blocks.
 - **Sump comparator.** The sump has a second dial, above the Oil Exchange one, that picks which tank a comparator reads:

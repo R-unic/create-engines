@@ -165,6 +165,38 @@ public final class ClientAudit {
 		boolean claimed = empty.addToGoggleTooltip(lines, false);
 		report.check("gui", "an empty packed engine claims no goggle readout", !claimed && lines.isEmpty(),
 			"claimed " + claimed + " with " + lines.size() + " lines");
+		packReadouts(report);
+	}
+
+	/** A pack's goggles carry the readouts of the sump and the battery inside it, which cannot be aimed at. */
+	private static void packReadouts(SmokeReport report) {
+		var block = com.createengines.registry.CEPackBlocks.PACKED_ENGINE.get();
+		var pack = (com.createengines.content.pack.PackedEngineBlockEntity) block.newBlockEntity(net.minecraft.core.BlockPos.ZERO,
+			block.defaultBlockState());
+		var client = net.minecraft.client.Minecraft.getInstance();
+		pack.setLevel(client.level);
+		// What a server sends of a design holding the two
+		var design = new net.createmod.catnip.levelWrappers.SchematicLevel(client.level);
+		var battery = net.minecraft.core.BlockPos.ZERO;
+		var sump = battery.east();
+		design.setBlock(battery, com.createengines.registry.CEBlocks.BATTERY.getDefaultState(), 3);
+		design.setBlock(sump, com.createengines.registry.CEBlocks.SUMP.getDefaultState(), 3);
+		var seen = com.createengines.content.pack.PackedDesign.seen(design, List.of(battery, sump));
+		var tag = new net.minecraft.nbt.CompoundTag();
+		tag.put("Look", seen.save());
+		tag.put("Design", seen.save());
+		tag.putInt("PackSize", 0);
+		var level = client.level;
+		// Said as level.registryAccess(), which the 1.20.1 build's rewrite of this call knows
+		pack.handleUpdateTag(tag, level.registryAccess());
+		List<net.minecraft.network.chat.Component> lines = new ArrayList<>();
+		pack.addToGoggleTooltip(lines, false);
+		for (String key : List.of("goggles.sump", "goggles.battery")) {
+			boolean said = lines.stream()
+				.anyMatch(line -> line.toString()
+					.contains("'create_engines." + key + "'"));
+			report.check("gui", "a packed engine's goggles carry " + key, said, lines.size() + " lines");
+		}
 	}
 
 	/** The fuel and part pages the recipe viewers show, whether or not a viewer is installed: every shipped fuel has one. */

@@ -58,7 +58,8 @@ public class PackedPartBlockEntity extends BlockEntity {
 		return ports[side == null ? 6 : side.ordinal()];
 	}
 
-	private @Nullable PackedEngineBlockEntity holder() {
+	/** The pack this part is a cell of, if it is still there. */
+	@Nullable PackedEngineBlockEntity holder() {
 		BlockPos at = pack();
 		return level != null && at != null && level.isLoaded(at) && level.getBlockEntity(at) instanceof PackedEngineBlockEntity pack
 			? pack

@@ -145,8 +145,19 @@ public final class PackedEngine {
 		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
 		PackedEngine engine = new PackedEngine(level, blocks, size, crank, ratios,
 			PackPorts.find(level, blocks, ratios, crankLine, layout.members()), PackStores.of(level, blocks, verdict.roles()));
-		engine.tanks = new PackTanks(level, design.size(), engine.stores.at());
+		List<BlockPos> told = new ArrayList<>(engine.stores.at());
+		told.addAll(PackReadouts.of(level, blocks));
+		engine.tanks = new PackTanks(level, design.size(), told);
 		return engine;
+	}
+
+	/** The design's block entities of {@code type}, as they run. */
+	<T> List<T> inside(Class<T> type) {
+		List<T> found = new ArrayList<>();
+		for (BlockPos pos : blocks)
+			if (type.isInstance(design.getBlockEntity(pos)))
+				found.add(type.cast(design.getBlockEntity(pos)));
+		return found;
 	}
 
 	/**
@@ -201,7 +212,7 @@ public final class PackedEngine {
 		return fluids;
 	}
 
-	/** The stores' levels as clients are told of them. */
+	/** The stores', sumps' and batteries' levels as clients are told of them. */
 	PackTanks tanks() {
 		return tanks;
 	}
