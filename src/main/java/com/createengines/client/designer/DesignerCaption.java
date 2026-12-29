@@ -8,7 +8,6 @@ import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.content.pack.designer.DesignerEditor;
 import com.createengines.content.pack.designer.DesignerPlacing;
 import com.createengines.content.pack.designer.DesignerTurns;
-import com.createengines.content.pack.designer.DesignerWear;
 import com.createengines.registry.CELang;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 
@@ -27,7 +26,7 @@ final class DesignerCaption {
 	}
 
 	/** The frame's facts the line is written from. */
-	record Scene(DesignerViewport view, BenchtopDesignerBlockEntity designer, ItemStack held, List<DesignerWear> wear,
+	record Scene(DesignerViewport view, BenchtopDesignerBlockEntity designer, ItemStack held, List<DesignerIssue> issues,
 		DesignerDialPick dials) {
 	}
 
@@ -72,32 +71,30 @@ final class DesignerCaption {
 			} else {
 				text = state.getBlock()
 					.getName();
-				List<Component> faults = DesignerPanel.faultsIn(scene.designer()
-					.report(), aim.cell());
-				if (scene.designer()
-					.report()
-					.offenders()
-					.contains(aim.cell()) || !faults.isEmpty())
-					colour = DesignerSkin.WARN;
-				if (!faults.isEmpty())
+				// The issues are worst first, so the first about this block is the one to say
+				DesignerIssue issue = scene.issues()
+					.stream()
+					.filter(one -> one.cells()
+						.contains(aim.cell()))
+					.findFirst()
+					.orElse(null);
+				if (issue != null) {
 					text = text.copy()
 						.append(": ")
-						.append(faults.get(0));
-				DesignerWear part = DesignerWearText.worstIn(scene.wear(), aim.cell());
-				// Ctrl is held to set a dial, so its reading takes the line then
-				Component dials = part == null || Screen.hasControlDown() ? scene.dials()
-					.said(view, aim.cell()) : null;
-				if (part != null && !Screen.hasControlDown() && (faults.isEmpty() || part.kind()
-					.failure())) {
-					text = DesignerWearText.said(part);
-					if (!part.kit() || part.kind()
-						.failure())
-						colour = DesignerSkin.WARN;
+						.append(issue.title());
+					if (issue.severity() != DesignerIssue.Severity.NOTE)
+						colour = issue.severity().colour;
 				}
-				if (dials != null)
-					text = text.copy()
+				// Ctrl is held to set a dial, so its reading takes the line then
+				Component dials = scene.dials()
+					.said(view, aim.cell());
+				if (dials != null && (issue == null || Screen.hasControlDown())) {
+					text = state.getBlock()
+						.getName()
 						.append(" - ")
 						.append(dials);
+					colour = DesignerSkin.TEXT;
+				}
 			}
 		}
 		graphics.fill(view.x, view.y + view.height - 11, view.x + view.width, view.y + view.height, 0xB0141216);

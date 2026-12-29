@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
+import com.createengines.engine.Diagnosis;
 import com.createengines.engine.sim.PlateFigures;
 
 import net.minecraft.core.BlockPos;
@@ -37,16 +38,17 @@ import net.minecraft.nbt.Tag;
  * @param gaps      the different gaps between one firing and the next, degrees of the crank, shortest first: one of them for an
  *                  engine that fires evenly, none until measured and for a single cylinder
  * @param runs      the whole curve and what heat leaves of it at each size, in the order of the sizes; none until run
+ * @param findings  the cylinders that did not fire on a short run of the build, and why
  */
 public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockPos> offenders, int cylinders, int faults,
 	List<BlockPos> faulty, List<Integer> faultsAt, int cells, @Nullable Direction shaft, boolean fuelled, boolean measured,
-	@Nullable PlateFigures figures, float fuel, List<Integer> gaps, List<DesignerRun> runs) {
+	@Nullable PlateFigures figures, float fuel, List<Integer> gaps, List<DesignerRun> runs, List<DesignerFinding> findings) {
 
 	/** Most offending blocks the report names. */
 	public static final int MAX_OFFENDERS = 64;
 
 	public static final DesignerReport EMPTY = new DesignerReport(true, PackRules.Reason.NONE, List.of(), 0, 0, List.of(), List.of(), 0,
-		null, false, false, null, 0, List.of(), List.of());
+		null, false, false, null, 0, List.of(), List.of(), List.of());
 
 	/** Whether the designer would pack this. */
 	public boolean packs() {
@@ -55,13 +57,19 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 
 	public DesignerReport withFigures(@Nullable PlateFigures taken, float burnt) {
 		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, true, taken,
-			taken == null ? 0 : burnt, gaps, runs);
+			taken == null ? 0 : burnt, gaps, runs, findings);
 	}
 
 	/** The same, with the sizes run so far. */
 	public DesignerReport withRuns(List<DesignerRun> run) {
 		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, measured, figures,
-			fuel, gaps, List.copyOf(run));
+			fuel, gaps, List.copyOf(run), findings);
+	}
+
+	/** The same, with what a short run of the build found. */
+	public DesignerReport withFindings(List<DesignerFinding> found) {
+		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, measured, figures,
+			fuel, gaps, runs, List.copyOf(found));
 	}
 
 	/** The run at a size, {@link DesignerRun#NONE} until there is one. */
@@ -86,7 +94,7 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 				last = gap;
 			}
 		return new DesignerReport(empty, reason, offenders, cylinders, faults, faulty, faultsAt, cells, shaft, fuelled, measured, figures,
-			fuel, List.copyOf(different), runs);
+			fuel, List.copyOf(different), runs, findings);
 	}
 
 	/** What is wrong with the cylinder in {@code cell}, as {@code CylinderFault} bits; 0 for a sound one and for anything else. */
@@ -121,6 +129,13 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 		for (DesignerRun run : runs)
 			sizes.add(run.save());
 		tag.put("runs", sizes);
+		tag.putLongArray("found_at", longs(findings.stream()
+			.map(DesignerFinding::cell)
+			.toList()));
+		tag.putIntArray("found", findings.stream()
+			.mapToInt(finding -> finding.cause()
+				.ordinal())
+			.toArray());
 		return tag;
 	}
 
@@ -158,7 +173,19 @@ public record DesignerReport(boolean empty, PackRules.Reason reason, List<BlockP
 			tag.getBoolean("measured"), figures, tag.getFloat("fuel"), Arrays.stream(tag.getIntArray("gaps"))
 				.limit(MOST_GAPS)
 				.boxed()
-				.toList(), loadRuns(tag.getList("runs", Tag.TAG_COMPOUND)));
+				.toList(), loadRuns(tag.getList("runs", Tag.TAG_COMPOUND)), loadFindings(tag));
+	}
+
+	/** A cause this build does not know is dropped. */
+	private static List<DesignerFinding> loadFindings(CompoundTag tag) {
+		List<BlockPos> cells = cells(tag.getLongArray("found_at"));
+		int[] causes = tag.getIntArray("found");
+		List<DesignerFinding> found = new ArrayList<>();
+		Diagnosis.Cause[] known = Diagnosis.Cause.values();
+		for (int i = 0; i < cells.size() && i < causes.length; i++)
+			if (causes[i] > 0 && causes[i] < known.length)
+				found.add(new DesignerFinding(cells.get(i), known[causes[i]]));
+		return List.copyOf(found);
 	}
 
 	private static List<DesignerRun> loadRuns(ListTag tag) {

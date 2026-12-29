@@ -28,6 +28,8 @@ final class DesignerRunControls {
 	/** Ticks between asks while nothing is touched, well within the server's patience. */
 	private static final int ASK_EVERY = 10;
 	private static final int PAD = 3, ROW = 11, NAME = 50, VALUE = 28;
+	/** Share of a slider a notch of the wheel moves it. */
+	private static final float WHEEL = 0.05f;
 	private static final int HEIGHT = 3 * ROW + PAD;
 
 	private final int container;
@@ -63,7 +65,37 @@ final class DesignerRunControls {
 
 	/** How fast the shaft of the engine on trial turns, rotations a minute; 0 with none running. */
 	float shaft() {
-		return DesignerTrialState.latest(container) == null ? 0 : shaft;
+		return running() ? shaft : 0;
+	}
+
+	/** Whether the server has said how an engine on trial turns. */
+	boolean running() {
+		return DesignerTrialState.latest(container) != null;
+	}
+
+	/** Pixels of the view's bottom the controls lie over. */
+	int height() {
+		return HEIGHT;
+	}
+
+	/** The wheel over a slider moves it a notch; returns whether it was over one. */
+	boolean scroll(double mouseX, double mouseY, double notches) {
+		if (!holds(mouseX, mouseY))
+			return false;
+		int row = (int) (mouseY - y - 2) / ROW;
+		float by = (float) Math.signum(notches) * WHEEL;
+		if (row == 0)
+			throttle = set(throttle, throttle + by);
+		else if (row == 1)
+			load = set(load, load + by);
+		return true;
+	}
+
+	/** {@code wanted} held to what a slider takes, noting that it moved. */
+	private float set(float was, float wanted) {
+		float set = Math.max(0, Math.min(1, Math.round(wanted * 100) / 100f));
+		moved |= set != was;
+		return set;
 	}
 
 	boolean holds(double mouseX, double mouseY) {
@@ -83,12 +115,11 @@ final class DesignerRunControls {
 		if (held < 0)
 			return false;
 		int left = x + NAME, wide = width - NAME - VALUE;
-		float set = (float) Math.max(0, Math.min(1, (mouseX - left) / (wide - 1)));
-		moved |= set != (held == 0 ? throttle : load);
+		float wanted = (float) ((mouseX - left) / (wide - 1));
 		if (held == 0)
-			throttle = set;
+			throttle = set(throttle, wanted);
 		else
-			load = set;
+			load = set(load, wanted);
 		return true;
 	}
 

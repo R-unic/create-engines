@@ -45,7 +45,10 @@ final class DesignerTrial {
 	/** Null when the design would not start. */
 	static @Nullable DesignerTrial start(Level world, BlockPos at, PackedDesign design, PackSize size) {
 		PackedEngine preview = PackedEngine.start(world, at, design, size);
-		return preview == null ? null : new DesignerTrial(preview);
+		if (preview == null)
+			return null;
+		DesignerInspection.chargeWhatItWould(preview);
+		return new DesignerTrial(preview);
 	}
 
 	/** Where the player has the throttle and the load now. */

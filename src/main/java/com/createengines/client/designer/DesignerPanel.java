@@ -9,10 +9,8 @@ import com.createengines.config.Temperatures;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.designer.DesignerReport;
 import com.createengines.content.pack.designer.DesignerRun;
-import com.createengines.content.pack.designer.DesignerWear;
 import com.createengines.engine.sim.Thermal;
 import com.createengines.content.plate.MakerPlateBlockEntity;
-import com.createengines.engine.topology.CylinderFault;
 import com.createengines.registry.CELang;
 
 import net.minecraft.client.gui.Font;
@@ -22,9 +20,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
 /**
- * What the designer says of the build, in the pane beside the view: the verdict in words, then a row to each figure, name on the left
- * and value on the right. A row that would not fit is left out, never drawn over what is below; all of it, in full sentences, is in
- * the tooltip.
+ * What the designer says of the build, in the pane beside the view: the verdict in words, then the problems, each a row that finds
+ * its blocks ({@link DesignerIssueList}), then a row to each figure, name on the left and value on the right. A row that would not
+ * fit is left out, never drawn over what is below; all of it, in full sentences, is in the tooltip.
  */
 final class DesignerPanel {
 
@@ -32,18 +30,20 @@ final class DesignerPanel {
 	/** How far apart the figures stand at most, in a pane with the room. */
 	private static final int LOOSE = 13;
 	private static final int PAD = 3;
-	/** The rows a pane has room for before they are spread out: the most an engine fills, worn parts and all. */
-	private static final int ROWS = 9;
-	/** Most lines the verdict takes with figures under it. */
+	/** The rows a pane has room for before they are spread out: the most an engine fills. */
+	private static final int ROWS = 8;
+	/** Most lines the verdict takes with anything under it. */
 	private static final int VERDICT_LINES = 3;
 
 	final int x, y, width, height;
+	private final DesignerIssueList issues;
 
-	DesignerPanel(int x, int y, int width, int height) {
+	DesignerPanel(int x, int y, int width, int height, DesignerIssueList issues) {
 		this.x = x;
 		this.y = y;
 		this.width = width;
 		this.height = height;
+		this.issues = issues;
 	}
 
 	private record Row(Component name, Component value) {
@@ -61,48 +61,25 @@ final class DesignerPanel {
 			.component();
 	}
 
-	private static List<Component> faults(int bits) {
-		List<Component> named = new ArrayList<>();
-		for (CylinderFault fault : CylinderFault.values())
-			if (fault.in(bits))
-				named.add(CELang.translate(fault.langKey())
-					.component());
-		return named;
-	}
-
-	/** What is wrong with one cylinder, in the words goggles use; empty for a sound one. */
-	static List<Component> faultsIn(DesignerReport report, net.minecraft.core.BlockPos cell) {
-		return faults(report.faultsIn(cell));
-	}
-
-	private static Verdict verdict(DesignerReport report, List<DesignerWear> wear) {
+	private Verdict verdict(DesignerReport report) {
 		if (report.empty())
 			return new Verdict(label("empty"), DesignerSkin.DIM);
-		if (!report.packs())
-			return new Verdict(report.cells() < 0 ? label("too_big") : CELang.translate("designer.status." + report.reason()
-				.name()
-				.toLowerCase(Locale.ROOT))
-				.component(), DesignerSkin.WARN);
-		// Before what is missing: a wreck has to come out before the parts it destroyed can go in
-		Component failed = DesignerWearText.failures(wear);
-		if (failed != null)
-			return new Verdict(failed, DesignerSkin.WARN);
-		List<Component> faults = faults(report.faults());
-		if (!faults.isEmpty())
-			return new Verdict(faults.size() == 1 ? faults.get(0) : label("faults", faults.get(0), faults.size() - 1), DesignerSkin.WARN);
-		if (!report.fuelled())
-			return new Verdict(label("no_fuel"), DesignerSkin.WARN);
+		long errors = issues.issues()
+			.stream()
+			.filter(issue -> issue.severity() == DesignerIssue.Severity.ERROR)
+			.count();
+		if (errors > 0)
+			return new Verdict(errors == 1 ? label("problem") : label("problems", errors), DesignerSkin.BAD);
 		if (!report.measured())
 			return new Verdict(label("measuring"), DesignerSkin.DIM);
-		if (report.figures() == null)
-			return new Verdict(label("no_power"), DesignerSkin.WARN);
-		if (report.shaft() == null)
-			return new Verdict(label("no_shaft"), DesignerSkin.WARN);
+		boolean warned = issues.issues()
+			.stream()
+			.anyMatch(issue -> issue.severity() == DesignerIssue.Severity.WARNING);
 		return new Verdict(CELang.translate("designer.status.none")
-			.component(), DesignerSkin.GOOD);
+			.component(), warned ? DesignerSkin.WARN : DesignerSkin.GOOD);
 	}
 
-	private static List<Row> rows(DesignerReport report, PackSize size, int[] box, List<DesignerWear> wear) {
+	private static List<Row> rows(DesignerReport report, PackSize size, int[] box) {
 		List<Row> rows = new ArrayList<>();
 		if (report.empty())
 			return rows;
@@ -117,8 +94,6 @@ final class DesignerPanel {
 				rows.add(new Row(label("flat_out"), Component.literal(Math.round(run.held() * 100) + "%")));
 			rows.add(new Row(label("fuel"), label("per_minute", fuel(report))));
 		}
-		if (!wear.isEmpty())
-			rows.add(new Row(label("worn"), Component.literal(Integer.toString(wear.size()))));
 		if (box != null) {
 			int[] cells = size.footprint(box[0], box[1], box[2]);
 			rows.add(new Row(label("casing"), Component.literal(cells[0] + "x" + cells[1] + "x" + cells[2])));
@@ -154,10 +129,14 @@ final class DesignerPanel {
 		return label("side." + side.getName());
 	}
 
-	void render(GuiGraphics graphics, Font font, DesignerReport report, PackSize size, int[] box, List<DesignerWear> wear) {
+	private static void rule(GuiGraphics graphics, int left, int right, int at) {
+		graphics.fill(left, at, right, at + 1, 0xFF3D3933);
+	}
+
+	void render(GuiGraphics graphics, Font font, DesignerReport report, PackSize size, int[] box, double mouseX, double mouseY) {
 		DesignerSkin.sunk(graphics, x, y, width, height);
-		Verdict verdict = verdict(report, wear);
-		List<Row> rows = rows(report, size, box, wear);
+		Verdict verdict = verdict(report);
+		List<Row> rows = rows(report, size, box);
 		int at = y + PAD, bottom = y + height - PAD, room = width - 2 * PAD;
 		int lines = 0;
 		for (FormattedCharSequence part : font.split(verdict.text(), room)) {
@@ -167,11 +146,21 @@ final class DesignerPanel {
 			at += LINE;
 			lines++;
 		}
-		if (rows.isEmpty())
+		if (report.empty())
 			return;
 		at += 1;
-		graphics.fill(x + PAD, at, x + width - PAD, at + 1, 0xFF3D3933);
+		rule(graphics, x + PAD, x + width - PAD, at);
 		at += 3;
+		if (!issues.issues()
+			.isEmpty()) {
+			at = issues.render(graphics, font, x + PAD, at, room, bottom, mouseX, mouseY);
+			// The figures follow only with room for a few of them: a single one under a long list says little
+			if (rows.isEmpty() || at + 2 + 2 * LINE > bottom + 2)
+				return;
+			rule(graphics, x + PAD, x + width - PAD, at - 2);
+			at += 2;
+		} else
+			issues.render(graphics, font, x + PAD, at, room, at, mouseX, mouseY);
 		int apart = Math.max(LINE, Math.min(LOOSE, (height - 2 * PAD - LINE - 4) / ROWS));
 		for (Row row : rows) {
 			if (at + LINE > bottom + 2)
@@ -183,18 +172,16 @@ final class DesignerPanel {
 		}
 	}
 
-	/** Everything the pane says, in full. */
-	List<Component> tooltip(DesignerReport report, PackSize size, int[] box, List<DesignerWear> wear) {
-		List<Component> said = new ArrayList<>();
-		if (report.empty())
+	/** The problem pointed at in full, or else everything the pane says. */
+	List<Component> tooltip(DesignerReport report, PackSize size, int[] box, double mouseX, double mouseY) {
+		List<Component> said = issues.tooltip(mouseX, mouseY);
+		if (!said.isEmpty() || report.empty())
 			return said;
-		said.add(verdict(report, wear).text());
-		List<Component> faults = faults(report.faults());
-		if (faults.size() > 1)
-			for (Component fault : faults)
-				said.add(Component.literal(" - ")
-					.append(fault));
-		said.addAll(DesignerWearText.lines(wear));
+		said = new ArrayList<>();
+		said.add(verdict(report).text());
+		for (DesignerIssue issue : issues.issues())
+			said.add(Component.literal(" - ")
+				.append(issue.title()));
 		if (box != null) {
 			int[] cells = size.footprint(box[0], box[1], box[2]);
 			said.add(label("tip.casing", box[0] + "x" + box[1] + "x" + box[2], cells[0] + "x" + cells[1] + "x" + cells[2]));

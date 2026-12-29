@@ -118,6 +118,21 @@ class DesignerCameraTest {
 	}
 
 	@Test
+	void aViewThatChangesSizeKeepsItsShareOfTheDesign() {
+		DesignerCamera camera = new DesignerCamera(8, 2, 8);
+		double scale = camera.scale();
+		camera.resize(1.5);
+		assertEquals(scale * 1.5, camera.scale(), 1e-9);
+		for (double bad : new double[] {0, -2, Double.NaN, Double.POSITIVE_INFINITY})
+			camera.resize(bad);
+		assertEquals(scale * 1.5, camera.scale(), 1e-9);
+		camera.resize(1000);
+		assertEquals(DesignerCamera.MAX_SCALE, camera.scale());
+		camera.resize(1e-6);
+		assertEquals(DesignerCamera.MIN_SCALE, camera.scale());
+	}
+
+	@Test
 	void turningAndZoomingStayInBounds() {
 		DesignerCamera camera = new DesignerCamera(0, 0, 0);
 		camera.turn(0, 500);

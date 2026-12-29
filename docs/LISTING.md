@@ -227,11 +227,14 @@ changes how an existing engine behaves says so in its changelog. More on
   retune what each size costs, and there is an advancement for working an eighth-size pack.
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
-  out blocks with the parts in your hand, and where it says why a build will not pack, marking the blocks at fault, or,
-  once a head has fuel, its torque, its power, the fuel it burns making it, whether its cylinders fire evenly, and how
+  out blocks with the parts in your hand. Beside the view it lists what is wrong with the build, worst first, from a
+  missing shaft or no fuel to a cylinder that does not fire and why: the blocks are outlined in the view, pointing at a
+  problem says what to do about it, and a click on it, or N for the next, brings its blocks into view. Once a head has
+  fuel it gives the engine's torque, its power, the fuel it burns making it, whether its cylinders fire evenly, and how
   much of its power it keeps once worked flat out until its block stops warming. A **Dyno** tab draws its torque and
   power curves, keeps one pinned to compare the next against, and lists all three sizes side by side. A **Run** tab turns
-  the model on a throttle and a load of your own, with its sound, speed and temperature; nothing is used up. **Draft**, on
+  the model, shafts, cams and pistons in time, on a throttle and a load of your own (drag them or turn the wheel over
+  them), with its sound, speed and temperature; nothing is used up. **Draft**, on
   an empty designer, builds with parts you do not have, picked from a searchable list: every figure, test and printed plan
   works, but a draft cannot be packed and nothing comes out of it until **Buy** takes all its parts, without the fuel.
   Packs and addons add parts to the list with the `create_engines:draft_parts` item tag.
@@ -242,8 +245,9 @@ changes how an existing engine behaves says so in its changelog. More on
   Tool work on the build. A Mechanical Belt goes on with a click on each of its two shafts, and a chain of Create: Bits 'n' Bobs
   with a click on each cogwheel and on the first again; both cost what they do in the world and come off whole. Placing and
   breaking are heard at the designer. Undo and redo go back up to 32 steps, handing parts back and taking them again. The view turns, moves and
-  zooms, can be cut to one layer, and stays where you left it. By keyboard, + and - zoom, the arrows turn the view (with
-  Shift they move it), C looks from the next corner and 1, 2 and 3 switch to Build, Dyno and Run. A window with the room
+  zooms, can be cut to one layer, stays where you left it and has a compass in its corner, lit on the side the shaft
+  leaves. By keyboard, + and - zoom, the arrows turn the view (with Shift they move it), C looks from the next corner,
+  N finds the next problem and 1, 2 and 3 switch to Build, Dyno and Run. A window with the room
   gets a bigger view, JEI or EMI keep their list beside the editor, and the ? button shows every control on one card,
   building and view apart.
   A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a

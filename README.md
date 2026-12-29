@@ -59,6 +59,7 @@ out but used oil, through the underside or to a pump sucking on it, and an Oil S
 the same way, and pipes draw nothing back out of them. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:
 Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D grid, belts and chains included, with undo, a preview of each block,
 rows drawn by dragging and the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint.
+It lists what is wrong with a build, outlines the blocks and takes the view to them, down to why a cylinder does not fire.
 Its dyno tab draws the curves at all three sizes, its run tab lets you try the engine under load before packing, and draft mode designs with parts you have not made yet.
 In the wear mode it names the worn and broken parts of a pack loaded onto it, to be mended there. Every pack
 takes a pack casing of its size, and the designer prints an **Engine Plan** that a line of Deployers can build the same

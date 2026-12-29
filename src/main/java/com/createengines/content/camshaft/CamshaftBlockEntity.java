@@ -99,6 +99,11 @@ public class CamshaftBlockEntity extends KineticBlockEntity implements EngineMem
 		return rotation.at(renderTime, speed);
 	}
 
+	/** Stands the camshaft at {@code degrees} as of {@code renderTime}, for a view that turns its parts itself. */
+	public void pose(float renderTime, double degrees) {
+		rotation.follow(renderTime, degrees);
+	}
+
 	public boolean isLobe() {
 		return lobeAngle != null;
 	}

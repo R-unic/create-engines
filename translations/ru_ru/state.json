@@ -1354,14 +1354,6 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
-    "create_engines.designer.help.dial": {
-      "h": "e59dafb58eb5",
-      "t": "Настроить регулятор блока"
-    },
-    "create_engines.designer.help.dial.key": {
-      "h": "e2293163b5a7",
-      "t": "Ctrl + колёсико"
-    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "Сборка"
@@ -1409,14 +1401,6 @@
     "create_engines.designer.help.move.key": {
       "h": "465c4dbf4b41",
       "t": "Зажать ПКМ, Shift + стрелки"
-    },
-    "create_engines.designer.help.next_dial": {
-      "h": "f44e3bbbef6f",
-      "t": "Перейти к следующему регулятору"
-    },
-    "create_engines.designer.help.next_dial.key": {
-      "h": "90ddf1963abb",
-      "t": "Tab"
     },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
@@ -1481,6 +1465,18 @@
     "create_engines.designer.help.zoom.key": {
       "h": "2ba366c73a8b",
       "t": "Колёсико, + / -"
+    },
+    "create_engines.designer.issue.no_fuel": {
+      "h": "6d4c7562606a",
+      "t": "Нет топлива"
+    },
+    "create_engines.designer.issue.not_working": {
+      "h": "02cd5632c12e",
+      "t": "Рабочий двигатель ещё не собран"
+    },
+    "create_engines.designer.issue.uneven": {
+      "h": "e500179a0793",
+      "t": "Неравномерное воспламенение"
     },
     "create_engines.designer.link.no_belt": {
       "h": "83cd20eb1a21",
@@ -1610,10 +1606,6 @@
       "h": "a4d56d97fdd7",
       "t": "Размещайте детали на сетке основания"
     },
-    "create_engines.designer.screen.faults": {
-      "h": "a1c40bc99ab6",
-      "t": "%1$s, и ещё %2$s"
-    },
     "create_engines.designer.screen.firing": {
       "h": "1d99d0eaede7",
       "t": "Вспышки"
@@ -1701,18 +1693,6 @@
     "create_engines.designer.screen.more_dials": {
       "h": "6be0d4471a0d",
       "t": " (Tab: след.)"
-    },
-    "create_engines.designer.screen.no_fuel": {
-      "h": "3f32dbdca147",
-      "t": "Подведите топливный бак к двигателю, чтобы увидеть характеристики"
-    },
-    "create_engines.designer.screen.no_power": {
-      "h": "d03d4b150f91",
-      "t": "Не вырабатывает мощность: проверьте фазы и подачу"
-    },
-    "create_engines.designer.screen.no_shaft": {
-      "h": "347689302b33",
-      "t": "Ни один вал не выходит из сборки: ей нечего будет вращать"
     },
     "create_engines.designer.screen.none": {
       "h": "dc937b598926",
@@ -1938,10 +1918,6 @@
       "h": "a8283ade3185",
       "t": "Отменить"
     },
-    "create_engines.designer.screen.worn": {
-      "h": "89c92b524f83",
-      "t": "Изношенные детали"
-    },
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "Упаковывается в масштаб %1$s"
@@ -2013,10 +1989,6 @@
     "create_engines.designer.wear.many": {
       "h": "29da788e7533",
       "t": "%1$s x %2$s"
-    },
-    "create_engines.designer.wear.more": {
-      "h": "3c56382759b4",
-      "t": "И ещё %1$s типов"
     },
     "create_engines.designer.wear.piston": {
       "h": "f1da8c0d1fea",
@@ -4497,10 +4469,6 @@
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
       "t": "Одно отверстие на каждые четыре головки обеспечивает почти весь необходимый им воздух как на впуске, так и на выпуске: для V8 требуется всего по два отверстия каждого типа. Соприкасающиеся отверстия считаются за половину."
-    },
-    "create_engines.ponder.airflow.text_5": {
-      "h": "b36b0de0554b",
-      "t": "Гаечный ключ отключает или восстанавливает соединение труб на той грани, по которой вы кликнули, позволяя прокладывать две линии рядом без их объединения."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",

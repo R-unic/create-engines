@@ -79,6 +79,11 @@ public final class PackedDesign {
 		return new PackedDesign(size, still);
 	}
 
+	/** The same box holding {@code other} blocks: the designer's view writes what a run taught each part over its data. */
+	public PackedDesign with(List<Entry> other) {
+		return new PackedDesign(size, List.copyOf(other));
+	}
+
 	/** Edges of the design's bounding box, in blocks. */
 	public BlockPos size() {
 		return size;

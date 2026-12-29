@@ -35,20 +35,47 @@ final class CEDesignerLang {
 		raw("designer.link.short", "That loop takes %1$s x %2$s");
 		status();
 		screen();
+		issues();
 		dynoAndRun();
 		wear();
 		CEPackLang.register();
 	}
 
+	/** The problems of a build: a row's few words, and under the mouse what to do about it ({@code .tip}). */
+	private static void issues() {
+		raw("designer.screen.problem", "1 problem");
+		raw("designer.screen.problems", "%1$s problems");
+		raw("designer.issue.times", "%1$s (x%2$s)");
+		raw("designer.issue.more", "+%1$s more (N)");
+		raw("designer.issue.find", "Click to show it, N goes to the next");
+		issue("no_throw", "No crank throw yet", "Set down a Crank Throw: each cylinder stands on one");
+		issue("no_cylinder", "No cylinder yet", "Set a Cylinder on a Crank Throw");
+		issue("not_working", "No working engine yet",
+			"A Cylinder stands directly on a Crank Throw, its bore pointing away, on one line of crank");
+		raw("designer.issue.too_big.tip", "Pick a smaller size above, or build it smaller");
+		raw("designer.issue.several_engines.tip", "Keep one, or join their cranks into one line");
+		raw("designer.issue.coupled_lines.tip", "Take out the gearing between the two lines");
+		raw("designer.issue.refused_blocks.tip", "Take them off: motors, other engines and packed engines never pack");
+		raw("designer.issue.loose_blocks.tip", "Join them to the engine, or take them off");
+		issue("no_fuel", "No fuel", "Pour fuel into a head, or pipe a fuel tank to the engine");
+		issue("no_power", "Makes no power", "Check the cam timing, the fuel feed, the intake and the exhaust");
+		issue("no_shaft", "No output shaft", "Run a shaft from the crank to the edge of the build: without one it turns nothing");
+		raw("designer.issue.uneven", "Uneven firing");
+		raw("designer.issue.hot", "Loses power to heat");
+	}
+
+	private static void issue(String key, String title, String tip) {
+		raw("designer.issue." + key, title);
+		raw("designer.issue." + key + ".tip", tip);
+	}
+
 	/** The parts that want servicing in the wear mode, short enough for the line under the view. */
 	private static void wear() {
-		raw("designer.screen.worn", "Worn parts");
 		raw("designer.wear.worn", "%1$s %2$s%% worn");
 		raw("designer.wear.worn.many", "%1$s x %2$s, up to %3$s%% worn");
 		raw("designer.wear.many", "%1$s x %2$s");
 		raw("designer.wear.use_kit", "%1$s: use a Service Kit");
 		raw("designer.wear.fit_new", "%1$s: fit a new one");
-		raw("designer.wear.more", "And %1$s more kinds");
 		raw("designer.wear.piston", "Piston");
 		raw("designer.wear.rod", "Connecting rod");
 		raw("designer.wear.gasket", "Gasket");
@@ -147,8 +174,6 @@ final class CEDesignerLang {
 		raw("designer.screen.print", "Print");
 		raw("designer.screen.empty", "Place parts on the floor of the grid");
 		raw("designer.screen.too_big", "Too big to pack at this size");
-		raw("designer.screen.faults", "%1$s, and %2$s more");
-		raw("designer.screen.no_shaft", "No shaft leaves the build: it would turn nothing");
 		raw("designer.screen.cylinders", "Cylinders");
 		raw("designer.screen.casing", "Casing");
 		raw("designer.screen.shaft", "Shaft");
@@ -168,8 +193,6 @@ final class CEDesignerLang {
 		raw("designer.screen.side.up", "Up");
 		raw("designer.screen.side.down", "Down");
 		raw("designer.screen.measuring", "Measuring the engine...");
-		raw("designer.screen.no_fuel", "Pipe a fuel tank to the engine to see its figures");
-		raw("designer.screen.no_power", "Makes no power: check its timing and feed");
 		help();
 		tips();
 	}
@@ -183,8 +206,7 @@ final class CEDesignerLang {
 		control("take_part", "Shift + right click", "Take a part out of it");
 		control("pick", "Middle click", "Get more of that block");
 		control("turn", "R", "Turn what you hold or point at");
-		control("dial", "Ctrl + wheel", "Set a block's dial");
-		control("next_dial", "Tab", "Move on to its next dial");
+		control("dial", "Ctrl + wheel, Tab", "Set a dial, Tab for the next");
 		control("undo", "Ctrl + Z / Y", "Undo and redo");
 		raw("designer.help.heading.view", "View");
 		control("look", "Empty drag, arrows", "Look around");
@@ -194,6 +216,7 @@ final class CEDesignerLang {
 		control("layer", "Shift + wheel", "Change layer");
 		control("all", "F", "Show the whole build");
 		control("corner", "C", "Look from the next corner");
+		control("problems", "N, or click one", "Find a problem");
 		control("modes", "1 / 2 / 3", "Build, Dyno, Run");
 	}
 

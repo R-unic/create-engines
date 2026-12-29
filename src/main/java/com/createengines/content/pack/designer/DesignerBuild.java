@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
  */
 public final class DesignerBuild {
 
-	private static final String DESIGN = "design";
+	static final String DESIGN = "design";
 	private static final String AT = "at";
 	private static final String DRAFT = "draft";
 

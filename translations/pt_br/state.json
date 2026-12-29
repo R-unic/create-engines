@@ -1217,14 +1217,6 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
-    "create_engines.designer.help.dial": {
-      "h": "e59dafb58eb5",
-      "t": "Ajustar um seletor de bloco"
-    },
-    "create_engines.designer.help.dial.key": {
-      "h": "e2293163b5a7",
-      "t": "Ctrl + Roda do mouse"
-    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "Construção"
@@ -1272,14 +1264,6 @@
     "create_engines.designer.help.move.key": {
       "h": "465c4dbf4b41",
       "t": "Arrastar com o botão direito, Shift + setas"
-    },
-    "create_engines.designer.help.next_dial": {
-      "h": "f44e3bbbef6f",
-      "t": "Avançar para o próximo seletor"
-    },
-    "create_engines.designer.help.next_dial.key": {
-      "h": "90ddf1963abb",
-      "t": "Tab"
     },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
@@ -1344,6 +1328,18 @@
     "create_engines.designer.help.zoom.key": {
       "h": "2ba366c73a8b",
       "t": "Roda do mouse, + / -"
+    },
+    "create_engines.designer.issue.no_fuel": {
+      "h": "6d4c7562606a",
+      "t": "Sem combustível"
+    },
+    "create_engines.designer.issue.not_working": {
+      "h": "02cd5632c12e",
+      "t": "Nenhum motor funcional ainda"
+    },
+    "create_engines.designer.issue.uneven": {
+      "h": "e500179a0793",
+      "t": "Ignição irregular"
     },
     "create_engines.designer.link.no_belt": {
       "h": "83cd20eb1a21",
@@ -1473,10 +1469,6 @@
       "h": "a4d56d97fdd7",
       "t": "Coloque peças no chão da grade"
     },
-    "create_engines.designer.screen.faults": {
-      "h": "a1c40bc99ab6",
-      "t": "%1$s e mais %2$s"
-    },
     "create_engines.designer.screen.firing": {
       "h": "1d99d0eaede7",
       "t": "Ignição"
@@ -1564,18 +1556,6 @@
     "create_engines.designer.screen.more_dials": {
       "h": "6be0d4471a0d",
       "t": " (Tab: próximo)"
-    },
-    "create_engines.designer.screen.no_fuel": {
-      "h": "3f32dbdca147",
-      "t": "Conecte um tanque de combustível ao motor para ver seus números"
-    },
-    "create_engines.designer.screen.no_power": {
-      "h": "d03d4b150f91",
-      "t": "Não gera potência: verifique seu sincronismo e alimentação"
-    },
-    "create_engines.designer.screen.no_shaft": {
-      "h": "347689302b33",
-      "t": "Nenhum eixo sai da estrutura: ele não giraria nada"
     },
     "create_engines.designer.screen.none": {
       "h": "dc937b598926",
@@ -1801,10 +1781,6 @@
       "h": "a8283ade3185",
       "t": "Desfazer"
     },
-    "create_engines.designer.screen.worn": {
-      "h": "89c92b524f83",
-      "t": "Peças desgastadas"
-    },
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "Compacta no tamanho %1$s"
@@ -1876,10 +1852,6 @@
     "create_engines.designer.wear.many": {
       "h": "29da788e7533",
       "t": "%1$s x %2$s"
-    },
-    "create_engines.designer.wear.more": {
-      "h": "3c56382759b4",
-      "t": "E mais %1$s tipos"
     },
     "create_engines.designer.wear.piston": {
       "h": "f1da8c0d1fea",
@@ -4360,10 +4332,6 @@
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
       "t": "Uma abertura para cada quatro cabeçotes fornece quase todo o ar que eles podem respirar, tanto na admissão quanto no escapamento: um V8 precisa de apenas duas de cada. Aberturas tocando umas nas outras contam pela metade."
-    },
-    "create_engines.ponder.airflow.text_5": {
-      "h": "b36b0de0554b",
-      "t": "Uma Chave-inglesa corta ou restaura a conexão do cano no lado em que você clicar, permitindo que dois dutos fiquem lado a lado sem se juntar."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",

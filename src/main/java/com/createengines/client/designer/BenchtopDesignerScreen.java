@@ -11,7 +11,6 @@ import org.lwjgl.glfw.GLFW;
 import com.createengines.content.blueprint.BlueprintItem;
 import com.createengines.content.tool.TimingToolItem;
 import com.createengines.content.pack.BenchtopDesigner;
-import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.assembly.EnginePlanItem;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
@@ -19,7 +18,6 @@ import com.createengines.content.pack.designer.BenchtopDesignerMenu;
 import com.createengines.content.pack.designer.DesignerAction;
 import com.createengines.content.pack.designer.DesignerBuild;
 import com.createengines.content.pack.designer.DesignerEditor;
-import com.createengines.content.pack.designer.DesignerLinks;
 import com.createengines.content.pack.designer.DesignerPlacing;
 import com.createengines.content.pack.designer.DesignerReport;
 import com.createengines.content.pack.designer.DesignerWear;
@@ -42,7 +40,6 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -85,6 +82,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private int drawn = -1;
 	/** The parts of the build that want servicing, worst first. */
 	private List<DesignerWear> wear = List.of();
+	/** What is the matter with the build, and which of it was picked. */
+	private final DesignerIssueList issues = new DesignerIssueList();
 	private int sure;
 	private Mode mode = Mode.BUILD;
 	private DesignerDyno dyno;
@@ -101,9 +100,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private double moved;
 	private @Nullable DesignerRow row;
 
-	/** How far the held block has been turned from the way it would stand by itself, and for which item. */
-	private int turns;
-	private ItemStack turned = ItemStack.EMPTY;
+	private final DesignerPreview preview = new DesignerPreview(() -> view, this::held);
 	private final DesignerDialPick dials = new DesignerDialPick();
 
 	public BenchtopDesignerScreen(BenchtopDesignerMenu menu, Inventory inventory, Component title) {
@@ -139,6 +136,9 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		int layer = view != null ? view.layer() : before != null ? before.layer() : -1;
 		boolean fresh = view == null && before == null;
 		int viewWidth = layout.viewWidth(), viewHeight = layout.viewHeight();
+		// A window made another size keeps the build as large in the view as it was
+		if (view != null)
+			camera.resize(Math.min(viewWidth / (double) view.width, viewHeight / (double) view.height));
 		view = new DesignerViewport(leftPos + VIEW_X, topPos + VIEW_Y, viewWidth, viewHeight, camera, layer);
 		layers = new DesignerLayers(leftPos + VIEW_X + viewWidth + 2, topPos + VIEW_Y, 8, viewHeight, view);
 		dyno = new DesignerDyno(at, view.x, view.y, view.width, view.height);
@@ -167,7 +167,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			text(x + size.ordinal() * (sizeWide + 2), y, sizeWide, Component.literal(BenchtopDesigner.sizeName(size)), () -> sizeHint(size),
 				() -> send(DesignerAction.SIZE, size.ordinal())).lit(() -> designer().packSize() == size);
 		int low = topPos + layout.packY();
-		panel = new DesignerPanel(x + 1, y + 17, wide - 2, low - 3 - (y + 17));
+		panel = new DesignerPanel(x + 1, y + 17, wide - 2, low - 3 - (y + 17), issues);
 		int half = (wide - 1) / 2, second = x + half + 1;
 		text(x, low, half, label("pack"), () -> label(designer().drafting() ? "tip.pack.draft" : designer().report()
 			.packs() ? "tip.pack" : "tip.pack.not", new ItemStack(CEPackItems.casing(designer().packSize())).getHoverName()),
@@ -309,7 +309,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	}
 
 	/** Whether a click with this lays a whole design on the designer. */
-	private static boolean loadable(ItemStack stack) {
+	static boolean loadable(ItemStack stack) {
 		return stack.getItem() instanceof BlueprintItem && BlueprintItem.recorded(stack) != null || stack.getItem() instanceof EnginePlanItem
 			|| stack.is(CEPackBlocks.PACKED_ENGINE.asItem());
 	}
@@ -341,6 +341,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			drawn = designer().sent();
 			view.show(DesignerBuild.view(designer().seen(), minecraft.level));
 			wear = DesignerWear.of(view.build());
+			issues.show(DesignerIssues.of(designer().report(), wear, view, designer().packSize()));
 			// A design loaded onto an empty designer is brought into view; one being built is left where the player has it
 			if (!first && !stood && designer().report()
 				.cylinders() > 0)
@@ -350,45 +351,6 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	private DesignerEditor.@Nullable Aim aim(double mouseX, double mouseY) {
 		return view.aim(mouseX, mouseY, held().getItem() instanceof BlockItem && !loadable(held()));
-	}
-
-	/** Whether a click runs the held belt or chain to the block pointed at, rather than setting a block down. */
-	private boolean links(DesignerEditor.@Nullable Aim aim) {
-		BlockState state = aim == null ? null : view.standing(aim.cell());
-		return state != null && DesignerLinks.joins(held(), state);
-	}
-
-	/** An aim that puts the block straight in the cell it would go in, as every block of a row is. */
-	private static DesignerEditor.Aim inCell(DesignerEditor.Aim aim, BlockPos cell) {
-		return new DesignerEditor.Aim(cell, aim.face(), new Vec3(0.5, 0.5, 0.5), aim.yaw(), aim.pitch());
-	}
-
-	/** The held block where a click would put it, or null when there is none to put or nowhere to put it. */
-	private @Nullable DesignerPlacing placing(DesignerEditor.@Nullable Aim aim) {
-		return placing(aim, null);
-	}
-
-	/** As above, standing the way {@code like} does, as the blocks of a row do after its first. */
-	private @Nullable DesignerPlacing placing(DesignerEditor.@Nullable Aim aim, @Nullable BlockState like) {
-		if (aim == null || view.build() == null || minecraft == null || minecraft.player == null || loadable(held()) || links(aim))
-			return null;
-		try {
-			DesignerPlacing placing = DesignerPlacing.of(view.build(), minecraft.player, held(), aim, turns(), like);
-			if (placing != null && placing.fits() && hasShiftDown())
-				placing = DesignerPlacing.of(view.build(), minecraft.player, held(), inCell(aim, placing.cell()), turns(), like);
-			return placing;
-		} catch (RuntimeException e) {
-			// A block of another mod that cannot be asked on this side: the server still decides, there is only no preview
-			return null;
-		}
-	}
-
-	private int turns() {
-		if (!ItemStack.isSameItem(turned, held())) {
-			turned = held().copy();
-			turns = 0;
-		}
-		return turns;
 	}
 
 	private void edit(DesignerEditor.Op op, DesignerEditor.@Nullable Aim aim, int argument) {
@@ -408,65 +370,64 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			parts.render(graphics, mouseX, mouseY);
 		DesignerSkin.sunk(graphics, view.x, view.y, view.width, view.height);
 		layers.render(graphics);
-		panel.render(graphics, font, report, designer().packSize(), view.box(), wear);
+		panel.render(graphics, font, report, designer().packSize(), view.box(), mouseX, mouseY);
 		if (mode == Mode.DYNO) {
 			dyno.render(graphics, font, report, designer().packSize());
 			DesignerNotes.render(graphics, font, view.x, view.y, view.width);
 			return;
 		}
 		if (mode == Mode.RUN) {
-			view.turn(run.shaft());
-			view.render(graphics, font, new DesignerViewport.Marks(null, List.of(), List.of(), List.of(), false, List.of()));
+			// The controls lie over the bottom of the view, so the engine is drawn above them
+			view.cover(run.height());
+			view.pose(run.shaft(), run.running());
+			view.render(graphics, font, marks(null, List.of(), List.of(), mouseX, mouseY));
 			run.render(graphics, font, report);
 			DesignerNotes.render(graphics, font, view.x, view.y, view.width);
 			return;
 		}
-		view.turn(0);
+		view.cover(0);
+		view.pose(0, false);
 
 		boolean drawing = row != null && row.length() > 1;
 		DesignerEditor.Aim aim = drawing || pressed >= 0 && moved > DRAG && row == null ? null : row != null ? row.aim : aim(mouseX, mouseY);
-		List<DesignerPlacing> ghosts = drawing ? rowGhosts(row) : ghost(placing(aim));
-		List<BlockPos> marked = new ArrayList<>();
-		boolean asked = panel.holds(mouseX, mouseY);
-		// A half-built engine is one long list of what is not there yet: nothing is marked until there is an engine to speak of
-		if (report.reason() != PackRules.Reason.NO_ENGINE) {
-			marked.addAll(report.offenders());
-			marked.addAll(report.faulty());
-			// What has failed is a fault; what is only worn is shown when the pane that counts it is pointed at
-			for (DesignerWear part : wear)
-				if (asked || part.kind()
-					.failure())
-					marked.add(part.cell());
-		}
-		view.render(graphics, font, new DesignerViewport.Marks(aim == null ? null : aim.cell(), ghosts,
-			drawing && ghosts.isEmpty() ? row.cells() : List.of(), marked, asked, designer().linked()));
-		DesignerCaption.render(graphics, font, new DesignerCaption.Scene(view, designer(), held(), wear, dials), aim,
+		List<DesignerPlacing> ghosts = drawing ? preview.row(row) : ghost(preview.placing(aim));
+		view.render(graphics, font,
+			marks(aim == null ? null : aim.cell(), ghosts, drawing && ghosts.isEmpty() ? row.cells() : List.of(), mouseX, mouseY));
+		DesignerCaption.render(graphics, font, new DesignerCaption.Scene(view, designer(), held(), issues.issues(), dials), aim,
 			ghosts.isEmpty() ? null : ghosts.get(0), drawing ? row.length() : 1, loadable(held()) && view.holds(mouseX, mouseY),
-			links(aim));
+			preview.links(aim));
 		DesignerNotes.render(graphics, font, view.x, view.y, view.width);
+	}
+
+	/** What the view marks: every problem's blocks, and more boldly those of the problem pointed at or picked. */
+	private DesignerViewport.Marks marks(@Nullable BlockPos pointed, List<DesignerPlacing> ghosts, List<BlockPos> cells, int mouseX,
+		int mouseY) {
+		List<BlockPos> errors = new ArrayList<>(), warned = new ArrayList<>();
+		for (DesignerIssue issue : issues.issues())
+			if (issue.severity() == DesignerIssue.Severity.ERROR)
+				errors.addAll(issue.cells());
+			else if (issue.severity() == DesignerIssue.Severity.WARNING)
+				warned.addAll(issue.cells());
+		DesignerIssue asked = issues.under(mouseX, mouseY);
+		if (asked == null)
+			asked = issues.chosen();
+		return new DesignerViewport.Marks(pointed, ghosts, cells, errors, warned, asked == null ? List.of() : asked.cells(),
+			designer().linked(), designer().report()
+				.shaft());
+	}
+
+	/** Brings a problem's blocks into view, from the graphs too. */
+	private void find(List<BlockPos> cells) {
+		if (cells.isEmpty())
+			return;
+		if (mode == Mode.DYNO)
+			show(Mode.BUILD);
+		view.focus(cells);
+		keep();
 	}
 
 	private static List<DesignerPlacing> ghost(@Nullable DesignerPlacing placing) {
 		return placing == null ? List.of() : List.of(placing);
-	}
-
-	/** The held block in every cell of a row that lays new ones; none for a row that only uses what is held on what stands. */
-	private List<DesignerPlacing> rowGhosts(DesignerRow drawn) {
-		if (!(held().getItem() instanceof BlockItem) || view.standing(drawn.from) != null)
-			return List.of();
-		List<DesignerPlacing> placings = new ArrayList<>();
-		BlockState first = null;
-		for (BlockPos cell : drawn.cells()) {
-			// The first by the row's own click and the others standing as it does, which is how the server lays them
-			DesignerPlacing placing = view.standing(cell) != null ? null
-				: placing(cell.equals(drawn.from) ? drawn.aim : inCell(drawn.aim, cell), first);
-			if (placing == null)
-				continue;
-			placings.add(placing);
-			if (first == null)
-				first = placing.state();
-		}
-		return placings;
 	}
 
 	@Override
@@ -491,7 +452,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		if (search.visible && parts.holds(mouseX, mouseY))
 			said = parts.tooltip(mouseX, mouseY);
 		else if (panel.holds(mouseX, mouseY))
-			said = panel.tooltip(designer().report(), designer().packSize(), view.box(), wear);
+			said = panel.tooltip(designer().report(), designer().packSize(), view.box(), mouseX, mouseY);
 		else if (said.isEmpty() && mode == Mode.DYNO && view.holds(mouseX, mouseY))
 			said = dyno.tooltip(designer().report(), designer().packSize(), mouseX, mouseY);
 		else if (layers.holds(mouseX, mouseY))
@@ -522,12 +483,12 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	 */
 	private @Nullable DesignerRow rowFrom(double mouseX, double mouseY) {
 		DesignerEditor.Aim aim = aim(mouseX, mouseY);
-		if (aim == null || !draws(held()) || links(aim) || hasAltDown())
+		if (aim == null || !draws(held()) || preview.links(aim) || hasAltDown())
 			return null;
-		DesignerPlacing placing = placing(aim);
+		DesignerPlacing placing = preview.placing(aim);
 		if (placing != null && placing.fits()) {
 			BlockPos cell = placing.cell();
-			return new DesignerRow(hasShiftDown() ? inCell(aim, cell) : aim, cell, mouseX, mouseY);
+			return new DesignerRow(hasShiftDown() ? DesignerPreview.inCell(aim, cell) : aim, cell, mouseX, mouseY);
 		}
 		return view.standing(aim.cell()) == null ? null : new DesignerRow(aim, aim.cell(), mouseX, mouseY);
 	}
@@ -543,6 +504,13 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		if (layers.holds(mouseX, mouseY)) {
 			layers.choose(mouseY);
 			keep();
+			return true;
+		}
+		DesignerIssue issue = button == 0 && menu.getCarried()
+			.isEmpty() ? issues.under(mouseX, mouseY) : null;
+		if (issue != null) {
+			find(issues.pick(issue));
+			setFocused(null);
 			return true;
 		}
 		if (search.visible && menu.getCarried()
@@ -617,7 +585,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		DesignerRow drawn = row;
 		row = null;
 		if (drawn != null && drawn.length() > 1)
-			PacketDistributor.sendToServer(DesignerAction.row(menu.containerId, drawn.aim, drawn.to(), turns()));
+			PacketDistributor.sendToServer(DesignerAction.row(menu.containerId, drawn.aim, drawn.to(), preview.turns()));
 		else if (drawn != null)
 			// A press that never left its cell is a click, however the mouse trembled
 			click(button, drawn.aim);
@@ -648,7 +616,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 				if (hasShiftDown() && DesignerEditor.isWrench(held()))
 					edit(DesignerEditor.Op.TAKE_BLOCK, aim, 0);
 				else
-					edit(DesignerEditor.Op.USE, aim, held().getItem() instanceof BlockItem ? turns() : hasShiftDown() ? 1 : 0);
+					edit(DesignerEditor.Op.USE, aim, held().getItem() instanceof BlockItem ? preview.turns() : hasShiftDown() ? 1 : 0);
 			}
 			case 1 -> edit(hasShiftDown() ? DesignerEditor.Op.TAKE_PART : DesignerEditor.Op.TAKE_BLOCK, aim, 0);
 			case 2 -> PacketDistributor.sendToServer(DesignerAction.pick(menu.containerId, aim.cell()));
@@ -665,11 +633,15 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			parts.scroll(scrollY);
 			return true;
 		}
+		if (panel.holds(mouseX, mouseY)) {
+			issues.scroll(scrollY);
+			return true;
+		}
 		if (!view.holds(mouseX, mouseY) && !layers.holds(mouseX, mouseY))
 			return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
 		// With shift held some systems send the wheel sideways
 		double notches = scrollY != 0 ? scrollY : scrollX;
-		if (mode == Mode.DYNO)
+		if (mode == Mode.DYNO || mode == Mode.RUN && run.scroll(mouseX, mouseY, notches))
 			return true;
 		if (hasControlDown() && mode == Mode.BUILD)
 			dial((int) Math.signum(notches) * (hasShiftDown() ? BIG_STEP : 1), aim(mouseX, mouseY));
@@ -713,6 +685,10 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		}
 		if (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN) {
 			layer(key == GLFW.GLFW_KEY_PAGE_UP ? 1 : -1);
+			return true;
+		}
+		if (key == GLFW.GLFW_KEY_N) {
+			find(issues.next());
 			return true;
 		}
 		// Over a slot the numbers move stacks, as in any inventory
@@ -766,11 +742,11 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 
 	/** Turns the held block before it is put down, or with none in the hand the block pointed at. */
 	private void turn(DesignerEditor.@Nullable Aim aim) {
-		DesignerPlacing placing = placing(aim);
+		DesignerPlacing placing = preview.placing(aim);
 		if (placing == null)
 			edit(DesignerEditor.Op.TURN, aim, 0);
 		else
-			turns = turns() + (hasShiftDown() ? -1 : 1);
+			preview.turn(hasShiftDown() ? -1 : 1);
 	}
 
 }

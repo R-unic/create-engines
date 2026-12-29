@@ -78,6 +78,8 @@ final class DesignerMeasuring {
 			if (size == null)
 				return false;
 			preview = PackedEngine.start(world, at, design, size);
+			if (preview != null)
+				DesignerInspection.chargeWhatItWould(preview);
 			ran = 0;
 			soak = null;
 			return preview == null && finish(DesignerRun.NONE);

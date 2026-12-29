@@ -17,9 +17,6 @@ import net.minecraft.network.chat.Component;
 /** What the designer says of the parts that want servicing: what is the matter with each, and what sets it right. */
 final class DesignerWearText {
 
-	/** Most lines a tooltip gives them. */
-	private static final int MOST_LINES = 6;
-
 	private DesignerWearText() {
 	}
 
@@ -58,43 +55,22 @@ final class DesignerWearText {
 		return null;
 	}
 
-	static Component said(DesignerWear part) {
-		return line(part, 1);
-	}
-
-	/** The failures in a few words for the verdict, or null with none. */
-	static @Nullable Component failures(List<DesignerWear> wear) {
-		if (wear.isEmpty() || !wear.get(0)
-			.kind()
-			.failure())
-			return null;
-		long failed = wear.stream()
-			.filter(part -> part.kind()
-				.failure())
-			.count();
-		Component first = name(wear.get(0)
-			.kind());
-		return failed == 1 ? first : CELang.translate("designer.screen.faults", first, failed - 1)
-			.component();
-	}
-
-	/** Everything that wants servicing, a line to each kind of part. */
-	static List<Component> lines(List<DesignerWear> wear) {
+	/** Everything that wants servicing as problems of the build, one to each kind of part: a failure stops it, wear does not. */
+	static List<DesignerIssue> issues(List<DesignerWear> wear) {
 		// Worst first, so the first of each kind is its worst
-		Map<Alike, DesignerWear> worst = new LinkedHashMap<>();
-		Map<Alike, Integer> counts = new LinkedHashMap<>();
-		for (DesignerWear part : wear) {
-			Alike alike = new Alike(part.kind(), part.kit());
-			worst.putIfAbsent(alike, part);
-			counts.merge(alike, 1, Integer::sum);
+		Map<Alike, List<DesignerWear>> alike = new LinkedHashMap<>();
+		for (DesignerWear part : wear)
+			alike.computeIfAbsent(new Alike(part.kind(), part.kit()), key -> new ArrayList<>())
+				.add(part);
+		List<DesignerIssue> issues = new ArrayList<>();
+		for (List<DesignerWear> parts : alike.values()) {
+			DesignerWear worst = parts.get(0);
+			Component said = line(worst, parts.size());
+			issues.add(new DesignerIssue(worst.kind()
+				.failure() ? DesignerIssue.Severity.ERROR : DesignerIssue.Severity.NOTE, said, List.of(), parts.stream()
+					.map(DesignerWear::cell)
+					.toList()));
 		}
-		List<Component> lines = new ArrayList<>();
-		worst.forEach((alike, part) -> {
-			if (lines.size() < MOST_LINES)
-				lines.add(line(part, counts.get(alike)));
-		});
-		if (worst.size() > MOST_LINES)
-			lines.add(text("more", worst.size() - MOST_LINES));
-		return lines;
+		return issues;
 	}
 }

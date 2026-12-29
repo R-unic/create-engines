@@ -9,15 +9,13 @@ import com.createengines.content.pack.designer.DesignerGrid;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 
 /**
- * What the designer's view draws round the build: the sheet it stands on with its grid, the letters of the compass, and the outlines
- * of cells. The grid is flat strips, not lines, so it keeps its weight at every zoom and stays behind the build.
+ * What the designer's view draws round the build: the sheet it stands on with its grid, and the outlines of cells. The grid is flat
+ * strips, not lines, so it keeps its weight at every zoom and stays behind the build.
  */
 final class DesignerFloor {
 
@@ -73,18 +71,19 @@ final class DesignerFloor {
 		quads.addVertex(pose, x1, y, z0).setColor(r, g, b, a);
 	}
 
-	/** N, E, S and W beside the sheet, so "Shaft: east" can be found. {@code x, y} is the middle of the view. */
-	static void compass(GuiGraphics graphics, Font font, DesignerCamera camera, double x, double y, int layer) {
-		double midX = DesignerGrid.WIDTH / 2.0, midZ = DesignerGrid.DEPTH / 2.0, out = 0.9;
-		letter(graphics, font, "N", camera.project(midX, layer, -out), x, y);
-		letter(graphics, font, "S", camera.project(midX, layer, DesignerGrid.DEPTH + out), x, y);
-		letter(graphics, font, "W", camera.project(-out, layer, midZ), x, y);
-		letter(graphics, font, "E", camera.project(DesignerGrid.WIDTH + out, layer, midZ), x, y);
-	}
-
-	private static void letter(GuiGraphics graphics, Font font, String letter, double[] at, double x, double y) {
-		graphics.drawString(font, letter, (int) Math.round(x + at[0] - font.width(letter) / 2.0), (int) Math.round(y + at[1] - 4),
-			DesignerSkin.BRASS, false);
+	/** The floor of one cell, a frame and a faint fill: where a block would be put. */
+	static void square(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, BlockPos cell, int colour) {
+		VertexConsumer quads = buffer.getBuffer(RenderType.debugQuads());
+		Matrix4f pose = ms.last()
+			.pose();
+		float x = cell.getX(), z = cell.getZ(), y = cell.getY() + (camera.pitch() >= 0 ? 0.04f : -0.04f);
+		float edge = (float) (EDGE / camera.scale());
+		float alpha = (colour >>> 24) / 255f;
+		quad(quads, pose, x, z, x + 1, z + 1, y - (camera.pitch() >= 0 ? 0.01f : -0.01f), colour, alpha * 0.25f);
+		quad(quads, pose, x, z, x + 1, z + edge, y, colour, alpha);
+		quad(quads, pose, x, z + 1 - edge, x + 1, z + 1, y, colour, alpha);
+		quad(quads, pose, x, z, x + edge, z + 1, y, colour, alpha);
+		quad(quads, pose, x + 1 - edge, z, x + 1, z + 1, y, colour, alpha);
 	}
 
 	/**
@@ -93,17 +92,22 @@ final class DesignerFloor {
 	 * couple of cells, so they would show through the blocks before them.
 	 */
 	static void cells(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour) {
-		edges(ms, buffer, camera, cells, out, colour, 1);
+		edges(ms, buffer, camera, cells, out, colour, 1, EDGE);
+	}
+
+	/** As {@link #cells}, twice as wide: the blocks asked after. */
+	static void bold(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour) {
+		edges(ms, buffer, camera, cells, out, colour, 1, 2 * EDGE);
 	}
 
 	/** As {@link #cells}, with only a short stub of each edge at either end: a mark that leaves the block in view. */
 	static void corners(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour) {
-		edges(ms, buffer, camera, cells, out, colour, 0.2f);
+		edges(ms, buffer, camera, cells, out, colour, 0.25f, 1.5f * EDGE);
 	}
 
 	/** The twelve edges of each cell, {@code share} of each drawn: all of it, or that much from each of its ends. */
 	private static void edges(PoseStack ms, MultiBufferSource buffer, DesignerCamera camera, List<BlockPos> cells, double out, int colour,
-		float share) {
+		float share, float wide) {
 		if (cells.isEmpty())
 			return;
 		VertexConsumer quads = buffer.getBuffer(RenderType.debugQuads());
@@ -111,7 +115,7 @@ final class DesignerFloor {
 			.pose();
 		double[] eye = camera.at(0, 0, 1), middle = camera.at(0, 0, 0);
 		Vector3f view = new Vector3f((float) (eye[0] - middle[0]), (float) (eye[1] - middle[1]), (float) (eye[2] - middle[2]));
-		float half = (float) (EDGE / camera.scale()) / 2, grown = (float) out;
+		float half = (float) (wide / camera.scale()) / 2, grown = (float) out;
 		for (BlockPos cell : cells)
 			// Each of the twelve edges once: along each axis, at the four corners of the other two
 			for (int axis = 0; axis < 3; axis++)

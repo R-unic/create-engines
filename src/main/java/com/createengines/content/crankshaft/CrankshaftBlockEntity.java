@@ -477,6 +477,11 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		return rotation.alignedAt(renderTime, speed);
 	}
 
+	/** Stands the crank at {@code degrees} as of {@code renderTime}, for a view that turns its parts itself. */
+	public void pose(float renderTime, double degrees) {
+		rotation.follow(renderTime, degrees);
+	}
+
 	public @Nullable BlockPos primaryPos() {
 		return primaryPos;
 	}

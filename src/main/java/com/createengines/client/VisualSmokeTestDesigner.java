@@ -130,32 +130,45 @@ final class VisualSmokeTestDesigner {
 		drag(start + 347, 0, 0, -60);
 		STEPS.add(new Step(start + 352, () -> shot("designer_faults_below")));
 		drag(start + 353, 0, 0, 60);
+		diagnose(start + 356);
 
-		tabs(start + 356);
-		rowsAndDraft(start + 800);
-		worn(start + 900);
+		tabs(start + 380);
+		rowsAndDraft(start + 824);
+		worn(start + 924);
 
 		// The sizes a player's window gives: a full high definition one, a smaller one, and the smallest scaled screen there is
-		STEPS.add(new Step(start + 1005, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 1029, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(1920, 1080)));
-		over(start + 1012, at -> at.tabsX() + 77, at -> 10);
-		STEPS.add(new Step(start + 1030, () -> shot("designer_1920")));
-		STEPS.add(new Step(start + 1040, () -> Minecraft.getInstance()
+		over(start + 1036, at -> at.tabsX() + 77, at -> 10);
+		STEPS.add(new Step(start + 1054, () -> shot("designer_1920")));
+		STEPS.add(new Step(start + 1064, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(1280, 720)));
-		over(start + 1045, at -> at.tabsX() + 77, at -> 10);
-		STEPS.add(new Step(start + 1060, () -> shot("designer_1280")));
-		STEPS.add(new Step(start + 1062, () -> Minecraft.getInstance()
+		over(start + 1069, at -> at.tabsX() + 77, at -> 10);
+		STEPS.add(new Step(start + 1084, () -> shot("designer_1280")));
+		STEPS.add(new Step(start + 1086, () -> Minecraft.getInstance()
 			.getWindow()
 			.setWindowed(640, 480)));
-		over(start + 1067, at -> at.tabsX() + 77, at -> 10);
-		STEPS.add(new Step(start + 1080, () -> shot("designer_640")));
+		over(start + 1091, at -> at.tabsX() + 77, at -> 10);
+		STEPS.add(new Step(start + 1104, () -> shot("designer_640")));
 		// The list of controls is at its longest against the smallest screen
-		over(start + 1082, at -> at.toolX(7), at -> at.toolY(7));
-		STEPS.add(new Step(start + 1086, () -> shot("designer_640_help")));
-		STEPS.add(new Step(start + 1090,() -> Minecraft.getInstance()
+		over(start + 1106, at -> at.toolX(7), at -> at.toolY(7));
+		STEPS.add(new Step(start + 1110, () -> shot("designer_640_help")));
+		STEPS.add(new Step(start + 1114, () -> Minecraft.getInstance()
 			.stop()));
+	}
+
+	/** A problem found: its row pointed at, picked so the view goes to its blocks, and the next one by its key. */
+	private static void diagnose(int start) {
+		over(start + 1, at -> at.panelX() + 30, at -> 48);
+		STEPS.add(new Step(start + 5, () -> shot("designer_issue_pointed")));
+		click(start + 6, 0);
+		over(start + 7, 100, 90);
+		STEPS.add(new Step(start + 12, () -> shot("designer_issue_picked")));
+		press(start + 13, org.lwjgl.glfw.GLFW.GLFW_KEY_N);
+		STEPS.add(new Step(start + 18, () -> shot("designer_issue_next")));
+		press(start + 19, org.lwjgl.glfw.GLFW.GLFW_KEY_F);
 	}
 
 	/** The view's other uses, by their tabs: the curves of every size, then a test run on its sliders. */
@@ -174,7 +187,16 @@ final class VisualSmokeTestDesigner {
 		click(start + 309, 0);
 		over(start + 310, 90, 60);
 		STEPS.add(new Step(start + 340, () -> shot("designer_run_starting")));
-		STEPS.add(new Step(start + 420, () -> shot("designer_run")));
+		// Nearer, to see the parts move
+		over(start + 396, at -> DesignerLayout.VIEW_X + at.viewWidth() / 2, at -> DesignerLayout.VIEW_Y + 70);
+		scroll(start + 398, 4);
+		STEPS.add(new Step(start + 406, () -> shot("designer_run_near")));
+		STEPS.add(new Step(start + 408, () -> shot("designer_run_near_2")));
+		scroll(start + 410, -4);
+		STEPS.add(new Step(start + 418, () -> shot("designer_run")));
+		// A tick apart, so the parts are seen to have moved on rather than jumped
+		STEPS.add(new Step(start + 419, () -> shot("designer_run_2")));
+		STEPS.add(new Step(start + 420, () -> shot("designer_run_3")));
 		over(start + 422, at -> at.tabsX() + 15, at -> 10);
 		click(start + 423, 0);
 		over(start + 424, at -> at.panelX() + 38, at -> 60);

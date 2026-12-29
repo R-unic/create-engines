@@ -1217,14 +1217,6 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
-    "create_engines.designer.help.dial": {
-      "h": "e59dafb58eb5",
-      "t": "Régler un cadran de bloc"
-    },
-    "create_engines.designer.help.dial.key": {
-      "h": "e2293163b5a7",
-      "t": "Ctrl + molette"
-    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "Construction"
@@ -1272,14 +1264,6 @@
     "create_engines.designer.help.move.key": {
       "h": "465c4dbf4b41",
       "t": "Glisser avec le clic droit, Maj + flèches"
-    },
-    "create_engines.designer.help.next_dial": {
-      "h": "f44e3bbbef6f",
-      "t": "Passer à son cadran suivant"
-    },
-    "create_engines.designer.help.next_dial.key": {
-      "h": "90ddf1963abb",
-      "t": "Tab"
     },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
@@ -1344,6 +1328,18 @@
     "create_engines.designer.help.zoom.key": {
       "h": "2ba366c73a8b",
       "t": "Molette, + / -"
+    },
+    "create_engines.designer.issue.no_fuel": {
+      "h": "6d4c7562606a",
+      "t": "Pas de carburant"
+    },
+    "create_engines.designer.issue.not_working": {
+      "h": "02cd5632c12e",
+      "t": "Pas encore de moteur fonctionnel"
+    },
+    "create_engines.designer.issue.uneven": {
+      "h": "e500179a0793",
+      "t": "Allumage irrégulier"
     },
     "create_engines.designer.link.no_belt": {
       "h": "83cd20eb1a21",
@@ -1473,10 +1469,6 @@
       "h": "a4d56d97fdd7",
       "t": "Placer les pièces sur le sol de la grille"
     },
-    "create_engines.designer.screen.faults": {
-      "h": "a1c40bc99ab6",
-      "t": "%1$s, et %2$s de plus"
-    },
     "create_engines.designer.screen.firing": {
       "h": "1d99d0eaede7",
       "t": "Allumage"
@@ -1564,18 +1556,6 @@
     "create_engines.designer.screen.more_dials": {
       "h": "6be0d4471a0d",
       "t": " (Tab : suivant)"
-    },
-    "create_engines.designer.screen.no_fuel": {
-      "h": "3f32dbdca147",
-      "t": "Reliez un réservoir de carburant au moteur pour voir ses chiffres"
-    },
-    "create_engines.designer.screen.no_power": {
-      "h": "d03d4b150f91",
-      "t": "Ne produit aucune puissance : vérifiez son calage et son alimentation"
-    },
-    "create_engines.designer.screen.no_shaft": {
-      "h": "347689302b33",
-      "t": "Aucun rotor ne sort de la construction : elle ne ferait rien tourner"
     },
     "create_engines.designer.screen.none": {
       "h": "dc937b598926",
@@ -1801,10 +1781,6 @@
       "h": "a8283ade3185",
       "t": "Annuler"
     },
-    "create_engines.designer.screen.worn": {
-      "h": "89c92b524f83",
-      "t": "Pièces usées"
-    },
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "Se compacte à la taille %1$s"
@@ -1876,10 +1852,6 @@
     "create_engines.designer.wear.many": {
       "h": "29da788e7533",
       "t": "%1$s x %2$s"
-    },
-    "create_engines.designer.wear.more": {
-      "h": "3c56382759b4",
-      "t": "Et %1$s autres types"
     },
     "create_engines.designer.wear.piston": {
       "h": "f1da8c0d1fea",
@@ -4360,10 +4332,6 @@
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
       "t": "Une ouverture pour quatre culasses fournit presque tout l'air qu'elles peuvent respirer, tant à l'admission qu'à l'échappement : un V8 n'en requiert que deux de chaque. Des ouvertures contiguës ne comptent que pour moitié."
-    },
-    "create_engines.ponder.airflow.text_5": {
-      "h": "b36b0de0554b",
-      "t": "Une clé coupe ou rétablit la connexion du conduit sur la face ciblée, permettant à deux lignes de se côtoyer sans se raccorder."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",

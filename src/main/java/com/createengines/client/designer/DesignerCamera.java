@@ -73,6 +73,12 @@ public final class DesignerCamera {
 		scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * Math.pow(1.2, notches)));
 	}
 
+	/** Draws everything larger or smaller by {@code factor}, for a view that has changed size. */
+	public void resize(double factor) {
+		if (Double.isFinite(factor) && factor > 0)
+			scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, scale * factor));
+	}
+
 	/** Zooms with the point under a place of the view held still, so the wheel goes to what the mouse is on. */
 	public void zoom(double notches, double across, double down) {
 		double[] before = at(across, down, 0);

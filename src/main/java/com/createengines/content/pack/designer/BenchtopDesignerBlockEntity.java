@@ -60,6 +60,8 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** The build as saved; what {@link #build} is read from when first wanted, since a loading block has no level yet. */
 	private CompoundTag saved = new CompoundTag();
 	private @Nullable DesignerBuild build;
+	/** The build as the last short run left its parts, sent to be drawn; null when it is not an engine that runs. */
+	private @Nullable CompoundTag inspected;
 	private DesignerReport report = DesignerReport.EMPTY;
 	/** The report has been worked out from the build that stands now. */
 	private boolean reported;
@@ -179,6 +181,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		stopMeasuring();
 		stopTrial();
 		rated = false;
+		inspected = null;
 		DesignerBuild standing = build();
 		List<BlockPos> blocks = standing.blocks();
 		if (blocks.isEmpty()) {
@@ -215,7 +218,26 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			shaft = casing == null ? null : casing.face();
 		}
 		report = new DesignerReport(false, verdict.reason(), offenders, cylinders, faults, faulty, faultsAt, cells, shaft,
-			PackedEngine.fuelled(standing.level(), blocks, verdict.roles()), false, null, 0, List.of(), List.of());
+			PackedEngine.fuelled(standing.level(), blocks, verdict.roles()), false, null, 0, List.of(), List.of(), List.of());
+		if (verdict.accepted())
+			inspect(standing);
+	}
+
+	/** Runs the engine once, briefly, for what only a running one tells: its timing to draw it by, and why a cylinder is idle. */
+	private void inspect(DesignerBuild standing) {
+		DesignerInspection.Result ran;
+		try {
+			ran = DesignerInspection.of(level, worldPosition, standing, packSize());
+		} catch (IllegalArgumentException e) {
+			// More than a design may hold: it cannot be packed, so it is not run either
+			return;
+		}
+		if (ran == null)
+			return;
+		inspected = ran.seen();
+		// With no fuel nothing fires, and that is said once rather than of every cylinder
+		if (report.fuelled())
+			report = report.withFindings(ran.findings());
 	}
 
 	/** The casing the build would pack into, or null when it is more than a design may be. */
@@ -322,7 +344,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		// The build is laid out in a level of its own, which needs the world's: none before the block is in one
 		if (level == null)
 			return;
-		tag.put("Seen", build().seen());
+		tag.put("Seen", inspected != null ? inspected : build().seen());
 		long[] cells = build().links()
 			.cells()
 			.stream()
