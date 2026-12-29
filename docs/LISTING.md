@@ -223,7 +223,7 @@ changes how an existing engine behaves says so in its changelog. More on
   dial picks what it controls: Throttle, Governor, Fuel Cut, Compression Brake, Exhaust Brake, Turbo Wastegate,
   Supercharger Bypass or Nitrous. The signal it receives goes to every part of that kind in the design, wherever it is;
   goggles on it say how many there are. A running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
-  from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
+  from, higher and quieter the smaller it is, and a two-stroke keeps the ring of its full-length pipes: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
   not start itself: put a Starter or Heavy Starter against any side of its casing, pinion towards it, and power it as on a full
   engine: a drive and a redstone signal, a Hand Crank, or, for a spark engine with charged batteries in its design, a signal
   alone. An

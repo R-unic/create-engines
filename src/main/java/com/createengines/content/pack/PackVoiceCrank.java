@@ -17,7 +17,8 @@ import net.minecraft.world.phys.Vec3;
 /**
  * The crank a packed engine is heard through (benchtop designer, docs/ROADMAP-3.0.md). The engine note is made for a
  * crankshaft; this one stands at the pack's own block without being in the world, and is told what the pack's engine reports, as
- * it is to sound at the pack's size: quicker to fire, out of shorter pipes, and quieter. Client only.
+ * it is to sound at the pack's size: quicker to fire, out of shorter pipes (a two-stroke keeps its own), and quieter. Client
+ * only.
  */
 public final class PackVoiceCrank extends CrankshaftBlockEntity {
 

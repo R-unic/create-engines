@@ -96,8 +96,13 @@ public record EngineSound(int[] outlets, float[] pipes, boolean compression, flo
 		this(outlets, pipes, compression, precision, enclosure, muffles, rotary, 0);
 	}
 
-	/** The same shape built this many times smaller: its exhaust runs are that much shorter. */
+	/**
+	 * The same shape built this many times smaller: its exhaust runs are that much shorter. An engine heard as a two-stroke
+	 * keeps them as built: shortened, each firing's ring landed on a small hollow resonance in the pipe and the note bubbled.
+	 */
 	public EngineSound shrunk(int divisor) {
+		if (strokes.lead(outlets.length))
+			return this;
 		float[] held = new float[pipes.length];
 		for (int i = 0; i < held.length; i++)
 			held[i] = pipes[i] / divisor;
