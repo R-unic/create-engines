@@ -113,8 +113,12 @@ class HitboxFitTest {
 	@Test
 	void flatShapesFitTheirModels() throws IOException {
 		fit("black_box", PartBoxes.BLACK_BOX, "black_box/block");
-		fit("governor", PartBoxes.GOVERNOR, "governor/block");
-		fit("variable governor", PartBoxes.VARIABLE_GOVERNOR, "variable_governor/block");
+		// The flyweights and the lever are drawn moving in code: what each sweeps is held here, and their travel in
+		// GovernorMotionTest
+		fit("governor", PartBoxes.GOVERNOR, List.of(new double[] {1.8, 10, 1.8, 14.2, 15.1, 14.2},
+			new double[] {6.4, 14.2, 6.4, 9.6, 15.6, 9.6}), "governor/block");
+		fit("variable governor", PartBoxes.VARIABLE_GOVERNOR, List.of(new double[] {4.4, 14, 6.8, 11.6, 15.9, 9.2}),
+			"variable_governor/block");
 		fit("flare_stack", PartBoxes.FLARE_STACK, "flare_stack/block", "flare_stack/lit");
 		fit("alternator", PartBoxes.ALTERNATOR, List.of(SHAFT), "alternator/block");
 	}

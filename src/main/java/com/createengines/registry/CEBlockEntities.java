@@ -138,11 +138,13 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<GovernorBlockEntity> GOVERNOR = REGISTRATE
 		.blockEntity("governor", GovernorBlockEntity::new)
 		.validBlocks(CEBlocks.GOVERNOR)
+		.renderer(() -> com.createengines.client.GovernorRenderer::new)
 		.register();
 
 	public static final BlockEntityEntry<VariableGovernorBlockEntity> VARIABLE_GOVERNOR = REGISTRATE
 		.blockEntity("variable_governor", VariableGovernorBlockEntity::new)
 		.validBlocks(CEControlBlocks.VARIABLE_GOVERNOR)
+		.renderer(() -> com.createengines.client.GovernorRenderer::new)
 		.register();
 
 	public static final BlockEntityEntry<StarterBlockEntity> STARTER = REGISTRATE

@@ -2,8 +2,11 @@ package com.createengines.content.governor;
 
 import java.util.List;
 
+import com.createengines.config.CEClientConfig;
 import com.createengines.engine.ServerLimits;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.LoopSource;
+import com.createengines.content.MachineLoopSound;
 import com.createengines.content.SavedNumbers;
 import com.createengines.content.SentReading;
 import com.createengines.engine.EngineController;
@@ -11,6 +14,7 @@ import com.createengines.engine.Signals;
 import com.createengines.engine.sim.Governor;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.registry.CELang;
+import com.createengines.registry.CESounds;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType;
@@ -37,7 +41,8 @@ import net.minecraft.world.phys.Vec3;
  * position. A redstone signal on the block turns the setting down (see {@link Governor#commanded}); the block's own
  * output is for comparators only, so that it can't feed back into that input.
  */
-public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
+public class GovernorBlockEntity extends SmartBlockEntity
+	implements IHaveGoggleInformation, EngineMember, LoopSource {
 
 	/**
 	 * The target is stored as an exact speed in RPM. Above {@link #EXACT_MAX} the value panel sets it in these steps, or in
@@ -53,9 +58,16 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	/** Marks data written with the target in RPM; older data holds it in steps of {@link #COARSE_STEP}. */
 	private static final String EXACT_KEY = "ExactRpm";
 	private static final int SYNC_INTERVAL = 10;
+	/** The whirr's volume with the spindle running: it sits well under the engine. */
+	private static final float LOUDEST_WHIRR = 0.3f;
+	/** The spin, degrees a tick, from which the whirr is at its full level. */
+	private static final float FULL_WHIRR_SPIN = 20;
 	private static final BehaviourType<ScrollValueBehaviour> TARGET_TYPE = new BehaviourType<>("governed_speed");
 
 	public ScrollValueBehaviour target;
+
+	/** How the moving parts stand, stepped on the client. */
+	private final GovernorMotion motion = new GovernorMotion();
 
 	private int signal;
 	private boolean onEngine;
@@ -173,8 +185,14 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	@Override
 	public void tick() {
 		super.tick();
-		if (level == null || level.isClientSide)
+		if (level == null)
 			return;
+		if (level.isClientSide) {
+			animate(true);
+			if (loopLevel() > 0.02f)
+				MachineLoopSound.ensurePlaying(this, worldPosition, CESounds.GOVERNOR_WHIRR.get(), LOUDEST_WHIRR, this);
+			return;
+		}
 		if (sinceSync < SYNC_INTERVAL)
 			sinceSync++;
 		if (unsent && sinceSync >= SYNC_INTERVAL) {
@@ -183,6 +201,75 @@ public class GovernorBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			sent.sent(rpm, position, held);
 			sendData();
 		}
+	}
+
+	/** How the moving parts stand, for the renderer. */
+	public GovernorMotion motion() {
+		return motion;
+	}
+
+	/** One client tick of the moving parts. In a miniature of an engine that stands still, not {@code running}, they run down. */
+	public void animate(boolean running) {
+		motion.tick(running ? Math.abs(rpm) : 0, held, leverCommand());
+	}
+
+	/** The speed the engine last told it, RPM; 0 off one. */
+	public float readSpeed() {
+		return rpm;
+	}
+
+	/** The speed it was holding when the engine last told it. */
+	public float readHeld() {
+		return held;
+	}
+
+	/** Takes what was read of this governor elsewhere, for one drawn in a miniature, which nothing syncs. */
+	public void show(float rpm, float held, int command) {
+		this.rpm = rpm;
+		this.held = held;
+		showCommand(command);
+	}
+
+	/** The redstone signal that goes with {@link #show}, which only a hand throttle draws. */
+	protected void showCommand(int command) {
+	}
+
+	/** The redstone strength a hand throttle's lever is drawn at; a Governor has none. */
+	protected int leverCommand() {
+		return 0;
+	}
+
+	@Override
+	public float loopLevel() {
+		return Math.min(1, motion.speed() / FULL_WHIRR_SPIN);
+	}
+
+	/** Lower and slower than the recording as it winds up, higher than it at speed. */
+	@Override
+	public float loopPitch() {
+		return 0.7f + 0.8f * motion.speed() / GovernorMotion.MOST_SPIN;
+	}
+
+	/** The spindle runs down on its own after the engine stops. */
+	@Override
+	public boolean loopCoasts() {
+		return true;
+	}
+
+	/** The motion already has the spindle's weight, so the sound keeps close behind it. */
+	@Override
+	public float loopSpinUp() {
+		return 0.3f;
+	}
+
+	@Override
+	public float loopSpinDown() {
+		return 0.3f;
+	}
+
+	@Override
+	public float loopVolume() {
+		return CEClientConfig.mechanicalVolume();
 	}
 
 	@Override

@@ -5,7 +5,8 @@ from models.core import AXIS, AXIS_TOP, BRASS, BRASS_CASING, CASING, DARK, IRON,
 
 def variable_governor():
     """A Governor's taller brother: the same plate and casing, high enough for two dials, and on its lid a hand throttle,
-    a lever standing in a brass gate with a red knob."""
+    a lever standing in a brass gate with a red knob. The lever is drawn by GovernorRenderer, which throws it with the
+    redstone signal; the item holds it toward the low end."""
     textures = {"plate": IRON, "body": BRASS_CASING, "lid": BRASS, "lever": IRON_BLOCK, "knob": RED,
                 "vent": IRON_BLOCK, "bolt": BRASS, "particle": BRASS_CASING}
     elements = [
@@ -17,9 +18,6 @@ def variable_governor():
         box((4, 13, 9), (12, 14, 10.2), "lid"),
         box((4, 13, 7), (5, 14, 9), "lid"),
         box((11, 13, 7), (12, 14, 9), "lid"),
-        # The lever and its knob, resting toward the low end
-        box((6.4, 13, 7.4), (7.6, 15, 8.6), "lever"),
-        box((5.8, 15, 6.8), (8.2, 16, 9.2), "knob"),
         # A vent plate on each side, between the two dials
         box((4, 6.2, 1.6), (12, 7.8, 2), "vent"),
         box((4, 6.2, 14), (12, 7.8, 14.4), "vent"),
@@ -30,7 +28,16 @@ def variable_governor():
         for z in (1.2, 13.8):
             elements.append(box((x, 2, z), (x + 1, 2.6, z + 1), "bolt"))
     write("variable_governor/block", textures, elements)
-    write_item("variable_governor/item", "variable_governor/block")
+
+    # Upright about its pivot down in the casing, which is what the renderer turns it on
+    lever = [box((7.4, 11.5, 7.4), (8.6, 14.8, 8.6), "lever"), box((6.8, 14.7, 6.8), (9.2, 15.8, 9.2), "knob")]
+    write("variable_governor/lever", textures, lever)
+    low = []
+    for element in lever:
+        turned = dict(element)
+        turned["rotation"] = {"angle": 22.5, "axis": "z", "origin": [8, 11.5, 8]}
+        low.append(turned)
+    write("variable_governor/item", textures, elements + low)
 
 
 BRAKE_TEXTURES = {"iron": IRON, "dark": DARK, "brass": BRASS, "pin": IRON_BLOCK, "cap": RED, "bearing": CASING,

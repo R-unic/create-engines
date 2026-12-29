@@ -181,6 +181,12 @@ public final class CEPartialModels {
 		return models;
 	}
 
+	/** A Governor's turning spindle, the sleeve that rides up it and one flyweight on its arm; a Variable Governor's lever. */
+	public static final PartialModel GOVERNOR_SPINDLE = block("governor/spindle");
+	public static final PartialModel GOVERNOR_SLEEVE = block("governor/sleeve");
+	public static final PartialModel GOVERNOR_WEIGHT = block("governor/weight");
+	public static final PartialModel VARIABLE_GOVERNOR_LEVER = block("variable_governor/lever");
+
 	private static PartialModel block(String path) {
 		return PartialModel.of(CreateEngines.asResource("block/" + path));
 	}

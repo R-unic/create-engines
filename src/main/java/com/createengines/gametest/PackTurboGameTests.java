@@ -43,7 +43,7 @@ public class PackTurboGameTests {
 		return captured(helper);
 	}
 
-	private static PackedDesign captured(GameTestHelper helper) {
+	static PackedDesign captured(GameTestHelper helper) {
 		List<BlockPos> blocks = new ArrayList<>();
 		for (int x = 0; x <= 7; x++)
 			for (int y = 1; y <= 6; y++)

@@ -119,6 +119,20 @@ public class VariableGovernorGameTests {
 		});
 	}
 
+	/** The client throws the lever by what it is sent, so the signal has to reach it with no engine asking. */
+	@GameTest(template = "empty")
+	public static void theLeverHearsTheSignalOffAnEngine(GameTestHelper helper) {
+		VariableGovernorBlockEntity governor = place(helper, AT);
+		signal(helper, SIGNAL, 12);
+		helper.runAfterDelay(10, () -> {
+			int sent = governor.getUpdateTag(helper.getLevel()
+				.registryAccess())
+				.getInt("Command");
+			helper.assertTrue(sent == 12, "The client is told signal 12, it got " + sent);
+			helper.succeed();
+		});
+	}
+
 	@GameTest(template = "empty")
 	public static void eachValuePanelSetsItsOwnDial(GameTestHelper helper) {
 		VariableGovernorBlockEntity governor = place(helper, AT);
