@@ -146,16 +146,9 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		return Math.max(minIdle(), Math.min(maxIdle(), idle.getValue())) * IDLE_STEP / 100d;
 	}
 
-	/** A signal handed to a throttle no redstone can be stood against, buried inside a packed engine's design. Not saved. */
-	private int handed;
-
-	public void hand(int signal) {
-		handed = signal;
-	}
-
 	/** How far open the valve is now, from the idle stop at no signal to 1 at full redstone strength. */
 	public double opening() {
-		return Throttle.opening(idleFraction(), wideFraction(), level == null ? 0 : Math.max(handed, Signals.bestNeighbour(level, worldPosition)));
+		return Throttle.opening(idleFraction(), wideFraction(), level == null ? 0 : Signals.bestNeighbour(level, worldPosition));
 	}
 
 	@Override

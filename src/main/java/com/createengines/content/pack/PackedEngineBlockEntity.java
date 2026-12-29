@@ -89,6 +89,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 
 	/** The starters against the casing, the only thing that turns a stopped engine over. */
 	private final PackStarters starters = new PackStarters(this);
+	/** The controllers against the casing, the only way redstone reaches the design. */
+	private final PackControls controls = new PackControls(this);
 
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
@@ -101,6 +103,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 
 	private void stopEngine() {
 		starters.release();
+		controls.release();
 		if (engine != null)
 			engine.close();
 		engine = null;
@@ -318,7 +321,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			sendData();
 		}
 		starters.look();
-		engine.signals(this::signal);
+		controls.feed(engine);
 		if (casing != null && engine.cooled() && level.getGameTime() % AIR_EVERY == 0)
 			engine.air(this::blowing, carried.speed(level, worldPosition, AIR_EVERY));
 		// An overstressed line has stopped everything on it, so nothing draws on the engine
@@ -384,17 +387,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	/** How fast the pack is carried, for its radiators. */
 	private final AirAbout carried = new AirAbout();
 
-	/** Where the casing's cells and those beside it are read from, moved for each: water and signals are asked for every tick. */
+	/** Where the casing's cells and those beside it are read from, moved for each: water is asked for every tick. */
 	private final BlockPos.MutableBlockPos beside = new BlockPos.MutableBlockPos();
-
-	/** The strongest redstone signal any cell of the casing receives on its {@code face} side. */
-	private int signal(Direction face) {
-		int best = 0;
-		for (int i = 0; outside(face, i); i++)
-			if (level.isLoaded(beside) && !starters.claims(beside))
-				best = Math.max(best, level.getSignal(beside, face));
-		return best;
-	}
 
 	/** The fastest fan or propeller blowing at any cell of the casing's {@code face} side, RPM. */
 	private double blowing(Direction face) {

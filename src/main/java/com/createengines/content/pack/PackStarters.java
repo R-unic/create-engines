@@ -9,7 +9,6 @@ import com.createengines.engine.EngineMount;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
 
 /**
@@ -25,7 +24,6 @@ final class PackStarters implements EngineMount {
 	private final PackedEngineBlockEntity pack;
 	private List<StarterBlockEntity> found = new ArrayList<>();
 	private List<StarterBlockEntity> before = new ArrayList<>();
-	private final BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
 	private int wait;
 
 	PackStarters(PackedEngineBlockEntity pack) {
@@ -68,19 +66,6 @@ final class PackStarters implements EngineMount {
 		wait = 0;
 	}
 
-	/**
-	 * Whether what stands at {@code pos} is a starter's: the starter, or anything against it. On a casing of several cells a lever
-	 * or redstone block beside a starter also touches the casing, and powering the starter must not work the design's face too.
-	 */
-	boolean claims(BlockPos pos) {
-		for (int i = 0; i < found.size(); i++)
-			if (found.get(i)
-				.getBlockPos()
-				.distManhattan(pos) <= 1)
-				return true;
-		return false;
-	}
-
 	private boolean engages(StarterBlockEntity starter) {
 		PackCasing casing = pack.casing();
 		if (casing == null)
@@ -99,34 +84,19 @@ final class PackStarters implements EngineMount {
 
 	/** Looks at the layer of cells outside each face of the casing for starters pointing in. */
 	private void search() {
-		PackCasing casing = pack.casing();
 		Level level = pack.getLevel();
-		if (casing == null || level == null || casing.volume() > PackSize.MAX_CELLS)
+		if (pack.casing() == null || level == null || pack.casing()
+			.volume() > PackSize.MAX_CELLS)
 			return;
 		List<StarterBlockEntity> old = found;
 		found = before;
 		found.clear();
 		before = old;
-		BlockPos corner = casing.corner(pack.getBlockPos());
-		BlockPos cells = casing.cells();
-		for (Direction face : Direction.values()) {
-			Direction.Axis axis = face.getAxis();
-			int out = face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? axis.choose(cells.getX(), cells.getY(), cells.getZ())
-				: -1;
-			int wide = axis == Direction.Axis.X ? 1 : cells.getX();
-			int tall = axis == Direction.Axis.Y ? 1 : cells.getY();
-			int deep = axis == Direction.Axis.Z ? 1 : cells.getZ();
-			for (int x = 0; x < wide; x++)
-				for (int y = 0; y < tall; y++)
-					for (int z = 0; z < deep; z++) {
-						at.set(corner.getX() + (axis == Direction.Axis.X ? out : x), corner.getY() + (axis == Direction.Axis.Y ? out : y),
-							corner.getZ() + (axis == Direction.Axis.Z ? out : z));
-						if (level.isLoaded(at) && level.getBlockEntity(at) instanceof StarterBlockEntity starter
-							&& starter.getBlockState()
-								.getValue(StarterBlock.FACING) == face.getOpposite())
-							found.add(starter);
-					}
-		}
+		PackSides.each(pack, (at, face) -> {
+			if (level.isLoaded(at) && level.getBlockEntity(at) instanceof StarterBlockEntity starter && starter.getBlockState()
+				.getValue(StarterBlock.FACING) == face.getOpposite())
+				found.add(starter);
+		});
 		for (StarterBlockEntity starter : old)
 			if (!starter.isRemoved() && !found.contains(starter))
 				starter.detachFromEngine();

@@ -8,6 +8,7 @@ import java.util.function.ToIntFunction;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.pack.controller.ControlTarget;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
@@ -71,7 +72,7 @@ public final class PackedEngine {
 	private final List<BlockPos> blocks;
 	private final PackPorts ports;
 	private final PackStores stores;
-	private final PackSignals signals;
+	private final PackWiring wiring;
 	private @Nullable IFluidHandler fluids;
 	/** What clients are told of the stores' levels, set once by {@link #start}. */
 	private PackTanks tanks;
@@ -90,7 +91,7 @@ public final class PackedEngine {
 		this.stores = stores;
 		this.design = design;
 		this.blocks = blocks;
-		this.signals = PackSignals.of(design, blocks);
+		this.wiring = new PackWiring(design, blocks);
 		this.size = size;
 		this.crank = crank;
 		this.ratios = ratios;
@@ -217,9 +218,16 @@ public final class PackedEngine {
 		return tanks;
 	}
 
-	/** Hands the design the redstone the pack's faces receive ({@link PackSignals}); call before {@link #tick}. */
-	public void signals(ToIntFunction<Direction> faces) {
-		signals.feed(faces);
+	/** Hands the design what the pack's controllers receive, by {@link ControlTarget}; call before {@link #tick}. */
+	public void wire(int[] signals) {
+		EngineController controller = crank.controller();
+		if (controller != null)
+			wiring.wire(signals, controller.layout());
+	}
+
+	/** How many parts of the engine a controller set to {@code target} works. */
+	public int controlled(ControlTarget target) {
+		return wiring.count(target);
 	}
 
 	/** Whether the design has radiators, which the air outside the pack cools. */

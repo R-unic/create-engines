@@ -1,7 +1,11 @@
 package com.createengines.content.pack;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.engine.Wiring;
 import com.simibubi.create.Create;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -21,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * entity by its position in the level but clears it by its offset from the corner, so it never clears one: a tank put where a
  * pump was would keep the pump's block entity, join no pipe and count as loose.
  */
-public class DesignLevel extends SchematicLevel {
+public class DesignLevel extends SchematicLevel implements Wiring {
 
 	/** Where its sounds and particles come out, or null for a level nobody is to notice, such as one only being measured. */
 	private @Nullable DesignOutlet outlet;
@@ -29,8 +33,26 @@ public class DesignLevel extends SchematicLevel {
 	private @Nullable Level world;
 	private @Nullable BlockPos site;
 
+	/** The signals the pack's controllers hand its blocks. Not saved. */
+	private final Map<BlockPos, Integer> wires = new HashMap<>();
+
 	public DesignLevel(BlockPos corner, Level world) {
 		super(corner, world);
+	}
+
+	@Override
+	public int wired(BlockPos pos) {
+		return wires.isEmpty() ? 0 : wires.getOrDefault(pos, 0);
+	}
+
+	/** Hands the blocks at {@code parts} a signal; {@link #unwire} first. */
+	void wire(Iterable<BlockPos> parts, int signal) {
+		for (BlockPos pos : parts)
+			wires.put(pos.immutable(), signal);
+	}
+
+	void unwire() {
+		wires.clear();
 	}
 
 	/** Where the parts of this design are, for one that asks about its surroundings. */

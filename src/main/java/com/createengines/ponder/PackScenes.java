@@ -1,5 +1,6 @@
 package com.createengines.ponder;
 
+import com.createengines.content.pack.controller.PackControllerBlock;
 import com.createengines.content.starter.StarterBlock;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEPackBlocks;
@@ -235,12 +236,21 @@ public final class PackScenes {
 			.placeNearTarget();
 		scene.idle(140);
 
+		BlockPos controller = util.grid()
+			.at(2, 1, 4);
+		scene.world()
+			.setBlock(controller, CEPackBlocks.PACK_CONTROLLER.getDefaultState()
+				.setValue(PackControllerBlock.FACING, Direction.NORTH), false);
+		scene.world()
+			.showSection(util.select()
+				.position(controller), Direction.NORTH);
+		scene.idle(10);
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("Redstone on a face reaches the blocks on that face, so a Throttle built in still takes a lever. Pipe oil and coolant into any face, fuel where the design's pipes reach its edge, or anywhere if none do.")
+			.text("Redstone goes in through a Pack Controller set against it: its dial picks what it controls, a Throttle or a fuel cut among them. Pipe oil and coolant into any face, fuel where the design's pipes reach its edge, or anywhere if none do.")
 			.pointAt(util.vector()
-				.blockSurface(pack, Direction.NORTH))
+				.topOf(controller))
 			.placeNearTarget();
 		scene.idle(140);
 

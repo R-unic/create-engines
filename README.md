@@ -50,7 +50,7 @@ engine's layout and every dial, copies the tune to another engine of the same bu
 carry, exports it as a Create schematic or as text, and hangs on the wall in a Framed Blueprint.
 
 The **Benchtop Designer** packs a whole engine into a small block, the **Packed Engine**, at a half, a quarter or an eighth of
-its size: it is cranked by a Starter put against it, runs, shows itself in miniature, takes redstone on its faces, makes less
+its size: it is cranked by a Starter put against it, runs, shows itself in miniature, takes redstone through a Pack Controller, makes less
 power and sheds much less heat, and
 unpacks to full size with a sneak and wrench, into a space outlined while you hold the wrench; an empty-hand right-click says
 how to use it. An Alternator in the design charges its batteries and takes its share of the pack's output; a flat battery

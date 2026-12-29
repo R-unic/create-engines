@@ -23,7 +23,20 @@ final class CEPackLang {
 		raw("pack.help.fuel.faces", "Fuel: pipe it into the %1$s face, or pour it in with a bucket or Jerry Can");
 		raw("pack.help.fuel.unknown", "Fuel: pipe it in where the design's pipes reach the edge, or any face if none do");
 		raw("pack.help.fluids", "Oil and coolant: pipe or pour into any face");
-		raw("pack.help.redstone", "Redstone: a signal on a face reaches the design's parts on that side, such as a Throttle");
+		raw("pack.help.redstone", "Redstone: put a Pack Controller against it, set what it controls on its dial, and power the controller");
+		raw("value.pack_control", "Controls");
+		raw("pack_control.throttle", "Throttle");
+		raw("pack_control.governor", "Governor");
+		raw("pack_control.fuel_cut", "Fuel Cut");
+		raw("pack_control.compression_brake", "Compression Brake");
+		raw("pack_control.exhaust_brake", "Exhaust Brake");
+		raw("pack_control.turbo", "Turbo Wastegate");
+		raw("pack_control.supercharger", "Supercharger Bypass");
+		raw("pack_control.nitrous", "Nitrous");
+		raw("goggles.pack_control", "Pack Controller: %1$s");
+		raw("goggles.pack_control.no_pack", "Not against a running Packed Engine");
+		raw("goggles.pack_control.none", "The engine has no such part");
+		raw("goggles.pack_control.parts", "Parts: %1$s, signal %2$s");
 		raw("pack.help.unpack",
 			"Unpack: sneak and wrench it. It needs %1$s x %2$s x %3$s blocks, reaching away from you; hold a wrench on it to see where");
 		raw("pack.help.parts", "No room? Break it, load it onto a Benchtop Designer and press Clear to get the parts back");

@@ -310,6 +310,12 @@ public final class CEBlockEntities {
 		.renderer(() -> com.createengines.client.PackedEngineRenderer::new)
 		.register();
 
+	public static final BlockEntityEntry<com.createengines.content.pack.controller.PackControllerBlockEntity> PACK_CONTROLLER = REGISTRATE
+		.blockEntity("pack_controller", com.createengines.content.pack.controller.PackControllerBlockEntity::new)
+		.validBlocks(CEPackBlocks.PACK_CONTROLLER)
+		.renderer(() -> com.simibubi.create.foundation.blockEntity.renderer.SmartBlockEntityRenderer::new)
+		.register();
+
 	public static final BlockEntityEntry<com.createengines.content.pack.PackedPartBlockEntity> PACKED_PART = REGISTRATE
 		.blockEntity("packed_engine_part", com.createengines.content.pack.PackedPartBlockEntity::new)
 		.validBlocks(CEPackBlocks.PACKED_PART)

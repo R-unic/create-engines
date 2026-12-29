@@ -62,7 +62,7 @@ public final class CECreativeOrder {
 		"timing_tool", "headphones",
 		"dry_cell", "battery", "large_battery",
 		"blueprint", "framed_blueprint", "bank_builder", "maker_plate", "service_kit", "creative_service_kit", "benchtop_designer",
-		"half_pack_casing", "quarter_pack_casing", "eighth_pack_casing", "engine_plan", "engine_assembly", "packed_engine"));
+		"half_pack_casing", "quarter_pack_casing", "eighth_pack_casing", "engine_plan", "engine_assembly", "packed_engine", "pack_controller"));
 
 	/** The section of an item with no place: it has a header of its own, after every other. */
 	public static final String OTHER = "other";

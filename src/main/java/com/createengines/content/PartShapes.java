@@ -56,6 +56,7 @@ public final class PartShapes {
 	public static final VoxelShape EXHAUST_BRAKE_BODY = union(PartBoxes.EXHAUST_BRAKE);
 	public static final VoxelShape FLARE_STACK = union(PartBoxes.FLARE_STACK);
 	public static final VoxelShape[] STARTER = directional(PartBoxes.STARTER);
+	public static final VoxelShape[] PACK_CONTROLLER = directional(PartBoxes.PACK_CONTROLLER);
 	public static final VoxelShape[] AIR_INTAKE = directional(PartBoxes.AIR_INTAKE);
 	public static final VoxelShape[] EXHAUST_OUTLET = directional(PartBoxes.EXHAUST_OUTLET);
 	public static final VoxelShape[] TURBOCHARGER = directional(PartBoxes.TURBOCHARGER);
