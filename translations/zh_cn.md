@@ -2,11 +2,11 @@
 
 | | Lines |
 |---|---|
-| In the English | 1965 |
+| In the English | 1979 |
 | Translated and shipped | 1940 |
 | of which written by people | 34 |
 | of which made by the machine | 1906 |
-| Still English | 25 |
+| Still English | 39 |
 
 A share counts the lines of the English that have a translation in the file that ships. It says nothing about how good those lines are: a line a person wrote is the only one a native speaker has read.
 
