@@ -24,10 +24,15 @@ public final class Signals {
 	private Signals() {
 	}
 
+	/** What a {@link Wiring} level hands the block at {@code pos}, 0 in any other. */
+	private static int handed(Level level, BlockPos pos) {
+		return level instanceof Wiring wiring ? wiring.wired(pos) : 0;
+	}
+
 	/** The strongest signal the block at {@code pos} receives from any side: {@code level.getBestNeighborSignal(pos)}. */
 	public static int bestNeighbour(Level level, BlockPos pos) {
 		BlockPos.MutableBlockPos probe = PROBE.get();
-		int best = 0;
+		int best = handed(level, pos);
 		for (Direction side : SIDES) {
 			if (!readable(level, probe.setWithOffset(pos, side)))
 				continue;
@@ -46,7 +51,7 @@ public final class Signals {
 	 */
 	public static int bestNeighbourIgnoring(Level level, BlockPos pos, Predicate<BlockState> ignored) {
 		BlockPos.MutableBlockPos probe = PROBE.get();
-		int best = 0;
+		int best = handed(level, pos);
 		for (Direction side : SIDES) {
 			if (!readable(level, probe.setWithOffset(pos, side)) || ignored.test(level.getBlockState(probe)))
 				continue;
@@ -61,6 +66,8 @@ public final class Signals {
 
 	/** Whether the block at {@code pos} receives any signal at all: {@code level.hasNeighborSignal(pos)}. */
 	public static boolean hasNeighbour(Level level, BlockPos pos) {
+		if (handed(level, pos) > 0)
+			return true;
 		BlockPos.MutableBlockPos probe = PROBE.get();
 		for (Direction side : SIDES)
 			if (readable(level, probe.setWithOffset(pos, side)) && level.getSignal(probe, side) > 0)

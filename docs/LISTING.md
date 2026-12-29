@@ -219,12 +219,14 @@ changes how an existing engine behaves says so in its changelog. More on
   With Create: Pipes'n Physics installed, a pack fills from any tank above its inlet and from a pump, however full its oil
   and coolant are, and its fuel, oil and coolant no longer run out into lower or emptier tanks. Used oil then leaves through
   the underside, to a turning pump sucking it out of any face, or by hand.
-  Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
-  still works, and a running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
+  Redstone goes into a pack through a **Pack Controller** (brass casing, a brass sheet and two redstone) set against it. Its
+  dial picks what it controls: Throttle, Governor, Fuel Cut, Compression Brake, Exhaust Brake, Turbo Wastegate,
+  Supercharger Bypass or Nitrous. The signal it receives goes to every part of that kind in the design, wherever it is;
+  goggles on it say how many there are. A running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
   from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
   not start itself: put a Starter or Heavy Starter against any side of its casing, pinion towards it, and power it as on a full
   engine: a drive and a redstone signal, a Hand Crank, or, for a spark engine with charged batteries in its design, a signal
-  alone. A lever or redstone block beside the starter powers the starter only, not the face of the pack it also touches. An
+  alone. An
   Alternator in the design charges its batteries, and what it takes comes off what the pack offers; a spark pack whose
   battery is flat starts from a drive or a Hand Crank on its starter, which charges it as it cranks. Gears or a chain on
   the pack's shaft change the speed it turns at, not the stress it offers. An Encased Fan built into the design blows on

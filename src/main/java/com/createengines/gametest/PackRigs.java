@@ -59,7 +59,7 @@ final class PackRigs {
 		set(helper, at.relative(power), Blocks.REDSTONE_BLOCK.defaultBlockState());
 	}
 
-	/** Takes a starter away with its motor and its redstone block, which would otherwise reach the casing once no starter claims it. */
+	/** Takes a starter away with its motor and its redstone block. */
 	static void clear(GameTestHelper helper, BlockPos at) {
 		set(helper, at, Blocks.AIR.defaultBlockState());
 		for (Direction side : Direction.values())

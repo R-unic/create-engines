@@ -53,6 +53,13 @@ public final class PartBoxes {
 		{4, 12, 4, 12, 15, 12}};
 
 	/** Starter: the base and motor, the drive end flange, the pinion, and the solenoid on the side. Output up. */
+	/** Facing up: the lugs that stand against the pack on top, the box, the lamp on its far side. */
+	public static final double[][] PACK_CONTROLLER = {
+		{4, 13, 4, 12, 16, 12},
+		{2, 5, 2, 14, 13, 14},
+		{5, 3, 5, 11, 5, 11},
+	};
+
 	public static final double[][] STARTER = {
 		{3, 0, 3, 13, 10, 13},
 		{2, 10, 2, 14, 12, 14},

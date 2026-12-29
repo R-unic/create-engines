@@ -122,6 +122,7 @@ class HitboxFitTest {
 	@Test
 	void directionalShapesFitTheirModelsFacingUp() throws IOException {
 		fit("starter", PartBoxes.STARTER, "starter/block");
+		fit("pack_controller", PartBoxes.PACK_CONTROLLER, "pack_controller/block");
 		fit("air_intake", PartBoxes.AIR_INTAKE, "air_intake/block");
 		fit("exhaust_outlet", PartBoxes.EXHAUST_OUTLET, "exhaust_outlet/block");
 		fit("turbocharger", PartBoxes.TURBOCHARGER, "turbocharger/block");

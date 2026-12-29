@@ -7,6 +7,7 @@ import com.createengines.content.pack.BenchtopDesignerBlock;
 import com.createengines.content.pack.PackedEngineBlock;
 import com.createengines.content.pack.PackedEngineItem;
 import com.createengines.content.pack.PackedPartBlock;
+import com.createengines.content.pack.controller.PackControllerBlock;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.foundation.data.AssetLookup;
 import com.simibubi.create.foundation.data.BlockStateGen;
@@ -80,6 +81,18 @@ public final class CEPackBlocks {
 					.rotationY(((int) state.getValue(BenchtopDesignerBlock.FACING)
 						.toYRot() + 180) % 360)
 					.build()))
+			.item()
+			.transform(ModelGen.customItemModel())
+			.register();
+
+	/** Takes redstone into a packed engine: {@link PackControllerBlock}. */
+	public static final BlockEntry<PackControllerBlock> PACK_CONTROLLER =
+		REGISTRATE.block("pack_controller", PackControllerBlock::new)
+			.initialProperties(SharedProperties::softMetal)
+			.properties(p -> part(p)
+				.mapColor(MapColor.METAL))
+			.transform(TagGen.pickaxeOnly())
+			.blockstate((c, p) -> BlockStateGen.directionalBlockIgnoresWaterlogged(c, p, s -> AssetLookup.partialBaseModel(c, p)))
 			.item()
 			.transform(ModelGen.customItemModel())
 			.register();

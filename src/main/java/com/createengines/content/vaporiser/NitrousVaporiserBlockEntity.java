@@ -169,7 +169,7 @@ public class NitrousVaporiserBlockEntity extends SmartBlockEntity implements IHa
 
 	/** Switched on by a redstone signal. */
 	public boolean switchedOn() {
-		return level != null && level.hasNeighborSignal(worldPosition);
+		return level != null && com.createengines.engine.Signals.hasNeighbour(level, worldPosition);
 	}
 
 	/** Switched on and holding liquid: the cylinders downstream breathe nitrous. */

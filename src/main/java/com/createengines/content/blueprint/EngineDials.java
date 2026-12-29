@@ -168,6 +168,9 @@ public final class EngineDials {
 			e -> ((CastFlywheelBlockEntity) e).springPack));
 		add(t, CEBlocks.BLACK_BOX,
 			new Dial("replay", 0, FlightRecorder.REPLAY_STEPS, e -> ((BlackBoxBlockEntity) e).replay));
+		add(t, com.createengines.registry.CEPackBlocks.PACK_CONTROLLER, new Dial("controls", 0,
+			com.createengines.content.pack.controller.ControlTarget.values().length - 1,
+			e -> ((com.createengines.content.pack.controller.PackControllerBlockEntity) e).target));
 		table = t;
 		return t;
 	}

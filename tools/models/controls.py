@@ -55,6 +55,24 @@ def compression_brake():
     write("compression_brake/item", textures, body + [shaft((6.5, 0, 6.5), (9.5, 16, 9.5))])
 
 
+def pack_controller():
+    """A brass box that stands on a packed engine's casing (drawn facing up, the pack above): a plug into it, a dial plate on
+    each side, and a red lamp on the far end."""
+    textures = {"body": BRASS_CASING, "plug": IRON_BLOCK, "plate": IRON, "lamp": RED, "bolt": BRASS, "particle": BRASS_CASING}
+    elements = [
+        box((4, 13, 4), (12, 16, 12), "plug"),
+        box((2, 5, 2), (14, 13, 14), "body"),
+        box((5, 3, 5), (11, 5, 11), "lamp"),
+        box((4, 6.5, 1.6), (12, 11.5, 2), "plate"),
+        box((4, 6.5, 14), (12, 11.5, 14.4), "plate"),
+        box((1.6, 6.5, 4), (2, 11.5, 12), "plate"),
+        box((14, 6.5, 4), (14.4, 11.5, 12), "plate"),
+    ]
+    write("pack_controller/block", textures, elements)
+    write_item("pack_controller/item", "pack_controller/block")
+
+
 def controls():
+    pack_controller()
     variable_governor()
     compression_brake()
