@@ -144,8 +144,8 @@ public final class StarterWhirSound extends AbstractTickableSoundInstance {
 			EngineSummary summary = engine.summary();
 			if (summary != null) {
 				caught = summary.state() == EngineState.RUNNING || summary.state() == EngineState.OVERLOADED;
-				if (summary.cylinders() > 0)
-					cylinders = summary.cylinders();
+				if (summary.firingsPerCycle() > 0)
+					cylinders = summary.firingsPerCycle();
 				diesel = summary.sound() != null && summary.sound()
 					.compression();
 			}

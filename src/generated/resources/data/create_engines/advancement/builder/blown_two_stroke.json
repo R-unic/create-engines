@@ -1,0 +1,30 @@
+{
+  "parent": "create_engines:builder/ring_ding",
+  "criteria": {
+    "builder/blown_two_stroke": {
+      "conditions": {
+        "event": "two_stroke_blown"
+      },
+      "trigger": "create_engines:event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_engines.builder.blown_two_stroke.desc"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "create_engines:supercharger"
+    },
+    "title": {
+      "translate": "advancement.create_engines.builder.blown_two_stroke"
+    }
+  },
+  "requirements": [
+    [
+      "builder/blown_two_stroke"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

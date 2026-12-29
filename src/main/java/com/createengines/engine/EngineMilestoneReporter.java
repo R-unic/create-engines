@@ -161,6 +161,9 @@ final class EngineMilestoneReporter {
 		boolean throttled = false;
 		boolean plasma = false;
 		boolean carburetted = false;
+		boolean unplugged = false;
+		boolean plugged = false;
+		boolean blown = false;
 		int precision = 0;
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
@@ -174,7 +177,13 @@ final class EngineMilestoneReporter {
 			precision |= placed.precision();
 			plasma |= model.ignition.plasma();
 			carburetted |= engine.carburetted[i];
+			if (model.twoStroke()) {
+				blown |= !model.ported();
+				plugged |= model.ported() && model.ignition.installed();
+				unplugged |= model.ported() && !model.ignition.installed();
+			}
 		}
+		award(level, EngineMilestones.reachedTwoStroke(state == EngineState.RUNNING, unplugged, plugged, blown));
 		award(level, EngineMilestones.reachedPlasma(state == EngineState.RUNNING && plasma));
 		award(level, EngineMilestones.reachedCarburetor(state == EngineState.RUNNING && carburetted));
 		Fluid fuel = engine.fuels.fluid();

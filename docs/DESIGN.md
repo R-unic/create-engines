@@ -1873,6 +1873,22 @@ Both asked for by the author on 2026-11-29 from a list of new ideas; the rumble 
   to matter. Off with `effects.cameraRumble`; the player's `effects.cameraRumbleStrength` (0 to 3) multiplies the roll and nod.
 - **Not done:** neither has been heard or seen in game, and the figures above are first guesses for the author to tune.
 
+### Two-strokes: the Ported Cylinder (3.0, 2026-12-28)
+
+The plan and what each stage measured are in [ROADMAP-3.0.md](ROADMAP-3.0.md); this is where the parts are.
+
+| Part | Where | What it does |
+|---|---|---|
+| Simulation | `engine.sim.PortedDrive` | The crankcase engine (no camshaft) and the uniflow engine (camshaft 1:1 and a blower), each a `CycleDrive` of the ordinary `CylinderModel` |
+| Blocks | `CETwoStrokeBlocks` | The Ported and Precision Ported Cylinder: a `CylinderBlock` with its ports cut |
+| Flash and valves | `content.cylinder.TwoStrokeLook`, `CylinderCycle`, `EnginePoses` | The one-turn cycle is mapped onto the four-stroke one the drawing code knows; a blown head draws two exhaust valves |
+| Gas and smoke | `content.cylinder.CylinderGas`, `ExhaustLook` | Charge comes in at the ports; a crankcase engine's smoke is blue and leaves by them |
+| Firing counts | `EngineSound.TwoStrokes` | Sent with the engine's summary, so puffs, exhaust jets, rumble and roar count a firing each turn |
+| Voices | `content.NoteTwoStroke` | A slow pop (plant oil or any compression crankcase), a ring-ding that misses at light load (spark), a howl (blown). An engine takes one when at least a quarter of its cylinders are two-strokes |
+| Page | `ponder.PortedScenes`, `CEAdvancements` | A Ponder scene and three advancements, each for running one of the three engines |
+
+The voices and the looks have not been judged by the author.
+
 ## 1. The one idea everything hangs on
 
 An engine is a **rotor** (crankshaft + anything rigidly coaxial with it) with **inertia**, acted on by **torque
@@ -2232,7 +2248,7 @@ display as firing intervals (for example `180° / 180° / 180° / 180°`).
 - `IgnitionSource`: M1 is compression ignition (rule R4). Later, spark from a magneto driven off the crank (this keeps
   spark ignition mechanical, with no electricity mod needed).
 - Cycle length is a **cylinder** property (720° for four-stroke), not a global constant, so two-strokes (360°, ported)
-  are a new `CylinderModel` variant, not a rewrite.
+  are another `CycleDrive` of the same `CylinderModel`, not a rewrite (`PortedDrive`, 3.0).
 - `Rotor` doesn't know what a cylinder is. It sums torque contributors. A future turbine stage, Wankel rotor or steam
   piston (the same p-V model with a pressure-source valve) is another contributor on the same rotor and the same
   `KineticCoupling`.

@@ -11,6 +11,18 @@
     "t": "90b9218905f8",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.blown_two_stroke": {
+    "by": "claude",
+    "h": "676810e39d76",
+    "t": "2f02fdd95442",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.blown_two_stroke.desc": {
+    "by": "claude",
+    "h": "53af34fc1a68",
+    "t": "37b3a98cfc30",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.camshaft": {
     "by": "claude",
     "h": "589e6e45b04c",
@@ -104,6 +116,18 @@
     "was": "完成建造分支路线：刚性曲轴十二缸引擎、联轴引擎、V型引擎、水平对置引擎、均匀发火引擎、缸谷凸轮引擎和汪克尔转子引擎。",
     "why": "Part names say 发动机, so engine should be 发动机 here too (Create steam engine stays 蒸汽引擎)."
   },
+  "advancement.create_engines.builder.one_pipe": {
+    "by": "claude",
+    "h": "3d25ba74f2e5",
+    "t": "5f7af99846b0",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.one_pipe.desc": {
+    "by": "claude",
+    "h": "738e1556ef3f",
+    "t": "8240b25848c5",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.pipework": {
     "by": "claude",
     "h": "b399a4dc3c86",
@@ -118,6 +142,18 @@
     "verdict": "fixed",
     "was": "运行一台通过管道连接歧管进行进气与排气的引擎。",
     "why": "Part names say 发动机, so engine should be 发动机 here too (Create steam engine stays 蒸汽引擎)."
+  },
+  "advancement.create_engines.builder.ring_ding": {
+    "by": "claude",
+    "h": "2368cb4cbdb3",
+    "t": "13405925763a",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding.desc": {
+    "by": "claude",
+    "h": "9708daa06816",
+    "t": "4db9da627a6f",
+    "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine": {
     "by": "claude",
@@ -1403,6 +1439,12 @@
     "t": "82da696404db",
     "verdict": "ok"
   },
+  "block.create_engines.ported_cylinder": {
+    "by": "claude",
+    "h": "c8be6f065920",
+    "t": "7a3aa06c1358",
+    "verdict": "ok"
+  },
   "block.create_engines.precision_cylinder": {
     "by": "claude",
     "h": "51db395eadae",
@@ -1413,6 +1455,12 @@
     "by": "claude",
     "h": "0fc5eb28ca82",
     "t": "da882cc91328",
+    "verdict": "ok"
+  },
+  "block.create_engines.precision_ported_cylinder": {
+    "by": "claude",
+    "h": "ebc437575e5c",
+    "t": "efe344176576",
     "verdict": "ok"
   },
   "block.create_engines.radiator": {
@@ -3743,10 +3791,22 @@
     "t": "a7ab97fa7a02",
     "verdict": "ok"
   },
+  "create_engines.goggles.cam_ratio.correct.two_stroke": {
+    "by": "claude",
+    "h": "2608b4a7cd30",
+    "t": "00a90d71a325",
+    "verdict": "ok"
+  },
   "create_engines.goggles.cam_ratio.wrong": {
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "d62074a302e9",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+    "by": "claude",
+    "h": "a7d639f95558",
+    "t": "e4ffe7d4d1c0",
     "verdict": "ok"
   },
   "create_engines.goggles.carburetor": {
@@ -4452,6 +4512,12 @@
     "by": "claude",
     "h": "8d49535dfe5f",
     "t": "33c25e2e1a03",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.fault.no_blower": {
+    "by": "claude",
+    "h": "0b49ef7e22ef",
+    "t": "14e924c5a948",
     "verdict": "ok"
   },
   "create_engines.goggles.fault.no_cam": {
@@ -6233,6 +6299,12 @@
     "t": "da7a6b8fd17f",
     "verdict": "ok"
   },
+  "create_engines.goggles.timing.unlocked.two_stroke": {
+    "by": "claude",
+    "h": "1ca47af19638",
+    "t": "cd1b7f770d0e",
+    "verdict": "ok"
+  },
   "create_engines.goggles.torsen_differential": {
     "by": "claude",
     "h": "aa78a9901e72",
@@ -6402,6 +6474,18 @@
     "by": "claude",
     "h": "62a150095fb6",
     "t": "fcacaa64e2d9",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.blown": {
+    "by": "claude",
+    "h": "a84e63d4846b",
+    "t": "a2acfb16309b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.crankcase": {
+    "by": "claude",
+    "h": "9c4cbbd85447",
+    "t": "1d2ae7297c19",
     "verdict": "ok"
   },
   "create_engines.goggles.variable_governor": {
@@ -6610,6 +6694,39 @@
     "h": "4c384a80d7cd",
     "t": "77145d557eff",
     "verdict": "ok"
+  },
+  "create_engines.manifold.lock.none": {
+    "by": "claude",
+    "h": "8822e5ca4e19",
+    "t": "f20fce007a5d",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.x": {
+    "fix": "已锁定：其他歧管仅连接其东西两端",
+    "h": "4162d33b52f8",
+    "severity": "minor",
+    "t": "97b79872d7bc",
+    "verdict": "fixed",
+    "was": "已锁定：其他歧管仅连接其东西两侧",
+    "why": "ends, not sides"
+  },
+  "create_engines.manifold.lock.y": {
+    "fix": "已锁定：其他歧管仅连接其上下两端",
+    "h": "23411670383c",
+    "severity": "minor",
+    "t": "6548a2a57770",
+    "verdict": "fixed",
+    "was": "已锁定：其他歧管仅连接其上下两侧",
+    "why": "ends, not sides"
+  },
+  "create_engines.manifold.lock.z": {
+    "fix": "已锁定：其他歧管仅连接其南北两端",
+    "h": "739ee2b8c05b",
+    "severity": "minor",
+    "t": "c89af21a4135",
+    "verdict": "fixed",
+    "was": "已锁定：其他歧管仅连接其南北两侧",
+    "why": "ends, not sides"
   },
   "create_engines.message.wear.clear_the_wreck": {
     "by": "claude",
@@ -6919,8 +7036,8 @@
   },
   "create_engines.ponder.airflow.text_5": {
     "by": "claude",
-    "h": "b36b0de0554b",
-    "t": "9eecf806f453",
+    "h": "923e6e972426",
+    "t": "0d8bba944b48",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_6": {
@@ -10299,6 +10416,54 @@
     "by": "claude",
     "h": "1d6a75124f14",
     "t": "16fc1a7bd3dc",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.header": {
+    "by": "claude",
+    "h": "27b67dc81037",
+    "t": "01254a172b75",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_1": {
+    "by": "claude",
+    "h": "725032075627",
+    "t": "2656fc0452e7",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_2": {
+    "by": "claude",
+    "h": "95a6daf7b204",
+    "t": "c2fb59641fff",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_3": {
+    "by": "claude",
+    "h": "22feb676b5db",
+    "t": "18a095a03af5",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_4": {
+    "by": "claude",
+    "h": "72640a544d60",
+    "t": "66cea3b5dac5",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_5": {
+    "by": "claude",
+    "h": "0a7b6980e920",
+    "t": "e0c535a38aac",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_6": {
+    "by": "claude",
+    "h": "d11fdcf7def2",
+    "t": "81065be4b2c4",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_7": {
+    "by": "claude",
+    "h": "8e36a832a179",
+    "t": "c33a3f705f56",
     "verdict": "ok"
   },
   "create_engines.ponder.variable_governor.header": {

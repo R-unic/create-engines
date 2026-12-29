@@ -9,6 +9,14 @@
       "h": "b3b9ddac5167",
       "t": "استخدم أداة بناء الصفوف على عمود مرفقي لترتيب أسطواناته ورؤوسه بنقرة واحدة."
     },
+    "advancement.create_engines.builder.blown_two_stroke": {
+      "h": "676810e39d76",
+      "t": "الصارخ"
+    },
+    "advancement.create_engines.builder.blown_two_stroke.desc": {
+      "h": "53af34fc1a68",
+      "t": "شغّل محركاً ثنائي الأشواط بضبط عمود الكامات على سرعة العمود المرفقي، مع تزويده بشاحن فائق."
+    },
     "advancement.create_engines.builder.camshaft": {
       "h": "589e6e45b04c",
       "t": "التوقيت هو كل شيء"
@@ -65,6 +73,14 @@
       "h": "438ee4469457",
       "t": "أنهِ مسار البناء: محرك من اثنتي عشرة أسطوانة بمرفق صلب، ومرافق مقترنة، ومحرك V، ومحرك مسطح، وإشعال متساوٍ، وكامة في التجويف، ومحرك وانكل."
     },
+    "advancement.create_engines.builder.one_pipe": {
+      "h": "3d25ba74f2e5",
+      "t": "أعجوبة الأنبوب الواحد"
+    },
+    "advancement.create_engines.builder.one_pipe.desc": {
+      "h": "738e1556ef3f",
+      "t": "شغّل محركاً ثنائي الأشواط بدون عمود كامات وبدون شمعة إشعال. يقوم صندوق المرفق بضخ الشحنة عبر قنوات السحب، وتشتعل الشحنة بالضغط."
+    },
     "advancement.create_engines.builder.pipework": {
       "h": "b399a4dc3c86",
       "t": "متنفس للمحرك"
@@ -72,6 +88,14 @@
     "advancement.create_engines.builder.pipework.desc": {
       "h": "5d4251989fc2",
       "t": "شغّل محركاً يسحب الهواء ويطرد العادم عبر مشاعب موصولة بأنابيب."
+    },
+    "advancement.create_engines.builder.ring_ding": {
+      "h": "2368cb4cbdb3",
+      "t": "رنين المحرك"
+    },
+    "advancement.create_engines.builder.ring_ding.desc": {
+      "h": "9708daa06816",
+      "t": "شغّل محركاً ثنائي الأشواط بدون عمود كامات ومع شمعة إشعال، مثل دراجة الطرق الترابية."
     },
     "advancement.create_engines.builder.rotary_engine": {
       "h": "5813eccbed38",
@@ -841,6 +865,10 @@
       "h": "950a80e214a2",
       "t": "زيت نباتي"
     },
+    "block.create_engines.ported_cylinder": {
+      "h": "c8be6f065920",
+      "t": "أسطوانة بقنوات سحب"
+    },
     "block.create_engines.precision_cylinder": {
       "h": "51db395eadae",
       "t": "أسطوانة دقيقة"
@@ -848,6 +876,10 @@
     "block.create_engines.precision_cylinder_head": {
       "h": "0fc5eb28ca82",
       "t": "رأس أسطوانة دقيق"
+    },
+    "block.create_engines.precision_ported_cylinder": {
+      "h": "ebc437575e5c",
+      "t": "أسطوانة بقنوات سحب دقيقة"
     },
     "block.create_engines.radiator": {
       "h": "e15f88dcd76f",
@@ -2309,9 +2341,17 @@
       "h": "a7bfa4a42da1",
       "t": "مسنن بنسبة 1:2 للرباعي الأشواط"
     },
+    "create_engines.goggles.cam_ratio.correct.two_stroke": {
+      "h": "2608b4a7cd30",
+      "t": "المسننات بنسبة 1:1 للثنائي الأشواط"
+    },
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "يجب أن يدور بنصف سرعة المرفق"
+    },
+    "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+      "h": "a7d639f95558",
+      "t": "يجب أن يدور بسرعة العمود المرفقي"
     },
     "create_engines.goggles.carburetor": {
       "h": "505fce9cd89f",
@@ -2764,6 +2804,10 @@
     "create_engines.goggles.fault.no_battery": {
       "h": "8d49535dfe5f",
       "t": "شمعة الإشعال ليس لها بطارية تلامس المحرك"
+    },
+    "create_engines.goggles.fault.no_blower": {
+      "h": "0b49ef7e22ef",
+      "t": "محرك ديزل ثنائي الأشواط بلا شاحن فائق في مأخذ الهواء: لا شيء يحرك الهواء خلاله"
     },
     "create_engines.goggles.fault.no_cam": {
       "h": "3a866ef42cf3",
@@ -3917,6 +3961,10 @@
       "h": "0c17df939a4d",
       "t": "ينحرف: الكامة ليست مسننة بنسبة 1:2"
     },
+    "create_engines.goggles.timing.unlocked.two_stroke": {
+      "h": "1ca47af19638",
+      "t": "انحراف: عمود الكامات غير موصول بمسننات بنسبة 1:1"
+    },
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "ترس تفاضلي حساس لعزم الدوران"
@@ -4024,6 +4072,14 @@
     "create_engines.goggles.turbo.working": {
       "h": "62a150095fb6",
       "t": "يعمل بنسبة %1$s%% من حد تعزيزه"
+    },
+    "create_engines.goggles.two_stroke.blown": {
+      "h": "a84e63d4846b",
+      "t": "ثنائي الأشواط: بشاحن فائق، صمامات العادم على عمود الكامات"
+    },
+    "create_engines.goggles.two_stroke.crankcase": {
+      "h": "9c4cbbd85447",
+      "t": "ثنائي الأشواط: يتم ضخه بواسطة صندوق المرفق"
     },
     "create_engines.goggles.variable_governor": {
       "h": "d846e585815c",
@@ -4160,6 +4216,22 @@
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
       "t": "الضغط المعزز: %1$s"
+    },
+    "create_engines.manifold.lock.none": {
+      "h": "8822e5ca4e19",
+      "t": "غير مقفل: يمكن للمشاعب الاتصال بجوانبه مجدداً"
+    },
+    "create_engines.manifold.lock.x": {
+      "h": "4162d33b52f8",
+      "t": "مقفل: المشاعب الأخرى تتصل فقط بطرفيه الشرقي والغربي"
+    },
+    "create_engines.manifold.lock.y": {
+      "h": "23411670383c",
+      "t": "مقفل: المشاعب الأخرى تتصل فقط بطرفيه العلوي والسفلي"
+    },
+    "create_engines.manifold.lock.z": {
+      "h": "739ee2b8c05b",
+      "t": "مقفل: المشاعب الأخرى تتصل فقط بطرفيه الشمالي والجنوبي"
     },
     "create_engines.message.wear.clear_the_wreck": {
       "h": "9314700d9c50",
@@ -4362,8 +4434,8 @@
       "t": "فتحة واحدة لكل أربعة رؤوس توفر تقريباً كل الهواء الذي تحتاجه للتنفس، في السحب والعادم على حد سواء: محرك V8 يحتاج إلى اثنتين فقط من كل منهما. الفتحات المتلاصقة ببعضها تحتسب بنصف قيمتها."
     },
     "create_engines.ponder.airflow.text_5": {
-      "h": "b36b0de0554b",
-      "t": "يؤدي مفتاح الربط إلى قطع وصلة الأنبوب أو استعادتها على الجانب الذي تنقر عليه، مما يسمح لمسارين بالتجاور جنباً إلى جنب دون الاتصال ببعضهما."
+      "h": "923e6e972426",
+      "t": "يقطع مفتاح الربط اتصال الأنبوب على الجانب الذي تنقر عليه أو يعيده. وعلى جانب غير موصول من أنبوب مستقيم، يقفل الأنبوب: لن تتصل به الأنابيب الموضوعة بجانبه."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",
@@ -6384,6 +6456,38 @@
     "create_engines.ponder.turbocharger.text_9": {
       "h": "1d6a75124f14",
       "t": "يخرج الهواء المفرغ في دفعة قوية ثم تدفق يخف تدريجيًا، يطول كلما زاد ضغط التعزيز، وتطلق بوابة الفائض نفثة رمادية صغيرة من طرف التوربين."
+    },
+    "create_engines.ponder.two_stroke.header": {
+      "h": "27b67dc81037",
+      "t": "المحركات ثنائية الأشواط: الأسطوانة بقنوات السحب"
+    },
+    "create_engines.ponder.two_stroke.text_1": {
+      "h": "725032075627",
+      "t": "يقطع المنشار الميكانيكي قنوات سحب في الأسطوانة، مما يجعلها أسطوانة بقنوات سحب. تشتعل مع كل دورة للمرفق، لا مرة كل دورتين."
+    },
+    "create_engines.ponder.two_stroke.text_2": {
+      "h": "95a6daf7b204",
+      "t": "بدون عمود كامات، يقوم صندوق المرفق بضخ كل شحنة عبر قنوات السحب. ويعمل في كلا الاتجاهين."
+    },
+    "create_engines.ponder.two_stroke.text_3": {
+      "h": "22feb676b5db",
+      "t": "على الزيت النباتي، أنبوب واحد هو كل ما يحتاجه: نفس الزيت يزوده بالوقود ويزيته. بدون شمعة إشعال، وبدون بطارية."
+    },
+    "create_engines.ponder.two_stroke.text_4": {
+      "h": "72640a544d60",
+      "t": "للبنزين، أضف شمعة إشعال، وبطارية، وزيت المحرك: قوة أكبر عند السرعات العالية، وأقل عند السرعات المنخفضة، واستهلاك أكثر للوقود. يحرق زيته ويخرج دخاناً أزرق."
+    },
+    "create_engines.ponder.two_stroke.text_5": {
+      "h": "0a7b6980e920",
+      "t": "عمود الكامات الموصول بمسننات بنسبة 1:1 وشاحن فائق يجعلانه محرك ديزل بشاحن فائق: صمامات العادم في الرأس، وهواء الشاحن يدخل عبر قنوات السحب. عزم كبير جداً من محرك قصير."
+    },
+    "create_engines.ponder.two_stroke.text_6": {
+      "h": "d11fdcf7def2",
+      "t": "لا يسحب أي شيء بمفرده. وبدون شاحن فائق يدور، لن يعمل."
+    },
+    "create_engines.ponder.two_stroke.text_7": {
+      "h": "8e36a832a179",
+      "t": "توزع أداة التوقيت اشتعالات المحرك ثنائي الأشواط خلال دورة واحدة: محرك بأربع أسطوانات متتالية يكون متوازناً عند 90 درجة."
     },
     "create_engines.ponder.variable_governor.header": {
       "h": "620543ae3ca9",

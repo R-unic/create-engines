@@ -146,6 +146,14 @@
       "h": "b3b9ddac5167",
       "t": "在曲轴上使用缸列构建器，一键排布其气缸与缸盖。"
     },
+    "advancement.create_engines.builder.blown_two_stroke": {
+      "h": "676810e39d76",
+      "t": "怒吼者"
+    },
+    "advancement.create_engines.builder.blown_two_stroke.desc": {
+      "h": "53af34fc1a68",
+      "t": "运行一台凸轮轴转速与曲轴相同且由机械增压器供气的二冲程发动机。"
+    },
     "advancement.create_engines.builder.camshaft": {
       "h": "589e6e45b04c",
       "t": "正时至关重要"
@@ -202,6 +210,14 @@
       "h": "438ee4469457",
       "t": "完成建造分支路线：刚性曲轴十二缸发动机、联轴发动机、V型发动机、水平对置发动机、均匀发火发动机、缸谷凸轮发动机和汪克尔转子发动机。"
     },
+    "advancement.create_engines.builder.one_pipe": {
+      "h": "3d25ba74f2e5",
+      "t": "单管奇迹"
+    },
+    "advancement.create_engines.builder.one_pipe.desc": {
+      "h": "738e1556ef3f",
+      "t": "运行一台无凸轮轴且无火花塞的二冲程发动机。利用其曲轴箱将混合气抽入扫气口，并通过压缩点燃。"
+    },
     "advancement.create_engines.builder.pipework": {
       "h": "b399a4dc3c86",
       "t": "呼吸空间"
@@ -209,6 +225,14 @@
     "advancement.create_engines.builder.pipework.desc": {
       "h": "5d4251989fc2",
       "t": "运行一台通过管道连接歧管进行进气与排气的发动机。"
+    },
+    "advancement.create_engines.builder.ring_ding": {
+      "h": "2368cb4cbdb3",
+      "t": "叮叮当当"
+    },
+    "advancement.create_engines.builder.ring_ding.desc": {
+      "h": "9708daa06816",
+      "t": "运行一台无凸轮轴且带火花塞的二冲程发动机，就像越野摩托车那样。"
     },
     "advancement.create_engines.builder.rotary_engine": {
       "h": "5813eccbed38",
@@ -978,6 +1002,10 @@
       "h": "950a80e214a2",
       "t": "植物油"
     },
+    "block.create_engines.ported_cylinder": {
+      "h": "c8be6f065920",
+      "t": "带扫气口的气缸"
+    },
     "block.create_engines.precision_cylinder": {
       "h": "51db395eadae",
       "t": "精密气缸"
@@ -985,6 +1013,10 @@
     "block.create_engines.precision_cylinder_head": {
       "h": "0fc5eb28ca82",
       "t": "精密气缸盖"
+    },
+    "block.create_engines.precision_ported_cylinder": {
+      "h": "ebc437575e5c",
+      "t": "精密带扫气口的气缸"
     },
     "block.create_engines.radiator": {
       "h": "e15f88dcd76f",
@@ -2446,9 +2478,17 @@
       "h": "a7bfa4a42da1",
       "t": "四冲程齿轮配比 1:2"
     },
+    "create_engines.goggles.cam_ratio.correct.two_stroke": {
+      "h": "2608b4a7cd30",
+      "t": "二冲程1:1传动"
+    },
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "转速必须为曲轴转速的一半"
+    },
+    "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+      "h": "a7d639f95558",
+      "t": "必须以曲轴转速旋转"
     },
     "create_engines.goggles.carburetor": {
       "h": "505fce9cd89f",
@@ -2901,6 +2941,10 @@
     "create_engines.goggles.fault.no_battery": {
       "h": "8d49535dfe5f",
       "t": "火花塞缺少与发动机接触的电池"
+    },
+    "create_engines.goggles.fault.no_blower": {
+      "h": "0b49ef7e22ef",
+      "t": "增压式二冲程发动机进气口无机械增压器：无空气流动"
     },
     "create_engines.goggles.fault.no_cam": {
       "h": "3a866ef42cf3",
@@ -4054,6 +4098,10 @@
       "h": "0c17df939a4d",
       "t": "漂移中：凸轮传动比非 1:2"
     },
+    "create_engines.goggles.timing.unlocked.two_stroke": {
+      "h": "1ca47af19638",
+      "t": "偏移：凸轮未进行1:1传动"
+    },
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "感应扭矩式差速器"
@@ -4161,6 +4209,14 @@
     "create_engines.goggles.turbo.working": {
       "h": "62a150095fb6",
       "t": "工作在其增压极限的 %1$s%%"
+    },
+    "create_engines.goggles.two_stroke.blown": {
+      "h": "a84e63d4846b",
+      "t": "二冲程：机械增压，凸轮控制排气门"
+    },
+    "create_engines.goggles.two_stroke.crankcase": {
+      "h": "9c4cbbd85447",
+      "t": "二冲程：曲轴箱扫气"
     },
     "create_engines.goggles.variable_governor": {
       "h": "d846e585815c",
@@ -4297,6 +4353,22 @@
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
       "t": "增压：%1$s"
+    },
+    "create_engines.manifold.lock.none": {
+      "h": "8822e5ca4e19",
+      "t": "已解锁：歧管可以再次连接其侧面"
+    },
+    "create_engines.manifold.lock.x": {
+      "h": "4162d33b52f8",
+      "t": "已锁定：其他歧管仅连接其东西两端"
+    },
+    "create_engines.manifold.lock.y": {
+      "h": "23411670383c",
+      "t": "已锁定：其他歧管仅连接其上下两端"
+    },
+    "create_engines.manifold.lock.z": {
+      "h": "739ee2b8c05b",
+      "t": "已锁定：其他歧管仅连接其南北两端"
     },
     "create_engines.message.wear.clear_the_wreck": {
       "h": "9314700d9c50",
@@ -4499,8 +4571,8 @@
       "t": "每四个缸盖配备一个开口，无论是进气还是排气，都几乎能提供其所需的全部空气：一台 V8 发动机每种开口只需两个。彼此相连的开口通气量减半。"
     },
     "create_engines.ponder.airflow.text_5": {
-      "h": "b36b0de0554b",
-      "t": "使用扳手点击对应面可切断或恢复管道连接，从而让两组管线并排布置而不互相连通。"
+      "h": "923e6e972426",
+      "t": "使用扳手可以断开或恢复所点击侧面的管道连接。在直管的空白侧使用会将其锁定：放置在其旁边的其他管道将不会与之连接。"
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",
@@ -6521,6 +6593,38 @@
     "create_engines.ponder.turbocharger.text_9": {
       "h": "1d6a75124f14",
       "t": "泄放的气体以爆发之势喷出，随后转为变细的气流，增压越高持续越久，废气旁通阀会在涡轮端喷出一小股灰色气团。"
+    },
+    "create_engines.ponder.two_stroke.header": {
+      "h": "27b67dc81037",
+      "t": "二冲程：带扫气口的气缸"
+    },
+    "create_engines.ponder.two_stroke.text_1": {
+      "h": "725032075627",
+      "t": "动力锯可以将进气扫气口切割到气缸上，制成带扫气口的气缸。曲轴每旋转一圈它就会做功一次，而不是每两圈一次。"
+    },
+    "create_engines.ponder.two_stroke.text_2": {
+      "h": "95a6daf7b204",
+      "t": "在没有凸轮轴的情况下，其曲轴箱会将每次充填的混合气通过扫气口抽入。它可以双向运行。"
+    },
+    "create_engines.ponder.two_stroke.text_3": {
+      "h": "22feb676b5db",
+      "t": "使用植物油时只需要一根管道：同一种油既是燃料又是润滑油。无需火花塞，无需电池。"
+    },
+    "create_engines.ponder.two_stroke.text_4": {
+      "h": "72640a544d60",
+      "t": "使用汽油时，需添加火花塞、电池和机油：高转速下动力更强，低转速下动力较弱，消耗更多燃料。它会烧机油并冒蓝烟。"
+    },
+    "create_engines.ponder.two_stroke.text_5": {
+      "h": "0a7b6980e920",
+      "t": "1:1传动的凸轮轴和机械增压器使其成为增压式柴油机：缸盖内设排气门，增压器的空气通过扫气口进入。短小精悍的发动机即可提供巨大的扭矩。"
+    },
+    "create_engines.ponder.two_stroke.text_6": {
+      "h": "d11fdcf7def2",
+      "t": "它本身无法自行吸气。没有运转的机械增压器，它将无法启动。"
+    },
+    "create_engines.ponder.two_stroke.text_7": {
+      "h": "8e36a832a179",
+      "t": "正时工具可以在一圈内分配二冲程做功间隔：直列四缸在相隔 90° 时做功均匀。"
     },
     "create_engines.ponder.variable_governor.header": {
       "h": "620543ae3ca9",

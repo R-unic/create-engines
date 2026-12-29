@@ -130,7 +130,11 @@ public enum Milestone {
 	// A Plasma Injection System in a spark plug's place
 	PLASMA_ENGINE,
 	// A Carburetor mixing the fuel for a running engine
-	CARBURETOR_ENGINE;
+	CARBURETOR_ENGINE,
+	// The two-strokes, one for each kind of engine a Ported Cylinder makes
+	TWO_STROKE_COMPRESSION,
+	TWO_STROKE_SPARK,
+	TWO_STROKE_BLOWN;
 
 	/** The name the advancement's criterion carries. */
 	public String id() {

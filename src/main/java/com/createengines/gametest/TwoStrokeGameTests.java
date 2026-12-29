@@ -18,6 +18,7 @@ import com.createengines.content.tool.BankBuilderItem;
 import com.createengines.content.tool.TimingToolItem;
 import com.createengines.engine.CrankGeometry;
 import com.createengines.engine.CylinderStatus;
+import com.createengines.engine.EngineSound;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.CycleResult;
@@ -132,6 +133,15 @@ public class TwoStrokeGameTests {
 			"One two-stroke fires once a turn: " + Arrays.toString(intervals));
 	}
 
+	/** The two-strokes are counted in what a client is sent, which its note, smoke and effects go by. */
+	private static void toldToClients(GameTestHelper helper, EngineSound.TwoStrokes two) {
+		EngineSummary read = EngineSummary.read(summary(helper).write());
+		helper.assertTrue(read.sound()
+			.strokes()
+			.equals(two), "A client should be told of " + two + ": " + read.sound());
+		helper.assertTrue(read.firingsPerCycle() == 2, "A single two-stroke fires twice in two turns: " + read);
+	}
+
 	@GameTest(template = "empty", batch = BATCH, timeoutTicks = 900)
 	public static void aCrankcaseTwoStrokeRunsOnOnePipeOfPlantOil(GameTestHelper helper) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), false, false);
@@ -142,6 +152,7 @@ public class TwoStrokeGameTests {
 		helper.runAtTickTime(700, () -> {
 			runsOnItsOwn(helper);
 			helper.assertTrue(cylinder(helper).lobe() == null, "No cam lobe times it");
+			toldToClients(helper, new EngineSound.TwoStrokes(1, 0));
 			helper.succeed();
 		});
 	}
@@ -157,6 +168,7 @@ public class TwoStrokeGameTests {
 			runsOnItsOwn(helper);
 			CylinderStatus status = cylinder(helper);
 			helper.assertTrue(status.lobe() != null && Math.abs(status.timingError()) < 7.5f, "Timed at 1:1: " + status);
+			toldToClients(helper, new EngineSound.TwoStrokes(0, 1));
 			helper.succeed();
 		});
 	}

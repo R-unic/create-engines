@@ -101,6 +101,8 @@ public final class EngineEffects {
 
 		EngineSummary engine = crank == null ? null : crank.engineSummary();
 		ExhaustLook look = ExhaustLook.of(describe(status, engine, crank != null && crank.catching()));
+		if (burnsOil(level, status))
+			look = look.oily();
 		if (look.puffs() == 0)
 			return;
 		RandomSource random = level.random;
@@ -108,7 +110,7 @@ public final class EngineEffects {
 			look.lift(), look.lifetime());
 		// A big engine fires so often that its puffs run together: each firing throws fewer, so sixteen cylinders make
 		// a thicker plume than four without making four times the particles
-		if (engine != null && SmokeRing.rings(engine.cylinders(), engine.rpm(), status.rich(),
+		if (engine != null && SmokeRing.rings(engine.firingsPerCycle(), engine.rpm(), status.rich(),
 			engine.availableTorque() > 0 ? engine.loadTorque() / engine.availableTorque() : 0)) {
 			ring(level, outlet, look);
 			return;
@@ -119,7 +121,7 @@ public final class EngineEffects {
 		// Blown out as fast as a real engine blows it and stopped by the air within a block or two: a few firings a second
 		// leave as separate puffs that stall quickly, many run together into a jet that carries further
 		GasParticleOptions blown = gas.blown(engine == null ? ExhaustJet.PUFF_DECAY
-			: ExhaustJet.decay(ExhaustJet.firingsPerSecond(engine.cylinders(), engine.rpm(), status.exhaustOutlets()
+			: ExhaustJet.decay(ExhaustJet.firingsPerSecond(engine.firingsPerCycle(), engine.rpm(), status.exhaustOutlets()
 				.size())));
 		for (int i = 0; i < puffs; i++) {
 			// Each puff of a firing leaves a little slower than the one before, so they string out along the way they go,
@@ -155,6 +157,15 @@ public final class EngineEffects {
 				}, status.flame());
 		else if (roll < look.pop() + look.flame())
 			ExhaustFire.flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 4 : 2, 0.13 + 0.1 * look.flame(), status.flame());
+	}
+
+	/** Whether this cylinder is a two-stroke its crankcase pumps, which burns its oil with its fuel. */
+	private static boolean burnsOil(Level level, CylinderStatus status) {
+		return status.lobe() == null && status.primary() != null && level.getBlockEntity(status.primary()) instanceof CrankshaftBlockEntity crank
+			&& crank.engineSummary() != null && crank.engineSummary()
+				.sound()
+				.strokes()
+				.crankcase() > 0;
 	}
 
 	/** Ticks an engine's cylinders stay quiet after one backfires: only anti-lag (at the turbo) makes them constant. */

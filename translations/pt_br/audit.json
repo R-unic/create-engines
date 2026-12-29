@@ -11,6 +11,18 @@
     "t": "1fa6feb2147b",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.blown_two_stroke": {
+    "by": "claude",
+    "h": "676810e39d76",
+    "t": "0960bac8c005",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.blown_two_stroke.desc": {
+    "by": "claude",
+    "h": "53af34fc1a68",
+    "t": "5591fe97177b",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.camshaft": {
     "by": "claude",
     "h": "589e6e45b04c",
@@ -101,6 +113,18 @@
     "t": "a3d8549b97a5",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.one_pipe": {
+    "by": "claude",
+    "h": "3d25ba74f2e5",
+    "t": "982ce91d9d52",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.one_pipe.desc": {
+    "by": "claude",
+    "h": "738e1556ef3f",
+    "t": "e57c6c59d8c5",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.pipework": {
     "by": "claude",
     "h": "b399a4dc3c86",
@@ -111,6 +135,18 @@
     "by": "claude",
     "h": "5d4251989fc2",
     "t": "0e3762a633e0",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding": {
+    "by": "claude",
+    "h": "2368cb4cbdb3",
+    "t": "2368cb4cbdb3",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding.desc": {
+    "by": "claude",
+    "h": "9708daa06816",
+    "t": "b7d7386a629a",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine": {
@@ -1328,6 +1364,12 @@
     "t": "07276926767a",
     "verdict": "ok"
   },
+  "block.create_engines.ported_cylinder": {
+    "by": "claude",
+    "h": "c8be6f065920",
+    "t": "f38829c3c5fe",
+    "verdict": "ok"
+  },
   "block.create_engines.precision_cylinder": {
     "by": "claude",
     "h": "51db395eadae",
@@ -1338,6 +1380,12 @@
     "by": "claude",
     "h": "0fc5eb28ca82",
     "t": "13b2ef7cdf23",
+    "verdict": "ok"
+  },
+  "block.create_engines.precision_ported_cylinder": {
+    "by": "claude",
+    "h": "ebc437575e5c",
+    "t": "2eda0b2b8b43",
     "verdict": "ok"
   },
   "block.create_engines.radiator": {
@@ -3593,10 +3641,22 @@
     "t": "70eb09abbd5b",
     "verdict": "ok"
   },
+  "create_engines.goggles.cam_ratio.correct.two_stroke": {
+    "by": "claude",
+    "h": "2608b4a7cd30",
+    "t": "ea44d5913a87",
+    "verdict": "ok"
+  },
   "create_engines.goggles.cam_ratio.wrong": {
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "637a0cc47656",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+    "by": "claude",
+    "h": "a7d639f95558",
+    "t": "f67824d9bd06",
     "verdict": "ok"
   },
   "create_engines.goggles.carburetor": {
@@ -4299,6 +4359,12 @@
     "by": "claude",
     "h": "8d49535dfe5f",
     "t": "ce51bf0fbc29",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.fault.no_blower": {
+    "by": "claude",
+    "h": "0b49ef7e22ef",
+    "t": "6d7fae8a422b",
     "verdict": "ok"
   },
   "create_engines.goggles.fault.no_cam": {
@@ -6089,6 +6155,12 @@
     "t": "d6039d1c8598",
     "verdict": "ok"
   },
+  "create_engines.goggles.timing.unlocked.two_stroke": {
+    "by": "claude",
+    "h": "1ca47af19638",
+    "t": "c99f383c9901",
+    "verdict": "ok"
+  },
   "create_engines.goggles.torsen_differential": {
     "by": "claude",
     "h": "aa78a9901e72",
@@ -6249,6 +6321,18 @@
     "by": "claude",
     "h": "62a150095fb6",
     "t": "4547e618436d",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.blown": {
+    "by": "claude",
+    "h": "a84e63d4846b",
+    "t": "be175b031a49",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.crankcase": {
+    "by": "claude",
+    "h": "9c4cbbd85447",
+    "t": "9f24b2cfcd63",
     "verdict": "ok"
   },
   "create_engines.goggles.variable_governor": {
@@ -6465,6 +6549,30 @@
     "by": "claude",
     "h": "4c384a80d7cd",
     "t": "4c384a80d7cd",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.none": {
+    "by": "claude",
+    "h": "8822e5ca4e19",
+    "t": "d7e763113908",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.x": {
+    "by": "claude",
+    "h": "4162d33b52f8",
+    "t": "43ff6475225f",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.y": {
+    "by": "claude",
+    "h": "23411670383c",
+    "t": "496d8c0ff6ac",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.z": {
+    "by": "claude",
+    "h": "739ee2b8c05b",
+    "t": "5d549b4b8c60",
     "verdict": "ok"
   },
   "create_engines.message.wear.clear_the_wreck": {
@@ -6778,8 +6886,8 @@
   },
   "create_engines.ponder.airflow.text_5": {
     "by": "claude",
-    "h": "b36b0de0554b",
-    "t": "01471b6f0c46",
+    "h": "923e6e972426",
+    "t": "eb7f70c51165",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_6": {
@@ -10032,6 +10140,54 @@
     "by": "claude",
     "h": "1d6a75124f14",
     "t": "8bb22ae0a80f",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.header": {
+    "by": "claude",
+    "h": "27b67dc81037",
+    "t": "b9bc81a3aaa9",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_1": {
+    "by": "claude",
+    "h": "725032075627",
+    "t": "2094e055e8d3",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_2": {
+    "by": "claude",
+    "h": "95a6daf7b204",
+    "t": "2fd758acf005",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_3": {
+    "by": "claude",
+    "h": "22feb676b5db",
+    "t": "ea57c2571f7d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_4": {
+    "by": "claude",
+    "h": "72640a544d60",
+    "t": "5aa4f66b99c7",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_5": {
+    "by": "claude",
+    "h": "0a7b6980e920",
+    "t": "db939feaac4a",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_6": {
+    "by": "claude",
+    "h": "d11fdcf7def2",
+    "t": "a0300ae468d6",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_7": {
+    "by": "claude",
+    "h": "8e36a832a179",
+    "t": "aec36b9f43e6",
     "verdict": "ok"
   },
   "create_engines.ponder.variable_governor.header": {

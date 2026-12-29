@@ -15,18 +15,15 @@ import com.createengines.content.EngineNoteSound;
 import com.createengines.content.SoundProbe;
 import com.createengines.content.WearReadout;
 import com.createengines.content.EnginePoses;
-import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlock;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.effects.EngineEffects;
-import com.createengines.content.effects.ExhaustLook;
 import com.createengines.content.effects.GlowParticleOptions;
 import com.createengines.engine.CylinderStatus;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.Muffling;
 import com.createengines.engine.sim.CamProfile;
 import com.createengines.engine.sim.CycleResult;
-import com.createengines.engine.sim.CylinderModel;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.sim.Wear;
 import com.createengines.engine.topology.CylinderFault;
@@ -41,12 +38,10 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -261,15 +256,6 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private static final double FIRING_CYCLE_ANGLE = 360;
 	/** Where in the cycle air is seen going in at the intake: the piston a little way down its intake stroke. */
 	private static final double DRAUGHT_CYCLE_ANGLE = 30;
-	/** The piston's crown above its wrist pin, in blocks (the 6/16 top of the piston model). */
-	private static final float PISTON_CROWN = 6 / 16f;
-	/** The head's face, in blocks from the cylinder's centre along the bore. */
-	private static final double ROOF = 0.5;
-	/** How far from the bore's axis gas is drawn, which keeps it between the frame posts. */
-	private static final double LATERAL = 0.3;
-	/** Half the width of the piston (10 of 16 pixels), which the gas volume fills out to. */
-	private static final double CHAMBER_RADIUS = 5.2 / 16f;
-
 	private @Nullable CylinderStatus status;
 	private double lastCamCycle = Double.NaN;
 	private final EffectRate bangs = new EffectRate(EffectRate.BANG_INTERVAL);
@@ -349,18 +335,22 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			if (mouth != null)
 				crank.offerIntake(mouth);
 		}
-		if (current == null || current.lobe() == null
-			|| !(LoadedBlocks.blockEntity(level, current.lobe()) instanceof CamshaftBlockEntity lobe)) {
+		if (current == null) {
 			lastCamCycle = Double.NaN;
 			return;
 		}
 		float renderTime = AnimationTickHolder.getRenderTime(level);
-		float camAngle = (float) Math.abs(lobe.rotation(renderTime) % 360);
-		double cycle = CylinderModel.camCycleAngle(camAngle, lobe.lobeAngle() + current.lobeShift());
+		CylinderCycle turn = CylinderCycle.read(this, current, renderTime);
+		if (turn == null) {
+			lastCamCycle = Double.NaN;
+			return;
+		}
+		double cycle = turn.look();
 		double previous = lastCamCycle;
 		lastCamCycle = cycle;
-		reportPhaseToNote(lobe, camAngle);
-		if (Double.isNaN(previous) || lobe.getTheoreticalSpeed() == 0)
+		if (!Double.isNaN(turn.notePhase()))
+			reportPhaseToNote(turn.notePhase());
+		if (Double.isNaN(previous) || turn.camRpm() == 0)
 			return;
 		double travelled = (cycle - previous + 720) % 720;
 		// More than half a cycle in one frame, which a fast engine does: every mark went by, so none is told apart from
@@ -376,11 +366,11 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		boolean fired = current.result() == CycleResult.FIRED;
 		// Looked at once a tick, so a mark is seen up to a tick after the cam passes it: looking half a tick's travel ahead
 		// puts the flash within half a tick either side of the firing the note plays, not always behind it
-		if (fired && crosses(previous, travelled, ahead(FIRING_CYCLE_ANGLE, lobe.getTheoreticalSpeed()))) {
+		if (fired && crosses(previous, travelled, ahead(FIRING_CYCLE_ANGLE, turn.camRpm()))) {
 			probeFiring();
 			ignite();
 		}
-		tickChamber(current, cycle, renderTime);
+		CylinderGas.tick(this, current, cycle, renderTime);
 		if (!current.intakeInlets()
 			.isEmpty() && crosses(previous, travelled, DRAUGHT_CYCLE_ANGLE) && draughts.allow(level)) {
 			CrankshaftBlockEntity crank = crankThrow();
@@ -392,19 +382,13 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	}
 
 	/**
-	 * Tells the engine's exhaust note where the cam is, so the note's firings land with the flashes and puffs drawn from
-	 * the same cam instead of drifting against them. The engine's 720 degree cycle is twice the cam's angle, which is
-	 * how the firing angles in the engine summary are measured. A cam that is not geared 1:2 to the crank has no fixed
-	 * place in the cycle and is left out, as it is from those firing angles.
+	 * Tells the engine's exhaust note where the engine is in its cycle, so the note's firings land with the flashes and
+	 * puffs drawn here instead of drifting against them.
 	 */
-	private void reportPhaseToNote(CamshaftBlockEntity lobe, float camAngle) {
+	private void reportPhaseToNote(double phase) {
 		CrankshaftBlockEntity crank = crankThrow();
-		if (crank == null || crank.primaryPos() == null)
-			return;
-		float crankSpeed = Math.abs(crank.getTheoreticalSpeed());
-		if (crankSpeed == 0 || Math.abs(2 * Math.abs(lobe.getTheoreticalSpeed()) - crankSpeed) > 0.01f * crankSpeed)
-			return;
-		EngineNoteSound.reportPhase(crank.primaryPos(), 2.0 * camAngle);
+		if (crank != null && crank.primaryPos() != null)
+			EngineNoteSound.reportPhase(crank.primaryPos(), phase);
 	}
 
 	/**
@@ -414,10 +398,10 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	 */
 	public @Nullable Chamber chamber(float renderTime) {
 		CylinderStatus current = status;
-		if (level == null || current == null || current.lobe() == null || !CEClientConfig.chamberGas())
+		if (level == null || current == null || !CEClientConfig.chamberGas())
 			return null;
-		if (!(LoadedBlocks.blockEntity(level, current.lobe()) instanceof CamshaftBlockEntity lobe)
-			|| lobe.getTheoreticalSpeed() == 0)
+		CylinderCycle turn = CylinderCycle.read(this, current, renderTime);
+		if (turn == null || turn.camRpm() == 0)
 			return null;
 		EnginePoses.CylinderPose pose = EnginePoses.cylinder(this, renderTime);
 		if (!pose.showPiston())
@@ -428,12 +412,10 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 			.get(bore.getAxis()
 				.ordinal());
 		double crown = (wrist - 0.5) * bore.getAxisDirection()
-			.getStep() + PISTON_CROWN;
-		if (ROOF - crown < 0.08)
+			.getStep() + CylinderGas.PISTON_CROWN;
+		if (CylinderGas.ROOF - crown < 0.08)
 			return null;
-		float camAngle = (float) Math.abs(lobe.rotation(renderTime) % 360);
-		double cycle = CylinderModel.camCycleAngle(camAngle, lobe.lobeAngle() + current.lobeShift());
-		return new Chamber(cycle, crown, ROOF, CHAMBER_RADIUS, current, worldPosition.asLong());
+		return new Chamber(turn.look(), crown, CylinderGas.ROOF, CylinderGas.CHAMBER_RADIUS, current, worldPosition.asLong());
 	}
 
 	/** The gas in a cylinder's bore: see {@link #chamber}. */
@@ -477,167 +459,20 @@ public class CylinderBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		Vec3 along = Vec3.atLowerCornerOf(bore.getNormal());
 		// A flash at the plug that blooms into a fireball: white-hot core, orange body, all added together
 		for (int i = 0; i < 3; i++) {
-			Vec3 at = chamberPoint(bore, ROOF - 0.04 - random.nextDouble() * 0.06);
-			Vec3 v = along.scale(-0.03 - random.nextDouble() * 0.02).add(swirl(at, along, 0.012));
+			Vec3 at = CylinderGas.point(this, bore, CylinderGas.ROOF - 0.04 - random.nextDouble() * 0.06);
+			Vec3 v = along.scale(-0.03 - random.nextDouble() * 0.02).add(CylinderGas.swirl(this, at, along, 0.012));
 			level.addParticle(GlowParticleOptions.fire(0xFFFFFF, 0xFFB44A, 0.12f, 0.9f, 1.5f, 5), at.x, at.y, at.z, v.x, v.y, v.z);
 		}
 		for (int i = 0; i < 4; i++) {
-			Vec3 at = chamberPoint(bore, ROOF - random.nextDouble() * 0.12);
-			Vec3 v = along.scale(-0.025).add(swirl(at, along, 0.02));
+			Vec3 at = CylinderGas.point(this, bore, CylinderGas.ROOF - random.nextDouble() * 0.12);
+			Vec3 v = along.scale(-0.025).add(CylinderGas.swirl(this, at, along, 0.02));
 			level.addParticle(GlowParticleOptions.fire(0xFFD680, 0xE0420A, 0.16f, 0.65f, 1.3f, 9), at.x, at.y, at.z, v.x, v.y, v.z);
 		}
 		for (int i = 0; i < 3; i++) {
-			Vec3 at = chamberPoint(bore, ROOF - random.nextDouble() * 0.1);
+			Vec3 at = CylinderGas.point(this, bore, CylinderGas.ROOF - random.nextDouble() * 0.1);
 			level.addParticle(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, (random.nextDouble() - 0.5) * 0.06,
 				along.y * -0.03 + (random.nextDouble() - 0.5) * 0.06, (random.nextDouble() - 0.5) * 0.06);
 		}
-	}
-
-	/**
-	 * Gas moving about between the piston crown and the head, one look per stroke: cool air drawn in, charge heating
-	 * as it is squeezed, flame and embers pushing the piston down, then spent gas swept out. What is burnt follows the
-	 * last cycle's result, and a blocked valve shows nothing moving through it.
-	 */
-	private void tickChamber(CylinderStatus current, double cycle, float renderTime) {
-		if (!CEClientConfig.chamberGas())
-			return;
-		if (level.getNearestPlayer(worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
-			24, com.createengines.content.effects.EngineEffects.SPECTATORS_TOO) == null)
-			return;
-		EnginePoses.CylinderPose pose = EnginePoses.cylinder(this, renderTime);
-		if (!pose.showPiston())
-			return;
-		Direction bore = getBlockState().getValue(CylinderBlock.FACING);
-		int axis = bore.getAxis()
-			.ordinal();
-		int sign = bore.getAxisDirection()
-			.getStep();
-		float wrist = pose.piston()
-			.transformPosition(0.5f, 0, 0.5f, new Vector3f())
-			.get(axis);
-		double crown = (wrist - 0.5) * sign + PISTON_CROWN;
-		if (ROOF - crown < 0.08)
-			return;
-
-		RandomSource random = level.random;
-		Vec3 along = Vec3.atLowerCornerOf(bore.getNormal());
-		CycleResult result = current.result();
-		boolean fired = result == CycleResult.FIRED;
-		int faults = current.faults();
-
-		double depth = ROOF - crown;
-		// The old dust motes stay on top of the volume as fine detail: a speck of the stroke's colour now and then
-		if (random.nextInt(2) == 0) {
-			float mix = cycle < 180 ? 0 : cycle < 360 ? (float) (cycle - 180) / 180 : 1;
-			boolean hot = fired && cycle >= 360 && cycle < 540;
-			float red = hot ? 1f : Mth.lerp(mix, 0.78f, 1f);
-			float green = hot ? 0.45f : Mth.lerp(mix, 0.9f, 0.5f);
-			float blue = hot ? 0.1f : Mth.lerp(mix, 1f, 0.15f);
-			if (cycle >= 540 || (cycle >= 360 && !fired))
-				red = green = blue = current.rich() ? 0.1f : 0.45f;
-			dust(chamberPoint(bore, crown + random.nextDouble() * depth), jitter(random, 0.012), red, green, blue, 0.4f);
-		}
-		if (cycle < 180) {
-			if (CylinderFault.intakeShut(faults))
-				return;
-			// Cool air pours in past the valve at the roof, swirling as it falls after the piston
-			for (int i = 0; i < 3; i++) {
-				Vec3 at = chamberPoint(bore, ROOF - random.nextDouble() * 0.1);
-				Vec3 v = along.scale(-(0.05 + 0.04 * random.nextDouble())).add(swirl(at, along, 0.03));
-				level.addParticle(GlowParticleOptions.mist(0xD8F0FF, 0x6FA8E8, 0.085f, 0.5f, 0.7f, 8), at.x, at.y, at.z, v.x, v.y, v.z);
-			}
-		} else if (cycle < 360) {
-			// The charge is squeezed and heats: pale blue haze turning to a hot orange glow as the crown rises
-			float squeeze = (float) (cycle - 180) / 180;
-			int count = 1 + (int) (squeeze * 3);
-			int cold = blend(0x9CCBFF, 0xFFA040, squeeze);
-			int warm = blend(0x5C8CD0, 0xC0300C, squeeze);
-			for (int i = 0; i < count && !CEClientConfig.photosensitive(); i++) {
-				Vec3 at = chamberPoint(bore, crown + random.nextDouble() * depth);
-				Vec3 v = swirl(at, along, 0.02 + 0.03 * squeeze);
-				level.addParticle(GlowParticleOptions.fire(cold, warm, 0.07f + 0.05f * squeeze, 0.18f + 0.4f * squeeze, 1.1f, 7),
-					at.x, at.y, at.z, v.x, v.y, v.z);
-			}
-		} else if (cycle < 540) {
-			if (CEClientConfig.photosensitive() && fired) {
-				// Nothing glows in photosensitive mode: the burn and the cooling gas are left out
-			} else if (fired && cycle < 450) {
-				// The burn: a churning white-yellow to red fireball filling the space the piston is leaving
-				float burn = (float) (cycle - 360) / 90;
-				for (int i = 0; i < 4; i++) {
-					Vec3 at = chamberPoint(bore, crown + random.nextDouble() * depth);
-					Vec3 v = along.scale(-0.012).add(swirl(at, along, 0.035));
-					level.addParticle(GlowParticleOptions.fire(blend(0xFFF2C0, 0xFFB040, burn), blend(0xFF6A18, 0x7A1404, burn),
-						0.13f, 0.7f - 0.3f * burn, 1.25f, 7), at.x, at.y, at.z, v.x, v.y, v.z);
-				}
-			} else if (fired) {
-				// Spent gas glowing as it cools
-				Vec3 at = chamberPoint(bore, crown + random.nextDouble() * depth);
-				Vec3 v = swirl(at, along, 0.015);
-				level.addParticle(GlowParticleOptions.fire(0xFF7424, 0x3A1006, 0.1f, 0.4f, 1.0f, 9), at.x, at.y, at.z, v.x, v.y, v.z);
-			} else if (ExhaustLook.unlit(result)) {
-				Vec3 at = chamberPoint(bore, crown + random.nextDouble() * depth);
-				Vec3 v = swirl(at, along, 0.01);
-				level.addParticle(GlowParticleOptions.mist(0x9A9A9A, 0x555555, 0.09f, 0.35f, 1.1f, 9), at.x, at.y, at.z, v.x, v.y, v.z);
-			}
-		} else {
-			if (CylinderFault.exhaustShut(faults))
-				return;
-			if (!fired && !ExhaustLook.unlit(result))
-				return;
-			// Smoke swept up out of the bore ahead of the rising piston and out through the valve
-			int smoke = current.rich() ? 0x1C1C1C : fired ? 0x6A6A6A : 0x9C9C9C;
-			for (int i = 0; i < 3; i++) {
-				Vec3 at = chamberPoint(bore, crown + random.nextDouble() * 0.15);
-				Vec3 v = along.scale(0.05 + 0.03 * random.nextDouble()).add(swirl(at, along, 0.025));
-				level.addParticle(GlowParticleOptions.mist(smoke, blend(smoke, 0x202020, 0.5f), 0.09f, 0.45f, 1.3f, 8),
-					at.x, at.y, at.z, v.x, v.y, v.z);
-			}
-			if (fired && random.nextInt(3) == 0 && !CEClientConfig.photosensitive()) {
-				Vec3 at = chamberPoint(bore, crown + random.nextDouble() * 0.15);
-				level.addParticle(GlowParticleOptions.fire(0xFF8A30, 0x501408, 0.05f, 0.5f, 0.8f, 7), at.x, at.y, at.z,
-					along.x * 0.05, along.y * 0.05, along.z * 0.05);
-			}
-		}
-	}
-
-	/** Gas circling the bore: the tangent about its axis at {@code at}, {@code speed} per 0.25 blocks out from the axis. */
-	private Vec3 swirl(Vec3 at, Vec3 along, double speed) {
-		Vec3 radial = at.subtract(Vec3.atCenterOf(worldPosition));
-		radial = radial.subtract(along.scale(radial.dot(along)));
-		return along.cross(radial).scale(speed * 4);
-	}
-
-	/** The colour {@code mix} of the way from one 0xRRGGBB to another. */
-	private static int blend(int from, int to, float mix) {
-		int out = 0;
-		for (int shift = 16; shift >= 0; shift -= 8)
-			out |= Math.round(Mth.lerp(mix, from >> shift & 255, to >> shift & 255)) << shift;
-		return out;
-	}
-
-	/** A random spot inside the bore {@code distance} from the block's centre along it, towards the head if positive. */
-	private Vec3 chamberPoint(Direction bore, double distance) {
-		RandomSource random = level.random;
-		int axis = bore.getAxis()
-			.ordinal();
-		double[] offset = new double[3];
-		for (int i = 0; i < 3; i++)
-			offset[i] = 0.5 + (random.nextDouble() - 0.5) * 2 * LATERAL;
-		offset[axis] = 0.5 + distance * bore.getAxisDirection()
-			.getStep();
-		return new Vec3(worldPosition.getX() + offset[0], worldPosition.getY() + offset[1],
-			worldPosition.getZ() + offset[2]);
-	}
-
-	private static Vec3 jitter(RandomSource random, double size) {
-		return new Vec3((random.nextDouble() - 0.5) * size, (random.nextDouble() - 0.5) * size,
-			(random.nextDouble() - 0.5) * size);
-	}
-
-	private void dust(Vec3 at, Vec3 velocity, float red, float green, float blue, float size) {
-		level.addParticle(new DustParticleOptions(new Vector3f(red, green, blue), size), at.x, at.y, at.z, velocity.x,
-			velocity.y, velocity.z);
 	}
 
 	/** The cycle angle half a game tick before {@code mark}, for a cam turning at {@code camRpm}, at most half a stroke. */

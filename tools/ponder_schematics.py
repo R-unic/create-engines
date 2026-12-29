@@ -852,3 +852,21 @@ write_schematic("blueprint", (6, 6, 6), [
     (2, 3, 3, ce("cylinder"), cylinder("up")),
     (2, 4, 3, ce("cylinder_head"), head("up")),
 ])
+
+# The Ported Cylinder's page: a crankcase engine, then the blower, its drive and the camshaft of the blown one
+write_schematic("two_stroke", (7, 6, 7), [
+    (1, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 1, 3, ce("crank_throw"), axis("x")),
+    (3, 1, 3, ce("crankshaft"), axis("x")),
+    (2, 2, 3, ce("ported_cylinder"), cylinder("up")),
+    (2, 3, 3, ce("cylinder_head"), head("up")),
+    (1, 3, 3, ce("exhaust_outlet"), facing("west")),
+    (2, 3, 2, ce("intake_manifold"), pipe("north", "south")),
+    (2, 3, 1, ce("supercharger"), axis("x")),
+    (2, 3, 0, ce("air_intake"), facing("north")),
+    (3, 3, 1, "create:shaft", {"axis": "x", "waterlogged": "false"}),
+    (4, 3, 1, "create:creative_motor", facing("west")),
+    (2, 4, 3, ce("cam_lobe"), axis("x")),
+    (1, 4, 3, ce("camshaft"), axis("x")),
+    (3, 4, 3, ce("camshaft"), axis("x")),
+])

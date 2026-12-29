@@ -11,6 +11,18 @@
     "t": "c6574b077009",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.blown_two_stroke": {
+    "by": "claude",
+    "h": "676810e39d76",
+    "t": "df600b676168",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.blown_two_stroke.desc": {
+    "by": "claude",
+    "h": "53af34fc1a68",
+    "t": "5b1d102c1a21",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.camshaft": {
     "by": "claude",
     "h": "589e6e45b04c",
@@ -101,6 +113,18 @@
     "t": "a0275f0c3e6d",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.one_pipe": {
+    "by": "claude",
+    "h": "3d25ba74f2e5",
+    "t": "bc1a37984224",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.one_pipe.desc": {
+    "by": "claude",
+    "h": "738e1556ef3f",
+    "t": "fe3c3b381cff",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.pipework": {
     "by": "claude",
     "h": "b399a4dc3c86",
@@ -111,6 +135,18 @@
     "by": "claude",
     "h": "5d4251989fc2",
     "t": "c40161b0d237",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding": {
+    "by": "claude",
+    "h": "2368cb4cbdb3",
+    "t": "2368cb4cbdb3",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding.desc": {
+    "by": "claude",
+    "h": "9708daa06816",
+    "t": "5fc14561803b",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine": {
@@ -1307,6 +1343,12 @@
     "t": "f665998f107b",
     "verdict": "ok"
   },
+  "block.create_engines.ported_cylinder": {
+    "by": "claude",
+    "h": "c8be6f065920",
+    "t": "fc885080fdc4",
+    "verdict": "ok"
+  },
   "block.create_engines.precision_cylinder": {
     "by": "claude",
     "h": "51db395eadae",
@@ -1317,6 +1359,12 @@
     "by": "claude",
     "h": "0fc5eb28ca82",
     "t": "4d5e526301e7",
+    "verdict": "ok"
+  },
+  "block.create_engines.precision_ported_cylinder": {
+    "by": "claude",
+    "h": "ebc437575e5c",
+    "t": "ed079c454e6a",
     "verdict": "ok"
   },
   "block.create_engines.radiator": {
@@ -3569,10 +3617,22 @@
     "t": "a25ad0a34d16",
     "verdict": "ok"
   },
+  "create_engines.goggles.cam_ratio.correct.two_stroke": {
+    "by": "claude",
+    "h": "2608b4a7cd30",
+    "t": "70be1e5f4386",
+    "verdict": "ok"
+  },
   "create_engines.goggles.cam_ratio.wrong": {
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "bad5434bce08",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+    "by": "claude",
+    "h": "a7d639f95558",
+    "t": "267075ac4aeb",
     "verdict": "ok"
   },
   "create_engines.goggles.carburetor": {
@@ -4278,6 +4338,12 @@
     "by": "claude",
     "h": "8d49535dfe5f",
     "t": "349579210fe0",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.fault.no_blower": {
+    "by": "claude",
+    "h": "0b49ef7e22ef",
+    "t": "e0a0ac19f16b",
     "verdict": "ok"
   },
   "create_engines.goggles.fault.no_cam": {
@@ -6080,6 +6146,12 @@
     "t": "c82e1709ee78",
     "verdict": "ok"
   },
+  "create_engines.goggles.timing.unlocked.two_stroke": {
+    "by": "claude",
+    "h": "1ca47af19638",
+    "t": "ab58c64af41e",
+    "verdict": "ok"
+  },
   "create_engines.goggles.torsen_differential": {
     "fix": "Différentiel à sensibilité au couple",
     "h": "aa78a9901e72",
@@ -6246,6 +6318,18 @@
     "by": "claude",
     "h": "62a150095fb6",
     "t": "1f7c97b6d19f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.blown": {
+    "by": "claude",
+    "h": "a84e63d4846b",
+    "t": "350b4b616008",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.crankcase": {
+    "by": "claude",
+    "h": "9c4cbbd85447",
+    "t": "a99e129cc46d",
     "verdict": "ok"
   },
   "create_engines.goggles.variable_governor": {
@@ -6459,6 +6543,30 @@
     "by": "claude",
     "h": "4c384a80d7cd",
     "t": "6e35ad7a22d8",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.none": {
+    "by": "claude",
+    "h": "8822e5ca4e19",
+    "t": "b89905062aaf",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.x": {
+    "by": "claude",
+    "h": "4162d33b52f8",
+    "t": "c9ed848acee5",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.y": {
+    "by": "claude",
+    "h": "23411670383c",
+    "t": "49470a5d2c04",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.z": {
+    "by": "claude",
+    "h": "739ee2b8c05b",
+    "t": "7052da45510b",
     "verdict": "ok"
   },
   "create_engines.message.wear.clear_the_wreck": {
@@ -6769,8 +6877,8 @@
   },
   "create_engines.ponder.airflow.text_5": {
     "by": "claude",
-    "h": "b36b0de0554b",
-    "t": "31a008a638f8",
+    "h": "923e6e972426",
+    "t": "be95d3358354",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_6": {
@@ -9879,6 +9987,57 @@
     "by": "claude",
     "h": "1d6a75124f14",
     "t": "55b64d6d5d2e",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.header": {
+    "by": "claude",
+    "h": "27b67dc81037",
+    "t": "d501bc235775",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_1": {
+    "fix": "Une Scie mécanique découpe des lumières d'admission dans un Cylindre, créant un Cylindre à lumières. Il s'allume à chaque tour du vilebrequin, et non un tour sur deux.",
+    "h": "725032075627",
+    "severity": "critical",
+    "t": "9cf2f2971f05",
+    "verdict": "fixed",
+    "was": "Une Scie mécanique découpe des lumières d'admission dans un Cylindre, créant un Cylindre à lumières. Allumage d'un cylindre à chaque tour du vilebrequin, et non un tour sur deux.",
+    "why": "says one cylinder is ignited, not that this one fires"
+  },
+  "create_engines.ponder.two_stroke.text_2": {
+    "by": "claude",
+    "h": "95a6daf7b204",
+    "t": "2492cd7481c5",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_3": {
+    "by": "claude",
+    "h": "22feb676b5db",
+    "t": "f77e875832d1",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_4": {
+    "by": "claude",
+    "h": "72640a544d60",
+    "t": "472f386a4ffe",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_5": {
+    "by": "claude",
+    "h": "0a7b6980e920",
+    "t": "62ddb4ab0271",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_6": {
+    "by": "claude",
+    "h": "d11fdcf7def2",
+    "t": "be5703f36e02",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_7": {
+    "by": "claude",
+    "h": "8e36a832a179",
+    "t": "77762b692c78",
     "verdict": "ok"
   },
   "create_engines.ponder.variable_governor.header": {

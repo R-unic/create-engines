@@ -109,7 +109,7 @@ final class PackEffects {
 		}
 		if (!burning)
 			return;
-		owed = Math.min(MOST_A_TICK, owed + engine.cylinders() * Math.abs(engine.rpm()) / 120 / 20);
+		owed = Math.min(MOST_A_TICK, owed + engine.firingsPerCycle() * Math.abs(engine.rpm()) / 120 / 20);
 		for (; owed >= 1; owed--) {
 			bang(level, pack, engine);
 			if (!exhausts.isEmpty())
@@ -144,6 +144,10 @@ final class PackEffects {
 		float load = engine.availableTorque() > 0 ? Mth.clamp(engine.loadTorque() / engine.availableTorque(), 0, 1.3f) : 0;
 		ExhaustLook look = ExhaustLook.of(new ExhaustLook.Engine(CycleResult.FIRED, false, false, 1, load,
 			Math.abs(engine.rpm()) / TOP_RPM, engine.temperature(), engine.thinning(), engine.firing() > 0, catching));
+		if (engine.sound()
+			.strokes()
+			.crankcase() > 0)
+			look = look.oily();
 		if (look.puffs() == 0)
 			return;
 		float roll = random.nextFloat();
@@ -155,7 +159,7 @@ final class PackEffects {
 		// Smaller puffs are gone sooner and rise less, or an eighth-size engine smokes as far as a full-size one
 		GasParticleOptions gas = new GasParticleOptions(look.red(), look.green(), look.blue(), look.scale() * small, look.alpha(),
 			look.lift() * small, Math.max(6, Math.round(look.lifetime() * (0.4f + 0.6f * small))))
-				.blown(ExhaustJet.decay(ExhaustJet.firingsPerSecond(engine.cylinders(), engine.rpm(), exhausts.size())));
+				.blown(ExhaustJet.decay(ExhaustJet.firingsPerSecond(engine.firingsPerCycle(), engine.rpm(), exhausts.size())));
 		// Blown out as far as the pack is small, or an eighth-size engine's smoke starts beside it
 		double thrown = look.speed() * scale;
 		int puffs = Math.min(2, look.puffs());

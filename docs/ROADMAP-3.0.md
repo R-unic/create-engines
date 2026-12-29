@@ -4542,7 +4542,7 @@ dead mill, is designed and its set is built: [TRAILER-SCENE.md](TRAILER-SCENE.md
 - **Still open:** above about 1500 engine RPM the per-cycle net torque and fuel rate move with the step (the 2.0-era
   finding). Create's limit is far below it.
 
-### Two-strokes: the Ported Cylinder (author, 2026-12-25; planned)
+### Two-strokes: the Ported Cylinder (author, 2026-12-25; built 2026-12-28)
 
 **The Declined entry is reopened by name.** Two-strokes are **a niche, as rotaries are, not a step on the progression**
 (author). One barrel gives three good choices: a cheap early engine with very little plumbing that runs on plant oil alone, a
@@ -4688,6 +4688,14 @@ way to build it.
 
 Effects that count an engine's firings from its cylinder count (the packed engine's puffs, the exhaust jets, the rumble and
 intake roar) still take a two-stroke for a four-stroke: they go with stage 4.
+
+#### Stages 4 and 5 built (2026-12-28; the sound and the look await the author)
+
+Look: the flash, the gas and the smoke follow each two-stroke's own cycle (a crankcase engine's charge comes in at the ports
+and its blue smoke leaves by them), a blown head draws two exhaust valves, and the puffs, exhaust jets, rumble, intake roar,
+starter and flywheel count a firing each turn. Sound: the three voices (`NoteTwoStroke`), with the kind sent in the engine's
+summary. Page: the Ponder scene, three advancements (One Pipe Wonder, Ring-a-Ding, Howler), changelog, README and the
+[DESIGN.md](DESIGN.md) row. The trailer's shot of them is still listed as owed (`src/smoke/trailer-parts.txt`).
 
 ### Temperature mods (author, 2026-12-25; planned)
 

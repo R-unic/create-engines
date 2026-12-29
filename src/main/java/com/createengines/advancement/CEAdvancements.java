@@ -17,6 +17,7 @@ import com.createengines.registry.CECasingBlocks;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
+import com.createengines.registry.CETwoStrokeBlocks;
 import com.createengines.registry.CEPackItems;
 import com.simibubi.create.AllBlocks;
 import com.tterrag.registrate.providers.ProviderType;
@@ -78,7 +79,7 @@ public final class CEAdvancements {
 	 */
 	private static final Set<String> QUIET = Set.of("first_light/crankshaft", "first_light/cylinder", "first_light/starter",
 		"first_light/warmed_up", "first_light/sump", "builder/camshaft", "builder/pipework", "builder/bank_builder",
-		"builder/engine_casing", "power/blow_off", "fuel/thinned_oil", "fuel/fouled_plug", "tuning/engine_display",
+		"builder/engine_casing", "builder/one_pipe", "power/blow_off", "fuel/thinned_oil", "fuel/fouled_plug", "tuning/engine_display",
 		"driveline/alternator", "driveline/flywheel", "service/preheated", "fuel/spark_plug", "driveline/transmission");
 
 	/** What the Chief Engineer capstone hands over: an engraved Maker's Plate. */
@@ -144,6 +145,15 @@ public final class CEAdvancements {
 		on("builder/rotary_engine", "first_light/alive", () -> CEItems.ROTOR.get(), AdvancementType.GOAL,
 			Milestone.ROTARY_ENGINE, "Valve? What Valve?",
 			"Run an engine on an Engine Rotor, which turns on its eccentric at a third of the shaft's speed and has neither valves nor a camshaft. It needs a spark plug.");
+		on("builder/one_pipe", "first_light/alive", () -> CETwoStrokeBlocks.PORTED_CYLINDER.get(), AdvancementType.TASK,
+			Milestone.TWO_STROKE_COMPRESSION, "One Pipe Wonder",
+			"Run a two-stroke with no camshaft and no spark plug. Its crankcase pumps the charge through the ports, and the charge lights by compression.");
+		on("builder/ring_ding", "builder/one_pipe", () -> CEItems.SPARK_PLUG.get(), AdvancementType.TASK,
+			Milestone.TWO_STROKE_SPARK, "Ring-a-Ding",
+			"Run a two-stroke with no camshaft and a Spark Plug, like a dirt bike's.");
+		on("builder/blown_two_stroke", "builder/ring_ding", () -> CEBlocks.SUPERCHARGER.get(), AdvancementType.GOAL,
+			Milestone.TWO_STROKE_BLOWN, "Howler",
+			"Run a two-stroke with its camshaft at the crank's speed, filled by a Supercharger.");
 		on("builder/bank_builder", "first_light/crankshaft", () -> CEItems.BANK_BUILDER.get(), AdvancementType.TASK,
 			Milestone.BANK_BUILT, "Assembly Line",
 			"Use a Bank Builder on a crankshaft to lay out its cylinders and heads in one click.");

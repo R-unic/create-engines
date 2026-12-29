@@ -179,6 +179,8 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 				tag.putIntArray("SoundFaults", sound.faults());
 			if (sound.throttle() >= 0)
 				tag.putFloat("SoundThrottle", sound.throttle());
+			if (sound.strokes().count() > 0)
+				tag.putIntArray("SoundStrokes", new int[] {sound.strokes().crankcase(), sound.strokes().blown()});
 		}
 		if (!sourceLines.isEmpty()) {
 			ListTag lines = new ListTag();
@@ -226,7 +228,13 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 			.braking(tag.getFloat("SoundBrake"))
 			.chokedHundredths(tag.getIntArray("SoundChoke"))
 			.faulted(tag.getIntArray("SoundFaults"))
-			.throttled(tag.contains("SoundThrottle") ? tag.getFloat("SoundThrottle") : EngineSound.NO_THROTTLE);
+			.throttled(tag.contains("SoundThrottle") ? tag.getFloat("SoundThrottle") : EngineSound.NO_THROTTLE)
+			.stroked(readStrokes(tag.getIntArray("SoundStrokes")));
+	}
+
+	private static EngineSound.TwoStrokes readStrokes(int[] counts) {
+		return counts.length < 2 ? EngineSound.TwoStrokes.NONE
+			: new EngineSound.TwoStrokes(Math.max(0, counts[0]), Math.max(0, counts[1]));
 	}
 
 	private static List<StatusLine> readSourceLines(CompoundTag tag) {
@@ -245,6 +253,12 @@ public record EngineSummary(EngineState state, float rpm, float availableTorque,
 				tones[Math.clamp(entry.getInt("Tone"), 0, tones.length - 1)]));
 		}
 		return List.copyOf(read);
+	}
+
+	/** How many firings go by in two turns of the crank: each cylinder's one, and a two-stroke's second. */
+	public int firingsPerCycle() {
+		return cylinders + sound.strokes()
+			.count();
 	}
 
 	/** Gaps between consecutive firings around the 720° cycle. */

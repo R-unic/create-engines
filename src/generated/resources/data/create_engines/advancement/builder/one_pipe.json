@@ -1,0 +1,30 @@
+{
+  "parent": "create_engines:first_light/alive",
+  "criteria": {
+    "builder/one_pipe": {
+      "conditions": {
+        "event": "two_stroke_compression"
+      },
+      "trigger": "create_engines:event"
+    }
+  },
+  "display": {
+    "announce_to_chat": false,
+    "description": {
+      "translate": "advancement.create_engines.builder.one_pipe.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_engines:ported_cylinder"
+    },
+    "title": {
+      "translate": "advancement.create_engines.builder.one_pipe"
+    }
+  },
+  "requirements": [
+    [
+      "builder/one_pipe"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

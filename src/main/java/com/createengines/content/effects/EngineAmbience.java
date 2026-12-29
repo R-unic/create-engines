@@ -239,7 +239,7 @@ public final class EngineAmbience {
 		@Override
 		public float loopPitch() {
 			EngineSummary summary = crank.summary();
-			return summary == null ? 1 : MechanicalNoise.intakeRoarPitch(summary.rpm(), summary.cylinders()) * (wide ? WideMouth.LOWER : 1);
+			return summary == null ? 1 : MechanicalNoise.intakeRoarPitch(summary.rpm(), summary.firingsPerCycle()) * (wide ? WideMouth.LOWER : 1);
 		}
 
 		@Override

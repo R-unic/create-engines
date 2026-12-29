@@ -11,6 +11,21 @@
     "t": "35c3378c3946",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.blown_two_stroke": {
+    "fix": "Ревун",
+    "h": "676810e39d76",
+    "severity": "major",
+    "t": "16a0a81302bd",
+    "verdict": "fixed",
+    "was": "Реввун",
+    "why": "misspelt"
+  },
+  "advancement.create_engines.builder.blown_two_stroke.desc": {
+    "by": "claude",
+    "h": "53af34fc1a68",
+    "t": "cda3b803c7f0",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.camshaft": {
     "by": "claude",
     "h": "589e6e45b04c",
@@ -101,6 +116,18 @@
     "was": "Завершите ветку конструктора: двенадцатицилиндровый двигатель с жёстким коленчатым валом, соединёнными валами, V-образный, оппозитный, с равномерными вспышками, кулачком в развале и роторным двигателем Ванкеля.",
     "why": "Broken grammar: the list mixes cases (\"... двигателе\"), has no final full stop and reads as one engine."
   },
+  "advancement.create_engines.builder.one_pipe": {
+    "by": "claude",
+    "h": "3d25ba74f2e5",
+    "t": "f6ee34440c23",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.one_pipe.desc": {
+    "by": "claude",
+    "h": "738e1556ef3f",
+    "t": "d3a076e34bd2",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.pipework": {
     "by": "claude",
     "h": "b399a4dc3c86",
@@ -111,6 +138,18 @@
     "by": "claude",
     "h": "5d4251989fc2",
     "t": "b0f0a4b50fc7",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding": {
+    "by": "claude",
+    "h": "2368cb4cbdb3",
+    "t": "9ceaa3a34b27",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding.desc": {
+    "by": "claude",
+    "h": "9708daa06816",
+    "t": "ec780427fb69",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine": {
@@ -1280,6 +1319,15 @@
     "t": "4cc4ccc0d4f9",
     "verdict": "ok"
   },
+  "block.create_engines.ported_cylinder": {
+    "fix": "Цилиндр с окнами",
+    "h": "c8be6f065920",
+    "severity": "major",
+    "t": "7036dc0d17f8",
+    "verdict": "fixed",
+    "was": "Продуваемый цилиндр",
+    "why": "reads as a cylinder being blown through; the part is the one with ports"
+  },
   "block.create_engines.precision_cylinder": {
     "by": "claude",
     "h": "51db395eadae",
@@ -1291,6 +1339,15 @@
     "h": "0fc5eb28ca82",
     "t": "63babc43f8cb",
     "verdict": "ok"
+  },
+  "block.create_engines.precision_ported_cylinder": {
+    "fix": "Точный цилиндр с окнами",
+    "h": "ebc437575e5c",
+    "severity": "major",
+    "t": "3b755a30182d",
+    "verdict": "fixed",
+    "was": "Точный продуваемый цилиндр",
+    "why": "same name as the plain part"
   },
   "block.create_engines.radiator": {
     "by": "claude",
@@ -3605,10 +3662,22 @@
     "t": "d9f5e3147bee",
     "verdict": "ok"
   },
+  "create_engines.goggles.cam_ratio.correct.two_stroke": {
+    "by": "claude",
+    "h": "2608b4a7cd30",
+    "t": "3455bdd7a0e8",
+    "verdict": "ok"
+  },
   "create_engines.goggles.cam_ratio.wrong": {
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "42844fe9b64b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+    "by": "claude",
+    "h": "a7d639f95558",
+    "t": "575f3811ac40",
     "verdict": "ok"
   },
   "create_engines.goggles.carburetor": {
@@ -4309,6 +4378,15 @@
     "verdict": "fixed",
     "was": "К двигателю со свечой зажигания не прикасается Аккумулятор",
     "why": "Mid-sentence capital 'Аккумулятор' and clumsy word order."
+  },
+  "create_engines.goggles.fault.no_blower": {
+    "fix": "Двухтактный дизель без нагнетателя на впуске: воздух через него не прокачивается",
+    "h": "0b49ef7e22ef",
+    "severity": "major",
+    "t": "d5b2fa528776",
+    "verdict": "fixed",
+    "was": "Двухтактный с продувкой без нагнетателя на впуске: воздух не прокачивается",
+    "why": "wrong sense of blown"
   },
   "create_engines.goggles.fault.no_cam": {
     "by": "claude",
@@ -6137,6 +6215,15 @@
     "t": "3319b63357f5",
     "verdict": "ok"
   },
+  "create_engines.goggles.timing.unlocked.two_stroke": {
+    "fix": "смещение: кулачок не связан 1:1",
+    "h": "1ca47af19638",
+    "severity": "major",
+    "t": "f81dd8b0e4c9",
+    "verdict": "fixed",
+    "was": "смещение: кулачок не имеет передачи 1:1",
+    "why": "must match the four-stroke line beside it"
+  },
   "create_engines.goggles.torsen_differential": {
     "by": "claude",
     "h": "aa78a9901e72",
@@ -6310,6 +6397,21 @@
     "h": "62a150095fb6",
     "t": "d021de3e183f",
     "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.blown": {
+    "by": "claude",
+    "h": "a84e63d4846b",
+    "t": "d85cde64c028",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.crankcase": {
+    "fix": "Двухтактный: продувка из картера",
+    "h": "9c4cbbd85447",
+    "severity": "critical",
+    "t": "cd1ad5dce19a",
+    "verdict": "fixed",
+    "was": "Двухтактный: с откачкой картером",
+    "why": "says the crankcase pumps out, not that it pumps the charge through"
   },
   "create_engines.goggles.variable_governor": {
     "by": "claude",
@@ -6531,6 +6633,30 @@
     "by": "claude",
     "h": "4c384a80d7cd",
     "t": "7e51cfbca628",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.none": {
+    "by": "claude",
+    "h": "8822e5ca4e19",
+    "t": "786281861e38",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.x": {
+    "by": "claude",
+    "h": "4162d33b52f8",
+    "t": "9b133d5b1efc",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.y": {
+    "by": "claude",
+    "h": "23411670383c",
+    "t": "b9ec77b54526",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.z": {
+    "by": "claude",
+    "h": "739ee2b8c05b",
+    "t": "d4a114caa623",
     "verdict": "ok"
   },
   "create_engines.message.wear.clear_the_wreck": {
@@ -6859,8 +6985,8 @@
   },
   "create_engines.ponder.airflow.text_5": {
     "by": "claude",
-    "h": "b36b0de0554b",
-    "t": "3ffe9600aab3",
+    "h": "923e6e972426",
+    "t": "95af7924df1f",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_6": {
@@ -10113,6 +10239,63 @@
     "verdict": "fixed",
     "was": "Сброшенный воздух выходит вспышкой, а затем утончающейся струёй (тем длиннее, чем больше был наддув), а перепускной клапан даёт небольшой серый пых со стороны турбины.",
     "why": "\"утончающейся струёй\" and \"пых\" are awkward or slangy for a thinning jet and a puff."
+  },
+  "create_engines.ponder.two_stroke.header": {
+    "fix": "Двухтактные двигатели: цилиндр с окнами",
+    "h": "27b67dc81037",
+    "severity": "major",
+    "t": "e687e5034ecd",
+    "verdict": "fixed",
+    "was": "Двухтактные двигатели: продуваемый цилиндр",
+    "why": "follows the part name"
+  },
+  "create_engines.ponder.two_stroke.text_1": {
+    "fix": "Механическая пила прорезает впускные окна в Цилиндре, превращая его в Цилиндр с окнами. Он срабатывает на каждом обороте коленвала, а не через оборот.",
+    "h": "725032075627",
+    "severity": "major",
+    "t": "c25939f99397",
+    "verdict": "fixed",
+    "was": "Механическая пила прорезает впускные окна в Цилиндре, превращая его в Продуваемый цилиндр. Срабатывание происходит на каждом обороте коленвала, а не через оборот.",
+    "why": "follows the part name"
+  },
+  "create_engines.ponder.two_stroke.text_2": {
+    "by": "claude",
+    "h": "95a6daf7b204",
+    "t": "4357a93d2616",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_3": {
+    "by": "claude",
+    "h": "22feb676b5db",
+    "t": "e9d04d9c9e24",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_4": {
+    "by": "claude",
+    "h": "72640a544d60",
+    "t": "726cbe8483df",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_5": {
+    "fix": "Распределительный вал с передачей 1:1 и Нагнетатель превращают его в дизель с наддувом: выпускные клапаны в головке, а воздух от нагнетателя поступает через окна. Огромный крутящий момент при малой длине двигателя.",
+    "h": "0a7b6980e920",
+    "severity": "major",
+    "t": "1ec3f8742ba6",
+    "verdict": "fixed",
+    "was": "Распределительный вал с передачей 1:1 и Нагнетатель превращают его в дизель с продувкой: выпускные клапаны в головке, а воздух от нагнетателя поступает через окна. Огромный крутящий момент при малой длине двигателя.",
+    "why": "a blown diesel is one fed by a blower"
+  },
+  "create_engines.ponder.two_stroke.text_6": {
+    "by": "claude",
+    "h": "d11fdcf7def2",
+    "t": "15d4335b98e9",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_7": {
+    "by": "claude",
+    "h": "8e36a832a179",
+    "t": "aafc6e3b7dc9",
+    "verdict": "ok"
   },
   "create_engines.ponder.variable_governor.header": {
     "by": "claude",
