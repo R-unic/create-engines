@@ -447,6 +447,12 @@ changes how an existing engine behaves says so in its changelog. More on
   injector, plug and the other fittings sit lower to suit the flatter covers. Its outline is unchanged.
 - Fixed (looks only), **the Dynamometer's read-out floating**: its graph screen hung in the air over the back of the bench.
   It now stands on a rail between the two side frames. Its outline is unchanged.
+- New, **governors move and whirr**: a Governor's spindle turns with its engine and its flyweights swing out with speed,
+  further when the engine runs over the speed it is set to and drooping when a load drags it under; they run down when the
+  engine stops. A Variable Governor's hand throttle now leans from its low end to its high end with the redstone signal,
+  on an engine or off one. Both give a soft gear whirr, pitched with the engine's speed, on the `mechanical` volume. Their
+  outlines move to match, and no saved data or number changes. Resource packs that replace their block models need the
+  new moving parts.
 
 ## Changelog for 2.10.0
 

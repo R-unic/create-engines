@@ -140,7 +140,8 @@ back a network that something else is turning.
 - Differentials: open, limited-slip, torque-sensing, a planetary Center Differential with a torque split, and a Summing
   Differential for two engines on one load.
 - A Carburetor that mixes the fuel for every head on its intake, so a crude engine needs no injectors.
-- MAF sensors and governors, including a Variable Governor that takes redstone as a hand throttle.
+- MAF sensors and governors, including a Variable Governor that takes redstone as a hand throttle. Governors can be seen
+  and heard working.
 - Starters, batteries (which join into banks) and alternators, with Forge Energy in and out.
 
 Above y 128 the air thins, to about 0.85 of sea level at the build limit, so naturally aspirated engines lose power as they

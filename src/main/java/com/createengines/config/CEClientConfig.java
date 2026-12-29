@@ -79,7 +79,7 @@ public final class CEClientConfig {
 				"0 mutes it, and each cylinder's bang plays at full volume instead.")
 			.defineInRange("engineNote", 1.0, 0.0, 2.0));
 		MECHANICAL_VOLUME = value("volume.mechanical", builder.comment("Volume of an engine's own noises besides its exhaust: the squeal of dry bearings,",
-				"the cough as it catches and dies, and hot metal ticking as it cools. 0 mutes them.")
+				"the cough as it catches and dies, hot metal ticking as it cools, and a governor's whirr. 0 mutes them.")
 			.defineInRange("mechanical", 1.0, 0.0, 2.0));
 		BOOST_VOLUME = value("volume.boost", builder.comment("Volume of turbocharger whistle and blow-off and the supercharger whine. 0 mutes them.")
 			.defineInRange("boost", 1.0, 0.0, 2.0));

@@ -33,7 +33,10 @@ public class VariableGovernorBlockEntity extends GovernorBlockEntity {
 
 	public ScrollValueBehaviour low;
 
-	/** The signal the engine was last governed by, kept for the client's goggles. */
+	/** How often, in ticks, the signal is looked at for the lever while no engine is asking. */
+	private static final int LEVER_INTERVAL = 4;
+
+	/** The signal last read, kept for the client's goggles and lever. */
 	private int heard;
 
 	public VariableGovernorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -106,12 +109,29 @@ public class VariableGovernorBlockEntity extends GovernorBlockEntity {
 
 	@Override
 	public void reading(float rpm, float position, float held) {
+		hear();
+		super.reading(rpm, position, held);
+	}
+
+	/** The lever follows the signal on an engine or off one. */
+	@Override
+	public void tick() {
+		if (level != null && !level.isClientSide && level.getGameTime() % LEVER_INTERVAL == 0)
+			hear();
+		super.tick();
+	}
+
+	private void hear() {
 		int command = command();
 		if (command != heard) {
 			heard = command;
 			resend();
 		}
-		super.reading(rpm, position, held);
+	}
+
+	@Override
+	protected int leverCommand() {
+		return heard;
 	}
 
 	@Override

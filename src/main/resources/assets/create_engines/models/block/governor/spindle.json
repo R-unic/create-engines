@@ -1,0 +1,80 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "plate": "create_engines:block/cast_iron",
+    "body": "create:block/brass_casing",
+    "lid": "create_engines:block/brass",
+    "spindle": "create_engines:block/steel",
+    "ball": "create_engines:block/enamel_red",
+    "arm": "create_engines:block/cast_iron",
+    "vent": "create_engines:block/steel",
+    "bolt": "create_engines:block/brass",
+    "particle": "create:block/brass_casing"
+  },
+  "elements": [
+    {
+      "from": [
+        7.2,
+        10,
+        7.2
+      ],
+      "to": [
+        8.8,
+        15,
+        8.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#spindle"
+        },
+        "south": {
+          "texture": "#spindle"
+        },
+        "east": {
+          "texture": "#spindle"
+        },
+        "west": {
+          "texture": "#spindle"
+        },
+        "up": {
+          "texture": "#spindle"
+        },
+        "down": {
+          "texture": "#spindle"
+        }
+      }
+    },
+    {
+      "from": [
+        6.4,
+        14.2,
+        6.4
+      ],
+      "to": [
+        9.6,
+        15.6,
+        9.6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lid"
+        },
+        "south": {
+          "texture": "#lid"
+        },
+        "east": {
+          "texture": "#lid"
+        },
+        "west": {
+          "texture": "#lid"
+        },
+        "up": {
+          "texture": "#lid"
+        },
+        "down": {
+          "texture": "#lid"
+        }
+      }
+    }
+  ]
+}

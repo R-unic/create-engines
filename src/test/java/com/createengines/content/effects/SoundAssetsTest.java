@@ -169,7 +169,7 @@ class SoundAssetsTest {
 	@Test
 	void loopsAreLongEnoughToLoopWithoutAFlutter() throws IOException {
 		Set<String> loops = new HashSet<>(List.of("starter_whir", "turbo_whistle", "supercharger_whine",
-			"engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow"));
+			"engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow", "governor_whirr"));
 		for (String loop : loops) {
 			Vorbis info = Vorbis.read(Files.readAllBytes(SOUNDS_DIR.resolve(loop + ".ogg")));
 			assertTrue(info.seconds >= 0.4, loop + " is a loop but only " + info.seconds + " s long");
@@ -177,7 +177,7 @@ class SoundAssetsTest {
 	}
 
 	private static final Set<String> LOOPS = Set.of("starter_whir", "turbo_whistle", "supercharger_whine",
-		"engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow");
+		"engine_clatter", "bearing_squeal", "intake_roar", "nitrous_flow", "governor_whirr");
 
 	/** A recording that plays once starts and ends in silence, sits on zero and leaves itself some headroom. */
 	@Test

@@ -112,21 +112,23 @@ def precision_injector_item():
            box((7, -3, 7), (9, 0, 9), "nozzle"), box((4, 10, 7), (6, 11.5, 9), "rail")])
 
 
+# Where a weight's arm hangs from and how long it is, and how far out from straight down it swings at rest.
+# GovernorMotion turns the arm about the same point; its test holds the two together.
+GOVERNOR_PIVOT = (8.8, 14.5, 8)
+GOVERNOR_ARM = 4
+GOVERNOR_REST_ANGLE = 45
+
+
 def governor():
-    """A flyball governor in a brass casing: the weights on their arms stand out above the lid, spindle between."""
+    """A flyball governor in a brass casing: the weights on their arms stand out above the lid, spindle between. The
+    casing is the block's model; the spindle, its sleeve and one weight are drawn turning by GovernorRenderer, and the
+    item holds them all at rest."""
     textures = {"plate": IRON, "body": BRASS_CASING, "lid": BRASS, "spindle": IRON_BLOCK, "ball": RED, "arm": IRON,
                 "vent": IRON_BLOCK, "bolt": BRASS, "particle": BRASS_CASING}
     elements = [
         box((1, 0, 1), (15, 2.5, 15), "plate"),
         box((2, 2.5, 2), (14, 9, 14), "body"),
         box((3, 9, 3), (13, 10, 13), "lid"),
-        # The spindle with a collar at the top, and a weight on a pair of arms each side
-        box((7.2, 10, 7.2), (8.8, 15, 8.8), "spindle"),
-        box((6.4, 14.2, 6.4), (9.6, 15.6, 9.6), "lid"),
-        box((3.2, 11.6, 7.4), (7.2, 12.2, 8.6), "arm"),
-        box((8.8, 11.6, 7.4), (12.8, 12.2, 8.6), "arm"),
-        box((1.9, 10.4, 6.9), (4.1, 12.6, 9.1), "ball"),
-        box((11.9, 10.4, 6.9), (14.1, 12.6, 9.1), "ball"),
         # A vent plate on each side
         box((4, 4, 1.6), (12, 7.5, 2), "vent"),
         box((4, 4, 14), (12, 7.5, 14.4), "vent"),
@@ -137,7 +139,30 @@ def governor():
         for z in (1.6, 13.4):
             elements.append(box((x, 2.5, z), (x + 1, 3.1, z + 1), "bolt"))
     write("governor/block", textures, elements)
-    write_item("governor/item", "governor/block")
+
+    spindle = [box((7.2, 10, 7.2), (8.8, 15, 8.8), "spindle"), box((6.4, 14.2, 6.4), (9.6, 15.6, 9.6), "lid")]
+    sleeve = [box((6.6, 10, 6.6), (9.4, 11.2, 9.4), "lid")]
+    x, y, z = GOVERNOR_PIVOT
+    foot = y - GOVERNOR_ARM
+    # One weight hanging straight down from its pivot on the spindle's east side; the other is this turned half round
+    weight = [box((x - 0.3, foot + 1, z - 0.6), (x + 0.3, y, z + 0.6), "arm"),
+              box((x - 1.1, foot - 1.1, z - 1.1), (x + 1.1, foot + 1.1, z + 1.1), "ball")]
+    write("governor/spindle", textures, spindle)
+    write("governor/sleeve", textures, sleeve)
+    write("governor/weight", textures, weight)
+
+    def swung(element, west):
+        low, high = element["from"], element["to"]
+        if west:
+            low, high = [16 - high[0], low[1], low[2]], [16 - low[0], high[1], high[2]]
+        origin = [round(16 - x, 4) if west else x, y, z]
+        turned = box(low, high, element["faces"]["north"]["texture"][1:])
+        turned["rotation"] = {"angle": -GOVERNOR_REST_ANGLE if west else GOVERNOR_REST_ANGLE, "axis": "z",
+                              "origin": origin}
+        return turned
+
+    weights = [swung(element, west) for west in (False, True) for element in weight]
+    write("governor/item", textures, elements + spindle + sleeve + weights)
 
 
 # Held like Create's Wrench, whose numbers these are: the tool's handle runs up the y axis like the wrench's

@@ -45,6 +45,7 @@ final class CESoundLang {
 		raw("apex_fail", "Apex seal fails");
 		raw("head_warp", "Cylinder head warps");
 		raw("turbo_fail", "Turbo fails");
+		raw("governor_whirr", "Governor whirrs");
 	}
 
 	private static void raw(String key, String value) {

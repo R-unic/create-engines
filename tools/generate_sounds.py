@@ -47,6 +47,7 @@ Sounds:
   engine_clatter     a seamless loop of valve gear: soft tappet knocks over the hum of the gears (no longer played; the sound ID is kept)
   bearing_squeal     a seamless loop of bearings running dry: a stick-slip grind with a short rough chirp each turn
   intake_roar        a seamless loop of air gulped through an intake: a hollow rush swelling in eight pulses a second
+  governor_whirr     a seamless loop of a governor turning: the soft mesh of its gears and air off its weights
   rod_thrown1..2, gasket_blow1..2, apex_fail1..2, head_warp1..2, turbo_fail1..2, piston_seize1..2, seize_warning1..2
                      the wear mode's failures and the dry piston's warning (failure_sounds.py)
 """
@@ -297,6 +298,26 @@ def intake_roar_loop():
     return finish(np.tanh(1.2 * mix), 0.8)
 
 
+def governor_loop():
+    """One second of a governor turning that repeats seamlessly: the soft mesh of its gears, the spindle's bearing and a
+    little air off the weights. Steady from end to end, with nothing that beats once a turn: the game gives it its life by
+    bending the pitch with the spin. Every part is a whole number of cycles long."""
+    rng = np.random.default_rng(113)
+    n = SR
+    t = np.arange(n) / SR
+    teeth = np.zeros(n)
+    # The mesh and its overtones, a little out of true with each other as cut gears are
+    for hz, level in ((388, 1.0), (781, 0.45), (1163, 0.22), (1571, 0.1)):
+        teeth += level * np.sin(2 * np.pi * hz * t + rng.uniform(0, 2 * np.pi))
+    teeth /= np.max(np.abs(teeth))
+    whirr = periodic_noise(rng, n, lambda f: np.where((f > 500) & (f < 2600), 1 / np.sqrt(np.maximum(f, 1)), 0))
+    whirr /= np.max(np.abs(whirr))
+    air = periodic_noise(rng, n, lambda f: np.where((f > 2600) & (f < 5200), 1 / np.maximum(f, 1), 0))
+    air /= np.max(np.abs(air))
+    mix = 0.22 * teeth + 0.75 * whirr + 0.12 * air
+    return finish(np.tanh(1.1 * mix), 0.6)
+
+
 def soot_catch(seed, pitch):
     """A pinch of soot dropping into a steel canister: a dull knock and a little dry grit pattering after it."""
     rng = np.random.default_rng(seed)
@@ -348,6 +369,7 @@ SOUNDS = {
     "engine_clatter": clatter_loop,
     "bearing_squeal": squeal_loop,
     "intake_roar": intake_roar_loop,
+    "governor_whirr": governor_loop,
     **failure_sounds.SOUNDS,
 }
 

@@ -24,15 +24,16 @@ public final class PartBoxes {
 		{1, 0, 1, 15, 10, 15},
 		{5, 10, 7, 11, 13, 9}};
 
-	/** Governor: the weighted body with its gear ornaments, and the thin spindle that stands out of it. */
+	/** Governor: the casing under its lid, the space the flyweights turn in above it, and the spindle's collar. */
 	public static final double[][] GOVERNOR = {
-		{1, 0, 1, 15, 12.6, 15},
-		{6.4, 12.6, 6.4, 9.6, 15.6, 9.6}};
+		{1, 0, 1, 15, 10, 15},
+		{1.8, 10, 1.8, 14.2, 15.1, 14.2},
+		{6.4, 15.1, 6.4, 9.6, 15.6, 9.6}};
 
-	/** Variable Governor: the plate and the tall casing with its lid and lever gate, and the lever's knob above them. */
+	/** Variable Governor: the plate and the tall casing with its lid and lever gate, and the knob's travel above them. */
 	public static final double[][] VARIABLE_GOVERNOR = {
 		{1, 0, 1, 15, 14, 15},
-		{5.8, 14, 6.8, 8.2, 16, 9.2}};
+		{4.4, 14, 6.8, 11.6, 16, 9.2}};
 
 	/** Compression Brake, drawn along Y: the two bearing frames and the housing between them, and the solenoid on its side. */
 	public static final double[][] COMPRESSION_BRAKE = {
