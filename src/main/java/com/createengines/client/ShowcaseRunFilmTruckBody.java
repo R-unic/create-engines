@@ -16,14 +16,20 @@ import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CECasingBlocks;
 import com.createengines.registry.CETwoStrokeBlocks;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.redstone.link.LinkBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.SlabType;
@@ -52,6 +58,10 @@ final class ShowcaseRunFilmTruckBody {
 	private static final int PACK = ShowcaseRunFilmTruck.PACK;
 	private static final int NOSE = ShowcaseRunFilmTruck.NOSE;
 
+	/** The link that lights the lamps, on the back of the cab, and what it and they are tuned to. */
+	private static final BlockPos LINK = new BlockPos(CAB - 1, FLOOR + 1, 0);
+	private static final ItemStack[] LAMPS = {new ItemStack(Items.GLOWSTONE_DUST), new ItemStack(Items.GREEN_DYE)};
+
 	/** The driver's, behind the steering wheel. */
 	static final BlockPos SEAT = new BlockPos(CAB + 1, FLOOR, -1);
 
@@ -65,6 +75,7 @@ final class ShowcaseRunFilmTruckBody {
 	static void build(ServerLevel level, BlockPos at) {
 		bed(level, at);
 		cab(level, at);
+		lampSwitch(level, at);
 		nose(level, at);
 		guards(level, at);
 		for (int side : new int[] {-1, 1})
@@ -153,16 +164,34 @@ final class ShowcaseRunFilmTruckBody {
 			panel(level, at.offset(DASH + 1, ROOF, side), Direction.UP, Blocks.SMOOTH_SANDSTONE.defaultBlockState());
 	}
 
-	/** A radiator between two green cheeks, with a lamp on each. */
+	/** A radiator between two green cheeks, with a lamp on each that hears the switch behind the cab. */
 	private static void nose(ServerLevel level, BlockPos at) {
 		set(level, at, NOSE, FLOOR, 0, CEBlocks.RADIATOR.getDefaultState());
 		for (int side : new int[] {-1, 1}) {
 			set(level, at, NOSE, FLOOR, side, GREEN);
 			if (ShowcaseRunFilmTrain.present())
-				ShowcaseRunFilmTrain.lamp(level, at.offset(NOSE + 1, FLOOR, side), "black_small_headlight", Direction.EAST);
+				ShowcaseRunFilmTrain.lamp(level, at.offset(NOSE + 1, FLOOR, side), "black_small_headlight", Direction.EAST, LAMPS[0], LAMPS[1]);
 			else
 				set(level, at, NOSE + 1, FLOOR, side, Blocks.LANTERN.defaultBlockState());
 		}
+	}
+
+	/** The lamps' switch on the back of the cab, and the link beside it that they hear. */
+	private static void lampSwitch(ServerLevel level, BlockPos at) {
+		set(level, at, LINK.getX(), LINK.getY(), LINK.getZ(), AllBlocks.REDSTONE_LINK.getDefaultState()
+			.setValue(BlockStateProperties.FACING, Direction.WEST));
+		set(level, at, LINK.getX(), LINK.getY(), LINK.getZ() - 1, Blocks.LEVER.defaultBlockState()
+			.setValue(LeverBlock.FACE, AttachFace.WALL)
+			.setValue(LeverBlock.FACING, Direction.WEST));
+	}
+
+	/** Tunes the link to the lamps and throws the switch. A link has no frequency to give until it has ticked once. */
+	static void light(ServerLevel level, BlockPos at) {
+		LinkBehaviour link = BlockEntityBehaviour.get(level, at.offset(LINK), LinkBehaviour.TYPE);
+		link.setFrequency(true, LAMPS[0]);
+		link.setFrequency(false, LAMPS[1]);
+		ShowcaseRunFilmWater.lever(level, at.offset(LINK)
+			.north(), true);
 	}
 
 	/** Mudguards over the front wheels, and a plank step from them back along the cab. */

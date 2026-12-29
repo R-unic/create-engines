@@ -72,9 +72,12 @@ final class ShowcaseRunFilmTruck {
 		ShowcaseRunFilmTruckBody.build(level, at);
 	}
 
-	static void prime(ServerLevel level) {
-		if (pack != null)
-			ShowcaseRunFilmPacks.prime(level, pack, ShowcaseRunFilmPacks.plantOil());
+	/** Its first fuel, and its lamps lit. */
+	static void prime(ServerLevel level, BlockPos corner) {
+		if (pack == null)
+			return;
+		ShowcaseRunFilmPacks.prime(level, pack, ShowcaseRunFilmPacks.plantOil());
+		ShowcaseRunFilmTruckBody.light(level, corner.offset(TAIL));
 	}
 
 	/** From the pack's shaft back: the fuel pump's cogwheel, the clutch, a chain drive to one side, a gearbox and a chain drive to the axle. */

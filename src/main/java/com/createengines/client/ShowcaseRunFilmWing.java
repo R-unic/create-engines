@@ -294,5 +294,6 @@ final class ShowcaseRunFilmWing {
 		put(level, at, middle, top + 1, stack, Blocks.CAMPFIRE.defaultBlockState()
 			.setValue(CampfireBlock.LIT, true)
 			.setValue(CampfireBlock.SIGNAL_FIRE, true));
+		ShowcaseRunFilmFittings.cowl(level, pos(at, middle, top + 1, stack));
 	}
 }

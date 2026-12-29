@@ -42,7 +42,7 @@ final class ShowcaseRunFilmLineside {
 
 	private static final int STAND = -35;
 	private static final int SIGNAL = -39;
-	private static final int HUT = -50;
+	static final int HUT = -50;
 
 	private ShowcaseRunFilmLineside() {
 	}
@@ -179,12 +179,14 @@ final class ShowcaseRunFilmLineside {
 			set(level, at, HUT + 3, y + up, middle + 1, Blocks.BRICK_WALL.defaultBlockState());
 		set(level, at, HUT + 3, y + 8, middle + 1, Blocks.CAMPFIRE.defaultBlockState()
 			.setValue(CampfireBlock.LIT, true));
+		ShowcaseRunFilmFittings.cowl(level, at.offset(HUT + 3, y + 8, middle + 1));
 		// A bench and a barrel under the eaves, and tools' worth of clutter
 		set(level, at, HUT + 3, y, north - 1, stairs(Blocks.SPRUCE_STAIRS, Direction.SOUTH, false));
 		footing(level, at, HUT + 3, y, north - 1);
 		set(level, at, HUT + wide, y, north - 1, Blocks.BARREL.defaultBlockState()
 			.setValue(BlockStateProperties.FACING, Direction.UP));
 		footing(level, at, HUT + wide, y, north - 1);
+		set(level, at, HUT + wide, y + 1, north - 1, Blocks.LANTERN.defaultBlockState());
 	}
 
 	/** Where the locomotive is fuelled: a tank on iron legs, with a pipe that reaches out towards the line. */

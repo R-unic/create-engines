@@ -38,11 +38,11 @@ import net.minecraft.world.phys.AABB;
 final class ShowcaseRunFilmAnimals {
 
 	/** The paddock's fence, west to east and north to south. */
-	private static final int WEST = -20;
-	private static final int EAST = 0;
-	private static final int NORTH = RAIL + 6;
-	private static final int SOUTH = RAIL + 16;
-	private static final int GATE = -9;
+	static final int WEST = -20;
+	static final int EAST = 0;
+	static final int NORTH = RAIL + 6;
+	static final int SOUTH = RAIL + 16;
+	static final int GATE = -9;
 	/** How far round the engine no other animal is left. */
 	private static final int ROUND = 110;
 

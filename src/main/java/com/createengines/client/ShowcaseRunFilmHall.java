@@ -170,7 +170,8 @@ final class ShowcaseRunFilmHall {
 					shaped(level, part.pos(at, a, eaves + 2, c), Blocks.IRON_BARS.defaultBlockState());
 			}
 		for (int a : part.frames()) {
-			for (int y = eaves - 1; y <= eaves + 2; y++)
+			BlockPos ridge = part.pos(BlockPos.ZERO, a, 0, 0);
+			for (int y = eaves - 1; y < Math.floorDiv(part.halves(ridge.getX(), ridge.getZ()), 2); y++)
 				place(level, part.pos(at, a, y, 0), log(Axis.Y));
 			for (int c : new int[] {-3, 3})
 				for (int y = eaves - 1; y <= eaves; y++)
@@ -203,15 +204,22 @@ final class ShowcaseRunFilmHall {
 			}
 	}
 
-	/** Boards in the triangle under a gable, up to its own roof, with glass in the middle. */
+	/** Boards in the triangle under a gable, up to its own roof, with a small window to either side of the post in the middle. */
 	private static void gable(ServerLevel level, BlockPos at, Part part, int along) {
 		int beam = part.beam();
 		for (int c = -part.reach(); c <= part.reach(); c++) {
 			BlockPos column = part.pos(BlockPos.ZERO, along, 0, c);
 			int top = Math.floorDiv(part.halves(column.getX(), column.getZ()), 2);
 			for (int y = beam + 1; y < top; y++)
-				place(level, part.pos(at, along, y, c), Math.abs(c) == 1 && y < beam + 4 || Math.abs(c) == 2 && y == beam + 1
-					? Blocks.BROWN_STAINED_GLASS.defaultBlockState() : c == 0 ? log(Axis.Y) : Blocks.SPRUCE_PLANKS.defaultBlockState());
+				if (Math.abs(c) != 1 || y != beam + 2)
+					place(level, part.pos(at, along, y, c), c == 0 ? log(Axis.Y) : Blocks.SPRUCE_PLANKS.defaultBlockState());
+		}
+		// Panes take the shape of what is beside them, so they go in last
+		for (int c : new int[] {-1, 1}) {
+			BlockPos pane = part.pos(at, along, beam + 2, c);
+			if (level.getBlockState(pane)
+				.canBeReplaced())
+				shaped(level, pane, Blocks.GLASS_PANE.defaultBlockState());
 		}
 	}
 

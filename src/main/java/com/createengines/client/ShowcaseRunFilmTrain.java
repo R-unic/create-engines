@@ -17,6 +17,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -226,8 +227,16 @@ final class ShowcaseRunFilmTrain {
 			set(level, at, end, 1, RAIL, theirs("knuckle", "facing", end < LOCO_WEST ? "west" : "east"));
 	}
 
-	/** One lamp in the middle of its block. The block could hold four, and shows none until it is told where it has one. */
+	/** One lamp in the middle of its block, which burns with a signal beside it. */
 	static void lamp(ServerLevel level, BlockPos pos, String name, Direction facing) {
+		lamp(level, pos, name, facing, null, null);
+	}
+
+	/**
+	 * The same, tuned to a Redstone Link's two items when those are given. The block could hold four lamps, and shows none until it is
+	 * told where it has one.
+	 */
+	static void lamp(ServerLevel level, BlockPos pos, String name, Direction facing, ItemStack first, ItemStack second) {
 		BlockState state = theirs(name, "face", "wall", "facing", facing);
 		for (String quarter : new String[] {"top_left", "top_right", "bottom_left", "bottom_right"})
 			state = with(state, "slot_" + quarter, "true");
@@ -239,6 +248,15 @@ final class ShowcaseRunFilmTrain {
 		CompoundTag parts = new CompoundTag();
 		parts.put("top_left", part);
 		tag.put("Parts", parts);
+		if (first != null) {
+			CompoundTag link = new CompoundTag();
+			link.putByte("Slot", (byte) 0);
+			link.put("A", first.saveOptional(level.registryAccess()));
+			link.put("B", second.saveOptional(level.registryAccess()));
+			ListTag links = new ListTag();
+			links.add(link);
+			tag.put("Links", links);
+		}
 		lamp.loadWithComponents(tag, level.registryAccess());
 		lamp.setChanged();
 	}

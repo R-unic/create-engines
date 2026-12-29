@@ -74,7 +74,7 @@ final class ShowcaseRunFilmYard {
 	}
 
 	/** The same, with the track counted. */
-	private static double away(int x, int z) {
+	static double away(int x, int z) {
 		return Math.min(paved(x, z), away(TRACK, x, z));
 	}
 
@@ -162,24 +162,16 @@ final class ShowcaseRunFilmYard {
 				ease = ease * ease * (3 - 2 * ease);
 				int natural = ground(level, at.getX() + x, at.getZ() + z) - at.getY();
 				int top = (int) Math.round(natural * ease);
-				double wander = paved(x, z) + 2.2 * noise.getValue(x * 0.13, z * 0.13) + 0.5 * random.nextDouble();
-				double patch = noise.getValue(x * 0.21 + 90, z * 0.21) + 0.35 * random.nextDouble();
+				double wander = paved(x, z) + 2.2 * noise.getValue(x * 0.09, z * 0.09) + 0.25 * random.nextDouble();
+				double patch = noise.getValue(x * 0.17 + 90, z * 0.17);
 				for (int y = 34; y >= top; y--)
 					if (!level.getBlockState(at.offset(x, y, z))
 						.isAir())
 						level.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-				BlockState cover = wander >= 2.2 && rut(x, z) ? pick(random, Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.GRAVEL,
-					Blocks.PACKED_MUD) : wander < 2.2 ? pick(random, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS,
-					Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.MOSSY_STONE_BRICKS)
-					: (wander < 4.4 ? patch < 0.2 ? Blocks.GRAVEL : Blocks.COARSE_DIRT
-						: wander < 5.4 && patch < 0.2 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK).defaultBlockState();
-				level.setBlock(at.offset(x, top - 1, z), cover, Block.UPDATE_CLIENTS);
+				level.setBlock(at.offset(x, top - 1, z), cover(wander, patch, rut(x, z), random), Block.UPDATE_CLIENTS);
 				for (int y = top - 2; y >= top - 12 && (y >= top - 4 || !level.getBlockState(at.offset(x, y, z))
 					.isSolid()); y--)
 					level.setBlock(at.offset(x, y, z), Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
-				if (wander > 6 && !rut(x, z) && random.nextInt(3) == 0)
-					level.setBlock(at.offset(x, top, z), pick(random, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.FERN,
-						Blocks.FERN, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER), Block.UPDATE_CLIENTS);
 			}
 		// The crowns of felled trees that hung out past the levelled ground
 		for (int x = WEST - BLEND - 4; x <= EAST + BLEND + 4; x++)
@@ -199,6 +191,23 @@ final class ShowcaseRunFilmYard {
 				if (away(x, z) > BLEND)
 					for (int y = -14; y <= 34; y++)
 						bareTrunk(level, at.offset(x, y, z));
+	}
+
+	/**
+	 * What a column is covered with, so far out from the machines. One thing gives way to the next once, in whole stretches: setts, worn
+	 * to cobbles or grown with moss here and there, then cobbles, then gravel, then grass.
+	 */
+	private static BlockState cover(double wander, double patch, boolean rut, RandomSource random) {
+		if (wander < 2.2)
+			return (patch > 0.55 ? pick(random, Blocks.COBBLESTONE, Blocks.COBBLESTONE, Blocks.ANDESITE)
+				: patch < -0.5 ? pick(random, Blocks.MOSSY_STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.STONE_BRICKS)
+					: pick(random, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS,
+						Blocks.CRACKED_STONE_BRICKS));
+		if (rut)
+			return (patch > 0.4 ? Blocks.GRAVEL : Blocks.COARSE_DIRT).defaultBlockState();
+		if (wander < 3)
+			return pick(random, Blocks.COBBLESTONE, Blocks.COBBLESTONE, patch < 0 ? Blocks.MOSSY_COBBLESTONE : Blocks.ANDESITE);
+		return (wander < 4.3 + 0.9 * patch ? Blocks.GRAVEL : Blocks.GRASS_BLOCK).defaultBlockState();
 	}
 
 	private static boolean trunkNear(ServerLevel level, BlockPos leaf) {

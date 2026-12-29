@@ -335,7 +335,7 @@ final class ShowcaseRunFilm {
 		step(320, () -> server(server -> command(server, "kill @e[type=item]")));
 		step(330, () -> server(server -> {
 			ShowcaseRunFilmShop.prime(server.overworld());
-			ShowcaseRunFilmTruck.prime(server.overworld());
+			ShowcaseRunFilmTruck.prime(server.overworld(), engine);
 			ShowcaseRunFilmDonkey.prime(server.overworld());
 		}));
 		for (int tick = 340; tick < 700; tick += 5)

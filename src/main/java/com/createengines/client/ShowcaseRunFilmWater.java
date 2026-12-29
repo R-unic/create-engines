@@ -45,7 +45,9 @@ final class ShowcaseRunFilmWater {
 	private static final int LAST_STEP = 17;
 	private static final int POOL = 24;
 	private static final BlockPos POND = new BlockPos(-29, 0, -12);
-	private static final BlockPos LOW_POND = new BlockPos(RACE - 2, 0, POOL + 6);
+	static final BlockPos LOW_POND = new BlockPos(RACE - 2, 0, POOL + 6);
+	/** The height of the water in it. */
+	static final int LOW_WATER = -3;
 	/** How far a pond's bank reaches past its water. */
 	private static final int BANK = 5;
 	/** The speed the wheel's four a minute is geared up to. Its sign is the way the starter turns the crank. */
@@ -69,7 +71,7 @@ final class ShowcaseRunFilmWater {
 
 	static void build(ServerLevel level, BlockPos at) {
 		pond(level, at, POND.getX(), POND.getZ(), 5, 6, 0);
-		pond(level, at, LOW_POND.getX(), LOW_POND.getZ(), 7, 6.5, -3);
+		pond(level, at, LOW_POND.getX(), LOW_POND.getZ(), 7, 6.5, LOW_WATER);
 		race(level, at);
 		sluice(level, at);
 		bridge(level, at);
@@ -115,7 +117,7 @@ final class ShowcaseRunFilmWater {
 				for (int y = Math.min(natural, top) - 2; y < top - 1; y++)
 					set(level, at, x, y, z, Blocks.DIRT.defaultBlockState());
 				int roll = random.nextInt(9);
-				set(level, at, x, top - 1, z, (r < 1.2 && roll < 2 ? Blocks.MOSSY_COBBLESTONE : roll == 2 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK)
+				set(level, at, x, top - 1, z, (r < 1.2 && roll < 2 ? Blocks.MOSSY_COBBLESTONE : r < 1.3 && roll == 2 ? Blocks.MOSS_BLOCK : Blocks.GRASS_BLOCK)
 					.defaultBlockState());
 				if (roll == 3 && r < 1.12)
 					for (int y = 0; y < 2 + random.nextInt(2); y++)
@@ -149,7 +151,7 @@ final class ShowcaseRunFilmWater {
 					head = Math.min(natural - 1, water + 1);
 				for (int y = Math.max(natural, 1) + 1; y > (bank ? head : water - 1); y--)
 					set(level, at, x, y, z, Blocks.AIR.defaultBlockState());
-				BlockState side = z >= rough ? (random.nextInt(3) == 0 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK).defaultBlockState() : stone(random);
+				BlockState side = z >= rough ? Blocks.GRASS_BLOCK.defaultBlockState() : stone(random);
 				if (bank)
 					for (int y = floor - 1; y <= head; y++)
 						set(level, at, x, y, z, y < head && z >= rough ? Blocks.DIRT.defaultBlockState() : side);

@@ -101,8 +101,8 @@ final class ShowcaseRunFilmTrainBody {
 		row(level, at, LOCO_WEST, DECK, BAND);
 		for (int x = NOSE; x < CAB_WEST; x++)
 			row(level, at, x, DECK + 1, RED);
-		// Behind the big lamp, which burns only with a signal
-		set(level, at, NOSE, DECK + 1, RAIL, Blocks.REDSTONE_BLOCK.defaultBlockState());
+		// Behind the three lamps, which burn only with a signal
+		row(level, at, NOSE, DECK + 1, Blocks.REDSTONE_BLOCK.defaultBlockState());
 		for (int z = RAIL - 1; z <= RAIL + 1; z++)
 			ShowcaseRunFilmPanels.step(level, at.offset(CAB_WEST - 1, WAIST, z), Direction.EAST, Half.BOTTOM, RED);
 		lamp(level, at.offset(LOCO_WEST, DECK + 1, RAIL), "red_big_headlight", Direction.WEST);

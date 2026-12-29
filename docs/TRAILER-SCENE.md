@@ -24,7 +24,17 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | x 2 to 46, z -7 to -3 | The rutted track past the shop, where the works' truck stands |
 | z 15 | The railway: a siding past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct |
 | x -20 to 0, z 21 to 31 | A paddock on the meadow across the line, with two cows, two sheep and a horse |
-| beside the railway | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove, a diesel stand, stacks of sleepers and rail, an old fence |
+| beside the railway | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove and a kitchen garden, a diesel stand, stacks of sleepers and rail, an old fence |
+| x -48 to -11, z 19 to 21 | A trodden path from the paddock's gate to the hut, over the stream by a plank footbridge |
+| x -25 to -20, z 30 | A jetty on the pool the stream ends in, with a rowing boat |
+
+**The ground** goes from one thing to the next once: setts round the machines, cobbles, gravel, then grass, with only the truck's ruts in bare
+earth. Flowers stand in drifts of one kind. Every step in the ground has ferns or a bush over its foot, and rock where it is steep, so no bare
+side of a dirt block faces a camera.
+
+**The buildings** have what wears and what is used on them: a small copper roof with lanterns under it over the west and north windows,
+shutters, flower pots on the sills, ivy, a hoist over the wheel, lightning rods, cowls that hide the chimneys' fires, a works bell, and
+in the shop its tools on the wall, a job sheet and a sign.
 
 **The drive** is one shaft at the crank's own height, through the clutch and the presses to a gearbox, where it turns the corner into
 the ore wing. It changes height or side only in Encased Chain Drives, and the belts carry goods and nothing else.
@@ -120,6 +130,53 @@ fires on each third of it. A bar is 2.5 s and the whole 150 s is 60 bars.
 | 5 | 2:10 | The title, built from the mod's parts and started |
 | 3 | 2:22 | The joke: a loose cog rolls down the track and the builder runs after it |
 
+### Shot by shot
+
+The same 60 bars as shots: a proposal, for the author to change before anything is recorded. *From* is the still in
+`tools/trailer/film/stage.txt` whose place the camera starts at, or near; a dash is a shot with no still yet. No shot is under a bar, and each
+has one move, one change and at most one caption.
+
+| Shot | Bars | From | The camera | What changes | Caption |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 2 | `hero_dusk` | Low along the turning crank, towards the stack | Flames at the stack; cut to black on the last beat | |
+| 2 | 2 | `wide` | Sinks from over the roofs to the yard | Mist, nothing turning; the first sun reaches the copper | The mill has stood still for years |
+| 3 | 2 | `hero_north` | Behind the builder, up the track | They stop at the empty bed plate; the cat sits on its step | It needs an engine |
+| 4 | 1 | `hero_north` | Still, low across the plinth | The crank goes down on its red pillars | |
+| 5 | 2 | `hero_south` | Slides west at the cylinders' height | Six cylinders, one a beat, then the bank is red | Six cylinders |
+| 6 | 2 | `hero_north` | Slides back over the top | Heads, then the camshaft and its big cogwheel | A camshaft to open the valves |
+| 7 | 2 | `hero_south` | Half round the end of the engine | Exhaust row, turbo, intercooler, the stack going up | A turbo on its own exhaust |
+| 8 | 1 | - | Over the builder's shoulder | The Timing Tool sets the firing order | |
+| 9 | 1 | - | Close on the sump | A Jerry Can is emptied into it | Oil |
+| 10 | 1 | - | Close, passing both radiators | They fill | Coolant |
+| 11 | 2 | `fuel` | Rises with the level behind the glass | The tank fills; the music climbs | Diesel |
+| 12 | 1 | `wheel` | Still | The sluice is drawn, the wheel turns, the fuel pump with it. No music, only the starter | |
+| 13 | 1 | - | The crank fills the frame | It catches on the downbeat | |
+| 14 | 2 | `hero_south` | Pulls back and up through the smoke | The flywheel comes up to speed, and the cat has gone | It runs |
+| 15 | 1 | `presses` | Close on the clutch | The lever is thrown and the chain case turns | Now give it work |
+| 16 | 2 | `presses` | West with the line shaft | Three presses come down in turn | |
+| 17 | 1 | `elbow` | On round the corner | The kiln's fire, seen through the gearbox and shafts | |
+| 18 | 1 | `crusher` | Still | Ore drops between the wheels | |
+| 19 | 1 | `stoker` | A short push in | The arm feeds the fire and the fan blows it down the belt | |
+| 20 | 2 | `output` | Backs away before the plate | Plate rides out to the dock and into the train | |
+| 21 | 1 | `designer` | The bench, then its screen | An engine is drawn | Draw an engine on a bench |
+| 22 | 2 | `shop_near` | Down the stand to the saw | The same engine a quarter the size, cutting Cylinders | Pack it to a quarter of its size |
+| 23 | 2 | `sawmill_near` | Along the belt with a log | One cylinder squares it | One cylinder, one pipe of plant oil |
+| 24 | 1 | `truck_engine` | Still | The bonnet goes on, sheet by sheet | |
+| 25 | 2 | `truck_off` | Behind the truck, out of the yard | The lever, and it drives | |
+| 26 | 2 | `crusher` | Up to the bunker and down again | The ore will not stop | Too much ore |
+| 27 | 2 | - | Close on the governor, then the turbo | The speed sags; the governor opens, the vanes close | |
+| 28 | 2 | - | Still, close on the exhaust row | It goes from grey to glowing | |
+| 29 | 2 | `hero_south` | Backs off to the whole engine | The dial comes back to 96 and stays | It holds |
+| 30 | 1 | `output` | Still | The last plate goes in, in a red light | |
+| 31 | 1 | `donkey` | Along the dock | The donkey engine turns the big two-stroke until that fires | |
+| 32 | 1 | `wide_dusk` | A slow drift | Lamps come on along the plinth, one a beat | |
+| 33 | 1 | `leaving` | Still, by the rail | The train passes the lens | |
+| 34 | 2 | `crossing` | Turns with it | Over the viaduct into the sun | |
+| 35 | 5 | - | The last shot, blurred | The title, built from the mod's parts and started | |
+| 36 | 3 | `track` | Still, low on the line's edge | A cogwheel rolls past the cat; the builder runs after it | |
+
+The hero's fuel pump turns with the water wheel, so the rail can only fill in shot 12: shot 11 stops at the tank.
+
 The short vertical cut takes the lever and the wake-up (0:45 to 1:15), and has its own opening.
 
 ## Running the set
@@ -148,7 +205,8 @@ the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT
   done is an error there, and so is somebody who stands in a block or is seen to jump from place to place; one who got stuck on
   the way is a warning.
 - `ShowcaseRunFilmAnimals` is the paddock and its animals. `Film animals:` counts any that got out.
-- `ShowcaseRunFilmYard` is the ground and what grows on it, `ShowcaseRunFilmClutter` what lies about.
+- `ShowcaseRunFilmYard` is the ground, `ShowcaseRunFilmGarden` what grows on it and what people have made of it, `ShowcaseRunFilmClutter` what lies
+  about, and `ShowcaseRunFilmFittings` the small things on the buildings.
 - `ShowcaseRunFilmRails` is the track, the viaduct and the dock, `ShowcaseRunFilmLineside` what stands beside the line,
   `ShowcaseRunFilmTrain` the locomotive's frame, `ShowcaseRunFilmTrainBody` its body, `ShowcaseRunFilmTrainEngine` its engine, `ShowcaseRunFilmTrainWagons` what it
   pulls, `ShowcaseRunFilmDonkey` the engine that starts it, and `ShowcaseRunFilmTrainDriver` what assembles and drives it.
