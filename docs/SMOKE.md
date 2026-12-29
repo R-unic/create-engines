@@ -551,7 +551,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   caption, when a shot is missing from `edit.txt`, is there twice, or has a piece that is not a whole number of half bars, when a
   piece of either edit runs past the end of its shot, and when the full cut's last piece is not its one `end` piece. A significant new part goes on a pad (or a new one), gets a shot in `ShowcaseRunShots`, a caption and a line in `edit.txt`, and its line names the
   shot. A `later` line is a part that is significant and not in the trailer yet: a debt, kept in the open.
-- **Length budget.** The full trailer may run up to 90 seconds (title shot and the end piece included); 2.7's runs 90 s.
+- **Length budget.** The full trailer may run up to 150 seconds (title shot and the end piece included; [TRAILER.md](TRAILER.md)); 2.7's runs 90 s.
   Viewers of every long trailer up to 2.4 left at about a minute whatever its length (YouTube Studio, 2026-11-24 to 12-02), so
   a version's best shots go before 0:45 and the end is short, over footage. `TrailerCoverageTest` fails an `edit.txt` that
   adds up to more. When new parts would push it past, shorten shots, run a caption on over quick ones (`quiet`) or drop a shot

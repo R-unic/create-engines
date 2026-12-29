@@ -4525,7 +4525,8 @@ piece or a data format) without breaking anything. Until then 3.0 is only the cl
 features.
 
 **The trailer waits until 3.0 is nearly ready (author, 2026-12-28).** It has to be much cooler than the ones before it: the
-direction, the reference and what the harness needs first are in [TRAILER.md](TRAILER.md).
+direction, the reference and what the harness needs first are in [TRAILER.md](TRAILER.md). Its scene, a diesel inline six that wakes a
+dead mill, is designed and its set is built: [TRAILER-SCENE.md](TRAILER-SCENE.md).
 
 **Decided and built (the author, 2026-12-24).**
 

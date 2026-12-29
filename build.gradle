@@ -735,6 +735,8 @@ tasks.register('compatMatrix') {
     // Simulated logs about its own model, and the showcase shows wrong textures on this mod's small parts with it loaded
 }
 
+apply from: 'gradle/film.gradle'
+
 // The showcase with shaders: Iris goes in the game folder's mods folder (Sodium is on the classpath), the first shader pack of
 // tools/trailer/shaderpacks is switched on in Iris's settings, and the options are the trailer's (sound off, a short render distance)
 def irisShowcaseMods = configurations.getByName('irisRuntime').incoming.files

@@ -211,10 +211,10 @@ class TrailerCoverageTest {
 	}
 
 	/**
-	 * The longest the full cut may run, title shot and end piece included (docs/SMOKE.md, "Length budget"): viewers of every
-	 * earlier long trailer left at about a minute, whatever its length.
+	 * The longest the full cut may run, title shot and end piece included (docs/TRAILER.md, "Length"): the author's limit since
+	 * 2026-12-28. It was 90 s for 2.7.
 	 */
-	static final double FULL_CUT_LIMIT = 90;
+	static final double FULL_CUT_LIMIT = 150;
 
 	/** The full cut keeps to its length budget: new shots are made room for by trimming, not by letting it grow. */
 	@Test

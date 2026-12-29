@@ -4,7 +4,8 @@ What the next trailers should feel like. How they are recorded and cut, and the 
 [SMOKE.md](SMOKE.md), "The trailer".
 
 **The author, 2026-12-28:** trailers from here on need to be way cooler, with the trailer below as the reference. The 3.0
-trailer is not started until 3.0 is nearly ready; read this page first when it is.
+trailer is not started until 3.0 is nearly ready; read this page first when it is. Its scene is already being designed, on the
+author's word of the same day: [TRAILER-SCENE.md](TRAILER-SCENE.md).
 
 ## The reference
 
@@ -71,16 +72,18 @@ and put them in a film.
 - **Short captions.** A heading and one line when a chapter starts, then one line a shot: an action or a result, under nine words.
 - **End on a small joke** after the title, a few seconds long, with the AI notice and links already shown.
 
-The [length budget](SMOKE.md#the-trailer) still holds until the author changes it: viewers of our long trailers left at about a
-minute, and the reference's length is no evidence that they would not again. With a story, that means fewer features, not
-shorter shots.
+## Length
+
+The full trailer may run up to **150 seconds**, title and end piece included (author, 2026-12-28; it was 90 for 2.7).
+`TrailerCoverageTest` fails a longer `edit.txt`. Viewers of our earlier long trailers left at about a minute, so the engine
+catches and the factory wakes before 1:00, and the time after that is spent on longer shots, not on more features.
 
 ## What the harness needs first
 
-Work for when the next trailer starts, in this order. None of it is built.
+Work for when the next trailer starts, in this order. Only the first is built.
 
-1. **A set in place of pads.** `ShowcaseRun` builds walled courtyards from code. A film set is better built by hand in a world
-   and loaded, with the engines placed and run by the harness as now.
+1. **A set in place of pads.** Built: the film stage puts the machines on real terrain, in a copy of a saved world, or among
+   schematics ([TRAILER-SCENE.md](TRAILER-SCENE.md)). It takes stills; it does not record yet.
 2. **Actors.** Player figures that walk, hold an item, swing and sit, on cue. The run films in spectator mode with nobody in it.
 3. **Changes on camera.** Cues that place blocks and swap parts one at a time in a held shot, on the beat.
 4. **Camera paths through a place.** `ShowcaseRunFraming` stands off until a whole box fits, which is why engines look small.

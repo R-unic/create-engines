@@ -1,0 +1,19 @@
+// The film stage (runShowcaseShaders -PshowcaseSet=film, docs/TRAILER-SCENE.md) is loaded with Create: Loconautics, whose train takes
+// the works' plate away, with Create Aeronautics and Sable, which it needs, and with Create: Vibrant Vaults for the containers. Only that run has them: the mod depends on none of them.
+// -PwithoutTrain leaves them out, and the works then fill a crate instead.
+//
+// Applied before build.gradle's own showcase block: that empties the mods folder first, and of two doFirst the later one runs first.
+configurations.create('filmRuntime')
+dependencies {
+    filmRuntime("maven.modrinth:loconautics:${loconautics_version}") { transitive = false }
+    filmRuntime("maven.modrinth:create-vibrant-vaults:${vibrant_vaults_version}") { transitive = false }
+}
+if (project.findProperty('showcaseSet') == 'film' && !project.hasProperty('withoutTrain')) {
+    def filmMods = configurations.getByName('filmRuntime').incoming.files + configurations.getByName('aeronauticsRuntime').incoming.files
+    def filmModsDir = file('run/showcase-shaders/mods')
+    tasks.matching { it.name == 'runShowcaseShaders' }.configureEach {
+        doFirst {
+            filmMods.files.each { jar -> new File(filmModsDir, jar.name).bytes = jar.bytes }
+        }
+    }
+}
