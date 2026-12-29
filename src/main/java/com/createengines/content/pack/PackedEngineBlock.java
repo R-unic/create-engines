@@ -82,6 +82,15 @@ public class PackedEngineBlock extends DirectionalKineticBlock implements IBE<Pa
 		return world.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack ? pack.outline(pos) : Shapes.block();
 	}
 
+	/**
+	 * Every face holds a lever, a button or a pressure plate, however little of the cell the miniature fills: redstone is how
+	 * a pack is controlled. Only attachment sees this; the outline and collision stay the design's own.
+	 */
+	@Override
+	protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter world, BlockPos pos) {
+		return Shapes.block();
+	}
+
 	@Override
 	public Direction.Axis getRotationAxis(BlockState state) {
 		return state.getValue(FACING)

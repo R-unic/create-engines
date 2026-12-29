@@ -16,6 +16,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -29,13 +32,23 @@ public class PackSignalGameTests {
 
 	/** The test engine with a throttle on its north face, as a design. */
 	private static PackedDesign design(GameTestHelper helper) {
+		return design(helper, List.of());
+	}
+
+	/** {@link #design(GameTestHelper)} with blocks carried beyond the throttle to its north and east, so it is on no face. */
+	private static PackedDesign buriedDesign(GameTestHelper helper) {
+		return design(helper, List.of(TestEngine.AIR_INTAKE.north(), TestEngine.THROW.east()));
+	}
+
+	private static PackedDesign design(GameTestHelper helper, List<BlockPos> carried) {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
 		helper.setBlock(THROTTLE, CEBlocks.THROTTLE.getDefaultState());
+		carried.forEach(pos -> helper.setBlock(pos, Blocks.IRON_BLOCK));
 		List<BlockPos> blocks = new ArrayList<>();
 		for (int x = 0; x <= 7; x++)
 			for (int y = 1; y <= 6; y++)
-				for (int z = 1; z <= 5; z++)
+				for (int z = 0; z <= 5; z++)
 					if (!helper.getBlockState(new BlockPos(x, y, z))
 						.isAir())
 						blocks.add(helper.absolutePos(new BlockPos(x, y, z)));
@@ -52,6 +65,68 @@ public class PackSignalGameTests {
 					.getBlockEntity(PackedEngine.CORNER.offset(entry.offset()))).opening();
 		helper.fail("No throttle in the design");
 		return 0;
+	}
+
+	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
+	public static void aLeverOnAPackOpensTheThrottle(GameTestHelper helper) {
+		PackedDesign design = design(helper);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		BlockPos corner = pack.casing()
+			.corner(pack.getBlockPos());
+		BlockState lever = Blocks.LEVER.defaultBlockState()
+			.setValue(LeverBlock.FACE, AttachFace.WALL)
+			.setValue(LeverBlock.FACING, Direction.NORTH);
+		double[] idle = new double[1];
+		helper.runAfterDelay(10, () -> {
+			idle[0] = opening(helper, pack, design);
+			// Every cell of the north face holds a lever, however little of it the miniature fills
+			for (int x = 0; x < pack.casing()
+				.cells()
+				.getX(); x++)
+				for (int y = 0; y < pack.casing()
+					.cells()
+					.getY(); y++)
+					helper.assertTrue(lever.canSurvive(helper.getLevel(), corner.offset(x, y, -1)),
+						"A lever stays on the cell " + x + ", " + y);
+			helper.getLevel()
+				.setBlockAndUpdate(corner.north(), lever.setValue(LeverBlock.POWERED, true));
+		});
+		helper.runAfterDelay(20, () -> {
+			helper.assertTrue(helper.getLevel()
+				.getBlockState(corner.north())
+				.is(Blocks.LEVER), "The lever is still there");
+			helper.assertTrue(opening(helper, pack, design) > idle[0], "The lever opens the throttle");
+			helper.getLevel()
+				.removeBlock(corner.north(), false);
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
+	public static void aThrottleBuriedInTheDesignTakesASignalOnAnyFace(GameTestHelper helper) {
+		PackedDesign design = buriedDesign(helper);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		BlockPos south = pack.casing()
+			.corner(pack.getBlockPos())
+			.relative(Direction.SOUTH, pack.casing()
+				.cells()
+				.getZ());
+		double[] idle = new double[1];
+		helper.runAfterDelay(10, () -> {
+			idle[0] = opening(helper, pack, design);
+			helper.getLevel()
+				.setBlockAndUpdate(south, Blocks.REDSTONE_BLOCK.defaultBlockState());
+		});
+		helper.runAfterDelay(20, () -> {
+			helper.assertTrue(opening(helper, pack, design) > idle[0],
+				"A buried throttle opens to a signal: " + opening(helper, pack, design) + " from " + idle[0]);
+			helper.getLevel()
+				.removeBlock(south, false);
+		});
+		helper.runAfterDelay(30, () -> {
+			helper.assertTrue(opening(helper, pack, design) == idle[0], "Without the signal it idles again");
+			helper.succeed();
+		});
 	}
 
 	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)

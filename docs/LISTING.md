@@ -220,7 +220,8 @@ changes how an existing engine behaves says so in its changelog. More on
   and coolant are, and its fuel, oil and coolant no longer run out into lower or emptier tanks. Used oil then leaves through
   the underside, to a turning pump sucking it out of any face, or by hand.
   Redstone at a face of a pack reaches whatever stands on that side of the design, so a Throttle or a fuel cut built into it
-  still works, and a running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
+  still works. A lever, button or pressure plate attaches to any face of a pack, and a Throttle buried inside the design, on
+  none of its faces, takes a signal from any of them. A running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
   from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
   not start itself: put a Starter or Heavy Starter against any side of its casing, pinion towards it, and power it as on a full
   engine: a drive and a redstone signal, a Hand Crank, or, for a spark engine with charged batteries in its design, a signal

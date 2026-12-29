@@ -92,6 +92,15 @@ public class PackedPartBlock extends Block implements IBE<PackedPartBlockEntity>
 			&& world.getBlockEntity(part.pack()) instanceof PackedEngineBlockEntity pack ? pack.outline(pos) : Shapes.block();
 	}
 
+	/**
+	 * Every face holds a lever, a button or a pressure plate, however little of the cell the miniature fills: redstone is how
+	 * a pack is controlled. Only attachment sees this; the outline and collision stay the design's own.
+	 */
+	@Override
+	protected VoxelShape getBlockSupportShape(BlockState state, BlockGetter world, BlockPos pos) {
+		return Shapes.block();
+	}
+
 	/** Breaking a part by any means but the pack's own going takes the whole pack, which drops its item. */
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
