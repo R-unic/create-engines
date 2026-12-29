@@ -196,6 +196,9 @@ changes how an existing engine behaves says so in its changelog. More on
   The Timing Tool spaces their firings inside one turn (an inline four fires every 90 degrees), the goggles and the Display
   Link give the firing order over that turn, and the Bank Builder fills a two-stroke crank with Ported Cylinders, keeping the
   ports in a precision build. A blown one takes the Compression Brake; a crankcase one has no valve for a brake to work.
+  They sound like themselves: a slow pop on plant oil, a ring-ding on gasoline, a howl over the blower for the diesel. A
+  crankcase engine smokes blue, the charge can be seen coming in at the ports, and a blown head works two exhaust valves.
+  They have a Ponder page and three advancements, one for running each engine.
 - New, **more for KubeJS** (1.21.1; the 1.20.1 build does not have these): a startup script can make cylinders, cylinder
   heads and flywheels of a pack's own (`create_engines:cylinder`, `cylinder_head` and `flywheel` block types) with their own
   textures, part effects and masses. A server script's `CreateEnginesEvents.data` adds fuels, retunes cylinders and precision

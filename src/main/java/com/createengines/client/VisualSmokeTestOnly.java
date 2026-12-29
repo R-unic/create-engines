@@ -26,6 +26,7 @@ final class VisualSmokeTestOnly {
 		PARTS.put(VisualSmokeTest.EFFECTS_ONLY, () -> VisualSmokeTestEffects.effects(60));
 		PARTS.put(VisualSmokeTest.WEAR_ONLY, () -> VisualSmokeTestEffects.wear(60));
 		PARTS.put(VisualSmokeTest.NEW_PARTS_ONLY, () -> VisualSmokeTestScenes.newParts(100));
+		PARTS.put(VisualSmokeTestTwoStroke.ONLY, () -> VisualSmokeTestTwoStroke.run(100));
 	}
 
 	private VisualSmokeTestOnly() {

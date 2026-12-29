@@ -135,6 +135,7 @@ public final class EnginePoses {
 
 		double toward = 0;
 		double shift = 0;
+		boolean ported = false;
 		Level level = cam.getLevel();
 		if (level != null) {
 			Direction follower = null;
@@ -163,6 +164,7 @@ public final class EnginePoses {
 				if (follower == null || Math.abs(lobeShift) < Math.abs(shift)) {
 					follower = face;
 					shift = lobeShift;
+					ported = twoStroke(level, cylinderPos);
 				}
 			}
 			if (follower != null)
@@ -170,10 +172,25 @@ public final class EnginePoses {
 		}
 
 		double base = travelled - cam.lobeAngle() - shift;
-		CamProfile profile = CamProfile.BASIC;
-		return new LobeAngles(lobeAngle(toward, sense, base, liftPeak(profile.intakeOpen(), profile.intakeClose())),
-			lobeAngle(toward, sense, base, liftPeak(profile.exhaustOpen(), profile.exhaustClose())),
-			lobeAngle(toward, sense, base, profile.injection()));
+		CamProfile profile = ported ? CamProfile.UNIFLOW : CamProfile.BASIC;
+		float exhaust = lobeAngle(toward, sense, base, liftPeak(profile.exhaustOpen(), profile.exhaustClose()));
+		// A blown two-stroke's ports are its intake: both of its valve lobes work exhaust valves
+		return new LobeAngles(ported ? exhaust : lobeAngle(toward, sense, base, liftPeak(profile.intakeOpen(), profile.intakeClose())),
+			exhaust, lobeAngle(toward, sense, base, profile.injection()));
+	}
+
+	private static boolean twoStroke(Level level, BlockPos cylinder) {
+		return level.getBlockState(cylinder)
+			.getBlock() instanceof CylinderBlock block && block.ported();
+	}
+
+	/** The lift of the valve by the intake stem, which on a blown two-stroke is a second exhaust valve. */
+	private static float firstLift(boolean twoStroke, double cycle) {
+		return (float) (twoStroke ? CamProfile.UNIFLOW.exhaustLift(cycle) : CamProfile.BASIC.intakeLift(cycle));
+	}
+
+	private static float secondLift(boolean twoStroke, double cycle) {
+		return (float) (twoStroke ? CamProfile.UNIFLOW : CamProfile.BASIC).exhaustLift(cycle);
 	}
 
 	/** Cycle angle at the middle of a valve's lift. */
@@ -224,6 +241,45 @@ public final class EnginePoses {
 			.translate(-0.5f, -0.5f, -0.5f);
 	}
 
+	/** Which side of a split pin a cylinder's rod rides: 0 on a plain throw. */
+	private static double splitShare(CylinderBlockEntity cylinder, CrankshaftBlockEntity crank) {
+		return crank.hasSplitPin()
+			? SplitPins.share(at -> cylinder.getLevel()
+				.getBlockState(at), crank.getBlockPos(), cylinder.getBlockPos())
+			: 0;
+	}
+
+	/** The angle the crank pin under a rod is drawn at. */
+	private static float pinAngle(CrankshaftBlockEntity crank, double share, float renderTime) {
+		return crankAngle(crank, renderTime) + (float) (share * crank.splitAngle());
+	}
+
+	/**
+	 * Crank degrees, 0 to 360, a cylinder's piston is past its top dead centre the way the crank is turning, as the piston
+	 * is drawn; NaN with no rod to a throw or a crank at rest. A two-stroke the crankcase pumps has no cam to read it from.
+	 */
+	public static double pastTopDeadCentre(CylinderBlockEntity cylinder, float renderTime) {
+		CrankshaftBlockEntity crank = cylinder.crankThrow();
+		BlockState state = cylinder.getBlockState();
+		if (crank == null || !state.getValue(CylinderBlock.HAS_ROD) || crank.getTheoreticalSpeed() == 0)
+			return Double.NaN;
+		Direction bore = state.getValue(CylinderBlock.FACING);
+		Vector3f bank = new Vector3f(bore.step());
+		// An offset cylinder's top dead centre is where the pin is nearest the diagonal up to it
+		if (CylinderSeat.offset(crank.getBlockPos(), cylinder.getBlockPos(), bore)) {
+			BlockPos away = cylinder.getBlockPos()
+				.subtract(crank.getBlockPos());
+			bank.set(away.getX(), away.getY(), away.getZ())
+				.normalize();
+		}
+		Axis axis = crank.getBlockState()
+			.getValue(BlockStateProperties.AXIS);
+		double past = CrankGeometry.signedAngle(axis, bank,
+			CrankGeometry.featureDirection(axis, pinAngle(crank, splitShare(cylinder, crank), renderTime)));
+		double turned = crank.getTheoreticalSpeed() < 0 ? -past : past;
+		return (turned % 360 + 360) % 360;
+	}
+
 	/** Piston and connecting rod, from the crank throw's angle by slider-crank geometry. */
 	public static CylinderPose cylinder(CylinderBlockEntity cylinder, float renderTime) {
 		BlockState state = cylinder.getBlockState();
@@ -234,15 +290,12 @@ public final class EnginePoses {
 		boolean connected = crank != null && state.getValue(CylinderBlock.HAS_ROD);
 
 		// A rod on one of a split pin's pins rides that pin, half the split angle round from the throw angle, and sits beside the other's
-		double share = connected && crank.hasSplitPin()
-			? SplitPins.share(at -> cylinder.getLevel()
-				.getBlockState(at), crank.getBlockPos(), cylinder.getBlockPos())
-			: 0;
+		double share = connected ? splitShare(cylinder, crank) : 0;
 		Vector3f pin;
 		if (connected) {
 			Axis axis = crank.getBlockState()
 				.getValue(BlockStateProperties.AXIS);
-			pin = CrankGeometry.featureDirection(axis, crankAngle(crank, renderTime) + (float) (share * crank.splitAngle()))
+			pin = CrankGeometry.featureDirection(axis, pinAngle(crank, share, renderTime))
 				.mul(CrankGeometry.THROW_RADIUS);
 		} else
 			pin = new Vector3f(bore).mul(CrankGeometry.THROW_RADIUS);
@@ -346,8 +399,10 @@ public final class EnginePoses {
 			double cycle = CylinderModel.camCycleAngle(travelled, lobe.lobeAngle() + shift);
 			Vector3f camAxis = CrankGeometry.axisVector(neighbour.getValue(BlockStateProperties.AXIS));
 			Vector3f normal = new Vector3f(face.step());
-			return new ValvePose(stem(normal, camAxis, STEM_SPACING, (float) CamProfile.BASIC.intakeLift(cycle)),
-				stem(normal, camAxis, -STEM_SPACING, (float) CamProfile.BASIC.exhaustLift(cycle)));
+			boolean twoStroke = twoStroke(level, head.getBlockPos()
+				.relative(cylinderSide));
+			return new ValvePose(stem(normal, camAxis, STEM_SPACING, firstLift(twoStroke, cycle)),
+				stem(normal, camAxis, -STEM_SPACING, secondLift(twoStroke, cycle)));
 		}
 		return level.getBlockEntity(head.getBlockPos()
 			.relative(cylinderSide)) instanceof CylinderBlockEntity cylinder && cylinder.getBlockState()
@@ -428,7 +483,8 @@ public final class EnginePoses {
 		Matrix4f frame = new Matrix4f().translate(0.5f, 0.5f, 0.5f)
 			.mul(new Matrix4f().set(new Matrix3f(x, y, z)))
 			.translate(-0.5f, -0.5f, -0.5f);
-		return new SideCam(frame, alignment, CamProfile.BASIC.intakeLift(cycle), CamProfile.BASIC.exhaustLift(cycle));
+		boolean twoStroke = twoStroke(level, cylinder.getBlockPos());
+		return new SideCam(frame, alignment, firstLift(twoStroke, cycle), secondLift(twoStroke, cycle));
 	}
 
 	private static Matrix4f rod(Matrix4f frame, double lobeAt, int alignment, double lift) {

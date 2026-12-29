@@ -69,6 +69,15 @@ public record ExhaustLook(int puffs, float red, float green, float blue, float a
 		return NOTHING;
 	}
 
+	/** The same smoke with oil burned in it, as a crankcase two-stroke's always is: blue, and never quite clear. */
+	public ExhaustLook oily() {
+		if (puffs == 0)
+			return this;
+		float mix = 0.55f;
+		return new ExhaustLook(puffs, red + (0.38f - red) * mix, green + (0.47f - green) * mix, blue + (0.72f - blue) * mix,
+			clamp(alpha + 0.12f, 0, 0.95f), scale, speed, lift, lifetime, flame, pop);
+	}
+
 	/** Fuel went in and nothing lit it: it leaves the cylinder as it came. */
 	public static boolean unlit(CycleResult result) {
 		return result == CycleResult.NO_IGNITION || result == CycleResult.NO_SPARK || result == CycleResult.TOO_LEAN

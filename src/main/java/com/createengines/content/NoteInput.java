@@ -44,7 +44,8 @@ final class NoteInput {
 				: 0.5f;
 		return new Voice(outlet, pipes, voice.ignition() == null ? Ignition.SPARK : voice.ignition(),
 			finite(voice.precision(), 0, 1), finite(voice.enclosure(), 0, 1), muffles(voice.muffle()), voice.rotary(),
-			finite(voice.brake(), 0, 1), muffles(voice.choke()));
+			finite(voice.brake(), 0, 1), muffles(voice.choke()),
+			voice.stroke() == null ? TwoStrokeVoice.NONE : voice.stroke());
 	}
 
 	private static float[] muffles(float[] wanted) {
@@ -70,6 +71,16 @@ final class NoteInput {
 			least = Math.min(least, next - angles[i]);
 		}
 		return least;
+	}
+
+	/** Whether these sorted firings come round again each turn of the crank, as a two-stroke's do. */
+	static boolean eachTurn(float[] angles) {
+		if (angles.length == 0 || angles.length % 2 != 0)
+			return false;
+		for (int i = 0; i < angles.length / 2; i++)
+			if (Math.abs(angles[i + angles.length / 2] - angles[i] - CYCLE / 2) > 0.5)
+				return false;
+		return true;
 	}
 
 	/** How far apart the longest and the shortest of those runs are, 0 to 1. */

@@ -10,6 +10,8 @@ package com.createengines.content;
 final class NoteCrankLock {
 
 	private static final double CYCLE = 720;
+	/** The degrees after which the engine's firings come round again: a whole cycle, or one turn for a two-stroke. */
+	private volatile double repeats = CYCLE;
 	/** Per-sample share of a phase error closed: about a fifth of a second, so the correction is a glide and never a click. */
 	private static final double FOLLOW = 1 / (0.2 * EngineNoteSynth.SAMPLE_RATE);
 	/** The most the cycle may be sped up or slowed by catching up, as a share of its own speed; it never runs backwards. */
@@ -40,6 +42,11 @@ final class NoteCrankLock {
 	private float blockPitch = 1;
 	/** The sighting taken up with this block, if there was one. */
 	private Sighting seen;
+
+	/** Whether every firing comes round each turn, so that a place in one turn is as good as its place a turn on. */
+	void repeats(boolean eachTurn) {
+		repeats = eachTurn ? CYCLE / 2 : CYCLE;
+	}
 
 	/** Where the cycle should be now; from the game thread. */
 	void lockTo(double cycleDegrees) {
@@ -155,7 +162,8 @@ final class NoteCrankLock {
 	}
 
 	/** From {@code phase} to {@code target}, the short way round. */
-	private static double error(double target, double phase) {
-		return ((target - phase) % CYCLE + CYCLE * 1.5) % CYCLE - CYCLE / 2;
+	private double error(double target, double phase) {
+		double round = repeats;
+		return ((target - phase) % round + round * 1.5) % round - round / 2;
 	}
 }

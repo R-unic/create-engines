@@ -84,6 +84,10 @@ final class ShowcaseRunFilmWorks {
 		for (int x : new int[] {-15, -10, -5})
 			set(level, at, x, 0, CZ, girder());
 		output(level, at);
+		if (ShowcaseRunFilm.hall) {
+			ShowcaseRunFilmShop.build(level, at);
+			ShowcaseRunFilmSawmill.build(level, player, at);
+		}
 		// Before any timber is up, which it would fell too
 		ShowcaseRunFilmWater.fell(level, at);
 		ShowcaseRunFilmYard.dress(level, at);
@@ -93,9 +97,12 @@ final class ShowcaseRunFilmWorks {
 		ShowcaseRunFilmWater.build(level, at);
 		if (!ShowcaseRunFilm.hall)
 			return;
+		// The race was dug across the line
+		ShowcaseRunFilmRails.track(level, at);
 		ShowcaseRunFilmTrain.build(level, player, at);
-		locomotiveStarter(level, at);
-		ShowcaseRunFilmTrain.yard(level, at);
+		if (ShowcaseRunFilmTrain.present())
+			ShowcaseRunFilmTrainWagons.yard(level, at);
+		ShowcaseRunFilmPacks.lay(level, player, at);
 		ShowcaseRunFilmLineside.build(level, at);
 	}
 
@@ -208,22 +215,6 @@ final class ShowcaseRunFilmWorks {
 			set(level, at, HATCH.getX(), HATCH.getY(), HATCH.getZ(), Blocks.BARREL.defaultBlockState());
 		set(level, at, OUTPUT, BELT_Y + 1, OUTPUT_END, AllBlocks.BRASS_BELT_FUNNEL.getDefaultState()
 			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
-	}
-
-	/**
-	 * The dock's shaft for starting locomotives: on from the conveyor's drive to the hall's south side, over to a chain drive on the
-	 * dock by two cogwheels, which also turn it the right way, and down to where the locomotive's own shaft comes out.
-	 */
-	private static void locomotiveStarter(ServerLevel level, BlockPos at) {
-		if (!ShowcaseRunFilmTrain.present())
-			return;
-		int x = ShowcaseRunFilmTrain.STARTER_X;
-		int dock = CZ + 7;
-		for (int z = CZ + 2; z < dock - 1; z++)
-			set(level, at, x, CY, z, axisState(AllBlocks.SHAFT.get(), Axis.Z));
-		for (int y = CY - 1; y <= CY; y++)
-			set(level, at, x, y, dock - 1, axisState(AllBlocks.COGWHEEL.get(), Axis.Z));
-		chain(level, at.offset(x, 1, dock), at.offset(x, CY - 1, dock), Axis.Z);
 	}
 
 	static float speed(ServerLevel level, BlockPos pos) {

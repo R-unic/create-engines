@@ -9,6 +9,14 @@
       "h": "b3b9ddac5167",
       "t": "Use um Construtor de Bancadas em um virabrequim para dispor seus cilindros e cabeçotes em um único clique."
     },
+    "advancement.create_engines.builder.blown_two_stroke": {
+      "h": "676810e39d76",
+      "t": "Uivador"
+    },
+    "advancement.create_engines.builder.blown_two_stroke.desc": {
+      "h": "53af34fc1a68",
+      "t": "Opere um motor dois tempos com seu comando de válvulas na mesma velocidade do virabrequim, alimentado por um Compressor."
+    },
     "advancement.create_engines.builder.camshaft": {
       "h": "589e6e45b04c",
       "t": "Sincronismo É Tudo"
@@ -65,6 +73,14 @@
       "h": "438ee4469457",
       "t": "Conclua a trilha do construtor: um doze cilindros com virabrequim rígido, virabrequins acoplados, um V, um plano, ignição regular, comando no bloco e um Wankel."
     },
+    "advancement.create_engines.builder.one_pipe": {
+      "h": "3d25ba74f2e5",
+      "t": "Maravilha de um Tubo"
+    },
+    "advancement.create_engines.builder.one_pipe.desc": {
+      "h": "738e1556ef3f",
+      "t": "Opere um motor dois tempos sem comando de válvulas e sem vela. O cárter bombeia a carga através das janelas, e a carga inflama por compressão."
+    },
     "advancement.create_engines.builder.pipework": {
       "h": "b399a4dc3c86",
       "t": "Respiro Solto"
@@ -72,6 +88,14 @@
     "advancement.create_engines.builder.pipework.desc": {
       "h": "5d4251989fc2",
       "t": "Opere um motor que admite ar e expele gases de escapamento através de coletores tubulares."
+    },
+    "advancement.create_engines.builder.ring_ding": {
+      "h": "2368cb4cbdb3",
+      "t": "Ring-a-Ding"
+    },
+    "advancement.create_engines.builder.ring_ding.desc": {
+      "h": "9708daa06816",
+      "t": "Opere um motor dois tempos sem comando de válvulas e com uma Vela, como o de uma moto de trilha."
     },
     "advancement.create_engines.builder.rotary_engine": {
       "h": "5813eccbed38",
@@ -841,6 +865,10 @@
       "h": "950a80e214a2",
       "t": "Óleo Vegetal"
     },
+    "block.create_engines.ported_cylinder": {
+      "h": "c8be6f065920",
+      "t": "Cilindro com Janelas"
+    },
     "block.create_engines.precision_cylinder": {
       "h": "51db395eadae",
       "t": "Cilindro de Precisão"
@@ -848,6 +876,10 @@
     "block.create_engines.precision_cylinder_head": {
       "h": "0fc5eb28ca82",
       "t": "Cabeçote do Cilindro de Precisão"
+    },
+    "block.create_engines.precision_ported_cylinder": {
+      "h": "ebc437575e5c",
+      "t": "Cilindro com Janelas de Precisão"
     },
     "block.create_engines.radiator": {
       "h": "e15f88dcd76f",
@@ -2281,9 +2313,17 @@
       "h": "a7bfa4a42da1",
       "t": "Engrenado em 1:2 para quatro tempos"
     },
+    "create_engines.goggles.cam_ratio.correct.two_stroke": {
+      "h": "2608b4a7cd30",
+      "t": "Engrenado em 1:1 para dois tempos"
+    },
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "Deve girar à metade da velocidade do virabrequim"
+    },
+    "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+      "h": "a7d639f95558",
+      "t": "Deve girar na velocidade do virabrequim"
     },
     "create_engines.goggles.carburetor": {
       "h": "505fce9cd89f",
@@ -2736,6 +2776,10 @@
     "create_engines.goggles.fault.no_battery": {
       "h": "8d49535dfe5f",
       "t": "A vela não tem bateria tocando o motor"
+    },
+    "create_engines.goggles.fault.no_blower": {
+      "h": "0b49ef7e22ef",
+      "t": "Dois tempos sobrealimentado sem Compressor na admissão: nada move o ar através dele"
     },
     "create_engines.goggles.fault.no_cam": {
       "h": "3a866ef42cf3",
@@ -3889,6 +3933,10 @@
       "h": "0c17df939a4d",
       "t": "derivando: comando não está engrenado em 1:2"
     },
+    "create_engines.goggles.timing.unlocked.two_stroke": {
+      "h": "1ca47af19638",
+      "t": "fora de sincronia: comando não está engrenado em 1:1"
+    },
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Diferencial Sensível ao Torque"
@@ -3996,6 +4044,14 @@
     "create_engines.goggles.turbo.working": {
       "h": "62a150095fb6",
       "t": "Trabalhando a %1$s%% do seu limite de boost"
+    },
+    "create_engines.goggles.two_stroke.blown": {
+      "h": "a84e63d4846b",
+      "t": "Dois tempos: sobrealimentado, válvulas de escapamento no comando"
+    },
+    "create_engines.goggles.two_stroke.crankcase": {
+      "h": "9c4cbbd85447",
+      "t": "Dois tempos: bombeado pelo cárter"
     },
     "create_engines.goggles.variable_governor": {
       "h": "d846e585815c",
@@ -4132,6 +4188,22 @@
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
       "t": "Boost: %1$s"
+    },
+    "create_engines.manifold.lock.none": {
+      "h": "8822e5ca4e19",
+      "t": "Desbloqueado: coletores podem se conectar às suas laterais novamente"
+    },
+    "create_engines.manifold.lock.x": {
+      "h": "4162d33b52f8",
+      "t": "Bloqueado: outros coletores se conectam apenas às suas extremidades leste e oeste"
+    },
+    "create_engines.manifold.lock.y": {
+      "h": "23411670383c",
+      "t": "Bloqueado: outros coletores se conectam apenas às suas extremidades superior e inferior"
+    },
+    "create_engines.manifold.lock.z": {
+      "h": "739ee2b8c05b",
+      "t": "Bloqueado: outros coletores se conectam apenas às suas extremidades norte e sul"
     },
     "create_engines.message.wear.clear_the_wreck": {
       "h": "9314700d9c50",
@@ -4332,6 +4404,10 @@
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
       "t": "Uma abertura para cada quatro cabeçotes fornece quase todo o ar que eles podem respirar, tanto na admissão quanto no escapamento: um V8 precisa de apenas duas de cada. Aberturas tocando umas nas outras contam pela metade."
+    },
+    "create_engines.ponder.airflow.text_5": {
+      "h": "923e6e972426",
+      "t": "Uma Chave-inglesa corta ou restaura a conexão do tubo no lado em que você clicar. Em um lado livre de um tubo reto ela o bloqueia: outros colocados ao lado dele não se conectarão."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",
@@ -6352,6 +6428,38 @@
     "create_engines.ponder.turbocharger.text_9": {
       "h": "1d6a75124f14",
       "t": "O ar expelido sai em um estouro e depois em um jato que se afina, mais longo quanto maior for a sobrepressão, e a válvula de alívio lança uma pequena nuvem cinza na extremidade da turbina."
+    },
+    "create_engines.ponder.two_stroke.header": {
+      "h": "27b67dc81037",
+      "t": "Dois Tempos: o Cilindro com Janelas"
+    },
+    "create_engines.ponder.two_stroke.text_1": {
+      "h": "725032075627",
+      "t": "Uma Serra Mecânica corta janelas de admissão em um Cilindro, criando um Cilindro com Janelas. Ele entra em ignição a cada volta do virabrequim, não a cada duas voltas."
+    },
+    "create_engines.ponder.two_stroke.text_2": {
+      "h": "95a6daf7b204",
+      "t": "Sem comando de válvulas, seu cárter bombeia cada carga para dentro através das janelas. Ele funciona em qualquer sentido."
+    },
+    "create_engines.ponder.two_stroke.text_3": {
+      "h": "22feb676b5db",
+      "t": "Com Óleo Vegetal, um tubo é tudo o que ele precisa: o mesmo óleo o abastece e o lubrifica. Sem Vela, sem Bateria."
+    },
+    "create_engines.ponder.two_stroke.text_4": {
+      "h": "72640a544d60",
+      "t": "Para Gasolina, adicione uma Vela, uma Bateria e óleo de motor: mais potência em altas rotações, menos em baixas, mais combustível. Ele queima seu óleo e solta fumaça azul."
+    },
+    "create_engines.ponder.two_stroke.text_5": {
+      "h": "0a7b6980e920",
+      "t": "Um comando de válvulas engrenado em 1:1 e um Compressor o tornam um diesel sobrealimentado: válvulas de escapamento no cabeçote, o ar do compressor pelas janelas. Muito torque a partir de um motor curto."
+    },
+    "create_engines.ponder.two_stroke.text_6": {
+      "h": "d11fdcf7def2",
+      "t": "Ele não aspira nada por conta própria. Sem um Compressor girando ele não vai pegar."
+    },
+    "create_engines.ponder.two_stroke.text_7": {
+      "h": "8e36a832a179",
+      "t": "A Ferramenta de Sincronismo espaça as ignições do dois tempos dentro de uma volta: um quatro em linha fica uniforme a 90° de separação."
     },
     "create_engines.ponder.variable_governor.header": {
       "h": "620543ae3ca9",

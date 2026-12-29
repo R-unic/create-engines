@@ -62,7 +62,7 @@ public final class DualMassPose {
 				load = summary.availableTorque() > 0 ? summary.loadTorque() / summary.availableTorque() : 0;
 				ripple = summary.ripple();
 				// One pulse for each cylinder every two turns of the crank
-				phase = EnginePoses.drawnShaft(crank, renderTime) / 720 * summary.cylinders();
+				phase = EnginePoses.drawnShaft(crank, renderTime) / 720 * summary.firingsPerCycle();
 			}
 		}
 		// Its own dial moves where this flywheel's springs resonate, so the lag follows the setting

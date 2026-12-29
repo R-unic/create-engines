@@ -91,7 +91,7 @@ oil_filter: service_sump
 piston: skip - inside the cylinder
 plant_oil: skip - fluid
 precision_cylinder: grow_engine
-ported_cylinder: later - the 3.0 trailer, composed afresh: a crankcase two-stroke on one pipe of plant oil, and a blown diesel behind its Supercharger
+ported_cylinder: later - the 3.0 trailer, composed afresh. Its set has one on plant oil at the sleeper mill, three packed in the truck, and a locomotive with three blown by a Supercharger
 precision_ported_cylinder: skip - the precision variant of the Ported Cylinder, shown in its shot
 precision_cylinder_head: grow_engine
 precision_injector: grow_engine

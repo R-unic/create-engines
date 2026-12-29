@@ -264,6 +264,20 @@ public final class EngineMilestones {
 		return reached;
 	}
 
+	/** A running engine's firing two-strokes: pumped by their crankcase with or without a plug, and blown. */
+	public static Set<Milestone> reachedTwoStroke(boolean running, boolean unplugged, boolean plugged, boolean blown) {
+		Set<Milestone> reached = EnumSet.noneOf(Milestone.class);
+		if (!running)
+			return reached;
+		if (unplugged)
+			reached.add(Milestone.TWO_STROKE_COMPRESSION);
+		if (plugged)
+			reached.add(Milestone.TWO_STROKE_SPARK);
+		if (blown)
+			reached.add(Milestone.TWO_STROKE_BLOWN);
+		return reached;
+	}
+
 	public static Set<Milestone> reachedRotary(Rotary r) {
 		Set<Milestone> reached = EnumSet.noneOf(Milestone.class);
 		if (!r.running() || r.rotorsFiring() < 1)

@@ -10,6 +10,7 @@ import org.slf4j.Logger;
 import com.mojang.logging.LogUtils;
 
 import com.createengines.client.render.SparePose;
+import com.createengines.compat.sable.SableCompat;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.PackedEngineBlockEntity;
@@ -71,9 +72,10 @@ public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBl
 		ms.scale(scale, scale, scale);
 		miniature.blocks(ms, buffer, light);
 
+		// A pack on a moving structure is kept far away from where it is seen
 		if (Minecraft.getInstance()
-			.getCameraEntity() != null && pack.getBlockPos()
-				.closerToCenterThan(Minecraft.getInstance()
+			.getCameraEntity() != null && SableCompat.worldPosition(pack.getLevel(), pack.getBlockPos())
+				.closerThan(Minecraft.getInstance()
 					.getCameraEntity()
 					.position(), MOVING_PARTS_WITHIN)) {
 			turn(view, pack.turning());

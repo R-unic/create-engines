@@ -9,13 +9,17 @@
 #   engine <x> <y> <z>            the corner the engine and its works are laid out from: the crank runs along x, the works go
 #                                 west of it. y may be `ground`
 #   footing                       levels and floors the ground under them, for a place with no building yet
-#   hall                          a roof over the works, the railway with its viaduct and train, boulders and bushes, for a place
-#                                 with no building of its own; leave it out when a person's building stands round them
+#   hall                          a roof over the works, the fitter's shop, the sleeper mill, the truck, the railway with its viaduct and
+#                                 train, boulders and bushes, for a place with no building of its own; leave it out when a person's
+#                                 building stands round them
 #   place <file.nbt> <x> <y> <z> [90|180|270]    a schematic (Create's, or a structure block's), from the engine's corner
 #   time <ticks>                  the time of day
 #   still <name> <x> <y> <z> <yaw> <pitch> [fov] [time]   a picture: the eye, from the engine's corner, and where it looks
 #   chase <name> ...              the same, but from the locomotive, wherever it is by then
+#   follow <name> ...             the same from the works' truck
+#   screen <name> ...             the same, with the Benchtop Designer in the fitter's shop open
 #   wait <ticks>                  that much later than the picture before (they are three seconds apart), for the train to load
+#   drive                         the truck's clutch is let in and it drives off
 #   leave <notches>               the train leaves: the driver's lever is moved that far, of 15
 
 world natural 20261228
@@ -31,7 +35,7 @@ still hero_south     12    5.5  10.5 132  12   60
 still fuel            5    8    12   128  28   60
 still works_north     0    6   -10    45   8   70
 still works_south     2    8    21   135  12   70
-still wide           22   20   -24    48  18   70
+still wide           36   18   -22    50  22   70
 still elbow          -7    6    -3    72  14   75
 still presses        -7    3.6  -2     0   4   60
 still crusher        -8    5   -12    65  10   65
@@ -45,18 +49,33 @@ still pond           -41    6    -3   -122 16   65
 still from_west      -46    15   -4   -76  17   65
 still from_south    -10   16    40   170  15   70
 still bridge         -31.5  2    19.4 -132 18   70
-still train         -33    5    12   -78  8    60
-still loco          -25    4    22  -128   5   60
-still dock_shaft     -12    4.5   9    43  16   75
-still whole_train    -31.5  4.5  18.6 -102 6    60
+still loco          -15    4    27   180   3    60
+still loco_front    -29    3    19  -115   2    55
+still loco_engine   -13    5    20   170  14    55
+still donkey        -10    4     6    40  18    60
+still van            27    4    21   125   6    60
+still whole_train     1    6    36   180   6    70
 still lineside       -28    9    27   113  14   70
 still hut            -41    5    13    42  8    65
 still track         -45    1.6  15    88   4   60
 still track_down     -42    8    15   90   22   65
 still viaduct       -60   16    30   107  16   70
-still wide_dusk      22   20   -24    48  18   70  12700
+# What 3.0 adds: the designer and the engine made on it, a two-stroke of one cylinder, and three packed in a truck
+still shop            8    3    -4   180   8    70
+still shop_near       7    3.6  -8  -170  20    60
+screen designer       5.5  3.4  -8.5 175  25    50
+still sawmill        30    4    17   175   3    65
+still sawmill_near   33    4    12   150  12    65
+still truck          24    3     1   170   8    65
+still truck_nose     36    2.5  -3   105   5    55
+
+still wide_dusk      36   18   -22    50  22   70  12700
 still hero_dusk      13    5    -3    40   7   55  13200
 still elbow_dusk     -7    6    -3    72  14   75  13200
+
+drive
+wait 40
+follow truck_off      4    2     6   145   5    65
 
 still cab           -29    4    20  -127   0   45  12200
 wait 600

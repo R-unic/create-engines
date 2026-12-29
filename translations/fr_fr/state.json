@@ -9,6 +9,14 @@
       "h": "b3b9ddac5167",
       "t": "Utilisez un constructeur de rangée sur un vilebrequin pour placer ses cylindres et culasses en un clic."
     },
+    "advancement.create_engines.builder.blown_two_stroke": {
+      "h": "676810e39d76",
+      "t": "Hurleur"
+    },
+    "advancement.create_engines.builder.blown_two_stroke.desc": {
+      "h": "53af34fc1a68",
+      "t": "Faites tourner un deux-temps avec son arbre à cames à la vitesse du vilebrequin, alimenté par un Compresseur volumétrique."
+    },
     "advancement.create_engines.builder.camshaft": {
       "h": "589e6e45b04c",
       "t": "Synchro parfaite"
@@ -65,6 +73,14 @@
       "h": "438ee4469457",
       "t": "Terminez la voie du constructeur : un 12 cylindres à vilebrequin rigide, des vilebrequins couplés, un V, un flat, un allumage régulier, une came en V et un Wankel."
     },
+    "advancement.create_engines.builder.one_pipe": {
+      "h": "3d25ba74f2e5",
+      "t": "Merveille à un tuyau"
+    },
+    "advancement.create_engines.builder.one_pipe.desc": {
+      "h": "738e1556ef3f",
+      "t": "Faites tourner un deux-temps sans arbre à cames ni bougie d'allumage. Son carter pompe la charge à travers les lumières, et la charge s'allume par compression."
+    },
     "advancement.create_engines.builder.pipework": {
       "h": "b399a4dc3c86",
       "t": "Respiration maximale"
@@ -72,6 +88,14 @@
     "advancement.create_engines.builder.pipework.desc": {
       "h": "5d4251989fc2",
       "t": "Faites tourner un moteur qui admet de l'air et expulse les échappements via des collecteurs raccordés."
+    },
+    "advancement.create_engines.builder.ring_ding": {
+      "h": "2368cb4cbdb3",
+      "t": "Ring-a-Ding"
+    },
+    "advancement.create_engines.builder.ring_ding.desc": {
+      "h": "9708daa06816",
+      "t": "Faites tourner un deux-temps sans arbre à cames et avec une Bougie d'allumage, comme une moto tout-terrain."
     },
     "advancement.create_engines.builder.rotary_engine": {
       "h": "5813eccbed38",
@@ -841,6 +865,10 @@
       "h": "950a80e214a2",
       "t": "Huile végétale"
     },
+    "block.create_engines.ported_cylinder": {
+      "h": "c8be6f065920",
+      "t": "Cylindre à lumières"
+    },
     "block.create_engines.precision_cylinder": {
       "h": "51db395eadae",
       "t": "Cylindre de précision"
@@ -848,6 +876,10 @@
     "block.create_engines.precision_cylinder_head": {
       "h": "0fc5eb28ca82",
       "t": "Culasse de précision"
+    },
+    "block.create_engines.precision_ported_cylinder": {
+      "h": "ebc437575e5c",
+      "t": "Cylindre à lumières de précision"
     },
     "block.create_engines.radiator": {
       "h": "e15f88dcd76f",
@@ -2281,9 +2313,17 @@
       "h": "a7bfa4a42da1",
       "t": "Engrené à 1:2 pour le quatre temps"
     },
+    "create_engines.goggles.cam_ratio.correct.two_stroke": {
+      "h": "2608b4a7cd30",
+      "t": "Engrené à 1:1 pour deux-temps"
+    },
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "Doit tourner à la moitié de la vitesse du vilebrequin"
+    },
+    "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+      "h": "a7d639f95558",
+      "t": "Doit tourner à la vitesse du vilebrequin"
     },
     "create_engines.goggles.carburetor": {
       "h": "505fce9cd89f",
@@ -2736,6 +2776,10 @@
     "create_engines.goggles.fault.no_battery": {
       "h": "8d49535dfe5f",
       "t": "La bougie d'allumage n'a pas de batterie en contact avec le moteur"
+    },
+    "create_engines.goggles.fault.no_blower": {
+      "h": "0b49ef7e22ef",
+      "t": "Deux-temps suralimenté sans Compresseur volumétrique dans son admission : rien ne fait circuler l'air"
     },
     "create_engines.goggles.fault.no_cam": {
       "h": "3a866ef42cf3",
@@ -3889,6 +3933,10 @@
       "h": "0c17df939a4d",
       "t": "dérive : la came n'est pas engrenée à 1:2"
     },
+    "create_engines.goggles.timing.unlocked.two_stroke": {
+      "h": "1ca47af19638",
+      "t": "décalé : l'arbre à cames n'est pas engrené à 1:1"
+    },
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Différentiel à sensibilité au couple"
@@ -3996,6 +4044,14 @@
     "create_engines.goggles.turbo.working": {
       "h": "62a150095fb6",
       "t": "Fonctionne à %1$s%% de sa limite de boost"
+    },
+    "create_engines.goggles.two_stroke.blown": {
+      "h": "a84e63d4846b",
+      "t": "Deux-temps : suralimenté, soupapes d'échappement sur l'arbre à cames"
+    },
+    "create_engines.goggles.two_stroke.crankcase": {
+      "h": "9c4cbbd85447",
+      "t": "Deux-temps : pompé par son carter"
     },
     "create_engines.goggles.variable_governor": {
       "h": "d846e585815c",
@@ -4132,6 +4188,22 @@
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
       "t": "Boost : %1$s"
+    },
+    "create_engines.manifold.lock.none": {
+      "h": "8822e5ca4e19",
+      "t": "Déverrouillé : les collecteurs peuvent à nouveau se joindre à ses côtés"
+    },
+    "create_engines.manifold.lock.x": {
+      "h": "4162d33b52f8",
+      "t": "Verrouillé : les autres collecteurs se joignent uniquement à ses extrémités est et ouest"
+    },
+    "create_engines.manifold.lock.y": {
+      "h": "23411670383c",
+      "t": "Verrouillé : les autres collecteurs se joignent uniquement à ses extrémités supérieure et inférieure"
+    },
+    "create_engines.manifold.lock.z": {
+      "h": "739ee2b8c05b",
+      "t": "Verrouillé : les autres collecteurs se joignent uniquement à ses extrémités nord et sud"
     },
     "create_engines.message.wear.clear_the_wreck": {
       "h": "9314700d9c50",
@@ -4332,6 +4404,10 @@
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
       "t": "Une ouverture pour quatre culasses fournit presque tout l'air qu'elles peuvent respirer, tant à l'admission qu'à l'échappement : un V8 n'en requiert que deux de chaque. Des ouvertures contiguës ne comptent que pour moitié."
+    },
+    "create_engines.ponder.airflow.text_5": {
+      "h": "923e6e972426",
+      "t": "Une Clé coupe ou restaure la connexion de tuyau sur la face sur laquelle vous cliquez. Sur une face nue d'un tuyau droit, elle verrouille le tuyau : les autres placés à côté ne s'y joindront pas."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",
@@ -6352,6 +6428,38 @@
     "create_engines.ponder.turbocharger.text_9": {
       "h": "1d6a75124f14",
       "t": "L'air évacué s'échappe en un souffle puis en un jet faiblissant, d'autant plus long que la pression était forte, et la wastegate émet une petite bouffée grise du côté de la turbine."
+    },
+    "create_engines.ponder.two_stroke.header": {
+      "h": "27b67dc81037",
+      "t": "Deux-temps : le Cylindre à lumières"
+    },
+    "create_engines.ponder.two_stroke.text_1": {
+      "h": "725032075627",
+      "t": "Une Scie mécanique découpe des lumières d'admission dans un Cylindre, créant un Cylindre à lumières. Il s'allume à chaque tour du vilebrequin, et non un tour sur deux."
+    },
+    "create_engines.ponder.two_stroke.text_2": {
+      "h": "95a6daf7b204",
+      "t": "Sans arbre à cames, son carter pompe chaque charge par les lumières. Il fonctionne dans les deux sens."
+    },
+    "create_engines.ponder.two_stroke.text_3": {
+      "h": "22feb676b5db",
+      "t": "Avec de l'Huile végétale, un seul tuyau suffit : la même huile sert de carburant et de lubrifiant. Pas de Bougie d'allumage, pas de Batterie."
+    },
+    "create_engines.ponder.two_stroke.text_4": {
+      "h": "72640a544d60",
+      "t": "Pour l'Essence, ajoutez une Bougie d'allumage, une Batterie et de l'Huile moteur : plus de puissance à haut régime, moins à bas régime, consommation accrue. Il brûle son huile et émet de la fumée bleue."
+    },
+    "create_engines.ponder.two_stroke.text_5": {
+      "h": "0a7b6980e920",
+      "t": "Un arbre à cames engrené à 1:1 et un Compresseur volumétrique en font un diesel suralimenté : soupapes d'échappement dans la culasse, air du compresseur par les lumières. Beaucoup de couple pour un moteur court."
+    },
+    "create_engines.ponder.two_stroke.text_6": {
+      "h": "d11fdcf7def2",
+      "t": "Il n'aspire rien par lui-même. Sans un Compresseur volumétrique en rotation, il ne démarrera pas."
+    },
+    "create_engines.ponder.two_stroke.text_7": {
+      "h": "8e36a832a179",
+      "t": "L'Outil de calage espace l'allumage du deux-temps sur un tour : un quatre cylindres en ligne est régulier à 90° d'écart."
     },
     "create_engines.ponder.variable_governor.header": {
       "h": "620543ae3ca9",

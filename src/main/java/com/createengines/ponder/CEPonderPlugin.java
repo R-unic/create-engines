@@ -34,6 +34,9 @@ public class CEPonderPlugin implements PonderPlugin {
 		// The injector's own page is about metering it; it is registered ahead of the cylinder scene so it comes first
 		scenes.forComponents(CEItems.FUEL_INJECTOR)
 			.addStoryBoard("mixture", AirFuelScenes::mixture);
+		// The two-strokes' own page comes before the plain cylinder's, which also covers what goes inside one
+		scenes.forComponents(CETwoStrokeBlocks.PORTED_CYLINDER, CETwoStrokeBlocks.PRECISION_PORTED_CYLINDER)
+			.addStoryBoard("two_stroke", PortedScenes::twoStroke);
 		scenes.forComponents(CEBlocks.CYLINDER, CEBlocks.CYLINDER_HEAD, CEItems.PISTON, CEItems.CONNECTING_ROD,
 				CEItems.LIGHT_CONNECTING_ROD, CEItems.HEAVY_CONNECTING_ROD, CEItems.FUEL_INJECTOR, CETwoStrokeBlocks.PORTED_CYLINDER,
 				CETwoStrokeBlocks.PRECISION_PORTED_CYLINDER)

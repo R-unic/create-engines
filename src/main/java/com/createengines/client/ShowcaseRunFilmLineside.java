@@ -1,7 +1,6 @@
 package com.createengines.client;
 
 import static com.createengines.client.ShowcaseRun.set;
-import static com.createengines.client.ShowcaseRunFilmRails.EAST_END;
 import static com.createengines.client.ShowcaseRunFilmRails.RAIL;
 import static com.createengines.client.ShowcaseRunFilmRails.SPAN;
 import static com.createengines.client.ShowcaseRunFilmRails.WEST_END;
@@ -217,10 +216,10 @@ final class ShowcaseRunFilmLineside {
 		set(level, at, STAND + 2, y + 1, z, Blocks.LANTERN.defaultBlockState());
 	}
 
-	/** Sleepers and rail for the next repair, stacked past the buffer. */
+	/** Sleepers and rail for the next repair, stacked across the siding from the dock. */
 	private static void stacks(ServerLevel level, BlockPos at) {
 		int z = RAIL + 5;
-		int x = EAST_END - 3;
+		int x = 18;
 		int y = Math.max(top(level, at, x, z), top(level, at, x + 3, z + 1));
 		for (int along = x; along <= x + 3; along++)
 			for (int across = z; across <= z + 1; across++) {

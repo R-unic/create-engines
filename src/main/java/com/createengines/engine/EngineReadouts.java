@@ -82,11 +82,20 @@ final class EngineReadouts {
 		// Which exhaust outlet each listed firing goes out of, kept beside it (only the sound)
 		int[] listedOutlets = engine.exhaust.outletScratch();
 		int listedCount = 0;
+		int crankcase = 0;
+		int blown = 0;
 		for (int i = 0; i < engine.models.size(); i++) {
 			CylinderModel model = engine.models.get(i);
 			if (model == null)
 				continue;
 			working++;
+			// A two-stroke with no cam is the one its crankcase pumps, whose ports are all it has
+			if (model.twoStroke()) {
+				if (model.ported())
+					crankcase++;
+				else
+					blown++;
+			}
 			// A stopped engine's cylinders keep the result of the last cycle they ran, which is not firing now
 			if (state.turning() && model.lastCycle().result.fired())
 				firing++;
@@ -122,7 +131,8 @@ final class EngineReadouts {
 			base.precision(), engine.exhaust.enclosure, base.muffles(), base.rotary(), engine.brakes.compression())
 			.choked(engine.brakes.chokes(base.outletOf(), base.pipes().length))
 			.faulted(faultBeats.read())
-			.throttled(engine.inputs.heardThrottle());
+			.throttled(engine.inputs.heardThrottle())
+			.stroked(new EngineSound.TwoStrokes(crankcase, blown));
 		float roughness = (float) (engine.sim.isStopped() ? 0 : Dynamometer.roughnessLoss(engine.ratings.torqueCurve, engine.ratings.rippleCurve, engine.sim.meanRpm()));
 		Diagnosis.Report report = diagnose(state, firing, roughness);
 		return new EngineSummary(state, (float) (engine.shaft.shownRpm() * EngineController.speedScale()), engine.primary.publishedCapacity(),

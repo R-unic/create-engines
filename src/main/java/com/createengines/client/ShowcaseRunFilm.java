@@ -53,15 +53,22 @@ final class ShowcaseRunFilm {
 	private static final String STAGE = "tools/trailer/film/stage.txt";
 	/** Ticks between two stills: the camera arrives, the chunks round it are drawn, the picture is taken. */
 	private static final int STILL = 60;
+	/** How long the truck drives, which takes it across the yard. */
+	private static final int DRIVE = 110;
 
 	record Place(Path file, BlockPos at, Rotation rotation) {
 	}
 
 	/**
-	 * A picture, taken so many ticks after the one before. A {@code chase} is taken beside the moving locomotive: its eye is from
-	 * there and not from the engine's corner.
+	 * A picture, taken so many ticks after the one before. The eye of one that is taken beside something that moves is
+	 * counted from that, and not from the engine's corner.
 	 */
-	record Still(String name, int after, boolean chase, double x, double y, double z, float yaw, float pitch, double fov, int time) {
+	record Still(String name, int after, Eye eye, double x, double y, double z, float yaw, float pitch, double fov, int time) {
+	}
+
+	/** Where a picture is taken from: a fixed place, beside the locomotive or the truck, or over the Benchtop Designer's open screen. */
+	enum Eye {
+		STILL, CHASE, FOLLOW, SCREEN
 	}
 
 	private static final List<ShowcaseRun.Step> STEPS = new ArrayList<>();
@@ -69,6 +76,8 @@ final class ShowcaseRunFilm {
 	private static final List<Still> STILLS = new ArrayList<>();
 	/** How many of the stills are taken before the train leaves; all of them if it never does. */
 	private static int leavesAfter = Integer.MAX_VALUE;
+	/** The same for the truck. */
+	private static int drivesAfter = Integer.MAX_VALUE;
 	/** How far the driver's lever is moved, of fifteen notches. */
 	private static int trainPower;
 	private static Path folder;
@@ -84,6 +93,8 @@ final class ShowcaseRunFilm {
 	private static volatile double fov;
 	private static boolean worldRequested;
 	private static int ticks = -1;
+	/** The server's tick at the film's last one. */
+	private static int serverTick = -1;
 
 	private ShowcaseRunFilm() {
 	}
@@ -148,9 +159,10 @@ final class ShowcaseRunFilm {
 				leavesAfter = STILLS.size();
 				trainPower = Integer.parseInt(word[1]);
 			}
+			case "drive" -> drivesAfter = STILLS.size();
 			case "wait" -> wait = Integer.parseInt(word[1]);
-			case "still", "chase" -> {
-				STILLS.add(new Still(word[1], STILL + wait, word[0].equals("chase"), Double.parseDouble(word[2]), Double.parseDouble(word[3]),
+			case "still", "chase", "follow", "screen" -> {
+				STILLS.add(new Still(word[1], STILL + wait, Eye.valueOf(word[0].toUpperCase(Locale.ROOT)), Double.parseDouble(word[2]), Double.parseDouble(word[3]),
 				Double.parseDouble(word[4]), Float.parseFloat(word[5]), Float.parseFloat(word[6]),
 				word.length > 7 ? Double.parseDouble(word[7]) : 60, word.length > 8 ? Integer.parseInt(word[8]) : -1));
 				wait = 0;
@@ -209,24 +221,33 @@ final class ShowcaseRunFilm {
 		step(300, () -> server(server -> {
 			ShowcaseRunFilmWorks.time(server.overworld(), engine);
 			ShowcaseRunFilmTrain.ready(server.overworld(), engine);
+			if (hall)
+				ShowcaseRunFilmPacks.time(server.overworld(), engine);
 		}));
+		if (hall)
+			small();
 		// The wheel cranks the hero on its own diesel; the works are let in when it runs
 		step(420, () -> server(server -> ShowcaseRunFilmWater.starter(server.overworld(), engine, true)));
 		step(680, () -> server(server -> ShowcaseRunFilmWater.starter(server.overworld(), engine, false)));
 		step(740, () -> server(server -> ShowcaseRunFilmWorks.engageClutch(server.overworld(), engine)));
 		step(800, () -> server(server -> ShowcaseRunFilmWing.openGate(server.overworld(), engine)));
 		int first = 1600;
-		int leave = first + STILLS.stream()
-			.limit(leavesAfter)
-			.mapToInt(Still::after)
-			.sum();
-		int end = first + 60 + STILLS.stream()
-			.mapToInt(Still::after)
-			.sum();
+		int leave = first + ticksOf(leavesAfter);
+		int end = first + 60 + ticksOf(STILLS.size());
+		if (hall && ShowcaseRunFilmTruck.present())
+			truck(first + ticksOf(drivesAfter), end);
 		if (hall && ShowcaseRunFilmTrain.present())
 			train(leave, end);
 		for (int tick : new int[] {410, 500, 560, 620, 670, 730, 790, 900, 1000, 1200, 1500, 1900, leave - 1, end - 20})
-			step(tick, () -> server(server -> ShowcaseRunFilmWorks.report(server.overworld(), engine)));
+			step(tick, () -> server(server -> {
+				ShowcaseRunFilmWorks.report(server.overworld(), engine);
+				if (!hall)
+					return;
+				ShowcaseRunFilmTrainEngine.report(server.overworld(), engine);
+				ShowcaseRunFilmDonkey.report(server.overworld());
+				ShowcaseRunFilmShop.report(server.overworld(), engine);
+				ShowcaseRunFilmSawmill.report(server.overworld(), engine);
+			}));
 		int tick = first;
 		for (Still still : STILLS) {
 			tick += still.after();
@@ -236,14 +257,58 @@ final class ShowcaseRunFilm {
 			.stop());
 	}
 
+	private static int ticksOf(int stills) {
+		return STILLS.stream()
+			.limit(stills)
+			.mapToInt(Still::after)
+			.sum();
+	}
+
+	/** The packed engines are set down where they work, and they and the sleeper mill's are cranked by hand until they catch. */
+	private static void small() {
+		step(310, () -> server(server -> {
+			ShowcaseRunFilmPacks.take(server.overworld(), engine);
+			ShowcaseRunFilmShop.fit(server.overworld(), engine);
+			ShowcaseRunFilmTruck.build(server.overworld(), engine);
+			ShowcaseRunFilmDonkey.build(server.overworld(), engine);
+		}));
+		// Pistons and pipes shaken out of the full-size engines as they were cleared away
+		step(320, () -> server(server -> command(server, "kill @e[type=item]")));
+		step(330, () -> server(server -> {
+			ShowcaseRunFilmShop.prime(server.overworld());
+			ShowcaseRunFilmTruck.prime(server.overworld());
+			ShowcaseRunFilmDonkey.prime(server.overworld());
+		}));
+		for (int tick = 340; tick < 700; tick += 5)
+			step(tick, () -> server(server -> {
+				ShowcaseRunFilmShop.crank(server.overworld(), engine);
+				ShowcaseRunFilmSawmill.crank(server.overworld(), engine);
+				ShowcaseRunFilmTruck.crank(server.overworld(), engine);
+				ShowcaseRunFilmDonkey.crank(server.overworld(), engine);
+			}));
+	}
+
+	/** The truck is lifted on to its wheels with its engine running, and drives off when its clutch is let in. */
+	private static void truck(int drive, int end) {
+		step(760, () -> server(server -> ShowcaseRunFilmTruckDriver.lift(server.overworld(), engine)));
+		step(drive, () -> server(server -> ShowcaseRunFilmTruckDriver.drive(server.overworld(), true)));
+		// Out again before the levelled ground ends
+		step(drive + DRIVE, () -> server(server -> ShowcaseRunFilmTruckDriver.drive(server.overworld(), false)));
+		for (int tick = 770; tick < end; tick += tick < drive ? 200 : 20)
+			step(tick, () -> server(server -> ShowcaseRunFilmTruckDriver.report(engine)));
+	}
+
 	/**
-	 * The dock's shaft starts the locomotive's engine and is taken away; the train is put together at its station, fills at the dock,
-	 * and leaves between two stills.
+	 * The dock's donkey engine turns the locomotive's until it fires, and its shaft is taken away; the train is put together at its
+	 * station, fills at the dock, and leaves between two stills.
 	 */
 	private static void train(int leave, int end) {
-		step(820, () -> server(server -> ShowcaseRunFilmTrain.starter(server.overworld(), engine, true)));
-		step(1080, () -> server(server -> ShowcaseRunFilmTrain.starter(server.overworld(), engine, false)));
-		step(1100, () -> server(server -> ShowcaseRunFilmTrain.uncouple(server.overworld(), engine)));
+		step(820, () -> server(server -> ShowcaseRunFilmDonkey.engage(server.overworld(), engine, true)));
+		step(1080, () -> server(server -> ShowcaseRunFilmDonkey.engage(server.overworld(), engine, false)));
+		step(1100, () -> server(server -> {
+			ShowcaseRunFilmDonkey.uncouple(server.overworld(), engine);
+			ShowcaseRunFilmTrain.glue(server.overworld(), engine);
+		}));
 		step(1110, () -> server(server -> ShowcaseRunFilmTrainDriver.station(server.overworld(), engine)));
 		step(1170, () -> server(server -> ShowcaseRunFilmTrainDriver.assemble(server.overworld(), server.getPlayerList()
 			.getPlayers()
@@ -258,9 +323,10 @@ final class ShowcaseRunFilm {
 	private static void look(Still still) {
 		server(server -> {
 			double[] from = {engine.getX(), engine.getY(), engine.getZ()};
-			double[] train = still.chase() && ShowcaseRunFilmTrain.present() ? ShowcaseRunFilmTrainDriver.position() : null;
-			if (train != null)
-				from = train;
+			double[] moving = still.eye() == Eye.CHASE && ShowcaseRunFilmTrain.present() ? ShowcaseRunFilmTrainDriver.position()
+				: still.eye() == Eye.FOLLOW && ShowcaseRunFilmTruck.present() ? ShowcaseRunFilmTruckDriver.position() : null;
+			if (moving != null)
+				from = moving;
 			command(server, String.format(Locale.ROOT, "tp @a %.2f %.2f %.2f %.1f %.1f", from[0] + still.x(), from[1] + still.y() - 1.62,
 				from[2] + still.z(), still.yaw(), still.pitch()));
 		});
@@ -273,7 +339,13 @@ final class ShowcaseRunFilm {
 			look(still);
 		});
 		// The last look is a few ticks before the picture, so the client has drawn it from there
-		if (still.chase())
+		if (still.eye() == Eye.SCREEN) {
+			step(tick + 5, () -> server(server -> ShowcaseRunFilmShop.open(server.overworld(), server.getPlayerList()
+				.getPlayers()
+				.get(0), engine)));
+			step(tick + STILL - 5, () -> Minecraft.getInstance().player.closeContainer());
+		}
+		if (still.eye() == Eye.CHASE || still.eye() == Eye.FOLLOW)
 			for (int again = 5; again < STILL - 10; again += 2)
 				step(tick + again, () -> look(still));
 		step(tick + STILL - 10, () -> ShowcaseRun.shot("film_" + still.name()));
@@ -352,6 +424,13 @@ final class ShowcaseRunFilm {
 		}
 		if (minecraft.player == null || minecraft.level == null || minecraft.getSingleplayerServer() == null)
 			return;
+		// The film's clock waits for the server: on a busy machine the building takes it many seconds, and the steps after it would all
+		// be done at once, before an engine had run a single tick
+		int now = minecraft.getSingleplayerServer()
+			.getTickCount();
+		if (now == serverTick)
+			return;
+		serverTick = now;
 		ticks++;
 		// A step may add later ones (the scout's pictures), so this walks a copy
 		for (ShowcaseRun.Step step : List.copyOf(STEPS))

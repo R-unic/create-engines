@@ -128,7 +128,7 @@ back a network that something else is turning.
 - Precision cylinders, heads, pistons and injectors, whose effects a data pack can retune.
 - **Two-strokes**, which fire every turn. A Mechanical Saw cuts ports into a Cylinder. With no camshaft it is pumped by its
   crankcase and runs on one pipe of plant oil, or on gasoline with a spark plug; with a camshaft geared 1:1 and a
-  Supercharger it is a blown diesel, which takes the Compression Brake.
+  Supercharger it is a blown diesel, which takes the Compression Brake. Each of the three has its own voice.
 - **Hi-flow manifolds** that drop in for the standard ones. Wide all the way through, they add about a quarter more torque
   on a V8 at full speed and give back a few percent when slow.
 - Flywheels. A rough engine is rated for less, and rotating mass smooths it.

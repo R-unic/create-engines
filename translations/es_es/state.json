@@ -9,6 +9,14 @@
       "h": "b3b9ddac5167",
       "t": "Usa un constructor de bancadas en un cigüeñal para colocar sus cilindros y culatas con un solo clic."
     },
+    "advancement.create_engines.builder.blown_two_stroke": {
+      "h": "676810e39d76",
+      "t": "Aullador"
+    },
+    "advancement.create_engines.builder.blown_two_stroke.desc": {
+      "h": "53af34fc1a68",
+      "t": "Haz funcionar un motor de dos tiempos con el árbol de levas a la velocidad del cigüeñal y alimentado por un compresor volumétrico."
+    },
     "advancement.create_engines.builder.camshaft": {
       "h": "589e6e45b04c",
       "t": "El tiempo lo es todo"
@@ -65,6 +73,14 @@
       "h": "438ee4469457",
       "t": "Completa la ruta del constructor: un doce cilindros con cigüeñal rígido, cigüeñales acoplados, en V, plano, encendido uniforme, árbol de levas central y un Wankel."
     },
+    "advancement.create_engines.builder.one_pipe": {
+      "h": "3d25ba74f2e5",
+      "t": "Maravilla monotubo"
+    },
+    "advancement.create_engines.builder.one_pipe.desc": {
+      "h": "738e1556ef3f",
+      "t": "Haz funcionar un motor de dos tiempos sin árbol de levas ni bujía. Su cárter bombea la mezcla a través de las lumbreras y esta se enciende por compresión."
+    },
     "advancement.create_engines.builder.pipework": {
       "h": "b399a4dc3c86",
       "t": "Espacio para respirar"
@@ -72,6 +88,14 @@
     "advancement.create_engines.builder.pipework.desc": {
       "h": "5d4251989fc2",
       "t": "Haz funcionar un motor que admita aire y expulse el escape a través de colectores con tuberías."
+    },
+    "advancement.create_engines.builder.ring_ding": {
+      "h": "2368cb4cbdb3",
+      "t": "¡Ring-a-Ding!"
+    },
+    "advancement.create_engines.builder.ring_ding.desc": {
+      "h": "9708daa06816",
+      "t": "Haz funcionar un motor de dos tiempos sin árbol de levas pero con bujía, como el de una moto de campo."
     },
     "advancement.create_engines.builder.rotary_engine": {
       "h": "5813eccbed38",
@@ -841,6 +865,10 @@
       "h": "950a80e214a2",
       "t": "Aceite vegetal"
     },
+    "block.create_engines.ported_cylinder": {
+      "h": "c8be6f065920",
+      "t": "Cilindro con lumbreras"
+    },
     "block.create_engines.precision_cylinder": {
       "h": "51db395eadae",
       "t": "Cilindro de precisión"
@@ -848,6 +876,10 @@
     "block.create_engines.precision_cylinder_head": {
       "h": "0fc5eb28ca82",
       "t": "Culata de precisión"
+    },
+    "block.create_engines.precision_ported_cylinder": {
+      "h": "ebc437575e5c",
+      "t": "Cilindro con lumbreras de precisión"
     },
     "block.create_engines.radiator": {
       "h": "e15f88dcd76f",
@@ -2281,9 +2313,17 @@
       "h": "a7bfa4a42da1",
       "t": "Engranado 1:2 para cuatro tiempos"
     },
+    "create_engines.goggles.cam_ratio.correct.two_stroke": {
+      "h": "2608b4a7cd30",
+      "t": "Engranado 1:1 para dos tiempos"
+    },
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "Debe girar a la mitad de la velocidad del cigüeñal"
+    },
+    "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+      "h": "a7d639f95558",
+      "t": "Debe girar a la velocidad del cigüeñal"
     },
     "create_engines.goggles.carburetor": {
       "h": "505fce9cd89f",
@@ -2736,6 +2776,10 @@
     "create_engines.goggles.fault.no_battery": {
       "h": "8d49535dfe5f",
       "t": "La bujía no tiene una batería tocando el motor"
+    },
+    "create_engines.goggles.fault.no_blower": {
+      "h": "0b49ef7e22ef",
+      "t": "Motor de dos tiempos sobrealimentado sin compresor volumétrico en la admisión: nada mueve el aire a través de él"
     },
     "create_engines.goggles.fault.no_cam": {
       "h": "3a866ef42cf3",
@@ -3889,6 +3933,10 @@
       "h": "0c17df939a4d",
       "t": "desfasado: la leva no está engranada 1:2"
     },
+    "create_engines.goggles.timing.unlocked.two_stroke": {
+      "h": "1ca47af19638",
+      "t": "Desfasado: el árbol de levas no está engranado 1:1"
+    },
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Diferencial de sensor de par"
@@ -3996,6 +4044,14 @@
     "create_engines.goggles.turbo.working": {
       "h": "62a150095fb6",
       "t": "Trabajando al %1$s%% de su límite de sobrealimentación"
+    },
+    "create_engines.goggles.two_stroke.blown": {
+      "h": "a84e63d4846b",
+      "t": "Dos tiempos: sobrealimentado, válvulas de escape en el árbol de levas"
+    },
+    "create_engines.goggles.two_stroke.crankcase": {
+      "h": "9c4cbbd85447",
+      "t": "Dos tiempos: bombeado por su cárter"
     },
     "create_engines.goggles.variable_governor": {
       "h": "d846e585815c",
@@ -4132,6 +4188,22 @@
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
       "t": "Sobrealimentación: %1$s"
+    },
+    "create_engines.manifold.lock.none": {
+      "h": "8822e5ca4e19",
+      "t": "Desbloqueado: los colectores pueden volver a conectarse a sus lados"
+    },
+    "create_engines.manifold.lock.x": {
+      "h": "4162d33b52f8",
+      "t": "Bloqueado: los demás colectores solo se conectan a sus extremos este y oeste"
+    },
+    "create_engines.manifold.lock.y": {
+      "h": "23411670383c",
+      "t": "Bloqueado: los demás colectores solo se conectan a sus extremos superior e inferior"
+    },
+    "create_engines.manifold.lock.z": {
+      "h": "739ee2b8c05b",
+      "t": "Bloqueado: los demás colectores solo se conectan a sus extremos norte y sur"
     },
     "create_engines.message.wear.clear_the_wreck": {
       "h": "9314700d9c50",
@@ -4332,6 +4404,10 @@
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
       "t": "Una abertura por cada cuatro culatas proporciona casi todo el aire que pueden aspirar, tanto en la admisión como en el escape: un V8 solo necesita dos de cada una. Las aberturas en contacto entre sí cuentan como la mitad."
+    },
+    "create_engines.ponder.airflow.text_5": {
+      "h": "923e6e972426",
+      "t": "Una Llave inglesa corta o restaura la conexión de tubos en el lado donde hagas clic. En el lado despejado de un tubo recto, lo bloquea: los tubos que se coloquen al lado no se conectarán."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",
@@ -6352,6 +6428,38 @@
     "create_engines.ponder.turbocharger.text_9": {
       "h": "1d6a75124f14",
       "t": "El aire liberado sale en una ráfaga y luego en un chorro decreciente, más largo cuanta más sobrealimentación había, y la válvula de descarga emite un pequeño soplo gris por el extremo de la turbina."
+    },
+    "create_engines.ponder.two_stroke.header": {
+      "h": "27b67dc81037",
+      "t": "Dos tiempos: el cilindro con lumbreras"
+    },
+    "create_engines.ponder.two_stroke.text_1": {
+      "h": "725032075627",
+      "t": "Una sierra mecánica corta lumbreras de admisión en un cilindro para crear un cilindro con lumbreras. Enciende en cada vuelta del cigüeñal, no cada dos."
+    },
+    "create_engines.ponder.two_stroke.text_2": {
+      "h": "95a6daf7b204",
+      "t": "Sin árbol de levas, su cárter bombea la mezcla a través de las lumbreras. Funciona en cualquier sentido de giro."
+    },
+    "create_engines.ponder.two_stroke.text_3": {
+      "h": "22feb676b5db",
+      "t": "Con aceite vegetal solo necesita un tubo: el mismo aceite sirve de combustible y de lubricante. Sin bujía ni batería."
+    },
+    "create_engines.ponder.two_stroke.text_4": {
+      "h": "72640a544d60",
+      "t": "Para gasolina, añade una bujía, una batería y aceite de motor: más potencia a altas revoluciones, menos a bajas y más consumo. Quema su propio aceite y echa humo azul."
+    },
+    "create_engines.ponder.two_stroke.text_5": {
+      "h": "0a7b6980e920",
+      "t": "Un árbol de levas engranado 1:1 y un compresor volumétrico lo convierten en un diésel sobrealimentado: válvulas de escape en la culata y el aire del compresor entra por las lumbreras. Gran cantidad de par en un motor corto."
+    },
+    "create_engines.ponder.two_stroke.text_6": {
+      "h": "d11fdcf7def2",
+      "t": "No aspira nada por sí mismo. Sin un compresor volumétrico girando, no arrancará."
+    },
+    "create_engines.ponder.two_stroke.text_7": {
+      "h": "8e36a832a179",
+      "t": "La herramienta de reglaje distribuye los encendidos del motor de dos tiempos en una sola vuelta: un cuatro en línea es uniforme a 90° de separación."
     },
     "create_engines.ponder.variable_governor.header": {
       "h": "620543ae3ca9",

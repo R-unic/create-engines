@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /**
  * The mill over the film's works, in three parts: the press hall along the line shaft, the ore wing that meets it at a right angle,
- * and a tower over the crusher. Each has a gabled roof of copper gone green from the eaves up, on timber frames; where two roofs meet
+ * and a tower over the crusher; and the two small roofs that stand by themselves, the fitter's shop and the sleeper mill. Each has a gabled roof of copper gone green from the eaves up, on timber frames; where two roofs meet
  * the higher one stands, so the valleys fall where they would. The sides towards the camera stay open. Part of
  * {@link ShowcaseRunFilm}.
  */
@@ -68,7 +68,11 @@ final class ShowcaseRunFilmHall {
 	private static final Part HALL = new Part(true, CZ, -24, 1, CY + 6, 5, 7, true, -4, -10, -22);
 	private static final Part WING = new Part(false, ShowcaseRunFilmWing.LINE, -17, 4, WING_BEAM, 5, 7, true, -2, -8, -14);
 	private static final Part TOWER = new Part(false, ShowcaseRunFilmWing.LINE, -12, -4, CY + 11, 4, 5, false);
-	private static final Part[] PARTS = {HALL, WING, TOWER};
+	private static final Part SHOP = new Part(true, -14, 1, 16, CY + 2, 4, 5, false, 14, 3);
+	private static final Part MILL = new Part(true, 7, 22, 35, CY + 3, 4, 5, false, 33, 24);
+	private static final Part[] PARTS = {HALL, WING, TOWER, SHOP, MILL};
+	/** The parts that stand on posts of their own; the tower stands on the wing. */
+	private static final Part[] FRAMED = {HALL, WING, SHOP, MILL};
 
 	/** Copper from the brown of the ridge to the green of the eaves. */
 	private static final Block[] COPPER = {Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB, Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB,
@@ -85,7 +89,15 @@ final class ShowcaseRunFilmHall {
 		gable(level, at, HALL, HALL.frames()[0]);
 		gable(level, at, HALL, HALL.last() - 1);
 		gable(level, at, WING, WING.last() - 1);
+		for (Part part : new Part[] {SHOP, MILL})
+			for (int end : part.frames())
+				gable(level, at, part, end);
 		walls(level, at);
+		// The shop has a back wall and a west end; the mill none
+		for (int x = SHOP.last(); x <= SHOP.frames()[0]; x++)
+			panel(level, SHOP.pos(at, x, 0, -SHOP.reach()), (x - SHOP.last()) % 4 == 3, SHOP.beam(), Axis.X);
+		for (int c = 1 - SHOP.reach(); c < 1; c++)
+			panel(level, SHOP.pos(at, SHOP.last(), 0, c), c == 0, SHOP.beam(), Axis.Z);
 	}
 
 	private static BlockState log(Axis axis) {
@@ -94,7 +106,7 @@ final class ShowcaseRunFilmHall {
 
 	/** Spruce frames on stone feet with knee braces, two long beams over them, and lanterns. */
 	static void frames(ServerLevel level, BlockPos at) {
-		for (Part part : new Part[] {HALL, WING}) {
+		for (Part part : FRAMED) {
 			int beam = part.beam();
 			Direction along = part.along();
 			for (int side : new int[] {-1, 1}) {
@@ -261,7 +273,7 @@ final class ShowcaseRunFilmHall {
 
 	/** A film set's lights: unseen, and only so bright that the machines read under the roof. */
 	static void lights(ServerLevel level, BlockPos at) {
-		for (Part part : new Part[] {HALL, WING})
+		for (Part part : FRAMED)
 			for (int a = part.from() + 3; a < part.to(); a += 4)
 				for (int side : new int[] {-3, 3})
 					place(level, part.pos(at, a, 5, side), Blocks.LIGHT.defaultBlockState()

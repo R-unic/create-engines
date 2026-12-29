@@ -144,9 +144,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	/** The outline of the casing's cell at {@code cell} of the world; the whole block for a pack with no design. */
 	public VoxelShape outline(BlockPos cell) {
 		PackView look = view();
-		if (look == null || casing == null)
+		// Read once: a client's mesh threads ask too, while a new look may be coming in
+		PackCasing stands = casing;
+		if (look == null || stands == null)
 			return Shapes.block();
-		VoxelShape shape = look.outline(size, cell.subtract(casing.corner(worldPosition)));
+		VoxelShape shape = look.outline(size, cell.subtract(stands.corner(worldPosition)));
 		// The pack's own cell can always be aimed at, wrenched and broken
 		return shape.isEmpty() && cell.equals(worldPosition) ? Shapes.block() : shape;
 	}

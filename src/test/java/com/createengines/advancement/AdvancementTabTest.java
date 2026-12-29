@@ -49,7 +49,7 @@ class AdvancementTabTest {
 
 	@Test
 	void everyAdvancementIsInTheTabAndHasSomethingToEarn() {
-		assertEquals(68, FILES.size(), "67 rows and the root; the 46 hidden rows are deleted");
+		assertEquals(71, FILES.size(), "70 rows and the root; the 46 hidden rows are deleted");
 		for (Map.Entry<String, String> file : FILES.entrySet()) {
 			assertTrue(file.getValue().contains("\"display\""), file.getKey() + " is in the tab");
 			assertTrue(file.getValue().contains("\"trigger\""), file.getKey() + " can be earned");
@@ -97,7 +97,7 @@ class AdvancementTabTest {
 	void mostRowsAnnounceInChatAndOnlyTheInsignificantOnesDoNot() {
 		long quiet = FILES.keySet().stream().filter(id -> !id.equals("root")).filter(id -> !announces(id)).count();
 		long loud = FILES.keySet().stream().filter(id -> !id.equals("root")).filter(AdvancementTabTest::announces).count();
-		assertEquals(18, quiet, "the toast-only rows");
+		assertEquals(19, quiet, "the toast-only rows");
 		assertTrue(loud > quiet * 2, "most announce: " + loud + " loud, " + quiet + " quiet");
 		for (String milestone : new String[] { "first_light/alive", "builder/twelve_cylinders", "power/big_boost",
 			"builder/master_builder", "chief_engineer", "first_light/stalled", "fuel/smoke_signals", "power/overloaded",

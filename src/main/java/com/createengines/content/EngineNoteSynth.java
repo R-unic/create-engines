@@ -100,9 +100,16 @@ public final class EngineNoteSynth {
 	 * @param rotary     rotor housings rather than cylinders: it buzzes
 	 * @param brake      how hard a compression brake is on, 0 to 1: each firing's place lets its charge go as hard
 	 * @param choke      for each outlet, how far shut an exhaust brake holds it, 0 to 1. Empty: none is
+	 * @param stroke     the two-stroke it is, if it is one: it rings as one does
 	 */
 	public record Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
-						float[] muffle, boolean rotary, float brake, float[] choke) {
+						float[] muffle, boolean rotary, float brake, float[] choke, TwoStrokeVoice stroke) {
+
+		/** A voice that is no two-stroke's. */
+		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
+					 float[] muffle, boolean rotary, float brake, float[] choke) {
+			this(outlet, pipeLength, ignition, precision, enclosure, muffle, rotary, brake, choke, TwoStrokeVoice.NONE);
+		}
 
 		/** A voice with no exhaust brake shut. */
 		public Voice(int[] outlet, float[] pipeLength, Ignition ignition, float precision, float enclosure,
@@ -134,8 +141,11 @@ public final class EngineNoteSynth {
 		static Voice of(EngineSound sound) {
 			if (sound == null || sound == EngineSound.NONE)
 				return PLAIN;
+			var two = sound.strokes();
+			TwoStrokeVoice stroke = !two.lead(sound.outlets().length) ? TwoStrokeVoice.NONE
+				: two.blown() >= two.crankcase() ? TwoStrokeVoice.BLOWN : TwoStrokeVoice.CRANKCASE;
 			return new Voice(sound.outlets(), sound.pipes(), sound.compression() ? Ignition.COMPRESSION : Ignition.SPARK,
-				sound.precision(), sound.enclosure(), sound.muffles(), sound.rotary(), sound.brake(), sound.chokes());
+				sound.precision(), sound.enclosure(), sound.muffles(), sound.rotary(), sound.brake(), sound.chokes(), stroke);
 		}
 
 		/** A voice for an engine with no casing round it. */
@@ -198,6 +208,7 @@ public final class EngineNoteSynth {
 	private final EngineGrains grains = EngineGrains.bank();
 	private final NoteOutlets exhaust = new NoteOutlets();
 	private final NoteRaps raps = new NoteRaps();
+	private final NoteTwoStroke twoStroke = new NoteTwoStroke();
 	private final NoteBrakes brakes = new NoteBrakes();
 	/** The take last struck of each kind, so the next is another. */
 	private final int[] blowTake = new int[MOST_OUTLETS];
@@ -553,6 +564,7 @@ public final class EngineNoteSynth {
 				nextEvent = NoteFirings.firstAfter(angles, phase);
 				nextJitter = drawJitter(nextEvent);
 			}
+			lock.repeats(p.voice.stroke() != TwoStrokeVoice.NONE && NoteInput.eachTurn(angles));
 			if (p.size != tunedSize || !p.voice.tunedLike(tunedVoice))
 				tune(p.size, p.voice);
 		}
@@ -628,6 +640,7 @@ public final class EngineNoteSynth {
 		out = growl.next(out);
 		out += bed.next(out, state.strokes(), phase, rpm, combustion, firingsASecond,
 			Math.max(listening.most, 1 - highShare), exhaust.note(0)) * slam.between(1 - listening.most);
+		out += twoStroke.next() * highShare;
 		// Before the bangs, which are meant to start as sharply as they do
 		out = declick.next(out);
 		if (bangs.idle())
@@ -658,7 +671,8 @@ public final class EngineNoteSynth {
 		rev(NoteRev.of(voiceRpm, topRpm));
 		Params asked = prepared.params();
 		idling.follow(angles.length, rpm, load, combustion, asked.voice().ignition() == Ignition.COMPRESSION,
-			!asked.voice().rotary() && asked.voice().brake() <= 0 && gesture == null);
+			!asked.voice().rotary() && asked.voice().stroke() == TwoStrokeVoice.NONE && asked.voice().brake() <= 0
+				&& gesture == null);
 		// What the mix goes by is how often it is struck, filled beats and all
 		float eventsPerSecond = angles.length * rpm / 120f * idling.crowd();
 		firingsASecond = eventsPerSecond;
@@ -694,18 +708,12 @@ public final class EngineNoteSynth {
 		// No two firings alike: a little apart in time and strength, more at idle, on a rough engine and with crude parts
 		Params p = prepared.params();
 		raps.ignition(p.voice().ignition() == Ignition.COMPRESSION);
-		// Idle is below half load; a working engine fires as evenly as its parts allow
-		float idle = Math.max(0f, 1 - 2 * load);
-		float crude = 1 - p.voice().precision();
-		// Capped in time as well as in degrees: a slow engine's few degrees are long enough to be heard as bad timing
-		float mostLate = rpm * 6 * MOST_LATE;
-		float scatter = rpm * 6 * SCATTER * dense.steady();
-		jitterDegrees = Math.min(Math.min(0.3f * closestFirings, mostLate),
-			scatter + 1.5f * idle + 8 * p.roughness() + 2 * crude);
-		strengthSpread = Math.min(0.6f, 0.2f + 0.15f * idle + 0.35f * p.roughness() + 0.1f * crude) * dense.steady();
-		// A cold, idling or rough engine wanders most; a smooth one under load still never sits quite still
-		wanderDepth = (WANDER + WANDER_IDLE * idle + WANDER_ROUGH * p.roughness() + WANDER_CRUDE * crude)
-			* (1 - DENSE_STILLS * (1 - dense.steady()));
+		NoteScatter scattered = NoteScatter.of(p, rpm, load, closestFirings, dense.steady());
+		jitterDegrees = scattered.jitterDegrees();
+		strengthSpread = scattered.strength();
+		wanderDepth = scattered.wanderDepth();
+		twoStroke.follow(p.voice().stroke(), p.voice().ignition() == Ignition.COMPRESSION, p.size,
+			rpm / Math.max(1, topRpm), eventsPerSecond, load);
 		listening.follow(p.voice().muffle(), p.voice().choke(), outlets);
 		brakes.follow(p.voice().choke(), listening.lined, outlets, p.combustion() > 0 && p.rpm() > 1);
 		exit.barks(NoteStraight.bark(listening.asked, outlets, p.voice()), dense.share());
@@ -726,20 +734,6 @@ public final class EngineNoteSynth {
 	private static final float BARE_BREATH = 0.4f;
 	private static final float BREATHS_COVERED_AT = 80;
 
-	/** How far a firing's strength drifts from the last few: always, more at idle, on a rough engine and with crude parts. */
-	private static final float WANDER = 0.32f;
-	private static final float WANDER_IDLE = 0.1f;
-	private static final float WANDER_ROUGH = 0.15f;
-	private static final float WANDER_CRUDE = 0.05f;
-	/** Dense engines lose this share of what steadies their scatter from the drift: it is smooth, not the roughness they lose. */
-	private static final float DENSE_STILLS = 0.8f;
-
-	/** How far apart in time, in seconds, even a smooth engine's firings fall from where the cam puts them. */
-	private static final float SCATTER = 0.0007f;
-
-	/** The latest a firing's variation may make it, in seconds: too little to be heard against the flash it belongs to. */
-	static final float MOST_LATE = 0.006f;
-
 	/** How much of the crack and knock is heard, 0 to 1. */
 	private float highShare = 1;
 
@@ -747,6 +741,7 @@ public final class EngineNoteSynth {
 	private void reset() {
 		exhaust.clear();
 		raps.clear();
+		twoStroke.clear();
 		brakes.clear();
 		faults.clear();
 		faultSample = 0;
@@ -856,11 +851,12 @@ public final class EngineNoteSynth {
 		if (lit && compression) {
 			// A diesel knocks hardest at idle and light load, where the charge lights all at once
 			// A braked cylinder has no fuel to knock
-			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load()))) * (1 - brake);
+			float knock = strength * burn * (0.6f + 0.6f * (1 - Math.min(1f, p.load()))) * (1 - brake) * twoStroke.knockShare();
 			knockTake = NoteFirings.nextTake(knockTake, unitNoise());
 			raps.knock(grains.knock(knockTake), knock, listening.muffled[outlet], p.voice().pipe(outlet));
 		}
 		if (lit) {
+			twoStroke.fired(strength * burn, listening.muffled[outlet]);
 			// A bigger cylinder thumps lower, and each has its own pitch within that
 			// A long run takes it lower, a stub higher
 			float run = (float) Math.sqrt(NotePitch.pipeTone(p.voice().pipe(outlet)));

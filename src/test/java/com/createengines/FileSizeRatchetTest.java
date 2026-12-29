@@ -22,7 +22,7 @@ class FileSizeRatchetTest {
 	private static final Map<String, Integer> CAPS = new TreeMap<>(Map.ofEntries(
 		Map.entry("src/main/java/com/createengines/client/ShowcaseRun.java", 626),
 		Map.entry("src/main/java/com/createengines/client/VisualSmokeTest.java", 481),
-		Map.entry("src/main/java/com/createengines/content/cylinder/CylinderBlockEntity.java", 728),
+		Map.entry("src/main/java/com/createengines/content/cylinder/CylinderBlockEntity.java", 553),
 		Map.entry("src/main/java/com/createengines/engine/EngineController.java", 756),
 		Map.entry("src/main/java/com/createengines/engine/topology/EngineScanner.java", 739),
 		Map.entry("src/main/java/com/createengines/gametest/BlueprintGameTests.java", 550),

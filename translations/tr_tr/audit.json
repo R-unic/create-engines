@@ -11,6 +11,18 @@
     "t": "b79d28c30e5c",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.blown_two_stroke": {
+    "by": "claude",
+    "h": "676810e39d76",
+    "t": "43535a142631",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.blown_two_stroke.desc": {
+    "by": "claude",
+    "h": "53af34fc1a68",
+    "t": "836a529d28dd",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.camshaft": {
     "by": "claude",
     "h": "589e6e45b04c",
@@ -101,6 +113,18 @@
     "t": "1a9b86c01a1d",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.one_pipe": {
+    "by": "claude",
+    "h": "3d25ba74f2e5",
+    "t": "b5f9891b6c35",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.one_pipe.desc": {
+    "by": "claude",
+    "h": "738e1556ef3f",
+    "t": "a6408d192d5b",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.pipework": {
     "by": "claude",
     "h": "b399a4dc3c86",
@@ -111,6 +135,18 @@
     "by": "claude",
     "h": "5d4251989fc2",
     "t": "128b2a77bad4",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding": {
+    "by": "claude",
+    "h": "2368cb4cbdb3",
+    "t": "bd090204713a",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding.desc": {
+    "by": "claude",
+    "h": "9708daa06816",
+    "t": "2315e0288680",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine": {
@@ -1292,6 +1328,12 @@
     "t": "962de1d0ec9c",
     "verdict": "ok"
   },
+  "block.create_engines.ported_cylinder": {
+    "by": "claude",
+    "h": "c8be6f065920",
+    "t": "5839187effae",
+    "verdict": "ok"
+  },
   "block.create_engines.precision_cylinder": {
     "by": "claude",
     "h": "51db395eadae",
@@ -1302,6 +1344,12 @@
     "by": "claude",
     "h": "0fc5eb28ca82",
     "t": "8fcef4fe6818",
+    "verdict": "ok"
+  },
+  "block.create_engines.precision_ported_cylinder": {
+    "by": "claude",
+    "h": "ebc437575e5c",
+    "t": "7ece34254de0",
     "verdict": "ok"
   },
   "block.create_engines.radiator": {
@@ -3593,10 +3641,22 @@
     "t": "f085563b5940",
     "verdict": "ok"
   },
+  "create_engines.goggles.cam_ratio.correct.two_stroke": {
+    "by": "claude",
+    "h": "2608b4a7cd30",
+    "t": "1cd959648470",
+    "verdict": "ok"
+  },
   "create_engines.goggles.cam_ratio.wrong": {
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "0b5d0bd4dc6d",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+    "by": "claude",
+    "h": "a7d639f95558",
+    "t": "cdda55493fb8",
     "verdict": "ok"
   },
   "create_engines.goggles.carburetor": {
@@ -4317,6 +4377,12 @@
     "by": "claude",
     "h": "8d49535dfe5f",
     "t": "2f562fbd9a52",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.fault.no_blower": {
+    "by": "claude",
+    "h": "0b49ef7e22ef",
+    "t": "03040a1e4513",
     "verdict": "ok"
   },
   "create_engines.goggles.fault.no_cam": {
@@ -6122,6 +6188,12 @@
     "t": "3b06eb9bba81",
     "verdict": "ok"
   },
+  "create_engines.goggles.timing.unlocked.two_stroke": {
+    "by": "claude",
+    "h": "1ca47af19638",
+    "t": "97f6fe462eff",
+    "verdict": "ok"
+  },
   "create_engines.goggles.torsen_differential": {
     "by": "claude",
     "h": "aa78a9901e72",
@@ -6288,6 +6360,18 @@
     "by": "claude",
     "h": "62a150095fb6",
     "t": "9a1d18fff0ea",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.blown": {
+    "by": "claude",
+    "h": "a84e63d4846b",
+    "t": "4b0c6a914e28",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.crankcase": {
+    "by": "claude",
+    "h": "9c4cbbd85447",
+    "t": "b04c13ddc70c",
     "verdict": "ok"
   },
   "create_engines.goggles.variable_governor": {
@@ -6510,6 +6594,30 @@
     "by": "claude",
     "h": "4c384a80d7cd",
     "t": "f1349b835ef3",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.none": {
+    "by": "claude",
+    "h": "8822e5ca4e19",
+    "t": "a9b5ab997f3f",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.x": {
+    "by": "claude",
+    "h": "4162d33b52f8",
+    "t": "7a65dcd84f3c",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.y": {
+    "by": "claude",
+    "h": "23411670383c",
+    "t": "806c779dfcaf",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.z": {
+    "by": "claude",
+    "h": "739ee2b8c05b",
+    "t": "f693d7cd9c32",
     "verdict": "ok"
   },
   "create_engines.message.wear.clear_the_wreck": {
@@ -6823,8 +6931,8 @@
   },
   "create_engines.ponder.airflow.text_5": {
     "by": "claude",
-    "h": "b36b0de0554b",
-    "t": "a2650afc98da",
+    "h": "923e6e972426",
+    "t": "098151fd8988",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_6": {
@@ -10152,6 +10260,57 @@
     "by": "claude",
     "h": "1d6a75124f14",
     "t": "77be9b3aa9af",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.header": {
+    "by": "claude",
+    "h": "27b67dc81037",
+    "t": "7a9a8af68aa6",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_1": {
+    "by": "claude",
+    "h": "725032075627",
+    "t": "455ab4f4b092",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_2": {
+    "by": "claude",
+    "h": "95a6daf7b204",
+    "t": "c9c9e8791cf3",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_3": {
+    "fix": "Bitkisel Yağ ile tek bir boru yeter: aynı yağ hem yakıt hem de yağlayıcıdır. Buji de Batarya da gerekmez.",
+    "h": "22feb676b5db",
+    "severity": "critical",
+    "t": "4be8441794f0",
+    "verdict": "fixed",
+    "was": "Bitkisel Yağ ile çalışan tek bir boru ihtiyacı olan her şeydir: aynı yağ hem yakıtı hem de yağlamayı sağlar. Buji yok, Batarya yok.",
+    "why": "says a single pipe working on plant oil is everything it needs to be"
+  },
+  "create_engines.ponder.two_stroke.text_4": {
+    "by": "claude",
+    "h": "72640a544d60",
+    "t": "d7c97f15fb6e",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_5": {
+    "by": "claude",
+    "h": "0a7b6980e920",
+    "t": "1bb9fe10a73b",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_6": {
+    "by": "claude",
+    "h": "d11fdcf7def2",
+    "t": "3d0105200b6d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_7": {
+    "by": "claude",
+    "h": "8e36a832a179",
+    "t": "0acaca92f8a6",
     "verdict": "ok"
   },
   "create_engines.ponder.variable_governor.header": {

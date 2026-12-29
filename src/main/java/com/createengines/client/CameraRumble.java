@@ -117,7 +117,7 @@ public final class CameraRumble {
 			EngineState state = summary.state();
 			boolean burning = state == EngineState.RUNNING || state == EngineState.OVERLOADED;
 			float load = summary.availableTorque() > 0 ? summary.loadTorque() / summary.availableTorque() : 0;
-			strongest = EngineRumble.together(strongest, EngineRumble.strength(engine.nearest, burning, summary.cylinders(), summary.rpm(),
+			strongest = EngineRumble.together(strongest, EngineRumble.strength(engine.nearest, burning, summary.firingsPerCycle(), summary.rpm(),
 				load, summary.roughness(), summary.sound()
 					.compression()));
 		}

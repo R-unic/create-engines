@@ -11,6 +11,18 @@
     "t": "4617d89a3bea",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.blown_two_stroke": {
+    "by": "claude",
+    "h": "676810e39d76",
+    "t": "0ca28d51e56a",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.blown_two_stroke.desc": {
+    "by": "claude",
+    "h": "53af34fc1a68",
+    "t": "8ab4d049b618",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.camshaft": {
     "by": "claude",
     "h": "589e6e45b04c",
@@ -95,6 +107,18 @@
     "t": "c6a79dc077e5",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.one_pipe": {
+    "by": "claude",
+    "h": "3d25ba74f2e5",
+    "t": "a569429979dc",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.one_pipe.desc": {
+    "by": "claude",
+    "h": "738e1556ef3f",
+    "t": "f7779de2b0a1",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.pipework": {
     "by": "claude",
     "h": "b399a4dc3c86",
@@ -105,6 +129,18 @@
     "by": "claude",
     "h": "5d4251989fc2",
     "t": "ab3f55caeeb1",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding": {
+    "by": "claude",
+    "h": "2368cb4cbdb3",
+    "t": "7dca3a1a1855",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding.desc": {
+    "by": "claude",
+    "h": "9708daa06816",
+    "t": "c99b02ad4533",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine": {
@@ -1280,6 +1316,12 @@
     "t": "d92c1801aafc",
     "verdict": "ok"
   },
+  "block.create_engines.ported_cylinder": {
+    "by": "claude",
+    "h": "c8be6f065920",
+    "t": "9539e031e128",
+    "verdict": "ok"
+  },
   "block.create_engines.precision_cylinder": {
     "by": "claude",
     "h": "51db395eadae",
@@ -1290,6 +1332,12 @@
     "by": "claude",
     "h": "0fc5eb28ca82",
     "t": "7bab78ee7563",
+    "verdict": "ok"
+  },
+  "block.create_engines.precision_ported_cylinder": {
+    "by": "claude",
+    "h": "ebc437575e5c",
+    "t": "9abacb189e7e",
     "verdict": "ok"
   },
   "block.create_engines.radiator": {
@@ -3539,10 +3587,22 @@
     "t": "e6747940721b",
     "verdict": "ok"
   },
+  "create_engines.goggles.cam_ratio.correct.two_stroke": {
+    "by": "claude",
+    "h": "2608b4a7cd30",
+    "t": "3bf0e4b7c2a3",
+    "verdict": "ok"
+  },
   "create_engines.goggles.cam_ratio.wrong": {
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "d99da3ada2a9",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+    "by": "claude",
+    "h": "a7d639f95558",
+    "t": "9d1b5ad3742b",
     "verdict": "ok"
   },
   "create_engines.goggles.carburetor": {
@@ -4287,6 +4347,12 @@
     "by": "claude",
     "h": "8d49535dfe5f",
     "t": "8ebb51812153",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.fault.no_blower": {
+    "by": "claude",
+    "h": "0b49ef7e22ef",
+    "t": "8a8541dff98d",
     "verdict": "ok"
   },
   "create_engines.goggles.fault.no_cam": {
@@ -6125,6 +6191,12 @@
     "t": "0ec1f9859c5e",
     "verdict": "ok"
   },
+  "create_engines.goggles.timing.unlocked.two_stroke": {
+    "by": "claude",
+    "h": "1ca47af19638",
+    "t": "37ecb4d08bb4",
+    "verdict": "ok"
+  },
   "create_engines.goggles.torsen_differential": {
     "by": "claude",
     "h": "aa78a9901e72",
@@ -6313,6 +6385,18 @@
     "verdict": "fixed",
     "was": "Trabajando al %1$s%% de su límite de boost",
     "why": "'Boost' is left in English; the mod says 'sobrealimentación'."
+  },
+  "create_engines.goggles.two_stroke.blown": {
+    "by": "claude",
+    "h": "a84e63d4846b",
+    "t": "9445209bb4c2",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.crankcase": {
+    "by": "claude",
+    "h": "9c4cbbd85447",
+    "t": "b339b2e7d83c",
+    "verdict": "ok"
   },
   "create_engines.goggles.variable_governor": {
     "by": "claude",
@@ -6550,6 +6634,30 @@
     "verdict": "fixed",
     "was": "Boost: %1$s",
     "why": "'Boost' is left in English; the mod says 'sobrealimentación'."
+  },
+  "create_engines.manifold.lock.none": {
+    "by": "claude",
+    "h": "8822e5ca4e19",
+    "t": "ede2d795efe3",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.x": {
+    "by": "claude",
+    "h": "4162d33b52f8",
+    "t": "a14aa2035243",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.y": {
+    "by": "claude",
+    "h": "23411670383c",
+    "t": "fa008b995fd2",
+    "verdict": "ok"
+  },
+  "create_engines.manifold.lock.z": {
+    "by": "claude",
+    "h": "739ee2b8c05b",
+    "t": "130ada718602",
+    "verdict": "ok"
   },
   "create_engines.message.wear.clear_the_wreck": {
     "by": "claude",
@@ -6862,8 +6970,8 @@
   },
   "create_engines.ponder.airflow.text_5": {
     "by": "claude",
-    "h": "b36b0de0554b",
-    "t": "3dcee1c40780",
+    "h": "923e6e972426",
+    "t": "7bb27ca9acb4",
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_6": {
@@ -10191,6 +10299,54 @@
     "by": "claude",
     "h": "1d6a75124f14",
     "t": "b2971632ef21",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.header": {
+    "by": "claude",
+    "h": "27b67dc81037",
+    "t": "66aa13c4bf19",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_1": {
+    "by": "claude",
+    "h": "725032075627",
+    "t": "195e3ef6464d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_2": {
+    "by": "claude",
+    "h": "95a6daf7b204",
+    "t": "592f37b8c042",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_3": {
+    "by": "claude",
+    "h": "22feb676b5db",
+    "t": "bac20ab07fa7",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_4": {
+    "by": "claude",
+    "h": "72640a544d60",
+    "t": "e1949e199858",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_5": {
+    "by": "claude",
+    "h": "0a7b6980e920",
+    "t": "2a08365d5e22",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_6": {
+    "by": "claude",
+    "h": "d11fdcf7def2",
+    "t": "0e651a18f5da",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_7": {
+    "by": "claude",
+    "h": "8e36a832a179",
+    "t": "4abbf01d1e51",
     "verdict": "ok"
   },
   "create_engines.ponder.variable_governor.header": {

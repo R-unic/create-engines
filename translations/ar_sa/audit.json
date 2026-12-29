@@ -14,6 +14,18 @@
     "was": "استخدم بانٍ لصف الأسطوانات على عمود مرفقي لترتيب أسطواناته ورؤوسه بنقرة واحدة.",
     "why": "The Bank Builder is a tool; \"بانٍ\" breaks in the accusative."
   },
+  "advancement.create_engines.builder.blown_two_stroke": {
+    "by": "claude",
+    "h": "676810e39d76",
+    "t": "db418c72997a",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.blown_two_stroke.desc": {
+    "by": "claude",
+    "h": "53af34fc1a68",
+    "t": "9683a39c4129",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.camshaft": {
     "by": "claude",
     "h": "589e6e45b04c",
@@ -98,6 +110,18 @@
     "t": "15bd037d7570",
     "verdict": "ok"
   },
+  "advancement.create_engines.builder.one_pipe": {
+    "by": "claude",
+    "h": "3d25ba74f2e5",
+    "t": "94c5a2c5eda1",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.one_pipe.desc": {
+    "by": "claude",
+    "h": "738e1556ef3f",
+    "t": "5230ae376816",
+    "verdict": "ok"
+  },
   "advancement.create_engines.builder.pipework": {
     "by": "claude",
     "h": "b399a4dc3c86",
@@ -108,6 +132,18 @@
     "by": "claude",
     "h": "5d4251989fc2",
     "t": "88a50cd4910d",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding": {
+    "by": "claude",
+    "h": "2368cb4cbdb3",
+    "t": "5978a4c95e83",
+    "verdict": "ok"
+  },
+  "advancement.create_engines.builder.ring_ding.desc": {
+    "by": "claude",
+    "h": "9708daa06816",
+    "t": "24206500391f",
     "verdict": "ok"
   },
   "advancement.create_engines.builder.rotary_engine": {
@@ -1295,6 +1331,12 @@
     "t": "5217ac0eaa43",
     "verdict": "ok"
   },
+  "block.create_engines.ported_cylinder": {
+    "by": "claude",
+    "h": "c8be6f065920",
+    "t": "209036ba56cf",
+    "verdict": "ok"
+  },
   "block.create_engines.precision_cylinder": {
     "by": "claude",
     "h": "51db395eadae",
@@ -1305,6 +1347,12 @@
     "by": "claude",
     "h": "0fc5eb28ca82",
     "t": "352ad6263581",
+    "verdict": "ok"
+  },
+  "block.create_engines.precision_ported_cylinder": {
+    "by": "claude",
+    "h": "ebc437575e5c",
+    "t": "b9b5623ac1b1",
     "verdict": "ok"
   },
   "block.create_engines.radiator": {
@@ -3563,10 +3611,22 @@
     "t": "2a95a8025149",
     "verdict": "ok"
   },
+  "create_engines.goggles.cam_ratio.correct.two_stroke": {
+    "by": "claude",
+    "h": "2608b4a7cd30",
+    "t": "15c9272bda07",
+    "verdict": "ok"
+  },
   "create_engines.goggles.cam_ratio.wrong": {
     "by": "claude",
     "h": "06e6c98201e3",
     "t": "f5cee3ec1fee",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+    "by": "claude",
+    "h": "a7d639f95558",
+    "t": "9a6590375403",
     "verdict": "ok"
   },
   "create_engines.goggles.carburetor": {
@@ -4255,6 +4315,15 @@
     "h": "8d49535dfe5f",
     "t": "6283db03ef78",
     "verdict": "ok"
+  },
+  "create_engines.goggles.fault.no_blower": {
+    "fix": "محرك ديزل ثنائي الأشواط بلا شاحن فائق في مأخذ الهواء: لا شيء يحرك الهواء خلاله",
+    "h": "0b49ef7e22ef",
+    "severity": "critical",
+    "t": "2470b2dfa0e0",
+    "verdict": "fixed",
+    "was": "محرك ثنائي الأشواط مزود بشاحن فائق بدون شاحن فائق في مأخذ الهواء: لا يوجد شيء يحرك الهواء عبره",
+    "why": "reads as a supercharged engine with no supercharger"
   },
   "create_engines.goggles.fault.no_cam": {
     "by": "claude",
@@ -6008,6 +6077,12 @@
     "t": "f41896b1f227",
     "verdict": "ok"
   },
+  "create_engines.goggles.timing.unlocked.two_stroke": {
+    "by": "claude",
+    "h": "1ca47af19638",
+    "t": "f0cd10539062",
+    "verdict": "ok"
+  },
   "create_engines.goggles.torsen_differential": {
     "by": "claude",
     "h": "aa78a9901e72",
@@ -6171,6 +6246,18 @@
     "by": "claude",
     "h": "62a150095fb6",
     "t": "25cd83b37668",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.blown": {
+    "by": "claude",
+    "h": "a84e63d4846b",
+    "t": "52898af9dea0",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.two_stroke.crankcase": {
+    "by": "claude",
+    "h": "9c4cbbd85447",
+    "t": "00652a350e16",
     "verdict": "ok"
   },
   "create_engines.goggles.variable_governor": {
@@ -6376,6 +6463,42 @@
     "h": "4c384a80d7cd",
     "t": "6604c0de026b",
     "verdict": "ok"
+  },
+  "create_engines.manifold.lock.none": {
+    "fix": "غير مقفل: يمكن للمشاعب الاتصال بجوانبه مجدداً",
+    "h": "8822e5ca4e19",
+    "severity": "major",
+    "t": "8cc97a698c57",
+    "verdict": "fixed",
+    "was": "مفتوح: يمكن للمشاعب الاتصال بجوانبه مجدداً",
+    "why": "open rather than unlocked"
+  },
+  "create_engines.manifold.lock.x": {
+    "fix": "مقفل: المشاعب الأخرى تتصل فقط بطرفيه الشرقي والغربي",
+    "h": "4162d33b52f8",
+    "severity": "major",
+    "t": "4cf224fe2441",
+    "verdict": "fixed",
+    "was": "مغلق: المشاعب الأخرى تتصل فقط بطرفيه الشرقية والغربية",
+    "why": "closed rather than locked, and the adjectives disagree"
+  },
+  "create_engines.manifold.lock.y": {
+    "fix": "مقفل: المشاعب الأخرى تتصل فقط بطرفيه العلوي والسفلي",
+    "h": "23411670383c",
+    "severity": "major",
+    "t": "3da4ef5495cc",
+    "verdict": "fixed",
+    "was": "مغلق: المشاعب الأخرى تتصل فقط بطرفيه العلوية والسفلية",
+    "why": "closed rather than locked, and the adjectives disagree"
+  },
+  "create_engines.manifold.lock.z": {
+    "fix": "مقفل: المشاعب الأخرى تتصل فقط بطرفيه الشمالي والجنوبي",
+    "h": "739ee2b8c05b",
+    "severity": "major",
+    "t": "e6bafb490242",
+    "verdict": "fixed",
+    "was": "مغلق: المشاعب الأخرى تتصل فقط بطرفيه الشمالية والجنوبية",
+    "why": "closed rather than locked, and the adjectives disagree"
   },
   "create_engines.message.wear.clear_the_wreck": {
     "by": "claude",
@@ -6702,10 +6825,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.airflow.text_5": {
-    "by": "claude",
-    "h": "b36b0de0554b",
-    "t": "531781841841",
-    "verdict": "ok"
+    "fix": "يقطع مفتاح الربط اتصال الأنبوب على الجانب الذي تنقر عليه أو يعيده. وعلى جانب غير موصول من أنبوب مستقيم، يقفل الأنبوب: لن تتصل به الأنابيب الموضوعة بجانبه.",
+    "h": "923e6e972426",
+    "severity": "major",
+    "t": "dfcbeaadf143",
+    "verdict": "fixed",
+    "was": "يقوم مفتاح الربط بقطع أو استعادة اتصال الأنبوب على الجانب الذي تنقر عليه. ينقر على جانب فارغ من أنبوب مستقيم لقفل الأنبوب: لن تتصل به الأنابيب الأخرى الموضوعة بجانبه.",
+    "why": "says the click is made to lock the pipe, with the wrong subject"
   },
   "create_engines.ponder.airflow.text_6": {
     "by": "claude",
@@ -9892,6 +10018,57 @@
     "verdict": "fixed",
     "was": "يخرج الهواء المفرغ في دفعة قوية ثم تدفق يخف تدريجيًا، يطول كلما زاد ضغط التعزيز، ويطلق صمام التفريغ نفثة رمادية صغيرة من طرف التوربين.",
     "why": "The wastegate is \"بوابة الفائض\" everywhere."
+  },
+  "create_engines.ponder.two_stroke.header": {
+    "by": "claude",
+    "h": "27b67dc81037",
+    "t": "2b838d9209ca",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_1": {
+    "fix": "يقطع المنشار الميكانيكي قنوات سحب في الأسطوانة، مما يجعلها أسطوانة بقنوات سحب. تشتعل مع كل دورة للمرفق، لا مرة كل دورتين.",
+    "h": "725032075627",
+    "severity": "major",
+    "t": "b7eadf6fd4c9",
+    "verdict": "fixed",
+    "was": "يقطع المنشار الميكانيكي قنوات سحب في الأسطوانة، مما يجعلها أسطوانة بقنوات سحب. تشتعل مع كل دورة للمرفق، وليس كل دورة أخرى.",
+    "why": "every other turn said word for word"
+  },
+  "create_engines.ponder.two_stroke.text_2": {
+    "by": "claude",
+    "h": "95a6daf7b204",
+    "t": "0d8889648ff9",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_3": {
+    "by": "claude",
+    "h": "22feb676b5db",
+    "t": "10c7c5e9d354",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_4": {
+    "by": "claude",
+    "h": "72640a544d60",
+    "t": "fb29bdf6255d",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_5": {
+    "by": "claude",
+    "h": "0a7b6980e920",
+    "t": "4ebbe6acc855",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_6": {
+    "by": "claude",
+    "h": "d11fdcf7def2",
+    "t": "909330f4c93c",
+    "verdict": "ok"
+  },
+  "create_engines.ponder.two_stroke.text_7": {
+    "by": "claude",
+    "h": "8e36a832a179",
+    "t": "6a18fe8f9d71",
+    "verdict": "ok"
   },
   "create_engines.ponder.variable_governor.header": {
     "by": "claude",

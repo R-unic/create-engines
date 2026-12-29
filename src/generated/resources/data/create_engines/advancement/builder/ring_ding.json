@@ -1,0 +1,29 @@
+{
+  "parent": "create_engines:builder/one_pipe",
+  "criteria": {
+    "builder/ring_ding": {
+      "conditions": {
+        "event": "two_stroke_spark"
+      },
+      "trigger": "create_engines:event"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.create_engines.builder.ring_ding.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "create_engines:spark_plug"
+    },
+    "title": {
+      "translate": "advancement.create_engines.builder.ring_ding"
+    }
+  },
+  "requirements": [
+    [
+      "builder/ring_ding"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -146,6 +146,14 @@
       "h": "b3b9ddac5167",
       "t": "Bir krank şaftı üzerinde Sıra Kurucu kullanarak silindirleri ve kapakları tek tıkla dizin."
     },
+    "advancement.create_engines.builder.blown_two_stroke": {
+      "h": "676810e39d76",
+      "t": "Uluyan"
+    },
+    "advancement.create_engines.builder.blown_two_stroke.desc": {
+      "h": "53af34fc1a68",
+      "t": "Krankla aynı hızdaki kam şaftına sahip, Süperşarj ile beslenen iki zamanlı bir motor çalıştırın."
+    },
     "advancement.create_engines.builder.camshaft": {
       "h": "589e6e45b04c",
       "t": "Zamanlama Her Şeydir"
@@ -202,6 +210,14 @@
       "h": "438ee4469457",
       "t": "İmalatçı yolunu tamamlayın: sert kranklı bir 12 silindir, bağlı kranklar, V tipi, boksör tipi, eşit ateşleme, vadi kamı ve Wankel motoru."
     },
+    "advancement.create_engines.builder.one_pipe": {
+      "h": "3d25ba74f2e5",
+      "t": "Tek Borulu Mucize"
+    },
+    "advancement.create_engines.builder.one_pipe.desc": {
+      "h": "738e1556ef3f",
+      "t": "Kam şaftı ve bujisi olmayan iki zamanlı bir motor çalıştırın. Karteri dolumu portlardan pompalar ve dolum sıkıştırmayla ateşlenir."
+    },
     "advancement.create_engines.builder.pipework": {
       "h": "b399a4dc3c86",
       "t": "Nefes Alan Motor"
@@ -209,6 +225,14 @@
     "advancement.create_engines.builder.pipework.desc": {
       "h": "5d4251989fc2",
       "t": "Boru bağlı manifoldlar aracılığıyla hava alan ve egzoz çıkaran bir motor çalıştırın."
+    },
+    "advancement.create_engines.builder.ring_ding": {
+      "h": "2368cb4cbdb3",
+      "t": "Çın Çın"
+    },
+    "advancement.create_engines.builder.ring_ding.desc": {
+      "h": "9708daa06816",
+      "t": "Kros motorlarındaki gibi kam şaftı olmayan ve Bujiye sahip iki zamanlı bir motor çalıştırın."
     },
     "advancement.create_engines.builder.rotary_engine": {
       "h": "5813eccbed38",
@@ -978,6 +1002,10 @@
       "h": "950a80e214a2",
       "t": "Bitkisel Yağ"
     },
+    "block.create_engines.ported_cylinder": {
+      "h": "c8be6f065920",
+      "t": "Port Açılmış Silindir"
+    },
     "block.create_engines.precision_cylinder": {
       "h": "51db395eadae",
       "t": "Hassas Silindir"
@@ -985,6 +1013,10 @@
     "block.create_engines.precision_cylinder_head": {
       "h": "0fc5eb28ca82",
       "t": "Hassas Silindir Kapağı"
+    },
+    "block.create_engines.precision_ported_cylinder": {
+      "h": "ebc437575e5c",
+      "t": "Hassas Port Açılmış Silindir"
     },
     "block.create_engines.radiator": {
       "h": "e15f88dcd76f",
@@ -2418,9 +2450,17 @@
       "h": "a7bfa4a42da1",
       "t": "Dört zamanlı için 1:2 dişlili"
     },
+    "create_engines.goggles.cam_ratio.correct.two_stroke": {
+      "h": "2608b4a7cd30",
+      "t": "İki zamanlı için 1:1 dişli oranında"
+    },
     "create_engines.goggles.cam_ratio.wrong": {
       "h": "06e6c98201e3",
       "t": "Krank hızının yarısında dönmelidir"
+    },
+    "create_engines.goggles.cam_ratio.wrong.two_stroke": {
+      "h": "a7d639f95558",
+      "t": "Krank hızında dönmelidir"
     },
     "create_engines.goggles.carburetor": {
       "h": "505fce9cd89f",
@@ -2873,6 +2913,10 @@
     "create_engines.goggles.fault.no_battery": {
       "h": "8d49535dfe5f",
       "t": "Bujinin motora temas eden bir bataryası yok"
+    },
+    "create_engines.goggles.fault.no_blower": {
+      "h": "0b49ef7e22ef",
+      "t": "Emişinde Süperşarj olmayan kompresörlü iki zamanlı: içinden hiç hava geçmiyor"
     },
     "create_engines.goggles.fault.no_cam": {
       "h": "3a866ef42cf3",
@@ -4026,6 +4070,10 @@
       "h": "0c17df939a4d",
       "t": "sapıyor: kam 1:2 dişlili değil"
     },
+    "create_engines.goggles.timing.unlocked.two_stroke": {
+      "h": "1ca47af19638",
+      "t": "kayıyor: kam 1:1 dişli oranında değil"
+    },
     "create_engines.goggles.torsen_differential": {
       "h": "aa78a9901e72",
       "t": "Tork Hissedici Diferansiyel"
@@ -4133,6 +4181,14 @@
     "create_engines.goggles.turbo.working": {
       "h": "62a150095fb6",
       "t": "Takviye sınırının %1$s%% kadarıyla çalışıyor"
+    },
+    "create_engines.goggles.two_stroke.blown": {
+      "h": "a84e63d4846b",
+      "t": "İki zamanlı: kompresörlü, egzoz supapları kamda"
+    },
+    "create_engines.goggles.two_stroke.crankcase": {
+      "h": "9c4cbbd85447",
+      "t": "İki zamanlı: karteri tarafından pompalanıyor"
     },
     "create_engines.goggles.variable_governor": {
       "h": "d846e585815c",
@@ -4269,6 +4325,22 @@
     "create_engines.jade.engine.boost": {
       "h": "4c384a80d7cd",
       "t": "Takviye: %1$s"
+    },
+    "create_engines.manifold.lock.none": {
+      "h": "8822e5ca4e19",
+      "t": "Kilit açıldı: manifoldlar tekrar yan taraflarına bağlanabilir"
+    },
+    "create_engines.manifold.lock.x": {
+      "h": "4162d33b52f8",
+      "t": "Kilitlendi: diğer manifoldlar sadece doğu ve batı uçlarına bağlanır"
+    },
+    "create_engines.manifold.lock.y": {
+      "h": "23411670383c",
+      "t": "Kilitlendi: diğer manifoldlar sadece üst ve alt uçlarına bağlanır"
+    },
+    "create_engines.manifold.lock.z": {
+      "h": "739ee2b8c05b",
+      "t": "Kilitlendi: diğer manifoldlar sadece kuzey ve güney uçlarına bağlanır"
     },
     "create_engines.message.wear.clear_the_wreck": {
       "h": "9314700d9c50",
@@ -4469,6 +4541,10 @@
     "create_engines.ponder.airflow.text_4": {
       "h": "a336c622a648",
       "t": "Her dört kapak için bir açıklık, hem hava girişinde hem de egzozda soluyabilecekleri havanın neredeyse tamamını sağlar: Bir V8 için her birinden sadece iki tanesi yeterlidir. Birbirine temas eden açıklıklar yarım sayılır."
+    },
+    "create_engines.ponder.airflow.text_5": {
+      "h": "923e6e972426",
+      "t": "Bir Ayarlı Anahtar, tıkladığınız taraftaki boru bağlantısını keser veya geri yükler. Düz bir borunun boş bir tarafında boruyu kilitler: yanına yerleştirilen diğer borular bağlanmaz."
     },
     "create_engines.ponder.airflow.text_6": {
       "h": "210872ab5ecd",
@@ -6489,6 +6565,38 @@
     "create_engines.ponder.turbocharger.text_9": {
       "h": "1d6a75124f14",
       "t": "Tahliye edilen hava bir patlama halinde ve ardından incelen bir püskürtmeyle ayrılır, ne kadar çok boost varsa o kadar uzundur ve wastegate türbin ucundan küçük gri bir üfleme verir."
+    },
+    "create_engines.ponder.two_stroke.header": {
+      "h": "27b67dc81037",
+      "t": "İki Zamanlılar: Port Açılmış Silindir"
+    },
+    "create_engines.ponder.two_stroke.text_1": {
+      "h": "725032075627",
+      "t": "Bir Mekanik Testere, Silindir içinde emiş portları açarak bir Port Açılmış Silindir oluşturur. İki turda bir değil, krankın her turunda ateşler."
+    },
+    "create_engines.ponder.two_stroke.text_2": {
+      "h": "95a6daf7b204",
+      "t": "Kam şaftı olmadığında karteri her dolumu portlardan içeri pompalar. İki yöne de çalışır."
+    },
+    "create_engines.ponder.two_stroke.text_3": {
+      "h": "22feb676b5db",
+      "t": "Bitkisel Yağ ile tek bir boru yeter: aynı yağ hem yakıt hem de yağlayıcıdır. Buji de Batarya da gerekmez."
+    },
+    "create_engines.ponder.two_stroke.text_4": {
+      "h": "72640a544d60",
+      "t": "Benzin için bir Buji, bir Batarya ve motor yağı ekleyin: yüksek devirlerde daha fazla güç, düşük devirlerde daha az güç, daha fazla yakıt. Yağını yakar ve mavi duman çıkarır."
+    },
+    "create_engines.ponder.two_stroke.text_5": {
+      "h": "0a7b6980e920",
+      "t": "1:1 dişli oranına sahip bir kam şaftı ve bir Süperşarj onu kompresörlü bir dizel yapar: silindir kapağında egzoz supapları, portlardan geçen kompresör havası. Kısa bir motordan çok yüksek miktarda tork."
+    },
+    "create_engines.ponder.two_stroke.text_6": {
+      "h": "d11fdcf7def2",
+      "t": "Kendi kendine hiçbir şey çekmez. Dönen bir Süperşarj olmadan çalışmaz."
+    },
+    "create_engines.ponder.two_stroke.text_7": {
+      "h": "8e36a832a179",
+      "t": "Zamanlama Aleti iki zamanlı ateşlemelerini tek bir tur içine aralıklandırır: sıralı dört silindirli bir motor 90° aralıklarla dengeli çalışır."
     },
     "create_engines.ponder.variable_governor.header": {
       "h": "620543ae3ca9",

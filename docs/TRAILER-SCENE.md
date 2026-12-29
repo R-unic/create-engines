@@ -18,7 +18,10 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | x -23 to 1, along the crank's line | The press hall: timber frames under a copper roof gone green, with a raised vent. Closed and windowed at its west end, open towards the engine and the dock |
 | x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that stokes the fire from a barrel of coal. A tower roof stands over the crusher |
 | x -26, along the west wall | The mill race: a pond, a sluice, a water wheel two blocks wide, and the stream that runs on under the railway to a pool |
-| x -18 to 6, z 11 to 12 | The loading dock, where the output belt's funnel feeds a Portable Storage Interface |
+| x -18 to 6, z 11 to 12 | The loading dock, where the output belt's funnel feeds a Portable Storage Interface. The donkey engine that starts locomotives stands at its west end |
+| x 1 to 16, z -19 to -9 | The fitter's shop, across the yard from the hero: a Benchtop Designer on its bench with an engine drawn up on it, and that same engine at quarter size on a stand, turning a saw that cuts plain Cylinders into Ported ones |
+| x 22 to 35, z 2 to 12 | The sleeper mill at the end of the siding: one big crude two-stroke on plant oil, sawing logs for the railway |
+| x 2 to 46, z -7 to -3 | The rutted track past the shop, where the works' truck stands |
 | z 15 | The railway: a siding past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct |
 | beside it | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove, a diesel stand, stacks of sleepers and rail, an old fence |
 
@@ -26,10 +29,22 @@ ground under the machines, eases it into the hillside and fells the trees in the
 the ore wing. It changes height or side only in Encased Chain Drives, and the belts carry goods and nothing else.
 
 **The output leaves by train.** The locomotive is built with [Create: Loconautics](https://modrinth.com/mod/loconautics) and driven
-by an engine of ours, a three-cylinder precision diesel in its frame: chain drive, Loconautics' Transmission and Bearing Axle, front
-bogey. Two flat wagons carry shipping containers from [Create: Vibrant Vaults](https://modrinth.com/mod/create-vibrant-vaults). It
-stands at the dock, takes the plate through the interface, and leaves over the viaduct. Nothing on it is wider than three blocks.
-Both mods are other people's work, and the video credits them.
+by an engine of ours: chain drive, Loconautics' Transmission and Bearing Axle, front bogey. It pulls two flat wagons with shipping
+containers from [Create: Vibrant Vaults](https://modrinth.com/mod/create-vibrant-vaults) and a brake van. It stands at the dock, takes the
+plate through the interface, and leaves over the viaduct. Nothing on it is wider than three blocks.
+
+**The truck** is a green lorry on wheels from [Create Aeronautics](https://modrinth.com/mod/create-aeronautics)' Offroad, with the
+shop's Ported Cylinders on its bed. Its whole engine is one half-size packed engine behind the radiator, with the hand crank out in front.
+
+All of these mods are other people's work, and the video credits them.
+
+**The two-strokes**, new in 3.0, each do a job of their own, from the crudest to the biggest:
+
+| Where | What it is |
+| --- | --- |
+| Sleeper mill | One crude Ported Cylinder that breathes through its crankcase and burns the plant oil that also oils it, by one pipe |
+| Truck, and the dock's donkey engine | Three of those, packed at half size. The two are the same design |
+| Locomotive | Three Precision Ported Cylinders with exhaust valves on a camshaft at the crank's own speed, blown by a Supercharger: the kind the big American locomotives had |
 
 The works stand still until the lever is thrown, which is the shot the film is built round.
 
@@ -42,14 +57,18 @@ in survival:
   the hero's Heavy Starter. There is no Creative Motor in the set.
 - **The hero's fuel** comes from its own tank by a Mechanical Pump and pipes. The pump is on the wheel's shaft and not on the crank: an
   engine that is being started has no power to spare for a pump, so it could never draw its first fuel.
-- **The locomotive's fuel** comes from the tank between its bogeys, by a pump on its own crank. Its three heads are filled once from a Jerry
-  Can to get it going. The works start it, by a shaft from the dock that is taken out before it leaves.
+- **The locomotive's fuel** comes from the tank between its bogeys, by a pump on its own crank. The donkey engine on the dock starts it: a
+  clutch joins the two until the big one fires, and the shaft between them is taken out before it leaves. A starter on its own crank
+  cannot start it, because a starter lends that shaft no strength to turn the blower with, and without the blower it has no air.
+- **The packed engines and the sleeper mill's engine** are started by a hand crank on a Starter. Each is filled once from a Jerry Can to get
+  it going, and then pumps its own fuel from its own tank. The packs are real designs: each engine is laid out full size and packed as
+  the Benchtop Designer does it.
 - **Ore** falls from a barrel through a brass funnel, four at a time, on a Pulse Timer. The arm keeps the fire in coal.
 - **Driving.** The Analog Lever in the cab sets the transmission by a Redstone Link. The wagons are coupled because their couplers were
   built touching.
 
 What the harness still does is what a player's hands would: it places the blocks, fills the tanks, sumps, radiators and barrels once,
-uses the Timing Tool, tunes the link, throws the levers, takes out the dock's shaft and assembles the train at its station. The only thing
+uses the Timing Tool, pulls the hand cranks, tunes the link, throws the levers, takes out the dock's shaft and assembles the train at its station. The only thing
 no player could place is light: unseen light blocks under the roofs and round the engine, so that the machines read on camera.
 
 ## A building by somebody else
@@ -73,9 +92,9 @@ fires on each third of it. A bar is 2.5 s and the whole 150 s is 60 bars.
 | 1 | 0:45 | The sluice, the wheel, the lever. The music stops. Only the starter |
 | 3 | 0:47 | It catches on the downbeat. Smoke clears, the crank fills the frame, it settles at 96 |
 | 8 | 0:55 | The lever. The chain case, the line shaft, then presses, crusher, fan and kiln wake in turn, one a bar, the camera going west with them and round the corner into the ore wing |
-| 8 | 1:15 | What 3.0 adds, done in this mill. The headline is the benchtop designer ([ROADMAP-3.0.md](ROADMAP-3.0.md)): the builder draws a small motor at the fitter's bench, makes it, and it starts a machine of its own. The rest is chosen when 3.0's list is settled |
+| 8 | 1:15 | What 3.0 adds, done in this mill, each thing leading to the next. The builder draws a motor at the fitter's Benchtop Designer; it stands on the bench a quarter the size, and turns the saw that cuts ports in Cylinders (3 bars). One Ported Cylinder on one pipe of plant oil runs the sleeper mill (2 bars). Three of them, packed, go under a truck's bonnet: a pull on the crank, the lever, and it drives out of the yard with the camera behind it (3 bars) |
 | 8 | 1:35 | Trouble: too much ore. The speed sags, the governor opens, the vanes close, the turbo spools, the exhaust glows, it holds |
-| 6 | 1:55 | Dusk. The last plate goes into the container, and the train leaves with it over the viaduct into the sun, its own small diesel working |
+| 6 | 1:55 | Dusk. The last plate goes into the container, and the train leaves with it over the viaduct into the sun. It starts with the donkey engine on the dock turning over the big blown two-stroke until that catches |
 | 5 | 2:10 | The title, built from the mod's parts and started |
 | 3 | 2:22 | The joke: a loose cog rolls down the track and the builder runs after it |
 
@@ -86,11 +105,13 @@ The short vertical cut takes the lever and the wake-up (0:45 to 1:15), and has i
 `runShowcaseShaders -PshowcaseSet=film`, in a private copy of the checkout ([SMOKE.md](SMOKE.md), "The trailer", has the shader
 pack it needs). It downloads Loconautics, Aeronautics, Sable and Vibrant Vaults the first time and loads them in this run only
 (`gradle/film.gradle`; `-PwithoutTrain` leaves them out, and the works fill a crate). It builds the set, starts the hero,
-throws the clutch's lever, opens the ore gate, starts the locomotive, puts the train together at its station, takes the stills that
-`stage.txt` lists as `film_<name>.png`, sends the train off where the list says `leave`, and quits. The log's `Film works:` lines give each
+throws the clutch's lever, opens the ore gate, sets down the packed engines and cranks them, starts the locomotive from the donkey engine,
+puts the train together at its station, takes the stills that `stage.txt` lists as `film_<name>.png`, sends the truck off where the list
+says `drive` and the train where it says `leave`, and quits. The log's `Film works:` lines give each
 machine's speed and what is on the belts, so a line that has stopped working shows without looking at a picture. `Film power:` gives the
 wheel, the hero, the fuel in its tank and heads, the fire and the ore that is left, and `Film train:` where the train is, how its engine
-runs, its fuel and what is aboard.
+runs, its fuel and what is aboard. `Film locomotive:`, `Film donkey:`, `Film shop:`, `Film sawmill:` and `Film truck:` say the same of
+the other engines and what each has cut.
 
 - `ShowcaseRunFilm` reads the stage and runs it; `ShowcaseRunFilmScout` finds building sites in a generated world (`scout` in the
   stage).
@@ -99,4 +120,8 @@ runs, its fuel and what is aboard.
   `ShowcaseRunFilmHall` the frames, roofs and walls over both.
 - `ShowcaseRunFilmYard` is the ground and what grows on it, `ShowcaseRunFilmClutter` what lies about.
 - `ShowcaseRunFilmRails` is the track, the viaduct and the dock, `ShowcaseRunFilmLineside` what stands beside the line,
-  `ShowcaseRunFilmTrain` the train's blocks, and `ShowcaseRunFilmTrainDriver` what assembles and drives it.
+  `ShowcaseRunFilmTrain` the locomotive's blocks, `ShowcaseRunFilmTrainEngine` its engine, `ShowcaseRunFilmTrainWagons` what it
+  pulls, `ShowcaseRunFilmDonkey` the engine that starts it, and `ShowcaseRunFilmTrainDriver` what assembles and drives it.
+- `ShowcaseRunFilmPacks` lays out and packs the packed engines. `ShowcaseRunFilmShop` is the fitter's shop, `ShowcaseRunFilmSawmill` the
+  sleeper mill, `ShowcaseRunFilmSawLine` the saw and belts of both, `ShowcaseRunFilmTruck` the truck, and `ShowcaseRunFilmTruckDriver` what
+  lifts it onto its wheels and drives it.
