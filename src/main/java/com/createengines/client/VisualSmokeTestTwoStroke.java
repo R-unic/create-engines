@@ -66,7 +66,10 @@ final class VisualSmokeTestTwoStroke {
 					.getBlockEntity(at.offset(TestEngine.PRIMARY)) instanceof com.createengines.content.crankshaft.CrankshaftBlockEntity crank)
 					CreateEngines.LOGGER.info("TWO STROKE {} {}", at, crank.engineSummary());
 		})));
-		STEPS.add(new Step(start + 740, () -> Minecraft.getInstance()
+		// Then the Ported Cylinder's Ponder page, a frame of each thing it says
+		VisualSmokeTest.ponder("two_stroke", start + 740, CETwoStrokeBlocks.PORTED_CYLINDER::asStack, 100, 230, 350, 470, 610,
+			700, 820);
+		STEPS.add(new Step(start + 1580, () -> Minecraft.getInstance()
 			.stop()));
 	}
 
