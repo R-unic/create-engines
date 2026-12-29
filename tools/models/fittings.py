@@ -19,6 +19,7 @@ def dyno():
         box((1, 5, 4), (15, 6, 5), "axle"),
         box((1, 5, 11), (15, 6, 12), "axle"),
         # The read-out: a screen on the back rail with a few bars of the curve
+        box((2.5, 7.5, 13.5), (13.5, 9, 15), "frame"),
         box((4, 9, 13.5), (12, 12, 15.5), "frame"),
         box((4.5, 9.5, 13.4), (11.5, 11.5, 13.5), "screen"),
     ]
