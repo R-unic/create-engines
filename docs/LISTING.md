@@ -262,6 +262,10 @@ changes how an existing engine behaves says so in its changelog. More on
   **Engine Plan**: a Deployer holding the plan to a casing on a belt or a Depot starts the engine, and Deployers holding the
   parts it asks for, all new ones, finish it; the part it takes next is drawn in the corner of its slot. A plan also builds by hand on the designer, and a half-built engine used on the
   designer comes apart again.
+- New, **lock a manifold to its run**: a Wrench on a bare side of a straight pipe locks it, and other manifolds then
+  join only its two ends, however they are placed. Two runs can be built side by side without cutting each join by hand.
+  Locking also cuts the joins the pipe already had at its sides; heads, openings and turbos still join any face. Wrench a
+  shut side again to unlock it. Works on every manifold, throttle and sensor.
 - New, **see the firing order**: run `firingorder` on a CC: Tweaked computer and its screen or monitor draws the sequence,
   the cylinders lighting up in turn where they sit on the crank, and where in the cycle each one fires, with a dead cylinder
   marked. A Display Link has a new *Engine Firing Order* source (`1-3-4-2` on a board or nixie tubes), the peripheral a

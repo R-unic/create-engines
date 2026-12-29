@@ -89,13 +89,13 @@ public final class AirFuelScenes {
 			.placeNearTarget();
 		scene.idle(160);
 		scene.overlay()
-			.showText(90)
-			.text("A Wrench cuts or restores the pipe connection on the side you click, so two runs can lie side by side without joining.")
+			.showText(130)
+			.text("A Wrench cuts or restores the pipe connection on the side you click. On a bare side of a straight pipe it locks the pipe: others placed beside it will not join.")
 			.pointAt(util.vector()
 				.blockSurface(util.grid()
 					.at(2, 3, 4), Direction.UP))
 			.placeNearTarget();
-		scene.idle(100);
+		scene.idle(140);
 
 		scene.world()
 			.setKineticSpeed(crank, 48);

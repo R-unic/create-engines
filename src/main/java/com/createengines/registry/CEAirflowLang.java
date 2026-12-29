@@ -4,13 +4,17 @@ import static com.createengines.CreateEngines.REGISTRATE;
 
 import com.createengines.CreateEngines;
 
-/** The text of the blocks in {@link CEAirflowBlocks}: the Hi-flow manifolds. Part of {@link CELang}, which registers it. */
+/** The text of the blocks in {@link CEAirflowBlocks}: the manifolds. Part of {@link CELang}, which registers it. */
 final class CEAirflowLang {
 
 	private CEAirflowLang() {
 	}
 
 	static void register() {
+		raw("manifold.lock.x", "Locked: other manifolds join only its east and west ends");
+		raw("manifold.lock.y", "Locked: other manifolds join only its top and bottom ends");
+		raw("manifold.lock.z", "Locked: other manifolds join only its north and south ends");
+		raw("manifold.lock.none", "Unlocked: manifolds can join its sides again");
 		raw("tooltip.hi_flow_intake_manifold",
 			"A wide intake pipe: more air at high speed, a little less at low speed. A drop-in swap for an Intake Manifold");
 		raw("tooltip.hi_flow_exhaust_manifold",
