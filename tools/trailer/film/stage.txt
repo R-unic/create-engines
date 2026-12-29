@@ -35,7 +35,7 @@ still hero_south     12    5.5  10.5 132  12   60
 still fuel            5    8    12   128  28   60
 still works_north     0    6   -10    45   8   70
 still works_south     2    8    21   135  12   70
-still wide           22   20   -24    48  18   70
+still wide           36   18   -22    50  22   70
 still elbow          -7    6    -3    72  14   75
 still presses        -7    3.6  -2     0   4   60
 still crusher        -8    5   -12    65  10   65
@@ -68,9 +68,8 @@ still sawmill        30    4    17   175   3    65
 still sawmill_near   33    4    12   150  12    65
 still truck          24    3     1   170   8    65
 still truck_nose     36    2.5  -3   105   5    55
-still yard           36   18   -22    50  22    70
 
-still wide_dusk      22   20   -24    48  18   70  12700
+still wide_dusk      36   18   -22    50  22   70  12700
 still hero_dusk      13    5    -3    40   7   55  13200
 still elbow_dusk     -7    6    -3    72  14   75  13200
 
