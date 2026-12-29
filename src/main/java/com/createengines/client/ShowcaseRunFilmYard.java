@@ -25,11 +25,16 @@ import net.minecraft.world.level.levelgen.synth.SimplexNoise;
  */
 final class ShowcaseRunFilmYard {
 
-	/** The ground the engine, the works and the ore wing cover (west, east, north and south), and how far past it the yard reaches. */
-	private static final int[][] GROUNDS = {{-28, 16, CZ - 4, CZ + 5}, {-22, -10, -17, CZ - 4}};
+	/**
+	 * The ground the engine and the works, the ore wing, the fitter's shop and the sleeper mill cover (west, east, north and south), and how far
+	 * past it the yard reaches.
+	 */
+	private static final int[][] GROUNDS = {{-28, 16, CZ - 4, CZ + 5}, {-22, -10, -17, CZ - 4}, {2, 15, -18, -10}, {23, 34, 3, 10}};
+	/** The truck's track from the shop's door out to the east: level like the rest, but earth. */
+	private static final int[] TRACK = {2, 46, -7, -3};
 	private static final int WEST = -28;
-	private static final int EAST = 16;
-	private static final int NORTH = -17;
+	private static final int EAST = 46;
+	private static final int NORTH = -18;
 	private static final int SOUTH = CZ + 5;
 	private static final int BLEND = 14;
 	/** Fewer leaves than this round the top of a trunk, and its crown has been cut into. */
@@ -57,12 +62,31 @@ final class ShowcaseRunFilmYard {
 	}
 
 	/** How far a column is from the ground the machines cover; 0 on it. */
-	private static double away(int x, int z) {
+	private static double paved(int x, int z) {
 		double nearest = Double.MAX_VALUE;
 		for (int[] ground : GROUNDS)
-			nearest = Math.min(nearest, Math.hypot(Math.max(0, Math.max(ground[0] - x, x - ground[1])), Math.max(0,
-				Math.max(ground[2] - z, z - ground[3]))));
+			nearest = Math.min(nearest, away(ground, x, z));
 		return nearest;
+	}
+
+	private static double away(int[] ground, int x, int z) {
+		return Math.hypot(Math.max(0, Math.max(ground[0] - x, x - ground[1])), Math.max(0, Math.max(ground[2] - z, z - ground[3])));
+	}
+
+	/** The same, with the track counted. */
+	private static double away(int x, int z) {
+		return Math.min(paved(x, z), away(TRACK, x, z));
+	}
+
+	/** Whether a wheel runs over a column of the track. */
+	private static boolean rut(int x, int z) {
+		return away(TRACK, x, z) == 0 && Math.abs(2 * z - TRACK[2] - TRACK[3]) == 4;
+	}
+
+	/** Three blocks side by side across a line along x: what a wagon or a truck is built of. */
+	static void across(ServerLevel level, BlockPos at, int x, int y, BlockState state) {
+		for (int side = -1; side <= 1; side++)
+			set(level, at, x, y, side, state);
 	}
 
 	/** The first free block over the ground as it now is at a column, trees left out; both are from the engine's corner. */
@@ -138,13 +162,14 @@ final class ShowcaseRunFilmYard {
 				ease = ease * ease * (3 - 2 * ease);
 				int natural = ground(level, at.getX() + x, at.getZ() + z) - at.getY();
 				int top = (int) Math.round(natural * ease);
-				double wander = away + 2.2 * noise.getValue(x * 0.13, z * 0.13) + 0.5 * random.nextDouble();
+				double wander = paved(x, z) + 2.2 * noise.getValue(x * 0.13, z * 0.13) + 0.5 * random.nextDouble();
 				double patch = noise.getValue(x * 0.21 + 90, z * 0.21) + 0.35 * random.nextDouble();
 				for (int y = 34; y >= top; y--)
 					if (!level.getBlockState(at.offset(x, y, z))
 						.isAir())
 						level.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-				BlockState cover = wander < 2.2 ? pick(random, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS,
+				BlockState cover = wander >= 2.2 && rut(x, z) ? pick(random, Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.COARSE_DIRT, Blocks.GRAVEL,
+					Blocks.PACKED_MUD) : wander < 2.2 ? pick(random, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS,
 					Blocks.ANDESITE, Blocks.COBBLESTONE, Blocks.MOSSY_STONE_BRICKS)
 					: (wander < 4.4 ? patch < 0.2 ? Blocks.GRAVEL : Blocks.COARSE_DIRT
 						: wander < 5.4 && patch < 0.2 ? Blocks.COARSE_DIRT : Blocks.GRASS_BLOCK).defaultBlockState();
@@ -152,7 +177,7 @@ final class ShowcaseRunFilmYard {
 				for (int y = top - 2; y >= top - 12 && (y >= top - 4 || !level.getBlockState(at.offset(x, y, z))
 					.isSolid()); y--)
 					level.setBlock(at.offset(x, y, z), Blocks.DIRT.defaultBlockState(), Block.UPDATE_CLIENTS);
-				if (wander > 6 && random.nextInt(3) == 0)
+				if (wander > 6 && !rut(x, z) && random.nextInt(3) == 0)
 					level.setBlock(at.offset(x, top, z), pick(random, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.FERN,
 						Blocks.FERN, Blocks.OXEYE_DAISY, Blocks.CORNFLOWER), Block.UPDATE_CLIENTS);
 			}
@@ -192,7 +217,7 @@ final class ShowcaseRunFilmYard {
 		ShowcaseRunFilmHall.frames(level, at);
 		ShowcaseRunFilmClutter.build(level, at);
 		ShowcaseRunFilmHall.lights(level, at);
-		for (int[] lamp : new int[][] {{18, CZ - 5}, {18, CZ + 6}, {3, CZ - 8}, {-6, CZ - 8}, {-8, -11}, {-32, 1}})
+		for (int[] lamp : new int[][] {{18, CZ - 5}, {18, CZ + 6}, {1, CZ - 8}, {-6, CZ - 8}, {-8, -11}, {-32, 1}})
 			lamp(level, at, lamp[0], lamp[1]);
 		if (!ShowcaseRunFilm.hall)
 			return;
@@ -203,11 +228,12 @@ final class ShowcaseRunFilmYard {
 	/** Boulders and low bushes along the bank, where the levelled ground meets the hill. */
 	private static void wild(ServerLevel level, BlockPos at) {
 		RandomSource random = RandomSource.create(21);
-		for (int i = 0; i < 46; i++) {
+		for (int i = 0; i < 70; i++) {
 			int x = random.nextInt(WEST - BLEND + 1, EAST + BLEND);
 			int z = random.nextInt(NORTH - BLEND + 1, SOUTH + BLEND);
 			double away = away(x, z);
-			if (away < 7.5 || away > BLEND - 1)
+			// None in the meadow south of the railway, over which the train is seen
+			if (away < 7.5 || away > BLEND - 1 || z > SOUTH)
 				continue;
 			boolean stone = random.nextInt(4) == 0;
 			int foot = ground(level, at.getX() + x, at.getZ() + z) - at.getY();

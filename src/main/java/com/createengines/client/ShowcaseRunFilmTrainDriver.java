@@ -81,8 +81,8 @@ final class ShowcaseRunFilmTrainDriver {
 				.getMethod("assembleFromStation", ServerPlayer.class, BlockPos.class)
 				.invoke(null, player, pos);
 			CompoundTag after = station.saveWithoutMetadata(level.registryAccess());
-			if (after.contains("AssemblyException"))
-				CreateEngines.LOGGER.error("Film train: the station will not: {}", after.get("AssemblyException"));
+			if (after.contains("LastException"))
+				CreateEngines.LOGGER.error("Film train: the station will not: {}", after.get("LastException"));
 			for (Object train : (Iterable<?>) Class.forName(THEIRS + "trainphysics.state.SableTrainRegistry")
 				.getMethod("all")
 				.invoke(null)) {
@@ -98,7 +98,7 @@ final class ShowcaseRunFilmTrainDriver {
 		} catch (ReflectiveOperationException e) {
 			CreateEngines.LOGGER.error("Film train: Loconautics is not as this harness knows it", e);
 		}
-		if (locomotive == null || WAGONS.size() != 2 || transmission == null || lever == null)
+		if (locomotive == null || WAGONS.size() != ShowcaseRunFilmTrainWagons.COUNT || transmission == null || lever == null)
 			CreateEngines.LOGGER.error("Film train: not whole: locomotive {}, wagons {}, transmission {}, lever {}", locomotive, WAGONS,
 				transmission, lever);
 	}

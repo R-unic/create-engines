@@ -35,13 +35,17 @@ final class ShowcaseRunFilmRails {
 	/** The track's line. The dock's edge is three blocks north of it, so a train three wide passes with a block to spare. */
 	static final int RAIL = CZ + 10;
 	/** Where the siding ends at a buffer, and how far west the track goes. */
-	static final int EAST_END = 21;
+	static final int EAST_END = 32;
 	static final int WEST_END = -205;
 	/** The hall's eaves and the dock end east of this. */
 	private static final int WEST_OF_HALL = -28;
 	private static final int DOCK_EDGE = RAIL - 3;
 	private static final int DOCK_WEST = -18;
 	private static final int DOCK_EAST = 6;
+	/** How far south of the line the meadow is open, so the train is seen whole from there. */
+	private static final int MEADOW = 26;
+	/** The levelled ground ends about here, and the siding goes on past it into the trees. */
+	private static final int EAST_OF_YARD = 17;
 	/** Ground this far under the track or more is crossed on arches, less on a bank. */
 	private static final int ARCHES = 4;
 	static final int SPAN = 11;
@@ -65,6 +69,8 @@ final class ShowcaseRunFilmRails {
 		RandomSource random = RandomSource.create(31);
 		// Everything within the verge west of the hall, on the far side of the race too
 		ShowcaseRunFilmYard.fell(level, at.offset(WEST_END, -20, RAIL - VERGE), at.offset(WEST_OF_HALL, 34, RAIL + VERGE));
+		ShowcaseRunFilmYard.fell(level, at.offset(EAST_OF_YARD, -20, RAIL - VERGE), at.offset(EAST_END + 3, 34, RAIL + VERGE));
+		ShowcaseRunFilmYard.fell(level, at.offset(WEST_OF_HALL, -20, RAIL + VERGE), at.offset(EAST_END + 3, 34, RAIL + MEADOW));
 		for (int x = WEST_END; x <= EAST_END; x++) {
 			clear(level, at, x);
 			bed(level, at, x, random);
@@ -218,7 +224,7 @@ final class ShowcaseRunFilmRails {
 			set(level, at, x, 3, DOCK_EDGE, Blocks.LANTERN.defaultBlockState()
 				.setValue(LanternBlock.HANGING, true));
 		}
-		int[][] barrels = {{-11, 1, 0}, {-10, 1, 0}, {-10, 1, 1}, {-10, 2, 0}, {-7, 1, 0}};
+		int[][] barrels = {{-7, 1, 0}, {-6, 1, 0}, {-6, 1, 1}, {-6, 2, 0}, {-5, 1, 0}};
 		for (int i = 0; i < barrels.length; i++)
 			set(level, at, barrels[i][0], barrels[i][1], DOCK_EDGE - 1 + barrels[i][2], Blocks.BARREL.defaultBlockState()
 				.setValue(BlockStateProperties.FACING, i % 2 == 0 ? Direction.UP : Direction.SOUTH));
