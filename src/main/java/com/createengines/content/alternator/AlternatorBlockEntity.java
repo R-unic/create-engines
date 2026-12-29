@@ -304,6 +304,14 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 		if (level == null || level.isClientSide)
 			return;
 		ghost.tick(this);
+		work();
+	}
+
+	/**
+	 * A server tick of charging and supplying: what {@link #tick} does besides Create's own upkeep, and all a packed engine
+	 * runs of the alternator in its design, which no level ticks.
+	 */
+	public void work() {
 		boolean turning = getSpeed() != 0 && !isOverStressed();
 		List<BatteryBlockEntity> batteries = batteries(turning);
 		float budget = turning && !batteryCranked() ? (float) (gearedSpeed() * CHARGE_PER_RPM * outputShare() * Balance.alternatorCharge) : 0;

@@ -4,9 +4,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.createengines.CreateEngines;
+import com.createengines.config.CEConfig;
+import com.createengines.content.alternator.AlternatorBlockEntity;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
+import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.content.starter.StarterBlockEntity;
 import com.createengines.engine.EngineState;
@@ -15,6 +18,7 @@ import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
+import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -159,6 +163,69 @@ public class PackStartingGameTests {
 			helper.assertTrue(running(pack), "The batteries in the design should have started the pack: " + pack.summary());
 			helper.succeed();
 		});
+	}
+
+	@GameTest(template = "empty_large", batch = "pack-start", timeoutTicks = 900)
+	public static void aCrankedPackChargesItsFlatBatteryAndStarts(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		// The test engine's own starter stays out of the design: powered with no drive, it would hold the alternator off
+		helper.setBlock(TestEngine.STARTER, Blocks.AIR);
+		helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR);
+		PackedEngineBlockEntity pack = packAt(helper, PACK, capture(helper));
+		// A drive on its input: a flat battery cannot turn it, and what the batteries alone turn charges nothing
+		BlockPos starter = PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
+		helper.runAfterDelay(300, () -> {
+			BatteryBlockEntity battery = inside(pack, BatteryBlockEntity.class);
+			helper.assertTrue(battery.charge() > 0, "The alternator in the design should have charged the battery: " + battery.charge());
+			helper.assertTrue(running(pack), "With charge for its plug the pack should have started: " + pack.summary());
+			// A starter that is still holding the engine leaves it little to offer
+			PackRigs.clear(helper, starter);
+			helper.runAfterDelay(40, () -> {
+				// The alternator turns with the crank, and the shaft this design offers need not: what it takes is the same SU either way
+				float drawn = inside(pack, AlternatorBlockEntity.class).calculateStressApplied() / Math.abs(pack.engine()
+					.ports()
+					.ratio());
+				float made = pack.engine()
+					.crank()
+					.publishedCapacity();
+				helper.assertTrue(drawn > 0 && made > drawn && Math.abs(made - drawn - pack.calculateAddedStressCapacity()) < 0.01f,
+					"A charging pack offers what its engine makes less what its alternator takes: " + pack.calculateAddedStressCapacity()
+						+ " of " + made + " less " + drawn);
+				helper.succeed();
+			});
+		});
+	}
+
+	@GameTest(template = "empty_large", batch = "rpm-scale-pack", timeoutTicks = 600)
+	public static void aPacksAlternatorIsGearedWithItsShaft(GameTestHelper helper) {
+		int originalMax = AllConfigs.server().kinetics.maxRotationSpeed.get();
+		double originalScale = CEConfig.RPM_SCALE.get();
+		AllConfigs.server().kinetics.maxRotationSpeed.set(512);
+		GameTestConfig.save(CEConfig.RPM_SCALE, 2.0);
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(TestEngine.STARTER, Blocks.AIR);
+		helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR);
+		PackedEngineBlockEntity pack = packAt(helper, PACK, capture(helper));
+		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
+		helper.runAfterDelay(300, () -> {
+			float stress = inside(pack, AlternatorBlockEntity.class).calculateStressApplied();
+			AllConfigs.server().kinetics.maxRotationSpeed.set(originalMax);
+			GameTestConfig.save(CEConfig.RPM_SCALE, originalScale);
+			helper.assertTrue(stress == 1, "Half the stress per RPM on a shaft twice as fast, as in the world: " + stress);
+			helper.succeed();
+		});
+	}
+
+	private static <T> T inside(PackedEngineBlockEntity pack, Class<T> type) {
+		for (PackedDesign.Entry entry : pack.design()
+			.entries()) {
+			Object found = pack.engine()
+				.level()
+				.getBlockEntity(PackedEngine.CORNER.offset(entry.offset()));
+			if (type.isInstance(found))
+				return type.cast(found);
+		}
+		throw new IllegalStateException("No " + type.getSimpleName() + " in the design");
 	}
 
 	@GameTest(template = "empty_large", batch = "pack-start", timeoutTicks = 900)

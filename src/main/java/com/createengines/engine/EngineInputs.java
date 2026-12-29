@@ -553,6 +553,8 @@ final class EngineInputs {
 	}
 
 	boolean onEngineNetwork(KineticBlockEntity be) {
-		return be.hasNetwork() && engine.primary.hasNetwork() && be.network.equals(engine.primary.network);
+		// A packed engine's design has no networks: all that turns in it, it turns itself
+		return engine.primary.isMounted()
+			|| be.hasNetwork() && engine.primary.hasNetwork() && be.network.equals(engine.primary.network);
 	}
 }

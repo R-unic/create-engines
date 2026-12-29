@@ -224,7 +224,9 @@ changes how an existing engine behaves says so in its changelog. More on
   from, higher and quieter the smaller it is: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
   not start itself: put a Starter or Heavy Starter against any side of its casing, pinion towards it, and power it as on a full
   engine: a drive and a redstone signal, a Hand Crank, or, for a spark engine with charged batteries in its design, a signal
-  alone. A lever or redstone block beside the starter powers the starter only, not the face of the pack it also touches. It
+  alone. A lever or redstone block beside the starter powers the starter only, not the face of the pack it also touches. An
+  Alternator in the design charges its batteries, and what it takes comes off what the pack offers; a spark pack whose
+  battery is flat starts from a drive or a Hand Crank on its starter, which charges it as it cranks. It
   then runs on, through saves too. One that stalls, runs dry or goes under water stands until it is cranked again,
   and so does one just put down. In the wear mode a part that fails in a pack is heard and seen at the pack. A datapack can
   retune what each size costs, and there is an advancement for working an eighth-size pack.

@@ -7,6 +7,7 @@ import java.util.function.ToIntFunction;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.alternator.AlternatorBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.EngineAnchor;
 import com.createengines.engine.EngineController;
@@ -34,6 +35,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * scanner's engine hosted on the design's crank, and everything the world would have done for it done here instead. A design
  * level is never ticked by the server, so the pack ticks the crank itself (stage 0's findings, in the roadmap entry):
  * <ul>
+ * <li>each alternator's {@link AlternatorBlockEntity#work} is run after the crank, and what it takes is borne by the
+ * engine and comes off what the pack offers;</li>
  * <li>the engine is scanned once and given to the crank with {@code adoptLayout}. A pack in the world takes up the crank's
  * saved motion, so it stands until a starter against its casing turns it over ({@link EngineMount}); one that is only measured
  * or tried has its crank already turning;</li>
@@ -61,6 +64,9 @@ public final class PackedEngine {
 	private final CrankshaftBlockEntity crank;
 	private final Map<BlockPos, Float> ratios;
 	private final List<KineticBlockEntity> driven = new ArrayList<>();
+	private final List<AlternatorBlockEntity> alternators = new ArrayList<>();
+	/** What the alternators asked last tick, stress for each RPM of the crank: no network carries it there. */
+	private float alternatorLoad;
 	private final List<BlockPos> blocks;
 	private final PackPorts ports;
 	private final PackStores stores;
@@ -90,6 +96,9 @@ public final class PackedEngine {
 		for (BlockPos pos : ratios.keySet())
 			if (!pos.equals(crank.getBlockPos()) && design.getBlockEntity(pos) instanceof KineticBlockEntity be)
 				driven.add(be);
+		for (BlockPos pos : blocks)
+			if (design.getBlockEntity(pos) instanceof AlternatorBlockEntity alternator)
+				alternators.add(alternator);
 		if (builtWithWear)
 			readFailures();
 	}
@@ -202,18 +211,38 @@ public final class PackedEngine {
 		signals.feed(faces);
 	}
 
-	/** Tells the engine what the pack's network asks of it, SU: no network reaches its own level. */
+	/** Tells the engine what is asked of it, SU: by the pack's network, which does not reach its own level, and its alternators. */
 	void mountedStress(float stress) {
-		crank.mountedStress(stress);
+		crank.mountedStress(stress + borne() * Math.abs(crank.getTheoreticalSpeed()));
 	}
 
-	/** One tick of the engine: the drive line follows the crank, the stores feed it, then the crank runs the engine. */
+	/**
+	 * The alternators' stress for each RPM of the crank, as far as the engine can carry it. A network overstressed by them
+	 * would stop them; a pack has no network inside, so they never ask more than the engine makes.
+	 */
+	private float borne() {
+		return Math.min(alternatorLoad, crank.publishedCapacity());
+	}
+
+	/**
+	 * One tick of the engine: the drive line follows the crank, the stores feed it, the crank runs the engine, then the
+	 * alternators charge from it.
+	 */
 	public void tick() {
 		float turning = crank.getTheoreticalSpeed();
 		for (KineticBlockEntity be : driven)
 			be.setSpeed(turning * ratios.get(be.getBlockPos()));
 		stores.tick();
 		crank.tick();
+		float asked = 0;
+		// By index: an iterator would be an allocation each tick
+		for (int i = 0; i < alternators.size(); i++) {
+			AlternatorBlockEntity alternator = alternators.get(i);
+			alternator.work();
+			asked += alternator.calculateStressApplied()
+				* Math.abs(ratios.getOrDefault(alternator.getBlockPos(), 0f));
+		}
+		alternatorLoad = asked;
 		ticks++;
 		if (builtWithWear && ticks % WearKeeper.INTERVAL == 0 && readFailures())
 			rebuild();
@@ -330,8 +359,10 @@ public final class PackedEngine {
 		return crank.getTheoreticalSpeed() * ports.ratio();
 	}
 
-	/** The stress capacity the engine offers at that speed, as it would offer to a network. */
+	/** The stress capacity the engine offers at that speed, as it would offer to a network, less what its alternators take. */
 	public float capacity() {
-		return crank.publishedCapacity();
+		float made = crank.publishedCapacity();
+		float ratio = Math.abs(ports.ratio());
+		return ratio == 0 ? made : Math.max(0, made - borne() / ratio);
 	}
 }
