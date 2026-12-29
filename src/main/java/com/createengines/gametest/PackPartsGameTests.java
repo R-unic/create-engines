@@ -76,10 +76,11 @@ public class PackPartsGameTests {
 		float ratio = Math.abs(pack.ports()
 			.ratio());
 		// An Encased Fan asks 2 SU for each RPM, and this one turns with the crank
-		float left = (pack.crank()
-			.publishedCapacity() - 2) / ratio;
-		helper.assertTrue(left > 0 && Math.abs(pack.capacity() - left) < 0.01f,
-			"The pack should offer what its engine makes less its fan: " + pack.capacity() + " against " + left);
+		float made = pack.crank()
+			.publishedCapacity() / ratio;
+		helper.assertTrue(made > 2 / ratio && Math.abs(pack.capacity() - made) < 0.01f && Math.abs(pack.load() - 2 / ratio) < 0.01f,
+			"The pack should offer what its engine makes, " + made + ", with its fan's stress on the shaft: offers "
+				+ pack.capacity() + ", takes " + pack.load());
 		helper.succeed();
 	}
 
