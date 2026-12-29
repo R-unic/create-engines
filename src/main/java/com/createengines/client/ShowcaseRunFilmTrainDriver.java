@@ -11,8 +11,10 @@ import com.createengines.CreateEngines;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.content.logistics.vault.ItemVaultBlockEntity;
+import com.simibubi.create.content.redstone.analogLever.AnalogLeverBlockEntity;
 import com.simibubi.create.content.trains.station.StationBlockEntity;
 
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
@@ -24,6 +26,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
@@ -36,15 +39,16 @@ import net.neoforged.neoforge.items.IItemHandler;
 final class ShowcaseRunFilmTrainDriver {
 
 	private static final String THEIRS = "com.lycoris.loconautics.";
-	/** The station's mark on the track, just past the locomotive's nose, and the station beside it. */
-	private static final BlockPos MARK = new BlockPos(ShowcaseRunFilmTrain.LOCO_WEST - 4, 0, ShowcaseRunFilmRails.RAIL);
-	private static final BlockPos STATION = MARK.south(4);
+	/** The station's mark on the track, past the bridge before the locomotive's nose, and the station beside it. */
+	private static final BlockPos MARK = new BlockPos(ShowcaseRunFilmTrain.LOCO_WEST - 7, 0, ShowcaseRunFilmRails.RAIL);
+	private static final BlockPos STATION = MARK.north(4);
 	/** Where on the line the train is stopped again, before the track runs out. */
 	private static final int STOP = ShowcaseRunFilmRails.WEST_END + 30;
 
 	private static ServerSubLevel locomotive;
 	private static final List<ServerSubLevel> WAGONS = new ArrayList<>();
 	private static BlockEntity transmission;
+	private static AnalogLeverBlockEntity lever;
 	private static boolean rolling;
 
 	private ShowcaseRunFilmTrainDriver() {
@@ -52,6 +56,9 @@ final class ShowcaseRunFilmTrainDriver {
 
 	static void station(ServerLevel level, BlockPos at) {
 		BlockPos pos = at.offset(STATION);
+		for (int down = 1; down < 8 && level.getBlockState(pos.below(down))
+			.canBeReplaced(); down++)
+			level.setBlock(pos.below(down), Blocks.STONE_BRICKS.defaultBlockState(), Block.UPDATE_ALL);
 		level.setBlock(pos, AllBlocks.TRACK_STATION.getDefaultState(), Block.UPDATE_ALL);
 		if (!(level.getBlockEntity(pos) instanceof StationBlockEntity station))
 			throw new IllegalStateException("no station at " + pos);
@@ -91,44 +98,25 @@ final class ShowcaseRunFilmTrainDriver {
 		} catch (ReflectiveOperationException e) {
 			CreateEngines.LOGGER.error("Film train: Loconautics is not as this harness knows it", e);
 		}
-		if (locomotive == null || WAGONS.size() != 2 || transmission == null)
-			CreateEngines.LOGGER.error("Film train: not whole: locomotive {}, wagons {}, transmission {}", locomotive, WAGONS, transmission);
+		if (locomotive == null || WAGONS.size() != 2 || transmission == null || lever == null)
+			CreateEngines.LOGGER.error("Film train: not whole: locomotive {}, wagons {}, transmission {}, lever {}", locomotive, WAGONS,
+				transmission, lever);
 	}
 
-	/** Couplers rest two blocks apart but join from a block and a half, so cars built in line only do so when that is made longer. */
-	static void couple() {
-		try {
-			Class.forName(THEIRS + "content.knuckle.KnuckleTuning")
-				.getField("connectDistance")
-				.setDouble(null, 2.1);
-		} catch (ReflectiveOperationException e) {
-			CreateEngines.LOGGER.error("Film train: the couplers are not as this harness knows them", e);
-		}
-	}
-
-	/** Learns which carriage this is by what is on it; the engine's heads are then kept in fuel where they now are. */
+	/** Learns which carriage this is by what is on it, and where the driver's lever now is. */
 	private static void adopt(ServerSubLevel carriage) {
-		List<BlockPos> heads = new ArrayList<>();
 		for (BlockEntity part : parts(carriage)) {
-			if (part instanceof CylinderHeadBlockEntity)
-				heads.add(part.getBlockPos());
+			if (part instanceof AnalogLeverBlockEntity found) {
+				lever = found;
+				locomotive = carriage;
+			}
 			if (part.getClass()
 				.getSimpleName()
 				.equals("TransmissionBlockEntity"))
 				transmission = part;
 		}
-		if (heads.isEmpty()) {
+		if (carriage != locomotive)
 			WAGONS.add(carriage);
-			return;
-		}
-		locomotive = carriage;
-		if (heads.size() != ShowcaseRunFilmTrain.heads)
-			CreateEngines.LOGGER.error("Film train: {} of {} heads came along", heads.size(), ShowcaseRunFilmTrain.heads);
-		for (int i = 0; i < Math.min(heads.size(), ShowcaseRunFilmTrain.heads); i++) {
-			int index = ShowcaseRunFilmTrain.firstHead + i;
-			ShowcaseRun.TANKS.set(index, new ShowcaseRun.Tank(heads.get(i), ShowcaseRun.TANKS.get(index)
-				.fuel()));
-		}
 	}
 
 	private static List<BlockEntity> parts(ServerSubLevel carriage) {
@@ -142,18 +130,13 @@ final class ShowcaseRunFilmTrainDriver {
 		return parts;
 	}
 
-	/** Sets the transmission, which is what a driver's lever or a schedule does: 0 holds the train. */
-	static void drive(int rpm) {
-		if (transmission == null)
+	/** Moves the driver's lever a notch at a time, as a hand does. The transmission hears it by the link under it; 0 holds the train. */
+	static void drive(int power) {
+		if (lever == null)
 			return;
-		rolling = rpm != 0;
-		try {
-			transmission.getClass()
-				.getMethod("setComputerDrive", float.class, boolean.class)
-				.invoke(transmission, (float) rpm, false);
-		} catch (ReflectiveOperationException e) {
-			CreateEngines.LOGGER.error("Film train: the transmission does not take a speed", e);
-		}
+		rolling = power != 0;
+		while (lever.getState() != power)
+			lever.changeState(lever.getState() > power);
 	}
 
 	/** Holds the train again before the end of the track. */
@@ -178,16 +161,15 @@ final class ShowcaseRunFilmTrainDriver {
 			CreateEngines.LOGGER.error("Film train: no locomotive");
 			return;
 		}
+		String state = "MISSING";
 		StringBuilder engine = new StringBuilder();
 		for (BlockEntity part : parts(locomotive))
-			if (part instanceof CrankshaftBlockEntity crank && crank.controller() != null && crank.summary() != null && engine.isEmpty())
-				engine.append(crank.summary()
-					.state())
-					.append(' ')
-					.append(Math.round(crank.summary()
-						.rpm()))
-					.append(" rpm");
-			else if (part instanceof KineticBlockEntity kinetic && (part == transmission || part.getClass()
+			if (part instanceof CrankshaftBlockEntity crank) {
+				if (crank.controller() != null && crank.summary() != null)
+					state = crank.summary()
+						.state() + " " + Math.round(crank.summary()
+							.rpm()) + " rpm";
+			} else if (part instanceof KineticBlockEntity kinetic && (part == transmission || part.getClass()
 				.getSimpleName()
 				.equals("BearingAxleBlockEntity")))
 				engine.append(", ")
@@ -196,6 +178,16 @@ final class ShowcaseRunFilmTrainDriver {
 					.append(' ')
 					.append(kinetic.getSpeed())
 					.append(kinetic.isOverStressed() ? " (overstressed)" : "");
+		engine.append(", fuel");
+		for (BlockEntity part : parts(locomotive))
+			if (part instanceof CylinderHeadBlockEntity head)
+				engine.append(' ')
+					.append(head.tank()
+						.getFluidAmount());
+			else if (part instanceof FluidTankBlockEntity tank && tank.isController())
+				engine.append(" tank ")
+					.append(tank.getTankInventory()
+						.getFluidAmount());
 		Map<String, Integer> aboard = new TreeMap<>();
 		int stores = 0;
 		for (BlockEntity part : WAGONS.stream()
@@ -218,6 +210,6 @@ final class ShowcaseRunFilmTrainDriver {
 			.logicalPose()
 			.position().x};
 		CreateEngines.LOGGER.info("Film train: at {}, a wagon at {}, engine {}, aboard {} in {} stores", 
-			String.format(Locale.ROOT, "%.1f %.1f %.1f", where[0] - at.getX(), where[1] - at.getY(), where[2] - at.getZ()), Math.round(last[0] - at.getX()), engine, aboard, stores);
+			String.format(Locale.ROOT, "%.1f %.1f %.1f", where[0] - at.getX(), where[1] - at.getY(), where[2] - at.getZ()), Math.round(last[0] - at.getX()), state + engine, aboard, stores);
 	}
 }

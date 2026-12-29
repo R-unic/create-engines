@@ -66,6 +66,8 @@ and put them in a film.
 - **Fill the frame.** The engine takes half the picture or more in most shots, with something near the lens. Drop the letterbox.
 - **Let the engine play the drop.** The music climbs, cuts out for a bar, the starter turns in the silence, and the engine
   catches on the downbeat. The reference has nothing like it.
+- **Fake nothing that runs.** Engines burn fuel their own pumps bring from their own tanks, and no Creative Motor or refill by the
+  harness stands in for a machine (the author, 2026-12-28).
 - **Go from day to dusk to night once,** so the flames and glowing metal are the last act.
 - **Make the title a machine.** Built from the mod's own parts and started up, over the blurred last shot, at the end. The
   opening is the hero already running.

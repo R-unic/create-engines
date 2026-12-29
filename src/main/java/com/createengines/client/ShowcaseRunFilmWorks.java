@@ -4,7 +4,6 @@ import static com.createengines.client.ShowcaseRun.CY;
 import static com.createengines.client.ShowcaseRun.CZ;
 import static com.createengines.client.ShowcaseRun.axisX;
 import static com.createengines.client.ShowcaseRun.set;
-import static com.createengines.client.ShowcaseRunFilmYard.stairs;
 import static com.createengines.client.ShowcaseRunWorks.axisState;
 
 import java.util.Locale;
@@ -12,10 +11,10 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.tool.TimingToolItem;
 import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.registry.CEBlocks;
-import com.createengines.registry.CECasingBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.decoration.girder.GirderBlock;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -23,9 +22,6 @@ import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.kinetics.chainDrive.ChainDriveBlock;
-import com.simibubi.create.content.kinetics.speedController.SpeedControllerBlockEntity;
-import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
-import com.simibubi.create.content.processing.burner.BlazeBurnerBlockEntity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -35,7 +31,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeverBlock;
@@ -45,49 +40,33 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 
 /**
- * The works the film's hero drives: one line shaft at the crank's own height runs west through three presses to the ore crusher.
- * Raw iron falls into the crusher at the far end, rides the conveyor back towards the engine through a fan's fire and a kiln,
- * under the presses, and leaves by a second belt for the dock, where a train takes it away ({@link ShowcaseRunFilmTrain}). The shaft changes height or side
- * only in encased chain drives; the belts carry goods and nothing else. Nothing here is turned by a Creative Motor but the
- * starter, and the works are engaged by a clutch, so they can stand still until the engine runs. Part of {@link ShowcaseRunFilm}.
+ * The works the film's hero drives, an L of two lines that meet at a gearbox. Along the crank's own line, a shaft at its height runs
+ * west over three presses. At a right angle to it is the ore wing ({@link ShowcaseRunFilmWing}), whose conveyor brings hot iron
+ * south to a second one under the presses; the plate leaves by a third for the dock, where a train takes it away
+ * ({@link ShowcaseRunFilmTrain}). The shaft changes height or side only in encased chain drives; the belts carry goods and nothing
+ * else. Nothing here is turned by a Creative Motor, filled again by the harness or moved by it, but for the levers a player would
+ * throw: a water wheel starts the engine ({@link ShowcaseRunFilmWater}), and a clutch lets the works stand still until it runs. Part
+ * of {@link ShowcaseRunFilm}.
  *
  * <p>All positions are from the engine's corner. The crank is along x at {@code CY}, {@code CZ}; the works go west from it.
  */
 final class ShowcaseRunFilmWorks {
 
-	private static final BlockPos CLUTCH = new BlockPos(0, CY, CZ);
-	/** The chain case at the engine's front: from the output belt at its foot, past the line shaft, to the fuel pump at its top. */
-	private static final int CASE = -1;
-	private static final int CASE_TOP = CY + 4;
-
+	private static final BlockPos CLUTCH = new BlockPos(-1, CY, CZ);
+	/** The chain case past the clutch, from the line shaft to the output belt at its foot. */
+	private static final int CASE = CLUTCH.getX() - 1;
 	private static final int[] PRESSES = {-6, -7, -8};
 
-	/** The conveyor, from the fan at its west end to the output belt that crosses its east end. */
+	/** The conveyor under the presses, from the end of the ore wing's to the output belt that crosses its own. */
 	private static final int BELT_Y = 1;
-	private static final int BELT_WEST = -20;
-	private static final int BELT_EAST = -3;
-	/** Slow enough for a batch to be smelted between the crusher and the first press. Negative goes east. */
-	private static final int BELT_RPM = -16;
-
-	static final int CRUSHER = -16;
-	private static final int BURNER = CRUSHER - 1;
-	private static final int FAN = CRUSHER - 2;
-	private static final int KILN_WEST = -13;
-	private static final int KILN_EAST = -11;
-	private static final BlockPos STOCK = new BlockPos(CRUSHER, CY + 3, CZ);
+	private static final int BELT_WEST = ShowcaseRunFilmWing.LINE;
+	private static final int BELT_EAST = -4;
 
 	/** The output belt runs out of the hall to the dock, and ends at a funnel into {@link #HATCH}. */
 	static final int OUTPUT = CASE - 1;
 	static final int OUTPUT_END = CZ + 6;
 	/** What the plate goes into: the dock's side of the train's hatch, or a crate when no train can come. */
 	static final BlockPos HATCH = new BlockPos(OUTPUT, BELT_Y + 1, OUTPUT_END + 1);
-
-	/**
-	 * How much ore goes in at once, and how often in seconds. A fan needs four times as long for a full stack as for these, and
-	 * the presses take them one by one, about fifty ticks each: more would pass through the kiln raw or queue in its fire.
-	 */
-	private static final int BATCH = 4;
-	private static final int BATCH_SECONDS = 11;
 
 	private ShowcaseRunFilmWorks() {
 	}
@@ -97,30 +76,31 @@ final class ShowcaseRunFilmWorks {
 			.add(new ItemStack(CEBlocks.CAM_LOBE.get(), 64));
 		player.getInventory()
 			.add(new ItemStack(CEBlocks.CAMSHAFT.get(), 64));
-		ShowcaseRun.TANKS.clear();
 		ShowcaseRunFilmHero.build(level, player, at);
-		ShowcaseRunFilmYard.kiln(level, at, KILN_WEST, KILN_EAST);
+		ShowcaseRunFilmWing.build(level, at);
 		lineShaft(level, at);
 		presses(level, at);
-		conveyor(level, at);
-		crusher(level, at);
+		belt(level, at.offset(BELT_WEST, BELT_Y, CZ), at.offset(BELT_EAST, BELT_Y, CZ), Axis.Z);
+		for (int x : new int[] {-15, -10, -5})
+			set(level, at, x, 0, CZ, girder());
 		output(level, at);
+		// Before any timber is up, which it would fell too
+		ShowcaseRunFilmWater.fell(level, at);
 		ShowcaseRunFilmYard.dress(level, at);
+		if (ShowcaseRunFilm.hall)
+			ShowcaseRunFilmRails.build(level, at);
+		// The race is dug through the yard, the line's bank and the hall's west wall
+		ShowcaseRunFilmWater.build(level, at);
 		if (!ShowcaseRunFilm.hall)
 			return;
-		ShowcaseRunFilmRails.build(level, at);
 		ShowcaseRunFilmTrain.build(level, player, at);
+		locomotiveStarter(level, at);
 		ShowcaseRunFilmTrain.yard(level, at);
+		ShowcaseRunFilmLineside.build(level, at);
 	}
 
 	static void time(ServerLevel level, BlockPos at) {
 		TimingToolItem.apply(level, at.offset(1, CY, CZ), FiringPlanner.Style.SMOOTH);
-	}
-
-	/** Lets the starter go. Its Creative Motor is only for the harness, so it is taken out of the picture with it. */
-	static void releaseStarter(ServerLevel level, BlockPos at) {
-		level.removeBlock(at.offset(0, CY - 1, CZ), false);
-		set(level, at, 1, CY - 2, CZ, CECasingBlocks.ENGINE_CASING.getDefaultState());
 	}
 
 	private static BlockState shaft() {
@@ -138,55 +118,55 @@ final class ShowcaseRunFilmWorks {
 			set(level, at, x, y, z, state);
 	}
 
-	/** A row of encased chain drives between two cells above or beside each other, which turns shafts along x at any of them. */
-	static void chain(ServerLevel level, BlockPos at, BlockPos one, BlockPos other) {
-		boolean upright = one.getZ() == other.getZ();
-		int from = upright ? Math.min(one.getY(), other.getY()) : Math.min(one.getZ(), other.getZ());
-		int to = upright ? Math.max(one.getY(), other.getY()) : Math.max(one.getZ(), other.getZ());
-		for (int i = from; i <= to; i++) {
-			ChainDriveBlock.Part part = i == from ? ChainDriveBlock.Part.START : i == to ? ChainDriveBlock.Part.END : ChainDriveBlock.Part.MIDDLE;
-			// The shape is given whole, so no neighbour may guess at it while the row is half laid
-			level.setBlock(at.offset(one.getX(), upright ? i : one.getY(), upright ? one.getZ() : i),
-				axisX(AllBlocks.ENCASED_CHAIN_DRIVE.getDefaultState()).setValue(ChainDriveBlock.PART, part)
-					.setValue(ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE, upright), Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
+	/** A row of encased chain drives between two cells above or beside each other, which turns shafts along {@code axis} at any of them. */
+	static void chain(ServerLevel level, BlockPos one, BlockPos other, Axis axis) {
+		boolean upright = one.getY() != other.getY();
+		BlockPos from = one.compareTo(other) < 0 ? one : other;
+		int links = one.distManhattan(other);
+		Direction on = upright ? Direction.UP : axis == Axis.X ? Direction.SOUTH : Direction.EAST;
+		for (int i = 0; i <= links; i++) {
+			ChainDriveBlock.Part part = i == 0 ? ChainDriveBlock.Part.START : i == links ? ChainDriveBlock.Part.END : ChainDriveBlock.Part.MIDDLE;
+			// The shape is given whole, so no neighbour may guess at it while the row is half laid. Its first coordinate is the first of
+			// the two its axis is not along: y for shafts along x, x for shafts along z
+			level.setBlock(from.relative(on, i), axisState(AllBlocks.ENCASED_CHAIN_DRIVE.get(), axis).setValue(ChainDriveBlock.PART, part)
+				.setValue(ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE, upright == (axis == Axis.X)), Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
 		}
 	}
 
 	/** A belt between two shafts, which it lays first. */
-	private static void belt(ServerLevel level, BlockPos at, BlockPos from, BlockPos to, Axis axis) {
+	static void belt(ServerLevel level, BlockPos from, BlockPos to, Axis axis) {
 		for (BlockPos end : new BlockPos[] {from, to})
-			set(level, at, end.getX(), end.getY(), end.getZ(), axisState(AllBlocks.SHAFT.get(), axis));
-		if (BeltConnectorItem.canConnect(level, at.offset(from), at.offset(to)))
-			BeltConnectorItem.createBelts(level, at.offset(from), at.offset(to));
+			level.setBlock(end, axisState(AllBlocks.SHAFT.get(), axis), Block.UPDATE_ALL);
+		if (BeltConnectorItem.canConnect(level, from, to))
+			BeltConnectorItem.createBelts(level, from, to);
 		else
 			CreateEngines.LOGGER.error("Film: no belt will go from {} to {}", from, to);
 	}
 
-	/** The crank's near end through a clutch with a lever on it and the chain case, and west as one straight shaft. */
+	/**
+	 * The crank's near end through a clutch with a lever on it, and west as one straight shaft to the gearbox where the ore wing's
+	 * begins. A chain drive beside that turns the conveyor.
+	 */
 	private static void lineShaft(ServerLevel level, BlockPos at) {
 		set(level, at, CLUTCH.getX(), CY, CZ, axisX(AllBlocks.CLUTCH.getDefaultState()));
 		set(level, at, CLUTCH.getX(), CY + 1, CZ, Blocks.LEVER.defaultBlockState()
 			.setValue(LeverBlock.FACE, AttachFace.FLOOR)
 			.setValue(LeverBlock.FACING, Direction.EAST)
 			.setValue(LeverBlock.POWERED, true));
-		chain(level, at, new BlockPos(CASE, BELT_Y, CZ), new BlockPos(CASE, CASE_TOP, CZ));
-		for (int x = CASE - 1; x > CRUSHER + 2; x--)
+		chain(level, at.offset(CASE, BELT_Y, CZ), at.offset(CASE, CY, CZ), Axis.X);
+		for (int x = CASE - 1; x > BELT_WEST; x--)
 			set(level, at, x, CY, CZ, shaft());
 		// The two dials the miller reads, on the line itself before the presses
 		set(level, at, CASE - 2, CY, CZ, ShowcaseRunFilmHero.dial(AllBlocks.SPEEDOMETER.getDefaultState()));
 		set(level, at, CASE - 3, CY, CZ, ShowcaseRunFilmHero.dial(AllBlocks.STRESSOMETER.getDefaultState()));
+		set(level, at, BELT_WEST, CY, CZ, axisState(AllBlocks.GEARBOX.get(), Axis.Y));
+		chain(level, at.offset(BELT_WEST, BELT_Y, CZ + 1), at.offset(BELT_WEST, CY, CZ + 1), Axis.Z);
 	}
 
 	/** The works stand still until the lever is thrown: the clutch lets go of the line while it has a signal. */
 	static void engageClutch(ServerLevel level, BlockPos at) {
-		BlockPos lever = at.offset(CLUTCH)
-			.above();
-		BlockState state = level.getBlockState(lever);
-		if (state.is(Blocks.LEVER)) {
-			level.setBlock(lever, state.setValue(LeverBlock.POWERED, false), Block.UPDATE_ALL);
-			level.updateNeighborsAt(lever.below(), Blocks.LEVER);
-		} else
-			CreateEngines.LOGGER.error("Film: the clutch has no lever, but {}", state);
+		ShowcaseRunFilmWater.lever(level, at.offset(CLUTCH)
+			.above(), false);
 	}
 
 	/** Three presses on the line shaft itself, over the conveyor, in an iron portal frame. */
@@ -218,77 +198,9 @@ final class ShowcaseRunFilmWorks {
 			.setValue(GirderBlock.BOTTOM, false);
 	}
 
-	/**
-	 * The conveyor, from under the crusher through the kiln and under the presses. A fan at its west end blows a Blaze Burner's fire
-	 * along it, no faster than the line: its fire burns up what it cannot smelt, so it must die out before the first press, or the
-	 * plate is gone by the belt's end. A Rotation Speed Controller at the foot of a chain drive holds the belt itself to a walk.
-	 */
-	private static void conveyor(ServerLevel level, BlockPos at) {
-		int side = CZ + 1;
-		belt(level, at, new BlockPos(BELT_WEST, BELT_Y, CZ), new BlockPos(BELT_EAST, BELT_Y, CZ), Axis.Z);
-		for (int x : new int[] {-19, -14, -10, -4})
-			set(level, at, x, 0, CZ, girder());
-
-		set(level, at, FAN, BELT_Y + 1, CZ, AllBlocks.ENCASED_FAN.getDefaultState()
-			.setValue(BlockStateProperties.FACING, Direction.EAST));
-		set(level, at, BURNER, BELT_Y + 1, CZ, AllBlocks.BLAZE_BURNER.getDefaultState()
-			.setValue(BlazeBurnerBlock.HEAT_LEVEL, BlazeBurnerBlock.HeatLevel.KINDLED));
-		// Without fuel it dies down on its first tick, and a fan through a smouldering burner smokes instead of smelting
-		if (level.getBlockEntity(at.offset(BURNER, BELT_Y + 1, CZ)) instanceof BlazeBurnerBlockEntity burner)
-			burner.isCreative = true;
-
-		// One crusher shaft turns the fan through two chain drives, down and then across
-		chain(level, at, new BlockPos(FAN, CY - 1, CZ - 1), new BlockPos(FAN, CY, CZ - 1));
-		chain(level, at, new BlockPos(FAN - 1, CY - 1, CZ - 1), new BlockPos(FAN - 1, CY - 1, CZ));
-		// The other goes on west to a chain drive down to the controller
-		int down = BELT_WEST - 2;
-		for (int x = FAN; x > down; x--)
-			set(level, at, x, CY, side, shaft());
-		chain(level, at, new BlockPos(down, 0, side), new BlockPos(down, CY, side));
-		set(level, at, down + 1, 0, side, shaft());
-		set(level, at, BELT_WEST, 0, side, AllBlocks.ROTATION_SPEED_CONTROLLER.getDefaultState()
-			.setValue(BlockStateProperties.HORIZONTAL_AXIS, Axis.X));
-		if (level.getBlockEntity(at.offset(BELT_WEST, 0, side)) instanceof SpeedControllerBlockEntity controller)
-			controller.targetSpeed.setValue(BELT_RPM);
-		set(level, at, BELT_WEST, BELT_Y, side, axisState(AllBlocks.LARGE_COGWHEEL.get(), Axis.Z));
-	}
-
-	/**
-	 * Two crushing wheels on stone bearings under a timber ore bunker. The wheels turn against each other: a pair of cogwheels
-	 * turns one backwards, a chain drive the other forwards.
-	 */
-	private static void crusher(ServerLevel level, BlockPos at) {
-		int cogs = CRUSHER + 2;
-		BlockState cog = axisX(AllBlocks.COGWHEEL.getDefaultState());
-		set(level, at, cogs, CY, CZ, cog);
-		set(level, at, cogs, CY, CZ + 1, cog);
-		set(level, at, cogs - 1, CY, CZ + 1, shaft());
-		chain(level, at, new BlockPos(cogs - 1, CY, CZ - 1), new BlockPos(cogs - 1, CY, CZ));
-		for (int side : new int[] {-1, 1}) {
-			set(level, at, CRUSHER, CY, CZ + side, axisX(AllBlocks.CRUSHING_WHEEL.getDefaultState()));
-			set(level, at, BURNER, CY, CZ + side, axisX(AllBlocks.ANDESITE_ENCASED_SHAFT.getDefaultState()));
-			column(level, at, BURNER, CZ + side, CY - 1, Blocks.POLISHED_ANDESITE.defaultBlockState());
-			set(level, at, BURNER, 0, CZ + 2 * side, stairs(Blocks.POLISHED_ANDESITE_STAIRS, side < 0 ? Direction.SOUTH : Direction.NORTH, false));
-			// The bunker hangs from the portal over it, so nothing stands in front of the wheels
-			for (int y = STOCK.getY() + 1; y < ShowcaseRunFilmHall.BEAM; y++)
-				set(level, at, CRUSHER, y, CZ + 2 * side, Blocks.CHAIN.defaultBlockState());
-			Direction in = side < 0 ? Direction.SOUTH : Direction.NORTH;
-			for (int x = CRUSHER - 1; x <= CRUSHER + 1; x++) {
-				set(level, at, x, STOCK.getY(), CZ + side, stairs(Blocks.SPRUCE_STAIRS, in, true));
-				set(level, at, x, STOCK.getY(), CZ + 2 * side, Blocks.SPRUCE_SLAB.defaultBlockState());
-			}
-			for (int x : new int[] {CRUSHER, CRUSHER + side})
-				set(level, at, x, STOCK.getY() + 1, CZ + side, Blocks.RAW_IRON_BLOCK.defaultBlockState());
-		}
-		for (int end : new int[] {-1, 1})
-			set(level, at, CRUSHER + end, STOCK.getY(), CZ, stairs(Blocks.SPRUCE_STAIRS, end < 0 ? Direction.EAST : Direction.WEST, true));
-		set(level, at, STOCK.getX(), STOCK.getY(), STOCK.getZ(), Blocks.BARREL.defaultBlockState());
-		set(level, at, STOCK.getX(), STOCK.getY() - 1, STOCK.getZ(), AllBlocks.CHUTE.getDefaultState());
-	}
-
-	/** The belt that takes the plate across the yard to the dock, turned by the foot of the engine's chain case. */
+	/** The belt that takes the plate across the yard to the dock, turned by the foot of the chain case. */
 	private static void output(ServerLevel level, BlockPos at) {
-		belt(level, at, new BlockPos(OUTPUT, BELT_Y, CZ), new BlockPos(OUTPUT, BELT_Y, OUTPUT_END), Axis.X);
+		belt(level, at.offset(OUTPUT, BELT_Y, CZ), at.offset(OUTPUT, BELT_Y, OUTPUT_END), Axis.X);
 		for (int z = CZ + 2; z < OUTPUT_END - 1; z += 2)
 			set(level, at, OUTPUT, 0, z, girder());
 		set(level, at, HATCH.getX(), HATCH.getY() - 1, HATCH.getZ(), AllBlocks.BRASS_CASING.getDefaultState());
@@ -298,23 +210,32 @@ final class ShowcaseRunFilmWorks {
 			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
 	}
 
-	/** Every second: a little more ore drops into the crusher, and the fuel tank is kept topped up. */
-	static void work(ServerLevel level, BlockPos at) {
-		ShowcaseRunFilmHero.stock(level, at);
-		// None before the lever is thrown: a heap that waited on still wheels would go through the kiln too thick to melt
-		if (!(level.getBlockEntity(at.offset(CRUSHER, CY, CZ + 1)) instanceof KineticBlockEntity wheel) || wheel.getSpeed() == 0)
+	/**
+	 * The dock's shaft for starting locomotives: on from the conveyor's drive to the hall's south side, over to a chain drive on the
+	 * dock by two cogwheels, which also turn it the right way, and down to where the locomotive's own shaft comes out.
+	 */
+	private static void locomotiveStarter(ServerLevel level, BlockPos at) {
+		if (!ShowcaseRunFilmTrain.present())
 			return;
-		if (level.getGameTime() / 20 % BATCH_SECONDS == 0 && level.getBlockEntity(at.offset(STOCK)) instanceof Container barrel
-			&& barrel.isEmpty())
-			barrel.setItem(0, new ItemStack(Items.RAW_IRON, BATCH));
+		int x = ShowcaseRunFilmTrain.STARTER_X;
+		int dock = CZ + 7;
+		for (int z = CZ + 2; z < dock - 1; z++)
+			set(level, at, x, CY, z, axisState(AllBlocks.SHAFT.get(), Axis.Z));
+		for (int y = CY - 1; y <= CY; y++)
+			set(level, at, x, y, dock - 1, axisState(AllBlocks.COGWHEEL.get(), Axis.Z));
+		chain(level, at.offset(x, 1, dock), at.offset(x, CY - 1, dock), Axis.Z);
+	}
+
+	static float speed(ServerLevel level, BlockPos pos) {
+		return level.getBlockEntity(pos) instanceof KineticBlockEntity part ? part.getSpeed() : Float.NaN;
 	}
 
 	/** How fast each part of the works turns and where the goods are, so a still of a stopped machine is explained. */
 	static void report(ServerLevel level, BlockPos at) {
 		Map<String, BlockPos> parts = new TreeMap<>(Map.of("crank", new BlockPos(1, CY, CZ), "line", new BlockPos(-4, CY, CZ), "pump",
-			new BlockPos(1, CY + 3, CZ), "press", new BlockPos(PRESSES[2], CY, CZ), "conveyor", new BlockPos(BELT_EAST, BELT_Y, CZ), "crusher+",
-			new BlockPos(CRUSHER, CY, CZ + 1), "crusher-", new BlockPos(CRUSHER, CY, CZ - 1), "fan", new BlockPos(FAN, BELT_Y + 1, CZ),
-			"output", new BlockPos(OUTPUT, BELT_Y, OUTPUT_END)));
+			new BlockPos(0, ShowcaseRunFilmHero.PUMP, CZ + 4), "press", new BlockPos(PRESSES[2], CY, CZ), "conveyor", new BlockPos(BELT_EAST, BELT_Y, CZ), "ore belt",
+			ShowcaseRunFilmWing.pos(BlockPos.ZERO, 1, BELT_Y, 0), "crusher+", ShowcaseRunFilmWing.pos(BlockPos.ZERO, ShowcaseRunFilmWing.CRUSHER, CY, 1),
+			"crusher-", ShowcaseRunFilmWing.pos(BlockPos.ZERO, ShowcaseRunFilmWing.CRUSHER, CY, -1), "output", new BlockPos(OUTPUT, BELT_Y, OUTPUT_END)));
 		StringBuilder speeds = new StringBuilder();
 		parts.forEach((name, pos) -> speeds.append(name)
 			.append(' ')
@@ -338,8 +259,12 @@ final class ShowcaseRunFilmWorks {
 					.subtract(at)
 					.toShortString(), item.getItem()
 						.getCount(), Integer::sum);
-		CreateEngines.LOGGER.info("Film works: {}in the crate {}, dropped {}, on the conveyor: {}on the output belt: {}", speeds, made, lost,
-			riding(level, at.offset(BELT_EAST, BELT_Y, CZ)), riding(level, at.offset(OUTPUT, BELT_Y, OUTPUT_END)));
+		CreateEngines.LOGGER.info("Film works: {}in the crate {}, dropped {}, on the ore belt: {}on the conveyor: {}on the output belt: {}", speeds, made,
+			lost, riding(level, ShowcaseRunFilmWing.pos(at, 1, BELT_Y, 0)), riding(level, at.offset(BELT_EAST, BELT_Y, CZ)),
+			riding(level, at.offset(OUTPUT, BELT_Y, OUTPUT_END)));
+		CreateEngines.LOGGER.info("Film power: {}, engine {}, {}, {}", ShowcaseRunFilmWater.report(level, at),
+			level.getBlockEntity(at.offset(1, CY, CZ)) instanceof CrankshaftBlockEntity crank && crank.summary() != null ? crank.summary()
+				.state() : "MISSING", ShowcaseRunFilmHero.fuel(level, at), ShowcaseRunFilmWing.report(level, at));
 	}
 
 	private static String riding(ServerLevel level, BlockPos pos) {

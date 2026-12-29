@@ -2,20 +2,15 @@ package com.createengines.client;
 
 import static com.createengines.client.ShowcaseRun.CZ;
 import static com.createengines.client.ShowcaseRun.set;
-import static com.createengines.client.ShowcaseRunWorks.axisState;
-
-import com.simibubi.create.AllBlocks;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -25,20 +20,20 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /**
- * What stands round the film's machines: a worn yard that runs out into the hillside, the timber portals that carry the
- * roof, lanterns, and the clutter of a place people work in. Part of {@link ShowcaseRunFilm}.
+ * The ground the film's machines stand on: a worn yard that runs out into the hillside, with bushes, boulders and lamp posts
+ * along its edge. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmYard {
 
-	/** The ground the engine and the works cover, and how far past it the yard and the levelled ground reach. */
-	private static final int WEST = -26;
+	/** The ground the engine, the works and the ore wing cover (west, east, north and south), and how far past it the yard reaches. */
+	private static final int[][] GROUNDS = {{-28, 16, CZ - 4, CZ + 5}, {-22, -10, -17, CZ - 4}};
+	private static final int WEST = -28;
 	private static final int EAST = 16;
-	private static final int NORTH = CZ - 4;
+	private static final int NORTH = -17;
 	private static final int SOUTH = CZ + 5;
 	private static final int BLEND = 14;
-	/** The timber portals that carry the hall's roof. */
-	private static final int[] PORTALS = {-4, -10, -16, -22};
-	private static final int REACH = 5;
+	/** Fewer leaves than this round the top of a trunk, and its crown has been cut into. */
+	private static final int WHOLE_CROWN = 30;
 
 	private ShowcaseRunFilmYard() {
 	}
@@ -63,7 +58,66 @@ final class ShowcaseRunFilmYard {
 
 	/** How far a column is from the ground the machines cover; 0 on it. */
 	private static double away(int x, int z) {
-		return Math.hypot(Math.max(0, Math.max(WEST - x, x - EAST)), Math.max(0, Math.max(NORTH - z, z - SOUTH)));
+		double nearest = Double.MAX_VALUE;
+		for (int[] ground : GROUNDS)
+			nearest = Math.min(nearest, Math.hypot(Math.max(0, Math.max(ground[0] - x, x - ground[1])), Math.max(0,
+				Math.max(ground[2] - z, z - ground[3]))));
+		return nearest;
+	}
+
+	/** The first free block over the ground as it now is at a column, trees left out; both are from the engine's corner. */
+	static int top(ServerLevel level, BlockPos at, int x, int z) {
+		int y = 24;
+		while (y > -30) {
+			BlockState under = level.getBlockState(at.offset(x, y - 1, z));
+			if (under.isSolid() && !under.is(BlockTags.LOGS) && !under.is(BlockTags.LEAVES))
+				return y;
+			y--;
+		}
+		return y;
+	}
+
+	/** Fells the trees between two corners, with the crowns that are left hanging out past them and the trunks that lost theirs. */
+	static void fell(ServerLevel level, BlockPos from, BlockPos to) {
+		for (int margin : new int[] {0, 4})
+			for (BlockPos pos : BlockPos.betweenClosed(from.offset(-margin, 0, -margin), to.offset(margin, 0, margin))) {
+				BlockState state = level.getBlockState(pos);
+				if (state.is(BlockTags.LEAVES) && (margin == 0 || !trunkNear(level, pos)) || margin == 0 && state.is(BlockTags.LOGS))
+					level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+			}
+		for (BlockPos pos : BlockPos.betweenClosed(from.offset(-4, 0, -4), to.offset(4, 0, 4)))
+			bareTrunk(level, pos);
+	}
+
+	/** Takes down a trunk that has hardly a leaf left round its upper half, from its top log. */
+	private static void bareTrunk(ServerLevel level, BlockPos top) {
+		if (!level.getBlockState(top)
+			.is(BlockTags.LOGS) || level.getBlockState(top.above())
+				.is(BlockTags.LOGS))
+			return;
+		int leaves = 0;
+		for (BlockPos pos : BlockPos.betweenClosed(top.offset(-2, -5, -2), top.offset(2, 2, 2)))
+			if (level.getBlockState(pos)
+				.is(BlockTags.LEAVES))
+				leaves++;
+		if (leaves >= WHOLE_CROWN)
+			return;
+		for (BlockPos pos : BlockPos.betweenClosed(top.offset(-3, -6, -3), top.offset(3, 3, 3)))
+			if (level.getBlockState(pos)
+				.is(BlockTags.LEAVES) && nearestTrunk(level, pos, top))
+				level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+		for (BlockPos pos = top; level.getBlockState(pos)
+			.is(BlockTags.LOGS); pos = pos.below())
+			level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+	}
+
+	/** Whether a leaf hangs from this trunk and no other. */
+	private static boolean nearestTrunk(ServerLevel level, BlockPos leaf, BlockPos trunk) {
+		for (BlockPos pos : BlockPos.betweenClosed(leaf.offset(-2, -2, -2), leaf.offset(2, 2, 2)))
+			if (level.getBlockState(pos)
+				.is(BlockTags.LOGS) && (pos.getX() != trunk.getX() || pos.getZ() != trunk.getZ()))
+				return false;
+		return true;
 	}
 
 	/**
@@ -115,9 +169,14 @@ final class ShowcaseRunFilmYard {
 						level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
 				}
 			}
+		for (int x = WEST - BLEND - 4; x <= EAST + BLEND + 4; x++)
+			for (int z = NORTH - BLEND - 4; z <= SOUTH + BLEND + 4; z++)
+				if (away(x, z) > BLEND)
+					for (int y = -14; y <= 34; y++)
+						bareTrunk(level, at.offset(x, y, z));
 	}
 
-	static boolean trunkNear(ServerLevel level, BlockPos leaf) {
+	private static boolean trunkNear(ServerLevel level, BlockPos leaf) {
 		for (BlockPos pos : BlockPos.betweenClosed(leaf.offset(-3, -3, -3), leaf.offset(3, 3, 3)))
 			if (level.getBlockState(pos)
 				.is(BlockTags.LOGS))
@@ -125,51 +184,20 @@ final class ShowcaseRunFilmYard {
 		return false;
 	}
 
-	private static BlockState pick(RandomSource random, Block... blocks) {
+	static BlockState pick(RandomSource random, Block... blocks) {
 		return blocks[random.nextInt(blocks.length)].defaultBlockState();
 	}
 
 	static void dress(ServerLevel level, BlockPos at) {
-		portals(level, at);
-		clutter(level, at);
+		ShowcaseRunFilmHall.frames(level, at);
+		ShowcaseRunFilmClutter.build(level, at);
 		ShowcaseRunFilmHall.lights(level, at);
-		for (int[] lamp : new int[][] {{18, CZ - 5}, {18, CZ + 6}, {3, CZ - 8}, {-9, CZ - 8}, {-28, CZ - 5}, {-28, CZ + 6}})
+		for (int[] lamp : new int[][] {{18, CZ - 5}, {18, CZ + 6}, {3, CZ - 8}, {-6, CZ - 8}, {-8, -11}, {-32, 1}})
 			lamp(level, at, lamp[0], lamp[1]);
 		if (!ShowcaseRunFilm.hall)
 			return;
-		ShowcaseRunFilmHall.roof(level, at, PORTALS);
-		ShowcaseRunFilmHall.walls(level, at, PORTALS, REACH);
+		ShowcaseRunFilmHall.build(level, at);
 		wild(level, at);
-	}
-
-	/** Spruce portals on stone feet with knee braces, two long beams over them, and lanterns. */
-	private static void portals(ServerLevel level, BlockPos at) {
-		int beam = ShowcaseRunFilmHall.BEAM;
-		int first = PORTALS[PORTALS.length - 1];
-		for (int side : new int[] {-REACH, REACH}) {
-			Direction in = side < 0 ? Direction.NORTH : Direction.SOUTH;
-			for (int x = first - 1; x <= PORTALS[0] + 1; x++)
-				set(level, at, x, beam + 1, CZ + side, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.X));
-			for (int x : PORTALS) {
-				set(level, at, x, 0, CZ + side, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
-				set(level, at, x, 1, CZ + side, Blocks.STONE_BRICKS.defaultBlockState());
-				for (int y = 2; y <= beam; y++)
-					set(level, at, x, y, CZ + side, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y));
-				set(level, at, x, beam - 1, CZ + side - Integer.signum(side), stairs(Blocks.SPRUCE_STAIRS, in, true));
-				set(level, at, x, beam, CZ + side + Integer.signum(side), stairs(Blocks.SPRUCE_STAIRS, in.getOpposite(), true));
-				for (int along : new int[] {-1, 1})
-					set(level, at, x + along, beam, CZ + side, stairs(Blocks.SPRUCE_STAIRS, along < 0 ? Direction.EAST : Direction.WEST, true));
-			}
-		}
-		for (int x : PORTALS) {
-			for (int z = CZ - REACH + 1; z < CZ + REACH; z++)
-				set(level, at, x, beam, z, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Z));
-			for (int z : new int[] {CZ - 3, CZ + 3}) {
-				set(level, at, x, beam - 1, z, Blocks.CHAIN.defaultBlockState());
-				set(level, at, x, beam - 2, z, Blocks.LANTERN.defaultBlockState()
-					.setValue(LanternBlock.HANGING, true));
-			}
-		}
 	}
 
 	/** Boulders and low bushes along the bank, where the levelled ground meets the hill. */
@@ -211,7 +239,7 @@ final class ShowcaseRunFilmYard {
 	}
 
 	/** A spruce post with a lantern on an arm. */
-	private static void lamp(ServerLevel level, BlockPos at, int x, int z) {
+	static void lamp(ServerLevel level, BlockPos at, int x, int z) {
 		int top = 0;
 		while (top < 6 && level.getBlockState(at.offset(x, top, z))
 			.isSolid())
@@ -228,78 +256,5 @@ final class ShowcaseRunFilmYard {
 		shaped(level, at.offset(x, top + 4, z), Blocks.SPRUCE_FENCE.defaultBlockState());
 		set(level, at, x, top + 3, z + arm, Blocks.LANTERN.defaultBlockState()
 			.setValue(LanternBlock.HANGING, true));
-	}
-
-	private static BlockState barrel(Direction facing) {
-		return Blocks.BARREL.defaultBlockState()
-			.setValue(BlockStateProperties.FACING, facing);
-	}
-
-	/** Stock coming in at the crusher, plate going out at the press, a woodpile and a bench: each heap is where it would be used. */
-	private static void clutter(ServerLevel level, BlockPos at) {
-		int back = CZ + 6;
-		// Ore by the crusher
-		int[][] ore = {{-17, 0, back - 2}, {-18, 0, back - 2}, {-19, 0, back - 2}, {-18, 0, back - 1}, {-18, 1, back - 2}};
-		for (int[] cell : ore)
-			set(level, at, cell[0], cell[1], cell[2], Blocks.RAW_IRON_BLOCK.defaultBlockState());
-		set(level, at, -20, 0, back - 2, barrel(Direction.UP));
-		// Barrels and plate at the far end
-		int west = -25;
-		int[][] barrels = {{west, 0, CZ + 1}, {west, 0, CZ + 2}, {west, 1, CZ + 1}, {west - 1, 0, CZ + 1}, {west - 1, 0, CZ - 2}, {west, 0, CZ - 2}};
-		for (int i = 0; i < barrels.length; i++)
-			set(level, at, barrels[i][0], barrels[i][1], barrels[i][2], barrel(i % 3 == 0 ? Direction.NORTH : i % 3 == 1 ? Direction.UP
-				: Direction.WEST));
-		set(level, at, west, 0, CZ - 3, AllBlocks.INDUSTRIAL_IRON_BLOCK.getDefaultState());
-		set(level, at, west, 1, CZ - 3, Blocks.IRON_BLOCK.defaultBlockState());
-		// The kiln's woodpile
-		for (int x = -10; x <= -9; x++)
-			for (int i = 0; i < 3; i++)
-				set(level, at, x, i == 2 ? 1 : 0, CZ + 3 + (i == 2 ? 0 : i), axisState(Blocks.SPRUCE_LOG, Axis.X));
-		// A fitter's bench by the stamps
-		set(level, at, -4, 0, CZ + 4, Blocks.SMITHING_TABLE.defaultBlockState());
-		set(level, at, -5, 0, CZ + 4, Blocks.ANVIL.defaultBlockState());
-		set(level, at, -6, 0, CZ + 4, barrel(Direction.UP));
-		set(level, at, -6, 1, CZ + 4, Blocks.LANTERN.defaultBlockState());
-		// Drums by the fuel tank
-		set(level, at, 2, 0, CZ + 6, AllBlocks.COPPER_CASING.getDefaultState());
-		set(level, at, 3, 0, CZ + 6, barrel(Direction.UP));
-	}
-
-	/** The kiln the hot iron passes through: a brick tunnel over the conveyor and the line shaft, with a glowing door, and a chimney beside it. */
-	static void kiln(ServerLevel level, BlockPos at, int from, int to) {
-		int middle = (from + to) / 2;
-		for (int x = from; x <= to; x++) {
-			for (int side : new int[] {-1, 1}) {
-				for (int y = 0; y <= 3; y++)
-					set(level, at, x, y, CZ + side, (y == 0 ? Blocks.STONE_BRICKS : Blocks.BRICKS).defaultBlockState());
-				set(level, at, x, 4, CZ + side, stairs(Blocks.BRICK_STAIRS, side < 0 ? Direction.SOUTH : Direction.NORTH, false));
-			}
-			set(level, at, x, 4, CZ, Blocks.BRICKS.defaultBlockState());
-			set(level, at, x, 5, CZ, Blocks.BRICK_SLAB.defaultBlockState());
-		}
-		set(level, at, middle, 1, CZ - 1, Blocks.BLAST_FURNACE.defaultBlockState()
-			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH)
-			.setValue(BlockStateProperties.LIT, true));
-		int z = CZ + 3;
-		for (int x = middle - 1; x <= middle + 1; x++)
-			for (int dz = -1; dz <= 1; dz++) {
-				boolean corner = x != middle && dz != 0;
-				for (int y = 0; y <= (corner ? 3 : 5); y++)
-					set(level, at, x, y, z + dz, (y == 0 ? Blocks.STONE_BRICKS : Blocks.BRICKS).defaultBlockState());
-				if (corner)
-					set(level, at, x, 4, z + dz, Blocks.BRICK_SLAB.defaultBlockState());
-			}
-		int top = 18;
-		for (int y = 6; y <= top; y++)
-			set(level, at, middle, y, z, (y == top - 2 ? Blocks.TERRACOTTA : Blocks.BRICKS).defaultBlockState());
-		for (Direction side : Direction.Plane.HORIZONTAL) {
-			BlockPos shoulder = at.offset(middle, 6, z)
-				.relative(side);
-			level.setBlock(shoulder, stairs(Blocks.BRICK_STAIRS, side.getOpposite(), false), Block.UPDATE_ALL);
-			level.setBlock(shoulder.above(top - 6), stairs(Blocks.BRICK_STAIRS, side.getOpposite(), true), Block.UPDATE_ALL);
-		}
-		set(level, at, middle, top + 1, z, Blocks.CAMPFIRE.defaultBlockState()
-			.setValue(CampfireBlock.LIT, true)
-			.setValue(CampfireBlock.SIGNAL_FIRE, true));
 	}
 }

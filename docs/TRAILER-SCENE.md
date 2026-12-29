@@ -12,17 +12,18 @@ engine.
 The land is real generated terrain, not a flat platform: a pine valley with snowy peaks behind it. The stage levels only the
 ground under the machines, eases it into the hillside and fells the trees in the way.
 
-| Where (x from the engine's corner) | What stands there |
+| Where (from the engine's corner: x east, z south) | What stands there |
 | --- | --- |
-| 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open, so the crank is always in sight |
-| -1 to 0 | The clutch with a lever on it, the chain case that turns the output belt at its foot and the fuel pump at its top, and the fuel tank |
-| -2 to -24 | The mill hall: timber portals, a low copper roof gone green with a raised vent, a window that fills most of the west end, open towards the engine and the dock |
-| inside it, west to east | The iron line: raw iron is crushed, blasted by a fan through a Blaze Burner, passed through a brick kiln and pressed. One conveyor carries it towards the engine |
-| -13 to 6, south side | The loading dock, where the output belt's funnel feeds a Portable Storage Interface |
-| south of the dock | The railway: a siding past the dock, west over the meadow and out across the low land on a stone viaduct |
+| x 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open, so the crank is always in sight. Beside it is the fuel tank with its pump |
+| x -23 to 1, along the crank's line | The press hall: timber frames under a copper roof gone green, with a raised vent. Closed and windowed at its west end, open towards the engine and the dock |
+| x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that stokes the fire from a barrel of coal. A tower roof stands over the crusher |
+| x -26, along the west wall | The mill race: a pond, a sluice, a water wheel two blocks wide, and the stream that runs on under the railway to a pool |
+| x -18 to 6, z 11 to 12 | The loading dock, where the output belt's funnel feeds a Portable Storage Interface |
+| z 15 | The railway: a siding past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct |
+| beside it | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove, a diesel stand, stacks of sleepers and rail, an old fence |
 
-**The drive is one straight shaft** at the crank's own height, through the clutch and the presses to the crusher. It changes height
-or side only in Encased Chain Drives, and the belts carry goods and nothing else.
+**The drive** is one shaft at the crank's own height, through the clutch and the presses to a gearbox, where it turns the corner into
+the ore wing. It changes height or side only in Encased Chain Drives, and the belts carry goods and nothing else.
 
 **The output leaves by train.** The locomotive is built with [Create: Loconautics](https://modrinth.com/mod/loconautics) and driven
 by an engine of ours, a three-cylinder precision diesel in its frame: chain drive, Loconautics' Transmission and Bearing Axle, front
@@ -30,12 +31,33 @@ bogey. Two flat wagons carry shipping containers from [Create: Vibrant Vaults](h
 stands at the dock, takes the plate through the interface, and leaves over the viaduct. Nothing on it is wider than three blocks.
 Both mods are other people's work, and the video credits them.
 
-One crank turns all of it. The only Creative Motor is the starter, and it is gone before anything is filmed. The works stand still
-until the lever is thrown, which is the shot the film is built round.
+The works stand still until the lever is thrown, which is the shot the film is built round.
 
-**If a building should stand here,** it comes from someone who builds: the author's own world, or a schematic whose maker allows
+## Nothing is faked
+
+The author's rule of 2026-12-28. Everything that moves in the set is moved by something in it, and could be built and run the same way
+in survival:
+
+- **Starting.** The water wheel turns at 4 rpm. A Rotation Speed Controller gears that up to 64, and a shaft under the floor takes it to
+  the hero's Heavy Starter. There is no Creative Motor in the set.
+- **The hero's fuel** comes from its own tank by a Mechanical Pump and pipes. The pump is on the wheel's shaft and not on the crank: an
+  engine that is being started has no power to spare for a pump, so it could never draw its first fuel.
+- **The locomotive's fuel** comes from the tank between its bogeys, by a pump on its own crank. Its three heads are filled once from a Jerry
+  Can to get it going. The works start it, by a shaft from the dock that is taken out before it leaves.
+- **Ore** falls from a barrel through a brass funnel, four at a time, on a Pulse Timer. The arm keeps the fire in coal.
+- **Driving.** The Analog Lever in the cab sets the transmission by a Redstone Link. The wagons are coupled because their couplers were
+  built touching.
+
+What the harness still does is what a player's hands would: it places the blocks, fills the tanks, sumps, radiators and barrels once,
+uses the Timing Tool, tunes the link, throws the levers, takes out the dock's shaft and assembles the train at its station. The only thing
+no player could place is light: unseen light blocks under the roofs and round the engine, so that the machines read on camera.
+
+## A building by somebody else
+
+If one should stand here, it comes from someone who builds: the author's own world, or a schematic whose maker allows
 it. The stage opens a copy of a saved world or places `.nbt` schematics round the machines (`tools/trailer/film/stage.txt` says
-how), and without its `hall` line the roof, the railway and the train are left out.
+how), and without its `hall` line the roof, the railway and the train are left out. The race and the wheel stay: the engine is started
+by them.
 
 ## The beat
 
@@ -48,9 +70,9 @@ fires on each third of it. A bar is 2.5 s and the whole 150 s is 60 bars.
 | 4 | 0:05 | Dawn. The same place, silent and dark. A builder comes up the track and looks at an empty bed plate |
 | 8 | 0:15 | The engine goes together in held shots: crank, six cylinders, heads, camshaft, turbo. A part lands on each beat |
 | 4 | 0:35 | Oil, coolant, diesel along the rail. The music climbs |
-| 1 | 0:45 | The music stops. Only the starter |
+| 1 | 0:45 | The sluice, the wheel, the lever. The music stops. Only the starter |
 | 3 | 0:47 | It catches on the downbeat. Smoke clears, the crank fills the frame, it settles at 96 |
-| 8 | 0:55 | The lever. The chain case, the line shaft, then presses, crusher, fan and kiln wake in turn, one a bar, the camera going west with them |
+| 8 | 0:55 | The lever. The chain case, the line shaft, then presses, crusher, fan and kiln wake in turn, one a bar, the camera going west with them and round the corner into the ore wing |
 | 8 | 1:15 | What 3.0 adds, done in this mill. The headline is the benchtop designer ([ROADMAP-3.0.md](ROADMAP-3.0.md)): the builder draws a small motor at the fitter's bench, makes it, and it starts a machine of its own. The rest is chosen when 3.0's list is settled |
 | 8 | 1:35 | Trouble: too much ore. The speed sags, the governor opens, the vanes close, the turbo spools, the exhaust glows, it holds |
 | 6 | 1:55 | Dusk. The last plate goes into the container, and the train leaves with it over the viaduct into the sun, its own small diesel working |
@@ -63,16 +85,18 @@ The short vertical cut takes the lever and the wake-up (0:45 to 1:15), and has i
 
 `runShowcaseShaders -PshowcaseSet=film`, in a private copy of the checkout ([SMOKE.md](SMOKE.md), "The trailer", has the shader
 pack it needs). It downloads Loconautics, Aeronautics, Sable and Vibrant Vaults the first time and loads them in this run only
-(`gradle/film.gradle`; `-PwithoutTrain` leaves them out, and the works fill a crate). It builds the set, starts both engines, throws
-the lever, puts the train together at its station, takes the stills that `stage.txt` lists as `film_<name>.png`, sends the train off
-where the list says `leave`, and quits. The log's `Film works:` lines give each machine's speed and what has reached the last barrel, so a
-line that has stopped working shows without looking at a picture. The `Film train:` lines do the same for the train: where it is, how its
-engine runs and what is aboard.
+(`gradle/film.gradle`; `-PwithoutTrain` leaves them out, and the works fill a crate). It builds the set, starts the hero,
+throws the clutch's lever, opens the ore gate, starts the locomotive, puts the train together at its station, takes the stills that
+`stage.txt` lists as `film_<name>.png`, sends the train off where the list says `leave`, and quits. The log's `Film works:` lines give each
+machine's speed and what is on the belts, so a line that has stopped working shows without looking at a picture. `Film power:` gives the
+wheel, the hero, the fuel in its tank and heads, the fire and the ore that is left, and `Film train:` where the train is, how its engine
+runs, its fuel and what is aboard.
 
 - `ShowcaseRunFilm` reads the stage and runs it; `ShowcaseRunFilmScout` finds building sites in a generated world (`scout` in the
   stage).
-- `ShowcaseRunFilmHero` is the engine, `ShowcaseRunFilmWorks` the machines, `ShowcaseRunFilmHall` the roof and the walls,
-  `ShowcaseRunFilmYard` the ground, the timber and the clutter.
-- `ShowcaseRunFilmRails` is the track, the viaduct and the dock, `ShowcaseRunFilmTrain` the train's blocks, and
-  `ShowcaseRunFilmTrainDriver` what assembles and drives it. The harness keeps the locomotive's heads in fuel, as it does for every
-  engine of the showcase: the tank under its frame is not piped to them.
+- `ShowcaseRunFilmHero` is the engine and its tank, `ShowcaseRunFilmWater` the ponds, the race, the wheel and the shaft to the starter.
+- `ShowcaseRunFilmWorks` is the line shaft, the presses and the output, `ShowcaseRunFilmWing` the ore wing's machines,
+  `ShowcaseRunFilmHall` the frames, roofs and walls over both.
+- `ShowcaseRunFilmYard` is the ground and what grows on it, `ShowcaseRunFilmClutter` what lies about.
+- `ShowcaseRunFilmRails` is the track, the viaduct and the dock, `ShowcaseRunFilmLineside` what stands beside the line,
+  `ShowcaseRunFilmTrain` the train's blocks, and `ShowcaseRunFilmTrainDriver` what assembles and drives it.

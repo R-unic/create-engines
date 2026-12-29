@@ -8,12 +8,16 @@ import static com.createengines.client.ShowcaseRunFilmYard.shaped;
 import static com.createengines.client.ShowcaseRunFilmYard.stairs;
 import static com.createengines.client.ShowcaseRunWorks.axisState;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import com.createengines.content.CasingPaint;
 import com.createengines.content.Encasing;
 import com.createengines.content.EngineCasingBlock;
 import com.createengines.content.PaintedBlockEntity;
 import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.governor.GovernorBlockEntity;
+import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.radiator.RadiatorBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.tool.BankBuilderItem;
@@ -34,12 +38,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * The film's hero: a red precision diesel inline six with a variable turbo and an intercooler, on a dark plinth, with a tall
- * stack, a great flywheel, a governor, and a tank whose pump feeds a rail over the heads. Part of {@link ShowcaseRunFilm}.
+ * stack, a great flywheel, a governor, and a fuel tank. {@link ShowcaseRunFilmWater}'s wheel turns the tank's pump and the starter. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmHero {
 
@@ -52,13 +57,20 @@ final class ShowcaseRunFilmHero {
 	/** The fuel tank's lowest corner, and the cell its pipe leaves it by. */
 	private static final BlockPos TANK = new BlockPos(0, 1, CZ + 5);
 	private static final int TANK_HEIGHT = 4;
+	/** The height the pump is at: over the tank's outlet, so that its own outlet is over the tank. */
+	static final int PUMP = 4;
+	/** Three quarters of what it holds. */
+	private static final int FUEL = 96000;
 
 	private ShowcaseRunFilmHero() {
 	}
 
 	static void build(ServerLevel level, ServerPlayer player, BlockPos at) {
 		ShowcaseRunBuild.bank(level, player, at, BankBuilderItem.Layout.INLINE, THROWS,
-			new ShowcaseRun.Kit(ShowcaseRun.Fuel.DIESEL, 1, true, 0, false, true, false), ShowcaseRunBuild.STAGE_ALL, true);
+			new ShowcaseRun.Kit(ShowcaseRun.Fuel.DIESEL, 1, true, 0, false, true, false), ShowcaseRunBuild.STAGE_STRUCTURE | ShowcaseRunBuild.STAGE_BANK
+				| ShowcaseRunBuild.STAGE_FITTINGS, true);
+		// The harness keeps the heads of its other engines in fuel; this one has a tank of its own
+		ShowcaseRun.TANKS.clear();
 		plinth(level, at);
 		bed(level, at);
 		stack(level, at);
@@ -201,25 +213,37 @@ final class ShowcaseRunFilmHero {
 				set(level, at, x, 0, z, Blocks.DEEPSLATE_BRICKS.defaultBlockState());
 				ShowcaseRunWorks.tank(level, at, x, TANK.getY(), z, TANK_HEIGHT);
 			}
-		// The pump turns with the works, by one cogwheel off the top of the chain case. Pipes from the tank to its back, and from its
-		// front along the heads, which take their fuel from above
+		set(level, at, 0, CY, CZ, axisX(AllBlocks.BRASS_ENCASED_SHAFT.getDefaultState()));
+		// The pump stands beside the tank, on the water wheel's shaft: a crank that is being started has no power to give one, so it
+		// could never draw its own first fuel. A riser goes from there to the heads, which take their fuel from above
 		int rail = CY + 3;
-		set(level, at, 0, rail + 1, CZ, axisX(AllBlocks.SHAFT.getDefaultState()));
-		set(level, at, 1, rail + 1, CZ, axisState(AllBlocks.COGWHEEL.get(), Axis.X));
-		ShowcaseRunWorks.pump(level, at, 1, rail, CZ, Direction.EAST);
-		int[][] cells = new int[THROWS + 1 + TANK.getZ() - CZ + 1][];
-		int next = 0;
-		for (int x = 2; x <= THROWS + 1; x++)
-			cells[next++] = new int[] {x, rail, CZ};
-		for (int z = CZ; z <= TANK.getZ(); z++)
-			cells[next++] = new int[] {0, rail, z};
-		cells[next] = new int[] {0, rail - 1, TANK.getZ()};
-		ShowcaseRunWorks.pipes(level, at, cells);
-		stock(level, at);
+		int riser = TANK.getZ() - 1;
+		set(level, at, 1, PUMP, riser, axisState(AllBlocks.COGWHEEL.get(), Axis.Y));
+		ShowcaseRunWorks.pump(level, at, 0, PUMP, riser, Direction.UP);
+		List<int[]> cells = new ArrayList<>();
+		cells.add(new int[] {0, PUMP - 1, riser});
+		for (int y = PUMP + 1; y < rail; y++)
+			cells.add(new int[] {0, y, riser});
+		for (int z = riser; z >= CZ; z--)
+			cells.add(new int[] {0, rail, z});
+		for (int x = 1; x <= THROWS + 1; x++)
+			cells.add(new int[] {x, rail, CZ});
+		ShowcaseRunWorks.pipes(level, at, cells.toArray(int[][]::new));
+		// Filled once, and nothing after: what burns has come through the pump
+		ShowcaseRunWorks.stockTank(level, at.offset(TANK), new FluidStack(CEFluids.DIESEL.get()
+			.getSource(), FUEL));
 	}
 
-	static void stock(ServerLevel level, BlockPos at) {
-		ShowcaseRunWorks.stockTank(level, at.offset(TANK), new FluidStack(CEFluids.DIESEL.get()
-			.getSource(), 8000));
+	/** What is left in the tank and in the heads, in millibuckets. */
+	static String fuel(ServerLevel level, BlockPos at) {
+		StringBuilder heads = new StringBuilder();
+		for (int x = 2; x <= THROWS + 1; x++)
+			if (level.getBlockEntity(at.offset(x, CY + 2, CZ)) instanceof CylinderHeadBlockEntity head)
+				heads.append(' ')
+					.append(head.tank()
+						.getFluidAmount());
+		var tank = level.getCapability(Capabilities.FluidHandler.BLOCK, at.offset(TANK), Direction.UP);
+		return "tank " + (tank == null ? "MISSING" : tank.getFluidInTank(0)
+			.getAmount()) + ", heads" + heads;
 	}
 }

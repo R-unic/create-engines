@@ -2,6 +2,7 @@ package com.createengines.client;
 
 import static com.createengines.client.ShowcaseRun.CZ;
 import static com.createengines.client.ShowcaseRun.set;
+import static com.createengines.client.ShowcaseRunFilmYard.pick;
 import static com.createengines.client.ShowcaseRunFilmYard.stairs;
 import static com.createengines.client.ShowcaseRunWorks.axisState;
 
@@ -15,37 +16,44 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /**
  * The film's railway: a siding past the works' loading dock, west over the meadow on ballast and out across the low land on a
- * stone viaduct. The train on it is {@link ShowcaseRunFilmTrain}'s. Part of {@link ShowcaseRunFilm}.
+ * stone viaduct. What stands beside it is {@link ShowcaseRunFilmLineside}'s, and the train on it {@link ShowcaseRunFilmTrain}'s. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmRails {
 
 	/** The track's line. The dock's edge is three blocks north of it, so a train three wide passes with a block to spare. */
 	static final int RAIL = CZ + 10;
 	/** Where the siding ends at a buffer, and how far west the track goes. */
-	private static final int EAST_END = 21;
+	static final int EAST_END = 21;
 	static final int WEST_END = -205;
+	/** The hall's eaves and the dock end east of this. */
+	private static final int WEST_OF_HALL = -28;
 	private static final int DOCK_EDGE = RAIL - 3;
-	private static final int DOCK_WEST = -13;
+	private static final int DOCK_WEST = -18;
 	private static final int DOCK_EAST = 6;
 	/** Ground this far under the track or more is crossed on arches, less on a bank. */
 	private static final int ARCHES = 4;
-	private static final int SPAN = 11;
+	static final int SPAN = 11;
 	private static final int PIER = 3;
 	/** How far the arch comes down in each column of its opening. */
 	private static final int[] ARCH = {4, 2, 1, 0, 0, 1, 2, 4};
 
 	/** No tree stands nearer the open line than this, as beside a real one: the train is seen, and not only from its own track. */
 	private static final int VERGE = 8;
+
+	/** Where along the line the ballast has run out over the grass, in stretches and not in spots. */
+	private static final SimplexNoise SPILL = new SimplexNoise(RandomSource.create(44));
 
 	private ShowcaseRunFilmRails() {
 	}
@@ -55,7 +63,8 @@ final class ShowcaseRunFilmRails {
 		ShowcaseRun.command(level.getServer(), String.format(Locale.ROOT, "forceload add %d %d %d %d", at.getX() + WEST_END - 16, at.getZ() + RAIL - VERGE,
 			at.getX() + EAST_END + 16, at.getZ() + RAIL + VERGE));
 		RandomSource random = RandomSource.create(31);
-		verge(level, at);
+		// Everything within the verge west of the hall, on the far side of the race too
+		ShowcaseRunFilmYard.fell(level, at.offset(WEST_END, -20, RAIL - VERGE), at.offset(WEST_OF_HALL, 34, RAIL + VERGE));
 		for (int x = WEST_END; x <= EAST_END; x++) {
 			clear(level, at, x);
 			bed(level, at, x, random);
@@ -74,24 +83,17 @@ final class ShowcaseRunFilmRails {
 	/** Nothing grows, stands or hangs over the line. */
 	private static void clear(ServerLevel level, BlockPos at, int x) {
 		// Beside the dock only as wide as the train: the works' hatch and the hall's eaves are there
-		for (int z = x < DOCK_WEST - 14 ? RAIL - 3 : RAIL - 2; z <= RAIL + 3; z++)
+		for (int z = x < WEST_OF_HALL ? RAIL - 3 : RAIL - 2; z <= RAIL + 3; z++)
 			for (int y = 26; y >= 0; y--)
 				if (!level.getBlockState(at.offset(x, y, z))
 					.isAir())
 					level.setBlock(at.offset(x, y, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
 	}
 
-	/** Fells the trees beside the open line, west of the hall, with the crowns that are left hanging over from them. */
-	private static void verge(ServerLevel level, BlockPos at) {
-		for (int reach : new int[] {VERGE, VERGE + 4})
-			for (BlockPos pos : BlockPos.betweenClosed(at.offset(WEST_END, -20, RAIL - reach), at.offset(DOCK_WEST - 15, 34, RAIL + reach))) {
-				BlockState state = level.getBlockState(pos);
-				if (reach == VERGE ? state.is(BlockTags.LOGS) || state.is(BlockTags.LEAVES)
-					: state.is(BlockTags.LEAVES) && !ShowcaseRunFilmYard.trunkNear(level, pos))
-					level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-			}
-	}
-
+	/**
+	 * Ballast, which wears to grit and weeds towards its edges and spills a little past them. Low ground under it is made up to a bank
+	 * that slopes away on both sides, or left to the viaduct where it is lower than that.
+	 */
 	private static void bed(ServerLevel level, BlockPos at, int x, RandomSource random) {
 		int low = 0;
 		for (int side : new int[] {-2, 0, 2})
@@ -99,17 +101,52 @@ final class ShowcaseRunFilmRails {
 		boolean arches = -low >= ARCHES;
 		for (int z = RAIL - 2; z <= RAIL + 2; z++) {
 			boolean shoulder = Math.abs(z - RAIL) == 2;
-			BlockState top = arches && shoulder ? Blocks.POLISHED_ANDESITE.defaultBlockState()
-				: (shoulder ? random.nextInt(3) == 0 ? Blocks.GRASS_BLOCK : Blocks.COARSE_DIRT : random.nextInt(5) == 0 ? Blocks.COBBLESTONE
-					: Blocks.GRAVEL).defaultBlockState();
-			set(level, at, x, -1, z, top);
+			set(level, at, x, -1, z, shoulder && arches ? Blocks.POLISHED_ANDESITE.defaultBlockState()
+				: shoulder ? pick(random, Blocks.GRAVEL, Blocks.GRAVEL, Blocks.GRAVEL, Blocks.GRAVEL, Blocks.COBBLESTONE, Blocks.ANDESITE)
+					: pick(random, Blocks.GRAVEL, Blocks.GRAVEL, Blocks.GRAVEL, Blocks.GRAVEL, Blocks.COBBLESTONE, Blocks.ANDESITE, Blocks.TUFF));
 			if (!arches)
 				for (int y = -2; y >= -2 - ARCHES && !level.getBlockState(at.offset(x, y, z))
 					.isSolid(); y--)
 					set(level, at, x, y, z, Blocks.DIRT.defaultBlockState());
+			if (shoulder && !arches)
+				litter(level, at.offset(x, 0, z), random);
 		}
-		if (arches)
+		if (arches) {
 			viaduct(level, at, x, random);
+			return;
+		}
+		for (int side : new int[] {-1, 1})
+			if (side > 0 || x < DOCK_WEST - 2 || x > DOCK_EAST + 2)
+				bank(level, at, x, side, random);
+	}
+
+	/** The side of the line's bank: a block down for each block out, until it meets the ground. */
+	private static void bank(ServerLevel level, BlockPos at, int x, int side, RandomSource random) {
+		for (int out = 3; out <= 3 + ARCHES; out++) {
+			int z = RAIL + side * out;
+			int ground = ShowcaseRunFilmYard.top(level, at, x, z);
+			int top = 3 - out;
+			if (ground > top)
+				return;
+			for (int y = ground - 1; y < top; y++)
+				set(level, at, x, y, z, Blocks.DIRT.defaultBlockState());
+			boolean spilt = out == 3 && SPILL.getValue(x * 0.17, side * 9) > -0.15;
+			set(level, at, x, top - 1, z, spilt ? Blocks.GRAVEL.defaultBlockState() : Blocks.GRASS_BLOCK.defaultBlockState());
+			set(level, at, x, top, z, (!spilt && random.nextInt(3) == 0 ? Blocks.SHORT_GRASS : Blocks.AIR).defaultBlockState());
+		}
+	}
+
+	/** Loose stones on the ballast's shoulder, and here and there a tuft that has come up through it. */
+	private static void litter(ServerLevel level, BlockPos pos, RandomSource random) {
+		int roll = random.nextInt(24);
+		if (roll < 2)
+			level.setBlock(pos, Blocks.STONE_BUTTON.defaultBlockState()
+				.setValue(ButtonBlock.FACE, AttachFace.FLOOR)
+				.setValue(ButtonBlock.FACING, random.nextBoolean() ? Direction.NORTH : Direction.EAST), Block.UPDATE_ALL);
+		else if (roll == 2) {
+			level.setBlock(pos.below(), Blocks.COARSE_DIRT.defaultBlockState(), Block.UPDATE_ALL);
+			level.setBlock(pos, pick(random, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.DEAD_BUSH), Block.UPDATE_ALL);
+		}
 	}
 
 	private static BlockState stone(RandomSource random) {
@@ -173,7 +210,7 @@ final class ShowcaseRunFilmRails {
 		for (int z : new int[] {DOCK_EDGE - 1, DOCK_EDGE})
 			set(level, at, DOCK_WEST - 1, 0, z, stairs(Blocks.POLISHED_ANDESITE_STAIRS, Direction.EAST, false));
 		// Two lamps on posts, and the plate and crates that wait there
-		for (int x : new int[] {DOCK_WEST, DOCK_EAST}) {
+		for (int x : new int[] {DOCK_WEST, -9, DOCK_EAST}) {
 			for (int y = 1; y <= 3; y++)
 				ShowcaseRunFilmYard.shaped(level, at.offset(x, y, DOCK_EDGE - 1), Blocks.SPRUCE_FENCE.defaultBlockState());
 			set(level, at, x, 4, DOCK_EDGE - 1, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Z));

@@ -16,7 +16,7 @@
 #   still <name> <x> <y> <z> <yaw> <pitch> [fov] [time]   a picture: the eye, from the engine's corner, and where it looks
 #   chase <name> ...              the same, but from the locomotive, wherever it is by then
 #   wait <ticks>                  that much later than the picture before (they are three seconds apart), for the train to load
-#   leave <rpm>                   the train couples up and leaves: its transmission is set to that speed
+#   leave <notches>               the train leaves: the driver's lever is moved that far, of 15
 
 world natural 20261228
 
@@ -27,36 +27,44 @@ hall
 time 2500
 
 still hero_north     13    5    -3    40   7   55
-still hero_south     13    5.5  14   142  11   55
-still case            6    6.5  -5    58  14   60
-still works_north     3    7   -10    45   8   70
-still works_south     1    8    21   140  12   70
-still wide           24   14   -16    52  18   65
+still hero_south     12    5.5  10.5 132  12   60
+still fuel            5    8    12   128  28   60
+still works_north     0    6   -10    45   8   70
+still works_south     2    8    21   135  12   70
+still wide           22   20   -24    48  18   70
+still elbow          -7    6    -3    72  14   75
 still presses        -7    3.6  -2     0   4   60
-still crusher       -14    5     0    18  12   65
-still drive         -19    4.5  11   165  14   65
-still kiln          -12    4    -4     0  10   65
-still end          -21    5     3   -78  12   75
+still crusher        -8    5   -12    65  10   65
+still stoker         -10    5    -9.5 127  22   65
+still wing_inside    -16    6.8   2   180  14   75
+still kiln          -11    4    -8    60   8   65
 still output         -7    5    13  -112  18   65
-still train        -30    4.5  13   -78  8    60
-still loco         -25    4    22  -128   5   60
-still loco_north   -20    4.5  11   -58   8   75
-still whole_train  -32    5.5  20.5 -106 6    60
-still wagon        -5    5    24  -140   8   70
-still viaduct      -60   16    30   107  16   70
-still wide_dusk      24   14   -16    52  18   65  12700
+still wheel          -31    3.5   9  -125  8    70
+still wheel_down     -29    8    -3   -25  32   70
+still pond           -41    6    -3   -122 16   65
+still from_west      -46    15   -4   -76  17   65
+still from_south    -10   16    40   170  15   70
+still bridge         -31.5  2    19.4 -132 18   70
+still train         -33    5    12   -78  8    60
+still loco          -25    4    22  -128   5   60
+still dock_shaft     -12    4.5   9    43  16   75
+still whole_train    -31.5  4.5  18.6 -102 6    60
+still lineside       -28    9    27   113  14   70
+still hut            -41    5    13    42  8    65
+still track         -45    1.6  15    88   4   60
+still track_down     -42    8    15   90   22   65
+still viaduct       -60   16    30   107  16   70
+still wide_dusk      22   20   -24    48  18   70  12700
 still hero_dusk      13    5    -3    40   7   55  13200
-still works_dusk    -14    5     0    18  12   65  13200
-still inside        -3     5     1    75   2   75
-still window       -38    5    -4   -62   6   60  13200
+still elbow_dusk     -7    6    -3    72  14   75  13200
 
-still cab          -28    4    20  -127   0   45  12200
-wait 900
-still loaded       -7    4.2  12.2 -76  18   70  12200
+still cab           -29    4    20  -127   0   45  12200
+wait 600
+still loaded        -8    4.2  12.2  -76  18   70  12200
 
-leave 64
-still leaving      -45    4    19   -100  2   60  12300
-chase beside       -11    1.5  -6   -62   2   70  12400
-chase ahead        -17    1.5   0   -90   2   55  12500
-still crossing     -70   14    42   143  18   60  12600
-chase over          22   14    22   135  25   70  12700
+leave 4
+still leaving        -41    3.2  12.6 -80  2    65  12300
+chase beside        -11    1.5  -6    -62  2   70  12400
+chase ahead         -17    1.5   0    -90  2   55  12500
+still crossing      -70   14    42    143 18   60  12600
+chase over           22   14    22    135 25   70  12700

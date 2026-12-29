@@ -6,9 +6,11 @@ import static com.createengines.client.ShowcaseRun.set;
 import static com.createengines.client.ShowcaseRunFilmHero.red;
 import static com.createengines.client.ShowcaseRunFilmRails.RAIL;
 import static com.createengines.client.ShowcaseRunFilmYard.shaped;
+import static com.createengines.client.ShowcaseRunWorks.axisState;
 
 import com.createengines.content.CasingPaint;
 import com.createengines.content.EngineCasingBlock;
+import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.tool.BankBuilderItem;
 import com.createengines.content.tool.TimingToolItem;
 import com.createengines.engine.topology.FiringPlanner;
@@ -16,6 +18,8 @@ import com.createengines.registry.CECasingBlocks;
 import com.createengines.registry.CEFluids;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.contraptions.glue.SuperGlueEntity;
+import com.simibubi.create.content.redstone.link.LinkBehaviour;
+import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,16 +29,21 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
  * The train that takes the works' plate away: a Create: Loconautics locomotive driven by one of this mod's engines, and two flat
@@ -45,7 +54,8 @@ import net.neoforged.neoforge.fluids.FluidStack;
  *
  * <p>Nothing is wider than three blocks. The cab stands over the driven bogey with a low nose before it; the engine sits down in the
  * frame behind it under a hood with open sides, its crank a block over the deck's height. Its shaft goes from its near end down a
- * chain drive to Loconautics' Transmission and Bearing Axle, and so to the front bogey.
+ * chain drive to Loconautics' Transmission and Bearing Axle, and so to the front bogey. The same chain drive turns the pump that
+ * lifts diesel from the tank between the bogeys to the heads. The driver's Analog Lever sets the transmission by a Redstone Link.
  */
 final class ShowcaseRunFilmTrain {
 
@@ -62,6 +72,8 @@ final class ShowcaseRunFilmTrain {
 	private static final int CAB_EAST = CAB_WEST + 2;
 	private static final int ENGINE = CAB_EAST + 1;
 	private static final int THROWS = 3;
+	/** The first journal's place, over the starter. */
+	static final int STARTER_X = ENGINE + 1;
 	private static final int REAR_JOURNAL = ENGINE + THROWS + 2;
 	private static final int TAIL = LOCO_EAST - 1;
 	private static final int FRONT_BOGEY = CAB_WEST;
@@ -69,13 +81,9 @@ final class ShowcaseRunFilmTrain {
 	private static final int DECK = 2;
 	private static final int ROOF = DECK + 4;
 
-	/** The wagons' west ends and their length. One block of air is left between two couplers. */
-	private static final int[] WAGONS = {LOCO_EAST + 4, LOCO_EAST + 4 + 12};
+	/** The wagons' west ends and their length. Two couplers touch, which is how near they join. */
+	private static final int[] WAGONS = {LOCO_EAST + 3, LOCO_EAST + 3 + 11};
 	private static final int WAGON = 9;
-
-	/** The engine's heads, among those the harness keeps in fuel. They move when the train is put together. */
-	static int firstHead;
-	static int heads;
 
 	private ShowcaseRunFilmTrain() {
 	}
@@ -128,11 +136,12 @@ final class ShowcaseRunFilmTrain {
 		if (!present())
 			return;
 		// The engine first: the Bank Builder's stand is where the track goes
-		firstHead = ShowcaseRun.TANKS.size();
 		BlockPos engine = engine(at);
 		ShowcaseRunBuild.bank(level, player, engine, BankBuilderItem.Layout.INLINE, THROWS,
-			new ShowcaseRun.Kit(ShowcaseRun.Fuel.DIESEL, 1, true, 0, false, false, false), ShowcaseRunBuild.STAGE_ALL, true);
-		heads = ShowcaseRun.TANKS.size() - firstHead;
+			new ShowcaseRun.Kit(ShowcaseRun.Fuel.DIESEL, 1, true, 0, false, false, false), ShowcaseRunBuild.STAGE_STRUCTURE | ShowcaseRunBuild.STAGE_BANK
+				| ShowcaseRunBuild.STAGE_FITTINGS, true);
+		// It burns what its own pump brings up from its own tank
+		ShowcaseRun.TANKS.clear();
 		for (int x = -1; x <= THROWS + 6; x++)
 			for (int z = CZ - 2; z <= CZ + 2; z++)
 				level.setBlock(engine.offset(x, 0, z), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
@@ -141,28 +150,98 @@ final class ShowcaseRunFilmTrain {
 		engineFittings(level, at);
 		cab(level, at);
 		hood(level, at);
+		drive(level, at);
+		fuelLine(level, at);
+		controls(level, at);
 		wagon(level, at, WAGONS[0], new Load("cyan", 7));
 		wagon(level, at, WAGONS[1], new Load("orange", 3), new Load("lime", 3));
 		// The dock's hatch is met by one in the first wagon's sill
 		set(level, at, ShowcaseRunFilmWorks.HATCH.getX(), DECK, RAIL - 1, hatch(Direction.NORTH));
 	}
 
-	static void time(ServerLevel level, BlockPos at) {
-		if (present())
-			TimingToolItem.apply(level, engine(at).offset(1, CY, CZ), FiringPlanner.Style.SMOOTH);
-	}
-
-	/** Lets the locomotive's starter go, lays the drive to the wheels where it and its power stood, and glues each carriage. */
-	static void releaseStarter(ServerLevel level, BlockPos at) {
+	/** What a builder does with tools in hand once the blocks are down: times the engine, tunes the lever's link, primes the heads. */
+	static void ready(ServerLevel level, BlockPos at) {
 		if (!present())
 			return;
-		level.removeBlock(at.offset(ENGINE, DECK, RAIL), false);
-		set(level, at, ENGINE + 1, DECK, RAIL, paint());
-		set(level, at, ENGINE + 1, 1, RAIL, frame());
-		ShowcaseRunFilmWorks.chain(level, at, new BlockPos(ENGINE, 1, RAIL), new BlockPos(ENGINE, CY, RAIL));
+		TimingToolItem.apply(level, engine(at).offset(1, CY, CZ), FiringPlanner.Style.SMOOTH);
+		tune(level, at);
+		// Once from a Jerry Can, as any engine whose pump is on its own crank needs: that pump turns only when the engine runs
+		for (int head = ENGINE + 2; head < ENGINE + 2 + THROWS; head++)
+			if (level.getBlockEntity(at.offset(head, CY + 2, RAIL)) instanceof CylinderHeadBlockEntity primed)
+				primed.tank()
+					.fill(new FluidStack(CEFluids.DIESEL.get()
+						.getSource(), CylinderHeadBlockEntity.CAPACITY), IFluidHandler.FluidAction.EXECUTE);
+	}
+
+	private static BlockPos starterLever(BlockPos at) {
+		return at.offset(ENGINE + 1, DECK + 1, RAIL + 1);
+	}
+
+	/** Throws the lever on the locomotive's starter, which the works turn from the dock. */
+	static void starter(ServerLevel level, BlockPos at, boolean on) {
+		if (present())
+			ShowcaseRunFilmWater.lever(level, starterLever(at), on);
+	}
+
+	/** Takes out the shaft between the dock and the locomotive, and glues each carriage together. */
+	static void uncouple(ServerLevel level, BlockPos at) {
+		if (!present())
+			return;
+		level.removeBlock(at.offset(STARTER_X, 1, RAIL - 2), false);
 		glue(level, at, LOCO_WEST - 1, LOCO_EAST + 1);
 		for (int west : WAGONS)
 			glue(level, at, west - 1, west + WAGON);
+	}
+
+	/**
+	 * What turns: a chain drive from the crank's end down to the transmission and up to the fuel pump, and the starter under the
+	 * crank, whose shaft comes out of the locomotive's side to meet the works' at the dock.
+	 */
+	private static void drive(ServerLevel level, BlockPos at) {
+		ShowcaseRunFilmWorks.chain(level, at.offset(ENGINE, 1, RAIL), at.offset(ENGINE, CY + 1, RAIL), Axis.X);
+		set(level, at, STARTER_X, 1, RAIL, axisState(AllBlocks.GEARBOX.get(), Axis.X));
+		for (int z = RAIL - 2; z < RAIL; z++)
+			set(level, at, STARTER_X, 1, z, axisState(AllBlocks.SHAFT.get(), Axis.Z));
+		level.setBlock(starterLever(at), Blocks.LEVER.defaultBlockState()
+			.setValue(LeverBlock.FACE, AttachFace.FLOOR)
+			.setValue(LeverBlock.FACING, Direction.EAST), Block.UPDATE_ALL);
+	}
+
+	/** The pump over the first journal, and the riser that brings it diesel, which is also the hood's front post on the one side. */
+	private static void fuelLine(ServerLevel level, BlockPos at) {
+		int side = RAIL + 1;
+		int pump = CY + 2;
+		set(level, at, STARTER_X, CY + 1, RAIL, axisState(AllBlocks.COGWHEEL.get(), Axis.X));
+		level.setBlock(at.offset(ENGINE, DECK, side), AllBlocks.ENCASED_FLUID_PIPE.getDefaultState()
+			.setValue(BlockStateProperties.UP, true)
+			.setValue(BlockStateProperties.DOWN, true), Block.UPDATE_ALL);
+		ShowcaseRunWorks.pump(level, at, STARTER_X, pump, RAIL, Direction.EAST);
+		ShowcaseRunWorks.pipes(level, at, new int[][] {{STARTER_X, 1, side}, {ENGINE, 1, side}, {ENGINE, DECK + 1, side}, {ENGINE, DECK + 2, side},
+			{ENGINE, pump, side}, {ENGINE, pump, RAIL}});
+	}
+
+	/** The lever at the driver's back, and the link under it that the transmission hears. */
+	private static void controls(ServerLevel level, BlockPos at) {
+		set(level, at, CAB_EAST, DECK + 1, RAIL, AllBlocks.REDSTONE_LINK.getDefaultState()
+			.setValue(BlockStateProperties.FACING, Direction.UP));
+		set(level, at, CAB_EAST, DECK + 2, RAIL, AllBlocks.ANALOG_LEVER.getDefaultState()
+			.setValue(BlockStateProperties.ATTACH_FACE, AttachFace.WALL)
+			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
+	}
+
+	/** Gives the link and the transmission one frequency. A link has none to give until it has ticked once. */
+	private static void tune(ServerLevel level, BlockPos at) {
+		LinkBehaviour link = BlockEntityBehaviour.get(level, at.offset(CAB_EAST, DECK + 1, RAIL), LinkBehaviour.TYPE);
+		link.setFrequency(true, new ItemStack(Items.IRON_INGOT));
+		link.setFrequency(false, new ItemStack(Items.RED_DYE));
+		BlockEntity transmission = level.getBlockEntity(at.offset(CAB_EAST, 1, RAIL));
+		try {
+			transmission.getClass()
+				.getMethod("setSpeedFrequency", ItemStack.class, ItemStack.class)
+				.invoke(transmission, new ItemStack(Items.IRON_INGOT), new ItemStack(Items.RED_DYE));
+		} catch (ReflectiveOperationException e) {
+			throw new IllegalStateException("The transmission takes no frequency", e);
+		}
 	}
 
 	/** Super Glue over a whole carriage, which is what tells the station the blocks belong together. */
@@ -205,7 +284,7 @@ final class ShowcaseRunFilmTrain {
 			.setValue(BlockStateProperties.HORIZONTAL_AXIS, Axis.X);
 	}
 
-	/** Bogeys, drive line and fuel tank, the frame over them, and the couplers and buffers. */
+	/** Bogeys, transmission and fuel tank, the frame over them, and the couplers and buffers. */
 	private static void underframe(ServerLevel level, BlockPos at) {
 		for (int x = LOCO_WEST; x <= LOCO_EAST; x++) {
 			// Behind the cab the frame is two rails, and the crank turns between them
@@ -253,7 +332,6 @@ final class ShowcaseRunFilmTrain {
 			row(level, at, x, DECK + 3, cream());
 			row(level, at, x, ROOF, slab(Blocks.POLISHED_BLACKSTONE_SLAB, SlabType.BOTTOM));
 		}
-		set(level, at, CAB_EAST, DECK + 2, RAIL, paint());
 		for (int side : new int[] {-1, 1})
 			for (String half : new String[] {"lower", "upper"})
 				level.setBlock(at.offset(CAB_WEST + 1, DECK + (half.equals("lower") ? 1 : 2), RAIL + side),
@@ -289,8 +367,6 @@ final class ShowcaseRunFilmTrain {
 		for (int side : new int[] {-1, 1})
 			for (int y = DECK + 1; y < ROOF; y++)
 				set(level, at, ENGINE, y, RAIL + side, y == ROOF - 1 ? cream() : louvres());
-		for (int y = CY + 1; y < ROOF; y++)
-			set(level, at, ENGINE, y, RAIL, louvres());
 		for (int x = ENGINE; x <= TAIL; x++)
 			for (int z = RAIL - 1; z <= RAIL + 1; z++)
 				if (level.getBlockState(at.offset(x, ROOF, z))

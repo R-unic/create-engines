@@ -69,8 +69,8 @@ final class ShowcaseRunFilm {
 	private static final List<Still> STILLS = new ArrayList<>();
 	/** How many of the stills are taken before the train leaves; all of them if it never does. */
 	private static int leavesAfter = Integer.MAX_VALUE;
-	/** The speed asked of the locomotive's transmission. */
-	private static int trainRpm;
+	/** How far the driver's lever is moved, of fifteen notches. */
+	private static int trainPower;
 	private static Path folder;
 	private static Path save;
 	private static long seed;
@@ -146,7 +146,7 @@ final class ShowcaseRunFilm {
 				}));
 			case "leave" -> {
 				leavesAfter = STILLS.size();
-				trainRpm = Integer.parseInt(word[1]);
+				trainPower = Integer.parseInt(word[1]);
 			}
 			case "wait" -> wait = Integer.parseInt(word[1]);
 			case "still", "chase" -> {
@@ -204,7 +204,18 @@ final class ShowcaseRunFilm {
 		step(200, () -> server(server -> ShowcaseRunFilmWorks.build(server.overworld(), server.getPlayerList()
 			.getPlayers()
 			.get(0), engine)));
-		int first = 1240;
+		// What the building shook loose: flowers and cane, which would lie about on the water
+		step(260, () -> server(server -> command(server, "kill @e[type=item]")));
+		step(300, () -> server(server -> {
+			ShowcaseRunFilmWorks.time(server.overworld(), engine);
+			ShowcaseRunFilmTrain.ready(server.overworld(), engine);
+		}));
+		// The wheel cranks the hero on its own diesel; the works are let in when it runs
+		step(420, () -> server(server -> ShowcaseRunFilmWater.starter(server.overworld(), engine, true)));
+		step(680, () -> server(server -> ShowcaseRunFilmWater.starter(server.overworld(), engine, false)));
+		step(740, () -> server(server -> ShowcaseRunFilmWorks.engageClutch(server.overworld(), engine)));
+		step(800, () -> server(server -> ShowcaseRunFilmWing.openGate(server.overworld(), engine)));
+		int first = 1600;
 		int leave = first + STILLS.stream()
 			.limit(leavesAfter)
 			.mapToInt(Still::after)
@@ -212,22 +223,9 @@ final class ShowcaseRunFilm {
 		int end = first + 60 + STILLS.stream()
 			.mapToInt(Still::after)
 			.sum();
-		for (int tick = 240; tick < end; tick += 40)
-			step(tick, ShowcaseRunBuild::fuelUp);
-		for (int tick = 240; tick < end; tick += 20)
-			step(tick, () -> server(server -> ShowcaseRunFilmWorks.work(server.overworld(), engine)));
-		step(300, () -> server(server -> {
-			ShowcaseRunFilmWorks.time(server.overworld(), engine);
-			ShowcaseRunFilmTrain.time(server.overworld(), engine);
-		}));
-		step(620, () -> server(server -> {
-			ShowcaseRunFilmWorks.releaseStarter(server.overworld(), engine);
-			ShowcaseRunFilmTrain.releaseStarter(server.overworld(), engine);
-		}));
 		if (hall && ShowcaseRunFilmTrain.present())
 			train(leave, end);
-		step(800, () -> server(server -> ShowcaseRunFilmWorks.engageClutch(server.overworld(), engine)));
-		for (int tick : new int[] {610, 790, 900, 1200, 1500, 1900, leave - 1, end - 20})
+		for (int tick : new int[] {410, 500, 560, 620, 670, 730, 790, 900, 1000, 1200, 1500, 1900, leave - 1, end - 20})
 			step(tick, () -> server(server -> ShowcaseRunFilmWorks.report(server.overworld(), engine)));
 		int tick = first;
 		for (Still still : STILLS) {
@@ -238,16 +236,20 @@ final class ShowcaseRunFilm {
 			.stop());
 	}
 
-	/** The train is put together at its station once its engine turns, fills at the dock, and leaves between two stills. */
+	/**
+	 * The dock's shaft starts the locomotive's engine and is taken away; the train is put together at its station, fills at the dock,
+	 * and leaves between two stills.
+	 */
 	private static void train(int leave, int end) {
-		step(660, () -> server(server -> ShowcaseRunFilmTrainDriver.station(server.overworld(), engine)));
-		step(720, () -> server(server -> ShowcaseRunFilmTrainDriver.assemble(server.overworld(), server.getPlayerList()
+		step(820, () -> server(server -> ShowcaseRunFilmTrain.starter(server.overworld(), engine, true)));
+		step(1080, () -> server(server -> ShowcaseRunFilmTrain.starter(server.overworld(), engine, false)));
+		step(1100, () -> server(server -> ShowcaseRunFilmTrain.uncouple(server.overworld(), engine)));
+		step(1110, () -> server(server -> ShowcaseRunFilmTrainDriver.station(server.overworld(), engine)));
+		step(1170, () -> server(server -> ShowcaseRunFilmTrainDriver.assemble(server.overworld(), server.getPlayerList()
 			.getPlayers()
 			.get(0), engine)));
-		// Coupling pulls the cars together, so it waits until the hatch at the dock has done its work
-		step(leave - 40, () -> server(server -> ShowcaseRunFilmTrainDriver.couple()));
-		step(leave, () -> server(server -> ShowcaseRunFilmTrainDriver.drive(trainRpm)));
-		for (int tick = 740; tick < end; tick += tick < leave ? 200 : 20)
+		step(leave, () -> server(server -> ShowcaseRunFilmTrainDriver.drive(trainPower)));
+		for (int tick = 1190; tick < end; tick += tick < leave ? 200 : 20)
 			step(tick, () -> server(server -> ShowcaseRunFilmTrainDriver.report(server.overworld(), engine)));
 		for (int tick = leave; tick < end; tick += 5)
 			step(tick, () -> server(server -> ShowcaseRunFilmTrainDriver.watch(engine)));
