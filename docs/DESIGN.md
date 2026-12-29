@@ -1886,7 +1886,7 @@ The plan and what each stage measured are in [ROADMAP-3.0.md](ROADMAP-3.0.md); t
 | Flash and valves | `content.cylinder.TwoStrokeLook`, `CylinderCycle`, `EnginePoses` | The one-turn cycle is mapped onto the four-stroke one the drawing code knows; a blown head draws two exhaust valves |
 | Gas and smoke | `content.cylinder.CylinderGas`, `ExhaustLook` | Charge comes in at the ports; a crankcase engine's smoke is blue and leaves by them |
 | Firing counts | `EngineSound.TwoStrokes` | Sent with the engine's summary, so puffs, exhaust jets, rumble and roar count a firing each turn |
-| Voices | `content.NoteTwoStroke` | A slow pop (plant oil or any compression crankcase), a ring-ding that misses at light load (spark), a howl (blown). An engine takes one when at least a quarter of its cylinders are two-strokes |
+| Voices | `content.NoteTwoStroke` | A slow pop (plant oil or any compression crankcase), a ring-ding that misses at light load (spark), a howl (blown). An engine takes one when at least a quarter of its cylinders are two-strokes. Packed, such an engine keeps its exhaust runs as built where other packs shorten theirs (`EngineSound.shrunk`): halved, the rings bubbled (author, 2026-12-29) |
 | Page | `ponder.PortedScenes`, `CEAdvancements` | A Ponder scene and three advancements, each for running one of the three engines |
 
 The voices and the looks have not been judged by the author.

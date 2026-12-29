@@ -128,6 +128,21 @@ class EngineSoundTest {
 			.plain());
 	}
 
+	/** A pack's shorter pipes are a four-stroke's alone: halved, a two-stroke's bubbled. */
+	@Test
+	void onlyAFourStrokeIsShrunkToShorterPipes() {
+		EngineSound four = new EngineSound(new int[4], new float[] {0.6f}, false, 1, 0);
+		assertEquals(0.3f, four.shrunk(2).pipes()[0], 1e-6f);
+		for (EngineSound.TwoStrokes two : new EngineSound.TwoStrokes[] {new EngineSound.TwoStrokes(2, 0),
+			new EngineSound.TwoStrokes(0, 2)})
+			for (int divisor : new int[] {2, 4, 8})
+				assertEquals(0.6f, four.stroked(two).shrunk(divisor).pipes()[0], 1e-6f);
+		// One two-stroke among four-strokes is heard as them, and shrinks with them
+		EngineSound mostly = new EngineSound(new int[5], new float[] {0.6f}, false, 1, 0)
+			.stroked(new EngineSound.TwoStrokes(1, 0));
+		assertEquals(0.3f, mostly.shrunk(2).pipes()[0], 1e-6f);
+	}
+
 	@Test
 	void aPlainEngineHasNothingNewToSync() {
 		assertTrue(EngineSound.NONE.plain());
