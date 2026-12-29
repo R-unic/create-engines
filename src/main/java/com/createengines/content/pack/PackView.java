@@ -1,9 +1,9 @@
 package com.createengines.content.pack;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -13,6 +13,7 @@ import com.createengines.engine.topology.GearRatios;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -31,7 +32,8 @@ public final class PackView {
 	private @Nullable SchematicLevel level;
 	private @Nullable List<double[]> boxes;
 	private @Nullable Map<BlockPos, Float> ratios;
-	private final Map<BlockPos, VoxelShape> cells = new HashMap<>();
+	/** Asked for from any thread: a client meshes the blocks round a pack on several at once, and each asks for its outline. */
+	private final Map<BlockPos, VoxelShape> cells = new ConcurrentHashMap<>();
 
 	public PackView(PackedDesign seen, Level template) {
 		this.seen = seen;
@@ -45,9 +47,27 @@ public final class PackView {
 
 	/** The design's blocks in their own level for drawing, its lowest corner at the origin, so it is drawn where it is put. */
 	public SchematicLevel level() {
-		if (level == null)
-			level = seen.buildSeen(template, BlockPos.ZERO);
+		if (level == null) {
+			level = new Unlit(template);
+			seen.fillSeen(level, BlockPos.ZERO, template);
+		}
 		return level;
+	}
+
+	/**
+	 * A level whose mesh is made in the dark. A mesh keeps the light it is made in and is never drawn darker than that, and a
+	 * {@link SchematicLevel} is as bright as day, so without this a pack would glow in an unlit room. A block that shines still does.
+	 */
+	private static final class Unlit extends SchematicLevel {
+
+		private Unlit(Level template) {
+			super(BlockPos.ZERO, template);
+		}
+
+		@Override
+		public int getBrightness(LightLayer layer, BlockPos pos) {
+			return renderMode ? 0 : super.getBrightness(layer, pos);
+		}
 	}
 
 	/**
@@ -79,18 +99,21 @@ public final class PackView {
 
 	/** The outline of the casing's cell at {@code cell}, counted from the casing's corner, at {@code size}; empty where nothing is. */
 	public VoxelShape outline(PackSize size, BlockPos cell) {
-		return cells.computeIfAbsent(cell, at -> {
-			VoxelShape shape = Shapes.empty();
-			for (double[] box : PackOutline.cell(boxes(), size.divisor(), new int[] {at.getX(), at.getY(), at.getZ()}))
-				shape = Shapes.or(shape, Shapes.box(box[0], box[1], box[2], box[3], box[4], box[5]));
-			return shape.optimize();
-		});
+		VoxelShape known = cells.get(cell);
+		if (known != null)
+			return known;
+		VoxelShape shape = Shapes.empty();
+		for (double[] box : PackOutline.cell(boxes(), size.divisor(), new int[] {cell.getX(), cell.getY(), cell.getZ()}))
+			shape = Shapes.or(shape, Shapes.box(box[0], box[1], box[2], box[3], box[4], box[5]));
+		shape = shape.optimize();
+		cells.put(cell.immutable(), shape);
+		return shape;
 	}
 
 	/** The full-size design's own boxes, counted from its lowest corner. */
-	private List<double[]> boxes() {
+	private synchronized List<double[]> boxes() {
 		if (boxes == null) {
-			boxes = new ArrayList<>();
+			List<double[]> found = new ArrayList<>();
 			BlockPos corner = PackedEngine.CORNER;
 			SchematicLevel shaped = seen.buildSeen(template, corner);
 			for (PackedDesign.Entry entry : seen.entries()) {
@@ -99,10 +122,11 @@ public final class PackView {
 				for (AABB box : state.getShape(shaped, pos)
 					.toAabbs()) {
 					BlockPos in = entry.offset();
-					boxes.add(new double[] {in.getX() + box.minX, in.getY() + box.minY, in.getZ() + box.minZ, in.getX() + box.maxX,
+					found.add(new double[] {in.getX() + box.minX, in.getY() + box.minY, in.getZ() + box.minZ, in.getX() + box.maxX,
 						in.getY() + box.maxY, in.getZ() + box.maxZ});
 				}
 			}
+			boxes = found;
 		}
 		return boxes;
 	}

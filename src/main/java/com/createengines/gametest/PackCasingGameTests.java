@@ -1,6 +1,12 @@
 package com.createengines.gametest;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.cylinder.CylinderBlockEntity;
@@ -19,6 +25,7 @@ import com.createengines.registry.CEPackBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -27,6 +34,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -155,6 +163,50 @@ public class PackCasingGameTests {
 		helper.succeed();
 	}
 
+	/** A client meshes the blocks round a pack on several threads, and each asks what the pack covers. */
+	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
+	public static void anyThreadMayAskForTheOutline(GameTestHelper helper) {
+		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		BlockPos corner = pack.casing()
+			.corner(pack.getBlockPos());
+		List<BlockPos> cells = pack.casing()
+			.positions(pack.getBlockPos())
+			.stream()
+			.map(pos -> pos.subtract(corner))
+			.toList();
+		PackedDesign seen = pack.view()
+			.seen();
+		int threads = 8;
+		ExecutorService pool = Executors.newFixedThreadPool(threads);
+		try {
+			for (int round = 0; round < 40; round++) {
+				PackView view = new PackView(seen, helper.getLevel());
+				CyclicBarrier together = new CyclicBarrier(threads);
+				List<Future<?>> asked = new ArrayList<>();
+				for (int i = 0; i < threads; i++)
+					asked.add(pool.submit(() -> {
+						together.await();
+						for (BlockPos cell : cells)
+							view.outline(PackSize.HALF, cell);
+						return null;
+					}));
+				for (Future<?> one : asked)
+					one.get();
+				for (BlockPos cell : cells)
+					helper.assertTrue(view.outline(PackSize.HALF, cell)
+						.toAabbs()
+						.equals(pack.view()
+							.outline(PackSize.HALF, cell)
+							.toAabbs()), "The outline of " + cell + " is not the one a single thread makes");
+			}
+		} catch (InterruptedException | ExecutionException e) {
+			throw new GameTestAssertException("Asked by several threads, the outline failed: " + e.getCause());
+		} finally {
+			pool.shutdownNow();
+		}
+		helper.succeed();
+	}
+
 	private static AABB union(AABB all, AABB part) {
 		return all == null ? part : all.minmax(part);
 	}
@@ -199,6 +251,23 @@ public class PackCasingGameTests {
 				.stream()
 				.anyMatch(ratio -> Math.abs(ratio) == 0.5f), "The camshaft turns at half the crank's speed: " + view.ratios());
 			helper.assertTrue(Math.abs(tag.getFloat("Turning")) > 0, "The client is told how fast the crank turns");
+			helper.succeed();
+		});
+	}
+
+	/** Its mesh keeps the light it is made in, so it is made in none; it is drawn in the light the pack stands in. */
+	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
+	public static void theMiniatureHasNoLightOfItsOwn(GameTestHelper helper) {
+		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		helper.runAfterDelay(20, () -> {
+			var registries = helper.getLevel()
+				.registryAccess();
+			var look = new PackView(PackedDesign.load(pack.getUpdateTag(registries)
+				.getCompound("Look"), registries), helper.getLevel()).level();
+			// As Create's SchematicRenderer sets it while it makes the mesh
+			look.renderMode = true;
+			for (LightLayer layer : LightLayer.values())
+				helper.assertTrue(look.getBrightness(layer, BlockPos.ZERO) == 0, "The mesh is made with light of its own: " + layer);
 			helper.succeed();
 		});
 	}
