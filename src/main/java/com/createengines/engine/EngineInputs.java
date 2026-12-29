@@ -410,6 +410,8 @@ final class EngineInputs {
 		boolean fitted = target < Double.MAX_VALUE;
 		if (fitted) {
 			throttleMoved |= governedTarget != Double.MAX_VALUE && target != governedTarget;
+			if (governedTarget != Double.MAX_VALUE && target < governedTarget)
+				engine.sim.liftOff(target / EngineController.speedScale());
 			governedTarget = target;
 		}
 		double position = 1;

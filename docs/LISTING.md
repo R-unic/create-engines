@@ -312,6 +312,10 @@ changes how an existing engine behaves says so in its changelog. More on
   the throttle opens and dies down over about two as it shuts, its crack and growl with it. A load coming onto or off the
   shaft is heard the same way, and the bark of a stabbed throttle is much softer. The overrun's pops still come as soon as you
   let off. No ID, key or setting changed.
+- Changed (existing engines slow down faster), **letting off the throttle slows the engine**: it used to coast down on its
+  friction alone and took many seconds to fall. After a Throttle or a fuel rack is closed, or a Governor turned down, it now
+  loses speed two to three times as fast, to the same speed as before. Climbing, idling and running under load are as they
+  were. New server setting `crankshaft.liftOffBraking` (3 by default, 1 to 5): 1 is the old coast.
 - Changed, **turbos and superchargers breathe**: a turbo's whistle was close to a pure tone and is now singing air, never quite
   still, with the blades chopping the rush round it; a supercharger's whir comes a lobeful at a time under the same whine.
   Letting off the throttle, or opening a wastegate, now makes the compressor flutter: a quick run of soft bursts that slows

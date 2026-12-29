@@ -35,7 +35,7 @@ public final class ConfigCarryOver {
 	 */
 	public static final Set<String> ADDED_SINCE_REGROUP = Set.of("altitude.biomeIntakeAir", "induction.nitrousGain", "induction.nitrousUse", "heat.propWash",
 		"power.smoothRoughness", "transmission.firstGearRatio", "transmission.reverseRatio", "crankshaft.quickThrottle",
-		"fuel.fuelFireLeavesFire");
+		"crankshaft.liftOffBraking", "fuel.fuelFireLeavesFire");
 
 	/** Under {@code [meta]}: the major version whose changed defaults a server file has had. */
 	public static final String DEFAULTS_KEY = "defaults";

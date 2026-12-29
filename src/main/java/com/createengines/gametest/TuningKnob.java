@@ -15,6 +15,7 @@ record TuningKnob(String name, Consumer<Double> set, double min, double max) {
 		new TuningKnob("torsionalFlex", v -> Tuning.torsionalFlex = v, 0, 2),
 		new TuningKnob("wearRate", v -> Tuning.wearRate = v, 0, 10),
 		new TuningKnob("revResponse", v -> Tuning.revResponse = v, 0.5, 4),
+		new TuningKnob("liftOffBraking", v -> Tuning.liftOffBraking = v, 1, 5),
 		new TuningKnob("coolingBonus", v -> Tuning.coolingBonus = v, 0, 3),
 		new TuningKnob("overheatPenalty", v -> Tuning.overheatPenalty = v, 0, 1),
 		new TuningKnob("heatPerFuel", v -> Tuning.heatPerFuel = v, 0, 10),

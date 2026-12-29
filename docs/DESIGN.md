@@ -625,6 +625,18 @@ author asked for faster revving as an option, leaving existing builds alone. `cr
 the crank is stepped with (`EngineSimulation`, and the ripple it predicts); the inertia goggles show is unchanged. Gas
 work and friction are untouched, so the extra ripple, and the rating roughness takes for it, follow from the physics.
 
+**Lift-off braking (2026-12-28, asked for by the author).** An engine climbs on combustion but fell only on its friction, so
+a lifted one coasted for many seconds. After the throttle or rack is closed, or a governor turned down, `Overrun` takes the
+torque the engine is falling short by (the cylinders' work less friction and load, over the last cycle's worth of crank
+travel) and brakes with it `crankshaft.liftOffBraking - 1` times over (3 by default; 1 is the earlier behaviour), so it falls
+up to that many times as fast to the speed it would have settled at. It tapers as the shortfall goes, is nothing under 60 RPM, so it
+stalls nothing, and nothing on a crank something else is turning; a governor turned down is braked less from 40% above the
+new speed and not at all at it. Nor is an engine braked while it misses (fuel in, no light), or a governed rotary whose
+shut throttle draws charges too lean to light ran down and stalled. A climb, a steady speed and a load dragging an engine
+down are untouched. Measured on a
+six with precision parts at `revResponse` 4, four fifths of the drop from full throttle to the idle stop: 3.5 s before,
+1.3 s now, with about the same dip under the settled speed as before.
+
 **Finer settings (2026-11-28).** The author asked for as much as possible to be configurable. The new ones are all
 multipliers on a shipped figure, applied at the one place that figure is used, with a default of 1 so no existing build
 moves (`compat/behaviour.txt` records every default). The sim reads `engine/sim/Balance`, a second set of plain fields

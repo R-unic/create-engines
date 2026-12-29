@@ -32,6 +32,9 @@ public final class Tuning {
 	/** {@code crankshaft.quickThrottle}: a throttle opened further tops up air already trapped in a cylinder, see {@link CylinderModel}. */
 	public static volatile boolean quickThrottle = true;
 
+	/** {@code crankshaft.liftOffBraking}: how many times as fast a lifted engine loses speed, see {@link Overrun}. */
+	public static volatile double liftOffBraking = 3;
+
 	public static volatile boolean forcedInduction = true;
 	public static volatile boolean sparkFouling = true;
 	public static volatile boolean oilDilution = true;
@@ -97,6 +100,7 @@ public final class Tuning {
 		torsionalFlex = 1;
 		revResponse = 1;
 		quickThrottle = true;
+		liftOffBraking = 3;
 		forcedInduction = true;
 		sparkFouling = true;
 		oilDilution = true;

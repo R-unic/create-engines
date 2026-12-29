@@ -576,9 +576,11 @@ tuning:forcedInduction	true
 tuning:fuelConsumption	1.0
 tuning:fuelFire	true
 tuning:fuelFireByVolatility	true
+tuning:fuelFireLeavesFire	true
 tuning:heatPerFuel	1.0
 tuning:heatRecovery	1.0
 tuning:heatRecoveryEnabled	true
+tuning:liftOffBraking	3.0
 tuning:meterAllHeads	false
 tuning:oilAgeing	true
 tuning:oilDilution	true

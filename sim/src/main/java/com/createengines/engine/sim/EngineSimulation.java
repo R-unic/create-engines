@@ -31,10 +31,6 @@ public final class EngineSimulation {
 	static final double STEPS_PER_TICK = 64;
 	/** Below this the crank is considered stopped. */
 	private static final double STALL_OMEGA = rpmToOmega(2);
-	/** Oil strength lost per rotor cycle, times how far the unburned share of the fuel is past what counts as rich. */
-	private static final double DILUTION_PER_CYCLE = 0.06;
-	/** Oil strength regained per rotor cycle spent burning what it is given. */
-	private static final double BOIL_OFF_PER_CYCLE = 0.04;
 	/** Crank degrees {@link #carryThrough} holds the speed for: two cycles, time for every cylinder to breathe in and fire. */
 	private static final double CARRY_DEGREES = 2 * SimMath.CYCLE;
 
@@ -115,6 +111,7 @@ public final class EngineSimulation {
 	/** The speed seen from outside; nothing in the simulation reads it. */
 	private final MeanSpeed meanSpeed = new MeanSpeed();
 	private final SlidingSpeed slidingSpeed = new SlidingSpeed();
+	private final Overrun overrun = new Overrun();
 
 	public EngineSimulation(List<CylinderModel> cylinders, double baseInertia, double baseFriction) {
 		this(cylinders, baseInertia, baseFriction, 0);
@@ -187,6 +184,7 @@ public final class EngineSimulation {
 			omega = Math.max(omega, floorOmega);
 		}
 		measureFriction();
+		overrun.pedal(cylinders);
 		double turning = turningInertia(inertia);
 		double remaining = TICK;
 		while (remaining > 1e-9 && omega > STALL_OMEGA) {
@@ -196,6 +194,10 @@ public final class EngineSimulation {
 			double gasWork = advance(delta, dt);
 			double friction = stepFrictionTorque() * radians;
 			double energy = 0.5 * turning * omega * omega + gasWork - friction - loadTorque * radians;
+			overrun.turn(gasWork - friction - loadTorque * radians, delta);
+			// A crank something outside is turning is not braked: the clutch would only have to make it up
+			if (!(floorOmega > STALL_OMEGA))
+				energy -= overrun.torque(omega) * radians;
 			cycleFrictionWork += friction;
 			tickFrictionWork += friction;
 			// Not cranking work: nothing outside is turning the engine, it only keeps the speed it already had
@@ -437,7 +439,8 @@ public final class EngineSimulation {
 		hasCompletedCycle = true;
 		cycleMeanOmega = cycleTime > 0 ? mean : 0;
 		cycleMeanSeconds = cycleTime;
-		washOil();
+		if (washesOil)
+			OilWash.cycle(sources, lubrication);
 
 		cycleProgress = 0;
 		cycleGasWork = 0;
@@ -446,36 +449,6 @@ public final class EngineSimulation {
 		cycleOmegaMax = 0;
 		cycleFuel = 0;
 		cycleTime = 0;
-	}
-
-	/**
-	 * Fuel the cylinders failed to burn washes the oil off their walls and into the sump, thinning it for every part of
-	 * the engine however well it is supplied; an engine that burns what it is given boils the fuel back out. Fuel is
-	 * only counted from cylinders that took some in, so one with nothing injected neither washes nor cleans.
-	 */
-	private void washOil() {
-		if (!washesOil)
-			return;
-		double unburned = 0;
-		int injecting = 0;
-		for (int i = 0; i < sources.size(); i++) {
-			double fraction = sources.get(i).unburnedFraction();
-			if (fraction < 0)
-				continue;
-			injecting++;
-			unburned += fraction;
-		}
-		if (injecting == 0)
-			return;
-		double mean = unburned / injecting;
-		if (!Tuning.oilDilution) {
-			lubrication.setDilution(0);
-			return;
-		}
-		if (mean > Mixture.RICH_UNBURNED)
-			lubrication.dilute((mean - Mixture.RICH_UNBURNED) * DILUTION_PER_CYCLE * Balance.oilDilutionRate);
-		else
-			lubrication.boilOff(BOIL_OFF_PER_CYCLE);
 	}
 
 	private void stall() {
@@ -493,6 +466,7 @@ public final class EngineSimulation {
 		cycleFuel = 0;
 		cycleTime = 0;
 		carryDegrees = 0;
+		overrun.forget();
 	}
 
 	public double frictionTorque() {
@@ -684,6 +658,7 @@ public final class EngineSimulation {
 		cycleMeanSeconds = old.cycleMeanSeconds;
 		meanSpeed.copyFrom(old.meanSpeed);
 		slidingSpeed.copyFrom(old.slidingSpeed);
+		overrun.copyFrom(old.overrun);
 	}
 
 	public List<Camshaft> camshafts() {
@@ -727,6 +702,11 @@ public final class EngineSimulation {
 	/** Tells {@link #slidingRpm()} whether the throttle was asked to move this tick, so it can stop carrying a climb forward once it has not. */
 	public void noteThrottle(boolean moved) {
 		slidingSpeed.throttle(moved, TICK);
+	}
+
+	/** A governor was turned down to hold {@code rpm}: brakes as a closed throttle does, see {@link Tuning#liftOffBraking}. */
+	public void liftOff(double rpm) {
+		overrun.turnedDown(rpm);
 	}
 
 	/** As {@link #meanRpm}, but with no more than a cycle's lag, and that carried forward by the climb (see {@link SlidingSpeed}). */
