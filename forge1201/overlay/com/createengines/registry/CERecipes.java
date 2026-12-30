@@ -2,6 +2,7 @@ package com.createengines.registry;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.NewPartIngredient;
+import com.createengines.content.WornPartIngredient;
 import com.createengines.content.refinery.RefiningRecipe;
 import com.createengines.forge.shim.CopyCarriedData;
 
@@ -47,7 +48,10 @@ public final class CERecipes {
 		modEventBus.addListener((RegisterEvent event) -> {
 			if (event.getRegistryKey()
 				.equals(Registries.RECIPE_SERIALIZER))
+			{
 				CraftingHelper.register(CreateEngines.asResource("new_part"), NewPartIngredient.Serializer.INSTANCE);
+				CraftingHelper.register(CreateEngines.asResource("worn_part"), WornPartIngredient.Serializer.INSTANCE);
+			}
 		});
 	}
 }

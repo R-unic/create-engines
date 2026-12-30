@@ -194,6 +194,16 @@ public final class WearScenes {
 				.topOf(2, 3, 3))
 			.placeNearTarget();
 		scene.idle(140);
+
+		scene.overlay()
+			.showText(130)
+			.attachKeyFrame()
+			.colored(PonderPalette.GREEN)
+			.text("Old parts can be crushed on Crushing Wheels for some of their materials. Wash the Engine Scrap with a fan for iron. A worn part gives less, and a thrown rod's wreckage or a scrapped head can be crushed too.")
+			.pointAt(util.vector()
+				.centerOf(2, 2, 3))
+			.placeNearTarget();
+		scene.idle(140);
 		scene.markAsFinished();
 	}
 }

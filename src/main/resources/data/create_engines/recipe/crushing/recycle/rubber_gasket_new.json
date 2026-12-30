@@ -1,0 +1,16 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:rubber_gasket",
+      "up_to": 0.1
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "minecraft:dried_kelp"
+    }
+  ]
+}

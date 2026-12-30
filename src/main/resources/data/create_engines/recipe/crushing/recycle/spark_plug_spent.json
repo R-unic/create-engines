@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:spark_plug",
+      "above": 0.75,
+      "up_to": 1.0
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "chance": 0.75,
+      "id": "create_engines:engine_scrap"
+    },
+    {
+      "chance": 0.06,
+      "id": "minecraft:quartz"
+    },
+    {
+      "chance": 0.06,
+      "id": "minecraft:redstone"
+    }
+  ]
+}

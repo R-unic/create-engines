@@ -21,6 +21,9 @@ cam_lobe: inline6_pass
 camshaft: inline6_pass
 cast_flywheel: first_rises
 compost_cake: skip - an item, a step on the way to nitre
+engine_scrap: later - a shot of worn parts going through Crushing Wheels and the scrap being washed
+engine_wreckage: skip - an item a wear mode failure leaves
+scrapped_head: skip - an item a wear mode failure leaves
 compression_brake: compression_brake
 compression_condenser: nitrous_column
 coolant: skip - fluid

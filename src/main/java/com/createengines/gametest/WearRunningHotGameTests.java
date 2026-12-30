@@ -126,7 +126,8 @@ public class WearRunningHotGameTests {
 			helper.assertTrue(WearFailures.count(summary(helper).failures(), WearFailures.Kind.HEAD_WARPED) == 1,
 				"counted for the Black Box: " + summary(helper).failures());
 			var drops = Block.getDrops(helper.getBlockState(HEAD), helper.getLevel(), helper.absolutePos(HEAD), head(helper));
-			helper.assertTrue(drops.isEmpty(), "a warped head is scrap: " + drops);
+			helper.assertTrue(drops.size() == 1 && drops.get(0)
+				.is(CEItems.SCRAPPED_HEAD.get()), "a warped head is scrap: " + drops);
 			helper.assertTrue(!head(helper).service(), "and no kit flattens it");
 			helper.succeed();
 		});
