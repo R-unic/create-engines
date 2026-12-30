@@ -233,7 +233,8 @@ changes how an existing engine behaves says so in its changelog. More on
   Alternator in the design charges its batteries, and what it takes is stress on the pack's shaft, never more than the
   engine makes, so the pack's capacity stays its engine's; a spark pack whose
   battery is flat starts from a drive or a Hand Crank on its starter, which charges it as it cranks. Gears or a chain on
-  the pack's shaft change the speed it turns at, not the stress it offers. An Encased Fan built into the design blows on
+  the pack's shaft change the speed it turns at, not the stress it offers. After a throttle change the shaft takes a new
+  speed at most every half second, not every quarter second as a full engine's may. An Encased Fan built into the design blows on
   its Radiators, and its stress is on the pack's shaft too; a Radiator with a clear line out of the design also takes the air
   from a fan at that side of the casing, and every Radiator in a pack on a moving Sable structure takes its wind. A Black
   Box in the design records the engine, to be read once it is unpacked. The pack's goggles carry the readouts of the Oil

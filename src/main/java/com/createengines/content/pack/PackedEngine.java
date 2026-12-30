@@ -43,7 +43,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * saved motion, so it stands until a starter against its casing turns it over ({@link EngineMount}); one that is only measured
  * or tried has its crank already turning;</li>
  * <li>every kinetic block of the drive line is given its speed from the crank's, through the ratios Create's own propagation
- * gives ({@link GearRatios}), since no network sets them;</li>
+ * gives ({@link GearRatios}), since no network sets them: the crank joins none, so only its engine says how fast it turns
+ * ({@link CrankshaftBlockEntity#updateGeneratedRotation});</li>
  * <li>the world around the engine (air, biome, pollution) is read at the block the pack stands in, and the size is applied to
  * the cylinders and the radiators, both through an {@link EngineAnchor}.</li>
  * </ul>

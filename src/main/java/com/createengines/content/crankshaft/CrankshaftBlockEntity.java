@@ -13,6 +13,7 @@ import com.createengines.content.display.EngineReadout;
 import com.createengines.content.effects.EngineAmbience;
 import com.createengines.content.effects.EngineEffects;
 import com.createengines.content.effects.MechanicalNoise;
+import com.createengines.content.pack.DesignLevel;
 import com.createengines.config.CEClientConfig;
 import com.createengines.engine.Diagnosis;
 import com.createengines.engine.EngineAnchor;
@@ -446,13 +447,27 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 	}
 
 	/**
-	 * A packed engine's crank keeps the stress its pack hands it ({@link #mountedStress}): the few blocks its own level joins
-	 * are no line, and alternators asking more than the engine makes must not overstress it.
+	 * A packed engine's crank joins no network of Create's: its pack turns the drive line itself and hands it what the line
+	 * asks ({@link #mountedStress}). A network inside the design could only disagree with that: Create would have a part in it
+	 * drive the crank, or zero the crank of a running engine, stopping the pack's shaft until its speed was sent again.
 	 */
 	@Override
-	public void updateFromNetwork(float maxStress, float currentStress, int networkSize) {
-		if (anchor == null)
-			super.updateFromNetwork(maxStress, currentStress, networkSize);
+	public void updateGeneratedRotation() {
+		if (!(level instanceof DesignLevel)) {
+			super.updateGeneratedRotation();
+			return;
+		}
+		float previous = getTheoreticalSpeed();
+		if (previous == publishedSpeed)
+			return;
+		setSpeed(publishedSpeed);
+		onSpeedChanged(previous);
+	}
+
+	@Override
+	public void attachKinetics() {
+		if (!(level instanceof DesignLevel))
+			super.attachKinetics();
 	}
 
 	@Override
