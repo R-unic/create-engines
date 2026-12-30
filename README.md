@@ -64,7 +64,7 @@ bucket or Jerry Can works by hand. With Create: Pipes'n Physics, tanks above or 
 out but used oil, through the underside or to a pump sucking on it, and an Oil Sump in the world does the same; heads, rotor housings and Radiators fill
 the same way, and pipes draw nothing back out of them. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:
 Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D grid, belts and chains included, with undo, a preview of each block,
-rows drawn by dragging and the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint.
+rows drawn by dragging, the whole engine turned or slid across the grid at a click, and its torque, power and fuel use worked out before you pack it, or load a Blueprint.
 It lists what is wrong with a build, outlines the blocks and takes the view to them, down to why a cylinder does not fire.
 Its dyno tab draws the curves at all three sizes, its run tab lets you try the engine under load before packing, and draft mode designs with parts you have not made yet.
 In the wear mode a placed pack is serviced where it stands, by using a Service Kit or a new part on it, and the designer

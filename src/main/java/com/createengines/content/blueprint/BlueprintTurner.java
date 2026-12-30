@@ -61,7 +61,11 @@ public final class BlueprintTurner {
 	 * {@link Mirror#NONE}. Decided from the primary crankshaft, which the blueprint holds at its origin.
 	 */
 	public static Mirror mirrorFor(Blueprint blueprint, Rotation rotation) {
-		Axis axis = crankAxis(blueprint);
+		return mirrorFor(crankAxis(blueprint), rotation);
+	}
+
+	/** The mirror a turn needs for an engine whose crank lies along {@code axis}: see {@link #mirrorFor(Blueprint, Rotation)}. */
+	public static Mirror mirrorFor(@Nullable Axis axis, Rotation rotation) {
 		if (axis == null || axis == Axis.Y)
 			return Mirror.NONE;
 		Direction positive = Direction.get(Direction.AxisDirection.POSITIVE, axis);
@@ -107,7 +111,8 @@ public final class BlueprintTurner {
 			if (part.block()
 				.endsWith("crank_throw") && part.dials()
 					.containsKey("throw_angle")) {
-				Integer angle = throwAngle(part, state, turned, rotation, mirror);
+				Integer angle = throwDial(state, turned, part.dials()
+					.get("throw_angle"), rotation, mirror);
 				if (angle == null)
 					return null;
 				dials = new TreeMap<>(dials);
@@ -147,15 +152,14 @@ public final class BlueprintTurner {
 	 * The throw angle dial after the turn: the crank pin's direction is carried through the same mirror and turn as the block
 	 * and read against the new axis. Null if the result is not a whole number of steps (it is always, for quarter turns).
 	 */
-	private static @Nullable Integer throwAngle(Blueprint.Part part, BlockState before, BlockState after, Rotation rotation, Mirror mirror) {
+	public static @Nullable Integer throwDial(BlockState before, BlockState after, int dial, Rotation rotation, Mirror mirror) {
 		Axis from = before.getOptionalValue(BlockStateProperties.AXIS)
 			.orElse(null);
 		Axis to = after.getOptionalValue(BlockStateProperties.AXIS)
 			.orElse(null);
 		if (from == null || to == null)
 			return null;
-		double angle = turnedAngle(from, to, part.dials()
-			.get("throw_angle") * CrankshaftBlockEntity.THROW_ANGLE_STEP, rotation, mirror);
+		double angle = turnedAngle(from, to, dial * CrankshaftBlockEntity.THROW_ANGLE_STEP, rotation, mirror);
 		double steps = angle / CrankshaftBlockEntity.THROW_ANGLE_STEP;
 		long whole = Math.round(steps);
 		if (Math.abs(steps - whole) > 1e-3)

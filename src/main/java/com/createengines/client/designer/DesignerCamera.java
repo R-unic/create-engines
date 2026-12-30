@@ -1,5 +1,7 @@
 package com.createengines.client.designer;
 
+import net.minecraft.core.Direction;
+
 /**
  * The designer editor's camera: it circles a point of the designer, looking straight along its line of sight (no perspective), and
  * turns a point of the screen into the ray through the design under it. Positions are in cells, screen places in pixels. Plain
@@ -56,6 +58,16 @@ public final class DesignerCamera {
 
 	public double centreZ() {
 		return centreZ;
+	}
+
+	/** The way across the floor nearest to rightward in the view. */
+	public Direction rightward() {
+		return switch (Math.floorMod((int) Math.round(yaw / 90), 4)) {
+			case 0 -> Direction.EAST;
+			case 1 -> Direction.SOUTH;
+			case 2 -> Direction.WEST;
+			default -> Direction.NORTH;
+		};
 	}
 
 	public void turn(double aboutY, double down) {

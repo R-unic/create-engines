@@ -60,6 +60,10 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 	public static final int DRAFT = 16;
 	/** Build a draft with the item whose registry number is {@link #argument}, or with -1 with nothing. */
 	public static final int HOLD = 17;
+	/** The whole build a quarter turn about the vertical: {@link #argument} 1 clockwise seen from above, -1 the other way. */
+	public static final int ROTATE = 18;
+	/** The whole build one cell the way of the {@link Direction} numbered {@link #argument}. */
+	public static final int NUDGE = 19;
 
 	/** Most asks of one player answered in a tick: more than any hand makes, and no more work than a tick bears. */
 	static final int PER_TICK = 4;
@@ -213,6 +217,19 @@ public record DesignerAction(int container, int kind, int argument, BlockPos cel
 			}
 			case PRINT -> {
 				return DesignerAssembly.print(player, designer);
+			}
+			case ROTATE -> {
+				if (argument != 1 && argument != -1 || !DesignerShift.turn(player, designer.build(), argument > 0))
+					return false;
+				designer.changed();
+				return true;
+			}
+			case NUDGE -> {
+				if (argument < 0 || argument >= Direction.values().length
+					|| !DesignerShift.nudge(player, designer.build(), Direction.from3DDataValue(argument)))
+					return false;
+				designer.changed();
+				return true;
 			}
 			case PICK -> {
 				return DesignerPick.pick(player, designer, cell, hand);

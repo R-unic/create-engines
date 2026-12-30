@@ -206,6 +206,12 @@ final class DesignerViewport {
 		return new int[] {highX - lowX + 1, highY - lowY + 1, highZ - lowZ + 1};
 	}
 
+	/** Whether the whole build can be slid one cell {@code way} and stay in the designer. */
+	boolean room(Direction way) {
+		return !all.isEmpty() && all.stream()
+			.allMatch(cell -> DesignerGrid.holds(cell.relative(way)));
+	}
+
 	/** Whether any block stands in a layer. */
 	boolean uses(int which) {
 		for (BlockPos cell : all)

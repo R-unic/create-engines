@@ -31,6 +31,8 @@ final class CEDesignerLang {
 		raw("designer.undo.missing", "To take that back you would have to give back:");
 		raw("designer.undo.free", "That was done in creative mode, so only a creative player can take it back");
 		raw("designer.link.no_belt", "No belt can run between those two shafts");
+		raw("designer.nudge.edge", "The build is at the designer's edge");
+		raw("designer.nudge.floor", "Something in the build stands on the floor, so it cannot be lifted");
 		raw("designer.link.no_chain", "No chain can run that way");
 		raw("designer.link.short", "That loop takes %1$s x %2$s");
 		status();
@@ -205,7 +207,8 @@ final class CEDesignerLang {
 		control("take", "Right click", "Take a block");
 		control("take_part", "Shift + right click", "Take a part out of it");
 		control("pick", "Middle click", "Get more of that block");
-		control("turn", "R", "Turn what you hold or point at");
+		control("turn", "R, Ctrl + R", "Turn a block, or the build");
+		control("nudge", "Ctrl + arrows, Page keys", "Move the build");
 		control("dial", "Ctrl + wheel, Tab", "Set a dial, Tab for the next");
 		control("undo", "Ctrl + Z / Y", "Undo and redo");
 		raw("designer.help.heading.view", "View");
@@ -246,6 +249,14 @@ final class CEDesignerLang {
 		raw("designer.screen.tip.layer", "Work on layer %1$s: hides the ones above, and blocks can stand on nothing");
 		raw("designer.screen.tip.frame", "Bring the whole build into view (F)");
 		raw("designer.screen.tip.corner", "Look from the next corner (C)");
+		raw("designer.screen.pad.turn_right", "Turn the build clockwise (Ctrl+R)");
+		raw("designer.screen.pad.turn_left", "Turn the build anticlockwise (Ctrl+Shift+R)");
+		raw("designer.screen.pad.left", "Move the build left (Ctrl+Left)");
+		raw("designer.screen.pad.right", "Move the build right (Ctrl+Right)");
+		raw("designer.screen.pad.away", "Move the build away (Ctrl+Up)");
+		raw("designer.screen.pad.toward", "Move the build closer (Ctrl+Down)");
+		raw("designer.screen.pad.up", "Lift the build (Ctrl+Page Up)");
+		raw("designer.screen.pad.down", "Lower the build (Ctrl+Page Down)");
 		raw("designer.screen.tip.clear","Take everything off, back into the stash");
 		raw("designer.screen.tip.clear.sure", "Click again to take everything off");
 		raw("designer.screen.tip.stash", "The designer's stash: parts taken off the build come here, and packing pays from here first");

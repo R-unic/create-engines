@@ -23,6 +23,8 @@ final class DesignerButton extends AbstractButton {
 	private BooleanSupplier usable = () -> true;
 	private BooleanSupplier chosen = () -> false;
 	private BooleanSupplier there = () -> true;
+	/** A picture of pixels drawn in place of the word, a row to each string, or null. */
+	private String @Nullable [] art;
 
 	DesignerButton(int x, int y, int width, int height, Component text, @Nullable AllIcons icon, Supplier<Component> hint, Runnable press) {
 		super(x, y, width, height, text);
@@ -47,6 +49,12 @@ final class DesignerButton extends AbstractButton {
 	DesignerButton shown(BooleanSupplier when) {
 		this.there = when;
 		visible = when.getAsBoolean();
+		return this;
+	}
+
+	/** Draws these pixels in place of its word, {@code #} for each one lit; the word is still read out. */
+	DesignerButton art(String[] rows) {
+		art = rows;
 		return this;
 	}
 
@@ -89,6 +97,14 @@ final class DesignerButton extends AbstractButton {
 		}
 		Font font = Minecraft.getInstance().font;
 		int colour = !active ? 0xFF7C756B : lit ? 0xFFFFF6DC : DesignerSkin.TEXT;
+		if (art != null) {
+			int left = x + (width - art[0].length()) / 2, top = y + (height - art.length) / 2;
+			for (int row = 0; row < art.length; row++)
+				for (int column = 0; column < art[row].length(); column++)
+					if (art[row].charAt(column) == '#')
+						graphics.fill(left + column, top + row, left + column + 1, top + row + 1, colour);
+			return;
+		}
 		int room = width - 4, wide = Math.min(room, font.width(getMessage()));
 		DesignerSkin.cut(graphics, font, getMessage(), x + (width - wide + 1) / 2, y + (height - 8) / 2, room, colour);
 	}
