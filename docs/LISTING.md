@@ -241,8 +241,9 @@ changes how an existing engine behaves says so in its changelog. More on
   oil of an Oil Sump in the design and nothing else. A bucket or Jerry Can pours in by hand, and an empty Jerry Can takes the
   used oil out.
   Whatever plugs into a pack is visibly joined to the little engine: a shaft, a pipe, a Starter or a Pack Controller against
-  any face gets a flange there and a link in to the engine, part of the pack's outline, gone when you take the block away.
-  Nothing to craft or place.
+  any face gets a flange there and a way in to the engine, part of the pack's outline, gone when you take the block away.
+  A shaft runs on in, turning, through small gearboxes where it bends; a pipe carries on as copper pipe with its elbows;
+  a Starter and a Pack Controller are wired in by a clamped conduit. Nothing to craft or place.
   With Create: Pipes'n Physics installed, a pack fills from any tank above its inlet and from a pump, however full its oil
   and coolant are, and its fuel, oil and coolant no longer run out into lower or emptier tanks. Used oil then leaves through
   the underside, to a turning pump sucking it out of any face, or by hand.

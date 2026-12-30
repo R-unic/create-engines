@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 public final class PackFittingPath {
 
 	/** The least a fitting runs in from its face before it turns: past its flange. */
-	static final double REACH = 3 / 16d;
+	static final double REACH = 4 / 16d;
 	/** A run shorter than this is not drawn. */
 	static final double SHORTEST = 1 / 32d;
 	/** How far inside the engine's surface a fitting ends, so that it is seen to go in. */

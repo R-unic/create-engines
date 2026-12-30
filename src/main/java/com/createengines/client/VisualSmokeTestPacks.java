@@ -61,6 +61,8 @@ final class VisualSmokeTestPacks {
 	private static final BlockPos FAR_COG = new BlockPos(6, 2, 5);
 	private static final BlockPos PIPE = TestEngine.HEAD.east();
 	private static final List<BlockPos> PACKS = new ArrayList<>();
+	/** The engine as it was first packed, for the pictures of the fittings at the end. */
+	private static final List<PackedDesign> PLAIN = new ArrayList<>();
 
 	private VisualSmokeTestPacks() {
 	}
@@ -95,7 +97,13 @@ final class VisualSmokeTestPacks {
 		boosted(start + 401);
 		designer(start + 805);
 		links(start + 955);
-		STEPS.add(new Step(start + 1050, () -> Minecraft.getInstance()
+		STEPS.add(new Step(start + 1045, () -> {
+			Minecraft.getInstance()
+				.setScreen(null);
+			Minecraft.getInstance().options.hideGui = true;
+		}));
+		VisualSmokeTestPackFittings.run(start + 1050, PLAIN);
+		STEPS.add(new Step(start + 1050 + VisualSmokeTestPackFittings.LASTS, () -> Minecraft.getInstance()
 			.stop()));
 	}
 
@@ -347,6 +355,7 @@ final class VisualSmokeTestPacks {
 			verdict.offenders());
 		PackedDesign design = PackedDesign.capture(level, blocks);
 		PACKS.clear();
+		PLAIN.add(design);
 		for (PackSize size : PackSize.values())
 			setDown(level, design, size);
 	}

@@ -18,6 +18,7 @@ from models.fittings import black_box, compression_condenser, dyno, intake_cores
 from models.flywheel import cast_flywheel, dual_mass_flywheel
 from models.head import head
 from models.induction import supercharger, turbo_port, turbocharger, variable_supercharger, variable_turbocharger
+from models.pack_fitting import pack_fittings
 from models.piston import compression_pistons, forged_piston, piston, piston_rings
 from models.ported import ported_cylinder, precision_ported_cylinder
 from models.plant import flare_stack, radiator, refinery, sump, transmission
@@ -36,7 +37,8 @@ def main():
                  alternator, turbocharger, turbo_port, variable_turbocharger, supercharger, variable_supercharger,
                  cast_flywheel, dual_mass_flywheel, dyno, black_box, intake_cores, transmission, muffler,
                  engine_casing, sump, radiator, refinery, flare_stack, soot_trap, compression_condenser, soot,
-                 jerry_can, designer_models, ported_cylinder, precision_ported_cylinder, cam_follower, cam_bracket):
+                 jerry_can, designer_models, ported_cylinder, precision_ported_cylinder, cam_follower, cam_bracket,
+                 pack_fittings):
         draw()
 
 
