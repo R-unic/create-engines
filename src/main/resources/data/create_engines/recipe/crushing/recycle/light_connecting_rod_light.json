@@ -1,0 +1,26 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:light_connecting_rod",
+      "above": 0.1,
+      "up_to": 0.35
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 2,
+      "id": "create:brass_nugget"
+    },
+    {
+      "chance": 0.25,
+      "id": "create:brass_nugget"
+    },
+    {
+      "chance": 0.38,
+      "id": "create_engines:engine_scrap"
+    }
+  ]
+}

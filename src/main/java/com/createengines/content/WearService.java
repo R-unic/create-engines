@@ -8,6 +8,7 @@ import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.engine.LoadedBlocks;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.sim.Wear;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEItems;
@@ -45,6 +46,18 @@ public final class WearService {
 	public static boolean isNew(ItemStack stack) {
 		return wearOf(stack) <= 0 && !Boolean.TRUE.equals(stack.get(CEComponents.FAILED.get()))
 			&& !Boolean.TRUE.equals(stack.get(CEComponents.SEAL_LEAK.get()));
+	}
+
+	/**
+	 * The wear a stack is recycled at: none with the wear mode off, when nothing shows wear; spent for a block broken while failed or
+	 * leaking; else what is on it.
+	 */
+	public static double recycleWear(ItemStack stack) {
+		if (!Tuning.wearMode)
+			return 0;
+		if (Boolean.TRUE.equals(stack.get(CEComponents.FAILED.get())) || Boolean.TRUE.equals(stack.get(CEComponents.SEAL_LEAK.get())))
+			return 1;
+		return wearOf(stack);
 	}
 
 	/** Puts wear on a part; none at all leaves the stack with no wear data, so it stacks with every other new part. Returns the stack. */
@@ -183,8 +196,14 @@ public final class WearService {
 			if (body.showsSeized() && body.getBlockState()
 				.getValue(CylinderBlock.HAS_PISTON))
 				pullSeizedPiston(stack, level, pos, player, hand, body);
-			else
+			else {
+				boolean wrecked = body.showsThrown();
 				service(stack, level, pos, player, hand, body.service());
+				// After the kit has taken its use, so a Deployer does not get it into the slot of a kit about to break
+				if (wrecked && !player.isCreative())
+					player.getInventory()
+						.placeItemBackInInventory(new ItemStack(CEItems.ENGINE_WRECKAGE.get()));
+			}
 		} else if (part)
 			return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 		return ItemInteractionResult.sidedSuccess(level.isClientSide);

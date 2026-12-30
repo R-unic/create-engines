@@ -161,7 +161,8 @@ final class CompatRigs {
 			List<Ingredient> items = new ArrayList<>(other.getIngredients());
 			for (Ingredient wanted : processing.getIngredients()) {
 				ItemStack stack = first(wanted);
-				if (!takeOne(items, ingredient -> ingredient.test(stack)))
+				// The same ingredient takes what it takes, even one whose own example it refuses just now (a band of wear, the mode off)
+				if (!takeOne(items, ingredient -> ingredient.equals(wanted) || ingredient.test(stack)))
 					return false;
 			}
 			List<SizedFluidIngredient> fluids = new ArrayList<>(other.getFluidIngredients());

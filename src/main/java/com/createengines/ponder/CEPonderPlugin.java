@@ -183,7 +183,8 @@ public class CEPonderPlugin implements PonderPlugin {
 			.addStoryBoard("rain_cap", HeadphonesScenes::headphones);
 		scenes.forComponents(CEItems.SERVICE_KIT, CEItems.CREATIVE_SERVICE_KIT, CEItems.STOCK_GASKET, CEItems.CARDBOARD_GASKET, CEItems.RUBBER_GASKET, CEItems.COPPER_GASKET,
 			CEItems.PISTON, CEItems.FORGED_PISTON, CEItems.CONNECTING_ROD, CEItems.LIGHT_CONNECTING_ROD, CEItems.HEAVY_CONNECTING_ROD,
-			CEItems.HIGH_COMPRESSION_PISTON, CEItems.LOW_COMPRESSION_PISTON, CEItems.APEX_SEALS)
+			CEItems.HIGH_COMPRESSION_PISTON, CEItems.LOW_COMPRESSION_PISTON, CEItems.APEX_SEALS,
+			CEItems.ENGINE_SCRAP, CEItems.ENGINE_WRECKAGE, CEItems.SCRAPPED_HEAD)
 			.addStoryBoard("rain_cap", WearScenes::wearAndTear);
 		scenes.forComponents(CEBlocks.CRANKSHAFT, CEBlocks.CAST_FLYWHEEL, CEBlocks.DUAL_MASS_FLYWHEEL, CEBlocks.TURBOCHARGER, CEBlocks.ROTOR_HOUSING)
 			.addStoryBoard("rain_cap", AeronauticsScenes::movingEngine);

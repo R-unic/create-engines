@@ -2,6 +2,7 @@ package com.createengines.registry;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.NewPartIngredient;
+import com.createengines.content.WornPartIngredient;
 import com.createengines.content.refinery.RefiningRecipe;
 
 import net.minecraft.core.registries.Registries;
@@ -13,7 +14,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-/** Recipe types of our own (the refining column's routes) and ingredient types (a part that must be new). */
+/** Recipe types of our own (the refining column's routes) and ingredient types (a part that must be new, or worn within a band). */
 public final class CERecipes {
 
 	private static final DeferredRegister<RecipeType<?>> TYPES = DeferredRegister.create(Registries.RECIPE_TYPE, CreateEngines.MOD_ID);
@@ -30,6 +31,9 @@ public final class CERecipes {
 
 	public static final DeferredHolder<IngredientType<?>, IngredientType<NewPartIngredient>> NEW_PART =
 		INGREDIENTS.register("new_part", () -> new IngredientType<>(NewPartIngredient.CODEC));
+
+	public static final DeferredHolder<IngredientType<?>, IngredientType<WornPartIngredient>> WORN_PART =
+		INGREDIENTS.register("worn_part", () -> new IngredientType<>(WornPartIngredient.CODEC));
 
 	private CERecipes() {
 	}

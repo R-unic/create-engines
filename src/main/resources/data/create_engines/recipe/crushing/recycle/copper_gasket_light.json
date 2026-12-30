@@ -1,0 +1,22 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:copper_gasket",
+      "above": 0.1,
+      "up_to": 0.35
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 9,
+      "id": "create:copper_nugget"
+    },
+    {
+      "chance": 0.75,
+      "id": "minecraft:dried_kelp"
+    }
+  ]
+}

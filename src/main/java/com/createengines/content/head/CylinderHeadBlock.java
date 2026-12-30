@@ -188,12 +188,12 @@ public class CylinderHeadBlock extends DirectionalBlock
 		EngineTopology.markDirty(level, pos);
 	}
 
-	/** A head a thrown rod broke, or heat warped, is scrap: breaking it gives nothing back (its injector and plug are still returned, as they are fitted parts). */
+	/** A head a thrown rod broke, or heat warped, is scrap: breaking it gives a Scrapped Head to recycle (its injector and plug are still returned, as they are fitted parts). */
 	@Override
 	protected java.util.List<ItemStack> getDrops(BlockState state, net.minecraft.world.level.storage.loot.LootParams.Builder params) {
 		if (params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.BLOCK_ENTITY) instanceof CylinderHeadBlockEntity head
 			&& (head.showsBroken() || head.showsWarped()))
-			return java.util.List.of();
+			return java.util.List.of(new ItemStack(com.createengines.registry.CEItems.SCRAPPED_HEAD.get()));
 		return super.getDrops(state, params);
 	}
 

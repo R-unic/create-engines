@@ -1,0 +1,25 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:turbocharger",
+      "up_to": 0.1
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 18,
+      "id": "create_engines:engine_scrap"
+    },
+    {
+      "count": 12,
+      "id": "create:brass_nugget"
+    },
+    {
+      "count": 12,
+      "id": "create:copper_nugget"
+    }
+  ]
+}

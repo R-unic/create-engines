@@ -193,6 +193,21 @@ public final class CEItems {
 			.model((c, p) -> p.withExistingParent(c.getName(), p.modLoc("block/bank_builder/item")))
 			.register();
 
+	/** The iron and steel of a crushed part: washed or smelted back to iron (see docs/RECYCLING.md). */
+	public static final ItemEntry<Item> ENGINE_SCRAP = REGISTRATE.item("engine_scrap", Item::new)
+		.model((c, p) -> p.generated(c, p.modLoc("item/engine_scrap")))
+		.register();
+
+	/** Wear mode: what a Service Kit clears out of a cylinder whose rod was thrown. */
+	public static final ItemEntry<Item> ENGINE_WRECKAGE = REGISTRATE.item("engine_wreckage", Item::new)
+		.model((c, p) -> p.generated(c, p.modLoc("item/engine_wreckage")))
+		.register();
+
+	/** Wear mode: what a broken or warped head is picked up as. It only goes to the Crushing Wheels. */
+	public static final ItemEntry<Item> SCRAPPED_HEAD = REGISTRATE.item("scrapped_head", Item::new)
+		.model((c, p) -> p.generated(c, p.modLoc("item/scrapped_head")))
+		.register();
+
 	/** Soot caught from a rich engine's exhaust: it is ground into black dye. */
 	public static final ItemEntry<Item> SOOT = REGISTRATE.item("soot", Item::new)
 		.model((c, p) -> p.generated(c, p.modLoc("item/soot")))

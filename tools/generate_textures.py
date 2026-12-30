@@ -650,6 +650,77 @@ def compost_cake():
     return drawn(CAKE_ART, CAKE_COLOURS)
 
 
+# Recycling's three items: a heap of bent steel, a wrecked rod and piston crown, and a cracked copper head
+SCRAP_ART = (
+    "................",
+    "................",
+    "................",
+    "................",
+    ".......oo.......",
+    "......oddo..o...",
+    "....oocbbcooco..",
+    "...obbcccdccbo..",
+    "..ocdcoabbcodco.",
+    "..obccdcoacbbco.",
+    ".occoabbccdcoao.",
+    ".oaccccaaccaaco.",
+    "..oaaoaaoaaaaoo.",
+    "...oo.oo.oooo...",
+    "................",
+    "................",
+)
+WRECK_ART = (
+    "................",
+    "................",
+    "..oooo..........",
+    ".oddddo....o....",
+    ".obccbo...oco...",
+    ".obbobo..ocbo...",
+    "..oo.obo.obo....",
+    "......obocbo....",
+    ".......obbo.....",
+    "...o..ocdbbo....",
+    "..oco.obo.oboo..",
+    "..oboocbo..oaao.",
+    ".ocbbbbo...oaoo.",
+    ".oaaaaoo....o...",
+    "..oooo..........",
+    "................",
+)
+HEAD_ART = (
+    "................",
+    "................",
+    "................",
+    "................",
+    "..oooooo.oooooo.",
+    "..odddddoddddco.",
+    "..ocbbbbocbbbbo.",
+    "..obaabbbobaabo.",
+    "..obaaboobbaabo.",
+    "..obbbbbobbbbbo.",
+    "..oaaaaaooaaaao.",
+    "..ooooooooooooo.",
+    "................",
+    "................",
+    "................",
+    "................",
+)
+SCRAP_COLOURS = {"o": (38, 36, 40), "a": (82, 80, 86), "b": (122, 120, 126), "c": (164, 163, 168), "d": (210, 209, 212)}
+HEAD_COLOURS = {"o": (48, 24, 18), "a": (110, 56, 40), "b": (162, 86, 58), "c": (198, 112, 76), "d": (232, 152, 108)}
+
+
+def engine_scrap():
+    return drawn(SCRAP_ART, SCRAP_COLOURS)
+
+
+def engine_wreckage():
+    return drawn(WRECK_ART, SCRAP_COLOURS)
+
+
+def scrapped_head():
+    return drawn(HEAD_ART, HEAD_COLOURS)
+
+
 # A frost tile is finer than a block texture, so the crystals are fine needles rather than blobs
 FROST_SIZE = 32
 # The frost strip's tiles, side by side (FrostTexture in the mod must match): the haze, then the crystal glints
@@ -1020,6 +1091,8 @@ def main():
     designer_textures.write_all()
     heat("kindled", KINDLED, 31)
     heat("seething", SEETHING, 41)
+    for name, painter in (("engine_scrap", engine_scrap), ("engine_wreckage", engine_wreckage), ("scrapped_head", scrapped_head)):
+        write_png("item/" + name, painter())
     tread_plate()
     engine_casing()
     engine_casing("engine_riveted_casing", "riveted")

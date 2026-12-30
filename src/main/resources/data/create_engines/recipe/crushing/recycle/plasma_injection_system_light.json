@@ -1,0 +1,33 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:plasma_injection_system",
+      "above": 0.1,
+      "up_to": 0.35
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 6,
+      "id": "create_engines:engine_scrap"
+    },
+    {
+      "id": "minecraft:gold_nugget"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:gold_nugget"
+    },
+    {
+      "chance": 0.19,
+      "id": "minecraft:quartz"
+    },
+    {
+      "chance": 0.19,
+      "id": "minecraft:redstone"
+    }
+  ]
+}

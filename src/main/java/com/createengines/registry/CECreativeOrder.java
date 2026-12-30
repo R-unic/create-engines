@@ -29,7 +29,8 @@ public final class CECreativeOrder {
 		"light_connecting_rod", "heavy_connecting_rod", "rotor", "lightweight_rotor", "low_compression_rotor",
 		"high_compression_rotor", "precision_rotor", "apex_seals", "stock_gasket", "rubber_gasket", "cardboard_gasket",
 		"copper_gasket", "spark_plug", "ignition_coil", "plasma_injection_system", "fuel_injector", "precision_injector", "injector_assist",
-		"butterfly_valve", "brake_rocker"),
+		"butterfly_valve", "brake_rocker",
+		"engine_scrap", "engine_wreckage", "scrapped_head"),
 
 		// Casings
 		section("casings",

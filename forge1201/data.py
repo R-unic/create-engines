@@ -38,8 +38,8 @@ CREATE_KEYS = {'heat_requirement': 'heatRequirement', 'processing_time': 'proces
                'keep_held_item': 'keepHeldItem'}
 PROCESSING = {'create:mixing', 'create:compacting', 'create:deploying', 'create:cutting', 'create:splashing',
               'create:pressing', 'create:filling', 'create:emptying', 'create:milling', 'create:crushing'}
-# The mod's own ingredient, which the port registers with the same JSON (overlay NewPartIngredient)
-OWN_INGREDIENTS = {'create_engines:new_part'}
+# The mod's own ingredients, which the port registers with the same JSON (overlay NewPartIngredient, WornPartIngredient)
+OWN_INGREDIENTS = {'create_engines:new_part', 'create_engines:worn_part'}
 class Unported(Exception):
     pass
 
@@ -70,7 +70,7 @@ def ingredient(value, where):
     out = dict(value)
     if 'tag' in out:
         out['tag'] = common(out['tag'])
-    unknown = set(out) - {'type', 'item', 'tag'}
+    unknown = set(out) - {'type', 'item', 'tag', 'above', 'up_to'}
     if unknown:
         raise Unported(f'{where}: ingredient keys {sorted(unknown)}')
     return out
@@ -161,6 +161,17 @@ def conditions(recipe, where):
     return out
 
 
+def cooking(recipe, where):
+    """A furnace recipe: 1.20.1 names its single result by id, a string."""
+    unknown = set(recipe) - {'type', 'category', 'group', 'cookingtime', 'experience', 'ingredient', 'result'}
+    if unknown or set(recipe['result']) != {'id'}:
+        raise Unported(f'{where}: cooking keys {sorted(unknown)} result {recipe["result"]}')
+    out = dict(recipe)
+    out['ingredient'] = ingredient(recipe['ingredient'], where)
+    out['result'] = recipe['result']['id']
+    return out
+
+
 def recipe_file(recipe, where):
     recipe = dict(recipe)
     loaded = conditions(recipe, where)
@@ -171,6 +182,8 @@ def recipe_file(recipe, where):
         out = processing(recipe, where)
     elif kind == 'create_engines:refining':
         out = refining(recipe, where)
+    elif kind in ('minecraft:smelting', 'minecraft:blasting'):
+        out = cooking(recipe, where)
     else:
         raise Unported(f'{where}: recipe type {kind}')
     if loaded:

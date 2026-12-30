@@ -1,0 +1,25 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:high_compression_piston",
+      "up_to": 0.1
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 15,
+      "id": "create_engines:engine_scrap"
+    },
+    {
+      "count": 3,
+      "id": "create:brass_nugget"
+    },
+    {
+      "count": 2,
+      "id": "minecraft:gold_nugget"
+    }
+  ]
+}

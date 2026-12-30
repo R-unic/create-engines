@@ -1,0 +1,33 @@
+{
+  "type": "create:crushing",
+  "ingredients": [
+    {
+      "type": "create_engines:worn_part",
+      "item": "create_engines:large_battery",
+      "above": 0.1,
+      "up_to": 0.35
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "count": 12,
+      "id": "create:zinc_nugget"
+    },
+    {
+      "count": 12,
+      "id": "create:copper_nugget"
+    },
+    {
+      "count": 3,
+      "id": "create:brass_nugget"
+    },
+    {
+      "id": "minecraft:redstone"
+    },
+    {
+      "chance": 0.5,
+      "id": "minecraft:redstone"
+    }
+  ]
+}
