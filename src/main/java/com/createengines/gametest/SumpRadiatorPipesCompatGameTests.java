@@ -15,6 +15,8 @@ import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
 import com.simibubi.create.AllBlocks;
+import com.simibubi.create.content.fluids.FluidPropagator;
+import com.simibubi.create.content.fluids.FluidTransportBehaviour;
 import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlock;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
@@ -51,6 +53,11 @@ public class SumpRadiatorPipesCompatGameTests {
 
 	private static FluidStack oil(int amount) {
 		return new FluidStack(CEFluids.ENGINE_OIL.get()
+			.getSource(), amount);
+	}
+
+	private static FluidStack usedOil(int amount) {
+		return new FluidStack(CEFluids.USED_OIL.get()
 			.getSource(), amount);
 	}
 
@@ -300,6 +307,146 @@ public class SumpRadiatorPipesCompatGameTests {
 		});
 	}
 
+	/** Used oil that only turns up once the pump has long found nothing to draw, as an oil exchange makes it. */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 700)
+	public static void underPipesPhysicsAPumpDrawsUsedOilMadeLater(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		BlockPos at = new BlockPos(8, 4, 8);
+		SumpBlockEntity sump = pan(helper, at, 0);
+		FluidTankBlockEntity tank = tank(helper, at.east(4), 0);
+		pump(helper, at.east(2), Direction.EAST);
+		helper.runAfterDelay(150, () -> {
+			helper.assertTrue(inTank(tank) == 0, "Only used oil is drawn: " + inTank(tank));
+			sump.usedTank()
+				.fill(usedOil(SumpBlockEntity.USED_CAPACITY), FluidAction.EXECUTE);
+		});
+		// And again, after the first lot is gone and the line has gone quiet
+		helper.runAfterDelay(350, () -> {
+			helper.assertTrue(sump.usedTank()
+				.isEmpty(), "The first used oil was drawn: " + held(sump) + ", tank " + inTank(tank));
+			sump.usedTank()
+				.fill(usedOil(300), FluidAction.EXECUTE);
+		});
+		helper.runAfterDelay(550, () -> {
+			helper.assertTrue(sump.usedTank()
+				.isEmpty(), "The second used oil was drawn: " + held(sump) + ", tank " + inTank(tank));
+			helper.assertTrue(sump.tank()
+				.getFluidAmount() == SumpBlockEntity.CAPACITY, "The oil stayed: " + held(sump));
+			helper.succeed();
+		});
+	}
+
+	/** A pump set straight against a pan's side, and one drawing from its top. */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 400)
+	public static void underPipesPhysicsAPumpDrawsFromAPanItTouches(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		BlockPos touching = new BlockPos(8, 4, 8);
+		// The pan goes where the pump's own near pipe went, so the pump touches it
+		pump(helper, touching.east(), Direction.EAST);
+		SumpBlockEntity first = pan(helper, touching, SumpBlockEntity.USED_CAPACITY);
+		FluidTankBlockEntity beside = tank(helper, touching.east(3), 0);
+		BlockPos top = new BlockPos(8, 4, 20);
+		SumpBlockEntity second = pan(helper, top, SumpBlockEntity.USED_CAPACITY);
+		bend(helper, top.above(), Direction.DOWN, Direction.EAST);
+		pump(helper, top.above()
+			.east(2), Direction.EAST);
+		FluidTankBlockEntity above = tank(helper, top.above()
+			.east(4), 0);
+		helper.runAfterDelay(300, () -> {
+			helper.assertTrue(first.usedTank()
+				.isEmpty(), "A touching pump drew the used oil: " + held(first) + ", tank " + inTank(beside));
+			helper.assertTrue(second.usedTank()
+				.isEmpty(), "A pump drew from the top: " + held(second) + ", tank " + inTank(above));
+			helper.succeed();
+		});
+	}
+
+	/** A pan with little in it, its surface well under the pipe, still gives a pump its used oil from the side and the top. */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 400)
+	public static void underPipesPhysicsAPumpDrawsUsedOilFromALowPan(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		BlockPos at = new BlockPos(8, 4, 8);
+		SumpBlockEntity side = emptyPan(helper, at, 100);
+		FluidTankBlockEntity level = tank(helper, at.east(4), 0);
+		pump(helper, at.east(2), Direction.EAST);
+		BlockPos top = new BlockPos(8, 4, 20);
+		SumpBlockEntity above = emptyPan(helper, top, 100);
+		bend(helper, top.above(), Direction.DOWN, Direction.EAST);
+		pump(helper, top.above()
+			.east(2), Direction.EAST);
+		FluidTankBlockEntity higher = tank(helper, top.above()
+			.east(4), 0);
+		for (SumpBlockEntity sump : new SumpBlockEntity[] { side, above })
+			sump.tank()
+				.fill(oil(200), FluidAction.EXECUTE);
+		helper.runAfterDelay(300, () -> {
+			helper.assertTrue(side.usedTank()
+				.isEmpty(), "Drawn from the side: " + held(side) + ", tank " + inTank(level));
+			helper.assertTrue(above.usedTank()
+				.isEmpty(), "Drawn from the top: " + held(above) + ", tank " + inTank(higher));
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * An oil change left to run: fresh oil piped down into the pan, a pump taking the used oil off its side, and the exchange
+	 * turning one into the other a trickle at a time, as a running engine does.
+	 */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 900)
+	public static void underPipesPhysicsAnOilChangeRunsByItself(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		BlockPos at = new BlockPos(8, 4, 8);
+		SumpBlockEntity sump = emptyPan(helper, at, 0);
+		sump.exchange.setValue(SumpBlockEntity.EXCHANGE_RATES.length - 1);
+		FluidTankBlockEntity fresh = tank(helper, at.above()
+			.west(), 0);
+		fresh.getTankInventory()
+			.fill(oil(8000), FluidAction.EXECUTE);
+		bend(helper, at.above(), Direction.DOWN, Direction.WEST);
+		FluidTankBlockEntity spent = tank(helper, at.east(4), 0);
+		pump(helper, at.east(2), Direction.EAST);
+		double[] swapped = new double[1];
+		EveryTick.run(helper, () -> swapped[0] += sump.exchange(1 / 20.0));
+		helper.runAfterDelay(800, () -> {
+			helper.assertTrue(swapped[0] >= 100, "The exchange kept going: " + swapped[0] + " mB, " + held(sump));
+			helper.assertTrue(CEFluids.isUsedOil(spent.getTankInventory()
+				.getFluid()) && inTank(spent) + sump.usedTank()
+					.getFluidAmount() <= swapped[0] && sump.usedTank()
+						.getFluidAmount() < 20,
+				"The pump kept the pan's used oil down: " + held(sump) + ", tank " + inTank(spent) + " of " + swapped[0]);
+			helper.assertTrue(sump.tank()
+				.getFluidAmount() >= SumpBlockEntity.CAPACITY - 10, "Fresh oil kept coming: " + held(sump));
+			helper.succeed();
+		});
+	}
+
+	/** A joined row gives all its used oil to a pump on any one of its pans. */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 500)
+	public static void underPipesPhysicsAPumpDrawsARowsUsedOil(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		BlockPos at = new BlockPos(8, 4, 8);
+		SumpBlockEntity[] row = new SumpBlockEntity[3];
+		for (int i = 0; i < row.length; i++)
+			row[i] = pan(helper, at.south(i), SumpBlockEntity.USED_CAPACITY);
+		FluidTankBlockEntity tank = tank(helper, at.south(2)
+			.east(4), 0);
+		pump(helper, at.south(2)
+			.east(2), Direction.EAST);
+		helper.runAfterDelay(400, () -> {
+			for (SumpBlockEntity sump : row)
+				helper.assertTrue(sump.usedTank()
+					.isEmpty() && sump.tank()
+						.getFluidAmount() == SumpBlockEntity.CAPACITY, "The row gave its used oil alone: " + held(sump)
+							+ ", tank " + inTank(tank));
+			helper.succeed();
+		});
+	}
+
 	/** The walk itself, which needs none of the mod. */
 	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 100)
 	public static void onlyAPumpSuckingOnALineIsFound(GameTestHelper helper) {
@@ -338,6 +485,27 @@ public class SumpRadiatorPipesCompatGameTests {
 			helper.assertTrue(!sucks(helper, valved, Direction.EAST), "A pump past a shut valve");
 			helper.setBlock(valved.east(), shut.setValue(FluidValveBlock.ENABLED, true));
 			helper.assertTrue(sucks(helper, valved, Direction.EAST), "A pump past an open valve");
+			helper.succeed();
+		});
+	}
+
+	/** Another mod's pump, which the walk does not know by sight, is known by its suction: written here as a pump writes it. */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 100)
+	public static void aPumpOfAnotherKindIsFoundByItsSuction(GameTestHelper helper) {
+		BlockPos at = new BlockPos(8, 4, 4);
+		emptyPan(helper, at, 0);
+		pipe(helper, at.east(), Direction.Axis.X);
+		pipe(helper, at.east(2), Direction.Axis.X);
+		helper.runAfterDelay(5, () -> {
+			FluidTransportBehaviour far = FluidPropagator.getPipe(helper.getLevel(), helper.absolutePos(at.east(2)));
+			helper.assertTrue(!sucks(helper, at, Direction.EAST), "A line with no pressure");
+			// Pressure out of the face towards the pan is a pump pushing into it
+			far.addPressure(Direction.WEST, false, 16);
+			helper.assertTrue(!sucks(helper, at, Direction.EAST), "A line pushed towards the pan");
+			far.wipePressure();
+			far.addPressure(Direction.WEST, true, 16);
+			helper.assertTrue(sucks(helper, at, Direction.EAST), "A line sucked from the pan");
+			far.wipePressure();
 			helper.succeed();
 		});
 	}

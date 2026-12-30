@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.simibubi.create.content.fluids.FluidPropagator;
 import com.simibubi.create.content.fluids.FluidTransportBehaviour;
+import com.simibubi.create.content.fluids.PipeConnection;
 import com.simibubi.create.content.fluids.pipes.valve.FluidValveBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlock;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
@@ -17,8 +18,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Whether a turning Mechanical Pump is sucking on the pipes at one face of a block. A pump pulls through its back whichever way
- * it spins, so the pumps wanted are those whose back is towards the block along the line. Only loaded blocks are read.
+ * Whether a running pump is sucking on the pipes at one face of a block. A pump pulls through its back whichever way it spins,
+ * so the Mechanical Pumps wanted are those whose back is towards the block along the line; another mod's pump is found by the
+ * suction it puts on the line. Only loaded blocks are read.
  */
 public final class PumpedLine {
 
@@ -53,6 +55,11 @@ public final class PumpedLine {
 			if (pipe == null || !pipe.canHaveFlowToward(state, back)
 				|| state.getBlock() instanceof FluidValveBlock && !state.getValue(FluidValveBlock.ENABLED))
 				continue;
+			// A pump that is not Create's (Power Grid's electric one) is known by what it writes on the line: pressure inwards
+			PipeConnection entry = pipe.getConnection(back);
+			if (entry != null && entry.getPressure()
+				.getFirst() > 0)
+				return true;
 			for (Direction next : FluidPropagator.getPipeConnections(state, pipe))
 				if (next != back && seen.add(step.pos()
 					.relative(next)))
