@@ -40,6 +40,12 @@ public class DesignLevel extends SchematicLevel implements Wiring {
 		super(corner, world);
 	}
 
+	/** All of a design is here. The inherited answer asks a chunk source that builds a new chunk for every question. */
+	@Override
+	public boolean isLoaded(BlockPos pos) {
+		return !isOutsideBuildHeight(pos);
+	}
+
 	@Override
 	public int wired(BlockPos pos) {
 		return wires.isEmpty() ? 0 : wires.getOrDefault(pos, 0);

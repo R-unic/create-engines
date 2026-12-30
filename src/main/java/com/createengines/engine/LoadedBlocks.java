@@ -22,12 +22,13 @@ public final class LoadedBlocks {
 	 * Whether the chunk holding {@code pos} is loaded, as {@code Level.isLoaded} says, but allocating nothing. The level's own
 	 * answer goes through {@code ServerChunkCache.hasChunk}, which builds a {@code ChunkPos} (24 bytes) for every call: the JIT
 	 * drops it only when it inlines the whole chain, so a block asking each tick allocated or not as the compiler happened to
-	 * go (the alternator's allocation test failed now and then on it). A design level holds all of its blocks.
+	 * go (the alternator's allocation test failed now and then on it). A design level (a packed engine's) holds all of its blocks,
+	 * and its chunk source builds a whole new chunk for every question put to it, so it is never asked.
 	 */
 	public static boolean isLoaded(Level level, BlockPos pos) {
-		if (level instanceof SchematicLevel)
-			return level.isLoaded(pos);
-		return !level.isOutsideBuildHeight(pos) && level.getChunkSource()
+		if (level.isOutsideBuildHeight(pos))
+			return false;
+		return level instanceof SchematicLevel || level.getChunkSource()
 			.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4) != null;
 	}
 
@@ -39,13 +40,11 @@ public final class LoadedBlocks {
 	public static @Nullable BlockEntity blockEntity(Level level, BlockPos pos) {
 		if (level.isOutsideBuildHeight(pos))
 			return null;
+		// A design level has no chunks, holds everything in the design, and nothing in it can pull a chunk in
+		if (level instanceof SchematicLevel)
+			return level.getBlockEntity(pos);
 		LevelChunk chunk = level.getChunkSource()
 			.getChunkNow(pos.getX() >> 4, pos.getZ() >> 4);
-		BlockEntity found = chunk == null ? null : chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE);
-		// A design level (a packed engine's) has no chunks: its chunk source answers every lookup with an empty one, though it
-		// holds everything in the design, and nothing in it can pull a chunk in
-		if (found == null && level instanceof SchematicLevel)
-			return level.getBlockEntity(pos);
-		return found;
+		return chunk == null ? null : chunk.getBlockEntity(pos, LevelChunk.EntityCreationType.IMMEDIATE);
 	}
 }

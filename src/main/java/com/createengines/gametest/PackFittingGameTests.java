@@ -20,6 +20,9 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.BooleanOp;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -67,6 +70,9 @@ public class PackFittingGameTests {
 			double top = pack.outline(cell)
 				.max(Direction.Axis.Y);
 			helper.assertTrue(top == 1, "The flange is part of the outline, up to the face: " + top);
+			// Every particle and player against the casing asks each tick, and joining the shapes anew stopped a client dead
+			VoxelShape joined = pack.outline(cell);
+			helper.assertTrue(pack.outline(cell) == joined, "A cell's outline with its fittings is made once");
 
 			helper.setBlock(pipe, Blocks.AIR);
 			helper.runAfterDelay(10, () -> {
@@ -74,6 +80,11 @@ public class PackFittingGameTests {
 					.all();
 				helper.assertTrue(left.size() == 1 && left.get(0)
 					.kind() == PackFittings.Kind.SHAFT, "Only the shaft is left: " + left.size());
+				VoxelShape after = pack.outline(cell);
+				// The engine itself fills much of this cell, so the flange and its run are what the two differ by
+				helper.assertTrue(Shapes.joinIsNotEmpty(joined, after, BooleanOp.ONLY_FIRST)
+					&& !Shapes.joinIsNotEmpty(after, joined, BooleanOp.ONLY_FIRST), "The pipe's fitting is gone from the outline with it");
+				helper.assertTrue(pack.outline(cell) == after, "and what is left is made once");
 				helper.succeed();
 			});
 		});
