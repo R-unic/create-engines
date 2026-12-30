@@ -532,8 +532,10 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		if (blowers != null)
 			blowers.silence();
 		// Kept, since what it held may still be asked for; it starts again from that if this block should be ticked after all
-		if (level != null && !level.isClientSide)
+		if (level != null && !level.isClientSide) {
 			starters.release();
+			controls.release();
+		}
 		if (engine != null)
 			engine.close();
 	}
