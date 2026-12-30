@@ -73,6 +73,8 @@ public class CreateEnginesClient {
 			com.createengines.content.effects.EngineEffects.tickFlashes());
 		// Where a wrench would set a packed engine down, outlined before it is done
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PackUnpackPreview::onClientTick);
+		// Which part of a packed engine the player is on, for its goggles, and outlined
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.PackAimPreview::onClientTick);
 		// What the engine notes, loops and starter whirs are aged and rested by
 		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre event) ->
 			com.createengines.content.VoiceClock.tick());

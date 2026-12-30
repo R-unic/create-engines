@@ -59,7 +59,8 @@ public record DesignerWear(BlockPos cell, Kind kind, double wear, boolean kit) {
 		return List.copyOf(found);
 	}
 
-	private static void read(BlockPos cell, BlockEntity entity, List<DesignerWear> found) {
+	/** Adds what one block entity wants servicing to {@code found}, under {@code cell}. The wear mode is the caller's to look at. */
+	public static void read(BlockPos cell, BlockEntity entity, List<DesignerWear> found) {
 		if (entity instanceof CylinderBlockEntity body)
 			cylinder(cell, body, found);
 		else if (entity instanceof CylinderHeadBlockEntity head)

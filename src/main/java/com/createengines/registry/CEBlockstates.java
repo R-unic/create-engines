@@ -297,7 +297,7 @@ final class CEBlockstates {
 						? EncasedCogwheelBlock.TOP_SHAFT : EncasedCogwheelBlock.BOTTOM_SHAFT))));
 	}
 
-	/** What a Display Link set against a crankshaft block of an engine can show. */
+	/** What a Display Link set against a crankshaft block of an engine, or a packed engine, can show. */
 	static <B extends Block, P> BlockBuilder<B, P> engineReadouts(BlockBuilder<B, P> builder) {
 		return builder.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_STATUS))
 			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_SPEED))
@@ -309,7 +309,9 @@ final class CEBlockstates {
 			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_TORQUE))
 			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_FAULT))
 			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_SMOOTHNESS))
-			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_FIRING_ORDER));
+			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_FIRING_ORDER))
+			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_WEAR))
+			.transform(DisplaySource.displaySource(CEDisplaySources.ENGINE_SERVICE));
 	}
 
 	/** A pipe is a core with an arm model on each side it is connected through. */

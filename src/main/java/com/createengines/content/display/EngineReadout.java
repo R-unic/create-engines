@@ -8,6 +8,8 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.advancement.Achievements;
 import com.createengines.advancement.Milestone;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.pack.PackReadouts;
+import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.Thermal;
@@ -29,10 +31,13 @@ public final class EngineReadout {
 	private EngineReadout() {
 	}
 
-	/** The engine whose crankshaft block the link is set against, or null if it is not touching a built engine. */
+	/** The engine whose crankshaft block, or packed engine, the link is set against; null if it is touching neither. */
 	public static @Nullable EngineSummary summary(DisplayLinkContext context) {
 		BlockEntity source = context.getSourceBlockEntity();
-		return source instanceof CrankshaftBlockEntity crank ? crank.engineSummary() : null;
+		if (source instanceof CrankshaftBlockEntity crank)
+			return crank.engineSummary();
+		PackedEngineBlockEntity pack = PackReadouts.holder(source);
+		return pack == null ? null : pack.summary();
 	}
 
 	/**

@@ -4089,6 +4089,15 @@ Stages (each one ships and commits alone):
      window (`DesignerHintPlace`); an open designer kept its figures when the wear mode was switched.
    - Tests: `DesignerWearGameTests`, `DesignerHintPlaceTest`.
 
+   **Servicing and reading a placed pack (author, 2026-12-30: "it should be much easier to service it, a proper way. we
+   also need a proper way to view the wear", "like how it is on full scale engines", "but we also need a source for display
+   links and computercraft so you can still see stats on tiny engines inside vehicles").** Going back to the designer is no
+   longer the only way. A Service Kit or a new part used on a pack goes to the part aimed at, else the worst it would help,
+   at full-size cost; goggles read the aimed part as its full-size block does, and the whole engine with a needs-service list
+   otherwise; Display Link and ComputerCraft read it from any casing cell. Fixed on the way: the `engine_wear` source from
+   2.3 had been attached to no block. No ID, key or saved data changed. The goggle text and the outlines are client only:
+   the packs smoke run looks at them on a quarter pack (`PACK GOGGLES`). Tests: `PackServiceGameTests`.
+
    **Starters on packs (author, 2026-12-26: "we need a proper way to use starters on packed engines"; chose a starter on the
    casing).** A pack started itself, and again whenever it could, and a Starter beside it said it touched no engine. The
    self-start is gone (`PackStarter`). A Starter or Heavy Starter against any face of any casing cell, pinion towards it, now
@@ -4703,6 +4712,13 @@ and its blue smoke leaves by them), a blown head draws two exhaust valves, and t
 starter and flywheel count a firing each turn. Sound: the three voices (`NoteTwoStroke`), with the kind sent in the engine's
 summary. Page: the Ponder scene, three advancements (One Pipe Wonder, Ring-a-Ding, Howler), changelog, README and the
 [DESIGN.md](DESIGN.md) row. The trailer's shot of them is still listed as owed (`src/smoke/trailer-parts.txt`).
+
+### Recycling (author, 2026-12-30; built)
+
+The author's choices: a crushing and washing chain with Create's machines rather than a new block; everything that wears can go
+in (parts, turbocharger, rotor housing, battery); the yield falls with wear while the wear mode is on; and a failure leaves
+wreckage to recycle, which changes the 2.3 rule that a broken head gives nothing. The thrown piston and rod stay lost.
+What it gives back is in [RECYCLING.md](RECYCLING.md).
 
 ### Temperature mods (author, 2026-12-25; planned)
 

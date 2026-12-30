@@ -73,11 +73,11 @@ public class PackedPartBlock extends Block implements IBE<PackedPartBlockEntity>
 			&& level.getBlockEntity(part.pack()) instanceof PackedEngineBlockEntity pack ? pack : null;
 	}
 
-	/** A bucket or can on any cell is one on the pack. */
+	/** An item used on any cell is one used on the pack. */
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 		InteractionHand hand, BlockHitResult hit) {
-		return PackedEngineBlock.byHand(stack, state, level, packOf(level, pos), player, hand);
+		return PackedEngineBlock.use(stack, state, level, packOf(level, pos), player, hand, hit);
 	}
 
 	/** Drawn by the pack's own renderer, which draws the whole design. */

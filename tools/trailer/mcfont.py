@@ -18,7 +18,8 @@ SHEET = "assets/minecraft/textures/font/ascii.png"
 TABLE = "assets/minecraft/font/include/default.json"
 
 
-def _find_jar():
+def game_jar():
+    """The Minecraft resources jar the Gradle build unpacked."""
     jars = sorted((ROOT / "build" / "moddev" / "artifacts").glob("*client-extra*.jar"), key=lambda p: p.stat().st_mtime)
     if not jars:
         sys.exit("no Minecraft resources jar under build/moddev/artifacts: run a Gradle build once (./gradlew classes)")
@@ -28,7 +29,7 @@ def _find_jar():
 @lru_cache(maxsize=None)
 def _load():
     """Maps each character to (image, advance): the glyph cropped to its width, and how far the pen moves."""
-    with zipfile.ZipFile(_find_jar()) as jar:
+    with zipfile.ZipFile(game_jar()) as jar:
         table = json.loads(jar.read(TABLE).decode("utf-8"))
         with jar.open(SHEET) as handle:
             sheet = Image.open(handle).convert("RGBA")

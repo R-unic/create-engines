@@ -6,6 +6,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.sump.SumpLine;
@@ -77,13 +79,18 @@ public final class PackReadouts {
 		return shown;
 	}
 
+	/** The packed engine {@code source} is, as its own block or a cell of its casing; null for anything else. */
+	public static @Nullable PackedEngineBlockEntity holder(@Nullable BlockEntity source) {
+		return source instanceof PackedPartBlockEntity part ? part.holder()
+			: source instanceof PackedEngineBlockEntity own ? own : null;
+	}
+
 	/**
 	 * The blocks of {@code type} inside the packed engine that {@code source}, the pack's own block or a cell of its casing, stands
 	 * for, on the server. Empty for any other block, and for a pack whose engine has not started.
 	 */
 	public static <T extends BlockEntity> List<T> behind(BlockEntity source, Class<T> type) {
-		PackedEngineBlockEntity pack = source instanceof PackedPartBlockEntity part ? part.holder()
-			: source instanceof PackedEngineBlockEntity own ? own : null;
+		PackedEngineBlockEntity pack = holder(source);
 		PackedEngine engine = pack == null ? null : pack.engine();
 		return engine == null ? List.of() : engine.inside(type);
 	}

@@ -11,9 +11,9 @@ needs Java ([ADDONS.md](ADDONS.md)).
 
 ## CC: Tweaked
 
-Wire a computer (or a wired modem, or put one next to it) to a **crankshaft, cylinder, cylinder head or rotor housing**. Each is a
-peripheral of type `create_engines_engine`, and every method answers for the **whole engine** the block belongs to. A method
-returns `nil` when the block is not part of a built engine or the engine has not reported yet.
+Wire a computer (or a wired modem, or put one next to it) to a **crankshaft, cylinder, cylinder head, rotor housing or any cell
+of a Packed Engine**. Each is a peripheral of type `create_engines_engine`, and every method answers for the **whole engine** the
+block belongs to. A method returns `nil` when the block is not part of a built engine or the engine has not reported yet.
 
 | Method | Returns |
 |---|---|
@@ -30,6 +30,10 @@ returns `nil` when the block is not part of a built engine or the engine has not
 | `getHealth()` | `healthy`, `rough` or `failing` |
 | `getCause()` | the one thing most responsible for the health, or `none` |
 | `getFiringOrder()` | the firings of one cycle in order, a table for each (below) |
+| `getWear()` | the whole engine's wear, 0 new to 1 spent; 0 with the wear mode off |
+| `getParts()` | a table for each part that wears (below) |
+| `getService()` | a table for each part that wants servicing, failures first; empty when nothing does (below) |
+| `getPack()` | a Packed Engine's size, tanks, battery and sumps; `nil` for a full-size engine (below) |
 
 ```lua
 local engine = peripheral.find("create_engines_engine")
@@ -41,6 +45,30 @@ while true do
   sleep(1)
 end
 ```
+
+## Parts, service and packs
+
+`getParts()` and `getService()` give tables with `part`, `wear` (0 to 1) and `x`, `y`, `z`, counted from the crankshaft, or from
+a Packed Engine's corner.
+
+| From | `part` | Also |
+|---|---|---|
+| `getParts()` | `piston`, `rod`, `head`, `gasket`, `plug`, `seals`, `turbo`, `battery` | `failed` |
+| `getService()` | `piston`, `rod`, `gasket`, `plug`, `plasma`, `seals`, `turbo`, `battery`, `rod_thrown`, `piston_seized`, `head_broken`, `head_warped`, `gasket_blown`, `seals_failed`, `turbo_failed`, `turbo_leaking`, `no_piston`, `no_rod` | `fix`: `service_kit` or `new_part` |
+
+`getPack()` gives `size` (`half`, `quarter` or `eighth`) and, once the engine inside has been built, `fluids` (each with
+`fluid`, `amount` and `capacity` in mB), `battery` (`charge` and `capacity`) if it has one, and `sumps` (`oil`, `used`,
+`coolant` and `pilot` in mB) if it has any.
+
+```lua
+local engine = peripheral.find("create_engines_engine")
+for _, job in ipairs(engine.getService() or {}) do
+  print(job.part, math.floor(job.wear * 100) .. "%", job.fix)
+end
+```
+
+A **Display Link** needs no computer: set it against a crankshaft or any cell of a Packed Engine and pick a source, *Engine Wear*
+and *Engine Service List* among them.
 
 ## Firing order
 

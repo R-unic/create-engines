@@ -96,7 +96,7 @@ public final class PartInstallation {
 		}
 
 		/** {@code state} with the part {@code stack} is fitted in this slot, or null if the stack is no part of it. */
-		@Nullable BlockState filledWith(BlockState state, ItemStack stack) {
+		public @Nullable BlockState filledWith(BlockState state, ItemStack stack) {
 			if (item.isIn(stack))
 				return state.setValue(property, true);
 			if (gradeItem != null && gradeItem.isIn(stack))

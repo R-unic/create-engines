@@ -41,6 +41,20 @@ final class CEPackLang {
 			"Unpack: sneak and wrench it. It needs %1$s x %2$s x %3$s blocks, reaching away from you; hold a wrench on it to see where");
 		raw("pack.help.parts", "No room? Break it, load it onto a Benchtop Designer and press Clear to get the parts back");
 
+		raw("pack.help.service", "Wear: click a part with a Service Kit or a new part. No need to unpack it");
+		raw("pack.help.look", "Goggles: look at a part of it to read that part");
+		raw("goggles.pack.part", "In a %1$s size Packed Engine");
+		raw("goggles.pack.service", "Needs service:");
+		raw("goggles.pack.service.more", "and %1$s more");
+		raw("pack.need.no_piston", "No piston");
+		raw("pack.need.no_rod", "No connecting rod");
+		raw("pack.service.done", "Serviced: nothing else needs work");
+		raw("pack.service.left", "Serviced: %1$s more to do");
+		raw("pack.service.nothing", "Nothing in this engine needs that");
+		raw("pack.service.seized", "A seized piston has to be knocked out with a Service Kit first");
+		raw("display_source.engine_service", "Engine Service List");
+		raw("display.service.none", "Nothing needs service");
+
 		raw("pack.preview.clear", "Sneak and wrench to unpack here: %1$s x %2$s x %3$s");
 		raw("pack.preview.blocked", "Unpacking needs %1$s x %2$s x %3$s: clear the red blocks, or walk round to turn it");
 		raw("pack.unpack.blocked.hint",

@@ -1438,8 +1438,17 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   A battery offers Battery Charge (`BatteryDisplaySource`, a percentage or progress bar like the fill sources, from
   the battery's charge over its capacity; it does not credit Instrument Panel). The oil sump offers Oil Sump Levels, one tank to a line. Every source refreshes every second
   (`EngineReadout.REFRESH_TICKS`). The figures come from the synced `EngineSummary`, so they cost the engine nothing.
-  A Packed Engine and its casing offer Battery Charge and Oil Sump Levels for what is inside, added up (`PackReadouts`),
-  and its goggles carry the inner sumps' and battery banks' own readouts, kept current on the client by `PackTanks`.
+  A Packed Engine and its casing offer the crankshaft's engine sources, and Battery Charge and Oil Sump Levels for what is
+  inside, added up (`PackReadouts`). Engine Wear and Engine Service List (`EngineStats`, `PackNeed`) are on crankshaft
+  blocks and packs alike; `EngineStats` is also what the ComputerCraft peripheral reads parts and tanks through.
+- **Looking after a placed pack** (`content.pack`). The pack's outline is its design's own block shapes scaled, so the spot a
+  player clicks or looks at names a block of the design with no new packet (`PackAim`). A Service Kit or a new part used on
+  the pack goes to that block, or to the worst one it would help (`PackService`), works on the engine's private level with the
+  same calls a full engine's blocks get (`PartSwap` fits a part and hands the old one back in one step), and the engine is
+  rebuilt from the snapshot with its motion kept. The server takes the list of wants once a second and sends it when it
+  changes (`PackUpkeep`); it also sends the figures of whatever block a player in goggles is looking at, which
+  `PackGoggles` draws through that block's own goggle readout. The outline on the aimed block is client only
+  (`PackAimPreview`).
   Advancement: Instrument Panel (`ENGINE_DISPLAYED`, a link reading a running engine). A Display Link has not been set up
   through its screen in play: the GameTest checks that every source is attached to the right blocks.
 - **Sump comparator.** The sump has a second dial, above the Oil Exchange one, that picks which tank a comparator reads:
@@ -1465,6 +1474,10 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   matches by item alone, so a worn one would come out new. A recipe that builds on a part that wears uses the ingredient
   type `create_engines:new_part` for the same reason, and the Bank Builder's precision swap carries a block's contents
   across (`BlockSwap`) instead of replacing it outright.
+- **Recycling** (3.0) is Create's own machines: crushing recipes per part and per band of wear (ingredient type
+  `create_engines:worn_part`, written by `tools/recycling_recipes.py`), so packs can override them and a viewer shows them.
+  Each metal comes out as itself (iron as Engine Scrap), and a new part returns less than it cost, so crafting and crushing
+  never make material. Gaskets give back paper, cardboard, kelp or copper. A wreck is a new item, not the lost part.
 - **Bank Builder extras.** A builder that is carrying spark plugs fits one in each head it works on, and one carrying a
   Cam Lobe lays a cam line parallel to the crank: a lobe at each throw's offset and Camshaft blocks in the gaps so the
   line is unbroken (`BankBuilderItem.camOffsets`). The offset is the cell beside each cylinder block, on the side a quarter

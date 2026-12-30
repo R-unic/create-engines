@@ -57,8 +57,9 @@ how to use it. An Alternator in the design charges its batteries and takes its s
 needs a drive or a Hand Crank on the starter. Gearing on its shaft changes its speed, not the stress it offers. Radiators
 in it are blown by an Encased Fan in the design or at an open side of the casing, and a Black Box in it records until you
 unpack and read it. A shaft, pipe, Starter or Pack Controller against it is visibly joined to the engine inside by a
-flange and a link. Its goggles also show what its Oil Sump and batteries hold, and a Display Link on any cell reads
-Sump Levels and Battery Charge. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
+flange and a link. In goggles, looking at a part of the miniature reads that part (its sump's oil, a battery's charge, a
+cylinder's piston), and looking elsewhere lists what needs service; a Display Link or a CC: Tweaked computer on any cell
+reads the whole engine, so one built into a vehicle can be watched from the dashboard. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
 bucket or Jerry Can works by hand. With Create: Pipes'n Physics, tanks above or beside a pack fill it and nothing runs back
 out but used oil, through the underside or to a pump sucking on it, and an Oil Sump in the world does the same; heads, rotor housings and Radiators fill
 the same way, and pipes draw nothing back out of them. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:
@@ -66,7 +67,8 @@ Bits 'n' Bobs, Create: Connected) work inside it. Build on the designer's own 3D
 rows drawn by dragging and the engine's torque, power and fuel use worked out before you pack it, or load a Blueprint.
 It lists what is wrong with a build, outlines the blocks and takes the view to them, down to why a cylinder does not fire.
 Its dyno tab draws the curves at all three sizes, its run tab lets you try the engine under load before packing, and draft mode designs with parts you have not made yet.
-In the wear mode it names the worn and broken parts of a pack loaded onto it, to be mended there. Every pack
+In the wear mode a placed pack is serviced where it stands, by using a Service Kit or a new part on it, and the designer
+names the worn and broken parts of one loaded onto it. Every pack
 takes a pack casing of its size, and the designer prints an **Engine Plan** that a line of Deployers can build the same
 pack from, part by part.
 
@@ -188,6 +190,10 @@ and exhaust parts can be waterlogged, and that water counts too.
 With `wear.wearMode` on (off by default), pistons, rods, head gaskets, spark plugs, turbochargers, apex seals and
 batteries wear with speed, heat, load, boost and poor oil, and can fail. A **Service Kit** repairs light wear, and
 `wear.wearRate` sets the pace. With it off, nothing wears or breaks. The numbers are in [docs/WEAR.md](docs/WEAR.md).
+
+Parts that wear can be recycled: Create's Crushing Wheels break them into nuggets and Engine Scrap, which washes or smelts
+back to iron. A worn part gives back less, and the wrecks a failure leaves can be crushed too. See
+[docs/RECYCLING.md](docs/RECYCLING.md).
 
 ## Learning
 
@@ -329,6 +335,7 @@ A share counts the lines of the English that have a translation in the file that
 ## Documentation
 
 - [docs/DESIGN.md](docs/DESIGN.md): design notes and how the simulation works.
+- [docs/RECYCLING.md](docs/RECYCLING.md): what each part is crushed back into.
 - [docs/BALANCE-SWEEP.md](docs/BALANCE-SWEEP.md): every fuel, build and induction setup measured side by side.
 - [docs/ROADMAP-3.0.md](docs/ROADMAP-3.0.md): where the project is going.
 - [docs/STABILITY.md](docs/STABILITY.md), [docs/SMOKE.md](docs/SMOKE.md) and

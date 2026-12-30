@@ -16,6 +16,8 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.flywheel.DataFlywheelBlock;
 import com.createengines.content.head.CylinderHeadBlock;
+import com.createengines.content.pack.PackReadouts;
+import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.engine.topology.EngineLayout;
 import com.createengines.engine.topology.EngineScanner;
 import com.createengines.registry.CEDataMaps;
@@ -39,10 +41,10 @@ public final class ApiBridge {
 	}
 
 	public static Optional<EngineView> viewAt(Level level, BlockPos pos) {
-		CrankshaftBlockEntity crank = engineAt(level, pos);
-		if (crank == null)
-			return Optional.empty();
-		EngineSummary summary = crank.summary();
+		// A packed engine answers for itself from any cell of its casing
+		PackedEngineBlockEntity pack = PackReadouts.holder(LoadedBlocks.blockEntity(level, pos));
+		CrankshaftBlockEntity crank = pack == null ? engineAt(level, pos) : null;
+		EngineSummary summary = pack != null ? pack.summary() : crank != null ? crank.summary() : null;
 		if (summary == null)
 			return Optional.empty();
 		return Optional.of(new EngineView(EngineStatus.valueOf(summary.state()
@@ -53,7 +55,10 @@ public final class ApiBridge {
 	public static List<FiringStep> firingOrder(Level level, BlockPos pos) {
 		if (level.isClientSide())
 			return List.of();
-		CrankshaftBlockEntity crank = engineAt(level, pos);
+		PackedEngineBlockEntity pack = PackReadouts.holder(LoadedBlocks.blockEntity(level, pos));
+		CrankshaftBlockEntity crank = pack == null ? engineAt(level, pos)
+			: pack.engine() == null ? null : pack.engine()
+				.crank();
 		if (crank == null || crank.summary() == null || crank.controller() == null)
 			return List.of();
 		return FiringReadout.of(crank.controller(), crank.summary()
@@ -121,7 +126,7 @@ public final class ApiBridge {
 	}
 
 	/** The crankshaft that runs the engine the block at {@code pos} belongs to, or null if there is none. */
-	private static CrankshaftBlockEntity engineAt(Level level, BlockPos pos) {
+	public static CrankshaftBlockEntity engineAt(Level level, BlockPos pos) {
 		Set<BlockPos> seeds = EngineScanner.crankSeeds(level, pos);
 		if (seeds.isEmpty())
 			return null;

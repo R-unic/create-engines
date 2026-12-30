@@ -51,6 +51,10 @@ public final class CEDisplaySources {
 	public static final RegistryEntry<DisplaySource, EngineFillDisplaySource> ENGINE_WEAR =
 		REGISTRATE.displaySource("engine_wear", () -> new EngineFillDisplaySource(EngineReadout::wear))
 			.register();
+	/** What wants servicing, a line to each kind of part. */
+	public static final RegistryEntry<DisplaySource, com.createengines.content.display.EngineServiceDisplaySource> ENGINE_SERVICE =
+		REGISTRATE.displaySource("engine_service", com.createengines.content.display.EngineServiceDisplaySource::new)
+			.register();
 	public static final RegistryEntry<DisplaySource, SumpDisplaySource> SUMP_LEVELS =
 		REGISTRATE.displaySource("sump_levels", SumpDisplaySource::new)
 			.register();

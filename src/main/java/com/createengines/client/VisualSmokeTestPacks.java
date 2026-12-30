@@ -10,6 +10,10 @@ import com.createengines.CreateEngines;
 import com.createengines.compat.bits.BitsChains;
 import com.createengines.content.EngineNoteSound;
 import com.createengines.content.airflow.PortOpeningBlock;
+import com.createengines.content.cylinder.CylinderBlock;
+import com.createengines.content.cylinder.CylinderBlockEntity;
+import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.pack.PackAim;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
@@ -26,17 +30,21 @@ import com.simibubi.create.AllItems;
 import com.simibubi.create.content.fluids.pipes.FluidPipeBlock;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.phys.BlockHitResult;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
@@ -82,12 +90,94 @@ final class VisualSmokeTestPacks {
 					.getBlockState(pack)
 					.setValue(BlockStateProperties.WATERLOGGED, true), 3);
 		})));
+		goggles(start + 300);
 		report(start + 400, "drowned");
 		boosted(start + 401);
 		designer(start + 805);
 		links(start + 955);
 		STEPS.add(new Step(start + 1050, () -> Minecraft.getInstance()
 			.stop()));
+	}
+
+	/**
+	 * In goggles with a piston in hand, looking at the quarter pack after one of its pistons is taken out: the outlines on its
+	 * miniature, the readout of the part aimed at and the whole-engine one with what needs service ("PACK GOGGLES").
+	 */
+	private static void goggles(int start) {
+		STEPS.add(new Step(start, () -> server(server -> {
+			if (server.overworld()
+				.getBlockEntity(PACKS.get(1)) instanceof PackedEngineBlockEntity pack && pack.engine() != null)
+				for (var part : pack.engine()
+					.level()
+					.getBlockEntities())
+					if (part instanceof CylinderBlockEntity body) {
+						pack.engine()
+							.level()
+							.setBlockAndUpdate(body.getBlockPos(), CylinderBlock.withoutPiston(body.getBlockState()));
+						break;
+					}
+			command(server, "item replace entity @a armor.head with create:goggles");
+			command(server, "item replace entity @a weapon.mainhand with create_engines:piston");
+		})));
+		STEPS.add(new Step(start + 5, () -> {
+			Minecraft.getInstance().options.hideGui = false;
+			// From behind: the starter stands on the near side
+			lookAt(1, 2.7, 180);
+		}));
+		// Straight at a head: the miniature has gaps a fixed angle can look through
+		STEPS.add(new Step(start + 25, VisualSmokeTestPacks::faceHead));
+		STEPS.add(new Step(start + 50, () -> {
+			shot("packs_goggles");
+			var level = Minecraft.getInstance().level;
+			var player = Minecraft.getInstance().player;
+			CreateEngines.LOGGER.info("PACK GOGGLES client: head {}, hand {}, looking at {} {}",
+				player.getItemBySlot(EquipmentSlot.HEAD), player.getMainHandItem(), Minecraft.getInstance().hitResult.getType(),
+				Minecraft.getInstance().hitResult instanceof BlockHitResult hit
+					? hit.getBlockPos() + " " + level.getBlockState(hit.getBlockPos()) + ", pack at " + PACKS.get(1)
+					: "");
+			if (level == null || !(level.getBlockEntity(PACKS.get(1)) instanceof PackedEngineBlockEntity pack)) {
+				CreateEngines.LOGGER.error("PACK GOGGLES FAIL no pack on the client");
+				return;
+			}
+			goggleLines(pack, "aimed");
+			pack.lookAt(null);
+			goggleLines(pack, "whole");
+			if (pack.needs()
+				.isEmpty())
+				CreateEngines.LOGGER.error("PACK GOGGLES FAIL the client was not told of the missing piston");
+		}));
+		STEPS.add(new Step(start + 55, () -> {
+			server(server -> {
+				command(server, "item replace entity @a armor.head with minecraft:air");
+				command(server, "item replace entity @a weapon.mainhand with minecraft:air");
+			});
+			Minecraft.getInstance().options.hideGui = true;
+		}));
+	}
+
+	private static void faceHead() {
+		Minecraft minecraft = Minecraft.getInstance();
+		if (!(minecraft.level.getBlockEntity(PACKS.get(1)) instanceof PackedEngineBlockEntity pack) || pack.view() == null
+			|| pack.casing() == null)
+			return;
+		for (var part : pack.view()
+			.level()
+			.getBlockEntities())
+			if (part instanceof CylinderHeadBlockEntity head) {
+				minecraft.player.lookAt(EntityAnchorArgument.Anchor.EYES, PackAim.box(pack.casing()
+					.corner(pack.getBlockPos()), pack.size()
+						.divisor(), head.getBlockPos())
+					.getCenter());
+				return;
+			}
+	}
+
+	private static void goggleLines(PackedEngineBlockEntity pack, String stage) {
+		List<Component> lines = new ArrayList<>();
+		pack.addToGoggleTooltip(lines, false);
+		CreateEngines.LOGGER.info("PACK GOGGLES {}: {}", stage, lines.stream()
+			.map(Component::getString)
+			.toList());
 	}
 
 	/** The engine with a supercharger, then with a turbo instead, each packed alone within hearing, run and drowned. */

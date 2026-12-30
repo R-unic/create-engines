@@ -67,6 +67,11 @@ public class CylinderBlock extends DirectionalBlock
 		.withCompressions(COMPRESSION, CEItems.HIGH_COMPRESSION_PISTON, CEItems.LOW_COMPRESSION_PISTON);
 	private static final Slot[] PARTS = {PISTON_SLOT, new Slot(HAS_ROD, CEItems.CONNECTING_ROD)};
 
+	/** The slot a piston goes in. */
+	public static Slot pistonSlot() {
+		return PISTON_SLOT;
+	}
+
 	/** The item the piston in {@code state} is. */
 	public static ItemStack pistonStack(BlockState state) {
 		return PISTON_SLOT.fitted(state);
