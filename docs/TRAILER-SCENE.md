@@ -135,8 +135,10 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
    firing order and "ENGINEER" in a V8's, and "CREATE" slams down on top. Then a cylinder is built on each flywheel's crank,
    its rod and piston, its block and its head, and the two catch and run, one turn to the beat (`film_engine.py`, by the
    game's own slider-crank sums; `film_render.py` draws the mod's models). The version, the download sites and the notice
-   that it was made with AI come under it, the last two in the words of `tools/trailer/captions.txt`. **No white flashes**
-   (the author, 2026-12-29): what is hot glows orange.
+   that it was made with AI come under it, the last two in the words of `tools/trailer/captions.txt`, the version between two
+   gold rules like the captions'. **No white flashes** (the author, 2026-12-29): what is hot glows orange. Its sounds are
+   recordings (a fill on the toms for the letters, an anvil for the cylinders' parts, the band's chord for "CREATE"):
+   synthesised thumps sounded made up (the author, 2026-12-30).
 10. Black for a second, with the music's last chord ringing over it.
 11. One turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn. "Good thing
     wear mode is optional." The builder looks into the camera, and so does the cat.
@@ -170,7 +172,7 @@ It follows the cut. A piece of `film/cut.txt` marked `act=` opens a part of the 
 | `bench` | A breakdown: guitar, bells and claps, gathering into a roll |
 | `packed` | The hook again, with the trombone leading it and cellos under it |
 | `train` | Drums at double time, a second tune and sawing strings, then the hook home |
-| `title` | A roll and two stabs as the mark drops, the big chord as "CREATE" lands, a last chord |
+| `title` | A drummer's roll and two stabs as the mark drops, the big chord as "CREATE" lands, a few guitar notes and a last chord |
 | `tag` | Small and sly, and one button to end on |
 
 `silent` pieces stop it. Under `engine` pieces the cut turns it down and brings the engine to a set level above it.
@@ -218,6 +220,11 @@ Recorded 2026-12-30, with what the second take lacked: chapter captions, the tit
 cylinders, pushrods, rockers and oil pan opened to view, the Designer drawing an engine up, a Pack Controller, the gaskets,
 and no mufflers. Its cut runs 105 s. The game's sound peaks near -2 dB, and has seven short gaps the recorder reported
 (half a second in all). The second take is kept in `run/trailer/film/take2`. The author has not judged this one yet.
+
+## After the third take
+
+The author, 2026-12-30: no casing on the cylinders of any of the works' engines (the sleeper mill's and the locomotive's were
+still clad), a more polished title card, and card sounds that do not sound machine-made.
 
 ## Running the set
 

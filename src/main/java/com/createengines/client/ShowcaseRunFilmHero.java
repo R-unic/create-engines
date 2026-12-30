@@ -13,9 +13,7 @@ import java.util.List;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.CasingPaint;
-import com.createengines.content.Encasing;
 import com.createengines.content.EngineCasingBlock;
-import com.createengines.content.PaintedBlockEntity;
 import com.createengines.content.airflow.PortOpeningBlock;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
@@ -124,14 +122,6 @@ final class ShowcaseRunFilmHero {
 	static BlockState red(Block casing) {
 		return casing.defaultBlockState()
 			.setValue(EngineCasingBlock.PAINT, CasingPaint.RED);
-	}
-
-	static void paintBarrel(ServerLevel level, BlockPos barrel) {
-		BlockState state = level.getBlockState(barrel);
-		if (state.hasProperty(Encasing.ENCASED))
-			level.setBlock(barrel, state.setValue(Encasing.ENCASED, true), Block.UPDATE_ALL);
-		if (level.getBlockEntity(barrel) instanceof PaintedBlockEntity painted)
-			painted.setCasingPaint(CasingPaint.RED);
 	}
 
 	static void sump(ServerLevel level, BlockPos pan) {

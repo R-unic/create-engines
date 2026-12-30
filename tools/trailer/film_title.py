@@ -10,11 +10,13 @@ import sys
 import tempfile
 from collections import deque
 from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
+import band
 import cards
 import film_engine
 import film_parts
@@ -48,7 +50,7 @@ MARK_WIDTH, MARK_TOP = 1150, 215
 BLOCKS, BLOCK_SCALE = 6, 12.8  # the bed: engine casings in a row, and pixels to a sixteenth of one
 PLATE_MIDDLE = 488
 SHAFT_AT, SHAFT_Y = 768, 566  # the cylinders' crankshafts: from the middle of the screen, and down it
-VERSION_Y, STORES_Y, NOTICE_Y = 720, 800, 892
+VERSION_Y, STORES_Y, NOTICE_Y = 697, 790, 910
 STORE_COLOURS = ((27, 217, 106), (241, 100, 54))  # Modrinth's and CurseForge's own
 
 
@@ -142,27 +144,31 @@ def pose(side, t):
     return film_engine.Pose(round(at % 720, 1) % 720, tuple(lift), round(fire, 2) if fire > 0.02 else 0.0)
 
 
-def blat(pitch, seed):
-    """One cylinder's firing: a thump falling to `pitch` Hz under a burst of dull noise."""
-    rng = np.random.default_rng(seed)
-    t = np.arange(int(0.3 * RATE)) / RATE
-    tone = np.sin(2 * np.pi * np.cumsum(pitch * (1 + 1.4 * np.exp(-t * 45))) / RATE) * np.exp(-t * 17)
-    burst = np.convolve(rng.standard_normal(len(t)), np.exp(-np.arange(90) / 22.0), mode="same")
-    mono = tone + 0.6 * burst / np.abs(burst).max() * np.exp(-t * 28)
-    mono *= np.minimum(1, t / 0.002)
-    mono /= np.abs(mono).max()
-    return np.stack([mono, mono], axis=1)
-
-
 def sounds():
-    """The card's own sounds, as (seconds into the card, stereo samples, gain)."""
-    import sfx
-    heard = [(LAND, sfx.impact(0.35), 0.4), (HIT, sfx.sting(), 0.65)]
+    """The card's own sounds, as (seconds into the card, stereo samples, gain). All are the score's recordings of real drums
+    and an anvil (samples.py): made from sines and noise they sounded made up (the author, 2026-12-30). The letters are a
+    fill on the toms, in their words' firing orders, each a little off the grid and no two as hard."""
+    kit = band.Kit()
+    anvil = band.Shots("percussion", r"Anvil_Hit[123]_(?P<layer>v[23])_rr\d_Mid\.wav")
+    rng = np.random.default_rng(12)
+
+    def peaked(sound):
+        return sound / max(1e-9, float(np.abs(sound).max()))
+
+    def loosely(at):
+        return at + rng.uniform(-0.008, 0.008)
+
+    heard = [(LAND, peaked(kit.hit("tom_low", 0.9)), 0.45), (LAND, peaked(kit.hit("kick", 0.8)), 0.4)]
     for i, at in enumerate(firings()):
-        heard.append((at + DROP, blat(68 if i < len(SIX) else 54, i), 0.38))
-    # The cylinders' parts landing, one on another
-    for n, pitch in enumerate((150, 110, 84)):
-        heard.append((PARTS + n * STEP, blat(pitch, 40 + n), 0.24))
+        drum = "tom_high" if i < len(SIX) else "tom_low"
+        first = at in (ENGINE, ENGINEER)
+        velocity = 0.8 if first else rng.uniform(0.4, 0.65)
+        heard.append((loosely(at + DROP), peaked(kit.hit(drum, velocity)), 0.34 if first else rng.uniform(0.2, 0.3)))
+    # The cylinders' parts set on one another, metal on metal
+    for n, gain in enumerate((0.13, 0.1, 0.16)):
+        heard.append((loosely(PARTS + n * STEP), peaked(anvil.hit(0.3 + 0.2 * n)), gain))
+    # Under the music this is left out (film_cut.py): the band plays its own as "CREATE" lands
+    heard += [(HIT, peaked(kit.hit("crash", 0.9)), 0.4), (HIT, peaked(kit.hit("kick", 1.0)), 0.55)]
     return heard
 
 
@@ -185,18 +191,28 @@ def centred(frame, layer, x, y, scale=1.0, alpha=1.0):
     stamped(frame, layer, x - layer.width // 2, y - layer.height // 2, scale, alpha)
 
 
+@lru_cache(maxsize=None)
+def puff(size):
+    """A round, soft-edged spot of `size` pixels, full in the middle."""
+    y, x = np.mgrid[0:size, 0:size]
+    away = np.hypot(x - (size - 1) / 2, y - (size - 1) / 2) / (size / 2)
+    return Image.fromarray((np.clip(1 - away, 0, 1) ** 0.8 * 255).astype(np.uint8), "L")
+
+
 def smoke(frame, x, y, width, age, seed):
-    """A puff of the game's kind of smoke, squares that rise, spread and thin out."""
+    """A puff of smoke that rises, swells and thins out."""
     if not 0 <= age < 0.7:
         return
     rng = np.random.default_rng(seed)
-    for _ in range(8):
-        dx, speed, size = rng.uniform(0.05, 0.95), rng.uniform(40, 130), int(rng.integers(2, 6)) * 4
-        left = int(x + dx * width + (dx - 0.5) * 110 * age)
-        top = int(y - 10 - speed * age)
-        grey = int(rng.integers(120, 185))
-        alpha = int(170 * (1 - age / 0.7))
-        frame.paste((grey, grey, grey), (left, top), Image.new("L", (size, size), alpha))
+    left_over = 1 - age / 0.7
+    for _ in range(6):
+        dx, speed, size = rng.uniform(0.05, 0.95), rng.uniform(40, 120), int(rng.integers(5, 10)) * 4
+        size = round(size * (1 + 1.2 * age))
+        left = int(x + dx * width + (dx - 0.5) * 100 * age - size / 2)
+        top = int(y - 10 - speed * age - size / 2)
+        grey = int(rng.integers(105, 150))
+        mask = puff(size).point(lambda a: int(a * 0.42 * left_over))
+        frame.paste((grey, grey - 4, grey - 8), (left, top), mask)
 
 
 def embers(frame, t):
@@ -243,27 +259,48 @@ def shadowed(layer):
     return cards.soft_shadow(layer, reach=10, strength=130)[0]
 
 
+def ruled(picture, length=150, gap=44):
+    """`picture` between two short gold rules, as the captions have under their headings."""
+    canvas = Image.new("RGBA", (picture.width + 2 * (length + gap), picture.height), (0, 0, 0, 0))
+    canvas.alpha_composite(picture, (length + gap, 0))
+    draw = ImageDraw.Draw(canvas)
+    middle = picture.height // 2 - 4  # the letters' middle: below them are the tails' row and the shadow
+    for left in (0, canvas.width - length):
+        draw.rectangle((left, middle - 3, left + length - 1, middle + 2), fill=(*cards.GOLD, 255))
+    return canvas
+
+
+def balanced(text, scale, width):
+    """`text` in as few lines as fit `width`, and those as even as can be, so no word is left on a line of its own."""
+    rows = cards.wrapped(text, scale, width)
+    while True:
+        width -= 20
+        narrower = cards.wrapped(text, scale, width)
+        if len(narrower) > len(rows) or max(mcfont.width(row) * scale for row in narrower) > width:
+            return rows
+        rows = narrower
+
+
 def text_rows(sub):
     """The lines under the machine, as (seconds they come at, picture, middle's x, middle's y)."""
     said = words()
     middle = SIZE[0] // 2
-    rows = [(VERSION, shadowed(mcfont.render(sub, 8, cards.WHITE)), middle, VERSION_Y)]
+    rows = [(VERSION, shadowed(ruled(mcfont.render(sub, 8, cards.WHITE))), middle, VERSION_Y)]
     sites = [s.strip() for s in said["outro_sub"].split("|")]
-    pieces = [mcfont.render(sites[0], 8, STORE_COLOURS[0]), mcfont.render("/", 8, cards.GREY),
-              mcfont.render(sites[1], 8, STORE_COLOURS[1])]
-    gap = 40
-    line = Image.new("RGBA", (sum(p.width for p in pieces) + 2 * gap, max(p.height for p in pieces)), (0, 0, 0, 0))
-    x = 0
-    for piece in pieces:
-        line.alpha_composite(piece, (x, 0))
-        x += piece.width + gap
+    pieces = [mcfont.render(site, 5, colour) for site, colour in zip(sites, STORE_COLOURS)]
+    gap, dot = 34, 10
+    line = Image.new("RGBA", (sum(p.width for p in pieces) + 2 * gap + dot, max(p.height for p in pieces)), (0, 0, 0, 0))
+    line.alpha_composite(pieces[0], (0, 0))
+    left = pieces[0].width + gap
+    ImageDraw.Draw(line).rectangle((left, 14, left + dot - 1, 14 + dot - 1), fill=(*cards.GREY, 255))
+    line.alpha_composite(pieces[1], (left + dot + gap, 0))
     rows.append((STORES, shadowed(line), middle, STORES_Y))
     y = NOTICE_Y
     for text, colour in ((said["outro_notice"], cards.GREY), (said["ai_docs"], cards.GOLD)):
-        for row in cards.wrapped(text, 3, SIZE[0] - 200):
+        for row in balanced(text, 3, SIZE[0] - 440):
             rows.append((NOTICE, shadowed(mcfont.render(row, 3, colour)), middle, y))
-            y += 34
-        y += 10
+            y += 36
+        y += 14
     return rows
 
 

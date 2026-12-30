@@ -181,7 +181,7 @@ def cut(ffmpeg, args):
                 if before is None or before[0] + seconds > before[1] + 1e-6:
                     sys.exit("cut.txt: the title needs a piece before it whose shot runs on as long as the card")
                 film_title.render(ffmpeg, TAKE / "raw.mp4", meta["offset"] + before[0], seconds, caption, out)
-                # The card's synthesised chord as "CREATE" lands is left out under the music, which plays its own there
+                # The card's crash as "CREATE" lands is left out under the music, which plays its own there
                 extras += [(length + when, sound, gain) for when, sound, gain in film_title.sounds()
                            if args.no_music or when != film_title.HIT]
                 files.append(out)

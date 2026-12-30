@@ -68,7 +68,6 @@ final class ShowcaseRunFilmSawmill {
 		set(level, at, THROW + 2, CRANK, LINE, axisX(AllBlocks.FLYWHEEL.getDefaultState()));
 		set(level, at, THROW + 3, CRANK, LINE, axisX(AllBlocks.ANDESITE_ENCASED_SHAFT.getDefaultState()));
 		ShowcaseRunFilmPacks.crankcaseBank(level, player, at.offset(THROW, CRANK, LINE), 1);
-		ShowcaseRunFilmHero.paintBarrel(level, at.offset(THROW, BARREL, LINE));
 		ShowcaseRunFilmHero.governor(level, at.offset(THROW + 1, BARREL, LINE), RPM);
 		set(level, at, THROW, HEAD, LINE - 1, CEBlocks.AIR_INTAKE.getDefaultState()
 			.setValue(PortOpeningBlock.FACING, Direction.NORTH));

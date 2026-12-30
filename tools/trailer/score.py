@@ -418,23 +418,23 @@ class Score:
         self.fill(steps - 6, 6)
 
     def title(self, steps):
-        """Keyed to film_title.py's beats: a roll while the plate comes in, a stab for each word of the mark, the big chord as
-        "CREATE" lands on beat six, and bells as the parts pop up on beat seven."""
-        for i in range(2, 24):
-            self.drum("snare", i, 0.12 + 0.6 * ((i - 2) / 22) ** 1.6)
-            if i >= 12 and i % 2 == 0:
-                self.boom(i, "A", 0.2 + 0.5 * (i - 12) / 12)
+        """Keyed to film_title.py's beats: a roll while the plate comes in, a stab for each word of the mark, and the big chord
+        as "CREATE" lands on beat six. Little over that: runs of bells on top sounded made by machine."""
+        for i in range(2, 12):
+            self.drum("snare", i, 0.1 + 0.02 * i)
+        # Twice as fast as it closes in, one hand a little softer than the other, as a drummer's are
+        for n in range(24):
+            self.drum("snare", 12 + n / 2, (0.28 + 0.45 * (n / 23) ** 1.8) * (1.0 if n % 2 == 0 else 0.78))
+        for i in range(12, 24, 2):
+            self.boom(i, "A", 0.2 + 0.5 * (i - 12) / 12)
         self.bass(0, 7, bass_note("A"), 0.7)
         self.stab(8, "A", 3, 0.8)
         self.stab(16, "C", 3, 0.85)
         self.stab(24, "D", 14, 1.0)
         self.desk.add("gong", self.when(24), self.band.gong.hit(0.9))
         self.pad(24, max(4, steps - 24), "D", 0.8)
-        for n, note in enumerate(("D5", "F#5", "A5", "D6")):
-            self.bell(28 + n, midi(note), 0.85, -0.3 + 0.2 * n)
-        # The hook's opening once more, small, and the last chord
+        # The hook's opening once more on a guitar, small, and the last chord
         for at, note in ((34, "A4"), (36, "D5"), (38, "F#5")):
-            self.bell(at, midi(note) + 12, 0.6)
             self.pick(at, 3, midi(note) - 12, 0.8)
         for interval, pan in ((0, -0.4), (4, 0.0), (7, 0.4), (12, 0.2)):
             self.pick(40, max(4, steps - 40), 62 + interval, 0.85, pan)

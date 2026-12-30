@@ -61,8 +61,6 @@ final class ShowcaseRunFilmTrainEngine {
 		set(level, at, FIRST, BARREL, RAIL, CETwoStrokeBlocks.PORTED_CYLINDER.getDefaultState()
 			.setValue(CylinderBlock.FACING, Direction.UP));
 		BankBuilderItem.build(level, at.offset(FIRST, CY, RAIL), Direction.UP, BankBuilderItem.Layout.INLINE, true, player, true);
-		for (int x = FIRST; x <= LAST; x++)
-			ShowcaseRunFilmHero.paintBarrel(level, at.offset(x, BARREL, RAIL));
 		camshaft(level, at);
 		air(level, at);
 		ShowcaseRunFilmHero.governor(level, at.offset(REAR_JOURNAL, BARREL, RAIL), RPM);
