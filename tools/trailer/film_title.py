@@ -43,12 +43,12 @@ FADE = 0.75  # to black at the end
 SHUTTER = 1 / 100  # how long each frame is exposed, so what moves fast is blurred
 TURN = 360 / BEAT  # degrees a second the cranks run at
 # Pixels
-CREATE_WIDTH, CREATE_TOP = 580, 70
-MARK_WIDTH, MARK_TOP = 1150, 205
+CREATE_WIDTH, CREATE_TOP = 580, 45
+MARK_WIDTH, MARK_TOP = 1150, 215
 BLOCKS, BLOCK_SCALE = 6, 12.8  # the bed: engine casings in a row, and pixels to a sixteenth of one
-PLATE_MIDDLE = 478
-SHAFT_AT, SHAFT_Y = 768, 556  # the cylinders' crankshafts: from the middle of the screen, and down it
-VERSION_Y, STORES_Y, NOTICE_Y = 660, 738, 892
+PLATE_MIDDLE = 488
+SHAFT_AT, SHAFT_Y = 768, 566  # the cylinders' crankshafts: from the middle of the screen, and down it
+VERSION_Y, STORES_Y, NOTICE_Y = 720, 800, 892
 STORE_COLOURS = ((27, 217, 106), (241, 100, 54))  # Modrinth's and CurseForge's own
 
 
