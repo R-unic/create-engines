@@ -6109,10 +6109,6 @@
       "h": "a3396a840d46",
       "t": "Il remplace un tronçon du circuit d'admission entre l'Admission d'air et les cylindres, et l'air le traverse comme n'importe quel collecteur. Seuls les cylindres en aval ressentent l'effet du papillon."
     },
-    "create_engines.ponder.throttle.text_3": {
-      "h": "1654b76fa367",
-      "t": "Sa butée de ralenti, réglée par le panneau de configuration, correspond à l'ouverture du clapet au repos sans signal : de 5%% à 100%% par paliers de 5%%, avec 20%% au départ. Réglez-la plus haut pour un moteur qui doit tenir un ralenti vigoureux ; réglez-la bas pour un ralenti très faible."
-    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "La redstone l'ouvre progressivement, de la butée de ralenti sans signal jusqu'à la pleine ouverture à puissance maximale. Un levier, un bouton ou une plaque de pression s'installe sur n'importe laquelle de ses faces et sert de pédale d'accélérateur."

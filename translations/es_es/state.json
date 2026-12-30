@@ -6109,10 +6109,6 @@
       "h": "a3396a840d46",
       "t": "Sustituye a una pieza de la línea de admisión entre la Toma de aire y los cilindros, y el aire fluye a través de ella como en cualquier tramo de colector. Solo los cilindros posteriores perciben la válvula."
     },
-    "create_engines.ponder.throttle.text_3": {
-      "h": "1654b76fa367",
-      "t": "Su Tope de ralentí, ajustado en el panel de valores, determina la apertura de la válvula en reposo sin señal: del 5%% al 100%% en pasos del 5%%, siendo el 20%% el valor inicial. Ajústalo más alto para un ralentí fuerte; ajústalo bajo para que apenas mantenga el giro."
-    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "La Redstone la abre, de forma uniforme, desde el punto muerto inferior sin señal hasta la posición de máxima apertura con toda la potencia. Una palanca, botón o placa de presión se puede colocar en cualquier cara y funciona como un acelerador."

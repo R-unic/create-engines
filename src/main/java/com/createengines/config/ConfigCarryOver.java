@@ -160,9 +160,17 @@ public final class ConfigCarryOver {
 	 * @return the values to write, the marker among them; empty when nothing changes
 	 */
 	public static Map<String, Object> changedDefaults(Function<String, Object> value) {
-		if (value.apply("meta." + DEFAULTS_KEY) != null || !Boolean.FALSE.equals(value.apply("altitude.biomeIntakeAir")))
+		if (value.apply("meta." + DEFAULTS_KEY) != null)
 			return Map.of();
-		return Map.of("altitude.biomeIntakeAir", true, "meta." + DEFAULTS_KEY, DEFAULTS);
+		Map<String, Object> changed = new LinkedHashMap<>();
+		if (Boolean.FALSE.equals(value.apply("altitude.biomeIntakeAir")))
+			changed.put("altitude.biomeIntakeAir", true);
+		// 5 was the old default and the lowest the setting went, so it never said "no lower than 5": now that 0 is allowed, take it
+		if (value.apply("limits.throttleIdleMin") instanceof Number idle && idle.intValue() == 5)
+			changed.put("limits.throttleIdleMin", 0);
+		if (!changed.isEmpty())
+			changed.put("meta." + DEFAULTS_KEY, DEFAULTS);
+		return changed;
 	}
 
 	/**

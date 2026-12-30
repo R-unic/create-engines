@@ -6246,10 +6246,6 @@
       "h": "a3396a840d46",
       "t": "Hava Girişi ile silindirler arasındaki giriş hattının bir parçasının yerini alır ve hava, herhangi bir manifold parçası gibi içinden geçer. Supabı yalnızca arkasındaki silindirler hisseder."
     },
-    "create_engines.ponder.throttle.text_3": {
-      "h": "1654b76fa367",
-      "t": "Değer paneliyle ayarlanan Rölanti Stopu, sinyal yokken supabın ne kadar açık durduğunu belirler: %%5 ile %%100 arasında, %%5'lik adımlarla; başlangıçta %%20'dir. Güçlü rölantide çalışması gereken bir motor için yükseltin, zar zor dönmesi gereken bir motor için düşürün."
-    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "Kızıltaş, gaz pedalına benzer şekilde, sinyal olmadığında boşta konumdan tam güçle tamamen açık konuma kadar, gaz kelebeğini açar. Bir kaldıraç, düğme veya basınç plakası, herhangi bir yüzeyine takılabilir ve çalışır."
