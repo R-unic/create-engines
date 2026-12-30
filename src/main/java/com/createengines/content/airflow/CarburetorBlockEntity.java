@@ -28,6 +28,10 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	private float added;
 	private boolean refused;
 	private boolean overrides;
+	private float rpm;
+	private float sentRpm;
+	/** How the lever and stem stand, stepped on the client. */
+	private final CarburetorMotion motion = new CarburetorMotion();
 	private final SentReading sent = new SentReading(MafSensorBlockEntity.SENT_STEP, MafSensorBlockEntity.SENT_STEP,
 		MafSensorBlockEntity.SENT_STEP);
 
@@ -40,12 +44,37 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 		return onEngine;
 	}
 
+	/** The moving parts, for the renderer. */
+	public CarburetorMotion motion() {
+		return motion;
+	}
+
+	/** Takes what a carburetor drawn in a miniature, which nothing syncs, is to show: see {@link #animate}. */
+	public void show(float rpm, float charge) {
+		this.rpm = rpm;
+		this.charge = charge;
+	}
+
+	/** One client tick of the moving parts. */
+	public void animate() {
+		motion.tick(rpm, charge);
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (level != null && level.isClientSide)
+			animate();
+	}
+
 	/** What the engine saw this tick: see {@link MafSensorBlockEntity#reading}. */
-	public void reading(float charge, float cut, float added, boolean refused, boolean overrides) {
+	public void reading(float rpm, float charge, float cut, float added, boolean refused, boolean overrides) {
 		heard();
-		if (!onEngine || refused != this.refused || overrides != this.overrides || sent.outOfDate(charge, cut, added))
+		if (!onEngine || refused != this.refused || overrides != this.overrides || sent.outOfDate(charge, cut, added)
+			|| Math.abs(rpm - sentRpm) >= 4 || (rpm == 0) != (sentRpm == 0))
 			displayChanged();
 		onEngine = true;
+		this.rpm = rpm;
 		this.charge = charge;
 		this.cut = cut;
 		this.added = added;
@@ -56,6 +85,7 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	@Override
 	protected void sent() {
 		sent.sent(charge, cut, added);
+		sentRpm = rpm;
 	}
 
 	@Override
@@ -63,6 +93,7 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 		if (!onEngine)
 			return;
 		onEngine = false;
+		rpm = 0;
 		charge = 0;
 		cut = 0;
 		added = 0;
@@ -75,6 +106,7 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
 		tag.putBoolean("OnEngine", onEngine);
+		tag.putFloat("Rpm", rpm);
 		tag.putFloat("Charge", charge);
 		tag.putFloat("Cut", cut);
 		tag.putFloat("Added", added);
@@ -86,6 +118,7 @@ public class CarburetorBlockEntity extends SensorBlockEntity {
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		onEngine = tag.getBoolean("OnEngine");
+		rpm = SavedNumbers.read(tag, "Rpm", 0);
 		charge = SavedNumbers.read(tag, "Charge", 0);
 		cut = SavedNumbers.read(tag, "Cut", 0);
 		added = SavedNumbers.read(tag, "Added", 0);

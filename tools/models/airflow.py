@@ -235,9 +235,12 @@ def core(style):
                 box((6, 13.95, 8), (10, 15.95, 12.45), "plug")]
     if style == "carb":
         return [box((4, 4, 4), (12, 12, 12), "body"),
-                # the float bowl, and the choke stem standing out of it, kept just inside the arm that can run up through them
-                box((5.05, 12, 5.05), (10.95, 13.95, 10.95), "bowl"),
-                box((7, 13.95, 7), (9, 15.95, 9), "plug")]
+                # the top plate, the wide float bowl with its lid, and the fuel inlet. The stem and lever that stand on the
+                # lid are carb_stem() and carb_lever(), drawn by CarburetorRenderer
+                box((3.75, 11.5, 3.75), (12.25, 12.25, 12.25), "dark"),
+                box((4.5, 12.25, 4.5), (11.5, 14.25, 11.5), "bowl"),
+                box((5.5, 14.25, 5.5), (10.5, 15, 10.5), "bead"),
+                box((11.5, 12.75, 7), (12.75, 13.75, 9), "bead")]
     if style == "brake":
         return [box((4, 4, 4), (12, 12, 12), "body"),
                 # the actuator on the spindle, with its lever and red cap, and the spindle's end underneath; the actuator
@@ -254,6 +257,16 @@ def core(style):
                 box((2, 12, 2), (14, 15, 14), "plate"),
                 box((3.55, 15, 3.55), (12.45, 15.5, 12.45), "body")]
     return [box((4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "pipe")]
+
+
+def carb_stem():
+    """The red stem in the middle of a carburetor's lid, long enough that dipping does not lift its foot into view."""
+    return [box((7, 14.25, 7), (9, 15.95, 9), "plug")]
+
+
+def carb_lever():
+    """The throttle lever lying on the lid, pointing east from the stem, with a knob at its end."""
+    return [box((8, 15, 7.5), (11, 15.5, 8.5), "body"), box((10, 15.5, 7.75), (10.75, 15.9, 8.25), "bolt")]
 
 
 def heat_glow():
@@ -401,4 +414,8 @@ def pipes():
             core_elements = [oriented(box((tube, tube, node), (16 - tube, 16 - tube, 16 - node), "pipe"), "east")]
             if skin:
                 core_elements = [skinned(e, 0, wide) for e in core_elements]
+        if style == "carb":
+            write(name + "/stem", textures, carb_stem())
+            write(name + "/lever", textures, carb_lever())
+            core_elements = core_elements + carb_stem() + carb_lever()
         write(name + "/item", textures, core_elements + arms["east"] + arms["west"])

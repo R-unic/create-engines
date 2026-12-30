@@ -2,6 +2,7 @@ package com.createengines.content.pack;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.blackbox.BlackBoxBlockEntity;
 import com.createengines.engine.EngineSummary;
 
@@ -21,8 +22,14 @@ final class PackGauges {
 	static void animate(SchematicLevel miniature, @Nullable EngineSummary summary) {
 		if (summary == null)
 			return;
+		// How full it breathes is not sent for a pack, so the lever follows the load on it
+		float load = summary.availableTorque() > 0 ? summary.loadTorque() / summary.availableTorque() : 0;
 		for (BlockEntity entity : miniature.getBlockEntities())
 			if (entity instanceof BlackBoxBlockEntity box)
 				box.show(summary.state());
+			else if (entity instanceof CarburetorBlockEntity carburetor) {
+				carburetor.show(summary.rpm(), 0.25f + 0.75f * load);
+				carburetor.animate();
+			}
 	}
 }

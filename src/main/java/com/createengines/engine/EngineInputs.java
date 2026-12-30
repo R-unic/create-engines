@@ -515,7 +515,8 @@ final class EngineInputs {
 				if (be instanceof MafSensorBlockEntity maf && intake)
 					maf.reading(meanCharge, meanCut, meanAdded);
 				else if (be instanceof CarburetorBlockEntity carburetor && intake)
-					carburetor.reading(meanCharge, meanCut, meanAdded, CarburettedSupply.refuses(engine.fuels), overridden(level, port));
+					carburetor.reading((float) engine.ownRpm(), meanCharge, meanCut, meanAdded,
+						CarburettedSupply.refuses(engine.fuels), overridden(level, port));
 				else if (be instanceof HeatExchangerBlockEntity exchanger && !intake) {
 					preheat = Math.max(preheat, exchanger.externalHeat());
 					exchanger.reading(heatShare);

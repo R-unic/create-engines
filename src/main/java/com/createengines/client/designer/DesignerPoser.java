@@ -4,6 +4,7 @@ import java.util.Map;
 
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.pack.PackView;
 import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
@@ -67,7 +68,11 @@ final class DesignerPoser {
 		if (ticks == 0)
 			return;
 		for (BlockEntity entity : build.getBlockEntities())
-			if (entity instanceof GovernorBlockEntity governor) {
+			if (entity instanceof CarburetorBlockEntity carburetor) {
+				carburetor.show(running ? Math.abs(rpm) : 0, 0.5f);
+				for (int i = 0; i < ticks; i++)
+					carburetor.animate();
+			} else if (entity instanceof GovernorBlockEntity governor) {
 				governor.show(Math.abs(rpm), (float) governor.governedSpeed(), 0);
 				for (int i = 0; i < ticks; i++)
 					governor.animate(running);

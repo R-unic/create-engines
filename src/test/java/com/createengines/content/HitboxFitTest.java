@@ -169,7 +169,8 @@ class HitboxFitTest {
 	void pipeBodiesFitTheirModels() throws IOException {
 		fit("throttle", PartBoxes.THROTTLE_BODY, "throttle/core");
 		fit("maf_sensor", PartBoxes.MAF_BODY, "maf_sensor/core");
-		fit("carburetor", PartBoxes.CARBURETOR_BODY, "carburetor/core");
+		// The stem is drawn in code, to dip with each gulp
+		fit("carburetor", PartBoxes.CARBURETOR_BODY, List.of(new double[] {7, 15, 7, 9, 15.95, 9}), "carburetor/core");
 		fit("heat_exchanger", PartBoxes.EXCHANGER_BODY, "heat_exchanger/core");
 	}
 

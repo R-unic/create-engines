@@ -193,6 +193,9 @@ public final class CEPartialModels {
 	public static final PartialModel BLACK_BOX_LAMP = block("black_box/lamp");
 	public static final PartialModel BLACK_BOX_LAMP_GREEN = block("black_box/lamp_green");
 	public static final PartialModel BLACK_BOX_LAMP_RED = block("black_box/lamp_red");
+	/** A Carburetor's throttle lever, drawn pointing east, and the stem that dips with each gulp. */
+	public static final PartialModel CARBURETOR_LEVER = block("carburetor/lever");
+	public static final PartialModel CARBURETOR_STEM = block("carburetor/stem");
 
 	/** A packed engine's fittings, each standing up from its block's floor: a flange, the runs stretched to length and a joint. */
 	public static final PartialModel PACK_FLANGE = block("pack_fitting/flange");

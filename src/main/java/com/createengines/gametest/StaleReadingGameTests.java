@@ -131,7 +131,7 @@ public class StaleReadingGameTests {
 			helper.<MafSensorBlockEntity>getBlockEntity(mafAt)
 				.reading(0.4f + t * 0.001f, 0, 0);
 			helper.<CarburetorBlockEntity>getBlockEntity(carburetorAt)
-				.reading(0.4f + t * 0.001f, 0, 0, false, false);
+				.reading(80, 0.4f + t * 0.001f, 0, 0, false, false);
 			helper.<SuperchargerBlockEntity>getBlockEntity(superchargerAt)
 				.updateBlower(helper.absolutePos(governorAt), 1, 0.4f + t * 0.001f, 0);
 			for (int i = 0; i < parts.length; i++)

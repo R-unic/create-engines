@@ -128,6 +128,7 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<CarburetorBlockEntity> CARBURETOR = REGISTRATE
 		.blockEntity("carburetor", CarburetorBlockEntity::new)
 		.validBlocks(CEBlocks.CARBURETOR)
+		.renderer(() -> com.createengines.client.CarburetorRenderer::new)
 		.register();
 
 	public static final BlockEntityEntry<HeatExchangerBlockEntity> HEAT_EXCHANGER = REGISTRATE
