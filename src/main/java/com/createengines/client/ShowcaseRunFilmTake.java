@@ -183,6 +183,9 @@ final class ShowcaseRunFilmTake {
 		case "screen" -> () -> ShowcaseRunFilmDesigner.tab(Integer.parseInt(on));
 		case "throttle" -> () -> ShowcaseRunFilmDesigner.slide(0, Integer.parseInt(on));
 		case "load" -> () -> ShowcaseRunFilmDesigner.slide(1, Integer.parseInt(on));
+		case "cat" -> () -> server(server -> ShowcaseRunFilmCast.watch(server.getPlayerList()
+			.getPlayers()
+			.get(0)));
 		case "lift" -> () -> server(server -> ShowcaseRunFilmTruckDriver.lift(server.overworld(), engine));
 		case "drive" -> () -> server(server -> ShowcaseRunFilmTruckDriver.drive(server.overworld(), on.equals("on")));
 		case "donkey" -> on.equals("on")

@@ -120,7 +120,8 @@ by them.
 
 The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
 
-1. The engine running, with no words over it.
+1. The engine running, with no words over it; then what this is, for whoever has never heard of the mod: an addon for Create,
+   and working engines built to power a factory (the author, 2026-12-30: going straight into building confused).
 2. Build it: the crank goes in, the Timing Tool sets the firing order, the Starter turns it, it runs.
 3. Tune it: governor, turbo, exhaust.
 4. Put it to work: the Create machines.
@@ -128,7 +129,7 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
 6. The Benchtop Designer: the shop's engine drawn up on an empty one (crank, flywheel, cylinders, heads, camshaft, turbo,
    exhaust and intake), then its dyno and its test run.
 7. Packed engines: on a bench, worked by a Pack Controller, and in the truck.
-8. Start a locomotive: the donkey engine, and the blown two-stroke that hauls the train.
+8. Rail power: the donkey engine, and the blown two-stroke that hauls the train.
 9. The title card (`tools/trailer/film_title.py`), over the last shot as it runs on. It is put together as a machine: a bed
    of engine casings rolls in on two flywheels, the letters drop on to it hot and cool to gold, "ENGINE" in an inline six's
    firing order and "ENGINEER" in a V8's, and "CREATE" slams down on top. Then a cylinder is built on each flywheel's crank,
@@ -138,7 +139,7 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
    (the author, 2026-12-29): what is hot glows orange.
 10. Black for a second, with the music's last chord ringing over it.
 11. One turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn. "Good thing
-    wear mode is optional."
+    wear mode is optional." The builder looks into the camera, and so does the cat.
 
 The captions follow the reference trailer's way of setting them (`tools/trailer/film_captions.py`): bottom left in the
 game's own font, a chapter's heading over a short gold bar with one line under it, then a line a shot, and a line that

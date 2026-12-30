@@ -13,6 +13,7 @@
 #                           shop's Pack Controller), blank (the designer is emptied), design (the shop's engine is drawn up on
 #                           it, part by part), screen <1|2|3> (the designer's build, dyno or run tab), throttle <notches>
 #                           and load <notches> (the test run's sliders, a twentieth a notch)
+#                           cat watch (the cat turns its head to the camera)
 #   work, mark, open, shut  as in stage.txt, done as the camera cuts to the shot below
 
 # -- Cold: nothing turns but the water wheel, and the hero's crank is not in yet
@@ -127,9 +128,10 @@ shot night_engine   6     0.5  4.8   2.5  -65   6   55   push=2.5 time=18000
 
 # -- After the title: one turn too many. Last, for the wear mode stays on from here
 work builder redline
-mark cat             9.8   0     7.6  150  sit
-shot redline        8    13.2  7    13   134  21   52   push=0.8 time=12800
+mark cat             7.2   0     9.6  -60  sit
+shot redline        8    13.2  7    13   134  23   52   push=0.8 time=12800
 at 0.4 governor 200
 at 2.8 blow 5
 at 3.2 blow 3
 at 3.7 blow 6
+at 4.8 cat watch

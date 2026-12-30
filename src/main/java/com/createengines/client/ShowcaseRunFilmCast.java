@@ -11,6 +11,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -57,6 +58,8 @@ final class ShowcaseRunFilmCast {
 
 	private static final Map<String, Person> PEOPLE = new LinkedHashMap<>();
 	private static Cat cat;
+	/** Whom the cat has its eyes on, or null while it looks about. */
+	private static ServerPlayer watched;
 
 	private ShowcaseRunFilmCast() {
 	}
@@ -130,6 +133,7 @@ final class ShowcaseRunFilmCast {
 		if (cat != null)
 			cat.discard();
 		cat = null;
+		watched = null;
 		if (mark.act() == Act.AWAY)
 			return;
 		cat = EntityType.CAT.create(level);
@@ -151,6 +155,14 @@ final class ShowcaseRunFilmCast {
 		cat.setYBodyRot(mark.yaw());
 		cat.setYHeadRot(mark.yaw());
 		level.addFreshEntity(cat);
+	}
+
+	/** The cat turns its head to whoever films it, and holds it there until it is next sent somewhere. */
+	static void watch(ServerPlayer camera) {
+		if (cat == null)
+			return;
+		cat.goalSelector.removeAllGoals(goal -> true);
+		watched = camera;
 	}
 
 	/** The nearest dry place on the same floor where no part of the cat is in a wall: it is far longer than the game holds it to be. */
@@ -188,6 +200,9 @@ final class ShowcaseRunFilmCast {
 	}
 
 	static void tick(ServerLevel level, BlockPos corner) {
+		if (cat != null && watched != null)
+			cat.getLookControl()
+				.setLookAt(watched.getX(), watched.getEyeY(), watched.getZ(), 12, 60);
 		for (Person person : PEOPLE.values())
 			if (person.aboard == null) {
 				person.hand.tick(level);
