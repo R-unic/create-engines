@@ -78,6 +78,7 @@ public class GovernorBlockEntity extends SmartBlockEntity
 	private final SentReading sent = new SentReading(1, 0.02f, 1);
 	private int sinceSync = SYNC_INTERVAL;
 	private boolean unsent;
+	private boolean released;
 
 	public GovernorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -134,6 +135,18 @@ public class GovernorBlockEntity extends SmartBlockEntity
 	 */
 	public double speedWithoutRedstone() {
 		return target();
+	}
+
+	/**
+	 * Lets go of the rack for good. Only for the copy of a build that a designer runs to see which cylinders fire: that copy
+	 * is turned far faster than most settings, where a governor rightly shuts off the fuel.
+	 */
+	public void release() {
+		released = true;
+	}
+
+	public boolean released() {
+		return released;
 	}
 
 	/** The redstone strength being put out for comparators: how far open the rack is held, 15 wide open. */

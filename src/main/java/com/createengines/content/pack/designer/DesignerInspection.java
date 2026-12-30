@@ -10,6 +10,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.content.alternator.AlternatorBlockEntity;
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.cylinder.CylinderBlockEntity;
+import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
@@ -61,6 +62,7 @@ final class DesignerInspection {
 			return null;
 		try {
 			chargeWhatItWould(copy);
+			releaseGovernors(copy);
 			for (int tick = 0; tick < TICKS; tick++)
 				copy.tick();
 			return new Result(learnt(build, copy, corner), findings(copy, corner));
@@ -82,6 +84,13 @@ final class DesignerInspection {
 		for (BlockEntity entity : entities)
 			if (entity instanceof BatteryBlockEntity battery)
 				battery.charge(Float.MAX_VALUE);
+	}
+
+	/** The copy is turning as a starter would have it, past most governed speeds: a rack shut for that is no lack of fuel. */
+	private static void releaseGovernors(PackedEngine copy) {
+		for (BlockEntity entity : blockEntities(copy))
+			if (entity instanceof GovernorBlockEntity governor)
+				governor.release();
 	}
 
 	/** The build's own tag, with what each part learnt on the run written over it. */

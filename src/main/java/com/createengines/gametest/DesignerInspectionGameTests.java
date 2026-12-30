@@ -11,6 +11,7 @@ import com.createengines.content.blueprint.RecordedBlueprint;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlockEntity;
+import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.content.pack.designer.DesignerBuild;
@@ -23,6 +24,7 @@ import com.createengines.engine.CylinderStatus;
 import com.createengines.engine.Diagnosis;
 import com.createengines.engine.blueprint.BlueprintCodec;
 import com.createengines.engine.blueprint.BlueprintException;
+import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEItems;
@@ -183,6 +185,26 @@ public class DesignerInspectionGameTests {
 		helper.assertTrue(DesignerReport.load(report.save())
 			.findings()
 			.equals(report.findings()), "and a screen is told of it");
+		helper.succeed();
+	}
+
+	/** The copy is run far above what a governor holds: the rack it shuts there is not a cylinder without fuel. */
+	@GameTest(template = "empty_large", timeoutTicks = 100)
+	public static void aGovernedEngineIsNotSaidToHaveNoFuel(GameTestHelper helper) throws BlueprintException {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(new BlockPos(3, 3, 2), CEBlocks.GOVERNOR.getDefaultState());
+		BenchtopDesignerBlockEntity designer = loaded(helper, TestEngine.HEAD, CEFluids.DIESEL.get()
+			.getSource());
+		helper.assertTrue(blockEntities(designer).stream()
+			.anyMatch(entity -> entity instanceof GovernorBlockEntity), "The design has the governor");
+		DesignerReport report = designer.report();
+		helper.assertTrue(report.packs() && report.findings()
+			.isEmpty(), "Governed: " + report);
+		assertInTime(helper, designer);
+		helper.assertTrue(blockEntities(designer).stream()
+			.allMatch(entity -> !(entity instanceof GovernorBlockEntity governor)
+				|| governor.target() == GovernorBlockEntity.DEFAULT_TARGET),
+			"The build's own governor is left as it was set");
 		helper.succeed();
 	}
 

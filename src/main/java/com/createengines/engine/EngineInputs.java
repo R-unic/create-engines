@@ -402,7 +402,7 @@ final class EngineInputs {
 		double setting = Double.MAX_VALUE;
 		double saved = -1;
 		for (BlockPos pos : engine.layout.governors())
-			if (LoadedBlocks.blockEntity(level, pos) instanceof GovernorBlockEntity be) {
+			if (LoadedBlocks.blockEntity(level, pos) instanceof GovernorBlockEntity be && !be.released()) {
 				target = Math.min(target, be.governedSpeed());
 				setting = Math.min(setting, be.speedWithoutRedstone());
 				saved = Math.max(saved, be.savedPosition());
