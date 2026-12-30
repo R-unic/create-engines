@@ -173,6 +173,11 @@ It follows the cut. A piece of `film/cut.txt` marked `act=` opens a part of the 
 | `tag` | Small and sly, and one button to end on |
 
 `silent` pieces stop it. Under `engine` pieces the cut turns it down and brings the engine to a set level above it.
+
+It is mixed in `tools/trailer/desk.py`. Every recording is first brought to the same loudness (`band.py`), so a note is as loud
+as it is played; then each instrument has its own channel, with the tune in front, drums and bass behind it and the guitars at
+the sides, and each act is ridden to its own loudness. The cut takes one gain for its whole length, so nothing pumps.
+
 `python tools/trailer/film_cut.py --score OUT.wav` writes the music alone, with no take. Whether it sounds right is for the
 author's ear.
 

@@ -107,14 +107,18 @@ class Score:
     def felt(self, velocity):
         return float(np.clip(velocity * (1 + self.rng.normal(0, 0.07)), 0.05, 1.0))
 
-    def drum(self, name, step, velocity, pan=None):
-        places = dict(kick=0.0, snare=0.05, hat=0.3, hat_half=0.3, hat_open=0.3, crash=-0.4, ride=0.4, tom_high=-0.25,
-                      tom_low=0.3)
-        self.desk.add("drums", self.when(step, -0.002, 0.004), self.band.kit.hit(name, self.felt(velocity)),
-                      pan=places[name] if pan is None else pan)
+    # drum: (channel, dB beside the others on it, where it stands)
+    KIT = dict(kick=("kick", 0, 0.0), snare=("snare", 0, 0.05), hat=("cymbals", 0, 0.3), hat_half=("cymbals", 0, 0.3),
+               hat_open=("cymbals", 1, 0.3), crash=("cymbals", 7, -0.35), ride=("cymbals", 1, 0.35), tom_high=("toms", 0, -0.25),
+               tom_low=("toms", 0, 0.3))
 
-    def perc(self, shots, step, velocity, pan, gain=1.0):
-        self.desk.add("percussion", self.when(step, 0.0, 0.007), shots.hit(self.felt(velocity)), gain, pan)
+    def drum(self, name, step, velocity):
+        channel, level, pan = self.KIT[name]
+        self.desk.add(channel, self.when(step, -0.002, 0.004), self.band.kit.hit(name, self.felt(velocity)), level, pan)
+
+    def perc(self, name, step, velocity):
+        level, pan = dict(clap=(0, -0.3), tambourine=(-3, 0.45), anvil=(3, 0.35))[name]
+        self.desk.add("percussion", self.when(step, 0.0, 0.007), getattr(self.band, name).hit(self.felt(velocity)), level, pan)
 
     def bass(self, step, long, note, velocity):
         velocity = self.felt(velocity)
@@ -137,14 +141,14 @@ class Score:
         sound = self.band.ring[int(step) % 2].play(note, long * STEP, self.felt(velocity), 0.25)
         self.desk.add("clean", self.when(step), sound, pan=pan)
 
-    def horn_line(self, step, long, note, velocity, voice="trumpet", pan=0.15, lag=0.0):
+    def horn_line(self, step, long, note, velocity, voice="trumpet", pan=0.15, lag=0.0, channel="brass"):
         """A brass player: tongued for a short note, held for a long one."""
         short = long <= 2
         instrument = getattr(self.band, voice if short else f"{voice}_long")
         seconds = long * STEP * (0.85 if short else 0.95)
         sound = instrument.play(note, seconds, self.felt(velocity), 0.05 if short else 0.11)
         # A player starts a slow note early, so that it is heard on the beat
-        self.desk.add("brass", self.when(step, lag - 0.8 * instrument.lead, 0.009), sound, pan=pan)
+        self.desk.add(channel, self.when(step, lag - 0.8 * instrument.lead, 0.009), sound, pan=pan)
 
     def pad(self, step, long, chord, velocity=0.6):
         root, _, fifth = tones(chord, 50)
@@ -160,20 +164,21 @@ class Score:
     def bell(self, step, note, velocity, pan=0.3):
         self.desk.add("glock", self.when(step, 0.0, 0.004), self.band.glock.play(note, 1.2, self.felt(velocity), 0.2), pan=pan)
 
-    def boom(self, step, velocity=1.0):
-        self.desk.add("hits", self.when(step, -0.004, 0.003), self.band.timpani.hit(velocity), pan=-0.2)
+    def boom(self, step, chord, velocity=1.0):
+        """A kettledrum on the chord's root."""
+        self.desk.add("timpani", self.when(step, -0.004, 0.003), self.band.timpani.play(bass_note(chord) + 12, velocity), pan=-0.2)
 
     def stab(self, step, chord, long=2, velocity=0.95):
         """Everyone at once on one chord."""
         root, third, fifth = tones(chord, 62)
         for note, pan in ((root, -0.2), (third, 0.25), (fifth, 0.05), (root + 12, 0.15)):
-            self.horn_line(step, long, note, velocity, pan=pan)
-        self.horn_line(step, long, root - 12, velocity, "trombone", -0.3)
+            self.horn_line(step, long, note, 0.8 * velocity, pan=pan)
+        self.horn_line(step, long, root - 12, 0.9 * velocity, "trombone", -0.3)
         self.drum("kick", step, velocity)
         self.drum("crash", step, velocity)
         self.strum(step, max(long, 4), chord, velocity, open_=True)
         self.bass(step, long, bass_note(chord), velocity)
-        self.boom(step, velocity)
+        self.boom(step, chord, velocity)
 
     # --- the parts -----------------------------------------------------------------------------------------------------
 
@@ -188,23 +193,23 @@ class Score:
             if i in snares:
                 self.drum("snare", step, loud * (0.65 if style == "light" else 0.92))
                 if style in ("light", "full"):
-                    self.perc(self.band.clap, step, 0.7 * loud, -0.3)
+                    self.perc("clap", step, 0.7 * loud)
             elif style in ("drive", "full") and i in (7, 15) and self.rng.random() < 0.7:
                 self.drum("snare", step, 0.18)  # a ghost note
             if style == "gallop":
                 if i % 2 == 0:
                     self.drum("ride", step, loud * (0.7 if i % 4 == 0 else 0.5))
-                self.perc(self.band.tambourine, step, (0.8 if i % 4 == 2 else 0.35) * loud, 0.45)
+                self.perc("tambourine", step, (0.8 if i % 4 == 2 else 0.35) * loud)
             elif style == "full":
                 if i % 2 == 0:
                     self.drum("hat_half", step, loud * (0.75 if i % 4 == 0 else 0.55))
-                self.perc(self.band.tambourine, step, (0.75 if i % 4 == 2 else 0.3) * loud, 0.45)
+                self.perc("tambourine", step, (0.75 if i % 4 == 2 else 0.3) * loud)
             elif style == "drive":
                 self.drum("hat_open" if i == 14 else "hat", step, loud * (0.8, 0.3, 0.55, 0.3)[i % 4])
             elif i % 2 == 0:
                 self.drum("hat", step, loud * (0.6 if i % 4 == 0 else 0.4))
             if anvil and i in (4, 12):
-                self.perc(self.band.anvil, step, 0.9 if i == 12 else 0.6, 0.35, 1.3)
+                self.perc("anvil", step, 0.9 if i == 12 else 0.75)
 
     def walk(self, bar, steps, chords, style, loud=1.0):
         """One bar of bass: its two chords, and a step up or down into the next."""
@@ -245,12 +250,15 @@ class Score:
             long = min(long, steps - at)
             chord = chords[at // 8]
             if "lead" in voices:
-                self.horn_line(bar + at, long, note, 0.95 if at % 4 == 0 else 0.8, pan=0.1)
-                self.horn_line(bar + at, long, note, 0.7, pan=0.4, lag=0.016)
+                self.horn_line(bar + at, long, note, 0.95 if at % 4 == 0 else 0.85, pan=0.0, channel="lead")
+                self.horn_line(bar + at, long, note, 0.7, pan=0.3, lag=0.016, channel="lead")
             if "second" in voices:
                 self.horn_line(bar + at, long, under(note, chord), 0.65, pan=-0.3, lag=0.009)
             if "low" in voices:
-                self.horn_line(bar + at, long, note - 12, 0.85, "trombone", -0.15, 0.006)
+                # Under the trumpets it fills out the section; without them the tune is its own
+                alone = "lead" not in voices
+                self.horn_line(bar + at, long, note - 12, 0.95 if alone else 0.75, "trombone", 0.0 if alone else -0.2, 0.006,
+                               "lead" if alone else "brass")
             if "bells" in voices:
                 self.bell(bar + at, note + 12, 0.75 if at % 4 == 0 else 0.55)
 
@@ -272,7 +280,7 @@ class Score:
             two = chords[(bar // 8) % 4], chords[(bar // 8 + 1) % 4]
             self.arpeggio(bar, n, two, 0.8)
             for i in range(0, n, 4):
-                self.perc(self.band.tambourine, bar + i + 2, 0.5, 0.45)
+                self.perc("tambourine", bar + i + 2, 0.5)
         self.bass(8, max(1, steps - 16), bass_note("D"), 0.7)
         self.bell(0, midi("A5"), 0.6)
         self.bell(6, midi("D6"), 0.7)
@@ -298,7 +306,7 @@ class Score:
 
     def catch(self, steps):
         self.stab(0, "D", 5, 1.0)
-        self.perc(self.band.anvil, 0, 1.0, 0.2, 1.5)
+        self.perc("anvil", 0, 1.0)
         for i in range(8, steps - 8, 4):
             self.drum("kick", i, 0.6)
             self.drum("hat", i + 2, 0.5)
@@ -332,7 +340,7 @@ class Score:
     def theme(self, steps, variant=False):
         """The hook in full. `variant` is its second time round: the trombone leads the call and the trumpets answer."""
         self.drum("crash", 0, 1.0)
-        self.boom(0, 0.9)
+        self.boom(0, "D", 0.9)
         bars = list(range(0, steps, 16))
         for n, bar in enumerate(bars):
             length = min(16, steps - bar)
@@ -369,7 +377,7 @@ class Score:
             for i in range(0, length, 8):
                 self.drum("kick", bar + i, 0.65)
                 if i + 4 < length:
-                    self.perc(self.band.clap, bar + i + 4, 0.8, -0.2)
+                    self.perc("clap", bar + i + 4, 0.8)
                 self.bass(bar + i, 5, bass_note(two[i // 8]), 0.65)
                 self.bass(bar + i + 6, 2, bass_note(two[i // 8]) + 12, 0.5)
             self.tune(bar, length, HOOK[0 if n % 2 == 0 else 2][0], two, ("bells",))
@@ -381,7 +389,7 @@ class Score:
                     self.string("violas", bar + i, third if i % 4 else root, 0.45 + 0.3 * (bar + i) / steps, 0.3)
         rise = min(16, steps // 2)
         for i in range(rise):
-            self.drum("snare", steps - rise + i, 0.15 + 0.75 * (i / rise) ** 1.5)
+            self.drum("snare", steps - rise + i, 0.15 + 0.5 * (i / rise) ** 1.5)
         self.fill(steps - 4, 4)
 
     def train(self, steps):
@@ -397,7 +405,7 @@ class Score:
             self.walk(bar, length, chords, "gallop")
             self.chugs(bar, length, chords, accents=(0, 4, 8, 12))
             self.tune(bar, length, written, chords, ("lead", "second", "low", "bells"))
-            self.boom(bar, 0.85)
+            self.boom(bar, chords[0], 0.85)
             if n % 2 == 0:
                 self.drum("crash", bar, 0.95)
             for half in range((length + 7) // 8):
@@ -415,12 +423,12 @@ class Score:
         for i in range(2, 24):
             self.drum("snare", i, 0.12 + 0.6 * ((i - 2) / 22) ** 1.6)
             if i >= 12 and i % 2 == 0:
-                self.boom(i, 0.2 + 0.5 * (i - 12) / 12)
+                self.boom(i, "A", 0.2 + 0.5 * (i - 12) / 12)
         self.bass(0, 7, bass_note("A"), 0.7)
         self.stab(8, "A", 3, 0.8)
         self.stab(16, "C", 3, 0.85)
         self.stab(24, "D", 14, 1.0)
-        self.desk.add("hits", self.when(24), self.band.gong.hit(0.7), 0.5)
+        self.desk.add("gong", self.when(24), self.band.gong.hit(0.9))
         self.pad(24, max(4, steps - 24), "D", 0.8)
         for n, note in enumerate(("D5", "F#5", "A5", "D6")):
             self.bell(28 + n, midi(note), 0.85, -0.3 + 0.2 * n)
@@ -476,7 +484,7 @@ def render(pieces, seed=5, band=None):
     for act, at, steps in sections(pieces):
         score.start = at
         score.ACTS[act](score, steps)
-    track = desk.mixed()
+    track = desk.mixed([(act, at, steps * STEP) for act, at, steps in sections(pieces)])
     # The music stops where the cut says so, rung out in a tenth of a second and not snapped off
     fade = int(0.1 * RATE)
     for piece in pieces:

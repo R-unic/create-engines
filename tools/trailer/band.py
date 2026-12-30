@@ -3,6 +3,9 @@ and hits. What is played is score.py's business; the amps and the room are desk.
 
 A pitched library is tuned by ear of a sort: each recording's pitch is measured, the octave its names are written in is taken
 from the whole library's median, and each recording is then corrected to the note it names.
+
+The recordings were made at all sorts of levels (one trumpet note can be 25 dB over its neighbour), so each is brought to the
+same loudness, LEVEL, before it is played. How loud a note is then comes from how hard it is played and from nothing else.
 """
 import re
 import subprocess
@@ -13,17 +16,30 @@ from functools import lru_cache
 import numpy as np
 
 from media import RATE, find_ffmpeg
+from meter import gain, strike
 from samples import FOLDER
 
+LEVEL = -20.0  # LUFS of any recording played at full force
+RANGE = 16.0  # dB between the softest playing and the hardest
 NAMES = dict(c=0, d=2, e=4, f=5, g=7, a=9, b=11)
 
 
 @lru_cache(maxsize=None)
 def decoded(path):
-    """A recording as float32 (samples, 2) at RATE."""
+    """A recording as float32 (samples, 2) at RATE. It is kept beside the file once read, which is much quicker the next time."""
+    kept = path.with_name(path.name + ".npy")
+    if kept.is_file() and kept.stat().st_mtime >= path.stat().st_mtime:
+        return np.load(kept)
     out = subprocess.run([find_ffmpeg(), "-hide_banner", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ac", "2",
                           "-ar", str(RATE), "pipe:1"], capture_output=True, check=True).stdout
-    return np.frombuffer(out, dtype="<f4").reshape(-1, 2)
+    x = np.frombuffer(out, dtype="<f4").reshape(-1, 2)
+    np.save(kept, x)
+    return x
+
+
+def forced(velocity):
+    """The gain of a note played at `velocity`, 0 to 1."""
+    return gain(-RANGE * (1 - velocity))
 
 
 def onset(x, threshold=0.04):
@@ -39,7 +55,8 @@ def onset(x, threshold=0.04):
 def trimmed(path):
     """A recording from where it starts to sound."""
     x = decoded(path)
-    return x[onset(x):]
+    x = x[onset(x):]
+    return x * np.float32(gain(LEVEL - strike(x)))
 
 
 def measured(x):
@@ -168,7 +185,7 @@ class Voice:
             out[n - fade:] *= np.linspace(1, 0, fade)[:, None]
         start = min(n, 48)
         out[:start] *= np.linspace(0, 1, start)[:, None]
-        return out * (0.35 + 0.65 * velocity)
+        return out * forced(velocity)
 
 
 class Kit:
@@ -191,28 +208,58 @@ class Kit:
             self.layers[name] = [layers[v] for v in sorted(layers)]
         self.turn = {}
 
+    @staticmethod
+    @lru_cache(maxsize=None)
+    def struck(close, over):
+        """One recorded hit. The two microphones keep the gap between them, as they were recorded."""
+        a, b = decoded(close), decoded(over)
+        start, n = onset(a), min(len(a), len(b))
+        x = 0.75 * a[start:n] + 0.9 * b[start:n]
+        return x * np.float32(gain(LEVEL - strike(x)))
+
     def hit(self, name, velocity):
         """One hit of `name`, `velocity` 0 to 1."""
         layers = self.layers[name]
         index = min(len(layers) - 1, int(velocity * len(layers)))
         turn = self.turn[name] = self.turn.get(name, -1) + 1
-        close, over = layers[index][turn % len(layers[index])]
-        a, b = decoded(close), decoded(over)
-        start, n = onset(a), min(len(a), len(b))
-        # The two microphones keep the gap between them, as they were recorded
-        return (0.75 * a[start:n] + 0.9 * b[start:n]) * (0.4 + 0.6 * velocity)
+        return self.struck(*layers[index][turn % len(layers[index])]) * forced(velocity)
 
 
 class Shots:
-    """Unpitched one-shots from one folder, taken in turn."""
+    """Unpitched one-shots: the recordings of each loudness layer, taken in turn."""
 
     def __init__(self, folder, pattern):
-        self.paths = [path for path, _ in files(folder, pattern)]
+        """`pattern` may name the group `layer`, where the library has soft and hard hits."""
+        layers = {}
+        for path, match in files(folder, pattern):
+            layers.setdefault(match.groupdict().get("layer") or "", []).append(path)
+        self.layers = [layers[name] for name in sorted(layers)]
         self.turn = -1
 
     def hit(self, velocity=1.0):
         self.turn += 1
-        return trimmed(self.paths[self.turn % len(self.paths)]) * (0.4 + 0.6 * velocity)
+        paths = self.layers[min(len(self.layers) - 1, int(velocity * len(self.layers)))]
+        return trimmed(paths[self.turn % len(paths)]) * forced(velocity)
+
+
+class Drums:
+    """The five timpani, each hit tuned from the nearest one."""
+
+    # The note each was recorded at, measured: its lowest strong tone, with the next a fifth or so over it as a kettledrum has
+    PITCHES = {"1": 41.47, "2": 46.81, "3": 49.51, "4": 52.46, "5": 54.60}
+
+    def __init__(self, folder, pattern):
+        self.drums = {}
+        for path, match in files(folder, pattern):
+            self.drums.setdefault(self.PITCHES[match["drum"]], []).append(path)
+        self.turn = -1
+
+    def play(self, midi, velocity):
+        """A hit on the note `midi`, in whichever octave lies nearest a drum."""
+        off, pitch = min(((((p - midi + 6) % 12) - 6, p) for p in self.drums), key=lambda drum: abs(drum[0]))
+        self.turn += 1
+        paths = self.drums[pitch]
+        return shifted(trimmed(paths[self.turn % len(paths)]), 2 ** (-off / 12)) * forced(velocity)
 
 
 class Band:
@@ -227,16 +274,16 @@ class Band:
         brass = "orchestra/Brass"
         self.trumpet = Voice(f"{brass}/Trumpet/stac", r"Sum_SHTrumpet_stac_(?P<note>[A-G]#?\d)_(?P<layer>v\d)_rr\d\.wav")
         self.trumpet_long = Voice(f"{brass}/Trumpet/sus", r"Sum_SHTrumpet_sus_(?P<note>[A-G]#?\d)_v3_rr1\.wav")
-        self.trombone = Voice(f"{brass}/Tenor Trombone/stac", r"tenortbn_stac_(?P<note>[A-G]#?\d)_(?P<layer>v\d)_rr\d\.wav")
-        self.trombone_long = Voice(f"{brass}/Tenor Trombone/sus", r"tenortbn_sus_(?P<note>[A-G]#?\d)_(?P<layer>v\d)_1\.wav")
+        self.trombone = Voice(f"{brass}/Tenor Trombone/stac", r"tenortbn_stac_(?P<note>[A-G]#?\d)_(?P<layer>v[34])_rr\d\.wav")
+        self.trombone_long = Voice(f"{brass}/Tenor Trombone/sus", r"tenortbn_sus_(?P<note>[A-G]#?\d)_(?P<layer>v[23])_1\.wav")
         self.horn = Voice(f"{brass}/F Horn/sus", r"MOHorn_sus_(?P<note>[A-G]#?\d)_v3_1\.wav")
         strings = r"\w*[Ss]pic_(?P<note>[A-G]#?\d)_v2_(?:rr|RR)\d\.wav"
         self.violins = Voice("orchestra/Strings/Violin Section/Spic", strings)
         self.violas = Voice("orchestra/Strings/Viola Section/spic", strings)
         self.cellos = Voice("orchestra/Strings/Cello Section/spic", strings)
         self.glock = Voice("orchestra/Percussion/Glock", r"glock_medium_(?P<note>[A-G]\d)\.wav", bar=True)
-        self.timpani = Shots("orchestra/Percussion/Timpani", r"Timpani1_Hit_v\d_rr\d_Sum\.wav")
+        self.timpani = Drums("orchestra/Percussion/Timpani", r"Timpani(?P<drum>\d)_Hit_v[34]_rr\d_Sum\.wav")
         self.gong = Shots("orchestra/VSCO 1 Percussion/varMetal/Gong", r"gong_hit_ff?\.wav")
         self.clap = Shots("percussion", r"Clap_rr\d+\.wav")
-        self.tambourine = Shots("percussion", r"Tamb1_Hit_v\d_rr\d_Mid\.wav")
-        self.anvil = Shots("percussion", r"Anvil_Hit1_v\d_rr\d_Mid\.wav")
+        self.tambourine = Shots("percussion", r"Tamb1_Hit_(?P<layer>v\d)_rr\d_Mid\.wav")
+        self.anvil = Shots("percussion", r"Anvil_Hit[123]_(?P<layer>v[23])_rr\d_Mid\.wav")

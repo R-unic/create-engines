@@ -17,9 +17,9 @@ import sys
 import tempfile
 from pathlib import Path
 
-import desk
 import film_captions
 import film_title
+import meter
 import score
 from media import HERE, RATE, ffmpeg_command, find_ffmpeg, read_wav, write_wav
 from record import OUT
@@ -29,12 +29,12 @@ CUT = HERE / "film" / "cut.txt"
 BEAT = score.BEAT  # 96 a minute: the governor holds the hero at 96 rpm
 LIMIT = 150.0  # the longest the trailer may run (docs/TRAILER.md)
 FONT = "C\\:/Windows/Fonts/segoeuib.ttf"  # the sheets' labels
-# How loud the game and the music are under a piece: as it comes, with the engine as the point, with the music stopped
-LEVELS = {"": (0.6, 0.55), "engine": (1.0, 0.3), "silent": (1.0, 0.0), "title": (0.4, 0.75),
-          "black": (0.0, 0.75)}
+# How loud the game is under a piece in LUFS, and how far the music is turned down in dB: as it comes, with the engine as the
+# point, with the music stopped
+LEVELS = {"": (-25.0, 0.0), "engine": (-17.0, -4.5), "silent": (-18.0, None), "title": (-28.0, 0.0), "black": (None, 0.0)}
+EVENED = 6.0  # dB: the most one shot's engine is moved to sound as loud as the next one's
+LOUDNESS, PEAK = -14.0, 0.8  # the whole cut's, in LUFS and of full scale: YouTube's level, with room for the AAC encoder
 RISE = 0.5  # seconds a piece takes to come up out of a black one
-# dBFS where the engine is the point, so it stands over the music there (about -30 under `engine`, -21 elsewhere)
-GAME_LEVEL = -21.0
 
 
 def read_cut(path=CUT):
@@ -96,11 +96,23 @@ def load_take():
     return meta, {shot["name"]: (shot["start"], shot["end"]) for shot in listed}
 
 
-def ceiling(x):
-    """Untouched below 0.7 and never over 0.95: only a bang or a blown gasket reaches it."""
+def raised(parts):
+    """How far each piece's game sound is turned up, in dB. A take is recorded at any volume, so all go up together, by what
+    brings the shots with an engine as the point to their level; each of those is then evened out a little on its own."""
     import numpy as np
-    over = np.maximum(0, np.abs(x) - 0.7)
-    return np.sign(x) * (np.minimum(np.abs(x), 0.7) + 0.25 * np.tanh(over / 0.25))
+    wanted = [LEVELS[level][0] - meter.loudness(part) if len(part) else None for part, level in parts]
+    led = [want for want, (_, level) in zip(wanted, parts) if want is not None and level == "engine"]
+    together = min(30.0, float(np.median(led))) if led else 0.0
+    gains = []
+    for want, (_, level) in zip(wanted, parts):
+        if want is None:
+            gains.append(0.0)
+        elif level in ("engine", "silent"):
+            gains.append(float(np.clip(want, together - EVENED, together + EVENED)))
+        else:
+            # What is quiet in the game stays quiet: only a loud one is held down to its place under the music
+            gains.append(min(want, together + LEVELS[level][0] - LEVELS["engine"][0]))
+    return gains
 
 
 def soundtrack(pieces, plan, extras, meta, length, args, ffmpeg, work):
@@ -115,23 +127,20 @@ def soundtrack(pieces, plan, extras, meta, length, args, ffmpeg, work):
         recorded = read_wav(TAKE / "game.wav")
     fade = int(0.02 * RATE)
     at = 0.0
-    gain = 1.0
-    if recorded is not None:
-        led = [recorded[int((meta["audio_offset"] + start) * RATE):][:int(seconds * RATE)]
-               for start, seconds, level in pieces if level == "engine"]
-        heard_at = desk.rms(np.concatenate(led), 1e-4) if led else 0.0
-        # A take made with Windows' volume low is brought up, at most by 24 dB
-        gain = min(16.0, 10 ** (GAME_LEVEL / 20) / heard_at) if heard_at else 1.0
+    parts = []
     for start, seconds, level in pieces:
+        source = int((meta["audio_offset"] + start) * RATE) if recorded is not None else 0
+        silent = recorded is None or LEVELS[level][0] is None
+        parts.append((np.zeros((0, 2)) if silent else recorded[source:source + int(round(seconds * RATE))].copy(), level))
+    for (start, seconds, level), (part, _), up in zip(pieces, parts, raised(parts)):
         first, count = int(at * RATE), int(round(seconds * RATE))
         count = min(count, total - first)
-        heard, played = LEVELS[level]
-        under[first:first + count] = played
-        if recorded is not None:
-            source = int((meta["audio_offset"] + start) * RATE)
-            part = recorded[source:source + count].copy()
+        turned = LEVELS[level][1]
+        under[first:first + count] = 0.0 if turned is None else meter.gain(turned)
+        part = part[:count]
+        if len(part):
             ramp = np.minimum(1, np.minimum(np.arange(len(part)), len(part) - np.arange(len(part))) / fade)
-            game[first:first + len(part)] = ceiling(part * ramp[:, None] * gain) * heard
+            game[first:first + len(part)] = meter.limited(part * ramp[:, None] * meter.gain(up), 0.7)
         at += seconds
     mix = game
     if not args.no_music:
@@ -142,15 +151,17 @@ def soundtrack(pieces, plan, extras, meta, length, args, ffmpeg, work):
             track = read_wav(wav)[:total]
         else:
             track = score.render(plan)[:total]
-        # A change of level takes a tenth of a second, so the music does not click in and out
-        width = int(0.1 * RATE)
+        # A change of level takes a fifth of a second, so the music does not jump
+        width = int(0.2 * RATE)
         eased = np.convolve(under, np.ones(width) / width, mode="same")
         mix = game + np.pad(track, ((0, total - len(track)), (0, 0))) * eased[:, None]
     for when, sound, gain in extras:
         first = int(when * RATE)
         count = max(0, min(len(sound), total - first))
         mix[first:first + count] += sound[:count] * gain
-    mix = mix * min(1.0, 0.98 / max(1e-4, float(np.abs(mix).max())))
+    # One gain for the whole cut and a limiter for its peaks: a loudness filter would ride the quiet parts up and the loud down
+    for _ in range(2):
+        mix = meter.limited(mix * meter.gain(LOUDNESS - meter.loudness(mix)), PEAK)
     out = work / "mix.wav"
     write_wav(out, mix, RATE)
     return out
@@ -208,7 +219,7 @@ def cut(ffmpeg, args):
         listing.write_text("".join(f"file '{f.as_posix()}'\n" for f in files), encoding="utf-8")
         out = TAKE / "rough.mp4"
         subprocess.run(ffmpeg_command(ffmpeg, "-f", "concat", "-safe", "0", "-i", str(listing), "-i", str(sound), "-map", "0:v",
-                                      "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-2", "-c:a", "aac", "-b:a",
+                                      "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a",
                                       "192k", "-ar", str(RATE), "-t", f"{length:.3f}", "-movflags", "+faststart", str(out)),
                        check=True)
         print(f"rough cut: {out} ({length:.1f} s of the {LIMIT:.0f} allowed, {len(files)} pieces)")
