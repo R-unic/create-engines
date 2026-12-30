@@ -546,7 +546,8 @@ final class VisualSmokeTestScenes {
 	/**
 	 * The first engine with its camshaft moved down a layer to sit against the cylinder block (as the pushrod GameTest
 	 * does), so its valves are worked through pushrods and rockers. Photographed along the cam's axis, where the rods and
-	 * rockers are in profile, and from the cam's side, over a whole turn of the cam; then the run ends.
+	 * rockers are in profile, and from the cam's side, over a whole turn of the cam, running; then stopped, with all but the
+	 * one cylinder cleared and the lobe set round in eighths, to check each nose against its roller. Then the run ends.
 	 */
 	static void pushrods(int start) {
 		STEPS.add(new Step(start, () -> server(server -> {
@@ -576,7 +577,32 @@ final class VisualSmokeTestScenes {
 			int frame = i;
 			STEPS.add(new Step(start + 395 + i * 3, () -> shot("pushrods_side_" + frame)));
 		}
-		STEPS.add(new Step(start + 440, () -> Minecraft.getInstance()
+		// Close up, to read the linkage against its lobe: half round from the cam's side, then in profile along the cam
+		STEPS.add(new Step(start + 430, () -> view(1.1, 2.4, 4.5, -135, 5)));
+		for (int i = 0; i < 8; i++) {
+			int frame = i;
+			STEPS.add(new Step(start + 445 + i * 3, () -> shot("pushrods_near_" + frame)));
+		}
+		// In profile along the cam, stopped, with everything but this cylinder cleared and the lobe set round in eighths
+		STEPS.add(new Step(start + 480, () -> server(server -> {
+			var level = server.overworld();
+			for (int x = -3; x <= 8; x++)
+				for (int y = 2; y <= 6; y++)
+					for (int z = 1; z <= 5; z++)
+						if (x != 2)
+							level.setBlock(origin.offset(x, y, z), Blocks.AIR.defaultBlockState(), 3);
+		})));
+		STEPS.add(new Step(start + 490, () -> view(-0.2, 2.2, 3.1, -90, 0)));
+		for (int i = 0; i < 8; i++) {
+			int frame = i;
+			STEPS.add(new Step(start + 520 + i * 20, () -> server(server -> {
+				if (server.overworld()
+					.getBlockEntity(origin.offset(2, 3, 3)) instanceof com.createengines.content.camshaft.CamshaftBlockEntity cam)
+					cam.lobeAngle.setValue(frame * 6);
+			})));
+			STEPS.add(new Step(start + 535 + i * 20, () -> shot("pushrods_profile_" + frame)));
+		}
+		STEPS.add(new Step(start + 700, () -> Minecraft.getInstance()
 			.stop()));
 	}
 

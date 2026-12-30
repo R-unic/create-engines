@@ -69,18 +69,20 @@ class PushrodGeometryTest {
 	}
 
 	@Test
-	void theRollerRestsOnItsLobeAndTheLinkReachesThePushrodAtEveryLift() {
+	void theRollerRidesItsLobeAndTheCranksOtherArmRaisesTheRodByTheSameLiftAtEveryPoint() {
 		for (double lift = 0; lift <= 1; lift += 0.05) {
 			double reach = PushrodGeometry.BASE_RADIUS + lift * (PushrodGeometry.NOSE_RADIUS - PushrodGeometry.BASE_RADIUS);
 			assertEquals(PushrodGeometry.CAM_Z - reach, PushrodGeometry.rollerZ(lift) + PushrodGeometry.ROLLER_RADIUS, 1e-9);
-			double length = PushrodGeometry.linkLength(lift);
-			assertEquals(PushrodGeometry.LINK_PX, length, PushrodGeometry.LINK_PX / 10, "the straps barely stretch");
-			double turn = Math.toRadians(PushrodGeometry.linkAngle(lift));
-			assertEquals(PushrodGeometry.ROD_Z, PushrodGeometry.rollerZ(lift) + length * Math.sin(turn), 1e-4);
-			assertEquals(PushrodGeometry.EYE_Y + lift * PushrodGeometry.LIFT_PX, PushrodGeometry.CAM_Y + length * Math.cos(turn),
-				1e-4, "the link's top stays at the pushrod's foot");
+			double turn = Math.toRadians(PushrodGeometry.crankAngle(lift));
+			assertEquals(PushrodGeometry.rollerZ(lift), PushrodGeometry.BELL_Z + PushrodGeometry.ROLLER_ARM * Math.sin(turn),
+				1e-9, "the roller's arm reaches its lobe");
+			assertEquals(PushrodGeometry.CAM_Y, PushrodGeometry.BELL_Y - PushrodGeometry.ROLLER_ARM * Math.cos(turn), 0.5,
+				"the roller stays about level with the camshaft");
+			assertEquals(PushrodGeometry.rise(lift) * 16, PushrodGeometry.footY(lift) - PushrodGeometry.footY(0), 1e-5,
+				"one rigid crank: the rod's foot stays on its arm");
+			assertEquals(0, PushrodGeometry.footShift(lift) * 16, 0.3, "and barely moves across");
 		}
-		assertTrue(PushrodGeometry.linkAngle(0) < PushrodGeometry.linkAngle(1), "it stands up as the nose comes round");
+		assertTrue(PushrodGeometry.footZ(0) - 0.8 > 16, "the pin under the rod clears the block");
 	}
 
 	@Test
@@ -88,24 +90,24 @@ class PushrodGeometryTest {
 		List<Element> lobe = elements("cam_lobe/intake");
 		assertEquals(PushrodGeometry.BASE_RADIUS, 8 - lobe.stream().mapToDouble(e -> e.from[2]).min().orElseThrow(), 1e-9);
 		assertEquals(PushrodGeometry.NOSE_RADIUS, lobe.stream().mapToDouble(e -> e.to[2]).max().orElseThrow() - 8, 1e-9);
-		assertPin("cylinder/cam_follower", PushrodGeometry.CAM_Y, PushrodGeometry.rollerZ(0));
-		assertPin("cylinder/pushrod", PushrodGeometry.EYE_Y, PushrodGeometry.ROD_Z);
-		for (Element strap : elements("cylinder/cam_link")) {
-			assertEquals(PushrodGeometry.ROD_Z, strap.middle(2), 1e-9);
-			assertTrue(strap.from[1] < PushrodGeometry.CAM_Y && strap.to[1] > PushrodGeometry.CAM_Y + PushrodGeometry.LINK_PX,
-				"each strap covers both pins");
-		}
+		// The bell crank is drawn with its roller's arm upright, so each pin sits square to the one it turns on
+		assertPin("cylinder/cam_follower", PushrodGeometry.BELL_Y, PushrodGeometry.BELL_Z);
+		assertPin("cylinder/cam_follower", PushrodGeometry.BELL_Y - PushrodGeometry.ROLLER_ARM, PushrodGeometry.BELL_Z);
+		assertPin("cylinder/cam_follower", PushrodGeometry.BELL_Y, PushrodGeometry.BELL_Z - PushrodGeometry.ROD_ARM);
+		assertPin("cylinder/pushrod", PushrodGeometry.footY(0), PushrodGeometry.footZ(0));
+		for (Element strut : elements("cylinder/cam_bracket"))
+			assertEquals(PushrodGeometry.BELL_Y, strut.middle(1), 1e-9, "each strut turns about the crank's pin");
 	}
 
 	private static void assertPin(String model, double y, double z) throws IOException {
 		assertTrue(elements(model).stream()
-			.anyMatch(e -> Math.abs(e.middle(1) - y) < 1e-6 && Math.abs(e.middle(2) - z) < 1e-6),
+			.anyMatch(e -> Math.abs(e.middle(1) - y) < 0.01 && Math.abs(e.middle(2) - z) < 0.01),
 			model + " has a pin at " + y + ", " + z);
 	}
 
 	@Test
 	void theIntakesAndTheExhaustsValveGearNeverOverlap() throws IOException {
-		for (String model : new String[] {"cylinder/cam_follower", "cylinder/cam_link", "cylinder/pushrod",
+		for (String model : new String[] {"cylinder/cam_follower", "cylinder/cam_bracket", "cylinder/pushrod",
 			"cylinder_head/rocker", "cylinder_head/valve"})
 			for (Element e : elements(model))
 				assertTrue(e.to[0] - e.from[0] <= PushrodGeometry.EXHAUST_AT - PushrodGeometry.INTAKE_AT + 1e-6,

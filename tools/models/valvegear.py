@@ -19,35 +19,48 @@ def pin(a, b):
 
 
 def cam_follower():
-    """The roller that rides a cam lobe beside the cylinder block, drawn resting on the lobe's back, and the plunger it
-    slides on, which runs back into the block. Same frame as the pushrod; the renderer slides it towards the block as the
-    nose comes round."""
-    roller, plunger, tip = [11, 0, 13.5, 2.5], [10, 3, 12, 7], [12, 6, 14, 8]
+    """The bell crank between a cam lobe beside the cylinder block and its pushrod, drawn with the roller's arm upright:
+    the renderer tips it on its pin (y 12.5, z 19.5; PushrodGeometry.BELL_Y and BELL_Z) so the roller, 4.5 below, stays
+    on the lobe and the other arm, 2.7 towards the block, raises the rod's foot. Same frame as the pushrod."""
+    roller, arm, tip, boss = [11, 0, 13.5, 2.5], [10, 3, 12, 7], [12, 6, 14, 8], [6, 3, 9, 5]
+    wheel = painted((7.1, 7.1, 18.6), (8.9, 8.9, 20.4), roller, roller, roller)
+    # A second square an eighth of a turn round, a hair narrower so no two faces share a plane: the roller reads round
+    rim = painted((7.11, 7.1, 18.6), (8.89, 8.9, 20.4), roller, roller, roller)
+    rim["rotation"] = {"origin": [8, 8, 19.5], "axis": "x", "angle": 45}
     write("cylinder/cam_follower", {"gear": GEAR, "particle": GEAR},
-          [painted((7.1, 7, 19), (8.9, 9, 21), roller, roller, roller),
-           painted((7.4, 7.4, 15), (8.6, 8.6, 19), plunger, plunger, tip),
-           pin((6.5, 7.6, 19.6), (9.5, 8.4, 20.4))])
+          [wheel, rim,
+           painted((7.3, 8, 19), (8.7, 11.5, 20), arm, tip, arm),
+           painted((7.2, 11.5, 18.5), (8.8, 13.5, 20.5), boss, boss, boss),
+           painted((7.3, 12, 16.4), (8.7, 13, 18.5), [0, 0, 5, 1.5], [0, 2, 2, 7], [0, 0, 2, 1.5]),
+           pin((6.9, 7.6, 19.1), (9.1, 8.4, 19.9)),
+           pin((6.5, 12.1, 19.1), (9.5, 12.9, 19.9)),
+           pin((6.9, 12.1, 16.4), (9.1, 12.9, 17.2))])
 
 
-def cam_link():
-    """The two straps from the roller's pin up to the pushrod's, one each side. Drawn standing over the rod, the lower pin
-    at the height of the lobes; the renderer moves that end out to the roller."""
-    strap, tip = [10, 3, 11, 7.5], [12, 6, 14, 8]
-    write("cylinder/cam_link", {"gear": GEAR, "particle": GEAR},
-          [painted((x, 7.5, 16.625), (x + 0.3, 12, 17.625), strap, tip, strap) for x in (6.7, 9)])
+def cam_bracket():
+    """The two struts that hold a bell crank's pin, one each side of it, running up from the block's face below at an
+    eighth of a turn. Same frame as the pushrod; it never moves."""
+    strut, tip = [10, 3, 11, 7.5], [12, 6, 14, 8]
+    struts = []
+    for x in (6.6, 8.9):
+        # 4.95 long and turned about the pin's end, so the other reaches the block's face 3.5 below
+        strap = painted((x, 12, 14.55), (x + 0.5, 13, 19.5), strut, strut, tip)
+        strap["rotation"] = {"origin": [x, 12.5, 19.5], "axis": "x", "angle": -45}
+        struts.append(strap)
+    write("cylinder/cam_bracket", {"gear": GEAR, "particle": GEAR}, struts)
 
 
 def pushrod():
-    """A pushrod with the eye its link is pinned to at the bottom and a fork at the top, in the frame of the cylinder
-    block it runs beside: +Y is the bore, +Z the side the cam is on, the rod runs just off that face up to the rocker on
-    the head, whose pin the fork straddles. Centred on the middle of the block across the cam, so the renderer slides it
-    to its lobe. The fork's cheeks stop where, at full lift, they just reach the valve stem lying over them."""
+    """A pushrod standing on the eye pinned to its bell crank, with a fork at the top, in the frame of the cylinder block
+    it runs beside: +Y is the bore, +Z the side the cam is on, the rod runs just off that face up to the rocker on the
+    head, whose pin the fork straddles. Centred on the middle of the block across the cam, so the renderer slides it to
+    its lobe. The fork's cheeks stop where, at full lift, they just reach the valve stem lying over them."""
     rod, tip, foot, cheek = [10, 3, 12, 10.5], [12, 6, 14, 8], [12, 3, 15, 5], [5, 0, 7, 1.25]
     # Each piece stands on the one below it, not inside it: their sides lie in the same planes
     write("cylinder/pushrod", {"gear": GEAR, "particle": GEAR},
-          [painted((7.25, 10.6, 16.25), (8.75, 18, 18), rod, tip, rod),
-           painted((7.25, 9.4, 16.25), (8.75, 10.6, 18), cheek, cheek, cheek),
-           pin((6.5, 9.6, 16.725), (9.5, 10.4, 17.525)),
+          [painted((7.25, 13.2, 16.25), (8.75, 18, 17.75), rod, tip, rod),
+           painted((7.25, 11.6, 16.25), (8.75, 13.2, 17.75), cheek, cheek, cheek),
+           pin((6.5, 11.8, 16.42), (9.5, 12.6, 17.22)),
            painted((6.6, 18, 16.25), (9.4, 19.25, 18), foot, foot, foot),
            painted((6.6, 19.25, 16.25), (7, 20.5, 18), cheek, cheek, cheek),
            painted((9, 19.25, 16.25), (9.4, 20.5, 18), cheek, cheek, cheek)])

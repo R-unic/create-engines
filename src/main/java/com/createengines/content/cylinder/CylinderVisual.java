@@ -40,7 +40,7 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 	private final TransformedInstance scorch;
 	private Boolean lastThrown;
 	private boolean lastSeized;
-	/** The intake's cam follower, link, pushrod and rocker, then the exhaust's, for a cylinder whose cam is beside its block. */
+	/** The intake's bell crank, bracket, pushrod and rocker, then the exhaust's, for a cylinder whose cam is beside its block. */
 	private final TransformedInstance[] pushrods;
 	/** Which piston was last posed, -1 until the first time, and whether the pushrods are showing. */
 	private int lastPiston = -1;
@@ -62,9 +62,9 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 			rods[kind.ordinal()] = instance(CEPartialModels.rod(kind));
 		wreck = instance(CEPartialModels.CYLINDER_WRECK);
 		scorch = instance(CEPartialModels.SEIZED_RING);
-		pushrods = new TransformedInstance[] {instance(CEPartialModels.CAM_FOLLOWER), instance(CEPartialModels.CAM_LINK),
+		pushrods = new TransformedInstance[] {instance(CEPartialModels.CAM_FOLLOWER), instance(CEPartialModels.CAM_BRACKET),
 			instance(CEPartialModels.PUSHROD), instance(CEPartialModels.ROCKER), instance(CEPartialModels.CAM_FOLLOWER),
-			instance(CEPartialModels.CAM_LINK), instance(CEPartialModels.PUSHROD), instance(CEPartialModels.ROCKER)};
+			instance(CEPartialModels.CAM_BRACKET), instance(CEPartialModels.PUSHROD), instance(CEPartialModels.ROCKER)};
 		animate();
 		if (AnimationDiagnostic.ENABLED)
 			org.slf4j.LoggerFactory.getLogger("CreateEngines")
@@ -155,7 +155,7 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 
 	private void poseValveGear(int first, BlockPos origin, EnginePoses.ValveGear gear) {
 		pose(pushrods[first], true, origin, gear.follower());
-		pose(pushrods[first + 1], true, origin, gear.link());
+		pose(pushrods[first + 1], true, origin, gear.bracket());
 		pose(pushrods[first + 2], true, origin, gear.rod());
 		pose(pushrods[first + 3], true, origin, gear.rocker());
 	}

@@ -66,7 +66,7 @@ public final class CEPartialModels {
 	 * the pushrod, and the rocker on the head it tips.
 	 */
 	public static final PartialModel CAM_FOLLOWER = block("cylinder/cam_follower");
-	public static final PartialModel CAM_LINK = block("cylinder/cam_link");
+	public static final PartialModel CAM_BRACKET = block("cylinder/cam_bracket");
 	public static final PartialModel PUSHROD = block("cylinder/pushrod");
 	public static final PartialModel ROCKER = block("cylinder_head/rocker");
 	/** The flap of a rain cap, which the renderer lifts about its hinge. */

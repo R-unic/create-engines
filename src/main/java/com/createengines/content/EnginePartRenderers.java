@@ -233,7 +233,7 @@ public final class EnginePartRenderers {
 		private void valveGear(EnginePoses.ValveGear gear, CylinderBlockEntity be, PoseStack ms, MultiBufferSource buffer,
 			int light) {
 			draw(CEPartialModels.CAM_FOLLOWER, be.getBlockState(), gear.follower(), ms, buffer, light);
-			draw(CEPartialModels.CAM_LINK, be.getBlockState(), gear.link(), ms, buffer, light);
+			draw(CEPartialModels.CAM_BRACKET, be.getBlockState(), gear.bracket(), ms, buffer, light);
 			draw(CEPartialModels.PUSHROD, be.getBlockState(), gear.rod(), ms, buffer, light);
 			draw(CEPartialModels.ROCKER, be.getBlockState(), gear.rocker(), ms, buffer, light);
 		}

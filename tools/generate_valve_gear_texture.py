@@ -69,7 +69,7 @@ PATCHES = (
     # the ends of both
     (12, 6, ("rq",
              "qp")),
-    # the follower foot the cam lifts
+    # the foot under the pushrod's fork, and the boss of the bell crank
     (12, 3, ("hgf",
              "edc")),
     # the valve's head, face on: a brass disc round its retainer
