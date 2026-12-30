@@ -129,6 +129,7 @@ def write_item(path, parent):
 
 
 CASING = "create:block/andesite_casing"
+BEARING = "create_engines:block/shaft_bearing"
 COPPER_CASING = "create:block/copper_casing"
 IRON = "create_engines:block/cast_iron"
 DARK = "create_engines:block/black_oxide"

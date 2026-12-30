@@ -4,7 +4,7 @@
     "axis": "create:block/axis",
     "end": "create:block/axis_top",
     "journal": "create_engines:block/cast_iron",
-    "bearing": "create:block/andesite_casing",
+    "bearing": "create_engines:block/shaft_bearing",
     "strap": "create_engines:block/brass",
     "particle": "create:block/axis"
   },
@@ -118,22 +118,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            0,
+            8,
+            6,
+            13
+          ]
         },
         "south": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            0,
+            8,
+            6,
+            13
+          ]
         },
         "east": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            0,
+            8,
+            6,
+            13
+          ]
         },
         "west": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            0,
+            8,
+            6,
+            13
+          ]
         },
         "up": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            8,
+            8,
+            14,
+            14
+          ]
         },
         "down": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            8,
+            8,
+            14,
+            14
+          ]
         }
       }
     },
