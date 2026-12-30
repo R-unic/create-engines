@@ -158,6 +158,22 @@ public class PackSignalGameTests {
 	}
 
 	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
+	public static void aBrokenPackLetsItsControllerGo(GameTestHelper helper) {
+		PackedDesign design = design(helper);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		PackControllerBlockEntity controller = controller(helper, pack, ControlTarget.THROTTLE);
+		helper.runAfterDelay(20, () -> {
+			helper.assertTrue(controller.parts() == 1, "It works the one throttle: " + controller.parts());
+			helper.getLevel()
+				.destroyBlock(pack.getBlockPos(), false);
+		});
+		helper.runAfterDelay(30, () -> {
+			helper.assertTrue(controller.parts() < 0, "No pack takes it up any more: " + controller.parts());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
 	public static void redstoneStoodAgainstAPackItselfReachesNothingInside(GameTestHelper helper) {
 		PackedDesign design = design(helper);
 		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);

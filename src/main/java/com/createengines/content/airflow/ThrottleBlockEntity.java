@@ -31,7 +31,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * bore (how far open a full signal takes it, 100% being the plain intake and more a bigger bore than the intake would
  * give on its own), and works out how open it is right now; the engine reads that every tick.
  */
-public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation {
+public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, RunLockedBlockEntity {
+
+	private final RunLockedBlockEntity.Cell lock = new RunLockedBlockEntity.Cell();
 
 	/** The idle stop is set in steps of this many percent, from one step to fully open. */
 	public static final int IDLE_STEP = 5;
@@ -134,6 +136,29 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		wide.value = MIN_WIDE;
 		wide.withFormatter(v -> v * WIDE_STEP + "%");
 		behaviours.add(wide);
+	}
+
+	@Override
+	public RunLockedBlockEntity.Cell lockCell() {
+		return lock;
+	}
+
+	@Override
+	public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
+		super.writeSafe(tag, registries);
+		lock.write(tag);
+	}
+
+	@Override
+	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.write(tag, registries, clientPacket);
+		lock.write(tag);
+	}
+
+	@Override
+	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
+		super.read(tag, registries, clientPacket);
+		lock.read(tag);
 	}
 
 	/** How far the valve opens at full signal, as a multiple of the plain intake: 1, or more for a bigger bore. */

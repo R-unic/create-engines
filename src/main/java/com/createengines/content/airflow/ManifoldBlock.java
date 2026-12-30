@@ -48,7 +48,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * opens it towards itself. A wrench cuts or restores the connection nearest the point clicked, so two runs can lie
  * side by side without joining, and the pipe's own connection state is kept on the pipe, not recomputed. A wrench on a
  * side with nothing to cut or restore {@link RunLock locks the pipe to its run}, so that pipes placed beside it later
- * do not join it there either.
+ * do not join it there either. The lock is kept on the block entity every manifold has ({@link RunLockedBlockEntity}).
  * <p>
  * A bare pipe holds water like a Create pipe does; a clad one is a full block and has no room for it.
  */
@@ -83,8 +83,7 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, Pr
 			state = state.setValue(property, false);
 		registerDefaultState(state.setValue(Encasing.ENCASED, false)
 			.setValue(Encasing.STYLE, CasingStyle.PLAIN)
-			.setValue(WATERLOGGED, false)
-			.setValue(RunLock.PROPERTY, RunLock.NONE));
+			.setValue(WATERLOGGED, false));
 	}
 
 	private static Map<Direction, BooleanProperty> connections() {
@@ -102,27 +101,36 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, Pr
 		return kind;
 	}
 
+	/** By kind alone: a locked pipe's shut sides are not in its state, and {@link #joins} asks for them. */
 	@Override
 	public boolean acceptsPipe(BlockState state, Direction side, PortKind kind) {
-		return kind == this.kind && !state.getValue(RunLock.PROPERTY)
-			.shuts(side);
+		return kind == this.kind;
+	}
+
+	/**
+	 * Whether this pipe can join {@code next}, the block at {@code at}, on that block's {@code side} face: a locked pipe
+	 * takes other pipes only at the ends of its run.
+	 */
+	private boolean joins(BlockGetter level, BlockPos at, BlockState next, Direction side) {
+		return Pipes.accepts(next, side, kind) && !(next.getBlock() instanceof ManifoldBlock && RunLock.at(level, at)
+			.shuts(side));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		CONNECTIONS.values()
 			.forEach(builder::add);
-		builder.add(Encasing.ENCASED, Encasing.STYLE, WATERLOGGED, RunLock.PROPERTY);
+		builder.add(Encasing.ENCASED, Encasing.STYLE, WATERLOGGED);
 	}
 
 	@Override
 	public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
 		BlockState state = defaultBlockState();
 		for (Direction direction : Direction.values()) {
-			BlockState next = context.getLevel()
-				.getBlockState(context.getClickedPos()
-					.relative(direction));
-			if (Pipes.accepts(next, direction.getOpposite(), kind))
+			BlockPos at = context.getClickedPos()
+				.relative(direction);
+			if (joins(context.getLevel(), at, context.getLevel()
+				.getBlockState(at), direction.getOpposite()))
 				state = state.setValue(CONNECTIONS.get(direction), true);
 		}
 		return withWater(state, context);
@@ -141,8 +149,7 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, Pr
 	/** The open ends turn with the pipe when a structure, a schematic or a turned blueprint is placed turned. */
 	@Override
 	protected BlockState rotate(BlockState state, Rotation rotation) {
-		BlockState turned = state.setValue(RunLock.PROPERTY, state.getValue(RunLock.PROPERTY)
-			.turned(rotation));
+		BlockState turned = state;
 		for (Direction direction : Direction.values())
 			turned = turned.setValue(CONNECTIONS.get(rotation.rotate(direction)), state.getValue(CONNECTIONS.get(direction)));
 		return turned;
@@ -217,7 +224,7 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, Pr
 		BooleanProperty property = CONNECTIONS.get(direction);
 
 		// Pipes only ever close here: an end that has lost what it joined. Opening one is up to whoever arrives.
-		if (state.getValue(property) && !Pipes.accepts(neighbourState, direction.getOpposite(), kind))
+		if (state.getValue(property) && !joins(level, neighbourPos, neighbourState, direction.getOpposite()))
 			return state.setValue(property, false);
 		return state;
 	}
@@ -243,7 +250,7 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, Pr
 				BlockState pipe = level.getBlockState(at);
 				BooleanProperty back = CONNECTIONS.get(direction.getOpposite());
 				if (pipe.getBlock() instanceof ManifoldBlock && !pipe.getValue(back)
-					&& !pipe.getValue(RunLock.PROPERTY)
+					&& !RunLock.at(level, at)
 					.shuts(direction.getOpposite()))
 					level.setBlock(at, pipe.setValue(back, true), Block.UPDATE_ALL);
 			}
@@ -276,9 +283,9 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, Pr
 		BlockPos at = pos.relative(side);
 		BlockState next = level.getBlockState(at);
 		boolean open = state.getValue(property);
-		boolean shut = state.getValue(RunLock.PROPERTY)
+		boolean shut = RunLock.at(level, pos)
 			.shuts(side) && next.getBlock() instanceof ManifoldBlock;
-		if (!open && (shut || !Pipes.accepts(next, side.getOpposite(), kind)))
+		if (!open && (shut || !joins(level, at, next, side.getOpposite())))
 			return toggleLock(state, context, side);
 		if (!level.isClientSide) {
 			level.setBlock(pos, state.setValue(property, !open), Block.UPDATE_ALL);
@@ -296,17 +303,20 @@ public class ManifoldBlock extends Block implements AirflowPort, IWrenchable, Pr
 	private InteractionResult toggleLock(BlockState state, UseOnContext context, Direction side) {
 		Level level = context.getLevel();
 		BlockPos pos = context.getClickedPos();
-		RunLock locked = state.getValue(RunLock.PROPERTY);
+		RunLock locked = RunLock.at(level, pos);
 		RunLock next = locked == RunLock.NONE ? RunLock.of(level, pos, state) : RunLock.NONE;
 		// Only a side of the run locks or unlocks it, never one of its ends
 		if (!(locked == RunLock.NONE ? next : locked).shuts(side))
 			return InteractionResult.FAIL;
 		if (!level.isClientSide) {
-			BlockState turned = state.setValue(RunLock.PROPERTY, next);
+			if (level.getBlockEntity(pos) instanceof RunLockedBlockEntity held)
+				held.setRunLock(next);
+			BlockState turned = state;
 			for (Direction direction : Direction.values())
 				if (next.shuts(direction) && level.getBlockState(pos.relative(direction))
 					.getBlock() instanceof ManifoldBlock)
 					turned = turned.setValue(CONNECTIONS.get(direction), false);
+			// The pipes beside it see the lock as this update reaches them, and close their ends towards it
 			level.setBlock(pos, turned, Block.UPDATE_ALL);
 			IWrenchable.playRotateSound(level, pos);
 			Player player = context.getPlayer();

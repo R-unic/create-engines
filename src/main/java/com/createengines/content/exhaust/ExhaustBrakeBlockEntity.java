@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.createengines.content.BrakeReport;
 import com.createengines.content.GoggleLines;
+import com.createengines.content.airflow.RunLockedBlockEntity;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
@@ -22,8 +23,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * What the engine last told an {@link ExhaustBrakeBlock}: the signal on its line, how many rotors it serves and what
  * they take from the network. All of it is said again by the engine, so none is saved.
  */
-public class ExhaustBrakeBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
+public class ExhaustBrakeBlockEntity extends SmartBlockEntity
+	implements IHaveGoggleInformation, EngineMember, RunLockedBlockEntity {
 
+	private final RunLockedBlockEntity.Cell lock = new RunLockedBlockEntity.Cell();
 	private final BrakeReport report = new BrakeReport();
 	private boolean onEngine;
 	private int rotors;
@@ -34,6 +37,17 @@ public class ExhaustBrakeBlockEntity extends SmartBlockEntity implements IHaveGo
 
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+	}
+
+	@Override
+	public RunLockedBlockEntity.Cell lockCell() {
+		return lock;
+	}
+
+	@Override
+	public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
+		super.writeSafe(tag, registries);
+		lock.write(tag);
 	}
 
 	/**
@@ -79,6 +93,7 @@ public class ExhaustBrakeBlockEntity extends SmartBlockEntity implements IHaveGo
 	@Override
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
+		lock.write(tag);
 		if (!clientPacket)
 			return;
 		report.write(tag);
@@ -89,6 +104,7 @@ public class ExhaustBrakeBlockEntity extends SmartBlockEntity implements IHaveGo
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
+		lock.read(tag);
 		if (!clientPacket)
 			return;
 		report.load(tag);

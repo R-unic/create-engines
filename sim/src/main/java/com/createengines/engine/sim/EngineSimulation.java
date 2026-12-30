@@ -709,6 +709,11 @@ public final class EngineSimulation {
 		overrun.turnedDown(rpm);
 	}
 
+	/** A governor was turned back up to hold {@code rpm}: the braking {@link #liftOff} began goes no lower than that. */
+	public void pressOn(double rpm) {
+		overrun.turnedUp(rpm);
+	}
+
 	/** As {@link #meanRpm}, but with no more than a cycle's lag, and that carried forward by the climb (see {@link SlidingSpeed}). */
 	public double slidingRpm() {
 		return isStopped() ? 0 : slidingSpeed.leadRpm();

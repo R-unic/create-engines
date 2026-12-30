@@ -131,6 +131,17 @@ class LiftOffBrakingTest {
 		assertTrue(braked < coasted - 3, braked + " against " + coasted);
 	}
 
+	@Test
+	void aGovernorTurnedStraightBackUpStopsBraking() {
+		EngineSimulation engine = running(FuelSpec.DIESEL);
+		double pressedOn = engine.rpm();
+		models.forEach(model -> model.governor = 0.3);
+		engine.liftOff(60);
+		engine.pressOn(pressedOn);
+		run(engine, 20);
+		assertEquals(afterGovernorShuts(false), engine.rpm(), 1, "as if it had never been turned down");
+	}
+
 	/** A real governor turned from 150 to 100 RPM on a quick crank: ticks to get near, and the lowest it got. */
 	private double[] turnedDown(double strength) {
 		Tuning.liftOffBraking = strength;

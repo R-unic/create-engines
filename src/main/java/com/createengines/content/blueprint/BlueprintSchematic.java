@@ -6,6 +6,8 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+import com.createengines.content.airflow.RunLock;
+import com.createengines.content.airflow.RunLockedBlockEntity;
 import com.createengines.engine.blueprint.Blueprint;
 import com.createengines.engine.blueprint.BlueprintNames;
 
@@ -21,8 +23,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * Writes a blueprint as a Create schematic: a structure file holding every block with the state it was recorded in, which
  * a Schematicannon prices through each block's own item requirement (so a cylinder comes with its piston and rod, as for
  * any other schematic of an engine). Dials are not in the file, since a schematic carries blocks and not settings: use the
- * blueprint on the finished engine to set them. Only this mod's blocks are in a blueprint, so Create's gearing is not in the
- * schematic either.
+ * blueprint on the finished engine to set them. A manifold's lock is the exception, as it decides which pipes join. Only
+ * this mod's blocks are in a blueprint, so Create's gearing is not in the schematic either.
  */
 public final class BlueprintSchematic {
 
@@ -55,6 +57,13 @@ public final class BlueprintSchematic {
 			pos.add(IntTag.valueOf(part.y() - minY));
 			pos.add(IntTag.valueOf(part.z() - minZ));
 			entry.put("pos", pos);
+			Integer lock = part.dials()
+				.get(EngineFittings.RUN_LOCK);
+			if (lock != null) {
+				CompoundTag data = new CompoundTag();
+				RunLockedBlockEntity.Cell.write(data, RunLock.byId(lock));
+				entry.put("nbt", data);
+			}
 			blocks.add(entry);
 		}
 		ListTag paletteTag = new ListTag();
