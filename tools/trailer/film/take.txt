@@ -8,7 +8,10 @@
 #       eye=chase|follow|screen (from the locomotive, from the truck, over the Benchtop Designer's screen)
 #   at <seconds> <action>   in the shot above: starter on|off, clutch, gate, packs (the small engines are set down and cranked,
 #                           some 20 s), lift (the truck goes on its wheels), drive on|off, donkey on|off (off also puts the
-#                           train together), leave <notches>, governor <rpm> (the hero's dial is turned)
+#                           train together), leave <notches>, governor <rpm> (the hero's dial is turned), blow <throw>
+#                           (that head's gasket goes, with the wear mode on from then), pack slow|full (the lever on the
+#                           shop's Pack Controller), screen <1|2|3> (the designer's build, dyno or run tab), throttle <notches>
+#                           and load <notches> (the test run's sliders, a twentieth a notch)
 #   work, mark, open, shut  as in stage.txt, done as the camera cuts to the shot below
 
 # -- Cold: nothing turns but the water wheel, and the hero's crank is not in yet
@@ -53,12 +56,25 @@ shot elbow          4   -12.2  6    -3.4  24  18   75   slide=2
 work builder design
 work fitter castings
 mark cat              7.5  1   -16    20   lie
-shot designer       4     5.5  3.4  -8.5 175  25   50   eye=screen
+shot designer      12     5.5  3.4  -8.5 175  25   50   eye=screen
 at 0.0 donkey off
+at 3.0 screen 2
+at 6.0 screen 3
+at 7.0 throttle 3
+at 7.5 throttle 3
+at 8.0 throttle 3
+at 8.5 throttle 5
+at 9.5 load 4
+at 10.0 load 4
+at 11.0 throttle -10
 work fitter send
 shot output         8    -2.2  7.6  5.2    8  45   48   push=0.4
 work fitter saw
 shot shop_near      5     7    3.6  -8  -170  20   60   push=1.5
+mark builder away
+shot pack_control   6    11.8  3.1  -8.2 148  24   55   push=0.5
+at 1.0 pack slow
+at 3.5 pack full
 work builder mill
 mark cat             33    1     3    -20  sit
 shot sawmill_near   5    32    4    12    150  12   65   push=1.5
@@ -103,5 +119,14 @@ shot over           6    18   12   -16     48  27   70   eye=chase rise=2 time=1
 # -- Night
 work builder rounds
 mark cat             10.5  1     1.6  150  sit
-shot hero_dusk      5    15.2  5.2  -6     41  11   55   push=1.5 time=13000
+shot hero_dusk     14    15.2  5.2  -6     41  11   55   push=3 time=13000
 shot night_engine   6     0.5  4.8   2.5  -65   6   55   push=2.5 time=18000
+
+# -- After the title: one turn too many. Last, for the wear mode stays on from here
+work builder redline
+mark cat             9.8   0     7.6  150  sit
+shot redline        8    13.2  7    13   134  21   52   push=0.8 time=12800
+at 0.4 governor 200
+at 2.8 blow 5
+at 3.2 blow 3
+at 3.7 blow 6

@@ -23,6 +23,9 @@ import com.createengines.content.radiator.RadiatorBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.tool.BankBuilderItem;
 import com.createengines.engine.EngineController;
+import com.createengines.engine.WearKeeper;
+import com.createengines.engine.sim.Tuning;
+import com.createengines.registry.CESounds;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CECasingBlocks;
 import com.createengines.registry.CEFluids;
@@ -73,6 +76,7 @@ final class ShowcaseRunFilmHero {
 				| ShowcaseRunBuild.STAGE_FITTINGS, true);
 		// The harness keeps the heads of its other engines in fuel; this one has a tank of its own
 		ShowcaseRun.TANKS.clear();
+		intakeOnTop(level, at);
 		plinth(level, at);
 		bed(level, at);
 		stack(level, at);
@@ -80,6 +84,24 @@ final class ShowcaseRunFilmHero {
 		fittings(level, at);
 		lights(level, at);
 		ShowcaseRunWorks.rainCaps(level, at);
+	}
+
+	/**
+	 * Takes the intake pipe from beside the heads to on top of them. On the cam's side it stood where the pushrods and rockers
+	 * go, so none were there to see. The air still comes off the intercooler at the east end, and climbs to the row from there.
+	 */
+	private static void intakeOnTop(ServerLevel level, BlockPos at) {
+		for (int x = 2; x <= THROWS + 1; x++)
+			level.setBlock(at.offset(x, CY + 2, CZ - 1), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+		List<BlockPos> row = new ArrayList<>();
+		row.add(at.offset(THROWS + 2, CY + 2, CZ - 1));
+		row.add(at.offset(THROWS + 2, CY + 3, CZ - 1));
+		for (int x = THROWS + 2; x >= 2; x--)
+			row.add(at.offset(x, CY + 3, CZ));
+		// Twice over: a pipe joins what is there when it is laid, so the second round joins each to the next
+		for (int round = 0; round < 2; round++)
+			for (BlockPos pos : row)
+				ShowcaseRunBuild.pipe(level, pos, CEBlocks.INTAKE_MANIFOLD.get());
 	}
 
 	/** Dark slate, so the red and the copper stand out from it: a tiled top with a copper line let into it, and a step all round. */
@@ -150,10 +172,29 @@ final class ShowcaseRunFilmHero {
 			CreateEngines.LOGGER.error("Film: the hero has no governor");
 	}
 
-	/** The engine's red: its cylinders, the bed plate it stands on and the pillars that carry the crank. The throws stay open. */
+	/**
+	 * Blows the gasket of the head over that throw, as overdoing it does with the wear mode on: the head's own state, the
+	 * bang and the smoke. Nothing else is left to chance.
+	 */
+	static void blow(ServerLevel level, BlockPos at, int x) {
+		Tuning.wearMode = true;
+		WearKeeper.roller = () -> 1.0;
+		BlockPos pos = at.offset(x, CY + 2, CZ);
+		if (!(level.getBlockEntity(pos) instanceof CylinderHeadBlockEntity head)) {
+			CreateEngines.LOGGER.error("Film: the hero has no head over throw {}", x);
+			return;
+		}
+		head.blow();
+		ShowcaseRunWear.fail(level, pos, CESounds.GASKET_BLOW.get());
+		CreateEngines.LOGGER.info("Film: blew a gasket (shows: {})", head.showsBlown());
+	}
+
+	/**
+	 * The engine's red: the bed plate it stands on and the pillars that carry the crank. The throws stay open and the cylinders
+	 * bare, so what moves is seen.
+	 */
 	private static void bed(ServerLevel level, BlockPos at) {
 		for (int x = 2; x <= THROWS + 1; x++) {
-			paintBarrel(level, at.offset(x, CY + 1, CZ));
 			set(level, at, x, 1, CZ, red(CECasingBlocks.ENGINE_RIVETED_CASING.get()));
 			for (int side : new int[] {-1, 1})
 				set(level, at, x, 1, CZ + side, stairs(Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, side < 0 ? Direction.SOUTH : Direction.NORTH,
@@ -214,14 +255,16 @@ final class ShowcaseRunFilmHero {
 					.setValue(BlockStateProperties.LEVEL, 11));
 	}
 
-	/** Oil, water, the governor on the far journal, and the fuel tank with its pump and rail. */
+	/** The oil pan under the throws, water, the governor on the far journal, and the fuel tank with its pump and pipe. */
 	private static void fittings(ServerLevel level, BlockPos at) {
-		sump(level, at.offset(1, CY, CZ - 1));
-		// Iron legs from the bed plate to the pan and the radiators
+		// A sump under each throw, together the engine's oil pan, its oil showing in their side windows
+		for (int x = 2; x <= THROWS + 1; x++)
+			sump(level, at.offset(x, CY - 1, CZ));
+		// Iron legs from the bed plate to the radiators
 		BlockState leg = AllBlocks.METAL_GIRDER.get()
 			.defaultBlockState();
-		for (int[] foot : new int[][] {{1, 1}, {1, 2}, {3, 2}, {5, 2}})
-			set(level, at, foot[0], foot[1], CZ - 1, leg);
+		for (int x : new int[] {3, 5})
+			set(level, at, x, CY - 1, CZ - 1, leg);
 		for (int x : new int[] {3, 5})
 			radiator(level, at.offset(x, CY, CZ - 1));
 		governor(level, at.offset(THROWS + 2, CY + 1, CZ), RPM);
@@ -233,8 +276,9 @@ final class ShowcaseRunFilmHero {
 			}
 		set(level, at, 0, CY, CZ, axisX(AllBlocks.BRASS_ENCASED_SHAFT.getDefaultState()));
 		// The pump stands beside the tank, on the water wheel's shaft: a crank that is being started has no power to give one, so it
-		// could never draw its own first fuel. A riser goes from there to the heads, which take their fuel from above
-		int rail = CY + 3;
+		// could never draw its own first fuel. A riser goes from there into the end of the first head: the heads of one crank
+		// share their fuel
+		int rail = CY + 2;
 		int riser = TANK.getZ() - 1;
 		set(level, at, 1, PUMP, riser, axisState(AllBlocks.COGWHEEL.get(), Axis.Y));
 		ShowcaseRunWorks.pump(level, at, 0, PUMP, riser, Direction.UP);
@@ -244,8 +288,7 @@ final class ShowcaseRunFilmHero {
 			cells.add(new int[] {0, y, riser});
 		for (int z = riser; z >= CZ; z--)
 			cells.add(new int[] {0, rail, z});
-		for (int x = 1; x <= THROWS + 1; x++)
-			cells.add(new int[] {x, rail, CZ});
+		cells.add(new int[] {1, rail, CZ});
 		ShowcaseRunWorks.pipes(level, at, cells.toArray(int[][]::new));
 		// Filled once, and nothing after: what burns has come through the pump
 		ShowcaseRunWorks.stockTank(level, at.offset(TANK), new FluidStack(CEFluids.DIESEL.get()

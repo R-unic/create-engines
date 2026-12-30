@@ -2,8 +2,8 @@
 
 The set and the cut for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
 chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a second take of it has
-been recorded and rough cut (below). The film's music, title and end piece are not started; what is missing is in
-[TRAILER.md](TRAILER.md), "What the harness needs first".
+been recorded and rough cut (below). The cut ends on a title card and a small scene after it. The film's music is not
+started; what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
 
 **No story** (the author, 2026-12-29: "the story is stupid, focus on the mod"). Each piece of the cut shows one thing the
 mod does, and its caption names it. The mill is the place those things are seen working in.
@@ -15,7 +15,7 @@ ground under the machines, eases it into the hillside and fells the trees in the
 
 | Where (from the engine's corner: x east, z south) | What stands there |
 | --- | --- |
-| x 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open, so the crank is always in sight. Beside it is the fuel tank with its pump |
+| x 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open and its cylinders bare, so crank and pistons are always in sight, and its intake runs over the top of the heads, so the pushrods and rockers are too. A sump under each throw makes its oil pan. Beside it is the fuel tank with its pump |
 | x -23 to 1, along the crank's line | The press hall: timber frames under a copper roof gone green, with a raised vent. Closed and windowed at its west end, open towards the engine and the dock |
 | x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that takes ore off a depot under a barrel of raw iron and drops it between the wheels. A tower roof stands over the crusher |
 | x -26, along the west wall | The mill race: a pond, a sluice, a water wheel two blocks wide, and the stream that runs on under the railway to a pool |
@@ -116,15 +116,26 @@ by them.
 
 ## The cut
 
-The order, lengths and captions are `tools/trailer/film/cut.txt`:
+The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
 
-1. The engine running, with the mod's name.
-2. Building it: the crank goes in, the Timing Tool sets the firing order, the Starter turns it, it runs.
-3. Its parts: governor, turbo, exhaust.
-4. What it drives: the Create machines.
-5. New in 3.0: two-strokes, the Benchtop Designer, Packed Engines on a bench, in the truck and on the dock, the blown
-   two-stroke locomotive.
-6. The name and version.
+1. The engine running, with no words over it.
+2. Build it: the crank goes in, the Timing Tool sets the firing order, the Starter turns it, it runs.
+3. Tune it: governor, turbo, exhaust.
+4. Put it to work: the Create machines.
+5. Two-strokes, new in 3.0: the sawmill's.
+6. The Benchtop Designer: the build, its dyno and its test run.
+7. Packed engines: on a bench, worked by a Pack Controller, and in the truck.
+8. Start a locomotive: the donkey engine, and the blown two-stroke that hauls the train.
+9. The title card (`tools/trailer/film_title.py`), over the last shot as it runs on. It is put together as a machine: a bed
+   plate rolls in on two flywheels, the letters drop on to it and fire as cylinders do, "ENGINE" in an inline six's order
+   and "ENGINEER" in a V8's, "CREATE" slams down on top, and a piston, a cylinder head and two turbocharger wheels pop up
+   (`film_parts.py` draws them from the mod's models). The version, the download sites and the notice that it was made with
+   AI come under it, the last two in the words of `tools/trailer/captions.txt`.
+10. After it, one turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn.
+
+The captions follow the reference trailer's way of setting them (`tools/trailer/film_captions.py`): bottom left in the
+game's own font, a chapter's heading over a short gold bar with one line under it, then a line a shot, and a line that
+carries over a cut stays put. The Designer's window is lifted out on to a blurred backdrop, so its caption covers none of it.
 
 The governor holds the engine at 96 rpm of its own, which the takes' speed scale of 3 (`power.rpmScale`, as in earlier
 trailers) makes 288 at the shaft, so its note is an engine's and not a slow thud; every governor's dial is turned up to
@@ -142,9 +153,10 @@ python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/ro
 ```
 
 `tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, the jobs the people have, and
-what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the governor, the train leaving). Its order is
-the order the set can be brought to life in; `film/cut.txt` puts the pieces in the trailer's order, at 96 beats a minute, with
-their captions and a temporary track. The take runs about five minutes, plus the game's start. A proof run first costs the same
+what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the governor, the train leaving,
+the designer's tabs and sliders, the Pack Controller's lever, the gasket). Its order is the order the set can be brought to
+life in, with the gasket last because the wear mode stays on from it; `film/cut.txt` puts the pieces in the trailer's order,
+at 96 beats a minute, with their captions, the title card and a temporary track. The take runs about five minutes, plus the game's start. A proof run first costs the same
 time and not the screen, and shows a shot that is badly framed or a job that does not finish in it (the log says when each job is
 done).
 
@@ -157,12 +169,14 @@ speed scale of 3, asked for by the author so the engines sound right; whether th
 
 Still missing:
 
-- No title card and no download sites at the end: the name is a caption.
 - The music is a temporary track.
-- The take does not film the Designer's Dyno and Run tabs, a Pack Controller, or wear.
 - Nothing in the set comes near the hero's full load: the governor is turned up, and more would need another works.
 - The game's sound is recorded quiet (peaks near -12 dB). `film_cut.py` brings it up, but turn the volume up for a take that
   is meant to be posted.
+
+Since that take the cut has been given chapter captions, its title card and closing scene, the hero's cylinders, pushrods,
+rockers and oil pan have been opened to view, and the list films the Designer's other two tabs, a Pack Controller and the
+gaskets. All of that has been checked in proof runs and waits for a third recording.
 
 ## Running the set
 

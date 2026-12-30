@@ -137,7 +137,7 @@ final class ShowcaseRunWear {
 	}
 
 	/** A failure's own sound, and the mod's puff of smoke. */
-	private static void fail(ServerLevel level, BlockPos pos, SoundEvent sound) {
+	static void fail(ServerLevel level, BlockPos pos, SoundEvent sound) {
 		level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.2f, 1.0f);
 		try {
 			Method smoke = WearKeeper.class.getDeclaredMethod("smoke", Level.class, BlockPos.class);

@@ -10,6 +10,9 @@ import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.pack.BenchtopDesignerBlock;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.content.pack.controller.ControlTarget;
+import com.createengines.content.pack.controller.PackControllerBlock;
+import com.createengines.content.pack.controller.PackControllerBlockEntity;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
@@ -24,6 +27,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeverBlock;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -43,6 +48,8 @@ final class ShowcaseRunFilmShop {
 	private static final int LENGTH = 3;
 	private static final int COG = PACK.getX() + LENGTH;
 	private static final BlockPos STARTER = PACK.west();
+	/** A Pack Controller against the pack's front, on its governor, with a lever on top. */
+	private static final BlockPos CONTROLLER = PACK.offset(LENGTH - 1, 0, 1);
 	private static final ShowcaseRunFilmSawLine LINE = new ShowcaseRunFilmSawLine(new BlockPos(COG, 1, PACK.getZ() - 2), 3);
 	/** An eighth-size pack of the same engine, finished and waiting on the bench. */
 	private static final BlockPos SAMPLE = new BlockPos(5, 1, -16);
@@ -114,6 +121,7 @@ final class ShowcaseRunFilmShop {
 		ShowcaseRunFilmPacks.place(level, at.offset(SAMPLE), ShowcaseRunFilmPacks.four, PackSize.EIGHTH);
 		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK), ShowcaseRunFilmPacks.four, PackSize.QUARTER);
 		ShowcaseRunFilmPacks.handStart(level, at.offset(STARTER), Direction.EAST);
+		control(level, at);
 		int y = PACK.getY();
 		int z = PACK.getZ();
 		set(level, at, COG, y, z, axisX(AllBlocks.COGWHEEL.getDefaultState()));
@@ -125,6 +133,21 @@ final class ShowcaseRunFilmShop {
 			.getSource(), 14000));
 		ShowcaseRunWorks.pump(level, at, COG, y + 1, z, Direction.WEST);
 		ShowcaseRunWorks.pipes(level, at, new int[][] {{COG - 1, y + 1, z}});
+	}
+
+	private static void control(ServerLevel level, BlockPos at) {
+		set(level, at, CONTROLLER.getX(), CONTROLLER.getY(), CONTROLLER.getZ(), CEPackBlocks.PACK_CONTROLLER.getDefaultState()
+			.setValue(PackControllerBlock.FACING, Direction.NORTH));
+		if (level.getBlockEntity(at.offset(CONTROLLER)) instanceof PackControllerBlockEntity controller)
+			controller.target.setValue(ControlTarget.GOVERNOR.ordinal());
+		set(level, at, CONTROLLER.getX(), CONTROLLER.getY() + 1, CONTROLLER.getZ(), Blocks.LEVER.defaultBlockState()
+			.setValue(LeverBlock.FACE, AttachFace.FLOOR));
+	}
+
+	/** The lever on the pack's controller: a signal on a governor turns the engine down, none lets it back up. */
+	static void slow(ServerLevel level, BlockPos at, boolean on) {
+		ShowcaseRunFilmWater.lever(level, at.offset(CONTROLLER)
+			.above(), on);
 	}
 
 	static void prime(ServerLevel level) {

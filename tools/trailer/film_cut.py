@@ -1,10 +1,10 @@
 """Cuts a rough edit of a film take (film_take.py): the shots in the order and at the lengths of film/cut.txt, full frame,
-a caption where one is written, the game's sound over a temporary track at the story's tempo.
+a caption where one is written, the title card (film_title.py), the game's sound over a temporary track.
 
     python tools/trailer/film_cut.py [--no-music] [--music FILE]
     python tools/trailer/film_cut.py --sheet      (one frame from the start, middle and end of every shot of the take)
 
-It is for judging the story, the shots and the timing, not for posting: there is no title, no grade and no end card.
+It is for judging the shots and the timing, not for posting: there is no grade.
 The cut lands in run/trailer/film/rough.mp4, the sheets in run/trailer/film/sheet_N.png.
 """
 import argparse
@@ -15,6 +15,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+import film_captions
+import film_title
 import music
 from media import HERE, RATE, ffmpeg_command, find_ffmpeg, read_wav, write_wav
 from record import OUT
@@ -24,26 +26,36 @@ CUT = HERE / "film" / "cut.txt"
 BPM = 96  # the governor holds the hero at 96 rpm: its crank turns once a beat
 BEAT = 60.0 / BPM
 LIMIT = 150.0  # the longest the trailer may run (docs/TRAILER.md)
-FONT = "C\\:/Windows/Fonts/segoeuib.ttf"
+FONT = "C\\:/Windows/Fonts/segoeuib.ttf"  # the sheets' labels
 # How loud the game and the music are under a piece: as it comes, with the engine as the point, with the music stopped
-LEVELS = {"": (0.6, 0.55), "engine": (1.0, 0.2), "silent": (1.0, 0.0)}
+LEVELS = {"": (0.6, 0.55), "engine": (1.0, 0.2), "silent": (1.0, 0.0), "title": (0.4, 0.3)}
 
 
 def read_cut():
-    """The lines of cut.txt as (shot, seconds, at or None, zoom, level, caption)."""
+    """The lines of cut.txt as (shot, seconds, at or None, zoom, level, screen, caption). `title` is the title card, whose
+    caption is its version line. A `chapter` line heads the caption of the piece under it, and a caption of `+` carries the
+    one before it on over the cut."""
     lines = []
+    heading = ""
     for number, line in enumerate(CUT.read_text(encoding="utf-8").splitlines(), 1):
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
-        line, _, caption = line.partition("|")
+        if line.startswith("chapter "):
+            heading = line[len("chapter "):].strip()
+            continue
+        line, _, words = line.partition("|")
         name, seconds, *options = line.split()
-        at, zoom, level = None, 1.0, ""
+        at, zoom, level, say, screen = None, 1.0, "", 0.0, False
         for option in options:
             if option.startswith("at="):
                 at = float(option[3:])
             elif option.startswith("zoom="):
                 zoom = float(option[5:])
+            elif option.startswith("say="):
+                say = float(option[4:])
+            elif option == "screen":
+                screen = True
             elif option in LEVELS:
                 level = option
             else:
@@ -51,7 +63,19 @@ def read_cut():
         beats = float(seconds) / BEAT
         if abs(beats - round(beats)) > 1e-6:
             sys.exit(f"cut.txt line {number}: {seconds} s is not a whole number of beats ({BEAT} s)")
-        lines.append((name, float(seconds), at, zoom, level, caption.strip()))
+        words = words.strip()
+        if name == "title":
+            caption = words
+        elif words == "+":
+            if not lines or not isinstance(lines[-1][6], film_captions.Caption):
+                sys.exit(f"cut.txt line {number}: there is no caption to carry on")
+            before = lines[-1][6]
+            before.fades_out = False
+            caption = film_captions.Caption(before.heading, before.line, fades_in=False)
+        else:
+            caption = film_captions.Caption(heading, words, after=say) if heading or words else None
+        heading = ""
+        lines.append((name, float(seconds), at, zoom, level, screen, caption))
     return lines
 
 
@@ -61,21 +85,8 @@ def load_take():
     return meta, {shot["name"]: (shot["start"], shot["end"]) for shot in listed}
 
 
-def render_piece(ffmpeg, start, seconds, zoom, caption, out, work):
-    filters = f"fps=60,crop=iw/{zoom}:ih/{zoom},scale=1920:1080"
-    if caption:
-        text = work / f"{out.stem}.txt"
-        text.write_text(caption, encoding="utf-8")
-        path = text.as_posix().replace(":", "\\:")
-        filters += (f",drawtext=fontfile='{FONT}':textfile='{path}':fontsize=54:fontcolor=white:borderw=4:"
-                    "bordercolor=black@0.7:x=(w-text_w)/2:y=h-150")
-    subprocess.run(ffmpeg_command(ffmpeg, "-ss", f"{start:.3f}", "-i", str(TAKE / "raw.mp4"), "-t", f"{seconds:.3f}", "-vf",
-                                  filters, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt",
-                                  "yuv420p", str(out)), check=True)
-
-
-def soundtrack(pieces, meta, length, args, ffmpeg, work):
-    """The game's sound of each piece laid end to end, over the music."""
+def soundtrack(pieces, extras, meta, length, args, ffmpeg, work):
+    """The game's sound of each piece laid end to end, over the music, with `extras` as (seconds, samples, gain) on top."""
     import numpy as np
     total = int(length * RATE)
     game = np.zeros((total, 2))
@@ -116,6 +127,11 @@ def soundtrack(pieces, meta, length, args, ffmpeg, work):
         width = int(0.1 * RATE)
         eased = np.convolve(under, np.ones(width) / width, mode="same")
         mix = game + np.pad(track, ((0, total - len(track)), (0, 0))) * eased[:, None]
+    for when, sound, gain in extras:
+        first = int(when * RATE)
+        count = max(0, min(len(sound), total - first))
+        mix[first:first + count] += sound[:count] * gain
+    mix = mix * min(1.0, 0.98 / max(1e-4, float(np.abs(mix).max())))
     out = work / "mix.wav"
     write_wav(out, mix, RATE)
     return out
@@ -123,11 +139,24 @@ def soundtrack(pieces, meta, length, args, ffmpeg, work):
 
 def cut(ffmpeg, args):
     meta, shots = load_take()
-    pieces, files = [], []
+    pieces, files, extras = [], [], []
+    before = None  # where in the take the last piece ended, and where its shot does
     work = Path(tempfile.mkdtemp(prefix="film_cut_"))
     try:
         length = 0.0
-        for index, (name, seconds, at, zoom, level, caption) in enumerate(read_cut()):
+        for index, (name, seconds, at, zoom, level, screen, caption) in enumerate(read_cut()):
+            out = work / f"{index:02d}_{name}.mp4"
+            if name == "title":
+                # The card lies over the footage running on from the piece before it
+                if before is None or before[0] + seconds > before[1] + 1e-6:
+                    sys.exit("cut.txt: the title needs a piece before it whose shot runs on as long as the card")
+                film_title.render(ffmpeg, TAKE / "raw.mp4", meta["offset"] + before[0], seconds, caption, out)
+                extras += [(length + when, sound, gain) for when, sound, gain in film_title.sounds()]
+                files.append(out)
+                pieces.append((before[0], seconds, "title"))
+                length += seconds
+                before = None
+                continue
             if name not in shots:
                 print(f"{name} is not in the take, left out")
                 continue
@@ -136,12 +165,13 @@ def cut(ffmpeg, args):
             if seconds > held + 1e-6:
                 sys.exit(f"cut.txt: {name} needs {seconds} s of a {held:.2f} s shot")
             start = begins + ((held - seconds) / 2 if at is None else min(at, held - seconds))
-            out = work / f"{index:02d}_{name}.mp4"
-            render_piece(ffmpeg, meta["offset"] + start, seconds, zoom, caption, out, work)
+            film_captions.render_piece(ffmpeg, TAKE / "raw.mp4", meta["offset"] + start, seconds, zoom, screen, caption, out,
+                                       work)
             files.append(out)
             pieces.append((start, seconds, level))
             length += seconds
-        sound = soundtrack(pieces, meta, length, args, ffmpeg, work)
+            before = (start + seconds, ends)
+        sound = soundtrack(pieces, extras, meta, length, args, ffmpeg, work)
         listing = work / "pieces.txt"
         listing.write_text("".join(f"file '{f.as_posix()}'\n" for f in files), encoding="utf-8")
         out = TAKE / "rough.mp4"

@@ -52,6 +52,17 @@ job assemble 2.6 0 7.6 180
   use 1 3 5
   look 5 3.5 5.5 60
 
+# One turn too many: an eye on the hero's governor as it is turned up, a look along the heads as it screams, a jump and a
+# step back when one gives, and a look at whoever is watching
+job redline 8.5 0 8 180
+  hold nothing
+  look 8.5 4.5 5.5 30
+  look 5.5 5.5 5.5 60
+  hop
+  go 9.2 9.6
+  look 5.5 5.8 5.5 15
+  look 13.2 7 13 200
+
 # Paving along the engine's plinth, laid in a bed that is dug out already, by the two of them from both ends
 job paving 9.5 0 -2.5 0
   set 9 -1 0 air

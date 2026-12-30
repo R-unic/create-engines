@@ -174,6 +174,11 @@ final class ShowcaseRunFilmTake {
 		// The packed engines and the sleeper mill's are set down and cranked by hand, which takes some twenty seconds
 		case "packs" -> () -> ShowcaseRunFilm.small(ShowcaseRunFilm.ticks() + 1);
 		case "governor" -> () -> server(server -> ShowcaseRunFilmHero.turn(server.overworld(), engine, Integer.parseInt(on)));
+		case "blow" -> () -> server(server -> ShowcaseRunFilmHero.blow(server.overworld(), engine, Integer.parseInt(on)));
+		case "pack" -> () -> server(server -> ShowcaseRunFilmShop.slow(server.overworld(), engine, on.equals("slow")));
+		case "screen" -> () -> ShowcaseRunFilmDesigner.tab(Integer.parseInt(on));
+		case "throttle" -> () -> ShowcaseRunFilmDesigner.slide(0, Integer.parseInt(on));
+		case "load" -> () -> ShowcaseRunFilmDesigner.slide(1, Integer.parseInt(on));
 		case "lift" -> () -> server(server -> ShowcaseRunFilmTruckDriver.lift(server.overworld(), engine));
 		case "drive" -> () -> server(server -> ShowcaseRunFilmTruckDriver.drive(server.overworld(), on.equals("on")));
 		case "donkey" -> on.equals("on")

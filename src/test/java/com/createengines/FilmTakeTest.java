@@ -48,14 +48,36 @@ class FilmTakeTest {
 	void everyPieceOfTheRoughCutFitsAShotOfTheTakeAndKeepsTheBeat() throws IOException {
 		Map<String, Double> shots = taken();
 		double length = 0;
+		String[] before = null;
 		for (String[] word : lines("cut.txt")) {
+			// A chapter's heading is no piece of its own
+			if (word[0].equals("chapter"))
+				continue;
 			double seconds = Double.parseDouble(word[1]);
-			assertTrue(shots.containsKey(word[0]), "cut.txt uses " + word[0] + ", which take.txt does not film");
-			assertTrue(seconds <= shots.get(word[0]) + 1e-6, "cut.txt takes more of " + word[0] + " than take.txt films");
+			if (word[0].equals("title")) {
+				// The title card lies over the footage running on from the piece before it
+				assertTrue(before != null, "cut.txt has a title with no piece before it");
+				assertTrue(end(before, shots.get(before[0])) + seconds <= shots.get(before[0]) + 1e-6,
+					"take.txt films too little of " + before[0] + " for the title to run on over it");
+				before = null;
+			} else {
+				assertTrue(shots.containsKey(word[0]), "cut.txt uses " + word[0] + ", which take.txt does not film");
+				assertTrue(seconds <= shots.get(word[0]) + 1e-6, "cut.txt takes more of " + word[0] + " than take.txt films");
+				before = word;
+			}
 			assertEquals(Math.round(seconds / BEAT), seconds / BEAT, 1e-6, word[0] + " is not a whole number of beats long");
 			length += seconds;
 		}
 		assertTrue(length <= 150, "the rough cut runs " + length + " s, over the 150 of docs/TRAILER.md");
+	}
+
+	/** Where in its shot a piece of the cut ends: from `at=`, or else from the shot's middle, as film_cut.py takes it. */
+	private static double end(String[] piece, double shot) {
+		double seconds = Double.parseDouble(piece[1]);
+		for (String option : piece)
+			if (option.startsWith("at="))
+				return Math.min(Double.parseDouble(option.substring(3)), shot - seconds) + seconds;
+		return (shot - seconds) / 2 + seconds;
 	}
 
 	@Test

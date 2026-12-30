@@ -96,6 +96,8 @@ Work for when the next trailer starts, in this order. The first two are built.
    silent bar and a drop, at times the edit names; the bar length is also in `tools/trailer/plan.py` and `TrailerCoverageTest`.
    A finished track from a musician also works: the tool already takes a file.
 6. **An animated end title,** the 16:9 frame and the two-line caption, in `tools/trailer/cards.py` and `tools/trailer/render.py`.
+   Built in part: the film cut has one (`tools/trailer/film_title.py`), a title put together as a machine and followed by a
+   small scene, and chapter captions (`tools/trailer/film_captions.py`); the edit's tools above still draw their own.
 
 ## Before it is posted
 
