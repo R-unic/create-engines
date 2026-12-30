@@ -209,13 +209,14 @@ Still missing:
 
 - The author's ear on the music.
 - Nothing in the set comes near the hero's full load: the governor is turned up, and more would need another works.
-- The game's sound is recorded quiet (peaks near -12 dB). `film_cut.py` brings it up, but turn the volume up for a take that
-  is meant to be posted.
+- That take's game sound was recorded quiet (peaks near -12 dB); `film_cut.py` brings it up.
 
-Since that take the cut has been given chapter captions, its title card and closing scene, the hero's cylinders, pushrods,
-rockers and oil pan have been opened to view, and the list films the Designer's other two tabs, a Pack Controller and the
-gaskets. The mufflers have come off, and the Designer's still has become an engine being drawn up. All of that has been checked
-in proof runs and waits for a third recording.
+## The third take
+
+Recorded 2026-12-30, with what the second take lacked: chapter captions, the title card and closing scene, the hero's
+cylinders, pushrods, rockers and oil pan opened to view, the Designer drawing an engine up, a Pack Controller, the gaskets,
+and no mufflers. Its cut runs 105 s. The game's sound peaks near -2 dB, and has seven short gaps the recorder reported
+(half a second in all). The second take is kept in `run/trailer/film/take2`. The author has not judged this one yet.
 
 ## Running the set
 
