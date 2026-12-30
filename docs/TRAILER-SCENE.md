@@ -2,8 +2,8 @@
 
 The set and the cut for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
 chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a second take of it has
-been recorded and rough cut (below). The cut ends on a title card and a small scene after it. The film's music is not
-started; what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
+been recorded and rough cut (below). The cut ends on a title card and a small scene after it, and has its own music
+("The music"); what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
 
 **No story** (the author, 2026-12-29: "the story is stupid, focus on the mod"). Each piece of the cut shows one thing the
 mod does, and its caption names it. The mill is the place those things are seen working in.
@@ -143,6 +143,32 @@ match. The output belt is geared down so the plate is still seen, and the truck'
 that fast. The music runs at **96 beats a minute**: the crank turns three times a beat and nine cylinders fire in it. A bar is
 2.5 s.
 
+## The music
+
+Bright and driving (the author, 2026-12-29): an original tune in D for a rock band with brass, written and arranged by
+Claude and played by `tools/trailer/score.py` on free recordings of real instruments. `python tools/trailer/samples.py`
+fetches them once into `run/trailer/samples/`; all are CC0, and `tools/trailer/film/credits.txt` credits their makers for the
+video's description.
+
+It follows the cut. A piece of `film/cut.txt` marked `act=` opens a part of the music, which runs as long as its pieces do:
+
+| Act | What is played |
+| --- | --- |
+| `intro` | Clean guitar and bells under the running engine, and a drum pick-up |
+| `build` | The hook on the glockenspiel, the band coming in, and a dead stop |
+| `catch` | One hit as the engine catches, then bass and a roll |
+| `drive` | Guitars, bass, drums and anvil, with no tune, so an engine can be heard over it |
+| `work` | The hook on brass, in full |
+| `bench` | A breakdown: guitar, bells and claps, gathering into a roll |
+| `packed` | The hook again, with the trombone leading it and cellos under it |
+| `train` | Drums at double time, a second tune and sawing strings, then the hook home |
+| `title` | A roll and two stabs as the mark drops, the big chord as "CREATE" lands, a last chord |
+| `tag` | Small and sly, and one button to end on |
+
+`silent` pieces stop it. Under `engine` pieces the cut turns it down and brings the engine to a set level above it.
+`python tools/trailer/film_cut.py --score OUT.wav` writes the music alone, with no take. Whether it sounds right is for the
+author's ear.
+
 ## Recording a take
 
 ```
@@ -156,7 +182,7 @@ python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/ro
 what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the governor, the train leaving,
 the designer's tabs and sliders, the Pack Controller's lever, the gasket). Its order is the order the set can be brought to
 life in, with the gasket last because the wear mode stays on from it; `film/cut.txt` puts the pieces in the trailer's order,
-at 96 beats a minute, with their captions, the title card and a temporary track. The take runs about five minutes, plus the game's start. A proof run first costs the same
+at 96 beats a minute, with their captions, the title card and the music. The take runs about five minutes, plus the game's start. A proof run first costs the same
 time and not the screen, and shows a shot that is badly framed or a job that does not finish in it (the log says when each job is
 done).
 
@@ -169,7 +195,7 @@ speed scale of 3, asked for by the author so the engines sound right; whether th
 
 Still missing:
 
-- The music is a temporary track.
+- The author's ear on the music.
 - Nothing in the set comes near the hero's full load: the governor is turned up, and more would need another works.
 - The game's sound is recorded quiet (peaks near -12 dB). `film_cut.py` brings it up, but turn the volume up for a take that
   is meant to be posted.

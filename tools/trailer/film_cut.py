@@ -1,8 +1,10 @@
 """Cuts a rough edit of a film take (film_take.py): the shots in the order and at the lengths of film/cut.txt, full frame,
-a caption where one is written, the title card (film_title.py), the game's sound over a temporary track.
+a caption where one is written, the title card (film_title.py), the game's sound over the music (score.py, which plays the
+free samples that samples.py fetches).
 
-    python tools/trailer/film_cut.py [--no-music] [--music FILE]
-    python tools/trailer/film_cut.py --sheet      (one frame from the start, middle and end of every shot of the take)
+    python tools/trailer/film_cut.py [--no-music] [--music FILE] [--cut FILE]
+    python tools/trailer/film_cut.py --score OUT.wav  (the music alone, as the cut list asks for it; needs no take)
+    python tools/trailer/film_cut.py --sheet          (one frame from the start, middle and end of every shot of the take)
 
 It is for judging the shots and the timing, not for posting: there is no grade.
 The cut lands in run/trailer/film/rough.mp4, the sheets in run/trailer/film/sheet_N.png.
@@ -15,29 +17,32 @@ import sys
 import tempfile
 from pathlib import Path
 
+import desk
 import film_captions
 import film_title
-import music
+import score
 from media import HERE, RATE, ffmpeg_command, find_ffmpeg, read_wav, write_wav
 from record import OUT
 
 TAKE = OUT / "film"
 CUT = HERE / "film" / "cut.txt"
-BPM = 96  # the governor holds the hero at 96 rpm: its crank turns once a beat
-BEAT = 60.0 / BPM
+BEAT = score.BEAT  # 96 a minute: the governor holds the hero at 96 rpm
 LIMIT = 150.0  # the longest the trailer may run (docs/TRAILER.md)
 FONT = "C\\:/Windows/Fonts/segoeuib.ttf"  # the sheets' labels
 # How loud the game and the music are under a piece: as it comes, with the engine as the point, with the music stopped
-LEVELS = {"": (0.6, 0.55), "engine": (1.0, 0.2), "silent": (1.0, 0.0), "title": (0.4, 0.3)}
+LEVELS = {"": (0.6, 0.55), "engine": (1.0, 0.3), "silent": (1.0, 0.0), "title": (0.4, 0.75)}
+# dBFS where the engine is the point, so it stands over the music there (about -30 under `engine`, -21 elsewhere)
+GAME_LEVEL = -21.0
 
 
-def read_cut():
-    """The lines of cut.txt as (shot, seconds, at or None, zoom, level, screen, caption). `title` is the title card, whose
+def read_cut(path=CUT):
+    """The lines of cut.txt as (shot, seconds, at or None, zoom, level, screen, caption, act). `title` is the title card, whose
     caption is its version line. A `chapter` line heads the caption of the piece under it, and a caption of `+` carries the
-    one before it on over the cut."""
+    one before it on over the cut. A piece's `act=` is the part of the music it opens, which runs until the next one."""
     lines = []
     heading = ""
-    for number, line in enumerate(CUT.read_text(encoding="utf-8").splitlines(), 1):
+    act = "drive"
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         line = line.split("#", 1)[0].strip()
         if not line:
             continue
@@ -56,6 +61,10 @@ def read_cut():
                 say = float(option[4:])
             elif option == "screen":
                 screen = True
+            elif option.startswith("act="):
+                act = option[4:]
+                if act not in score.Score.ACTS:
+                    sys.exit(f"cut.txt line {number}: the music has no act {act!r}")
             elif option in LEVELS:
                 level = option
             else:
@@ -65,7 +74,7 @@ def read_cut():
             sys.exit(f"cut.txt line {number}: {seconds} s is not a whole number of beats ({BEAT} s)")
         words = words.strip()
         if name == "title":
-            caption = words
+            caption, act = words, "title"
         elif words == "+":
             if not lines or not isinstance(lines[-1][6], film_captions.Caption):
                 sys.exit(f"cut.txt line {number}: there is no caption to carry on")
@@ -75,7 +84,7 @@ def read_cut():
         else:
             caption = film_captions.Caption(heading, words, after=say) if heading or words else None
         heading = ""
-        lines.append((name, float(seconds), at, zoom, level, screen, caption))
+        lines.append((name, float(seconds), at, zoom, level, screen, caption, act))
     return lines
 
 
@@ -85,8 +94,16 @@ def load_take():
     return meta, {shot["name"]: (shot["start"], shot["end"]) for shot in listed}
 
 
-def soundtrack(pieces, extras, meta, length, args, ffmpeg, work):
-    """The game's sound of each piece laid end to end, over the music, with `extras` as (seconds, samples, gain) on top."""
+def ceiling(x):
+    """Untouched below 0.7 and never over 0.95: only a bang or a blown gasket reaches it."""
+    import numpy as np
+    over = np.maximum(0, np.abs(x) - 0.7)
+    return np.sign(x) * (np.minimum(np.abs(x), 0.7) + 0.25 * np.tanh(over / 0.25))
+
+
+def soundtrack(pieces, plan, extras, meta, length, args, ffmpeg, work):
+    """The game's sound of each piece laid end to end, over the music `plan` asks for, with `extras` as (seconds, samples,
+    gain) on top."""
     import numpy as np
     total = int(length * RATE)
     game = np.zeros((total, 2))
@@ -94,10 +111,15 @@ def soundtrack(pieces, extras, meta, length, args, ffmpeg, work):
     recorded = None
     if meta.get("audio_offset") is not None and (TAKE / "game.wav").is_file():
         recorded = read_wav(TAKE / "game.wav")
-        # A take made with Windows' volume low is brought up: the loudest moment of the whole recording to half of full scale
-        recorded = recorded * min(8.0, 0.5 / max(1e-4, float(np.abs(recorded).max())))
     fade = int(0.02 * RATE)
     at = 0.0
+    gain = 1.0
+    if recorded is not None:
+        led = [recorded[int((meta["audio_offset"] + start) * RATE):][:int(seconds * RATE)]
+               for start, seconds, level in pieces if level == "engine"]
+        heard_at = desk.rms(np.concatenate(led), 1e-4) if led else 0.0
+        # A take made with Windows' volume low is brought up, at most by 24 dB
+        gain = min(16.0, 10 ** (GAME_LEVEL / 20) / heard_at) if heard_at else 1.0
     for start, seconds, level in pieces:
         first, count = int(at * RATE), int(round(seconds * RATE))
         count = min(count, total - first)
@@ -107,7 +129,7 @@ def soundtrack(pieces, extras, meta, length, args, ffmpeg, work):
             source = int((meta["audio_offset"] + start) * RATE)
             part = recorded[source:source + count].copy()
             ramp = np.minimum(1, np.minimum(np.arange(len(part)), len(part) - np.arange(len(part))) / fade)
-            game[first:first + len(part)] = part * ramp[:, None] * heard
+            game[first:first + len(part)] = ceiling(part * ramp[:, None] * gain) * heard
         at += seconds
     mix = game
     if not args.no_music:
@@ -115,14 +137,9 @@ def soundtrack(pieces, extras, meta, length, args, ffmpeg, work):
             wav = work / "music.wav"
             subprocess.run(ffmpeg_command(ffmpeg, "-i", args.music, "-ar", str(RATE), "-ac", "2", "-c:a", "pcm_s16le", str(wav)),
                            check=True)
+            track = read_wav(wav)[:total]
         else:
-            # The trailer's own synth at this story's tempo (it reads these at each call)
-            music.BEAT, music.STEP, music.BAR = BEAT, BEAT / 4, BEAT * 4
-            raw = work / "synth.wav"
-            write_wav(raw, music.render(length + 1), music.SR)
-            wav = work / "music.wav"
-            subprocess.run(ffmpeg_command(ffmpeg, "-i", str(raw), "-ar", str(RATE), "-c:a", "pcm_s16le", str(wav)), check=True)
-        track = read_wav(wav)[:total]
+            track = score.render(plan)[:total]
         # A change of level takes a tenth of a second, so the music does not click in and out
         width = int(0.1 * RATE)
         eased = np.convolve(under, np.ones(width) / width, mode="same")
@@ -139,21 +156,24 @@ def soundtrack(pieces, extras, meta, length, args, ffmpeg, work):
 
 def cut(ffmpeg, args):
     meta, shots = load_take()
-    pieces, files, extras = [], [], []
+    pieces, plan, files, extras = [], [], [], []
     before = None  # where in the take the last piece ended, and where its shot does
     work = Path(tempfile.mkdtemp(prefix="film_cut_"))
     try:
         length = 0.0
-        for index, (name, seconds, at, zoom, level, screen, caption) in enumerate(read_cut()):
+        for index, (name, seconds, at, zoom, level, screen, caption, act) in enumerate(read_cut(args.cut)):
             out = work / f"{index:02d}_{name}.mp4"
             if name == "title":
                 # The card lies over the footage running on from the piece before it
                 if before is None or before[0] + seconds > before[1] + 1e-6:
                     sys.exit("cut.txt: the title needs a piece before it whose shot runs on as long as the card")
                 film_title.render(ffmpeg, TAKE / "raw.mp4", meta["offset"] + before[0], seconds, caption, out)
-                extras += [(length + when, sound, gain) for when, sound, gain in film_title.sounds()]
+                # The card's synthesised chord as "CREATE" lands is left out under the music, which plays its own there
+                extras += [(length + when, sound, gain) for when, sound, gain in film_title.sounds()
+                           if args.no_music or when != film_title.HIT]
                 files.append(out)
                 pieces.append((before[0], seconds, "title"))
+                plan.append(score.Piece(length, seconds, act, False))
                 length += seconds
                 before = None
                 continue
@@ -169,9 +189,10 @@ def cut(ffmpeg, args):
                                        work)
             files.append(out)
             pieces.append((start, seconds, level))
+            plan.append(score.Piece(length, seconds, act, level == "silent"))
             length += seconds
             before = (start + seconds, ends)
-        sound = soundtrack(pieces, extras, meta, length, args, ffmpeg, work)
+        sound = soundtrack(pieces, plan, extras, meta, length, args, ffmpeg, work)
         listing = work / "pieces.txt"
         listing.write_text("".join(f"file '{f.as_posix()}'\n" for f in files), encoding="utf-8")
         out = TAKE / "rough.mp4"
@@ -215,12 +236,27 @@ def sheet(ffmpeg):
         shutil.rmtree(work, ignore_errors=True)
 
 
+def music_alone(path, out):
+    """Writes the music the cut list `path` asks for, every piece at its full length."""
+    plan, length = [], 0.0
+    for _, seconds, _, _, level, _, _, act in read_cut(path):
+        plan.append(score.Piece(length, seconds, act, level == "silent"))
+        length += seconds
+    write_wav(out, score.render(plan), RATE)
+    print(f"music: {out} ({length:.1f} s)")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Cuts a rough edit of a film take.")
     parser.add_argument("--sheet", action="store_true", help="stills of every shot instead of the cut")
     parser.add_argument("--no-music", action="store_true", help="the game's sound only")
-    parser.add_argument("--music", help="a music file to use instead of the temporary track")
+    parser.add_argument("--music", help="a music file to use instead of the film's own")
+    parser.add_argument("--cut", type=Path, default=CUT, help="another cut list")
+    parser.add_argument("--score", metavar="OUT", help="write the music alone to this WAV, and cut nothing")
     args = parser.parse_args()
+    if args.score:
+        music_alone(args.cut, args.score)
+        return
     ffmpeg = find_ffmpeg()
     if args.sheet:
         sheet(ffmpeg)

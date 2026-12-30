@@ -92,9 +92,10 @@ Work for when the next trailer starts, in this order. The first two are built.
 3. **Changes on camera.** Cues that place blocks and swap parts one at a time in a held shot, on the beat.
 4. **Camera paths through a place.** Built in part: a take's camera is placed by hand, moves along a straight line, and can
    go with the locomotive or the truck. Paths that curve, and a move round the engine, are not built.
-5. **Music with acts.** `tools/trailer/music.py` builds steadily at 80 beats a minute. It needs a chosen tempo, a climb, a
-   silent bar and a drop, at times the edit names; the bar length is also in `tools/trailer/plan.py` and `TrailerCoverageTest`.
-   A finished track from a musician also works: the tool already takes a file.
+5. **Music with acts.** Built for the film cut: `tools/trailer/score.py` plays the acts the cut list names
+   ([TRAILER-SCENE.md](TRAILER-SCENE.md), "The music"). The edit's tools still use `tools/trailer/music.py`, which builds
+   steadily at 80 beats a minute; their bar length is also in `tools/trailer/plan.py` and `TrailerCoverageTest`. A finished
+   track from a musician also works: the tools already take a file.
 6. **An animated end title,** the 16:9 frame and the two-line caption, in `tools/trailer/cards.py` and `tools/trailer/render.py`.
    Built in part: the film cut has one (`tools/trailer/film_title.py`), a title put together as a machine and followed by a
    small scene, and chapter captions (`tools/trailer/film_captions.py`); the edit's tools above still draw their own.

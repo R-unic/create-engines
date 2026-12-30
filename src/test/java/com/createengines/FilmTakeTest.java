@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
 class FilmTakeTest {
 
 	private static final Path FILM = Path.of("tools/trailer/film");
-	/** A beat at the 96 a minute of the film's music, as tools/trailer/film_cut.py has it. */
+	/** A beat at the 96 a minute of the film's music, as tools/trailer/score.py has it. */
 	private static final double BEAT = 60.0 / 96;
 
 	private static List<String[]> lines(String file) throws IOException {

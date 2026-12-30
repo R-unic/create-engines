@@ -1,7 +1,7 @@
 # The rough cut of a film take (tools/trailer/film_cut.py). There is no story (the author, 2026-12-29): each piece shows one
 # thing the mod does and its caption names it. The music runs at 96 beats a minute, so a beat is 0.625 s and a bar 2.5 s.
 #
-#   <shot> <seconds> [at=<s>] [zoom=<x>] [say=<s>] [screen] [engine|silent] | caption
+#   <shot> <seconds> [at=<s>] [zoom=<x>] [say=<s>] [screen] [engine|silent] [act=<a>] | caption
 #   chapter <heading>      a chapter starts: its heading goes over the next piece's caption
 #   title <seconds> | the version line under the machine
 #
@@ -10,46 +10,47 @@
 # screen   the Benchtop Designer's window is lifted out on to a blurred backdrop, with the caption under it
 # engine   the engine is the point: the music drops and the game's sound comes up
 # silent   the music stops: the game's sound only
+# act=     the music's next part starts here (score.py): intro, build, catch, drive, work, bench, packed, train, tag
 # say=     the caption comes this far into the piece, not with it
 # +        for a caption: the one above carries on over the cut
 # title    the title card (film_title.py), over the footage running on from the piece above it
 
 # The engine running, with no words over it
-night_engine    3.75   engine
+night_engine    3.75   engine act=intro
 
 chapter Build it
-assemble        5      at=1.0 | Part by part, in the world
+assemble        5      at=1.0 act=build | Part by part, in the world
 assemble        3.75   at=8.125 | The Timing Tool sets its firing order
 start           3.75   silent at=1.0 | A Starter turns it over
-catches         5      engine at=1.0 | Its sound comes from its firings
+catches         5      engine at=1.0 act=catch | Its sound comes from its firings
 
 chapter Tune it
-governor        3.75   engine | A governor holds its speed
+governor        3.75   engine act=drive | A governor holds its speed
 turbo           5      engine at=0.0 | Turn it up and the turbo spools
 exhaust         3.75   engine at=0.0
 
 chapter Put it to work
 clutch          2.5    engine at=1.0 | Run your Create machines
-crusher         2.5    | +
+crusher         2.5    act=work | +
 
 chapter Two-strokes, new in 3.0
 sawmill_near    2.5    at=0.0 | One cylinder, one pipe of plant oil
 sawmill_near    2.5    at=2.5 | +
 
 chapter The Benchtop Designer
-designer        2.5    at=0.5 screen | Design an engine at the bench
+designer        2.5    at=0.5 screen act=bench | Design an engine at the bench
 designer        2.5    at=3.25 screen | Read its torque and power
 designer        3.75   engine at=6.75 screen | Run it before you pack it
 
 chapter Packed engines
-shop_near       2.5    at=0.0 | A whole engine in one block
+shop_near       2.5    at=0.0 act=packed | A whole engine in one block
 shop_near       2.5    at=2.5 | It still runs, a quarter the size
 pack_control    3.75   engine at=0.75 | A Pack Controller works it by redstone
 truck           2.5    | They fit in a truck
 truck_off       2.5    engine at=2.5 | +
 
 chapter Start a locomotive
-donkey          3.75   engine | With the same pack
+donkey          3.75   engine act=train | With the same pack
 leaving         3.75   engine at=2.0 | A blown two-stroke diesel hauls the train
 crossing        3.75   at=0.0 | +
 
@@ -58,4 +59,4 @@ hero_dusk       3.75   engine at=0.0
 title           8.75   | 3.0, out now
 
 # After the title
-redline         7.5    engine at=0.0 say=4 | With the wear mode on, mind your gaskets
+redline         7.5    engine at=0.0 say=4 act=tag | With the wear mode on, mind your gaskets
