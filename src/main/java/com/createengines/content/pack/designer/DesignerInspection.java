@@ -22,7 +22,6 @@ import com.createengines.engine.sim.CycleResult;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.IntArrayTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.Level;
@@ -128,14 +127,17 @@ final class DesignerInspection {
 	 * view has it in {@code corner} of the grid, so each name is moved over by that much.
 	 */
 	private static Tag moved(String key, Tag told, BlockPos corner) {
-		if (key.equals("Primary") && told instanceof IntArrayTag place && place.getAsIntArray().length == 3) {
-			int[] at = place.getAsIntArray();
-			return NbtUtils.writeBlockPos(new BlockPos(at[0], at[1], at[2]).offset(corner));
+		if (key.equals("Primary") || key.equals("Lobe")) {
+			CompoundTag holder = new CompoundTag();
+			holder.put(key, told);
+			return NbtUtils.readBlockPos(holder, key)
+				.<Tag>map(at -> NbtUtils.writeBlockPos(at.offset(corner)))
+				.orElse(told);
 		}
 		if (told instanceof CompoundTag status) {
 			for (String name : List.of("Primary", "Lobe"))
 				if (status.contains(name))
-					status.put(name, moved("Primary", status.get(name), corner));
+					status.put(name, moved(name, status.get(name), corner));
 		}
 		return told;
 	}
