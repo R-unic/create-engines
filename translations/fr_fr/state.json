@@ -4261,10 +4261,6 @@
       "h": "09e778f9dce3",
       "t": "Pas de place ? Cassez-le, chargez-le sur un Concepteur d'établi et appuyez sur Vider pour récupérer les pièces"
     },
-    "create_engines.pack.help.redstone": {
-      "h": "b9c40b28bb62",
-      "t": "Redstone : un signal sur une face atteint les pièces de la conception de ce côté, comme un Papillon des gaz"
-    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "En marche. S'il cale, tourne à sec ou va sous l'eau, son Démarreur doit le relancer"
@@ -4320,6 +4316,22 @@
     "create_engines.pack.unpacked": {
       "h": "866e84c80b96",
       "t": "Moteur posé à pleine taille : %1$s blocs"
+    },
+    "create_engines.pack_control.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Frein par compression"
+    },
+    "create_engines.pack_control.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Frein sur échappement"
+    },
+    "create_engines.pack_control.governor": {
+      "h": "061a401b2dc9",
+      "t": "Régulateur"
+    },
+    "create_engines.pack_control.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Papillon des gaz"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -5629,10 +5641,6 @@
       "h": "0878dacb411c",
       "t": "Un petit moteur évacue lentement la chaleur : poussé à plein régime trop longtemps, il surchauffe et perd de la puissance, à moins que la conception ne comporte des radiateurs ou du liquide de refroidissement."
     },
-    "create_engines.ponder.packed_engine.text_5": {
-      "h": "c071ff3544e4",
-      "t": "La redstone sur une face atteint les blocs sur cette face, ainsi un Papillon des gaz intégré accepte toujours un levier. Reliez l'huile et le liquide de refroidissement par tuyau sur n'importe quelle face, le carburant là où les tuyaux de la conception atteignent son bord, ou n'importe où si aucun ne l'atteint."
-    },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
       "t": "Maintenez une clé dessus pour voir où se tiendrait le moteur complet, puis accroupissez-vous et utilisez la clé pour le poser. Faites un clic droit main vide pour voir comment l'utiliser."
@@ -6100,10 +6108,6 @@
     "create_engines.ponder.throttle.text_2": {
       "h": "a3396a840d46",
       "t": "Il remplace un tronçon du circuit d'admission entre l'Admission d'air et les cylindres, et l'air le traverse comme n'importe quel collecteur. Seuls les cylindres en aval ressentent l'effet du papillon."
-    },
-    "create_engines.ponder.throttle.text_3": {
-      "h": "1654b76fa367",
-      "t": "Sa butée de ralenti, réglée par le panneau de configuration, correspond à l'ouverture du clapet au repos sans signal : de 5%% à 100%% par paliers de 5%%, avec 20%% au départ. Réglez-la plus haut pour un moteur qui doit tenir un ralenti vigoureux ; réglez-la bas pour un ralenti très faible."
     },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",

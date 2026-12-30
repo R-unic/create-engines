@@ -35,9 +35,9 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	private final RunLockedBlockEntity.Cell lock = new RunLockedBlockEntity.Cell();
 
-	/** The idle stop is set in steps of this many percent, from one step to fully open. */
+	/** The idle stop is set in steps of this many percent, from fully shut (which stalls the engine) to fully open. */
 	public static final int IDLE_STEP = 5;
-	public static final int MIN_IDLE = 1;
+	public static final int MIN_IDLE = 0;
 	public static final int MAX_IDLE = 20;
 	public static final int DEFAULT_IDLE = 4;
 	/** The wide-open bore is set in steps of this many percent, from the plain intake (100%) to {@link Throttle#MAX_WIDE_OPEN}. */
@@ -166,7 +166,7 @@ public class ThrottleBlockEntity extends SmartBlockEntity implements IHaveGoggle
 		return Math.max(minWide(), Math.min(maxWide(), wide.getValue())) * WIDE_STEP / 100d;
 	}
 
-	/** How far open the valve rests with no signal: 0.05 (a crack) to 1 (no throttling at all). */
+	/** How far open the valve rests with no signal: 0 (shut) to 1 (no throttling at all). */
 	public double idleFraction() {
 		return Math.max(minIdle(), Math.min(maxIdle(), idle.getValue())) * IDLE_STEP / 100d;
 	}

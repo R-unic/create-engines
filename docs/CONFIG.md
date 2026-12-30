@@ -216,7 +216,7 @@ How far the engine scanner looks, and what a Throttle Body's dials offer. Bigger
 | `maxCoupledLines` | `8` | 1 to 64 | Most crankshafts that can be geared together, one to one, into a single engine. 1 turns coupled crankshafts off: each crank line is then an engine of its own. |
 | `maxCouplingWalk` | `512` | 1 to 8192 | Most kinetic blocks the scanner looks through, from a crankshaft, for other crankshafts geared to it. |
 | `maxBankBatteries` | `4096` | 1 to 32768 | Most touching batteries that act as one bank. A bigger bank acts as more than one. |
-| `throttleIdleMin` | `5` | 5 to 100 | Smallest idle stop a Throttle Body's value box offers, as a percent open (a multiple of 5). Raise it to stop players closing the valve down to a crack. |
+| `throttleIdleMin` | `0` | 0 to 100 | Smallest idle stop a Throttle Body's value box offers, as a percent open (a multiple of 5). 0 lets a valve shut fully with no signal, which stalls its engine. Raise it to stop players doing that. |
 | `throttleIdleMax` | `100` | 5 to 100 | Largest idle stop a Throttle Body's value box offers, as a percent open (a multiple of 5). Never below throttleIdleMin: if it is, the minimum is used. |
 | `throttleWideMin` | `100` | 5 to 100 | Smallest wide-open bore a Throttle Body's value box offers, as a percent of the plain intake (a multiple of 5). 100 is the plain intake; lower lets a throttle body pinch the intake even at full signal. |
 | `throttleWideMax` | `150` | 100 to 150 | Largest wide-open bore a Throttle Body's value box offers, as a percent of the plain intake (a multiple of 5). 150 is the most the simulation allows; lower it to forbid oversized bores. Never below throttleWideMin. |

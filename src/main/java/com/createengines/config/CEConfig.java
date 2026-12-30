@@ -526,8 +526,8 @@ public final class CEConfig {
 			.defineInRange("maxBankBatteries", 4096, 1, 32768));
 		THROTTLE_IDLE_MIN = value("limits.throttleIdleMin", builder.comment(
 				"Smallest idle stop a Throttle Body's value box offers, as a percent open (a multiple of 5).",
-				"Raise it to stop players closing the valve down to a crack.")
-			.defineInRange("throttleIdleMin", 5, 5, 100));
+				"0 lets a valve shut fully with no signal, which stalls its engine. Raise it to stop players doing that.")
+			.defineInRange("throttleIdleMin", 0, 0, 100));
 		THROTTLE_IDLE_MAX = value("limits.throttleIdleMax", builder.comment(
 				"Largest idle stop a Throttle Body's value box offers, as a percent open (a multiple of 5).",
 				"Never below throttleIdleMin: if it is, the minimum is used.")
