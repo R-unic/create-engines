@@ -4261,10 +4261,6 @@
       "h": "09e778f9dce3",
       "t": "Sem espaço? Quebre-o, carregue-o em um Projetista de Bancada e pressione Limpar para recuperar as peças"
     },
-    "create_engines.pack.help.redstone": {
-      "h": "b9c40b28bb62",
-      "t": "Redstone: um sinal em uma face alcança as peças do projeto naquele lado, como um Corpo de Borboleta"
-    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "Em funcionamento. Se apagar, ficar sem combustível ou afundar na água, seu Motor de Partida precisará acioná-lo novamente"
@@ -4320,6 +4316,22 @@
     "create_engines.pack.unpacked": {
       "h": "866e84c80b96",
       "t": "Motor posicionado em tamanho completo: %1$s blocos"
+    },
+    "create_engines.pack_control.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Freio de Compressão"
+    },
+    "create_engines.pack_control.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Freio de Escapamento"
+    },
+    "create_engines.pack_control.governor": {
+      "h": "061a401b2dc9",
+      "t": "Regulador"
+    },
+    "create_engines.pack_control.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Corpo de Borboleta"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -5628,10 +5640,6 @@
     "create_engines.ponder.packed_engine.text_4": {
       "h": "0878dacb411c",
       "t": "Um motor pequeno dissipa calor lentamente: operar na potência máxima por muito tempo causa superaquecimento e perda de potência, a menos que o projeto inclua radiadores ou líquido de arrefecimento."
-    },
-    "create_engines.ponder.packed_engine.text_5": {
-      "h": "c071ff3544e4",
-      "t": "Sinais de redstone em uma face alcançam os blocos desse lado, portanto um Corpo de Borboleta integrado ainda responde a uma alavanca. Conecte tubos de óleo e líquido de arrefecimento em qualquer face, e combustível onde os tubos do projeto atingem a borda, ou em qualquer ponto caso não atinjam."
     },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
@@ -7506,8 +7514,8 @@
       "t": "Create: Engine Engineer"
     },
     "itemGroup.create_engines.section.airflow": {
-      "h": "2f183817f623",
-      "t": "Fluxo de Ar e Resfriamento"
+      "h": "e2a68c62e36b",
+      "t": "Admissão e Pressão de Boost"
     },
     "itemGroup.create_engines.section.casings": {
       "h": "78bb0d929e57",
@@ -7516,6 +7524,10 @@
     "itemGroup.create_engines.section.engine": {
       "h": "8e75ebbdb215",
       "t": "Motor"
+    },
+    "itemGroup.create_engines.section.exhaust": {
+      "h": "f34c07391a4e",
+      "t": "Escapamento e Resfriamento"
     },
     "itemGroup.create_engines.section.fuel": {
       "h": "b65c77214dda",
@@ -7529,9 +7541,13 @@
       "h": "7ecc864c7263",
       "t": "Peças de Motor"
     },
+    "itemGroup.create_engines.section.power": {
+      "h": "8c350fbdb22d",
+      "t": "Potência e Controle"
+    },
     "itemGroup.create_engines.section.tools": {
-      "h": "c0e7836bfb62",
-      "t": "Força e Ferramentas"
+      "h": "2a677689898b",
+      "t": "Ferramentas e Pacotes"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",

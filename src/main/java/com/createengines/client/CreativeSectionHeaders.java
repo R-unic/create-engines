@@ -18,7 +18,7 @@ import net.neoforged.neoforge.client.event.ContainerScreenEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
 /**
- * Splits the mod's creative tab into titled sections. Only the open screen's slots are padded; the tab's contents, which
+ * Splits the mod's creative tab into titled sections, a family to a row. Only the open screen's slots are padded; the tab's contents, which
  * search and recipe viewers read, are left as they are.
  * <p>
  * The screen refills its slots whenever a tab is picked, so they are checked before each frame: a padded list starts with
@@ -50,7 +50,9 @@ public final class CreativeSectionHeaders {
 		List<Integer> sections = items.stream()
 			.map(CreativeSectionHeaders::sectionOf)
 			.toList();
-		layout = CreativeSectionLayout.of(sections);
+		layout = CreativeSectionLayout.of(sections, items.stream()
+			.map(CreativeSectionHeaders::lineOf)
+			.toList());
 		ICONS.clear();
 		for (int section = 0; section <= CECreativeOrder.sections()
 			.size(); section++) {
@@ -95,10 +97,17 @@ public final class CreativeSectionHeaders {
 
 	/** Items another mod added to the tab have no place in ours, so they come under the last header. */
 	private static int sectionOf(ItemStack stack) {
+		return CECreativeOrder.sectionOf(ourPath(stack));
+	}
+
+	private static int lineOf(ItemStack stack) {
+		return CECreativeOrder.lineOf(ourPath(stack));
+	}
+
+	/** The registry path of our own item, or a path with no place for anything else. */
+	private static String ourPath(ItemStack stack) {
 		ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
 		return id.getNamespace()
-			.equals(CreateEngines.MOD_ID) ? CECreativeOrder.sectionOf(id.getPath())
-				: CECreativeOrder.sections()
-					.size();
+			.equals(CreateEngines.MOD_ID) ? id.getPath() : "";
 	}
 }

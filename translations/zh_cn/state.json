@@ -4398,10 +4398,6 @@
       "h": "09e778f9dce3",
       "t": "空间不足？将其打碎，加载至台式设计台上并按清空以取回部件"
     },
-    "create_engines.pack.help.redstone": {
-      "h": "b9c40b28bb62",
-      "t": "红石：作用于某个面的信号会传递至该侧的设计部件（如节气门）"
-    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "运转中。若熄火、燃料耗尽或沉入水中，需要使用起动机重新摇转启动"
@@ -4457,6 +4453,22 @@
     "create_engines.pack.unpacked": {
       "h": "866e84c80b96",
       "t": "已按完整尺寸放下发动机：%1$s 个方块"
+    },
+    "create_engines.pack_control.compression_brake": {
+      "h": "144905a5379b",
+      "t": "压缩制动器"
+    },
+    "create_engines.pack_control.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "排气制动器"
+    },
+    "create_engines.pack_control.governor": {
+      "h": "061a401b2dc9",
+      "t": "调速器"
+    },
+    "create_engines.pack_control.throttle": {
+      "h": "289e3f2205c8",
+      "t": "节气门"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -5765,10 +5777,6 @@
     "create_engines.ponder.packed_engine.text_4": {
       "h": "0878dacb411c",
       "t": "小型发动机散热缓慢：长时间全油门运转会导致过热并损失功率，除非设计中包含了散热器或冷却液。"
-    },
-    "create_engines.ponder.packed_engine.text_5": {
-      "h": "c071ff3544e4",
-      "t": "某个面上的红石信号可以传递至该侧内部的部件，因此内置的节气门仍可由拉杆控制。机油与冷却液可从任意面注入，燃料则从设计管道延伸至边缘处注入（若无管道延伸则可从任意面注入）。"
     },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
@@ -7643,8 +7651,8 @@
       "t": "Create: Engine Engineer"
     },
     "itemGroup.create_engines.section.airflow": {
-      "h": "2f183817f623",
-      "t": "气流与冷却"
+      "h": "e2a68c62e36b",
+      "t": "进气与增压"
     },
     "itemGroup.create_engines.section.casings": {
       "h": "78bb0d929e57",
@@ -7653,6 +7661,10 @@
     "itemGroup.create_engines.section.engine": {
       "h": "8e75ebbdb215",
       "t": "发动机"
+    },
+    "itemGroup.create_engines.section.exhaust": {
+      "h": "f34c07391a4e",
+      "t": "排气与冷却"
     },
     "itemGroup.create_engines.section.fuel": {
       "h": "b65c77214dda",
@@ -7666,9 +7678,13 @@
       "h": "7ecc864c7263",
       "t": "发动机部件"
     },
+    "itemGroup.create_engines.section.power": {
+      "h": "8c350fbdb22d",
+      "t": "动力与控制"
+    },
     "itemGroup.create_engines.section.tools": {
-      "h": "c0e7836bfb62",
-      "t": "动力与工具"
+      "h": "2a677689898b",
+      "t": "工具与组件"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",

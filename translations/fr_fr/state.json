@@ -4261,10 +4261,6 @@
       "h": "09e778f9dce3",
       "t": "Pas de place ? Cassez-le, chargez-le sur un Concepteur d'établi et appuyez sur Vider pour récupérer les pièces"
     },
-    "create_engines.pack.help.redstone": {
-      "h": "b9c40b28bb62",
-      "t": "Redstone : un signal sur une face atteint les pièces de la conception de ce côté, comme un Papillon des gaz"
-    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "En marche. S'il cale, tourne à sec ou va sous l'eau, son Démarreur doit le relancer"
@@ -4320,6 +4316,22 @@
     "create_engines.pack.unpacked": {
       "h": "866e84c80b96",
       "t": "Moteur posé à pleine taille : %1$s blocs"
+    },
+    "create_engines.pack_control.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Frein par compression"
+    },
+    "create_engines.pack_control.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Frein sur échappement"
+    },
+    "create_engines.pack_control.governor": {
+      "h": "061a401b2dc9",
+      "t": "Régulateur"
+    },
+    "create_engines.pack_control.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Papillon des gaz"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -5628,10 +5640,6 @@
     "create_engines.ponder.packed_engine.text_4": {
       "h": "0878dacb411c",
       "t": "Un petit moteur évacue lentement la chaleur : poussé à plein régime trop longtemps, il surchauffe et perd de la puissance, à moins que la conception ne comporte des radiateurs ou du liquide de refroidissement."
-    },
-    "create_engines.ponder.packed_engine.text_5": {
-      "h": "c071ff3544e4",
-      "t": "La redstone sur une face atteint les blocs sur cette face, ainsi un Papillon des gaz intégré accepte toujours un levier. Reliez l'huile et le liquide de refroidissement par tuyau sur n'importe quelle face, le carburant là où les tuyaux de la conception atteignent son bord, ou n'importe où si aucun ne l'atteint."
     },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
@@ -7506,8 +7514,8 @@
       "t": "Create: Engine Engineer"
     },
     "itemGroup.create_engines.section.airflow": {
-      "h": "2f183817f623",
-      "t": "Flux d'air et refroidissement"
+      "h": "e2a68c62e36b",
+      "t": "Admission et Suralimentation"
     },
     "itemGroup.create_engines.section.casings": {
       "h": "78bb0d929e57",
@@ -7516,6 +7524,10 @@
     "itemGroup.create_engines.section.engine": {
       "h": "8e75ebbdb215",
       "t": "Moteur"
+    },
+    "itemGroup.create_engines.section.exhaust": {
+      "h": "f34c07391a4e",
+      "t": "Échappement et Refroidissement"
     },
     "itemGroup.create_engines.section.fuel": {
       "h": "b65c77214dda",
@@ -7529,9 +7541,13 @@
       "h": "7ecc864c7263",
       "t": "Pièces de moteur"
     },
+    "itemGroup.create_engines.section.power": {
+      "h": "8c350fbdb22d",
+      "t": "Puissance et Contrôle"
+    },
     "itemGroup.create_engines.section.tools": {
-      "h": "c0e7836bfb62",
-      "t": "Énergie et outils"
+      "h": "2a677689898b",
+      "t": "Outils et Packs"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",

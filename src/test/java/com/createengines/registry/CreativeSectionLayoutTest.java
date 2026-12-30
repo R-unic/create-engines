@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
@@ -18,7 +19,7 @@ class CreativeSectionLayoutTest {
 		for (int i = 0; i < 10; i++)
 			sections.add(0);
 		sections.add(2);
-		CreativeSectionLayout layout = CreativeSectionLayout.of(sections);
+		CreativeSectionLayout layout = CreativeSectionLayout.of(sections, Collections.nCopies(sections.size(), 0));
 
 		assertEquals(Map.of(0, 0, 3, 2), layout.headers());
 		for (int slot = 0; slot < 9; slot++)
@@ -39,11 +40,33 @@ class CreativeSectionLayoutTest {
 
 	@Test
 	void everyItemKeepsExactlyOneSlot() {
-		CreativeSectionLayout layout = CreativeSectionLayout.of(List.of(3, 0, 3, 0));
+		CreativeSectionLayout layout = CreativeSectionLayout.of(List.of(3, 0, 3, 0), List.of(0, 0, 0, 0));
 		assertEquals(List.of(1, 3, 0, 2), layout.slots()
 			.stream()
 			.filter(slot -> slot != CreativeSectionLayout.EMPTY)
 			.toList());
+	}
+
+	@Test
+	void eachLineStartsARow() {
+		// Two items of one line, then one of the next: it drops to a new row, with no header of its own
+		CreativeSectionLayout layout = CreativeSectionLayout.of(List.of(0, 0, 0), List.of(4, 4, 5));
+		assertEquals(Map.of(0, 0), layout.headers());
+		assertEquals(1, layout.slots()
+			.get(10));
+		assertEquals(2, layout.slots()
+			.get(18));
+		assertEquals(19, layout.slots()
+			.size());
+	}
+
+	@Test
+	void aFullLineLeavesNoEmptyRow() {
+		List<Integer> lines = new ArrayList<>(Collections.nCopies(CreativeSectionLayout.COLUMNS, 0));
+		lines.add(1);
+		CreativeSectionLayout layout = CreativeSectionLayout.of(Collections.nCopies(lines.size(), 0), lines);
+		assertEquals(2 * CreativeSectionLayout.COLUMNS + 1, layout.slots()
+			.size());
 	}
 
 	@Test
