@@ -453,12 +453,15 @@ changes how an existing engine behaves says so in its changelog. More on
 - Changed (looks only), **the turbochargers match the heads again**: the compressor housing of each has the heads' iron
   panels inside its casing sides and an iron deck in a metal lip on top, copper on the Turbocharger and brass on the
   Variable Turbocharger. Their outlines are unchanged.
-- Changed (looks only), **pushrods are linked from the cam to the rocker**: a roller now rides each cam lobe, two straps
-  join it to the foot of the pushrod, leaning at rest and standing up as the nose comes round, and a fork at the top is
-  pinned through the rocker. Before, the pushrod stopped short of the cam. The brass rocker arm is now dark forged iron
-  with a steel tappet on the valve; pushrods, rockers and valves are painted to their own shapes, without the plate outline
-  they wore; and a cylinder's two rockers no longer run into each other. No number changes. Resource packs that replace the
-  pushrod, rocker or valve models need the two new ones, `cylinder/cam_follower` and `cylinder/cam_link`.
+- Changed (looks only), **pushrods are linked from the cam to the rocker**: a bell crank on a bracket rides each cam lobe
+  with a roller, the nose tips it, and its other arm lifts a shorter, straight pushrod whose fork is pinned through the
+  rocker. Before, the pushrod stopped short of the cam. The brass rocker arm is now dark forged iron with a steel tappet on
+  the valve; pushrods, rockers and valves are painted to their own shapes, without the plate outline they wore; and a
+  cylinder's two rockers no longer run into each other. No number changes. Resource packs that replace the pushrod, rocker
+  or valve models need the two new ones, `cylinder/cam_follower` and `cylinder/cam_bracket`.
+- Fixed (looks only), **cam lobes drawn half a turn out**: a lobe's nose was on the far side of its shaft while its valve
+  was open, so it swung past the valve or pushrod while that stood still. The nose now meets what it moves, on cylinder
+  heads and pushrods alike. Valve timing and every number are unchanged.
 - Fixed (looks only), **the Dynamometer's read-out floating**: its graph screen hung in the air over the back of the bench.
   It now stands on a rail between the two side frames. Its outline is unchanged.
 - New, **governors move and whirr**: a Governor's spindle turns with its engine and its flyweights swing out with speed,

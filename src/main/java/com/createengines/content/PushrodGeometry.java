@@ -32,11 +32,15 @@ public final class PushrodGeometry {
 	public static final double NOSE_RADIUS = 5.5;
 	/** Half the roller that rides a lobe. */
 	public static final double ROLLER_RADIUS = 1;
-	/** Where the pin at the foot of a pushrod is at rest: its height, and the rod's own distance out. */
-	public static final double EYE_Y = 10;
-	public static final double ROD_Z = 17.125;
-	/** The distance between the pins of the link from the roller up to the pushrod, as its model is drawn. */
-	public static final double LINK_PX = 3.5;
+	/**
+	 * The bell crank between a lobe and its pushrod: it turns on a pin its bracket holds out from the block, the roller
+	 * hangs on one arm over the lobe and the other reaches back towards the block to carry the rod's foot.
+	 */
+	public static final double BELL_Y = 12.5;
+	public static final double BELL_Z = 19.5;
+	public static final double ROLLER_ARM = 4.5;
+	/** The arm under the rod: as long as it takes for the roller's stroke to raise the rod by {@link #LIFT_PX}. */
+	public static final double ROD_ARM = ROLLER_ARM * LIFT_PX / (NOSE_RADIUS - BASE_RADIUS);
 	/** Where a block's middle is, in pixels, which the models are centred on. */
 	private static final double MIDDLE = 8;
 
@@ -70,22 +74,27 @@ public final class PushrodGeometry {
 		return CAM_Z - (BASE_RADIUS + clamp(lift) * (NOSE_RADIUS - BASE_RADIUS)) - ROLLER_RADIUS;
 	}
 
-	/** How far apart the roller's pin and the pushrod's are at {@code lift}, in pixels. */
-	public static double linkLength(double lift) {
-		return Math.hypot(ROD_Z - rollerZ(lift), eyeAbove(lift));
-	}
-
 	/**
-	 * The turn about the frame's X axis, in degrees, that stands the link from the roller's pin to the pushrod's: none when
-	 * it runs straight along the bore, negative as it leans in towards the block.
+	 * The angle, in degrees, the bell crank stands from upright at {@code lift}: the one that keeps its roller on the lobe,
+	 * the roller's arm leaning away from the block when positive and in towards it when negative.
 	 */
-	public static float linkAngle(double lift) {
-		return (float) Math.toDegrees(Math.atan2(ROD_Z - rollerZ(lift), eyeAbove(lift)));
+	public static double crankAngle(double lift) {
+		return Math.toDegrees(Math.asin((rollerZ(lift) - BELL_Z) / ROLLER_ARM));
 	}
 
-	/** How far the pin at the pushrod's foot is above the roller's. */
-	private static double eyeAbove(double lift) {
-		return EYE_Y + clamp(lift) * LIFT_PX - CAM_Y;
+	/** Where the pin under the rod's foot is at {@code lift}, in pixels along the bore. */
+	public static double footY(double lift) {
+		return BELL_Y - ROD_ARM * Math.sin(Math.toRadians(crankAngle(lift)));
+	}
+
+	/** Where the pin under the rod's foot is at {@code lift}, in pixels out from the cylinder's frame. */
+	public static double footZ(double lift) {
+		return BELL_Z - ROD_ARM * Math.cos(Math.toRadians(crankAngle(lift)));
+	}
+
+	/** How far, in blocks, the rod's foot has moved across from its place at rest, as its arm swings. */
+	public static float footShift(double lift) {
+		return (float) ((footZ(lift) - footZ(0)) / 16);
 	}
 
 	/**

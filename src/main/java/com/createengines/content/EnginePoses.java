@@ -117,8 +117,8 @@ public final class EnginePoses {
 	}
 
 	/**
-	 * Angles of a lobe set's three lobes about the cam's axis, in degrees: each is turned so that its nose is on the
-	 * far side of the shaft from the follower it works (the cylinder's head, or its block through pushrods) exactly when
+	 * Angles of a lobe set's three lobes about the cam's axis, in degrees: each is turned so that its nose is against the
+	 * follower it works (the cylinder's head, or its block through pushrods) exactly when
 	 * that follower's lift peaks in the simulation's cycle, and so that a larger lobe angle means the nose gets there later. A cam turning the other
 	 * way reaches every mark in reverse order, so the offsets between lobes mirror with it.
 	 */
@@ -173,10 +173,10 @@ public final class EnginePoses {
 
 		double base = travelled - cam.lobeAngle() - shift;
 		CamProfile profile = ported ? CamProfile.UNIFLOW : CamProfile.BASIC;
-		float exhaust = lobeAngle(toward, sense, base, liftPeak(profile.exhaustOpen(), profile.exhaustClose()));
+		float exhaust = CamPhase.noseAngle(toward, sense, base, liftPeak(profile.exhaustOpen(), profile.exhaustClose()));
 		// A blown two-stroke's ports are its intake: both of its valve lobes work exhaust valves
-		return new LobeAngles(ported ? exhaust : lobeAngle(toward, sense, base, liftPeak(profile.intakeOpen(), profile.intakeClose())),
-			exhaust, lobeAngle(toward, sense, base, profile.injection()));
+		return new LobeAngles(ported ? exhaust : CamPhase.noseAngle(toward, sense, base, liftPeak(profile.intakeOpen(), profile.intakeClose())),
+			exhaust, CamPhase.noseAngle(toward, sense, base, profile.injection()));
 	}
 
 	private static boolean twoStroke(Level level, BlockPos cylinder) {
@@ -197,12 +197,6 @@ public final class EnginePoses {
 	private static double liftPeak(double open, double close) {
 		double duration = ((close - open) % 720 + 720) % 720;
 		return open + duration / 2;
-	}
-
-	/** The cam is at cycle {@code peak} when it has turned {@code (peak - 360) / 2} past the lobe angle. */
-	private static float lobeAngle(double toward, double sense, double base, double peak) {
-		// A half turn on: seen in game, the nose was away from the follower while its valve was open
-		return (float) (toward + 180 + sense * (base - (peak - 360) / 2)) % 360;
 	}
 
 	/**
@@ -430,8 +424,8 @@ public final class EnginePoses {
 	public record PushrodPose(ValveGear intake, ValveGear exhaust) {
 	}
 
-	/** One valve's gear, from its lobe up: the roller on the cam, the link, the pushrod and the rocker. */
-	public record ValveGear(Matrix4f follower, Matrix4f link, Matrix4f rod, Matrix4f rocker) {
+	/** One valve's gear, from its lobe up: the bell crank on the cam and its bracket, the pushrod and the rocker. */
+	public record ValveGear(Matrix4f follower, Matrix4f bracket, Matrix4f rod, Matrix4f rocker) {
 	}
 
 	/**
@@ -450,27 +444,21 @@ public final class EnginePoses {
 
 	private static ValveGear valveGear(SideCam cam, double lobeAt, double lift) {
 		return new ValveGear(follower(cam.frame(), lobeAt, cam.alignment(), lift),
-			link(cam.frame(), lobeAt, cam.alignment(), lift), rod(cam.frame(), lobeAt, cam.alignment(), lift),
+			bracket(cam.frame(), lobeAt, cam.alignment()), rod(cam.frame(), lobeAt, cam.alignment(), lift),
 			rocker(cam.frame(), lobeAt, cam.alignment(), lift));
 	}
 
-	/** The roller slides towards the block and back as the lobe under it turns. */
+	/** The bell crank tips on its pin as the lobe under its roller turns. Its model stands with the roller's arm upright. */
 	private static Matrix4f follower(Matrix4f frame, double lobeAt, int alignment, double lift) {
-		return new Matrix4f(frame).translate(PushrodGeometry.across(lobeAt, alignment), 0,
-			(float) ((PushrodGeometry.rollerZ(lift) - PushrodGeometry.rollerZ(0)) / 16));
+		return bracket(frame, lobeAt, alignment).translate(0, (float) (PushrodGeometry.BELL_Y / 16),
+				(float) (PushrodGeometry.BELL_Z / 16))
+			.rotateX((float) Math.toRadians(-PushrodGeometry.crankAngle(lift)))
+			.translate(0, (float) (-PushrodGeometry.BELL_Y / 16), (float) (-PushrodGeometry.BELL_Z / 16));
 	}
 
-	/**
-	 * The link from the roller's pin to the pushrod's. Its model stands along the bore over the rod; it is moved out to the
-	 * roller, leant back to the rod and stretched the fraction of a pixel by which the two pins' distance changes.
-	 */
-	private static Matrix4f link(Matrix4f frame, double lobeAt, int alignment, double lift) {
-		return new Matrix4f(frame)
-			.translate(PushrodGeometry.across(lobeAt, alignment), (float) (PushrodGeometry.CAM_Y / 16),
-				(float) (PushrodGeometry.rollerZ(lift) / 16))
-			.rotateX((float) Math.toRadians(PushrodGeometry.linkAngle(lift)))
-			.scale(1, (float) (PushrodGeometry.linkLength(lift) / PushrodGeometry.LINK_PX), 1)
-			.translate(0, (float) (-PushrodGeometry.CAM_Y / 16), (float) (-PushrodGeometry.ROD_Z / 16));
+	/** The bracket that holds the bell crank's pin stands still on the block, over its lobe. */
+	private static Matrix4f bracket(Matrix4f frame, double lobeAt, int alignment) {
+		return new Matrix4f(frame).translate(PushrodGeometry.across(lobeAt, alignment), 0, 0);
 	}
 
 	/** A cam beside a cylinder's block: the frame its valve gear is drawn in (+Y bore, +Z cam) and each valve's lift now. */
@@ -515,7 +503,7 @@ public final class EnginePoses {
 	}
 
 	private static Matrix4f rod(Matrix4f frame, double lobeAt, int alignment, double lift) {
-		return new Matrix4f(frame).translate(PushrodGeometry.across(lobeAt, alignment), PushrodGeometry.rise(lift), 0);
+		return bracket(frame, lobeAt, alignment).translate(0, PushrodGeometry.rise(lift), PushrodGeometry.footShift(lift));
 	}
 
 	/** The rocker sits on the head, a block along the bore, and tips about its pin inside the head (y 4, z 14 pixels). */

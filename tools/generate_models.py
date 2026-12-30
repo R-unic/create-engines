@@ -24,7 +24,7 @@ from models.plant import flare_stack, radiator, refinery, sump, transmission
 from models.precision import (bank_builder, governor, headphones, precision_cylinder, precision_head,
                               precision_injector_item, timing_tool)
 from models.rotor import rotor_housing
-from models.valvegear import cam_follower, cam_link, pushrod, rocker, valve
+from models.valvegear import cam_bracket, cam_follower, pushrod, rocker, valve
 from models.wrecks import wear_wrecks
 
 
@@ -36,7 +36,7 @@ def main():
                  alternator, turbocharger, turbo_port, variable_turbocharger, supercharger, variable_supercharger,
                  cast_flywheel, dual_mass_flywheel, dyno, black_box, intake_cores, transmission, muffler,
                  engine_casing, sump, radiator, refinery, flare_stack, soot_trap, compression_condenser, soot,
-                 jerry_can, designer_models, ported_cylinder, precision_ported_cylinder, cam_follower, cam_link):
+                 jerry_can, designer_models, ported_cylinder, precision_ported_cylinder, cam_follower, cam_bracket):
         draw()
 
 
