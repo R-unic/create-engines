@@ -631,7 +631,8 @@ torque the engine is falling short by (the cylinders' work less friction and loa
 travel) and brakes with it `crankshaft.liftOffBraking - 1` times over (3 by default; 1 is the earlier behaviour), so it falls
 up to that many times as fast to the speed it would have settled at. It tapers as the shortfall goes, is nothing under 60 RPM, so it
 stalls nothing, and nothing on a crank something else is turning; a governor turned down is braked less from 40% above the
-new speed and not at all at it. Nor is an engine braked while it misses (fuel in, no light), or a governed rotary whose
+new speed and not at all at it, and one turned back up moves that floor with it (without this a signal that went down and up
+again braked the engine towards the old, lower speed while it was asked for more, and could stall it). Nor is an engine braked while it misses (fuel in, no light), or a governed rotary whose
 shut throttle draws charges too lean to light ran down and stalled. A climb, a steady speed and a load dragging an engine
 down are untouched. Measured on a
 six with precision parts at `revResponse` 4, four fifths of the drop from full throttle to the idle stop: 3.5 s before,

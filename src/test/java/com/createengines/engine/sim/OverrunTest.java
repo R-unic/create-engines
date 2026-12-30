@@ -172,6 +172,27 @@ class OverrunTest {
 		assertEquals(FULL, overrun.torque(EngineSimulation.rpmToOmega(150)), 1e-9);
 	}
 
+	@Test
+	void aGovernorTurnedBackUpBrakesNoLowerThanTheNewSpeed() {
+		Overrun overrun = new Overrun();
+		turn(overrun, -1, 720, 10);
+		overrun.turnedDown(100);
+		overrun.turnedUp(300);
+		assertEquals(0, overrun.torque(EngineSimulation.rpmToOmega(250)), "under the speed now asked for");
+		assertEquals(FULL, overrun.torque(EngineSimulation.rpmToOmega(420)), 1e-9, "still braked down to it");
+	}
+
+	@Test
+	void turningAGovernorUpLeavesAClosedThrottlesBrakingAlone() {
+		Overrun overrun = new Overrun();
+		turn(overrun, -1, 720, 10);
+		overrun.turnedDown(100);
+		overrun.pedal(1);
+		overrun.pedal(0.5);
+		overrun.turnedUp(300);
+		assertEquals(FULL, overrun.torque(EngineSimulation.rpmToOmega(150)), 1e-9);
+	}
+
 	/** A warm cylinder at half of everything, so each share can be lowered alone. */
 	private static CylinderModel half() {
 		CylinderModel model = new CylinderModel(CylinderSpec.CRUDE, CamProfile.BASIC, 0, new Camshaft(), 0);
@@ -260,5 +281,8 @@ class OverrunTest {
 		double half = EngineSimulation.rpmToOmega(180);
 		assertEquals(overrun.torque(half), copy.torque(half), "and the speed it is braked down to");
 		assertEquals(overrun.torque(FAST), copy.torque(FAST));
+		overrun.turnedUp(170);
+		copy.turnedUp(170);
+		assertEquals(overrun.torque(half), copy.torque(half), "and that it is a governor's braking");
 	}
 }

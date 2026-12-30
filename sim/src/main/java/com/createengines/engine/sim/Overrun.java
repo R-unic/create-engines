@@ -40,6 +40,8 @@ final class Overrun {
 	/** How far open the pedal was a tick ago; not a number before the first. */
 	private double pedal = Double.NaN;
 	private boolean lifted;
+	/** Whether the braking is a governor's, which goes down to the speed it holds. */
+	private boolean governed;
 	/** Whether a cylinder's last cycle took fuel in and did not light it. */
 	private boolean missing;
 	/** Crank degrees turned since the pedal was closed. */
@@ -75,6 +77,20 @@ final class Overrun {
 	/** The governor was turned down to hold {@code rpm}, which the throttles and racks do not show. */
 	void turnedDown(double rpm) {
 		lift();
+		governed = true;
+		brakeDownTo(rpm);
+	}
+
+	/**
+	 * The governor was turned up to hold {@code rpm}: a braking it began stops at that speed now, not at the lower one, or it
+	 * would drag the crank under the speed asked for and could stall it. A closed throttle's braking is left as it is.
+	 */
+	void turnedUp(double rpm) {
+		if (governed)
+			brakeDownTo(rpm);
+	}
+
+	private void brakeDownTo(double rpm) {
 		free = Math.max(FREE_RPM, rpm);
 		full = Math.max(FULL_RPM, rpm * (1 + GOVERNED_FADE));
 	}
@@ -82,6 +98,7 @@ final class Overrun {
 	/** The pedal was closed: brakes from the next whole cycle's shortfall on. */
 	void lift() {
 		lifted = true;
+		governed = false;
 		free = FREE_RPM;
 		full = FULL_RPM;
 		turned = 0;
@@ -148,6 +165,7 @@ final class Overrun {
 		sum = other.sum;
 		pedal = other.pedal;
 		lifted = other.lifted;
+		governed = other.governed;
 		missing = other.missing;
 		turned = other.turned;
 		worst = other.worst;
