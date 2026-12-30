@@ -452,18 +452,7 @@ public class SmokeAuditGameTests {
 					});
 			});
 		}
-		// A switch rather than a number, swept on: engines breathing the dirtiest air there is, from a stand-in for the pollution mod
-		names.add("pollutedIntake on in the dirtiest air");
-		mayLose.add(false);
-		variants.add(() -> {
-			ConfigKnob.restore(originals);
-			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(true);
-			com.createengines.compat.pollution.PollutionCompat.standInForTests(opening -> Long.MAX_VALUE);
-		});
-		Runnable cleanAir = () -> {
-			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(false);
-			com.createengines.compat.pollution.PollutionCompat.standInForTests(null);
-		};
+		Runnable switchesBack = ConfigKnob.addSwitchVariants(originals, names, mayLose, variants);
 		BlockPos at = helper.absolutePos(new BlockPos(0, 1, 0));
 		int perVariant = ConfigSweepBudget.ticksPerVariant(variants.size());
 		boolean[] done = {false};
@@ -475,13 +464,13 @@ public class SmokeAuditGameTests {
 				if (!done[0]) {
 					done[0] = true;
 					ConfigKnob.restore(originals);
-					cleanAir.run();
+					switchesBack.run();
 					conclude(helper, report);
 				}
 				return;
 			}
 			if (within == 0) {
-				cleanAir.run();
+				switchesBack.run();
 				variants.get(index).run();
 				for (int x = 0; x <= 7; x++)
 					for (int y = 0; y <= 6; y++)

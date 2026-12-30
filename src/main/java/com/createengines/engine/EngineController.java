@@ -584,6 +584,11 @@ public final class EngineController {
 		// Charge made from the batteries' own charge by turning a dry engine would run it for ever
 		boolean batteryCranked = drawsBattery && !sim.isSustaining() && !drivenFromOutside() && starters.awaitingBatteries();
 
+		// An engine assembled inside a Packed Engine has no ground of its own: the pack melts the world's
+		if (ticks % SnowMelt.EVERY == 0 && !primary.isMounted())
+			SnowMelt.around(level, layout.cylinders(), sim.thermal()
+				.temperature());
+
 		boolean sent = shaft.publish(ticks);
 		// After the speed: the line may only now have formed
 		if (batteryCranked)
@@ -734,6 +739,11 @@ public final class EngineController {
 	/** Tells the engine how thick its air is, as {@code EngineAmbient} does on a moving structure. */
 	public void setAmbientDensityForTests(double density) {
 		sim.setAmbientDensity(density);
+	}
+
+	public void setTemperatureForTests(double temperature) {
+		sim.thermal()
+			.setTemperature(temperature);
 	}
 
 	/** Called when this engine is being replaced or dismantled: stop driving the network. */

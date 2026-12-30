@@ -121,7 +121,8 @@ the ageing. Pilot fuel piped into the sump lets a compression engine with no spa
 
 A cold engine drags until it warms up, and a cooled one makes about 6 to 9 percent more power. From 140 degrees an
 overheating engine loses power, up to about a quarter at 165 (servers can turn this off). A **Radiator** makes a closed
-coolant loop, and an **Exhaust Heat Exchanger** turns exhaust into heat for basins and boilers.
+coolant loop, and an **Exhaust Heat Exchanger** turns exhaust into heat for basins and boilers. A warm engine, from 60
+degrees, melts the snow layers lying round it (`heat.meltSnow`); snow blocks and ice stay.
 
 A redstone signal on a camshaft line closes its fuel rack, and full strength cuts the fuel. A **Compression Brake** (on
 pistons with exhaust valves) or **Exhaust Brake** (on rotaries) is graded by redstone, stops an engine sooner and holds

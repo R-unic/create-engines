@@ -69,6 +69,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.BooleanValue SMOOTH_ROUGHNESS;
 	public static final ModConfigSpec.BooleanValue HEAT_RECOVERY_ENABLED;
 	public static final ModConfigSpec.BooleanValue PROP_WASH;
+	public static final ModConfigSpec.BooleanValue MELT_SNOW;
 
 	public static final ModConfigSpec.BooleanValue ALTITUDE_THINNING;
 	public static final ModConfigSpec.BooleanValue SABLE_AIR_PRESSURE;
@@ -303,6 +304,10 @@ public final class CEConfig {
 				"The strongest source counts and none stack.",
 				"Off, only fans and the radiator's own speed do. Without Sable it does nothing.")
 			.define("propWash", true));
+		MELT_SNOW = value("heat.meltSnow", builder.comment(
+				"A warm engine melts the snow lying round it, a layer at a time: snow layers within two blocks of a cylinder,",
+				"from a block temperature of 60 degrees. Snow blocks, powder snow and ice are left alone. Needs engineTemperature.")
+			.define("meltSnow", true));
 		HEAT_RECOVERY_ENABLED = value("heat.heatRecovery",
 			builder.comment("Exhaust Heat Exchangers take heat from the exhaust and warm basins.")
 				.define("heatRecovery", true));

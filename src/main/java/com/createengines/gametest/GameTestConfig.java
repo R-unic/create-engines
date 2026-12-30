@@ -28,6 +28,10 @@ final class GameTestConfig {
 		Tuning.wearRate = rate;
 	}
 
+	static void meltSnow(boolean on) {
+		save(CEConfig.MELT_SNOW, on);
+	}
+
 	static void meterAllHeads(boolean on) {
 		save(CEConfig.METER_ALL_HEADS, on);
 		Tuning.meterAllHeads = on;

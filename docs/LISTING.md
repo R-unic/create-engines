@@ -474,6 +474,9 @@ changes how an existing engine behaves says so in its changelog. More on
   a lake. Idling stirs nothing, nothing is moved or broken, and `effects.exhaustDust` turns it off.
 - New, **cold air shows**: in cold biomes and high up, an exhaust leaves as a thick white plume that hangs about, thickest
   in frozen places and near the build limit. Black smoke from a rich engine stays dark. `effects.coldVapour` turns it off.
+- New, **warm engines melt snow**: from 60 degrees an engine takes the snow lying round it away, a layer at a time, within
+  two blocks of its cylinders (a Packed Engine, round itself). Snow blocks, powder snow and ice are left alone. It is on by
+  default; the server setting `heat.meltSnow` turns it off.
 - New, **the Carburetor works**: a throttle lever on its lid swings as the engine breathes harder, and the red stem in the
   middle dips with each gulp of air, quicker as the engine turns faster. It moves in a Packed Engine's miniature and in the
   Benchtop Designer's test run too. Its outline is unchanged. Resource packs that replace its block model need the two new

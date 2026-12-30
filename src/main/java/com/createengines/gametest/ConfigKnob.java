@@ -53,8 +53,9 @@ record ConfigKnob(String name, net.neoforged.neoforge.common.ModConfigSpec.Confi
 		java.util.Set<Object> covered = java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
 		for (ConfigKnob knob : ALL)
 			covered.add(knob.value());
-		// Not a number, so no knob: the sweep gives it a variant of its own
+		// Not numbers, so no knobs: the sweep gives each a variant of its own
 		covered.add(com.createengines.config.CEConfig.POLLUTED_INTAKE);
+		covered.add(com.createengines.config.CEConfig.MELT_SNOW);
 		TreeSet<String> tuningNames = new TreeSet<>();
 		for (var field : Tuning.class.getDeclaredFields())
 			tuningNames.add(field.getName()
@@ -76,6 +77,35 @@ record ConfigKnob(String name, net.neoforged.neoforge.common.ModConfigSpec.Confi
 				missed.add(path);
 		}
 		report.check("config", "every setting of " + config.getSimpleName() + " is swept", missed.isEmpty(), "not swept: " + missed);
+	}
+
+	/**
+	 * Adds to the sweep a variant for each setting that is a switch rather than a number, and returns what puts the switches
+	 * back, to be run before every variant and after the last.
+	 */
+	static Runnable addSwitchVariants(java.util.Map<ConfigKnob, Number> originals, List<String> names, List<Boolean> mayLose,
+									  List<Runnable> variants) {
+		// Swept on: engines breathing the dirtiest air there is, from a stand-in for the pollution mod
+		names.add("pollutedIntake on in the dirtiest air");
+		mayLose.add(false);
+		variants.add(() -> {
+			restore(originals);
+			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(true);
+			com.createengines.compat.pollution.PollutionCompat.standInForTests(opening -> Long.MAX_VALUE);
+		});
+		// Swept off, away from its default
+		names.add("meltSnow off");
+		mayLose.add(false);
+		variants.add(() -> {
+			restore(originals);
+			com.createengines.config.CEConfig.MELT_SNOW.set(false);
+		});
+		boolean meltSnow = com.createengines.config.CEConfig.MELT_SNOW.get();
+		return () -> {
+			com.createengines.config.CEConfig.MELT_SNOW.set(meltSnow);
+			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(false);
+			com.createengines.compat.pollution.PollutionCompat.standInForTests(null);
+		};
 	}
 
 	@SuppressWarnings({"unchecked", "rawtypes"})

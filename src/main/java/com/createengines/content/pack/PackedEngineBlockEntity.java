@@ -16,6 +16,7 @@ import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineOutput;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
+import com.createengines.engine.SnowMelt;
 import com.createengines.registry.CEDataMaps;
 import com.createengines.registry.CELang;
 import com.createengines.registry.CEComponents;
@@ -348,6 +349,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		engine.tick();
 		offer(engine.speed(), engine.capacity(), engine.load());
 		EngineSummary reported = engine.summary();
+		if (reported != null && level.getGameTime() % SnowMelt.EVERY == 0)
+			SnowMelt.around(level, worldPosition, reported.temperature(), 2);
 		float crankSpeed = engine.crank()
 			.getTheoreticalSpeed();
 		boolean changed = Math.abs(crankSpeed - turning) >= 1 || (crankSpeed == 0) != (turning == 0);
