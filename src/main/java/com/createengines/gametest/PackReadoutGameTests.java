@@ -45,7 +45,7 @@ public class PackReadoutGameTests {
 		for (BlockPos pos : List.of(TestEngine.BATTERY, TestEngine.BATTERY.west()))
 			((BatteryBlockEntity) helper.getBlockEntity(pos)).charge(BatteryBlockEntity.CAPACITY);
 		oil((SumpBlockEntity) helper.getBlockEntity(pan), 300);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper), PackSize.THIRD);
 		helper.runAfterDelay(30, () -> {
 			var registries = helper.getLevel()
 				.registryAccess();
@@ -90,7 +90,7 @@ public class PackReadoutGameTests {
 		((SumpBlockEntity) helper.getBlockEntity(pan)).fluidCapability()
 			.fill(new FluidStack(CEFluids.ENGINE_OIL.get()
 				.getSource(), 600), FluidAction.EXECUTE);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper), PackSize.THIRD);
 		helper.runAfterDelay(30, () -> {
 			List<SumpBlockEntity> pans = PackReadouts.behind(pack, SumpBlockEntity.class);
 			helper.assertTrue(pans.size() == 2, "Both pans are packed, got " + pans.size());

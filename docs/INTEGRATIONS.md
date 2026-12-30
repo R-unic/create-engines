@@ -56,7 +56,7 @@ a Packed Engine's corner.
 | `getParts()` | `piston`, `rod`, `head`, `gasket`, `plug`, `seals`, `turbo`, `battery` | `failed` |
 | `getService()` | `piston`, `rod`, `gasket`, `plug`, `plasma`, `seals`, `turbo`, `battery`, `rod_thrown`, `piston_seized`, `head_broken`, `head_warped`, `gasket_blown`, `seals_failed`, `turbo_failed`, `turbo_leaking`, `no_piston`, `no_rod` | `fix`: `service_kit` or `new_part` |
 
-`getPack()` gives `size` (`half`, `quarter` or `eighth`) and, once the engine inside has been built, `fluids` (each with
+`getPack()` gives `size` (`third`, `fifth` or `ninth`) and, once the engine inside has been built, `fluids` (each with
 `fluid`, `amount` and `capacity` in mB), `battery` (`charge` and `capacity`) if it has one, and `sumps` (`oil`, `used`,
 `coolant` and `pilot` in mB) if it has any.
 
@@ -167,7 +167,7 @@ CreateEnginesEvents.data(event => {
   event.flywheel('racing_addon:racing_flywheel', { primary_inertia: 0.8, secondary_inertia: 1.5 })
 
   // What a size of Packed Engine costs, and when the valves open
-  event.packFigures('create_engines:quarter_pack_casing', { output: 0.4, fuel: 1.05, cooling: 0.2 })
+  event.packFigures('create_engines:fifth_pack_casing', { output: 0.4, fuel: 1.05, cooling: 0.2 })
   event.camProfile('create_engines:valve', { duration: 260 })
 })
 ```

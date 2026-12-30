@@ -233,9 +233,9 @@ public final class CEAdvancements {
 		on("power/precision_engine", "power/heavy_duty", () -> CEBlocks.PRECISION_CYLINDER.get(), AdvancementType.GOAL,
 			Milestone.PRECISION_ENGINE, "Blueprinted",
 			"Run an engine of four or more cylinders built entirely from precision parts.");
-		on("power/pocket_power", "power/precision_engine", () -> CEPackItems.EIGHTH_PACK_CASING.get(), AdvancementType.GOAL,
+		on("power/pocket_power", "power/precision_engine", () -> CEPackItems.NINTH_PACK_CASING.get(), AdvancementType.GOAL,
 			Milestone.POCKET_POWER, "Pocket Power",
-			"Put an eighth-size Packed Engine to work, carrying at least half the load it can.");
+			"Put a ninth-size Packed Engine to work, carrying at least half the load it can.");
 
 		// Tuning: reading an engine and trimming it
 		on("tuning/dialed_in", "first_light/alive", () -> CEBlocks.CYLINDER_HEAD.get(), AdvancementType.GOAL,

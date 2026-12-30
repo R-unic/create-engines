@@ -38,6 +38,8 @@ public final class PackFittings {
 	/** A flange's thickness, and a collar's where a run goes into the engine. */
 	private static final double FLANGE_DEEP = 2 / 16d, COLLAR_DEEP = 2 / 16d;
 
+	private static final int[] NOT_INSET = new int[3];
+
 	/** What a fitting joins, and half the widths of its flange, its run, the joint at a turn and the collar at its end. */
 	public enum Kind {
 		SHAFT(4, 2, 3, 3), PIPE(4.5, 3, 3.5, 3.5), MOUNT(3.5, 1.5, 2, 2.25);
@@ -88,9 +90,9 @@ public final class PackFittings {
 	/** How thick a fitting is drawn at the pack's size: a smaller engine takes a finer one, or it would be hidden behind it. */
 	public float thickness() {
 		return switch (pack.size()) {
-			case HALF -> 1;
-			case QUARTER -> 0.875f;
-			case EIGHTH -> 0.75f;
+			case THIRD -> 0.925f;
+			case FIFTH -> 0.835f;
+			case NINTH -> 0.73f;
 		};
 	}
 
@@ -101,7 +103,7 @@ public final class PackFittings {
 			return Shapes.empty();
 		return now.cells.computeIfAbsent(cell.immutable(), at -> {
 			VoxelShape shape = Shapes.empty();
-			for (double[] box : PackOutline.cell(now.boxes, 1, new int[] {at.getX(), at.getY(), at.getZ()}))
+			for (double[] box : PackOutline.cell(now.boxes, NOT_INSET, 1, new int[] {at.getX(), at.getY(), at.getZ()}))
 				shape = Shapes.or(shape, Shapes.box(box[0], box[1], box[2], box[3], box[4], box[5]));
 			return shape.optimize();
 		});
@@ -178,11 +180,13 @@ public final class PackFittings {
 	private Fitted fit(Seen from) {
 		int divisor = pack.size()
 			.divisor();
+		BlockPos in = from.casing.inset();
+		int[] inset = {in.getX(), in.getY(), in.getZ()};
 		List<double[]> engine = new ArrayList<>();
 		for (double[] full : from.view.boxes()) {
 			double[] box = new double[6];
 			for (int i = 0; i < 6; i++)
-				box[i] = full[i] / divisor;
+				box[i] = (full[i] + inset[i % 3]) / divisor;
 			engine.add(box);
 		}
 		BlockPos corner = from.casing.corner(pack.getBlockPos());
@@ -202,7 +206,7 @@ public final class PackFittings {
 				: null;
 			if (target != null)
 				for (int i = 0; i < 3; i++)
-					target[i] /= divisor;
+					target[i] = (target[i] + inset[i]) / divisor;
 			else
 				target = PackFittingPath.nearest(engine, at);
 			List<PackFittingPath.Run> runs = target == null ? List.of() : PackFittingPath.route(at, axis, inward, target);

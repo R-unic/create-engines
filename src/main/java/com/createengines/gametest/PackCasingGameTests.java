@@ -27,6 +27,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -117,9 +118,9 @@ public class PackCasingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-casing")
 	public static void theItemPutsDownTheWholeCasing(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		PackCasing casing = pack.casing();
-		helper.assertTrue(casing != null && casing.volume() > 1, "At 1/2 the test engine takes more than one block: " + casing);
+		helper.assertTrue(casing != null && casing.volume() > 1, "At 1/3 the test engine takes more than one block: " + casing);
 		helper.assertTrue(casing.corner(pack.getBlockPos())
 			.equals(helper.absolutePos(FLOOR.above())), "Its casing stands on the clicked block: " + casing);
 		for (BlockPos pos : casing.positions(pack.getBlockPos()))
@@ -133,7 +134,7 @@ public class PackCasingGameTests {
 	/** The outline is the design's own shapes at its size, to the pixel: the two have the same bounds. */
 	@GameTest(template = "empty_large", batch = "pack-casing")
 	public static void theOutlineIsTheDesignAtItsSize(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		BlockPos corner = pack.casing()
 			.corner(pack.getBlockPos());
 		AABB all = null;
@@ -157,16 +158,68 @@ public class PackCasingGameTests {
 				whole = union(whole, part.move(entry.offset()));
 		}
 		helper.assertTrue(all != null && whole != null, "Both have a shape");
-		AABB wanted = new AABB(Math.floor(whole.minX * 8) / 16, Math.floor(whole.minY * 8) / 16, Math.floor(whole.minZ * 8) / 16,
-			Math.ceil(whole.maxX * 8) / 16, Math.ceil(whole.maxY * 8) / 16, Math.ceil(whole.maxZ * 8) / 16);
-		helper.assertTrue(all.equals(wanted), "The outline spans " + all + ", the design at 1/2 spans " + wanted);
+		whole = whole.move(pack.casing()
+			.inset());
+		AABB wanted = new AABB(down(whole.minX), down(whole.minY), down(whole.minZ), up(whole.maxX), up(whole.maxY), up(whole.maxZ));
+		helper.assertTrue(all.equals(wanted), "The outline spans " + all + ", the design at 1/3 spans " + wanted);
 		helper.succeed();
+	}
+
+	/** A full-size place at a third of the size, out to the pixel below it and above it. */
+	private static double down(double at) {
+		return Math.floor(at / 3 * 16 + 1e-6) / 16;
+	}
+
+	private static double up(double at) {
+		return Math.ceil(at / 3 * 16 - 1e-6) / 16;
+	}
+
+	/**
+	 * The miniature stands on its casing's floor with its shaft in the middle of the pack's own block across the shaft, or as near as
+	 * the cells it takes leave room for, and is put down again where it stood.
+	 */
+	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 200)
+	public static void theShaftStandsInTheMiddleOfItsBlock(GameTestHelper helper) {
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
+		helper.runAfterDelay(20, () -> {
+			PackedDesign design = pack.design();
+			BlockPos output = pack.engine()
+				.ports()
+				.output()
+				.subtract(PackedEngine.CORNER);
+			for (PackSize size : PackSize.values()) {
+				PackCasing casing = PackedEngine.casing(helper.getLevel(), design, size);
+				helper.assertTrue(casing.face() != null && casing.inset()
+					.getY() == 0, "It has a shaft and stands on the floor: " + casing);
+				Vec3 shaft = casing.origin(BlockPos.ZERO, size)
+					.add(Vec3.atCenterOf(output)
+						.scale(1.0 / size.divisor()));
+				for (Direction.Axis axis : new Direction.Axis[] {Direction.Axis.X, Direction.Axis.Z}) {
+					if (axis == casing.face()
+						.getAxis())
+						continue;
+					int edge = design.size()
+						.get(axis);
+					double off = Math.abs(shaft.get(axis) - 0.5);
+					double nearest = 1;
+					for (int inset = 0; inset <= size.spare(edge); inset++)
+						nearest = Math.min(nearest, Math.abs(Math.floorMod(output.get(axis) + inset, size.divisor()) - size.divisor() / 2)
+							/ (double) size.divisor());
+					helper.assertTrue(Math.abs(off - nearest) < 1e-6, size + ": the shaft is " + off + " off the middle of its block, not " + nearest);
+				}
+				CompoundTag tag = new CompoundTag();
+				casing.save(tag);
+				helper.assertTrue(PackCasing.load(tag, design, size)
+					.equals(casing), size + ": it is read back as it was saved");
+			}
+			helper.succeed();
+		});
 	}
 
 	/** A client meshes the blocks round a pack on several threads, and each asks what the pack covers. */
 	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
 	public static void anyThreadMayAskForTheOutline(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		BlockPos corner = pack.casing()
 			.corner(pack.getBlockPos());
 		List<BlockPos> cells = pack.casing()
@@ -187,16 +240,16 @@ public class PackCasingGameTests {
 					asked.add(pool.submit(() -> {
 						together.await();
 						for (BlockPos cell : cells)
-							view.outline(PackSize.HALF, cell);
+							view.outline(PackSize.THIRD, pack.casing(), cell);
 						return null;
 					}));
 				for (Future<?> one : asked)
 					one.get();
 				for (BlockPos cell : cells)
-					helper.assertTrue(view.outline(PackSize.HALF, cell)
+					helper.assertTrue(view.outline(PackSize.THIRD, pack.casing(), cell)
 						.toAabbs()
 						.equals(pack.view()
-							.outline(PackSize.HALF, cell)
+							.outline(PackSize.THIRD, pack.casing(), cell)
 							.toAabbs()), "The outline of " + cell + " is not the one a single thread makes");
 			}
 		} catch (InterruptedException | ExecutionException e) {
@@ -214,7 +267,7 @@ public class PackCasingGameTests {
 	/** What a client is sent is enough to make the same outline, and the figures alone do not carry it again. */
 	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
 	public static void aClientIsSentTheLookOnce(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		helper.runAfterDelay(20, () -> {
 			var registries = helper.getLevel()
 				.registryAccess();
@@ -231,7 +284,7 @@ public class PackCasingGameTests {
 	/** What the miniature is drawn from: the moving parts know their crank, and the drive line its ratios, from what was sent. */
 	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
 	public static void theLookAClientGetsKnowsHowItsPartsMove(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		helper.runAfterDelay(30, () -> {
 			var registries = helper.getLevel()
@@ -258,7 +311,7 @@ public class PackCasingGameTests {
 	/** Its mesh keeps the light it is made in, so it is made in none; it is drawn in the light the pack stands in. */
 	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
 	public static void theMiniatureHasNoLightOfItsOwn(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		helper.runAfterDelay(20, () -> {
 			var registries = helper.getLevel()
 				.registryAccess();
@@ -274,9 +327,9 @@ public class PackCasingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-casing")
 	public static void aCasingWithNoRoomPlacesNothing(GameTestHelper helper) {
-		ItemStack stack = item(helper, PackSize.HALF);
+		ItemStack stack = item(helper, PackSize.THIRD);
 		BlockPos stone = FLOOR.above()
-			.offset(1, 0, 1);
+			.offset(1, 0, 0);
 		helper.setBlock(stone, Blocks.STONE);
 		InteractionResult result = put(helper, helper.makeMockPlayer(GameType.SURVIVAL), stack);
 		helper.assertTrue(!result.consumesAction(), "The pack is refused: " + result);
@@ -293,7 +346,7 @@ public class PackCasingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-casing")
 	public static void breakingAPartBreaksThePackAndDropsItOnce(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		List<BlockPos> cells = pack.casing()
 			.positions(pack.getBlockPos());
 		drops(helper);
@@ -307,7 +360,7 @@ public class PackCasingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-casing")
 	public static void breakingThePackTakesItsCasingWithIt(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		List<BlockPos> cells = pack.casing()
 			.positions(pack.getBlockPos());
 		drops(helper);
@@ -321,7 +374,7 @@ public class PackCasingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 600)
 	public static void aPipeOnAPartFillsTheEngine(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		BlockPos part = helper.absolutePos(aPart(helper, pack));
 		helper.runAfterDelay(20, () -> {
 			CylinderHeadBlockEntity head = null;
@@ -349,7 +402,7 @@ public class PackCasingGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-casing", timeoutTicks = 400)
 	public static void sneakWrenchingAPartSetsTheEngineDown(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = placed(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = placed(helper, PackSize.THIRD);
 		BlockPos part = aPart(helper, pack);
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		helper.runAfterDelay(10, () -> {
@@ -367,7 +420,7 @@ public class PackCasingGameTests {
 							"The pack and its casing are gone");
 					}
 			helper.assertTrue(player.getInventory()
-				.contains(PackUnpacker.casing(PackSize.HALF)), "The empty casing is handed back");
+				.contains(PackUnpacker.casing(PackSize.THIRD)), "The empty casing is handed back");
 			helper.succeed();
 		});
 	}

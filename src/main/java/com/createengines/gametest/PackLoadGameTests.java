@@ -76,7 +76,7 @@ public class PackLoadGameTests {
 		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
-		pack.pack(design, PackSize.QUARTER);
+		pack.pack(design, PackSize.FIFTH);
 		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		boolean[] drew = new boolean[2];
 		String[] failed = new String[1];

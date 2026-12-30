@@ -404,11 +404,11 @@ public class DesignerEditorGameTests {
 			helper.assertTrue(standing(designer, CELL).is(CEBlocks.CYLINDER.get()), "and the cylinder stands");
 			helper.assertTrue(!DesignerAction.button(7, DesignerAction.SIZE, 9)
 				.apply(player), "A size that does not exist is not obeyed");
-			helper.assertTrue(!DesignerAction.button(7, DesignerAction.SIZE, PackSize.EIGHTH.ordinal())
+			helper.assertTrue(!DesignerAction.button(7, DesignerAction.SIZE, PackSize.NINTH.ordinal())
 				.apply(player), "and after that many asks in one tick, neither is a good one");
 			helper.runAfterDelay(1, () -> {
-				helper.assertTrue(DesignerAction.button(7, DesignerAction.SIZE, PackSize.EIGHTH.ordinal())
-					.apply(player) && designer.packSize() == PackSize.EIGHTH, "The next tick it is");
+				helper.assertTrue(DesignerAction.button(7, DesignerAction.SIZE, PackSize.NINTH.ordinal())
+					.apply(player) && designer.packSize() == PackSize.NINTH, "The next tick it is");
 				player.setPos(Vec3.atCenterOf(helper.absolutePos(DESIGNER)
 					.north(40)));
 				helper.assertTrue(!DesignerAction.button(7, DesignerAction.CLEAR, 0)

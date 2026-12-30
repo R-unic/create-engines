@@ -144,7 +144,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 600)
 	public static void anUnpackedEngineComesBackBlockForBlockWithItsFuelAndPacksAgain(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = testPack(helper, PackSize.QUARTER);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.FIFTH);
 		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(120, () -> {
@@ -165,7 +165,7 @@ public class PackUnpackGameTests {
 					.is(CEPackBlocks.PACKED_ENGINE.get()) && !level(helper).getBlockState(cell)
 						.is(CEPackBlocks.PACKED_PART.get()), "No pack or casing part is left at " + cell);
 			helper.assertTrue(player.getInventory()
-				.contains(new ItemStack(com.createengines.registry.CEPackItems.QUARTER_PACK_CASING.get())), "The casing of its size is handed back");
+				.contains(new ItemStack(com.createengines.registry.CEPackItems.FIFTH_PACK_CASING.get())), "The casing of its size is handed back");
 
 			// The fuel burnt while it ran is what stands in the world, not a full tank
 			int standing = headIn(helper, before).tank()
@@ -204,7 +204,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 1200)
 	public static void anUnpackedEngineStartsAndRunsInTheWorld(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = testPack(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.THIRD);
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		helper.runAfterDelay(20, () -> {
 			PackUnpacker.Result result = PackUnpacker.unpack(player, level(helper), pack.getBlockPos());
@@ -228,7 +228,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
 	public static void aBoxThatIsNotClearIsNamedAndNothingChanges(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = testPack(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.THIRD);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(10, () -> {
 			PackedDesign design = pack.currentDesign();
@@ -262,7 +262,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
 	public static void aClaimThatCancelsPlacingStopsTheUnpackAndChangesNothing(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = testPack(helper, PackSize.EIGHTH);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.NINTH);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(10, () -> {
 			PackedDesign design = pack.currentDesign();
@@ -289,7 +289,7 @@ public class PackUnpackGameTests {
 	public static void theBoxAPackUnpacksIntoReachesTheWayThePlayerLooks(GameTestHelper helper) {
 		BlockPos pack = new BlockPos(10, 64, -5);
 		BlockPos full = new BlockPos(5, 4, 3);
-		PackCasing casing = new PackCasing(new BlockPos(3, 2, 2), new BlockPos(2, 0, 1), null);
+		PackCasing casing = new PackCasing(new BlockPos(3, 2, 2), new BlockPos(2, 0, 1), null, BlockPos.ZERO);
 		BlockPos low = casing.corner(pack);
 		// Five wide against a casing three wide: two more to the west. Three deep against two: one more to the north
 		double[][] looks = {{1, 1}, {-1, 1}, {1, -1}, {-1, -1}, {-0.0, 1}, {-1, 0}};
@@ -315,7 +315,7 @@ public class PackUnpackGameTests {
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
 	public static void aPlayerLookingNorthWestSetsTheEngineDownThatWay(GameTestHelper helper) {
 		PackedDesign design = PackedEngineGameTests.design(helper);
-		PackCasing casing = PackedEngine.casing(level(helper), design, PackSize.HALF);
+		PackCasing casing = PackedEngine.casing(level(helper), design, PackSize.THIRD);
 		// The casing stands in the far corner of the box the design fills from PACK, so reaching north and west lands it there
 		BlockPos corner = PACK.offset(design.size()
 			.getX()
@@ -325,7 +325,7 @@ public class PackUnpackGameTests {
 				.getZ()
 				- casing.cells()
 					.getZ());
-		PackedEngineBlockEntity pack = standingPack(helper, design, PackSize.HALF, corner);
+		PackedEngineBlockEntity pack = standingPack(helper, design, PackSize.THIRD, corner);
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		player.setYRot(135);
 		player.setYHeadRot(135);
@@ -343,7 +343,7 @@ public class PackUnpackGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-unpack", timeoutTicks = 400)
 	public static void anEmptyHandIsToldHowToUseAPackAndItsItemSaysTheRoomItTakes(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = testPack(helper, PackSize.HALF);
+		PackedEngineBlockEntity pack = testPack(helper, PackSize.THIRD);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		helper.runAfterDelay(10, () -> {
 			BlockPos at = pack.getBlockPos();
@@ -353,7 +353,7 @@ public class PackUnpackGameTests {
 				.consumesAction(), "An empty hand on a pack is answered");
 			helper.assertTrue(pack.currentDesign() != null, "And the pack stays");
 			List<Component> lines = new ArrayList<>();
-			ItemStack item = BenchtopDesigner.packedItem(pack.currentDesign(), PackSize.HALF, pack.casing());
+			ItemStack item = BenchtopDesigner.packedItem(pack.currentDesign(), PackSize.THIRD, pack.casing());
 			PackedEngineItem.describe(item, lines);
 			BlockPos full = pack.currentDesign()
 				.size();

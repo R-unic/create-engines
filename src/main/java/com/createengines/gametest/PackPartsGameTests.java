@@ -55,7 +55,7 @@ public class PackPartsGameTests {
 	}
 
 	private static PackedEngine start(GameTestHelper helper, PackedDesign design, int ticks) {
-		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.HALF);
+		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.THIRD);
 		helper.assertTrue(pack != null, "The design should start");
 		for (int i = 0; i < ticks; i++)
 			pack.tick();
@@ -90,7 +90,7 @@ public class PackPartsGameTests {
 		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
-		pack.pack(design, PackSize.HALF);
+		pack.pack(design, PackSize.THIRD);
 		helper.runAfterDelay(5, () -> {
 			PackCasing casing = pack.casing();
 			BlockPos corner = casing.corner(pack.getBlockPos());

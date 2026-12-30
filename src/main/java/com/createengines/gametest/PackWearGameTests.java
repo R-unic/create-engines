@@ -61,7 +61,7 @@ public class PackWearGameTests {
 	}
 
 	private static PackedEngine run(GameTestHelper helper, PackedDesign design) {
-		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.HALF);
+		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.THIRD);
 		helper.assertTrue(pack != null, "The design should start");
 		for (int i = 0; i < TICKS; i++)
 			pack.tick();
@@ -78,7 +78,7 @@ public class PackWearGameTests {
 		helper.assertTrue(after > 0, "The parts of a pack wear in wear mode: " + after);
 
 		// What it has run is what is saved: a pack started from it carries the wear on, not new parts
-		PackedEngine again = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), pack.snapshot(), PackSize.HALF);
+		PackedEngine again = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), pack.snapshot(), PackSize.THIRD);
 		helper.assertTrue(again != null, "The saved design starts again");
 		helper.assertTrue(worn(again) == after, "The wear comes back with the design: " + worn(again) + " against " + after);
 		helper.succeed();
@@ -101,7 +101,7 @@ public class PackWearGameTests {
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST)
 			.setValue(ProperWaterloggedBlock.WATERLOGGED, false));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
-		pack.pack(PackedEngineGameTests.design(helper), PackSize.HALF);
+		pack.pack(PackedEngineGameTests.design(helper), PackSize.THIRD);
 		BlockPos starter = PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
 		// Left to run by itself before the switch: what carries on is the engine, not its starter
 		helper.runAfterDelay(150, () -> PackRigs.clear(helper, starter));
@@ -127,7 +127,7 @@ public class PackWearGameTests {
 			.setValue(ProperWaterloggedBlock.WATERLOGGED, false));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
 		helper.assertTrue(pack.summary() == null, "A pack with no engine has no figures to send");
-		pack.pack(PackedEngineGameTests.design(helper), PackSize.QUARTER);
+		pack.pack(PackedEngineGameTests.design(helper), PackSize.FIFTH);
 		helper.runAfterDelay(120, () -> {
 			EngineSummary figures = pack.summary();
 			helper.assertTrue(figures != null, "A running pack keeps what its engine reports: engine " + pack.engine() + ", refused " + pack.refused()
@@ -143,7 +143,7 @@ public class PackWearGameTests {
 				.registryAccess());
 			EngineSummary received = client.summary();
 			helper.assertTrue(received != null && !received.differsFrom(figures), "The client reads the same figures: " + received);
-			helper.assertTrue(client.size() == PackSize.QUARTER, "and the size: " + client.size());
+			helper.assertTrue(client.size() == PackSize.FIFTH, "and the size: " + client.size());
 			helper.succeed();
 		});
 	}

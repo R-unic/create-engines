@@ -144,8 +144,13 @@ final class ShowcaseRunFilmPacks {
 
 	/** Sets a pack down with its casing's lowest corner at {@code corner}, and returns the cell its shaft leaves by. */
 	static BlockPos place(ServerLevel level, BlockPos corner, PackedDesign design, PackSize size) {
+		return placeByShaft(level, corner.offset(PackedEngine.casing(level, design, size)
+			.shaft()), design, size);
+	}
+
+	/** Sets a pack down with its shaft leaving by the cell at {@code pos}. */
+	static BlockPos placeByShaft(ServerLevel level, BlockPos pos, PackedDesign design, PackSize size) {
 		PackCasing casing = PackedEngine.casing(level, design, size);
-		BlockPos pos = corner.offset(casing.shaft());
 		level.setBlock(pos, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(PackedEngineBlock.FACING, Direction.EAST), Block.UPDATE_ALL);
 		if (level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack)

@@ -118,7 +118,7 @@ public class PackCompatGameTests {
 			PackedEngine running = PackStoresGameTests.start(helper, design);
 			String problem = PackStoresGameTests.role(running, design, state -> state.is(vessel)) != PackRules.Role.FLUID
 				? "a vessel on a fuel pipe is not taken as the pack's tank" : null;
-			PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+			PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.THIRD);
 			String refused = problem;
 			helper.runAfterDelay(100, () -> {
 				String found = refused;
@@ -186,7 +186,7 @@ public class PackCompatGameTests {
 			PackedEngine running = PackStoresGameTests.start(helper, design);
 			String problem = PackStoresGameTests.role(running, design, state -> state.is(silo)) != PackRules.Role.CARRIED
 				? "a silo against the engine is not carried" : null;
-			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.QUARTER);
+			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.FIFTH);
 			helper.runAfterDelay(40, () -> {
 				String found = problem;
 				PackedDesign ran = pack.currentDesign();
@@ -243,7 +243,7 @@ public class PackCompatGameTests {
 				else if (!inside.equals(running.ports()
 					.output()))
 					found = "the shaft at the end of the chain is not the pack's output: " + running.ports();
-				PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.HALF);
+				PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.THIRD);
 				String turns = found;
 				helper.runAfterDelay(40, () -> {
 					PackedDesign ran = pack.currentDesign();

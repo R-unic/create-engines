@@ -119,17 +119,17 @@ public class BenchtopDesignerGameTests {
 	public static void aSurvivalPlayerPaysForEveryPartAndLosesNothingWhenShort(GameTestHelper helper) throws BlueprintException {
 		RecordedBlueprint recorded = recordedTestEngine(helper);
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-		BenchtopDesigner.Result empty = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.HALF);
+		BenchtopDesigner.Result empty = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.THIRD);
 		helper.assertTrue(empty.status() == BenchtopDesigner.Status.MISSING && !empty.lines()
 			.isEmpty() && empty.packed()
 				.isEmpty(), "Empty-handed, the designer lists what is missing and makes nothing: " + empty);
 
 		giveWhatItCosts(player, recorded);
-		BenchtopDesigner.Result bare = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.QUARTER);
+		BenchtopDesigner.Result bare = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.FIFTH);
 		helper.assertTrue(bare.status() == BenchtopDesigner.Status.MISSING && bare.lines()
 			.size() == 1, "Every part and no casing is still short of the casing: " + bare);
 		player.getInventory()
-			.add(new ItemStack(CEPackItems.QUARTER_PACK_CASING.get()));
+			.add(new ItemStack(CEPackItems.FIFTH_PACK_CASING.get()));
 		int all = carried(player);
 		// One part short: refused, nothing taken
 		ItemStack taken = ItemStack.EMPTY;
@@ -142,13 +142,13 @@ public class BenchtopDesignerGameTests {
 				break;
 			}
 		}
-		BenchtopDesigner.Result short1 = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.QUARTER);
+		BenchtopDesigner.Result short1 = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.FIFTH);
 		helper.assertTrue(short1.status() == BenchtopDesigner.Status.MISSING, "One part short is refused: " + short1);
 		helper.assertTrue(carried(player) == all - 1, "A refused pack takes nothing");
 		player.getInventory()
 			.add(taken);
 
-		BenchtopDesigner.Result done = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.QUARTER);
+		BenchtopDesigner.Result done = BenchtopDesigner.pack(player, helper.getLevel(), recorded, PackSize.FIFTH);
 		helper.assertTrue(done.status() == BenchtopDesigner.Status.PACKED, "With every part, it packs: " + done);
 		helper.assertTrue(carried(player) == 0, "Every part and the casing are taken: " + carried(player) + " left");
 		helper.succeed();
@@ -163,7 +163,7 @@ public class BenchtopDesignerGameTests {
 
 		// A cylinder alone is no engine
 		BenchtopDesigner.Result none = BenchtopDesigner.pack(player, helper.getLevel(), recorded(new Blueprint("Lone", "", List.of(BlueprintRigs.part(0, 0, 0)), null), "Lone"),
-			PackSize.HALF);
+			PackSize.THIRD);
 		helper.assertTrue(none.status() == BenchtopDesigner.Status.REFUSED && none.reason() == PackRules.Reason.NO_ENGINE,
 			"A lone cylinder holds no engine: " + none);
 
@@ -172,12 +172,12 @@ public class BenchtopDesignerGameTests {
 		List<Blueprint.Part> parts = new ArrayList<>(one.parts());
 		for (Blueprint.Part part : one.parts())
 			parts.add(new Blueprint.Part(part.x(), part.y(), part.z() + 12, part.block(), part.state(), part.dials()));
-		BenchtopDesigner.Result two = BenchtopDesigner.pack(player, helper.getLevel(), recorded(new Blueprint("Two", "", parts, null), "Two"), PackSize.HALF);
+		BenchtopDesigner.Result two = BenchtopDesigner.pack(player, helper.getLevel(), recorded(new Blueprint("Two", "", parts, null), "Two"), PackSize.THIRD);
 		helper.assertTrue(two.status() == BenchtopDesigner.Status.REFUSED && two.reason() == PackRules.Reason.SEVERAL_ENGINES && !two.lines()
 			.isEmpty(), "Two engines are refused and the second's blocks are marked: " + two);
 
 		// Damaged text is a damaged blueprint
-		BenchtopDesigner.Result bad = BenchtopDesigner.pack(player, helper.getLevel(), new RecordedBlueprint("CEBP2:not a blueprint", "Bad", 1), PackSize.HALF);
+		BenchtopDesigner.Result bad = BenchtopDesigner.pack(player, helper.getLevel(), new RecordedBlueprint("CEBP2:not a blueprint", "Bad", 1), PackSize.THIRD);
 		helper.assertTrue(bad.status() == BenchtopDesigner.Status.BAD_BLUEPRINT, "Damaged text is refused: " + bad);
 
 		helper.assertTrue(carried(player) == all, "A refusal takes nothing");
@@ -191,7 +191,7 @@ public class BenchtopDesignerGameTests {
 		Player player = helper.makeMockPlayer(GameType.CREATIVE);
 		var level = helper.getLevel();
 
-		// A sneaking empty hand turns the size through 1/2, 1/4, 1/8 and round again
+		// A sneaking empty hand turns the size through 1/3, 1/5, 1/9 and round again
 		player.setShiftKeyDown(true);
 		PackSize[] seen = new PackSize[4];
 		seen[0] = BenchtopDesignerBlock.sizeOf(helper.getBlockState(DESIGNER));
@@ -200,8 +200,8 @@ public class BenchtopDesignerGameTests {
 				.useWithoutItem(level, player, hit(helper, DESIGNER));
 			seen[i] = BenchtopDesignerBlock.sizeOf(helper.getBlockState(DESIGNER));
 		}
-		helper.assertTrue(seen[0] == PackSize.HALF && seen[1] == PackSize.QUARTER && seen[2] == PackSize.EIGHTH && seen[3] == PackSize.HALF,
-			"The size cycles 1/2, 1/4, 1/8, 1/2: " + List.of(seen));
+		helper.assertTrue(seen[0] == PackSize.THIRD && seen[1] == PackSize.FIFTH && seen[2] == PackSize.NINTH && seen[3] == PackSize.THIRD,
+			"The size cycles 1/3, 1/5, 1/9, 1/3: " + List.of(seen));
 
 		// A blank blueprint does nothing; a recorded one packs at the size it is set to
 		helper.getBlockState(DESIGNER)
@@ -221,7 +221,7 @@ public class BenchtopDesignerGameTests {
 		ItemStack made = packOf(player);
 		helper.assertTrue(!made.isEmpty(), "The designer hands over a Packed Engine");
 		helper.assertTrue(made.get(CEComponents.PACKED_DESIGN.get())
-			.getInt("PackSize") == PackSize.QUARTER.ordinal(), "It is packed at the size the designer was set to");
+			.getInt("PackSize") == PackSize.FIFTH.ordinal(), "It is packed at the size the designer was set to");
 		helper.succeed();
 	}
 }

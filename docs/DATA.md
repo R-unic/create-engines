@@ -277,9 +277,9 @@ the size's **pack casing** item. New in 3.0. The mod ships these figures:
 ```json
 {
   "values": {
-    "create_engines:half_pack_casing": { "output": 0.6, "fuel": 1.1, "cooling": 0.24 },
-    "create_engines:quarter_pack_casing": { "output": 0.35, "fuel": 1.2, "cooling": 0.15 },
-    "create_engines:eighth_pack_casing": { "output": 0.2, "fuel": 1.35, "cooling": 0.09 }
+    "create_engines:third_pack_casing": { "output": 0.44, "fuel": 1.15, "cooling": 0.18 },
+    "create_engines:fifth_pack_casing": { "output": 0.29, "fuel": 1.24, "cooling": 0.13 },
+    "create_engines:ninth_pack_casing": { "output": 0.18, "fuel": 1.38, "cooling": 0.08 }
   }
 }
 ```

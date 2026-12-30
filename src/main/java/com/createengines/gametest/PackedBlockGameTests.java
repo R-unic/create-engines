@@ -74,7 +74,7 @@ public class PackedBlockGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 600)
 	public static void aPackedBlockTurnsTheShaftOnItsFace(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.THIRD);
 		helper.runAfterDelay(300, () -> {
 			PackedEngine engine = pack.engine();
 			helper.assertTrue(engine != null && !pack.refused(), "The pack should be running its design");
@@ -90,7 +90,7 @@ public class PackedBlockGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 800)
 	public static void aPackedBlockKeepsWhatItBurntThroughASave(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.THIRD);
 		BlockPos copy = PACK.offset(0, 0, 4);
 		int[] fuel = new int[2];
 		helper.runAfterDelay(2, () -> fuel[0] = headOf(pack.engine()).tank()
@@ -105,7 +105,7 @@ public class PackedBlockGameTests {
 			PackedEngineBlockEntity loaded = (PackedEngineBlockEntity) helper.getBlockEntity(copy);
 			loaded.loadWithComponents(saved, helper.getLevel()
 				.registryAccess());
-			helper.assertTrue(loaded.design() != null && loaded.size() == PackSize.HALF, "The design and its size come back");
+			helper.assertTrue(loaded.design() != null && loaded.size() == PackSize.THIRD, "The design and its size come back");
 			helper.runAfterDelay(2, () -> {
 				helper.assertTrue(loaded.engine() != null, "The loaded pack starts its engine");
 				int again = headOf(loaded.engine()).tank()
@@ -119,7 +119,7 @@ public class PackedBlockGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 800)
 	public static void aBrokenPackDropsItsDesignAndPlacingItBringsItBack(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.QUARTER);
+		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.FIFTH);
 		helper.runAfterDelay(300, () -> {
 			int burnt = headOf(pack.engine()).tank()
 				.getFluidAmount();
@@ -131,7 +131,7 @@ public class PackedBlockGameTests {
 			helper.setBlock(again, packState(false));
 			PackedEngineBlockEntity placed = (PackedEngineBlockEntity) helper.getBlockEntity(again);
 			placed.applyComponentsFromItemStack(drops.get(0));
-			helper.assertTrue(placed.design() != null && placed.size() == PackSize.QUARTER, "The placed pack has its design and its size");
+			helper.assertTrue(placed.design() != null && placed.size() == PackSize.FIFTH, "The placed pack has its design and its size");
 			helper.runAfterDelay(2, () -> {
 				helper.assertTrue(placed.engine() != null, "The placed pack runs");
 				helper.assertTrue(headOf(placed.engine()).tank()
@@ -143,7 +143,7 @@ public class PackedBlockGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 3000)
 	public static void aPackThatRanDryNeedsItsStarterOnceItHasFuel(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = packAt(helper, PACK, false, PackedEngineGameTests.design(helper), PackSize.THIRD);
 		FluidStack[] fuel = new FluidStack[1];
 		helper.runAfterDelay(100, () -> {
 			PackRigs.clear(helper, PackRigs.starterAt(pack));
@@ -183,7 +183,7 @@ public class PackedBlockGameTests {
 
 	@GameTest(template = "empty_large", batch = "pack-block", timeoutTicks = 400)
 	public static void aWaterloggedPackDoesNotRun(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = packAt(helper, PACK, true, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = packAt(helper, PACK, true, PackedEngineGameTests.design(helper), PackSize.THIRD);
 		helper.runAfterDelay(150, () -> {
 			helper.assertTrue(pack.engine() == null, "A pack under water does not start its engine");
 			helper.assertTrue(pack.getSpeed() == 0 && pack.calculateAddedStressCapacity() == 0, "A pack under water offers nothing");

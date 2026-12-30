@@ -12,8 +12,8 @@ import com.createengines.content.pack.PackSize;
 
 /**
  * Benchtop designer, stage 5 (docs/ROADMAP-3.0.md): a pack sheds its heat through a small surface, so under a sustained full
- * load it overheats, short of the temperature that breaks parts, and a half-size piston four does not out-work the full-size
- * twin rotary that fills as many blocks (4 x 2 x 2).
+ * load it overheats, short of the temperature that breaks parts, and a third-size piston four, the strongest pack of it,
+ * does not out-work a full-size twin rotary.
  */
 class PackHeatTest {
 
@@ -103,12 +103,12 @@ class PackHeatTest {
 	}
 
 	@Test
-	void aHalfSizeFourDoesNotOutWorkTheTwinRotaryThatFillsAsManyBlocks() {
+	void aThirdSizeFourDoesNotOutWorkATwinRotary() {
 		Soaked rotary = twinRotor();
 		for (CylinderSpec spec : new CylinderSpec[] {CylinderSpec.CRUDE, CylinderSpec.build(true, true, true, true)}) {
-			Soaked packed = pack(spec, PackSize.HALF);
+			Soaked packed = pack(spec, PackSize.THIRD);
 			assertTrue(packed.sustained() <= rotary.sustained(),
-				"A half-size four sustains " + packed.sustained() + " against the twin rotary's " + rotary.sustained());
+				"A third-size four sustains " + packed.sustained() + " against the twin rotary's " + rotary.sustained());
 		}
 	}
 }

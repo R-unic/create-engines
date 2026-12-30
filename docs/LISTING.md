@@ -59,7 +59,7 @@ ideally coolant. Exhaust heat can be put to work on basins and Create boilers.
 ## Tools
 
 - **Bank Builder** lays out a whole bank of cylinders in one click.
-- **Benchtop Designer** packs a whole engine into a small block, at a half, a quarter or an eighth of its size, running and drawn
+- **Benchtop Designer** packs a whole engine into a small block, at a third, a fifth or a ninth of its size, running and drawn
   in miniature, and prints it as a plan for a Deployer line.
 - **Timing Tool** sets the firing order and can tune every injector at once. A CC: Tweaked computer (`firingorder`) or a
   Display Link shows the order it runs in.
@@ -229,9 +229,11 @@ changes how an existing engine behaves says so in its changelog. More on
   parts and sets pack sizes and valve timing without a JSON file, and says which entry is wrong. Refining recipes gain a typed
   form, `event.recipes.create_engines.refining(product, feed).heat().speed().catalyst()`; the one-object form works as before.
 - New, **small engines: the Benchtop Designer and the Packed Engine**. The designer packs a whole engine into
-  a **Packed Engine**, a block that takes the engine's shape at a half, a quarter or an eighth of its size, shows it running
-  in miniature, its tanks filling and emptying, takes fuel from a pipe and turns a shaft. It makes 60, 35 or 20 percent of the full engine's output, burns
-  10, 20 or 35 percent more fuel for each SU and sheds only 24, 15 or 9 percent of the heat the full engine would, from its
+  a **Packed Engine**, a block that takes the engine's shape at a third, a fifth or a ninth of its size, shows it running
+  in miniature, its tanks filling and emptying, takes fuel from a pipe and turns a shaft. The miniature stands in the middle of
+  its blocks, moved over so that its shaft lines up with the shaft outside wherever it can without taking up more room: an engine
+  three blocks wide with its crank in the middle fills one block at a third, dead centre. It makes 44, 29 or 18 percent of the full engine's output, burns
+  15, 24 or 38 percent more fuel for each SU and sheds only 18, 13 or 8 percent of the heat the full engine would, from its
   block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were. It reaches away from you, so
   walk round the pack to turn where it goes: with a wrench in hand the space is outlined, anything in the way in red. Right-click
@@ -274,7 +276,7 @@ changes how an existing engine behaves says so in its changelog. More on
   serviced where it stands**: use a Service Kit or a new part on it and it goes to the part aimed at, or, if that one has no
   use for it, to the worst that has, for the same cost as at full size. The part taken out comes back to you, a thrown rod's
   wreck is cleared and refitted the same way, and nothing is unpacked. A datapack can
-  retune what each size costs, and there is an advancement for working an eighth-size pack.
+  retune what each size costs, and there is an advancement for working a ninth-size pack.
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
   out blocks with the parts in your hand. Beside the view it lists what is wrong with the build, worst first, from a
@@ -319,7 +321,7 @@ changes how an existing engine behaves says so in its changelog. More on
   with Create work inside a pack, among them the flanged cogwheels and chains of Create: Bits 'n' Bobs, and so do Create:
   Connected's Fluid Vessels (as tanks) and Item Silos, which keep what they hold.
   Every pack also takes a **pack casing** of its size, crafted from brass, with a precision mechanism for each smaller step and
-  a sturdy sheet for the eighth; unpacking gives it back. For a sheet of paper the designer prints what stands on it as an
+  a sturdy sheet for the ninth; unpacking gives it back. For a sheet of paper the designer prints what stands on it as an
   **Engine Plan**: a Deployer holding the plan to a casing on a belt or a Depot starts the engine, and Deployers holding the
   parts it asks for, all new ones, finish it; the part it takes next is drawn in the corner of its slot. A plan also builds by hand on the designer, and a half-built engine used on the
   designer comes apart again.

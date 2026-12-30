@@ -130,7 +130,7 @@ public class FreePowerGameTests {
 		helper.setBlock(at, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(at);
-		pack.pack(PackedEngineGameTests.design(helper), PackSize.HALF);
+		pack.pack(PackedEngineGameTests.design(helper), PackSize.THIRD);
 		Direction face = helper.getBlockState(at)
 			.getValue(DirectionalKineticBlock.FACING);
 		helper.setBlock(at.relative(face), AllBlocks.SHAFT.getDefaultState()

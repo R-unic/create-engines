@@ -98,12 +98,16 @@ public final class PackView {
 	}
 
 	/** The outline of the casing's cell at {@code cell}, counted from the casing's corner, at {@code size}; empty where nothing is. */
-	public VoxelShape outline(PackSize size, BlockPos cell) {
+	public VoxelShape outline(PackSize size, PackCasing casing, BlockPos cell) {
 		VoxelShape known = cells.get(cell);
 		if (known != null)
 			return known;
 		VoxelShape shape = Shapes.empty();
-		for (double[] box : PackOutline.cell(boxes(), size.divisor(), new int[] {cell.getX(), cell.getY(), cell.getZ()}))
+		int[] inset = {casing.inset()
+			.getX(), casing.inset()
+				.getY(), casing.inset()
+					.getZ()};
+		for (double[] box : PackOutline.cell(boxes(), inset, size.divisor(), new int[] {cell.getX(), cell.getY(), cell.getZ()}))
 			shape = Shapes.or(shape, Shapes.box(box[0], box[1], box[2], box[3], box[4], box[5]));
 		shape = shape.optimize();
 		cells.put(cell.immutable(), shape);

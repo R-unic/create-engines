@@ -60,7 +60,7 @@ public class PackPortsGameTests {
 		IFluidHandler before = helper.getLevel()
 			.getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(PACK), Direction.WEST);
 		helper.assertTrue(before != null && before.getTanks() == 0, "A pack that has not started holds no tanks");
-		pack.pack(PackedEngineGameTests.design(helper), PackSize.HALF);
+		pack.pack(PackedEngineGameTests.design(helper), PackSize.THIRD);
 		helper.runAfterDelay(20, () -> {
 			PackedEngine engine = pack.engine();
 			helper.assertTrue(engine != null, "The pack should be running");
@@ -158,7 +158,7 @@ public class PackPortsGameTests {
 					if (!helper.getBlockState(new BlockPos(x, y, z))
 						.isAir())
 						blocks.add(helper.absolutePos(new BlockPos(x, y, z)));
-		PackCasing casing = PackedEngine.casing(helper.getLevel(), PackedDesign.capture(helper.getLevel(), blocks), PackSize.HALF);
+		PackCasing casing = PackedEngine.casing(helper.getLevel(), PackedDesign.capture(helper.getLevel(), blocks), PackSize.THIRD);
 		helper.assertTrue(casing.face() == Direction.EAST && casing.shaft()
 			.getX() == casing.cells()
 				.getX() - 1,

@@ -387,8 +387,8 @@ final class VisualSmokeTestDesigner {
 		PartPayment bill = new PartPayment();
 		bill.add(CEBlocks.CYLINDER.asStack());
 		bill.add(CEBlocks.CYLINDER_HEAD.asStack());
-		return PackPlan.assembly(PackPlan.write(PackedEngineBlockEntity.packedTag(design, PackSize.HALF,
-			PackedEngine.casing(level, design, PackSize.HALF)), bill));
+		return PackPlan.assembly(PackPlan.write(PackedEngineBlockEntity.packedTag(design, PackSize.THIRD,
+			PackedEngine.casing(level, design, PackSize.THIRD)), bill));
 	}
 
 	/** Puts a stack on the cursor. */

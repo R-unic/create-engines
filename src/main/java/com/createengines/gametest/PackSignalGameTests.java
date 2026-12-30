@@ -104,7 +104,7 @@ public class PackSignalGameTests {
 	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
 	public static void aPackControllerOpensAThrottleBuriedInTheDesign(GameTestHelper helper) {
 		PackedDesign design = design(helper);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.THIRD);
 		PackControllerBlockEntity controller = controller(helper, pack, ControlTarget.THROTTLE);
 		double[] idle = new double[1];
 		helper.runAfterDelay(20, () -> {
@@ -134,7 +134,7 @@ public class PackSignalGameTests {
 	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
 	public static void aPackControllerWorksOnlyTheKindItIsSetTo(GameTestHelper helper) {
 		PackedDesign design = design(helper);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.THIRD);
 		PackControllerBlockEntity controller = controller(helper, pack, ControlTarget.FUEL_CUT);
 		BlockPos cam = inDesign(design, CEBlocks.CAM_LOBE.get());
 		double[] idle = new double[1];
@@ -160,7 +160,7 @@ public class PackSignalGameTests {
 	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
 	public static void aBrokenPackLetsItsControllerGo(GameTestHelper helper) {
 		PackedDesign design = design(helper);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.THIRD);
 		PackControllerBlockEntity controller = controller(helper, pack, ControlTarget.THROTTLE);
 		helper.runAfterDelay(20, () -> {
 			helper.assertTrue(controller.parts() == 1, "It works the one throttle: " + controller.parts());
@@ -176,7 +176,7 @@ public class PackSignalGameTests {
 	@GameTest(template = "empty", batch = "pack-signals", timeoutTicks = 200)
 	public static void redstoneStoodAgainstAPackItselfReachesNothingInside(GameTestHelper helper) {
 		PackedDesign design = design(helper);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.THIRD);
 		double[] idle = new double[1];
 		helper.runAfterDelay(20, () -> {
 			idle[0] = opening(helper, pack, design);

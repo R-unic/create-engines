@@ -46,7 +46,7 @@ public class PackStartingGameTests {
 		helper.setBlock(at, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(at);
-		pack.pack(design, PackSize.HALF);
+		pack.pack(design, PackSize.THIRD);
 		return pack;
 	}
 
@@ -115,9 +115,9 @@ public class PackStartingGameTests {
 			.getY();
 		helper.assertTrue(pack.casing()
 			.cells()
-			.getZ() == 2, "The loop and the outside starter each take one of two rows");
-		int otherZ = own.getZ() == corner.getZ() ? corner.getZ() + 1 : corner.getZ();
-		Direction loopSide = own.getZ() == corner.getZ() ? Direction.NORTH : Direction.SOUTH;
+			.getX() >= 3, "The loop and the outside starter stand a cell apart along the casing");
+		int otherX = own.getX() == corner.getX() ? corner.getX() + 2 : corner.getX();
+		Direction loopSide = Direction.NORTH;
 
 		// Out of the shaft face, up, over and down into a second starter on top of the pack's own column
 		BlockPos out = own.relative(face);
@@ -130,7 +130,7 @@ public class PackStartingGameTests {
 		BlockPos looped = new BlockPos(own.getX(), top, own.getZ());
 		PackRigs.starter(helper, looped, 0, loopSide);
 
-		BlockPos outside = new BlockPos(own.getX(), top, otherZ);
+		BlockPos outside = new BlockPos(otherX, top, own.getZ());
 		PackRigs.starter(helper, outside, TestEngine.MOTOR_RPM, loopSide.getOpposite());
 		helper.runAfterDelay(100, () -> {
 			StarterBlockEntity fed = starterIn(helper, looped);
@@ -208,7 +208,8 @@ public class PackStartingGameTests {
 		helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR);
 		PackedEngineBlockEntity pack = packAt(helper, PACK, capture(helper));
 		PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
-		helper.runAfterDelay(300, () -> {
+		// While it charges: by tick 280 the battery is full and it asks for nothing
+		helper.runAfterDelay(200, () -> {
 			float stress = inside(pack, AlternatorBlockEntity.class).calculateStressApplied();
 			AllConfigs.server().kinetics.maxRotationSpeed.set(originalMax);
 			GameTestConfig.save(CEConfig.RPM_SCALE, originalScale);

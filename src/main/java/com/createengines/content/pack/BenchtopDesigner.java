@@ -177,7 +177,7 @@ public final class BenchtopDesigner {
 		}
 	}
 
-	/** "1/2", "1/4" or "1/8". */
+	/** "1/3", "1/5" or "1/9". */
 	public static String sizeName(PackSize size) {
 		return "1/" + size.divisor();
 	}

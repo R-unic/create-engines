@@ -21,7 +21,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 /**
- * The works' truck, on Create Aeronautics' Offroad wheels: a green lorry whose whole engine is one half-size pack, a crankcase two-stroke
+ * The works' truck, on Create Aeronautics' Offroad wheels: a green lorry whose whole engine is one third-size pack, a crankcase two-stroke
  * triple that burns the plant oil in the tank behind the windscreen. Its shaft goes back through a clutch to the rear axle; the
  * starter is against the pack's nose with the hand crank out in front, as on the first cars. It stands on the track outside the
  * shop, is cranked, and drives off when the lever lets the clutch in. This is its running gear; the bodywork over it is
@@ -37,9 +37,10 @@ final class ShowcaseRunFilmTruck {
 	static final int CAB = 4;
 	private static final int CLUTCH = 6;
 	static final int DASH = 7;
-	/** The pack is four long, three wide and two high. */
+	/** Where the bonnet begins, and the cell the pack's shaft leaves by behind it: the pack is three long, two wide and one high. */
 	static final int PACK = 8;
-	static final int NOSE = 12;
+	private static final int SHAFT = PACK + 1;
+	static final int NOSE = SHAFT + 3;
 	static final BlockPos LEVER = new BlockPos(CLUTCH, 2, 1);
 	private static final BlockPos STARTER = new BlockPos(NOSE, 1, 0);
 	/** The box the truck fits in, wheels, crank and lamps with it. */
@@ -62,12 +63,12 @@ final class ShowcaseRunFilmTruck {
 			return;
 		BlockPos at = corner.offset(TAIL);
 		for (int x = 0; x <= NOSE; x++)
-			if (x < PACK || x == NOSE)
+			if (x < SHAFT || x == NOSE)
 				ShowcaseRunFilmYard.across(level, at, x, 1, ShowcaseRunFilmTrain.frame());
 		// The chassis, which the engine lies on between the cab and the nose
 		for (int x = CAB; x < NOSE; x++)
 			ShowcaseRunFilmYard.across(level, at, x, 0, ShowcaseRunFilmTrain.slab(Blocks.POLISHED_DEEPSLATE_SLAB, SlabType.TOP));
-		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK, 1, -1), ShowcaseRunFilmPacks.triple, PackSize.HALF);
+		pack = ShowcaseRunFilmPacks.placeByShaft(level, at.offset(SHAFT, 1, 0), ShowcaseRunFilmPacks.triple, PackSize.THIRD);
 		drive(level, at);
 		ShowcaseRunFilmTruckBody.build(level, at);
 		ShowcaseRunFilmBank.build(level, corner);
@@ -83,6 +84,7 @@ final class ShowcaseRunFilmTruck {
 
 	/** From the pack's shaft back: the fuel pump's cogwheel, the clutch, a chain drive to one side, a gearbox and a chain drive to the axle. */
 	private static void drive(ServerLevel level, BlockPos at) {
+		set(level, at, PACK, 1, 0, axisX(AllBlocks.SHAFT.getDefaultState()));
 		set(level, at, DASH, 1, 0, axisX(AllBlocks.COGWHEEL.getDefaultState()));
 		set(level, at, CLUTCH, 1, 0, axisX(AllBlocks.CLUTCH.getDefaultState()));
 		// The lever's block powers the clutch beside it, which then lets go
@@ -103,11 +105,12 @@ final class ShowcaseRunFilmTruck {
 			ShowcaseRunRover.wheel(level, at.offset(x, 1, 1), Direction.SOUTH);
 		}
 		ShowcaseRunFilmPacks.handStart(level, at.offset(STARTER), Direction.WEST);
-		// The tank stands behind the pump, which pushes straight into the pack
+		// The tank stands behind the pump, which pushes over the pack and down into it
 		set(level, at, CLUTCH, 2, 0, AllBlocks.FLUID_TANK.getDefaultState());
 		ShowcaseRunWorks.stockTank(level, at.offset(CLUTCH, 2, 0), new FluidStack(CEFluids.PLANT_OIL.get()
 			.getSource(), 8000));
 		ShowcaseRunWorks.pump(level, at, DASH, 2, 0, Direction.EAST);
+		ShowcaseRunWorks.pipes(level, at, new int[][] {{PACK, 2, 0}, {SHAFT, 2, 0}});
 	}
 
 	static void crank(ServerLevel level, BlockPos corner) {

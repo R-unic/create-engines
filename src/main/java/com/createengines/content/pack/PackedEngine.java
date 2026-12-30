@@ -324,9 +324,9 @@ public final class PackedEngine {
 		return rebuilds;
 	}
 
-	/** What is heard and seen in the design comes out in the world from here on, at the pack's size; until then nobody notices it. */
-	public void open(Level world, BlockPos corner) {
-		design.open(new DesignOutlet(world, CORNER, Vec3.atLowerCornerOf(corner), 1.0 / size.divisor(), size.loudness(), size.pitch()));
+	/** What is heard and seen in the design comes out in the world from here on, at the pack's size and from {@code origin}; until then nobody notices it. */
+	public void open(Level world, Vec3 origin) {
+		design.open(new DesignOutlet(world, CORNER, origin, 1.0 / size.divisor(), size.loudness(), size.pitch()));
 	}
 
 	/** The pack is gone from the world, or measured: lets go of what the game keeps of its level. It does nothing from then on. */

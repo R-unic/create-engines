@@ -20,7 +20,7 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that takes ore off a depot under a barrel of raw iron and drops it between the wheels. A tower roof stands over the crusher |
 | x -26, along the west wall | The mill race: a pond, a sluice, a water wheel two blocks wide, and the stream that runs on under the railway to a pool |
 | x -18 to 6, z 11 to 12 | The loading dock, where the output belt's funnel feeds a Portable Storage Interface. The donkey engine that starts locomotives stands at its west end |
-| x 1 to 16, z -19 to -9 | The fitter's shop, across the yard from the hero: a Benchtop Designer on its bench with an engine drawn up on it, and that same engine at quarter size on a stand, turning a saw that cuts plain Cylinders into Ported ones |
+| x 1 to 16, z -19 to -9 | The fitter's shop, across the yard from the hero: a Benchtop Designer on its bench with an engine drawn up on it, and that same engine at a fifth of its size on a stand, turning a saw that cuts plain Cylinders into Ported ones |
 | x 22 to 35, z 2 to 12 | The sleeper mill beside the line, east of the yard: one big crude two-stroke on plant oil, sawing logs for the railway |
 | x 2 to 46, z -7 to -3 | The rutted track past the shop, where the works' truck stands, with a loading bank as high as its bed beside its tail |
 | z 15 | The railway: past the dock, over the stream on an iron bridge, west over the meadow on ballast and out across the low land on a stone viaduct. It runs on 460 blocks west and 230 east of the engine's corner, past anything a camera draws, so neither end is ever seen |
@@ -48,7 +48,7 @@ plate through the interface, and leaves over the viaduct. Its frame is three blo
 the body's thin sheets go outside that.
 
 **The truck** is a green lorry on wheels from [Create Aeronautics](https://modrinth.com/mod/create-aeronautics)' Offroad, with the
-shop's Ported Cylinders on its bed. Its whole engine is one half-size packed engine under a long bonnet with louvred sides, with the hand crank out
+shop's Ported Cylinders on its bed. Its whole engine is one third-size packed engine under a long bonnet with louvred sides, with the hand crank out
 in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the job begins and shut in at its end. That takes longer
 than a shot, so the take's shot begins with the sides on and the first of the lid, and ends on the last casing and the builder coming down. The truck is loaded from the loading bank, over the boards of that side, which lie folded
 down until the last barrel is on.
@@ -80,7 +80,7 @@ All of these mods are other people's work, and the video credits them.
 | Where | What it is |
 | --- | --- |
 | Sleeper mill | One crude Ported Cylinder that breathes through its crankcase and burns the plant oil that also oils it, by one pipe |
-| Truck, and the dock's donkey engine | Three of those, packed at half size. The two are the same design |
+| Truck, and the dock's donkey engine | Three of those, packed at a third of their size. The two are the same design |
 | Locomotive | Three Precision Ported Cylinders with exhaust valves on a camshaft at the crank's own speed, blown by a Supercharger: the kind the big American locomotives had |
 
 ## Nothing is faked

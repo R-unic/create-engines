@@ -31,6 +31,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * A packed engine as it looks (benchtop designer, docs/ROADMAP-3.0.md): the design itself at its size, over the whole casing.
@@ -66,9 +67,11 @@ public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBl
 		BlockPos corner = casing.corner(pack.getBlockPos());
 		float scale = 1f / pack.size()
 			.divisor();
+		Vec3 origin = casing.origin(pack.getBlockPos(), pack.size())
+			.subtract(Vec3.atLowerCornerOf(pack.getBlockPos()));
 		BlockPos from = corner.subtract(pack.getBlockPos());
 		ms.pushPose();
-		ms.translate(from.getX(), from.getY(), from.getZ());
+		ms.translate(origin.x, origin.y, origin.z);
 		ms.scale(scale, scale, scale);
 		miniature.blocks(ms, buffer, light);
 

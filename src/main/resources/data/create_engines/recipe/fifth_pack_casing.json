@@ -2,23 +2,23 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "S": {
-      "item": "create:sturdy_sheet"
+    "B": {
+      "item": "create:brass_sheet"
     },
-    "Q": {
-      "item": "create_engines:quarter_pack_casing"
+    "H": {
+      "item": "create_engines:third_pack_casing"
     },
     "P": {
       "item": "create:precision_mechanism"
     }
   },
   "pattern": [
-    "S",
-    "Q",
+    "B",
+    "H",
     "P"
   ],
   "result": {
     "count": 1,
-    "id": "create_engines:eighth_pack_casing"
+    "id": "create_engines:fifth_pack_casing"
   }
 }

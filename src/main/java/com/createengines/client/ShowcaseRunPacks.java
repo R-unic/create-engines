@@ -36,9 +36,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.items.IItemHandler;
 
 /**
- * The trailer's packed engines (benchtop designer): a full-size four at the back of the pad, that engine packed at half, a quarter
- * and an eighth in a row in front of it, each turning a shaft, the Benchtop Designer beside them, and a Deployer line building
- * the half-size pack from its plan, over and over.
+ * The trailer's packed engines (benchtop designer): a full-size four at the back of the pad, that engine packed at a third, a fifth
+ * and a ninth in a row in front of it, each turning a shaft, the Benchtop Designer beside them, and a Deployer line building
+ * the third-size pack from its plan, over and over.
  */
 final class ShowcaseRunPacks {
 
@@ -135,7 +135,7 @@ final class ShowcaseRunPacks {
 				.getX();
 	}
 
-	/** A depot under a powered Deployer, which builds the half-size pack from a plan of the design. */
+	/** A depot under a powered Deployer, which builds the third-size pack from a plan of the design. */
 	private static void line(ServerLevel level, BlockPos at, PackedDesign design) {
 		PartPayment bill = new PartPayment();
 		for (PackedDesign.Entry entry : design.entries()) {
@@ -144,8 +144,8 @@ final class ShowcaseRunPacks {
 			if (!part.isEmpty())
 				bill.add(part);
 		}
-		plan = PackPlan.plan(PackPlan.write(PackedEngineBlockEntity.packedTag(design, PackSize.HALF,
-			PackedEngine.casing(level, design, PackSize.HALF)), bill));
+		plan = PackPlan.plan(PackPlan.write(PackedEngineBlockEntity.packedTag(design, PackSize.THIRD,
+			PackedEngine.casing(level, design, PackSize.THIRD)), bill));
 		level.setBlock(at.offset(DEPOT), AllBlocks.DEPOT.getDefaultState(), Block.UPDATE_ALL);
 		level.setBlock(at.offset(DEPLOYER), AllBlocks.DEPLOYER.getDefaultState()
 			.setValue(DeployerBlock.FACING, Direction.DOWN)
@@ -171,8 +171,8 @@ final class ShowcaseRunPacks {
 		ItemStack on = depot.getHeldItemStack();
 		ItemStack wanted = on.is(CEPackItems.ENGINE_ASSEMBLY.get()) && PackPlan.read(on) != null
 			? new ItemStack(PackPlan.next(PackPlan.read(on))) : plan.copy();
-		if (!on.is(CEPackItems.ENGINE_ASSEMBLY.get()) && !on.is(CEPackItems.HALF_PACK_CASING.get()))
-			depot.setHeldItem(new TransportedItemStack(new ItemStack(CEPackItems.HALF_PACK_CASING.get())));
+		if (!on.is(CEPackItems.ENGINE_ASSEMBLY.get()) && !on.is(CEPackItems.THIRD_PACK_CASING.get()))
+			depot.setHeldItem(new TransportedItemStack(new ItemStack(CEPackItems.THIRD_PACK_CASING.get())));
 		if (holds(hand, wanted))
 			return;
 		for (int slot = 0; slot < hand.getSlots(); slot++)

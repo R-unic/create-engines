@@ -225,7 +225,7 @@ class HitboxFitTest {
 
 	@Test
 	void theBenchtopDesignerFitsItsModelAtEverySize() throws IOException {
-		String[] models = {"block", "block_quarter", "block_eighth"};
+		String[] models = {"block", "block_fifth", "block_ninth"};
 		for (int size = 0; size < models.length; size++) {
 			double[][] shape = PartBoxes.BENCHTOP_DESIGNER[size];
 			fit("benchtop designer " + models[size], shape, "benchtop_designer/" + models[size]);

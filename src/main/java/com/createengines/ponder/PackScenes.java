@@ -54,7 +54,7 @@ public final class PackScenes {
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
-			.text("Use it with an empty hand to build an engine right on the designer, and sneak to change the size: half, a quarter or an eighth. Only one engine packs at a time, and anything that is not part of that engine is refused, with the blocks named.")
+			.text("Use it with an empty hand to build an engine right on the designer, and sneak to change the size: a third, a fifth or a ninth. Only one engine packs at a time, and anything that is not part of that engine is refused, with the blocks named.")
 			.pointAt(util.vector()
 				.topOf(designer))
 			.placeNearTarget();
@@ -109,7 +109,7 @@ public final class PackScenes {
 		scene.overlay()
 			.showControls(util.vector()
 				.topOf(depot), Pointing.RIGHT, 80)
-			.withItem(CEPackItems.HALF_PACK_CASING.asStack());
+			.withItem(CEPackItems.THIRD_PACK_CASING.asStack());
 		scene.overlay()
 			.showControls(util.vector()
 				.blockSurface(deployer, Direction.WEST), Pointing.LEFT, 80)

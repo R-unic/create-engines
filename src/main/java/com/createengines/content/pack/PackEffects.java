@@ -162,11 +162,11 @@ final class PackEffects {
 		if (!shown)
 			return;
 		float small = (float) (0.25 + scale);
-		// Smaller puffs are gone sooner and rise less, or an eighth-size engine smokes as far as a full-size one
+		// Smaller puffs are gone sooner and rise less, or a ninth-size engine smokes as far as a full-size one
 		GasParticleOptions gas = new GasParticleOptions(look.red(), look.green(), look.blue(), look.scale() * small, look.alpha(),
 			look.lift() * small, Math.max(6, Math.round(look.lifetime() * (0.4f + 0.6f * small))))
 				.blown(ExhaustJet.decay(ExhaustJet.firingsPerSecond(engine.firingsPerCycle(), engine.rpm(), exhausts.size())));
-		// Blown out as far as the pack is small, or an eighth-size engine's smoke starts beside it
+		// Blown out as far as the pack is small, or a ninth-size engine's smoke starts beside it
 		double thrown = look.speed() * scale;
 		int puffs = Math.min(2, look.puffs());
 		for (int i = 0; i < puffs; i++) {
@@ -184,7 +184,7 @@ final class PackEffects {
 
 	private static List<Mouth> mouths(PackedEngineBlockEntity pack, PackView view, PackCasing casing, PortKind kind) {
 		List<Mouth> mouths = new ArrayList<>();
-		BlockPos corner = casing.corner(pack.getBlockPos());
+		Vec3 origin = casing.origin(pack.getBlockPos(), pack.size());
 		double scale = 1.0 / pack.size()
 			.divisor();
 		SchematicLevel drawn = view.level();
@@ -199,8 +199,7 @@ final class PackEffects {
 				Vec3 middle = Vec3.atCenterOf(entry.offset())
 					.add(normal.scale(MOUTH))
 					.scale(scale);
-				mouths.add(new Mouth(Vec3.atLowerCornerOf(corner)
-					.add(middle), normal));
+				mouths.add(new Mouth(origin.add(middle), normal));
 			}
 		}
 		return mouths;
