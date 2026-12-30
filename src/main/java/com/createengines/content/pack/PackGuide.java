@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.createengines.content.GoggleLines;
+import com.createengines.engine.sim.Tuning;
 import com.createengines.registry.CELang;
 
 import net.minecraft.ChatFormatting;
@@ -51,6 +52,9 @@ final class PackGuide {
 		say(player, fuel(pack), ChatFormatting.GRAY);
 		say(player, line("pack.help.fluids"), ChatFormatting.GRAY);
 		say(player, line("pack.help.redstone"), ChatFormatting.GRAY);
+		say(player, line("pack.help.look"), ChatFormatting.GRAY);
+		if (Tuning.wearMode)
+			say(player, line("pack.help.service"), ChatFormatting.GRAY);
 		say(player, line("pack.help.unpack", full.getX(), full.getY(), full.getZ()), ChatFormatting.AQUA);
 		say(player, line("pack.help.parts"), ChatFormatting.GRAY);
 	}

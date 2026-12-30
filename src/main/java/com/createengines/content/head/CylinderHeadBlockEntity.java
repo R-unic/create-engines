@@ -296,6 +296,16 @@ public class CylinderHeadBlockEntity extends SmartBlockEntity implements IHaveGo
 		return true;
 	}
 
+	/** A new head is on: whatever had broken or warped the old one is gone. What was fitted in it stays. */
+	public void replaceHead() {
+		broken = false;
+		warped = false;
+		heatSoak = 0;
+		setChanged();
+		sendData();
+		EngineTopology.wearChanged(level, worldPosition);
+	}
+
 	/** The creative Service Kit: the gasket and plug are new again, and a blow, a break and a warp are undone. Returns whether anything changed. */
 	public boolean restore() {
 		boolean failure = blown || broken || warped;

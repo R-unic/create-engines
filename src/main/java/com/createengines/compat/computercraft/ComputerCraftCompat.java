@@ -23,5 +23,10 @@ public final class ComputerCraftCompat {
 			(be, side) -> new EnginePeripheral(be));
 		event.registerBlockEntity(PeripheralCapability.get(), CEBlockEntities.ROTOR_HOUSING.get(),
 			(be, side) -> new EnginePeripheral(be));
+		// A packed engine, from any cell of its casing
+		event.registerBlockEntity(PeripheralCapability.get(), CEBlockEntities.PACKED_ENGINE.get(),
+			(be, side) -> new EnginePeripheral(be));
+		event.registerBlockEntity(PeripheralCapability.get(), CEBlockEntities.PACKED_PART.get(),
+			(be, side) -> new EnginePeripheral(be));
 	}
 }

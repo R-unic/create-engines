@@ -161,6 +161,14 @@ public class BatteryBlockEntity extends SmartBlockEntity implements IHaveGoggleI
 		return true;
 	}
 
+	/** This is now a battery worn this much: a replacement went in where the old one stood. */
+	public void fitWear(double amount) {
+		wear = Wear.clamp(amount);
+		charge = Math.min(charge, capacity());
+		setChanged();
+		sendData();
+	}
+
 	/** The creative Service Kit: the battery holds what a new one does. Returns whether anything changed. */
 	public boolean restore() {
 		if (wear == 0)

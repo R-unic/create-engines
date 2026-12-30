@@ -187,6 +187,13 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- New, **recycling**: the parts that wear can be crushed in Create's Crushing Wheels for some of their materials back. Copper,
+  zinc, brass and gold come out as nuggets and iron as **Engine Scrap**, which a fan washes (best) or smelts into iron
+  nuggets. Pistons, rods, gaskets, spark plugs, Plasma Injection Systems, apex seals, turbochargers, rotor housings and
+  batteries can all be fed in. With the wear mode on a worn one gives less, down to a quarter past 75% wear or if it was broken
+  while failed. With the wear mode on, clearing a thrown rod now leaves **Engine Wreckage**, and breaking a broken or warped
+  head, which gave nothing before, gives a **Scrapped Head**; both can be crushed. The figures are in
+  [RECYCLING.md](RECYCLING.md).
 - New, **two-strokes: the Ported Cylinder**, which fires every turn where a four-stroke fires every other one. A Mechanical
   Saw cuts intake ports into a Cylinder, or into a Precision Cylinder for the precise one. It sits on the same crank throw
   under the same head and takes the same pistons, rings, rod and injectors. With no camshaft its crankcase pumps it: a few
@@ -237,11 +244,18 @@ changes how an existing engine behaves says so in its changelog. More on
   speed at most every half second, not every quarter second as a full engine's may. An Encased Fan built into the design blows on
   its Radiators, and its stress is on the pack's shaft too; a Radiator with a clear line out of the design also takes the air
   from a fan at that side of the casing, and every Radiator in a pack on a moving Sable structure takes its wind. A Black
-  Box in the design records the engine, to be read once it is unpacked. The pack's goggles carry the readouts of the Oil
-  Sump and battery banks inside it, its miniature batteries light their lamps by their charge, and a Display Link against
-  any cell of the casing reads Sump Levels and Battery Charge (several sumps or batteries added up). It
+  Box in the design records the engine, to be read once it is unpacked. In goggles, looking at a part of the miniature
+  outlines it and reads it as the full-size block reads: a sump's oil and coolant, a battery's charge, a head, a cylinder.
+  Looking elsewhere at the pack shows the whole engine, what needs service and its sumps and batteries, and its miniature
+  batteries light their lamps by their charge. A Display Link against any cell of the casing reads the same sources as a
+  crankshaft (state, speed, power, load, temperature, oil, wear and the rest), Sump Levels and Battery Charge (several sumps
+  or batteries added up) and the **Engine Service List**, so a pack built into a vehicle can be watched from the dashboard;
+  a CC: Tweaked computer on any cell is an engine peripheral too, with every part's wear, the service list and the tanks. It
   then runs on, through saves too. One that stalls, runs dry or goes under water stands until it is cranked again,
-  and so does one just put down. In the wear mode a part that fails in a pack is heard and seen at the pack. A datapack can
+  and so does one just put down. In the wear mode a part that fails in a pack is heard and seen at the pack, and **a pack is
+  serviced where it stands**: use a Service Kit or a new part on it and it goes to the part aimed at, or, if that one has no
+  use for it, to the worst that has, for the same cost as at full size. The part taken out comes back to you, a thrown rod's
+  wreck is cleared and refitted the same way, and nothing is unpacked. A datapack can
   retune what each size costs, and there is an advancement for working an eighth-size pack.
   The Benchtop Designer faces you when placed, and the model engine on it shrinks with the size it is set to.
   Use the designer with an empty hand for its editor: a 3D grid, 16 by 16 blocks and 10 high, where you place, turn and take
@@ -271,9 +285,13 @@ changes how an existing engine behaves says so in its changelog. More on
   A Blueprint or a Packed Engine can be loaded onto it, and the build can be recorded into a Blueprint. Using a
   recorded Blueprint on the designer itself still packs it at once. Only one working engine packs, with nothing in the design
   that is not part of it.
-  In the wear mode a tired pack is serviced on the designer: load it, and the designer counts its worn parts and names each
-  one, what has failed and whether a Service Kit or a new part sets it right. Kits and parts work on the build as they do on
-  an engine in the world, for the same cost, and it packs again in the casing it came in.
+  In the wear mode a tired pack can also be gone over on the designer: load it, and the designer counts its worn parts and
+  names each one, what has failed and whether a Service Kit or a new part sets it right. Kits and parts work on the build as
+  they do on an engine in the world, for the same cost, and it packs again in the casing it came in.
+- Fixed, **the Engine Wear Display Link source can be chosen**: the `engine_wear` source added in 2.3 was attached to no
+  block, so no Display Link offered it. Crankshafts, crank throws, rotor housings and Packed Engines offer it now, with the
+  new **Engine Service List** (what wants a Service Kit or a new part, failures first). ComputerCraft engines gain
+  `getWear()`, `getParts()` and `getService()`.
   Tanks and item vaults set together join into one, as in the
   world. A fluid tank that pipes join to the engine is the pack's fuel tank, and its fuel is what the designer rates and
   tries out the engine on. Gears, chain drives and belts of any mod that turns

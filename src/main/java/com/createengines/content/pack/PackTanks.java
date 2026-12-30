@@ -110,6 +110,11 @@ final class PackTanks {
 		return reading instanceof List<?> held ? (List<FluidStack>) held : List.of();
 	}
 
+	/** Has the block at {@code pos}, as it is now, sent with the next update, moved or not: a player is reading it. */
+	void tell(BlockPos pos) {
+		due.add(pos);
+	}
+
 	/** Puts the tanks that have moved in an update, once. */
 	void writeDue(CompoundTag tag) {
 		if (due.isEmpty())

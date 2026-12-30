@@ -107,8 +107,19 @@ public class PackedEngineBlock extends DirectionalKineticBlock implements IBE<Pa
 	@Override
 	protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
 		InteractionHand hand, BlockHitResult hit) {
-		return byHand(stack, state, level, level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack ? pack : null,
-			player, hand);
+		return use(stack, state, level, level.getBlockEntity(pos) instanceof PackedEngineBlockEntity pack ? pack : null,
+			player, hand, hit);
+	}
+
+	/** An item used on any cell of a pack: what services its engine first ({@link PackService}), then what pours into it. */
+	static ItemInteractionResult use(ItemStack stack, BlockState state, Level level, @Nullable PackedEngineBlockEntity pack,
+		Player player, InteractionHand hand, BlockHitResult hit) {
+		if (pack != null) {
+			ItemInteractionResult serviced = PackService.use(stack, level, pack, player, hand, hit);
+			if (serviced != null)
+				return serviced;
+		}
+		return byHand(stack, state, level, pack, player, hand);
 	}
 
 	/** An empty hand on any cell of a pack is told how to use it ({@link PackGuide}). */

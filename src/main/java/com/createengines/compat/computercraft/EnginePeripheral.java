@@ -11,6 +11,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.api.EngineApi;
 import com.createengines.api.EngineView;
 import com.createengines.api.FiringStep;
+import com.createengines.content.pack.EngineStats;
 
 import dan200.computercraft.api.lua.LuaFunction;
 import dan200.computercraft.api.peripheral.IPeripheral;
@@ -20,8 +21,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * What a ComputerCraft computer sees of an engine when it is wired to, or touching, one of its blocks (a crankshaft, a
- * cylinder, a cylinder head or a rotor housing). It is read-only, like {@link EngineApi} that it is built on: a computer can
- * watch an engine and react (cut the fuel from outside, ring a bell on {@code failing}) but cannot change one.
+ * cylinder, a cylinder head or a rotor housing) or any cell of a Packed Engine. It is read-only, like {@link EngineApi} that it
+ * is built on: a computer can watch an engine and react (cut the fuel from outside, ring a bell on {@code failing}) but cannot
+ * change one.
  * <p>
  * Every method answers for the whole engine the block belongs to, and returns {@code nil} when the block is not part of a
  * built engine or the engine has not reported yet. They run on the server thread, as all of a world's reads must.
@@ -169,6 +171,36 @@ public final class EnginePeripheral implements IPeripheral {
 		if (view() == null || level == null)
 			return null;
 		return steps(EngineApi.firingOrder(level, block.getBlockPos()));
+	}
+
+	/** The wear mode's total for the whole engine, 0 new to 1 spent; 0 with the mode off. */
+	@LuaFunction(mainThread = true)
+	public @Nullable Float getWear() {
+		return block.getLevel() == null || block.isRemoved() ? null : EngineStats.wear(block.getLevel(), block.getBlockPos());
+	}
+
+	/**
+	 * Every part that wears, a table each: {@code part}, {@code wear} from 0 to 1, {@code failed} and {@code x}, {@code y},
+	 * {@code z} from the engine's corner (a packed engine) or crankshaft. Nil like the rest.
+	 */
+	@LuaFunction(mainThread = true)
+	public @Nullable List<Map<String, Object>> getParts() {
+		return block.getLevel() == null || block.isRemoved() ? null : EngineStats.parts(block.getLevel(), block.getBlockPos());
+	}
+
+	/**
+	 * What wants servicing, failures first: {@code part}, {@code wear}, {@code fix} ({@code service_kit} or {@code new_part})
+	 * and {@code x}, {@code y}, {@code z}. Empty when nothing does.
+	 */
+	@LuaFunction(mainThread = true)
+	public @Nullable List<Map<String, Object>> getService() {
+		return block.getLevel() == null || block.isRemoved() ? null : EngineStats.service(block.getLevel(), block.getBlockPos());
+	}
+
+	/** A packed engine's {@code size}, {@code fluids}, {@code battery} and {@code sumps}; nil for a full engine. */
+	@LuaFunction(mainThread = true)
+	public @Nullable Map<String, Object> getPack() {
+		return block.getLevel() == null || block.isRemoved() ? null : EngineStats.packed(block.getLevel(), block.getBlockPos());
 	}
 
 	/** Firing steps as Lua tables' contents. Package-visible so a test can compare them with the steps they came from. */

@@ -8,9 +8,7 @@ import org.slf4j.Logger;
 import com.createengines.content.radiator.AirAbout;
 import com.createengines.advancement.Achievements;
 import com.createengines.advancement.Milestone;
-import com.createengines.content.GoggleLines;
 import com.createengines.content.SavedNumbers;
-import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.Diagnosis;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.EngineOutput;
@@ -18,7 +16,6 @@ import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
 import com.createengines.engine.SnowMelt;
 import com.createengines.registry.CEDataMaps;
-import com.createengines.registry.CELang;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEPackBlocks;
 import com.mojang.logging.LogUtils;
@@ -27,7 +24,6 @@ import com.simibubi.create.foundation.block.ProperWaterloggedBlock;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -35,6 +31,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -90,6 +87,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	private @Nullable PackGovernors governors;
 	/** How often the engine inside had been built again round a failed part when the look was last taken. */
 	private int rebuilds;
+	/** What wants servicing, and which part a player is reading. */
+	private final PackUpkeep upkeep = new PackUpkeep(this);
 
 	/** The starters against the casing, the only thing that turns a stopped engine over. */
 	private final PackStarters starters = new PackStarters(this);
@@ -114,6 +113,27 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			engine.close();
 		engine = null;
 		fittings.stopped();
+		upkeep.stale();
+	}
+
+	/** The design has been serviced where it stands: it is taken over as it is and carries on from there. */
+	void serviced(PackedDesign after) {
+		design = after;
+		stopEngine();
+		refused = false;
+		newLook();
+		setChanged();
+		sendData();
+	}
+
+	/** What wants servicing in the engine inside, failures first; on the client, what the server sent. */
+	public List<PackNeed> needs() {
+		return upkeep.needs();
+	}
+
+	/** Client only: the design's block the player is looking at, or null for none, which its goggles then read. */
+	public void lookAt(@Nullable BlockPos cell) {
+		upkeep.lookAt(cell);
 	}
 
 	/** Puts a design in this block, at a size, replacing what it held; it stands still until a starter against it cranks it. */
@@ -326,7 +346,12 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		if (engine == null) {
 			engine = PackedEngine.start(level, worldPosition, design, size, starters);
 			if (engine == null) {
+				// Nothing is offered and nothing reported by an engine that will not start, only what it wants
 				refused = true;
+				offer(0, 0, 0);
+				turning = 0;
+				summary = null;
+				upkeep.idle(level);
 				sendData();
 				return;
 			}
@@ -362,6 +387,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			newLook();
 			changed = true;
 		}
+		if (upkeep.tick(engine, (ServerLevel) level))
+			changed = true;
 		governors = PackGovernors.of(governors, engine.level());
 		if (level.getGameTime() % PackTanks.LOOK_EVERY == 0 && governors.look())
 			changed = true;
@@ -621,6 +648,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			tag.putFloat("Turning", turning);
 			boost.write(tag);
 			fittings.write(tag);
+			upkeep.write(tag);
 			if (engine != null)
 				PackGovernors.of(governors, engine.level())
 					.write(tag);
@@ -658,6 +686,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		turning = SavedNumbers.read(tag, "Turning", 0);
 		boost = PackBoost.read(tag);
 		fittings.read(tag);
+		upkeep.read(tag);
 		if (tag.contains("Look", Tag.TAG_COMPOUND) && level != null)
 			try {
 				view = new PackView(PackedDesign.load(tag.getCompound("Look"), registries), level);
@@ -737,26 +766,10 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		// The client is never sent the design, only how it looks
 		if (design == null && view == null)
 			return false;
-		CELang.translate("goggles.pack", BenchtopDesigner.sizeName(size))
-			.forGoggles(tooltip);
-		PackSize.Figures figures = CEDataMaps.packFigures(size);
-		GoggleLines.add(CELang.translate("goggles.pack.figures", Math.round(figures.output() * 100), Math.round((figures.fuel() - 1) * 100),
-			Math.round(figures.cooling() * 100))
-			.style(ChatFormatting.GRAY), tooltip, 1);
-		if (refused)
-			GoggleLines.add(CELang.translate("goggles.pack.refused")
-				.style(ChatFormatting.RED), tooltip, 1);
-		else if (summary != null) {
-			CrankshaftBlockEntity.addEngineTooltip(tooltip, summary, isPlayerSneaking);
-			if (!summary.state()
-				.turning())
-				GoggleLines.add(CELang.translate("goggles.pack.stopped")
-					.style(ChatFormatting.GOLD), tooltip, 1);
-		}
 		PackView look = view();
-		if (look != null)
-			PackReadouts.goggles(tooltip, look.level()
-				.getBlockEntities(), isPlayerSneaking);
+		if (look != null && PackGoggles.part(look, size, upkeep.lookedAt(), tooltip, isPlayerSneaking))
+			return true;
+		PackGoggles.whole(this, look, tooltip, isPlayerSneaking);
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
 		PackGuide.goggles(tooltip, design != null ? design : view.seen());
 		return true;
