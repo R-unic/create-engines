@@ -1,17 +1,22 @@
 """The film cut's title card (film_cut.py, the `title` line of film/cut.txt), over footage that runs on behind it, after
-the reference trailer of docs/TRAILER.md: the title is put together as a machine. A bed plate rolls in on two flywheels,
-the letters drop on to it and fire as cylinders do ("ENGINEER" in a V8's firing order, "ENGINE" in an inline six's),
-"CREATE" slams down on top, parts of the mod pop up round it, and the version and the download sites come under it.
+the reference trailer of docs/TRAILER.md: the title is put together as a machine. A bed of engine casings rolls in on two
+flywheels, the letters drop on to it as cylinders fire ("ENGINEER" in a V8's firing order, "ENGINE" in an inline six's) and
+"CREATE" slams down on top. A cylinder is then built on each flywheel's crank (film_engine.py), and as the version comes up the
+two of them catch and run, a turn to the beat, with the letters kicking in time. Nothing on it flashes white (the author,
+2026-12-29): what is hot glows orange and cools.
 """
 import subprocess
 import sys
 import tempfile
+from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage
 
 import cards
+import film_engine
 import film_parts
 import mcfont
 from media import HERE, RATE, ffmpeg_command
@@ -24,19 +29,26 @@ EIGHT = (1, 8, 4, 3, 6, 5, 7, 2)
 BEAT = 60.0 / 96
 STEP = BEAT / 4  # between one letter's firing and the next's
 # Seconds into the card
-ROLL, LAND = 0.15, 1.0  # the plate sets off, and is in its place
+ROLL, LAND = 0.15, 1.0  # the bed sets off, and is in its place
 ENGINEER, ENGINE = 2 * BEAT, 4 * BEAT  # each word's first letter drops
-HIT, PARTS = 6 * BEAT, 7 * BEAT  # "CREATE" slams down, the parts pop up
+HIT, PARTS = 6 * BEAT, 7 * BEAT  # "CREATE" slams down, the first part of the cylinders is in its place
 VERSION, STORES, NOTICE = 8 * BEAT, 9 * BEAT, 10 * BEAT
+REST = 60  # degrees past top dead centre the cranks stand at before they run
+# The cylinders start to turn, and run at full speed; as long apart as brings them to the top on every beat from then on
+CATCH, CAUGHT = VERSION, VERSION + 2 * (1 + REST / 360) * BEAT
 DROP = 0.16  # how long a letter falls
-FADE = 0.45  # to black at the end
+PART_DROP = 0.24  # how long a part of a cylinder falls
+COOL = 0.7  # how long a letter glows from its landing
+FADE = 0.75  # to black at the end
+SHUTTER = 1 / 100  # how long each frame is exposed, so what moves fast is blurred
+TURN = 360 / BEAT  # degrees a second the cranks run at
 # Pixels
 CREATE_WIDTH, CREATE_TOP = 580, 70
 MARK_WIDTH, MARK_TOP = 1150, 205
-PLATE = (1520, 232)
-PLATE_MIDDLE = 465
-WHEEL_AT = 710  # from the middle of the screen to a flywheel's
-VERSION_Y, STORES_Y, NOTICE_Y = 640, 718, 892
+BLOCKS, BLOCK_SCALE = 6, 12.8  # the bed: engine casings in a row, and pixels to a sixteenth of one
+PLATE_MIDDLE = 478
+SHAFT_AT, SHAFT_Y = 768, 556  # the cylinders' crankshafts: from the middle of the screen, and down it
+VERSION_Y, STORES_Y, NOTICE_Y = 660, 738, 892
 STORE_COLOURS = ((27, 217, 106), (241, 100, 54))  # Modrinth's and CurseForge's own
 
 
@@ -90,13 +102,44 @@ def firings():
 
 
 def idle(index, t):
-    """How far a letter is kicked up, in pixels, while its word ticks over: each in its firing order, over and over."""
-    if t < PARTS:
+    """How far a letter is kicked up, in pixels, once the cylinders run: each in its word's firing order, over and over."""
+    begins = CATCH + 2 * BEAT
+    if t < begins:
         return 0
     order, cylinder = (SIX, index + 1) if index < len(SIX) else (EIGHT, index - len(SIX) + 1)
     step = 2 * BEAT / len(order)
-    since = (t - PARTS - order.index(cylinder) * step) % (2 * BEAT)
-    return round(7 * np.exp(-since * 22))
+    since = (t - begins - order.index(cylinder) * step) % (2 * BEAT)
+    if t - begins < order.index(cylinder) * step:
+        return 0
+    return 7 * np.exp(-since * 16) * min(1.0, since / 0.03)
+
+
+def settle(since, size, rate=9.0, swing=30.0):
+    """How far something heavy has sunk, in pixels, `since` seconds after a blow of `size` pixels: down, back and still."""
+    return size * np.exp(-since * rate) * np.sin(since * swing) if since > 0 else 0.0
+
+
+def crank(t):
+    """Degrees the cranks have turned: with their flywheels along the ground, then still, then running."""
+    u = min(1.0, max(0.0, (t - ROLL) / (LAND - ROLL)))
+    rolled = -np.degrees((SIZE[0] + 200) * (1 - u) ** 3 / film_engine.WHEEL_RADIUS)
+    ramp = CAUGHT - CATCH
+    since = max(0.0, t - CATCH)
+    ran = TURN * (since ** 2 / (2 * ramp) if since < ramp else since - ramp / 2)
+    return rolled + ran + REST
+
+
+def pose(side, t):
+    """How a side's cylinder stands at a moment (film_engine.py)."""
+    lift = []
+    for n in range(len(film_engine.FALLING)):
+        ahead = (PARTS + n * STEP - t) / PART_DROP
+        lift.append(None if ahead > 1 else round(film_engine.FROM * max(0.0, ahead) * (2 - max(0.0, ahead)), 2))
+    at = crank(t)
+    # Each fires every second turn, as four-strokes do, and the two of them by turns: the right one first
+    burnt = at - (720 if side < 0 else 360)
+    fire = float(np.exp(-(burnt % 720) / 110)) if burnt >= 0 else 0.0
+    return film_engine.Pose(round(at % 720, 1) % 720, tuple(lift), round(fire, 2) if fire > 0.02 else 0.0)
 
 
 def blat(pitch, seed):
@@ -117,9 +160,9 @@ def sounds():
     heard = [(LAND, sfx.impact(0.35), 0.4), (HIT, sfx.sting(), 0.65)]
     for i, at in enumerate(firings()):
         heard.append((at + DROP, blat(68 if i < len(SIX) else 54, i), 0.38))
-    # The parts popping up, one after another
-    for n, pitch in enumerate((150, 185, 230, 280)):
-        heard.append((PARTS + n * STEP / 2, blat(pitch, 40 + n), 0.14))
+    # The cylinders' parts landing, one on another
+    for n, pitch in enumerate((150, 110, 84)):
+        heard.append((PARTS + n * STEP, blat(pitch, 40 + n), 0.24))
     return heard
 
 
@@ -142,14 +185,6 @@ def centred(frame, layer, x, y, scale=1.0, alpha=1.0):
     stamped(frame, layer, x - layer.width // 2, y - layer.height // 2, scale, alpha)
 
 
-def popped(since):
-    """The size of something that springs up: past its own, then back to it."""
-    if since <= 0:
-        return 0.0
-    u = min(1.0, since / 0.32)
-    return 1 + 2.7 * (u - 1) ** 3 + 1.7 * (u - 1) ** 2
-
-
 def smoke(frame, x, y, width, age, seed):
     """A puff of the game's kind of smoke, squares that rise, spread and thin out."""
     if not 0 <= age < 0.7:
@@ -159,33 +194,41 @@ def smoke(frame, x, y, width, age, seed):
         dx, speed, size = rng.uniform(0.05, 0.95), rng.uniform(40, 130), int(rng.integers(2, 6)) * 4
         left = int(x + dx * width + (dx - 0.5) * 110 * age)
         top = int(y - 10 - speed * age)
-        grey = int(rng.integers(150, 225))
+        grey = int(rng.integers(120, 185))
         alpha = int(170 * (1 - age / 0.7))
         frame.paste((grey, grey, grey), (left, top), Image.new("L", (size, size), alpha))
 
 
-def sparks(frame, t):
-    """Small warm motes drifting up round the title once the plate is down."""
+def embers(frame, t):
+    """Small motes of amber drifting up round the title once the bed is down."""
     if t < LAND:
         return
     rng = np.random.default_rng(5)
     for n in range(70):
         x, speed, phase = rng.uniform(150, 1770), rng.uniform(25, 80), rng.uniform(0, 1)
         life = ((t - LAND) * speed / 420 + phase) % 1.0
-        y = 700 - 460 * life
+        y = 760 - 520 * life
         size = 4 if n % 3 else 8
-        alpha = int(200 * np.sin(np.pi * life) * min(1.0, (t - LAND) * 2))
-        colour = (255, 214, 120) if n % 4 else (255, 255, 255)
+        alpha = int(150 * np.sin(np.pi * life) * min(1.0, (t - LAND) * 2))
+        colour = (255, 176, 74) if n % 4 else (232, 112, 40)
         frame.paste(colour, (int(x + 18 * np.sin(t * 2 + n)), int(y)), Image.new("L", (size, size), alpha))
 
 
-def twinkle(frame, x, y, age):
-    """The spark at the plug: a cross of light that is gone at once."""
-    if not 0 <= age < 0.14:
-        return
-    fade = 1 - age / 0.14
-    for w, h in ((56, 8), (8, 56), (24, 24)):
-        frame.paste((255, 246, 190), (x - w // 2, y - h // 2), Image.new("L", (w, h), int(255 * fade)))
+def heated(picture, heat):
+    """A letter as it is when hot: dull orange, darker than its own gold, so it brightens as it cools and never flashes."""
+    pixels = np.array(picture, dtype=np.float32)
+    pixels[:, :, :3] *= 1 - heat * (1 - np.array((0.95, 0.50, 0.26), dtype=np.float32))
+    return Image.fromarray(pixels.astype(np.uint8), "RGBA")
+
+
+def shade_under(picture, reach=9, strength=150):
+    """The soft shadow a letter throws on what is behind it, and how far it reaches past the letter."""
+    pad = 2 * reach
+    mask = Image.new("L", (picture.width + 2 * pad, picture.height + 2 * pad), 0)
+    mask.paste(picture.getchannel("A").point(lambda a: a * strength // 255), (pad, pad))
+    shade = Image.new("RGBA", mask.size, (0, 0, 0, 0))
+    shade.putalpha(mask.filter(ImageFilter.GaussianBlur(reach)))
+    return shade, pad
 
 
 def lettering(width, top):
@@ -224,114 +267,181 @@ def text_rows(sub):
     return rows
 
 
-def behind(frame, t):
-    """The footage, going soft and dim as the card comes over it."""
-    k = min(1.0, t / 0.6)
-    soft = frame.resize((SIZE[0] // 4, SIZE[1] // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3))
-    mixed = Image.blend(frame, soft.resize(SIZE, Image.BILINEAR), k)
-    return Image.blend(mixed, Image.new("RGB", SIZE, BLACK), 0.45 * k)
+def smoothstep(u):
+    u = min(1.0, max(0.0, u))
+    return u * u * (3 - 2 * u)
+
+
+def vignette():
+    """How much of the footage is left where: a pool of warm light behind the title, dark at the edges."""
+    y, x = np.mgrid[0:SIZE[1] // 4, 0:SIZE[0] // 4]
+    away = np.hypot((x * 4 - 960) / 1150, (y * 4 - 440) / 700)
+    left = np.clip(0.62 - 0.42 * away ** 1.6, 0.16, 1)[:, :, None]
+    glow = np.exp(-(away * 1.9) ** 2)[:, :, None] * np.array((34, 17, 5))
+    return left.astype(np.float32), glow.astype(np.float32)
+
+
+def behind(frame, t, pool):
+    """The footage, going soft and dim as the card comes over it, and pushed in a little by the blow of "CREATE"."""
+    k = smoothstep(t / 0.8)
+    small = frame.resize((SIZE[0] // 4, SIZE[1] // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3 * k))
+    push = 1 + 0.05 * k + (0.035 * (1 - np.exp(-(t - HIT) * 9)) if t > HIT else 0)
+    w, h = small.width / push, small.height / push
+    small = small.resize(small.size, Image.BILINEAR, box=((small.width - w) / 2, (small.height - h) / 2,
+                                                         (small.width + w) / 2, (small.height + h) / 2))
+    left, glow = pool
+    lit = np.array(small, dtype=np.float32) * (1 - k * (1 - left)) + glow * smoothstep((t - LAND) / 2)
+    soft = Image.fromarray(np.clip(lit, 0, 255).astype(np.uint8)).resize(SIZE, Image.BICUBIC)
+    return soft if k >= 1 else Image.blend(frame, soft, k)
 
 
 class Card:
     """The card's pictures, made once, and the drawing of it at a moment over a frame of the footage."""
 
-    def __init__(self, sub, work):
+    def __init__(self, sub, work, seconds):
         textures = film_parts.create_textures(work)
-        self.marks, self.times = letters(MARK_WIDTH, MARK_TOP), firings()
-        self.hot = [Image.merge("RGBA", (*Image.new("RGB", p.size, (255, 250, 225)).split(), p.getchannel("A")))
-                    for p, _, _ in self.marks]
+        self.times = firings()
+        self.marks = []
+        for picture, x, y in letters(MARK_WIDTH, MARK_TOP):
+            hot = [picture] + [heated(picture, n / 12) for n in range(1, 13)]
+            self.marks.append((hot, *shade_under(picture), x, y))
         self.create, self.create_x, self.create_y = lettering(CREATE_WIDTH, CREATE_TOP)
-        self.plate = film_parts.plate(*PLATE)
-        self.wheel = film_parts.sticker(film_parts.part("cast_flywheel/disc", 0, 90, 640, textures), 8)
-        self.cog = film_parts.sticker(film_parts.part("turbocharger/wheel", 0, 90, 480, textures), 6)
-        piston = film_parts.part("cylinder/piston+cylinder/rod", 0, 0, 440, textures)
-        self.piston = film_parts.sticker(piston).rotate(22, Image.NEAREST, expand=True)
-        head = film_parts.part("cylinder_head/block_plug", 225, 24, 320, textures)
-        self.head = film_parts.sticker(head).rotate(-14, Image.NEAREST, expand=True)
+        self.create_shade, self.create_pad = shade_under(self.create, 12)
+        self.plate = film_parts.plate(BLOCKS, BLOCK_SCALE, film_engine.PITCH, textures)
         self.rows = text_rows(sub)
+        self.pool = vignette()
+        moments = [number / FPS for number in range(round(seconds * FPS))]
+        self.engines = film_engine.pictures([job for t in moments for job in self.jobs(t)], textures)
+
+    @staticmethod
+    def exposed(t):
+        """The moments a frame is the mean of."""
+        return [t + n * SHUTTER / film_engine.SAMPLES for n in range(film_engine.SAMPLES)]
+
+    def jobs(self, t):
+        """The four pictures of the cylinders a frame needs: each side's own, then each side's flywheel."""
+        return [(side, wheel, tuple(self.wheel_only(pose(side, at)) if wheel else pose(side, at) for at in self.exposed(t)))
+                for wheel in (False, True) for side in (-1, 1)]
+
+    @staticmethod
+    def wheel_only(stands):
+        # A flywheel looks the same after a turn, and has no part in the rest
+        return film_engine.Pose(round(stands.crank % 360, 1) % 360, (None,) * len(film_engine.FALLING), 0.0)
 
     def draw(self, footage, t):
-        frame = behind(footage, t)
-        sparks(frame, t)
-        # The plate's landing and the hit shake the whole card
-        shake = sum(size * np.exp(-(t - at) * 10) for at, size in ((LAND, 8), (HIT, 16)) if t >= at)
-        dx, dy = int(shake * np.sin(t * 91)), int(shake * np.cos(t * 77))
+        """The frame `t` seconds into the card. Until the cylinders run it is the mean of a few moments, so all that falls and
+        shakes is blurred; after that only they move fast, and their own pictures are."""
+        ground = behind(footage, t, self.pool)
+        embers(ground, t)
+        engines = [self.engines[job] for job in self.jobs(t)]
+        moments = self.exposed(t) if ROLL <= t < CAUGHT else [t]
+        if len(moments) == 1:
+            return self.over(ground, t, engines)
+        summed = sum(np.asarray(self.over(ground.copy(), at, engines), dtype=np.float32) for at in moments)
+        return Image.fromarray((summed / len(moments) + 0.5).astype(np.uint8))
+
+    def over(self, frame, t, engines):
+        """Draws the machine and the words as they are at `t`."""
+        if t < ROLL:
+            return frame
         middle = SIZE[0] // 2
+        # The landing and the blow shake the card, and it sinks under whatever lands on it
+        shake = sum(size * np.exp(-(t - at) * 11) for at, size in ((LAND, 5), (HIT, 10)) if t >= at)
+        dx = shake * np.sin(t * 83)
+        sunk = settle(t - LAND, 9) + settle(t - HIT, 16)
+        sunk += sum(settle(t - at - DROP, 2.6, 14, 40) for at in self.times)
+        sunk += sum(settle(t - PARTS - n * STEP, 5, 14, 40) for n in range(len(film_engine.FALLING)))
+        # Running, it trembles
+        if t > CATCH:
+            sunk += 1.6 * smoothstep((t - CATCH) / (CAUGHT - CATCH)) * np.sin(2 * np.pi * 4 * t / BEAT)
+        u = min(1.0, (t - ROLL) / (LAND - ROLL))
+        away = -(SIZE[0] + 200) * (1 - u) ** 3
+        dy = sunk + shake * 0.6 * np.cos(t * 71)
 
-        # The parts behind the plate spring up from it
-        bob = round(12 * np.sin(2 * np.pi * (t - PARTS) / BEAT))
-        centred(frame, self.piston, 330 + dx, 262 + dy + bob, popped(t - PARTS))
-        centred(frame, self.head, 1600 + dx, 262 + dy, popped(t - PARTS - STEP / 2))
-        since_spark = (t - PARTS - 0.4) % BEAT if t >= PARTS + 0.4 else -1
-        twinkle(frame, 1590 + dx, 170 + dy, since_spark)
+        # Each side's cylinder behind the bed's end, then the bed, then the flywheels before it
+        places = [(middle + side * SHAFT_AT + away + dx - film_engine.SHAFT[0], SHAFT_Y + dy - film_engine.SHAFT[1])
+                  for side in (-1, 1)]
+        for picture, (x, y) in zip(engines[:2], places):
+            stamped(frame, picture, x, y)
+        centred(frame, self.plate, middle + away + dx, PLATE_MIDDLE + dy)
+        for picture, (x, y) in zip(engines[2:], places):
+            stamped(frame, picture, x, y)
+        self.exhaust(frame, t, places)
 
-        # The plate rolls in on its flywheels, easing to rest
-        if t >= ROLL:
-            u = min(1.0, (t - ROLL) / (LAND - ROLL))
-            away = round(-(SIZE[0] + 200) * (1 - u) ** 3)
-            stamped(frame, self.plate, middle - PLATE[0] // 2 + away + dx, PLATE_MIDDLE - PLATE[1] // 2 + dy)
-            # Turned as far as it has rolled, and ticking over from then on
-            turn = -away / 150 * 57.3 - 80 * max(0.0, t - LAND)
-            wheel = self.wheel.rotate(turn, Image.NEAREST)
-            for side in (-1, 1):
-                centred(frame, wheel, middle + side * WHEEL_AT + away + dx, PLATE_MIDDLE + dy)
-
-        for n, side in enumerate((-1, 1)):
-            cog = self.cog.rotate(side * 220 * t, Image.NEAREST)
-            centred(frame, cog, middle + side * 815 + dx, 318 + dy, popped(t - PARTS - (2 + n) * STEP / 2))
-
-        for i, (picture, x, y) in enumerate(self.marks):
+        for i, (hot, shade, pad, x, y) in enumerate(self.marks):
             since = t - self.times[i]
             if since < 0:
                 continue
             fall = max(0.0, 1 - since / DROP)
             landed = since - DROP
-            kick = round(16 * np.exp(-landed * 18) * np.sin(landed * 34)) if landed > 0 else 0
-            lift = y + dy - round(240 * fall ** 1.5) + kick - idle(i, t)
-            grow = 1 + 0.45 * fall
-            stamped(frame, picture, x + dx, lift, grow, min(1.0, since / 0.05))
-            if landed >= 0:
-                stamped(frame, self.hot[i], x + dx, lift, alpha=float(np.exp(-landed * 12)))
-        for i, (picture, x, y) in enumerate(self.marks):
-            smoke(frame, x, y + picture.height // 3, picture.width, t - self.times[i] - DROP, i)
+            # The blow of "CREATE" runs out from the middle through the letters under it
+            hop = settle(t - HIT - abs(x + hot[0].width / 2 - middle) / 5000, 13, 10, 26)
+            down = y + dy - 420 * fall ** 1.3 + settle(landed, 9, 16, 36) - hop - idle(i, t)
+            seen = min(1.0, since / 0.06)
+            stamped(frame, shade, x + dx - pad + 5, y + dy - pad + 9, alpha=seen * (1 - fall) ** 2)
+            heat = 1.0 if landed < 0 else (1 - min(1.0, landed / COOL)) ** 1.5
+            stamped(frame, hot[round(12 * heat)], x + dx, down, 1 + 0.12 * fall, seen)
+        for i, (hot, _, _, x, y) in enumerate(self.marks):
+            smoke(frame, x, y + hot[0].height * 0.92, hot[0].width, t - self.times[i] - DROP, i)
 
-        if t >= HIT - 0.13:
-            drop = min(1.0, (t - HIT + 0.13) / 0.13)
-            stamped(frame, self.create, self.create_x + dx, self.create_y + dy, 1 + 0.8 * (1 - drop) ** 2, drop)
+        if t >= HIT - 0.15:
+            u = min(1.0, (t - HIT + 0.15) / 0.15)
+            down = self.create_y + dy - 260 * (1 - u ** 2)
+            stamped(frame, self.create_shade, self.create_x - self.create_pad + dx + 5, self.create_y - self.create_pad + dy + 9,
+                    alpha=u ** 3)
+            stamped(frame, self.create, self.create_x + dx, down, 1 + 0.35 * (1 - u ** 2), min(1.0, u * 2.5))
+            for n in range(3):
+                smoke(frame, self.create_x - 40, self.create_y + self.create.height - 6, self.create.width + 80, t - HIT, 90 + n)
 
         for at, picture, x, y in self.rows:
             if t >= at:
-                came = min(1.0, (t - at) / 0.22)
-                centred(frame, picture, x + dx, y + dy + round(20 * (1 - came) ** 2), alpha=came)
-
-        if HIT <= t < HIT + 0.35:
-            frame = Image.blend(frame, Image.new("RGB", SIZE, (255, 244, 214)), 0.6 * (1 - (t - HIT) / 0.35))
+                came = min(1.0, (t - at) / 0.35)
+                centred(frame, picture, x + dx * 0.5, y + 26 * (1 - came) ** 3, alpha=smoothstep(came))
         return frame
+
+    @staticmethod
+    def exhaust(frame, t, places):
+        """A puff from the outer side of each head as it fires."""
+        for (x, y), side in zip(places, (-1, 1)):
+            for n in range(2, 9):
+                # On the beat from when they have caught, the right one on even beats and the left on odd
+                if (n % 2 == 0) == (side > 0):
+                    smoke(frame, x + film_engine.SHAFT[0] + side * 120 - 25, y + 120, 50, t - CATCH - n * BEAT, 200 + n)
 
 
 def render(ffmpeg, raw, start, seconds, sub, out):
     """Writes the card as `seconds` of video, over `raw` from `start` on, with `sub` as the version line."""
     size = SIZE[0] * SIZE[1] * 3
     with tempfile.TemporaryDirectory(prefix="film_title_") as work:
-        card = Card(sub, work)
+        card = Card(sub, work, seconds)
     source = subprocess.Popen(ffmpeg_command(ffmpeg, "-ss", f"{start:.3f}", "-i", str(raw), "-t", f"{seconds:.3f}", "-vf",
                                              f"fps={FPS},scale={SIZE[0]}:{SIZE[1]}", "-an", "-f", "rawvideo", "-pix_fmt",
                                              "rgb24", "-"), stdout=subprocess.PIPE)
     sink = subprocess.Popen(ffmpeg_command(ffmpeg, "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SIZE[0]}x{SIZE[1]}", "-r",
                                            str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
                                            "-pix_fmt", "yuv420p", str(out)), stdin=subprocess.PIPE)
-    footage = None
-    for number in range(round(seconds * FPS)):
+    def finished(number, footage):
         t = number / FPS
-        read = source.stdout.read(size)
-        if len(read) == size:
-            footage = Image.frombytes("RGB", SIZE, read)
-        if footage is None:
-            sys.exit(f"no footage behind the title card at {start:.2f} s of the take")
         frame = card.draw(footage, t)
         if t > seconds - FADE:
-            frame = Image.blend(frame, Image.new("RGB", SIZE, BLACK), min(1.0, (t - seconds + FADE) / (FADE - 0.05)))
-        sink.stdin.write(frame.tobytes())
+            frame = Image.blend(frame, Image.new("RGB", SIZE, BLACK), smoothstep((t - seconds + FADE) / (FADE - 0.03)))
+        return frame.tobytes()
+
+    # Drawn a few at a time and written in order: the drawing is nearly all in libraries that let other threads run
+    with ThreadPoolExecutor(film_engine.WORKERS) as threads:
+        waiting = deque()
+        footage = None
+        for number in range(round(seconds * FPS)):
+            read = source.stdout.read(size)
+            if len(read) == size:
+                footage = Image.frombytes("RGB", SIZE, read)
+            if footage is None:
+                sys.exit(f"no footage behind the title card at {start:.2f} s of the take")
+            waiting.append(threads.submit(finished, number, footage))
+            if len(waiting) >= 3 * film_engine.WORKERS:
+                sink.stdin.write(waiting.popleft().result())
+        while waiting:
+            sink.stdin.write(waiting.popleft().result())
     sink.stdin.close()
     source.stdout.close()
     source.wait()

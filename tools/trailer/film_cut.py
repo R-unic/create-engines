@@ -30,14 +30,16 @@ BEAT = score.BEAT  # 96 a minute: the governor holds the hero at 96 rpm
 LIMIT = 150.0  # the longest the trailer may run (docs/TRAILER.md)
 FONT = "C\\:/Windows/Fonts/segoeuib.ttf"  # the sheets' labels
 # How loud the game and the music are under a piece: as it comes, with the engine as the point, with the music stopped
-LEVELS = {"": (0.6, 0.55), "engine": (1.0, 0.3), "silent": (1.0, 0.0), "title": (0.4, 0.75)}
+LEVELS = {"": (0.6, 0.55), "engine": (1.0, 0.3), "silent": (1.0, 0.0), "title": (0.4, 0.75),
+          "black": (0.0, 0.75)}
+RISE = 0.5  # seconds a piece takes to come up out of a black one
 # dBFS where the engine is the point, so it stands over the music there (about -30 under `engine`, -21 elsewhere)
 GAME_LEVEL = -21.0
 
 
 def read_cut(path=CUT):
     """The lines of cut.txt as (shot, seconds, at or None, zoom, level, screen, caption, act). `title` is the title card, whose
-    caption is its version line. A `chapter` line heads the caption of the piece under it, and a caption of `+` carries the
+    caption is its version line, and `black` a black screen. A `chapter` line heads the caption of the piece under it, and a caption of `+` carries the
     one before it on over the cut. A piece's `act=` is the part of the music it opens, which runs until the next one."""
     lines = []
     heading = ""
@@ -177,6 +179,15 @@ def cut(ffmpeg, args):
                 length += seconds
                 before = None
                 continue
+            if name == "black":
+                # What the music was playing rings on over it
+                film_captions.render_black(ffmpeg, seconds, out)
+                files.append(out)
+                pieces.append((0.0, seconds, "black"))
+                plan.append(score.Piece(length, seconds, act, False))
+                length += seconds
+                before = None
+                continue
             if name not in shots:
                 print(f"{name} is not in the take, left out")
                 continue
@@ -186,7 +197,7 @@ def cut(ffmpeg, args):
                 sys.exit(f"cut.txt: {name} needs {seconds} s of a {held:.2f} s shot")
             start = begins + ((held - seconds) / 2 if at is None else min(at, held - seconds))
             film_captions.render_piece(ffmpeg, TAKE / "raw.mp4", meta["offset"] + start, seconds, zoom, screen, caption, out,
-                                       work)
+                                       work, rise=RISE if pieces and pieces[-1][2] == "black" else 0.0)
             files.append(out)
             pieces.append((start, seconds, level))
             plan.append(score.Piece(length, seconds, act, level == "silent"))

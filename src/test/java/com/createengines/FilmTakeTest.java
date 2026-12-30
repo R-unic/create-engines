@@ -60,6 +60,8 @@ class FilmTakeTest {
 				assertTrue(end(before, shots.get(before[0])) + seconds <= shots.get(before[0]) + 1e-6,
 					"take.txt films too little of " + before[0] + " for the title to run on over it");
 				before = null;
+			} else if (word[0].equals("black")) {
+				before = null;
 			} else {
 				assertTrue(shots.containsKey(word[0]), "cut.txt uses " + word[0] + ", which take.txt does not film");
 				assertTrue(seconds <= shots.get(word[0]) + 1e-6, "cut.txt takes more of " + word[0] + " than take.txt films");

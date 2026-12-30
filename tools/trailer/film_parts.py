@@ -1,5 +1,5 @@
-"""The mod's own parts as pictures for the film's title card (film_title.py), drawn from their block models by
-tools/preview_models.py, and the bed plate the title stands on, drawn in the same blocky pixels.
+"""What the film's title card (film_title.py) and its cylinders (film_engine.py) are drawn with: Create's textures, the dark
+line round a part, and the bed plate the title stands on.
 """
 import glob
 import os
@@ -8,18 +8,11 @@ import sys
 import zipfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 
-from media import ROOT
+from film_render import draw, move, turn
 
-sys.path.insert(0, str(ROOT / "tools"))
-import preview_models  # noqa: E402
-
-preview_models.ROOT = str(ROOT / preview_models.ROOT)
-preview_models.BLOCK_MODELS = os.path.join(preview_models.ROOT, "models", "block")
-
-CLEAR = (255, 0, 255)  # the colour the renderer is given to draw on, taken out again after
-DARK = (14, 10, 12)
+DARK = (40, 6, 22)  # near the outline of the wordmark
 
 
 def create_textures(work):
@@ -36,34 +29,24 @@ def create_textures(work):
     return str(root)
 
 
-def part(models, yaw, pitch, size, textures):
-    """A part drawn from its models (as preview_models.py names them) on nothing, cut to what it covers."""
-    rows = preview_models.render(preview_models.parse_cell(models), size, yaw, textures, pitch_deg=pitch, background=CLEAR)
-    picture = Image.new("RGBA", (size, size))
-    picture.putdata([(0, 0, 0, 0) if tuple(p) == CLEAR else (*p, 255) for row in rows for p in row])
-    return picture.crop(picture.getbbox())
-
-
-def sticker(picture, reach=7):
-    """A thick dark line round a picture, so it stands clear of what is behind."""
-    pad = Image.new("RGBA", (picture.width + 2 * reach, picture.height + 2 * reach), (0, 0, 0, 0))
-    pad.alpha_composite(picture, (reach, reach))
-    grown = pad.getchannel("A").filter(ImageFilter.MaxFilter(2 * reach + 1))
-    out = Image.new("RGBA", pad.size, (0, 0, 0, 0))
-    out.paste(Image.new("RGBA", pad.size, (*DARK, 255)), (0, 0), grown)
-    out.alpha_composite(pad)
+def sticker(picture, reach=7, pad=True):
+    """A dark line round a picture, so it stands clear of what is behind. Without `pad` the picture keeps its size."""
+    border = reach if pad else 0
+    room = Image.new("RGBA", (picture.width + 2 * border, picture.height + 2 * border), (0, 0, 0, 0))
+    room.alpha_composite(picture, (border, border))
+    # Grown by a square and softened, then hardened again: a line of even width with no stairs in it
+    grown = room.getchannel("A").filter(ImageFilter.MaxFilter(2 * reach + 1)).filter(ImageFilter.GaussianBlur(1.2))
+    out = Image.new("RGBA", room.size, (0, 0, 0, 0))
+    out.paste(Image.new("RGBA", room.size, (*DARK, 255)), (0, 0), grown.point(lambda a: max(0, min(255, (a - 70) * 2))))
+    out.alpha_composite(room)
     return out
 
 
-def plate(width, height, pixel=8):
-    """The bed plate: dark iron with a copper rim and a row of brass rivets along its top and bottom."""
-    w, h = width // pixel, height // pixel
-    art = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(art)
-    for inset, colour in ((0, DARK), (1, (186, 108, 66)), (2, (122, 66, 44)), (3, (46, 40, 46)), (5, (30, 26, 32))):
-        draw.rounded_rectangle((inset, inset, w - 1 - inset, h - 1 - inset), radius=max(1, (h - 2 * inset) // 4), fill=colour)
-    for x in range(12, w - 10, 10):
-        for y in (3, h - 5):
-            draw.rectangle((x, y, x + 1, y + 1), fill=(240, 196, 92))
-            draw.point((x + 1, y + 1), fill=(150, 108, 44))
-    return art.resize((w * pixel, h * pixel), Image.NEAREST)
+def plate(blocks, scale, pitch, textures):
+    """The bed the title stands on: a row of the mod's riveted engine casings, seen from as high as the cylinders are."""
+    row = [("engine_riveted_casing/block", move(16 * n - 8 * blocks, -8, -8)) for n in range(blocks)]
+    size = (round(16 * blocks * scale) + 8, round(24 * scale))
+    drawn = draw(row, turn("x", pitch), size, scale, (size[0] / 2, size[1] / 2), textures)
+    dimmed = Image.merge("RGBA", (*(c.point(lambda v, k=k: int(v * k)) for c, k in zip(drawn.split(), (0.62, 0.60, 0.66))),
+                                  drawn.getchannel("A")))
+    return sticker(dimmed.crop(dimmed.getbbox()), 5)

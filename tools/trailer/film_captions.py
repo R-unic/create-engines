@@ -62,9 +62,15 @@ def layers(caption, work, name):
     return found
 
 
-def render_piece(ffmpeg, raw, start, seconds, zoom, screen, caption, out, work):
+def render_black(ffmpeg, seconds, out):
+    """Writes `seconds` of black, in the form of the cut's other pieces."""
+    subprocess.run(ffmpeg_command(ffmpeg, "-f", "lavfi", "-i", "color=black:s=1920x1080:r=60", "-t", f"{seconds:.3f}", "-c:v",
+                                  "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)), check=True)
+
+
+def render_piece(ffmpeg, raw, start, seconds, zoom, screen, caption, out, work, rise=0.0):
     """Writes one piece of the cut: `seconds` of `raw` from `start`, zoomed to the middle or with the designer's window
-    lifted out, under its caption."""
+    lifted out, under its caption. It comes up out of black over its first `rise` seconds."""
     if screen:
         graph = [f"[0:v]fps=60,split[whole][part]",
                  "[whole]scale=1920:1080,boxblur=24:2,eq=brightness=-0.14[back]",
@@ -75,6 +81,9 @@ def render_piece(ffmpeg, raw, start, seconds, zoom, screen, caption, out, work):
         graph = [f"[0:v]fps=60,crop=iw/{zoom}:ih/{zoom},scale=1920:1080[v0]"]
     inputs = ["-ss", f"{start:.3f}", "-t", f"{seconds:.3f}", "-i", str(raw)]
     last = "v0"
+    if rise:
+        graph.append(f"[v0]fade=t=in:st=0:d={rise}[risen]")
+        last = "risen"
     for i, (path, x, y, comes) in enumerate(layers(caption, work, out.stem) if caption else [], 1):
         inputs += ["-loop", "1", "-framerate", "60", "-t", f"{seconds:.3f}", "-i", str(path)]
         fades, left = ["format=rgba"], str(x)
