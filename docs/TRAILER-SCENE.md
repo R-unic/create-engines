@@ -225,6 +225,9 @@ and no mufflers. Its cut runs 105 s. The game's sound peaks near -2 dB, and has 
 
 The author, 2026-12-30: no casing on the cylinders of any of the works' engines (the sleeper mill's and the locomotive's were
 still clad), a more polished title card, and card sounds that do not sound machine-made.
+All three were done and a fourth take recorded the same day; its cut runs 114 s. The game's sound was recorded quieter than
+the third's (peaks near -11 dB; `film_cut.py` brings it up), with short gaps in the catch and the Designer's test run, under
+a fifth of a second in all. The third take is kept in `run/trailer/film/take3`. The author has not judged the fourth yet.
 
 ## Running the set
 
