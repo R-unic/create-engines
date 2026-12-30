@@ -188,9 +188,10 @@ public class PackStartingGameTests {
 				float made = pack.engine()
 					.crank()
 					.publishedCapacity() / ratio;
-				helper.assertTrue(drawn > 0 && made > drawn && Math.abs(made - drawn - pack.calculateAddedStressCapacity()) < 0.01f,
-					"A charging pack offers what its engine makes less what its alternator takes: " + pack.calculateAddedStressCapacity()
-						+ " of " + made + " less " + drawn);
+				helper.assertTrue(drawn > 0 && made > drawn && Math.abs(made - pack.calculateAddedStressCapacity()) < 0.01f
+					&& Math.abs(drawn - pack.calculateStressApplied()) < 0.01f,
+					"A charging pack offers what its engine makes, " + made + ", and puts its alternator's " + drawn
+						+ " on the shaft: offers " + pack.calculateAddedStressCapacity() + ", takes " + pack.calculateStressApplied());
 				helper.succeed();
 			});
 		});

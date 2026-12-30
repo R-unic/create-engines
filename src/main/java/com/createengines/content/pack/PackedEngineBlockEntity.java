@@ -71,6 +71,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 
 	private float publishedSpeed;
 	private float publishedCapacity;
+	/** What the engine's own alternators and fans take, stress for each RPM of the shaft. */
+	private float publishedLoad;
 	/** What the engine inside reports: kept on the server as it changes and sent to the client, for the goggles. */
 	private @Nullable EngineSummary summary;
 
@@ -286,7 +288,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 
 	/** Under water the engine is not ticked, so what it said last is not so: the client is told of one that stands still. */
 	private void drown() {
-		offer(0, 0);
+		offer(0, 0, 0);
 		starters.release();
 		if (engine != null)
 			engine.halt();
@@ -339,9 +341,11 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		if (casing != null && engine.cooled() && level.getGameTime() % AIR_EVERY == 0)
 			engine.air(this::blowing, carried.speed(level, worldPosition, AIR_EVERY));
 		// An overstressed line has stopped everything on it, so nothing draws on the engine
-		engine.mountedStress(isOverStressed() ? 0 : stress);
+		// The network's stress counts the pack's own parts, which the engine adds itself
+		float others = stress - publishedLoad * Math.abs(getTheoreticalSpeed());
+		engine.mountedStress(isOverStressed() ? 0 : Math.max(0, others));
 		engine.tick();
-		offer(engine.speed(), engine.capacity());
+		offer(engine.speed(), engine.capacity(), engine.load());
 		EngineSummary reported = engine.summary();
 		float crankSpeed = engine.crank()
 			.getTheoreticalSpeed();
@@ -449,16 +453,36 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		return summary;
 	}
 
-	private void offer(float speed, float capacity) {
-		if (capacity != publishedCapacity) {
-			publishedCapacity = capacity;
-			if (hasNetwork() && publishedSpeed != 0)
-				notifyStressCapacityChange(calculateAddedStressCapacity());
+	private void offer(float speed, float capacity, float load) {
+		// A falling capacity follows its load down and a rising one goes up ahead of it, or the line would be overstressed
+		// between the two
+		if (capacity < publishedCapacity) {
+			offerLoad(load);
+			offerCapacity(capacity);
+		} else {
+			offerCapacity(capacity);
+			offerLoad(load);
 		}
 		if (speed != publishedSpeed) {
 			publishedSpeed = speed;
 			updateGeneratedRotation();
 		}
+	}
+
+	private void offerCapacity(float capacity) {
+		if (capacity == publishedCapacity)
+			return;
+		publishedCapacity = capacity;
+		if (hasNetwork() && publishedSpeed != 0)
+			notifyStressCapacityChange(calculateAddedStressCapacity());
+	}
+
+	private void offerLoad(float load) {
+		if (load == publishedLoad)
+			return;
+		publishedLoad = load;
+		if (hasNetwork())
+			getOrCreateNetwork().updateStressFor(this, calculateStressApplied());
 	}
 
 	@Override
@@ -470,6 +494,12 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	public float calculateAddedStressCapacity() {
 		lastCapacityProvided = publishedCapacity;
 		return publishedCapacity;
+	}
+
+	@Override
+	public float calculateStressApplied() {
+		lastStressApplied = publishedLoad;
+		return publishedLoad;
 	}
 
 	/** The design as it stands now, every block's data as it has run; the one a save, a break and unpacking all take. Null when it holds none. */
@@ -577,6 +607,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		tag.putFloat("PackSpeed", publishedSpeed);
 		tag.putFloat("PackCapacity", publishedCapacity);
+		tag.putFloat("PackLoad", publishedLoad);
 		tag.putInt("PackSize", size.ordinal());
 		if (clientPacket && casing != null) {
 			casing.save(tag);
@@ -602,6 +633,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		publishedSpeed = SavedNumbers.read(tag, "PackSpeed", 0);
 		publishedCapacity = SavedNumbers.read(tag, "PackCapacity", 0);
+		publishedLoad = SavedNumbers.read(tag, "PackLoad", 0);
 		if (clientPacket) {
 			int saved = tag.getInt("PackSize");
 			size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;

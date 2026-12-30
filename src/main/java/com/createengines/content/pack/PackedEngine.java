@@ -37,7 +37,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * level is never ticked by the server, so the pack ticks the crank itself (stage 0's findings, in the roadmap entry):
  * <ul>
  * <li>the other parts that do something of their own each tick (radiators, batteries, Black Boxes, alternators) are run after
- * the crank, and what the alternators and fans take is borne by the engine and comes off what the pack offers
+ * the crank, and what the alternators and fans take is borne by the engine and put on the pack's shaft as stress
  * ({@link PackParts});</li>
  * <li>the engine is scanned once and given to the crank with {@code adoptLayout}. A pack in the world takes up the crank's
  * saved motion, so it stands until a starter against its casing turns it over ({@link EngineMount}); one that is only measured
@@ -47,8 +47,8 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * <li>the world around the engine (air, biome, pollution) is read at the block the pack stands in, and the size is applied to
  * the cylinders and the radiators, both through an {@link EngineAnchor}.</li>
  * </ul>
- * What it offers the world is {@link #speed} and {@link #capacity}; the packed block publishes them to its own network. A pack
- * does not save here: the design (and with it every block's data) is what the packed block stores.
+ * What it offers the world is {@link #speed} and {@link #capacity}, against which {@link #load} counts; the packed block
+ * publishes all three to its own network. A pack does not save here: the design (and with it every block's data) is what the packed block stores.
  */
 public final class PackedEngine {
 
@@ -240,7 +240,10 @@ public final class PackedEngine {
 		parts.air(blowing, speed);
 	}
 
-	/** Tells the engine what is asked of it, SU: by the pack's network, which does not reach its own level, and its own parts. */
+	/**
+	 * Tells the engine what is asked of it, SU: by the machines on the pack's network, which does not reach its own level, and
+	 * by its own parts, which the caller therefore leaves out.
+	 */
 	void mountedStress(float stress) {
 		crank.mountedStress(stress + borne() * Math.abs(crank.getTheoreticalSpeed()));
 	}
@@ -381,11 +384,25 @@ public final class PackedEngine {
 	}
 
 	/**
-	 * The stress capacity the engine offers at that speed, as it would offer to a network, less what its own parts take. A
-	 * network counts capacity for each RPM of {@link #speed}, and gears change that speed, not the stress: so it is divided by them.
+	 * The stress capacity the engine offers at that speed, as it would offer to a network. A network counts capacity for each
+	 * RPM of {@link #speed}, and gears change that speed, not the stress: so it is divided by them.
 	 */
 	public float capacity() {
+		return atShaft(crank.publishedCapacity());
+	}
+
+	/**
+	 * The stress the engine's own alternators and fans put on that shaft for each of its RPM, never more than {@link #capacity}.
+	 * It is stress on the line, not less capacity: an alternator switches on and off as its batteries drain and fill, and the
+	 * pack's rating stays what its engine makes, as a full engine's does.
+	 */
+	public float load() {
+		return atShaft(borne());
+	}
+
+	/** A figure for each RPM of the crank as one for each RPM of the output shaft. */
+	private float atShaft(float perCrankRpm) {
 		float ratio = Math.abs(ports.ratio());
-		return ratio == 0 ? 0 : Math.max(0, crank.publishedCapacity() - borne()) / ratio;
+		return ratio == 0 ? 0 : perCrankRpm / ratio;
 	}
 }

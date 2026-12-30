@@ -445,6 +445,16 @@ public class CrankshaftBlockEntity extends GeneratingKineticBlockEntity implemen
 		return stress;
 	}
 
+	/**
+	 * A packed engine's crank keeps the stress its pack hands it ({@link #mountedStress}): the few blocks its own level joins
+	 * are no line, and alternators asking more than the engine makes must not overstress it.
+	 */
+	@Override
+	public void updateFromNetwork(float maxStress, float currentStress, int networkSize) {
+		if (anchor == null)
+			super.updateFromNetwork(maxStress, currentStress, networkSize);
+	}
+
 	@Override
 	public float getGeneratedSpeed() {
 		return publishedSpeed;

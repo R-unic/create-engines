@@ -230,10 +230,11 @@ changes how an existing engine behaves says so in its changelog. More on
   not start itself: put a Starter or Heavy Starter against any side of its casing, pinion towards it, and power it as on a full
   engine: a drive and a redstone signal, a Hand Crank, or, for a spark engine with charged batteries in its design, a signal
   alone. An
-  Alternator in the design charges its batteries, and what it takes comes off what the pack offers; a spark pack whose
+  Alternator in the design charges its batteries, and what it takes is stress on the pack's shaft, never more than the
+  engine makes, so the pack's capacity stays its engine's; a spark pack whose
   battery is flat starts from a drive or a Hand Crank on its starter, which charges it as it cranks. Gears or a chain on
   the pack's shaft change the speed it turns at, not the stress it offers. An Encased Fan built into the design blows on
-  its Radiators, and its stress comes off the pack's too; a Radiator with a clear line out of the design also takes the air
+  its Radiators, and its stress is on the pack's shaft too; a Radiator with a clear line out of the design also takes the air
   from a fan at that side of the casing, and every Radiator in a pack on a moving Sable structure takes its wind. A Black
   Box in the design records the engine, to be read once it is unpacked. The pack's goggles carry the readouts of the Oil
   Sump and battery banks inside it, its miniature batteries light their lamps by their charge, and a Display Link against
