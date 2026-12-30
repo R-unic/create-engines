@@ -143,38 +143,6 @@
     },
     {
       "from": [
-        7,
-        15,
-        7
-      ],
-      "to": [
-        9,
-        15.95,
-        9
-      ],
-      "faces": {
-        "north": {
-          "texture": "#plug"
-        },
-        "south": {
-          "texture": "#plug"
-        },
-        "east": {
-          "texture": "#plug"
-        },
-        "west": {
-          "texture": "#plug"
-        },
-        "up": {
-          "texture": "#plug"
-        },
-        "down": {
-          "texture": "#plug"
-        }
-      }
-    },
-    {
-      "from": [
         11.5,
         12.75,
         7
