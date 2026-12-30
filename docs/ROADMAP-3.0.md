@@ -4799,6 +4799,10 @@ mixins applied only where the mod is installed, one two-terminal source a block,
 joining their terminals. Not done: a pass in a world (clip points, rendering of the wires, a lamp and a motor), and the port,
 which has neither mod's terminals.
 
+With both mods installed at once (tried by hand on 2026-12-30; no test row does it) every compatibility check passes, and two
+performance budgets run over: a watched one-cylinder engine's packets (1383 bytes against 1378) and 16 engines' allocations
+on the server thread. Both do so with the terminals switched off too, so it is the pair of mods, not this work.
+
 ## Not on this roadmap
 
 The Declined list in [ROADMAP.md](ROADMAP.md) stands, less two-strokes (reopened 2026-12-25). Nothing new is added to it. Two things to *not* assume from this draft:
