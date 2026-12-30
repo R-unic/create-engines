@@ -1,0 +1,65 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "cap": "create_engines:block/copper",
+    "particle": "create_engines:block/copper"
+  },
+  "elements": [
+    {
+      "from": [
+        11.5,
+        16,
+        11.5
+      ],
+      "to": [
+        14,
+        17.5,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#cap",
+          "uv": [
+            2,
+            14.5,
+            4.5,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#cap",
+          "uv": [
+            11.5,
+            14.5,
+            14.0,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#cap",
+          "uv": [
+            2,
+            14.5,
+            4.5,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#cap",
+          "uv": [
+            11.5,
+            14.5,
+            14.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#cap"
+        },
+        "down": {
+          "texture": "#cap"
+        }
+      }
+    }
+  ]
+}

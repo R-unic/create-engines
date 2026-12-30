@@ -21,6 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
@@ -36,7 +37,8 @@ import net.neoforged.neoforge.fluids.FluidUtil;
  * The engine's oil pan and service port. Set it against a crankshaft block or a cylinder head and it supplies oil to that
  * whole engine, and takes its coolant and its pilot fuel too, so the heads' faces are left for the intake, exhaust and
  * fuel. Fill it by hand with a bucket, or pipe fluids into any face; it sorts them out. An oil filter fits in it by
- * right-click, and comes out again by sneak-right-click with an empty hand. See {@link SumpBlockEntity}.
+ * right-click, and comes out again by sneak-right-click with an empty hand. Pans set end to end join into one long pan
+ * that shares its tanks. See {@link SumpBlockEntity} and {@link SumpJoin}.
  */
 public class SumpBlock extends Block implements IWrenchable, IBE<SumpBlockEntity> {
 
@@ -46,29 +48,55 @@ public class SumpBlock extends Block implements IWrenchable, IBE<SumpBlockEntity
 	public SumpBlock(Properties properties) {
 		super(properties);
 		// South is how every pan looked before it could turn, so a world saved then loads unchanged
-		registerDefaultState(defaultBlockState().setValue(FACING, Direction.SOUTH));
+		registerDefaultState(defaultBlockState().setValue(FACING, Direction.SOUTH)
+			.setValue(SumpJoin.NORTH, false)
+			.setValue(SumpJoin.EAST, false)
+			.setValue(SumpJoin.SOUTH, false)
+			.setValue(SumpJoin.WEST, false));
 	}
 
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-		builder.add(FACING);
+		builder.add(FACING, SumpJoin.NORTH, SumpJoin.EAST, SumpJoin.SOUTH, SumpJoin.WEST);
 	}
 
-	/** The drain plug comes to whoever places it. */
+	/** The drain plug comes to whoever places it, and a pan set against the end of another joins it. */
 	@Override
 	public BlockState getStateForPlacement(BlockPlaceContext context) {
-		return defaultBlockState().setValue(FACING, context.getHorizontalDirection()
+		BlockState state = defaultBlockState().setValue(FACING, context.getHorizontalDirection()
 			.getOpposite());
+		Level level = context.getLevel();
+		return SumpJoin.connect(level::getBlockState, level::isLoaded, context.getClickedPos(), state,
+			context.getClickedFace()
+				.getAxis());
+	}
+
+	@Override
+	protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbourState, LevelAccessor level,
+		BlockPos pos, BlockPos neighbourPos) {
+		if (direction.getAxis()
+			.isVertical())
+			return state;
+		if (!SumpJoin.joined(neighbourState, direction.getOpposite()))
+			return state.setValue(SumpJoin.flag(direction), false);
+		Direction.Axis mine = SumpJoin.axis(state);
+		return mine != null && mine != direction.getAxis() ? state : state.setValue(SumpJoin.flag(direction), true);
 	}
 
 	@Override
 	protected BlockState rotate(BlockState state, Rotation rotation) {
-		return state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+		BlockState turned = state.setValue(FACING, rotation.rotate(state.getValue(FACING)));
+		for (Direction side : Direction.Plane.HORIZONTAL)
+			turned = turned.setValue(SumpJoin.flag(rotation.rotate(side)), state.getValue(SumpJoin.flag(side)));
+		return turned;
 	}
 
 	@Override
 	protected BlockState mirror(BlockState state, Mirror mirror) {
-		return state.rotate(mirror.getRotation(state.getValue(FACING)));
+		BlockState flipped = state.setValue(FACING, mirror.mirror(state.getValue(FACING)));
+		for (Direction side : Direction.Plane.HORIZONTAL)
+			flipped = flipped.setValue(SumpJoin.flag(mirror.mirror(side)), state.getValue(SumpJoin.flag(side)));
+		return flipped;
 	}
 
 	/** A bucket (or any fluid container) fills the pan or takes its used oil; an oil filter fits in it. */
@@ -130,6 +158,13 @@ public class SumpBlock extends Block implements IWrenchable, IBE<SumpBlockEntity
 	@Override
 	protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
 		super.onPlace(state, level, pos, oldState, movedByPiston);
+		// A pan set without joins has not looked for its line yet. One that arrives with them (a schematic, a contraption
+		// set down) keeps them, as a fence does, until a neighbour changes
+		if (!level.isClientSide && !oldState.is(this) && SumpJoin.axis(state) == null) {
+			BlockState joined = SumpJoin.connect(level::getBlockState, level::isLoaded, pos, state, null);
+			if (joined != state)
+				level.setBlock(pos, joined, Block.UPDATE_ALL);
+		}
 		EngineTopology.markDirty(level, pos);
 	}
 

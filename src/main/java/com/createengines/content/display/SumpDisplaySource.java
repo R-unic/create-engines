@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.createengines.content.pack.PackReadouts;
 import com.createengines.content.sump.SumpBlockEntity;
+import com.createengines.content.sump.SumpLine;
 import com.createengines.registry.CELang;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext;
@@ -12,14 +13,14 @@ import com.simibubi.create.content.redstone.displayLink.target.DisplayTargetStat
 import net.minecraft.network.chat.MutableComponent;
 
 /**
- * A Display Link set against an oil sump: what is in each of its four tanks, in millibuckets, one tank to a line. Set against a
- * packed engine, it reads the sumps inside, added up.
+ * A Display Link set against an oil sump: what is in each of its four tanks, in millibuckets, one tank to a line. Pans joined
+ * in a row are read as one. Set against a packed engine, it reads the sumps inside, added up.
  */
 public class SumpDisplaySource extends DisplaySource {
 
 	@Override
 	public List<MutableComponent> provideText(DisplayLinkContext context, DisplayTargetStats stats) {
-		List<SumpBlockEntity> pans = context.getSourceBlockEntity() instanceof SumpBlockEntity sump ? List.of(sump)
+		List<SumpBlockEntity> pans = context.getSourceBlockEntity() instanceof SumpBlockEntity sump ? SumpLine.of(sump)
 			: PackReadouts.behind(context.getSourceBlockEntity(), SumpBlockEntity.class);
 		if (pans.isEmpty())
 			return List.of();

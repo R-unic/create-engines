@@ -282,6 +282,32 @@ def cast_iron():
     return rimmed(IRON, strokes(5.5, 3.5, 11), outer=(2, 1, 0), inner=(-1, -2, -3, -4))
 
 
+def sump_frame():
+    """The oil pan's frame, in iron. Its rails are the same all along a row but for a rivet every 8 pixels, so that they
+    run on unbroken from pan to pan. Rows 0 to 2: the flange's edge. Rows 3 and 4: the sill's. Columns 0 to 2 of rows 8
+    to 14: a post, lit on its left. The rest: plain plate."""
+    post = (9, 6, 3)
+
+    def pixel(x, y):
+        rivet = x % 8 == 3
+        if y < 3:
+            return pick(IRON, (10 if rivet and y == 1 else (9, 7, 3)[y]))
+        if y < 5:
+            return pick(IRON, (10 if rivet else 8) if y == 3 else 3)
+        if y >= 8 and x < 3:
+            return pick(IRON, post[x] + (1 if y == 8 else -1 if y == 14 else 0))
+        return pick(IRON, 5)
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
+
+
+def sump_pan():
+    """The oil pan's blackened belly and cover, the same all along each row so that joined pans show no seam: a lit top
+    edge for the cover, a shaded foot for the belly, and plain between."""
+    rows = {0: 7, 1: 5, 14: 3, 15: 2}
+    return [[pick(OXIDE, rows.get(y, 4)) for x in range(SIZE)] for y in range(SIZE)]
+
+
 def black_oxide():
     """Blackened steel: a dark panel with one soft reflection across it, a thin lit rim."""
     return rimmed(OXIDE, diagonal(3.6, 1.0, 5.2, period=14.0), outer=(2, 1, 0), inner=(-1, -2, -3, -4))
@@ -1000,6 +1026,7 @@ def main():
                           ("intake_flange", intake_flange), ("intake_pipe", intake_pipe), ("intake_bell", intake_bell),
                           ("exhaust_flange", exhaust_flange),
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
+                          ("sump_frame", sump_frame), ("sump_pan", sump_pan),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),
                           ("grille", grille), ("pleats", pleats), ("filter_cloth", filter_cloth), ("filter_casing", filter_casing),

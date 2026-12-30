@@ -37,8 +37,8 @@ final class VisualSmokeTestScenes {
 	}
 
 	/**
-	 * A muffler in the test engine's exhaust, engine casing round its cylinder, and an oil pan with a comparator and a lamp
-	 * against its crank, then the goggles on the muffled crank and pan, and every Ponder page that is new or gained steps;
+	 * A muffler in the test engine's exhaust, engine casing round its cylinder, and a line of oil pans with a comparator and a
+	 * lamp against its crank, then the goggles on the muffled crank and pan, and every Ponder page that is new or gained steps;
 	 * then quits.
 	 */
 	static void newBlocks(int start) {
@@ -58,22 +58,27 @@ final class VisualSmokeTestScenes {
 				for (BlockPos beside : List.of(new BlockPos(1, 3, 2), new BlockPos(3, 3, 2), new BlockPos(2, 3, 1),
 					new BlockPos(2, 3, 3), new BlockPos(3, 4, 2)))
 					level.setBlock(origin.offset(beside), CECasingBlocks.ENGINE_CASING.getDefaultState(), 3);
-				// An oil pan under the crank with oil in it, read by a comparator that lights a lamp
+				// A line of three oil pans under the crank with oil in it, read by a comparator that lights a lamp
 				BlockPos pan = origin.offset(3, 1, 2);
-				level.setBlock(pan, CEBlocks.SUMP.getDefaultState(), 3);
+				for (int i = 0; i < 3; i++)
+					level.setBlock(pan.south(i), CEBlocks.SUMP.getDefaultState(), 3);
 				level.setBlock(origin.offset(4, 0, 2), Blocks.STONE.defaultBlockState(), 3);
 				level.setBlock(origin.offset(4, 1, 2), Blocks.COMPARATOR.defaultBlockState()
 					.setValue(net.minecraft.world.level.block.HorizontalDirectionalBlock.FACING, Direction.WEST), 3);
 				level.setBlock(origin.offset(5, 1, 2), Blocks.REDSTONE_LAMP.defaultBlockState(), 3);
 				if (level.getBlockEntity(pan) instanceof com.createengines.content.sump.SumpBlockEntity sump)
-					sump.tank()
+					sump.fluidCapability()
 						.fill(new FluidStack(CEFluids.ENGINE_OIL.get()
-							.getSource(), 500), IFluidHandler.FluidAction.EXECUTE);
+							.getSource(), 1800), IFluidHandler.FluidAction.EXECUTE);
 			});
 		}));
 		frames("muffler", start + 60, -2.0, 5.0, -0.5, -60, 22);
 		frames("casing", start + 100, 2.5, 5.2, -2.5, 0, 24);
 		frames("pan_comparator", start + 140, 4.5, 3.2, -1.5, 0, 28);
+		// The line from beside it, two frames for the moving oil
+		STEPS.add(new Step(start + 162, () -> view(7.0, 1.2, 5.5, 125, 12)));
+		STEPS.add(new Step(start + 174, () -> shot("pan_line_0")));
+		STEPS.add(new Step(start + 177, () -> shot("pan_line_1")));
 		STEPS.add(new Step(start + 180, () -> view(-2.5, 6.5, -1.5, -55, 37)));
 		STEPS.add(new Step(start + 195, () -> shot("blocks_overview")));
 		STEPS.add(new Step(start + 200, () -> Minecraft.getInstance().options.hideGui = false));

@@ -33,6 +33,7 @@ import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.starter.StarterBlock;
 import com.createengines.content.radiator.RadiatorBlock;
 import com.createengines.content.sump.SumpBlock;
+import com.createengines.content.sump.SumpJoin;
 import com.createengines.engine.CrankGeometry;
 import com.createengines.engine.sim.Tuning;
 import com.createengines.engine.topology.EngineLayout.CamLine;
@@ -365,9 +366,10 @@ public final class EngineScanner {
 				members.add(neighbour.immutable());
 				addBank(neighbour, batteries);
 			} else if (block instanceof AlternatorBlock && alternators.add(neighbour.immutable())
-				|| block instanceof SumpBlock && sumps.add(neighbour.immutable())
 				|| block instanceof GovernorBlock && governors.add(neighbour.immutable()))
 				members.add(neighbour.immutable());
+			else if (block instanceof SumpBlock)
+				SumpJoin.addLine(this::state, neighbour, sumps, members);
 		}
 	}
 

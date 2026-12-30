@@ -187,6 +187,13 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- New, **oil sumps in a row join up**: the Oil Sump's windows are now framed in iron, with a heavy post at each corner between
+  a sill and a flange. Set sumps end to end in a straight line, up to 16, and they become one long pan, a support where each
+  meets the next, the oil running its whole length and slopping as one body while the engine turns. Their oil, used oil,
+  coolant and pilot fuel tanks are shared and stand at one level, so a pipe or bucket on any of them fills the row, a
+  comparator or Display Link reads the row, and one pan against the engine puts them all on it. The filler cap sits at one
+  end and the breather at the other. A broken pan takes its share with it, and two rows side by side stay apart. Pans
+  already standing in a row in an older world join when it loads.
 - New, **two-strokes: the Ported Cylinder**, which fires every turn where a four-stroke fires every other one. A Mechanical
   Saw cuts intake ports into a Cylinder, or into a Precision Cylinder for the precise one. It sits on the same crank throw
   under the same head and takes the same pistons, rings, rod and injectors. With no camshaft its crankcase pumps it: a few

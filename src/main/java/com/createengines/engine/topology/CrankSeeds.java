@@ -5,6 +5,7 @@ import static com.createengines.engine.topology.EngineScanner.*;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import com.createengines.config.CEConfig;
@@ -22,6 +23,7 @@ import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.starter.StarterBlock;
 import com.createengines.content.radiator.RadiatorBlock;
 import com.createengines.content.sump.SumpBlock;
+import com.createengines.content.sump.SumpJoin;
 import com.createengines.content.airflow.InlineDuct;
 import com.simibubi.create.AllBlocks;
 
@@ -101,8 +103,12 @@ final class CrankSeeds {
 			}
 		} else if (block instanceof AlternatorBlock || block instanceof SumpBlock
 			|| block instanceof GovernorBlock) {
-			for (Direction direction : Direction.values())
-				addHeadSeed(level, pos.relative(direction), loadedState(level, pos.relative(direction)), seeds);
+			// A pan stands for its whole line, any pan of which may be the one on the engine
+			List<BlockPos> around = block instanceof SumpBlock ? SumpJoin.line(at -> loadedState(level, at), pos)
+				: List.of(pos);
+			for (BlockPos at : around)
+				for (Direction direction : Direction.values())
+					addHeadSeed(level, at.relative(direction), loadedState(level, at.relative(direction)), seeds);
 		} else if (block instanceof ManifoldBlock || block instanceof PortOpeningBlock
 			|| block instanceof InlineDuct) {
 			Set<BlockPos> visited = new HashSet<>();

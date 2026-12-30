@@ -82,15 +82,17 @@ public final class BlueprintDiff {
 	}
 
 	/**
-	 * A part's state as far as it says how the engine is built. Which way an oil pan's drain plug points is looks only: a
-	 * blueprint carries it, so a copy is built to match, but a pan turned another way is still the same build.
+	 * A part's state as far as it says how the engine is built. Which way an oil pan's drain plug points is looks only, and
+	 * which sides it is joined on follows from where the pans stand: a blueprint carries both, so a copy is built to match,
+	 * but neither makes it another build.
 	 */
 	private static Map<String, String> built(Blueprint.Part part) {
 		if (!part.block()
 			.equals("create_engines:sump"))
 			return part.state();
 		Map<String, String> state = new TreeMap<>(part.state());
-		state.remove("facing");
+		state.keySet()
+			.removeAll(List.of("facing", "north", "east", "south", "west"));
 		return state;
 	}
 

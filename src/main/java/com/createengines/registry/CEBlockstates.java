@@ -17,6 +17,7 @@ import com.createengines.content.head.CylinderHeadBlock;
 import com.createengines.content.head.HeadModels;
 import com.createengines.content.rotor.RotorHousingBlock;
 import com.createengines.content.sump.SumpBlock;
+import com.createengines.content.sump.SumpJoin;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.api.behaviour.display.DisplaySource;
 import com.simibubi.create.content.decoration.encasing.EncasingRegistry;
@@ -80,13 +81,58 @@ final class CEBlockstates {
 		};
 	}
 
-	/** The oil pan's model has its drain plug to the south, and is turned from there to the way the pan faces. */
+	/**
+	 * The oil pan in parts, so that pans in a line read as one long pan: a joined side has no posts and carries the pan and
+	 * its cover to the block's edge, only a line's west or north end has the filler cap, and only its other end the
+	 * breather. The drain plug is modelled to the south and turned from there to the way the pan faces.
+	 */
 	static <T extends SumpBlock> void sumpBlockstate(DataGenContext<Block, T> c, RegistrateBlockstateProvider p) {
-		p.getVariantBuilder(c.get())
-			.forAllStates(s -> net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
-				.modelFile(AssetLookup.partialBaseModel(c, p))
-				.rotationY(southTurn(s.getValue(SumpBlock.FACING)))
-				.build());
+		var parts = p.getMultipartBuilder(c.get());
+		parts.part()
+			.modelFile(sumpPart(p, "core"))
+			.addModel();
+		// A post stands at each corner neither of whose sides is joined; the model is the north-west one
+		for (Direction side : new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) {
+			parts.part()
+				.modelFile(sumpPart(p, "post"))
+				.rotationY(southTurn(side.getOpposite()))
+				.addModel()
+				.condition(SumpJoin.flag(side), false)
+				.condition(SumpJoin.flag(side.getCounterClockWise()), false);
+			parts.part()
+				.modelFile(sumpPart(p, "join"))
+				.rotationY(southTurn(side.getOpposite()))
+				.addModel()
+				.condition(SumpJoin.flag(side), true);
+		}
+		for (Direction facing : new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST}) {
+			parts.part()
+				.modelFile(sumpPart(p, "plug"))
+				.rotationY(southTurn(facing))
+				.addModel()
+				.condition(SumpBlock.FACING, facing)
+				.condition(SumpJoin.flag(facing), false);
+			parts.part()
+				.modelFile(sumpPart(p, "cap"))
+				.rotationY(southTurn(facing))
+				.addModel()
+				.condition(SumpBlock.FACING, facing)
+				.condition(SumpJoin.NORTH, false)
+				.condition(SumpJoin.WEST, false);
+			parts.part()
+				.modelFile(sumpPart(p, "breather"))
+				.rotationY(southTurn(facing))
+				.addModel()
+				.condition(SumpBlock.FACING, facing)
+				.condition(SumpJoin.SOUTH, false)
+				.condition(SumpJoin.EAST, false);
+		}
+	}
+
+	private static net.neoforged.neoforge.client.model.generators.ModelFile sumpPart(RegistrateBlockstateProvider p,
+		String name) {
+		return p.models()
+			.getExistingFile(p.modLoc("block/sump/" + name));
 	}
 
 	/**

@@ -23,10 +23,12 @@ import com.simibubi.create.foundation.fluid.SmartFluidTank;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -45,7 +47,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * away, and when it is full the exchange stops.</li>
  * </ul>
  * Fluids sort themselves into the right tank, so a single pipe into any face is enough for each of them. Only used oil
- * can be drawn back out, by pipe or by bucket.
+ * can be drawn back out, by pipe or by bucket. Pans set end to end in a row are one big pan: see {@link SumpLine}.
  */
 public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
 
@@ -79,9 +81,12 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	private int sinceSignal;
 	private @Nullable BlockPos primaryPos;
 	private boolean filtered;
+	/** Set by a save from before pans joined into lines, which has yet to look for the pans beside it. */
+	private boolean unlined;
 	/** Oil swapped in the whole millibuckets the tanks deal in, with the fraction not yet moved carried here. */
 	private double exchangeCredit;
 	private IFluidHandler handler;
+	private IFluidHandler ownHandler;
 	/** What a sump drawn in a miniature was told of its engine; null for one in the world, which asks its crank. */
 	private @Nullable Churn told;
 
@@ -144,15 +149,11 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		return signalTank == null ? 0 : Math.clamp(signalTank.getValue(), 0, SIGNAL_TANKS - 1);
 	}
 
-	/** What a comparator reads: 0 for an empty tank, 1 to 15 as it fills, 15 only when it is full. */
+	/** What a comparator reads: 0 for an empty tank, 1 to 15 as it fills, 15 only when it is full. A line reads as one. */
 	public int comparatorSignal() {
-		SmartFluidTank selected = switch (signalTankIndex()) {
-			case 1 -> usedTank();
-			case 2 -> coolantTank();
-			case 3 -> pilotTank();
-			default -> tank();
-		};
-		return TankSignal.of(selected.getFluidAmount(), selected.getCapacity());
+		List<SumpBlockEntity> line = SumpLine.of(this);
+		int kind = signalTankIndex();
+		return TankSignal.of(SumpLine.amount(line, kind), SumpLine.capacity(line, kind));
 	}
 
 	/** Whether this pan is feeding an engine, which is what makes reading it worth an advancement. */
@@ -160,10 +161,38 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		return primaryPos != null;
 	}
 
+	/**
+	 * A pan set by anything but a hand joins its line while it is still being placed, after which the game hands this the
+	 * state it began with: the world has the one that counts.
+	 */
+	@SuppressWarnings("deprecation")
+	@Override
+	public void setBlockState(BlockState state) {
+		BlockState placed = level == null || level.isClientSide || !level.isLoaded(worldPosition) ? null
+			: level.getBlockState(worldPosition);
+		super.setBlockState(placed != null && placed.is(state.getBlock()) ? placed : state);
+	}
+
+	@Override
+	public void initialize() {
+		super.initialize();
+		if (!unlined || level == null || level.isClientSide)
+			return;
+		unlined = false;
+		setChanged();
+		BlockState state = getBlockState();
+		BlockState joined = SumpJoin.connect(level::getBlockState, level::isLoaded, worldPosition, state, null);
+		if (joined != state)
+			level.setBlock(worldPosition, joined, Block.UPDATE_ALL);
+	}
+
 	@Override
 	public void tick() {
 		super.tick();
-		if (level == null || level.isClientSide || ++sinceSignal < SIGNAL_INTERVAL)
+		if (level == null || level.isClientSide)
+			return;
+		levelLine();
+		if (++sinceSignal < SIGNAL_INTERVAL)
 			return;
 		sinceSignal = 0;
 		int next = comparatorSignal();
@@ -171,6 +200,17 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			signal = next;
 			level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
 		}
+	}
+
+	/** Spreads what the line holds evenly over it: the pan at its west or north end does it for all of them. */
+	private void levelLine() {
+		Direction.Axis axis = SumpJoin.axis(getBlockState());
+		if (axis == null)
+			return;
+		Direction start = SumpJoin.start(axis);
+		if (!level.isLoaded(worldPosition.relative(start))
+			|| !SumpJoin.linked(level::getBlockState, worldPosition, start))
+			SumpLine.level(SumpLine.of(this));
 	}
 
 	/** The oil seen through the windows, which lags the tank while it drains. */
@@ -239,11 +279,18 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		return pilot.getPrimaryHandler();
 	}
 
-	/** What pipes and buckets see on every face. */
+	/** What pipes and buckets see on every face: the whole line's tanks. */
 	public IFluidHandler fluidCapability() {
 		if (handler == null)
-			handler = new Ports();
+			handler = SumpLine.Ports.line(this);
 		return handler;
+	}
+
+	/** This pan's own tanks alone, for a pack, which counts every pan inside it once. */
+	public IFluidHandler ownCapability() {
+		if (ownHandler == null)
+			ownHandler = SumpLine.Ports.only(this);
+		return ownHandler;
 	}
 
 	/** Whether an oil filter is fitted in the pan. */
@@ -325,6 +372,8 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		if (primaryPos != null)
 			tag.put("Primary", NbtUtils.writeBlockPos(primaryPos));
 		tag.putBoolean("Filtered", filtered);
+		if (!unlined)
+			tag.putBoolean("Lined", true);
 	}
 
 	@Override
@@ -333,16 +382,18 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		primaryPos = NbtUtils.readBlockPos(tag, "Primary")
 			.orElse(null);
 		filtered = tag.getBoolean("Filtered");
+		unlined = !clientPacket && !tag.getBoolean("Lined");
 	}
 
 	@Override
 	public boolean addToGoggleTooltip(List<Component> tooltip, boolean isPlayerSneaking) {
 		CELang.translate("goggles.sump")
 			.forGoggles(tooltip);
+		List<SumpBlockEntity> line = SumpLine.of(this);
 		if (primaryPos == null)
 			GoggleLines.add(CELang.translate("goggles.sump.no_engine")
 				.style(ChatFormatting.GOLD), tooltip, 1);
-		else if (tank().isEmpty())
+		else if (SumpLine.amount(line, SumpLine.OIL) == 0)
 			GoggleLines.add(CELang.translate("goggles.sump.empty")
 				.style(ChatFormatting.RED), tooltip, 1);
 		if (filtered)
@@ -355,7 +406,7 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		if (rate > 0) {
 			GoggleLines.add(CELang.translate("goggles.sump.exchange", rate)
 				.style(ChatFormatting.AQUA), tooltip, 1);
-			if (usedTank().getSpace() <= 0)
+			if (SumpLine.amount(line, SumpLine.USED) >= SumpLine.capacity(line, SumpLine.USED))
 				GoggleLines.add(CELang.translate("goggles.sump.used_full")
 					.style(ChatFormatting.RED), tooltip, 2);
 			else if (isPlayerSneaking)
@@ -415,63 +466,6 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			super.read(tag, registries, clientPacket);
 			if (tag.contains(key))
 				value = tag.getInt(key);
-		}
-	}
-
-	/**
-	 * Every face of the pan, to pipes and buckets. A fluid goes to whichever tank takes it; only used oil comes back out,
-	 * so a pump on the pan can never empty the oil or the coolant the engine is living on.
-	 */
-	private final class Ports implements IFluidHandler {
-
-		@Override
-		public int getTanks() {
-			return 4;
-		}
-
-		private SmartFluidTank at(int index) {
-			return switch (index) {
-				case 0 -> tank();
-				case 1 -> usedTank();
-				case 2 -> coolantTank();
-				default -> pilotTank();
-			};
-		}
-
-		@Override
-		public FluidStack getFluidInTank(int index) {
-			return at(index).getFluid();
-		}
-
-		@Override
-		public int getTankCapacity(int index) {
-			return at(index).getCapacity();
-		}
-
-		@Override
-		public boolean isFluidValid(int index, FluidStack stack) {
-			// The used tank is only filled from inside
-			return index != 1 && at(index).isFluidValid(stack);
-		}
-
-		@Override
-		public int fill(FluidStack resource, FluidAction action) {
-			if (resource.isEmpty())
-				return 0;
-			for (int i : new int[] {0, 2, 3})
-				if (at(i).isFluidValid(resource))
-					return at(i).fill(resource, action);
-			return 0;
-		}
-
-		@Override
-		public FluidStack drain(FluidStack resource, FluidAction action) {
-			return CEFluids.isUsedOil(resource) ? usedTank().drain(resource, action) : FluidStack.EMPTY;
-		}
-
-		@Override
-		public FluidStack drain(int maxDrain, FluidAction action) {
-			return usedTank().drain(maxDrain, action);
 		}
 	}
 }

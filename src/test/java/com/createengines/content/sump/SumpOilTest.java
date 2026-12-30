@@ -40,6 +40,18 @@ class SumpOilTest {
 		assertEquals(0, slop(0, true, 0.3f));
 	}
 
+	/** A line of pans slops as one surface: the points where two pans meet lie at one place on it. */
+	@Test
+	void aLineOfPansSlopsAsOneSurface() {
+		float sides = 2.25f;
+		assertEquals(-1, SumpOil.along(sides, sides, 0, 1), 1e-6);
+		assertEquals(1, SumpOil.along(16 - sides, sides, 0, 1), 1e-6);
+		assertEquals(-1, SumpOil.along(sides, sides, 0, 3), 1e-6);
+		assertEquals(1, SumpOil.along(16 - sides, sides, 2, 3), 1e-6);
+		assertEquals(SumpOil.along(16, sides, 0, 3), SumpOil.along(0, sides, 1, 3), 1e-6);
+		assertEquals(0, SumpOil.along(8, sides, 1, 3), 1e-6);
+	}
+
 	@Test
 	void spentOilIsDarker() {
 		for (int channel = 0; channel < 3; channel++) {

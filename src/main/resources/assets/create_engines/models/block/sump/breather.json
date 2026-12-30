@@ -1,0 +1,65 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "bolt": "create_engines:block/brass",
+    "particle": "create_engines:block/brass"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        16,
+        3
+      ],
+      "to": [
+        6,
+        17.2,
+        6
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bolt",
+          "uv": [
+            10,
+            14.8,
+            13,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#bolt",
+          "uv": [
+            3,
+            14.8,
+            6,
+            16.0
+          ]
+        },
+        "east": {
+          "texture": "#bolt",
+          "uv": [
+            10,
+            14.8,
+            13,
+            16.0
+          ]
+        },
+        "west": {
+          "texture": "#bolt",
+          "uv": [
+            3,
+            14.8,
+            6,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#bolt"
+        },
+        "down": {
+          "texture": "#bolt"
+        }
+      }
+    }
+  ]
+}

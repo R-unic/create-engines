@@ -118,6 +118,8 @@ buckets and can be set down as a tank.
 One **oil sump** against the engine takes oil, coolant and pilot fuel from any face, and shows its oil through a window
 in each side. Oil ages and darkens: a spent charge adds some drag but damages nothing, the sump's Oil Exchange dial lets a running engine change its own oil, and an Oil Filter slows
 the ageing. Pilot fuel piped into the sump lets a compression engine with no spark plug run on gasoline or ethanol.
+Sumps set end to end in a straight row, up to 16, join into one long framed pan with a single body of oil: their tanks are shared,
+a pipe, bucket, comparator or Display Link on any of them serves the row, and one of them against the engine is enough.
 
 A cold engine drags until it warms up, and a cooled one makes about 6 to 9 percent more power. From 140 degrees an
 overheating engine loses power, up to about a quarter at 165 (servers can turn this off). A **Radiator** makes a closed

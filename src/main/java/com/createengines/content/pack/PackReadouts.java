@@ -8,6 +8,7 @@ import java.util.Set;
 
 import com.createengines.content.battery.BatteryBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
+import com.createengines.content.sump.SumpLine;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
 
 import net.minecraft.core.BlockPos;
@@ -41,7 +42,10 @@ public final class PackReadouts {
 			((IHaveGoggleInformation) entity).addToGoggleTooltip(tooltip, sneaking);
 	}
 
-	/** The blocks among {@code entities} whose readouts a pack's goggles carry, in order: every sump, then one of each battery bank. */
+	/**
+	 * The blocks among {@code entities} whose readouts a pack's goggles carry, in order: one sump of each line, then one of
+	 * each battery bank.
+	 */
 	public static List<BlockEntity> shown(Iterable<BlockEntity> entities) {
 		List<SumpBlockEntity> sumps = new ArrayList<>();
 		List<BatteryBlockEntity> batteries = new ArrayList<>();
@@ -54,8 +58,15 @@ public final class PackReadouts {
 		Comparator<BlockEntity> byPlace = Comparator.comparing(BlockEntity::getBlockPos);
 		sumps.sort(byPlace);
 		batteries.sort(byPlace);
-		List<BlockEntity> shown = new ArrayList<>(sumps);
+		List<BlockEntity> shown = new ArrayList<>();
 		Set<BlockPos> told = new HashSet<>();
+		for (SumpBlockEntity sump : sumps) {
+			if (told.contains(sump.getBlockPos()))
+				continue;
+			for (SumpBlockEntity member : SumpLine.of(sump))
+				told.add(member.getBlockPos());
+			shown.add(sump);
+		}
 		for (BatteryBlockEntity battery : batteries) {
 			if (told.contains(battery.getBlockPos()))
 				continue;

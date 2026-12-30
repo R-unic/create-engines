@@ -135,22 +135,68 @@ def radiator():
 
 
 def sump():
-    """An oil pan with a window in each side, like a tank: a floor and four corner posts under a flange, a sill round the
-    foot of the windows, a drain plug, dipstick and filler. The oil behind the windows is drawn by SumpRenderer."""
-    textures = {"pan": DARK, "flange": IRON, "rib": IRON_BLOCK, "bolt": BRASS, "cap": COPPER, "particle": DARK}
-    posts = [box((x, 3, z), (x + 2, 11, z + 2), "pan") for x in (2, 12) for z in (2, 12)]
-    elements = [
-        box((2, 0, 2), (14, 3, 14), "pan"),
-        box((1, 2, 1), (15, 3, 15), "rib"),
-        *posts,
-        box((0, 11, 0), (16, 14, 16), "flange"),
-        box((1, 14, 1), (15, 16, 15), "pan"),
-        # Drain plug in the bottom edge, dipstick handle, filler cap
-        box((6, 0, 13.5), (10, 2.5, 14.5), "bolt"),
-        box((11.5, 16, 11.5), (14, 17.5, 14), "cap"),
-        box((3, 16, 3), (6, 17.2, 6), "bolt"),
+    """An oil pan with a window in each side, framed as heavily as a Create tank's: a thick post at each corner between a
+    sill and a flange, over the pan's dark belly, with a drain plug, dipstick and filler. The oil behind the windows is
+    drawn by SumpRenderer.
+
+    Pans in a line join (CEBlockstates.sumpBlockstate), so the pan is also written in parts: a core, a corner post, what
+    carries a joined side to the block's edge, and the fittings. block.json is the parts of a pan on its own. Both its
+    textures (generate_textures.sump_frame and sump_pan) are the same all along a row, so nothing shows where pans
+    meet."""
+    pan = {"pan": "create_engines:block/sump_pan", "particle": "create_engines:block/sump_pan"}
+    framed = dict(pan, frame="create_engines:block/sump_frame")
+    sides = ("north", "south", "east", "west")
+    # Where sump_frame keeps each patch: the flange's and sill's edges, a post, and plain plate
+    flange_edge, sill_edge, post_side, plate = [0, 0, 16, 3], [0, 3, 16, 5], [0, 8, 3, 15], [4, 8, 16, 16]
+    flat = [0, 6, 16, 10]
+
+    def rail(a, b, edge):
+        uv = {side: edge for side in sides}
+        uv["up"] = uv["down"] = plate
+        return box(a, b, "frame", uv=uv)
+
+    def only(element, **faces):
+        """The element with just these faces, each showing the patch given, or what lies under it for None."""
+        kept = {}
+        for name, patch in faces.items():
+            kept[name] = dict(element["faces"][name])
+            if patch:
+                kept[name]["uv"] = patch
+        return dict(element, faces=kept)
+
+    core = [
+        box((2, 0, 2), (14, 2, 14), "pan", uv={"up": flat, "down": flat}),
+        rail((1, 2, 1), (15, 4, 15), sill_edge),
+        rail((0, 11, 0), (16, 14, 16), flange_edge),
+        box((1, 14, 1), (15, 16, 15), "pan", uv={"up": flat, "down": flat}),
     ]
-    write("sump/block", textures, elements)
+    post = [box((1, 4, 1), (4, 11, 4), "frame", uv={**{side: post_side for side in sides}, "up": plate, "down": plate})]
+    # A joined north side: the belly, sill and cover carried to the edge, and half of the post the two pans share
+    half = [0, 8, 1.5, 15]
+    join = [
+        only(box((2, 0, 0), (14, 2, 2), "pan"), east=None, west=None, up=flat, down=flat),
+        only(rail((1, 2, 0), (15, 4, 1), sill_edge), east=[0, 3, 1, 5], west=[0, 3, 1, 5], up=[4, 8, 16, 9],
+             down=[4, 8, 16, 9]),
+        only(box((1, 14, 0), (15, 16, 1), "pan"), east=None, west=None, up=[0, 6, 16, 7], down=[0, 6, 16, 7]),
+        only(box((1, 4, 0), (4, 11, 1.5), "frame"), west=[1.5, 8, 3, 15], east=half, south=post_side, up=plate, down=plate),
+        only(box((12, 4, 0), (15, 11, 1.5), "frame"), east=half, west=[1.5, 8, 3, 15], south=post_side, up=plate,
+             down=plate),
+    ]
+    plug = [box((6, 0, 13.5), (10, 2, 14.5), "bolt")]
+    cap = [box((11.5, 16, 11.5), (14, 17.5, 14), "cap")]
+    breather = [box((3, 16, 3), (6, 17.2, 6), "bolt")]
+
+    write("sump/core", framed, core)
+    write("sump/post", framed, post)
+    write("sump/join", framed, join)
+    write("sump/plug", {"bolt": BRASS, "particle": BRASS}, plug)
+    write("sump/cap", {"cap": COPPER, "particle": COPPER}, cap)
+    write("sump/breather", {"bolt": BRASS, "particle": BRASS}, breather)
+    # The north-west post turned a quarter at a time into the other three corners
+    posts = []
+    for x, z in ((1, 1), (12, 1), (12, 12), (1, 12)):
+        posts.append(dict(post[0], **{"from": [x, 4, z], "to": [x + 3, 11, z + 3]}))
+    write("sump/block", dict(framed, bolt=BRASS, cap=COPPER), [*core, *posts, *plug, *cap, *breather])
     write_item("sump/item", "sump/block")
     # The oil filter that fits in the pan, a spin-on canister: a wrench nut under a painted can, then the base plate with its
     # gasket and inlet holes painted on, and the threaded spigot

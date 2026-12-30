@@ -1,6 +1,9 @@
 package com.createengines.client;
 
+import java.util.List;
+
 import com.createengines.content.sump.SumpBlockEntity;
+import com.createengines.content.sump.SumpJoin;
 import com.createengines.content.sump.SumpOil;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -12,13 +15,19 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 
-/** The oil in a sump, seen through its windows like the fluid in a tank: see {@link SumpOil}. */
+/**
+ * The oil in a sump, seen through its windows like the fluid in a tank: see {@link SumpOil}. In a line of pans it runs to the
+ * block's edge on each joined side, so that it is seen as one body of oil.
+ */
 public class SumpRenderer extends SafeBlockEntityRenderer<SumpBlockEntity> {
 
 	/** The sides of the oil, pixels in from the block's: just inside the posts' outer faces. */
@@ -53,34 +62,57 @@ public class SumpRenderer extends SafeBlockEntityRenderer<SumpBlockEntity> {
 		float time = AnimationTickHolder.getRenderTime(be.getLevel());
 		boolean turning = be.oilSlops();
 		float roughness = be.oilRoughness();
+
+		BlockState state = be.getBlockState();
+		float west = SumpJoin.joined(state, Direction.WEST) ? 0 : LOW;
+		float east = SumpJoin.joined(state, Direction.EAST) ? 16 : HIGH;
+		float north = SumpJoin.joined(state, Direction.NORTH) ? 0 : LOW;
+		float south = SumpJoin.joined(state, Direction.SOUTH) ? 16 : HIGH;
+		// The line slops as one: each corner tilts by where it lies along the whole of it
+		Direction.Axis axis = SumpJoin.axis(state);
+		int index = 0, length = 1;
+		if (axis != null && be.getLevel() != null) {
+			List<BlockPos> line = SumpJoin.line(be.getLevel()::getBlockState, be.getBlockPos());
+			index = Math.max(0, line.indexOf(be.getBlockPos()));
+			length = line.size();
+		}
+		boolean alongX = axis == Direction.Axis.X;
+		boolean alongZ = axis == Direction.Axis.Z;
+		float westward = alongX ? SumpOil.along(west, LOW, index, length) : -1;
+		float eastward = alongX ? SumpOil.along(east, LOW, index, length) : 1;
+		float northward = alongZ ? SumpOil.along(north, LOW, index, length) : -1;
+		float southward = alongZ ? SumpOil.along(south, LOW, index, length) : 1;
 		// The surface's corners: west-north, west-south, east-south, east-north
-		float wn = SumpOil.corner(share, -1, -1, time, turning, roughness);
-		float ws = SumpOil.corner(share, -1, 1, time, turning, roughness);
-		float es = SumpOil.corner(share, 1, 1, time, turning, roughness);
-		float en = SumpOil.corner(share, 1, -1, time, turning, roughness);
+		float wn = SumpOil.corner(share, westward, northward, time, turning, roughness);
+		float ws = SumpOil.corner(share, westward, southward, time, turning, roughness);
+		float es = SumpOil.corner(share, eastward, southward, time, turning, roughness);
+		float en = SumpOil.corner(share, eastward, northward, time, turning, roughness);
 
 		VertexConsumer out = buffer.getBuffer(RenderType.cutout());
 		PoseStack.Pose pose = ms.last();
 		float floor = SumpOil.FLOOR;
 
-		paint.corner(out, pose, LOW, wn, LOW, 0, 0, 0, 1, 0);
-		paint.corner(out, pose, LOW, ws, HIGH, 0, 1, 0, 1, 0);
-		paint.corner(out, pose, HIGH, es, HIGH, 1, 1, 0, 1, 0);
-		paint.corner(out, pose, HIGH, en, LOW, 1, 0, 0, 1, 0);
+		paint.corner(out, pose, west, wn, north, west / 16, north / 16, 0, 1, 0);
+		paint.corner(out, pose, west, ws, south, west / 16, south / 16, 0, 1, 0);
+		paint.corner(out, pose, east, es, south, east / 16, south / 16, 0, 1, 0);
+		paint.corner(out, pose, east, en, north, east / 16, north / 16, 0, 1, 0);
 
-		side(out, pose, paint, LOW, LOW, wn, HIGH, LOW, en, floor, 0, -1);
-		side(out, pose, paint, HIGH, HIGH, es, LOW, HIGH, ws, floor, 0, 1);
-		side(out, pose, paint, LOW, HIGH, ws, LOW, LOW, wn, floor, -1, 0);
-		side(out, pose, paint, HIGH, LOW, en, HIGH, HIGH, es, floor, 1, 0);
+		side(out, pose, paint, west, north, wn, east, north, en, floor, 0, -1);
+		side(out, pose, paint, east, south, es, west, south, ws, floor, 0, 1);
+		side(out, pose, paint, west, south, ws, west, north, wn, floor, -1, 0);
+		side(out, pose, paint, east, north, en, east, south, es, floor, 1, 0);
 	}
 
 	/** One side of the oil, from the corner at (x0, z0) to the one at (x1, z1) as seen from outside, right to left. */
 	private static void side(VertexConsumer out, PoseStack.Pose pose, Paint paint, float x0, float z0, float top0, float x1,
 		float z1, float top1, float floor, int normalX, int normalZ) {
-		paint.corner(out, pose, x0, top0, z0, 0, 1 - top0 / 16, normalX, 0, normalZ);
-		paint.corner(out, pose, x1, top1, z1, 1, 1 - top1 / 16, normalX, 0, normalZ);
-		paint.corner(out, pose, x1, floor, z1, 1, 1 - floor / 16, normalX, 0, normalZ);
-		paint.corner(out, pose, x0, floor, z0, 0, 1 - floor / 16, normalX, 0, normalZ);
+		// The texture lies where it would on a whole block, so that it runs on from pan to pan
+		float u0 = (normalX == 0 ? x0 : z0) / 16;
+		float u1 = (normalX == 0 ? x1 : z1) / 16;
+		paint.corner(out, pose, x0, top0, z0, u0, 1 - top0 / 16, normalX, 0, normalZ);
+		paint.corner(out, pose, x1, top1, z1, u1, 1 - top1 / 16, normalX, 0, normalZ);
+		paint.corner(out, pose, x1, floor, z1, u1, 1 - floor / 16, normalX, 0, normalZ);
+		paint.corner(out, pose, x0, floor, z0, u0, 1 - floor / 16, normalX, 0, normalZ);
 	}
 
 	private record Paint(TextureAtlasSprite sprite, int red, int green, int blue, int light) {

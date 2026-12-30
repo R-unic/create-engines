@@ -458,6 +458,14 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   Create: Pipes'n Physics a pipe gets it from underneath, or on another face only while a turning Mechanical Pump is sucking
   on that line (`PumpedLine`), and pipes get nothing out of a Radiator, a head or a rotor housing (`PipesNPhysicsCompat`). An engine finds its pans through `layout.sumps()`, as before. Existing pans keep their oil
   tank and gain the rest.
+- **Pans in a line** (`SumpJoin`, `SumpLine`). Pans end to end along one horizontal axis, at most 16, carry their joins
+  in the blockstate (`north`, `east`, `south`, `west`), which also draws the model in parts. A pan joins only pans that are
+  free or already on that axis, so two rows side by side stay two. Every pan keeps and saves its own four tanks, so no save
+  changed shape; the pan at the line's west or north end spreads each fluid evenly over them, and the capability,
+  comparator, goggles and Display Link add them up. A pack's casing and feeds use each pan's own tanks, counted once. An
+  engine that touches one pan takes the whole line (`SumpJoin.addLine`). A pan saved before 3.0 has no `Lined` tag and
+  looks for its line when it loads. A pan set by `setBlock` joins inside `onPlace`, before its block entity exists, so
+  `SumpBlockEntity.setBlockState` reads the state back from the world.
 - **Oil condition** (`Lubrication`): a third figure beside film and dilution, 1 new to 0 spent. Turning spends it,
   `AGE_PER_REV` 1/3000 of a charge a revolution at stress 1; stress is 1 for a warm, clean engine, grows 1.5 per unit of
   temperature above normal and 2 per unit of fuel dilution, and an oil filter takes it times 0.5 (`Lubrication.stress`).

@@ -16,6 +16,7 @@ import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.radiator.RadiatorBlockEntity;
 import com.createengines.content.rotor.RotorHousingBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
+import com.createengines.content.sump.SumpLine;
 import com.createengines.registry.CEDataMaps;
 import com.simibubi.create.content.fluids.FluidTransportBehaviour;
 import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
@@ -48,6 +49,8 @@ final class PackStores {
 	/** The oil pans among the {@link #holders}, which are all a pack gives anything back from. */
 	private final List<IFluidHandler> pans;
 	private final List<IFluidHandler> stores;
+	/** The lines the oil pans are joined in, which the pack levels as they would level themselves in the world. */
+	private final List<List<SumpBlockEntity>> lines = new ArrayList<>();
 	/** Where each of the {@link #stores} stands in the design. */
 	private final List<BlockPos> at;
 	/** Ticks until the next feed: none before the first. */
@@ -79,8 +82,8 @@ final class PackStores {
 		for (BlockPos pos : blocks) {
 			BlockEntity be = design.getBlockEntity(pos);
 			if (be instanceof SumpBlockEntity sump) {
-				holders.add(sump.fluidCapability());
-				pans.add(sump.fluidCapability());
+				holders.add(sump.ownCapability());
+				pans.add(sump.ownCapability());
 			} else if (be instanceof RadiatorBlockEntity radiator)
 				holders.add(radiator.fluidCapability());
 		}
@@ -100,7 +103,14 @@ final class PackStores {
 				at.add(whole);
 			}
 		}
-		return new PackStores(holders, pans, stores, at);
+		PackStores result = new PackStores(holders, pans, stores, at);
+		for (BlockPos pos : blocks)
+			if (design.getBlockEntity(pos) instanceof SumpBlockEntity sump) {
+				List<SumpBlockEntity> line = SumpLine.of(sump);
+				if (line.get(0) == sump && line.size() > 1)
+					result.lines.add(line);
+			}
+		return result;
 	}
 
 	/**
@@ -203,6 +213,7 @@ final class PackStores {
 		if (--wait > 0)
 			return;
 		wait = EVERY;
+		lines.forEach(SumpLine::level);
 		for (IFluidHandler store : stores)
 			for (int tank = 0; tank < store.getTanks(); tank++)
 				feed(store, tank);

@@ -1,0 +1,78 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "pan": "create_engines:block/sump_pan",
+    "particle": "create_engines:block/sump_pan",
+    "frame": "create_engines:block/sump_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        4,
+        1
+      ],
+      "to": [
+        4,
+        11,
+        4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            8,
+            3,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            8,
+            3,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            8,
+            3,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#frame",
+          "uv": [
+            0,
+            8,
+            3,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#frame",
+          "uv": [
+            4,
+            8,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#frame",
+          "uv": [
+            4,
+            8,
+            16,
+            16
+          ]
+        }
+      }
+    }
+  ]
+}
