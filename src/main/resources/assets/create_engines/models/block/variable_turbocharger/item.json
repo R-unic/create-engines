@@ -2,6 +2,9 @@
   "parent": "block/block",
   "textures": {
     "compressor": "create:block/brass_casing",
+    "lip": "create_engines:block/brass",
+    "panel": "create_engines:block/turbo_panel",
+    "deck": "create_engines:block/cast_iron",
     "turbine": "create_engines:block/black_oxide",
     "centre": "create_engines:block/cast_iron",
     "bolt": "create_engines:block/brass",
@@ -40,7 +43,7 @@
           "texture": "#compressor"
         },
         "up": {
-          "texture": "#compressor"
+          "texture": "#deck"
         },
         "down": {
           "texture": "#compressor"
@@ -72,7 +75,7 @@
           "texture": "#compressor"
         },
         "up": {
-          "texture": "#compressor"
+          "texture": "#deck"
         },
         "down": {
           "texture": "#compressor"
@@ -104,7 +107,7 @@
           "texture": "#compressor"
         },
         "up": {
-          "texture": "#compressor"
+          "texture": "#deck"
         },
         "down": {
           "texture": "#compressor"
@@ -136,10 +139,238 @@
           "texture": "#compressor"
         },
         "up": {
-          "texture": "#compressor"
+          "texture": "#deck"
         },
         "down": {
           "texture": "#compressor"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        10,
+        0.9
+      ],
+      "to": [
+        15,
+        11,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#compressor",
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        10,
+        15
+      ],
+      "to": [
+        15,
+        11,
+        15.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#compressor",
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        10,
+        1
+      ],
+      "to": [
+        15.1,
+        11,
+        15
+      ],
+      "faces": {
+        "east": {
+          "texture": "#compressor",
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        0.9,
+        10,
+        1
+      ],
+      "to": [
+        1,
+        11,
+        15
+      ],
+      "faces": {
+        "west": {
+          "texture": "#compressor",
+          "uv": [
+            1,
+            14,
+            15,
+            15
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        11,
+        0.9
+      ],
+      "to": [
+        14,
+        15,
+        1
+      ],
+      "faces": {
+        "north": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        11,
+        15
+      ],
+      "to": [
+        14,
+        15,
+        15.1
+      ],
+      "faces": {
+        "south": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        15,
+        11,
+        2
+      ],
+      "to": [
+        15.1,
+        15,
+        14
+      ],
+      "faces": {
+        "east": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        0.9,
+        11,
+        2
+      ],
+      "to": [
+        1,
+        15,
+        14
+      ],
+      "faces": {
+        "west": {
+          "texture": "#panel"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        16,
+        1
+      ],
+      "to": [
+        15,
+        16.1,
+        2
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lip"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        16,
+        14
+      ],
+      "to": [
+        15,
+        16.1,
+        15
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lip"
+        }
+      }
+    },
+    {
+      "from": [
+        1,
+        16,
+        2
+      ],
+      "to": [
+        2,
+        16.1,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lip"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        16,
+        2
+      ],
+      "to": [
+        15,
+        16.1,
+        14
+      ],
+      "faces": {
+        "up": {
+          "texture": "#lip"
         }
       }
     },

@@ -1,9 +1,10 @@
 """Turbochargers and superchargers."""
 
-from models.core import BRASS, BRASS_CASING, CASING, COPPER_CASING, DARK, IRON, IRON_BLOCK, box, write
+from models.core import BRASS, BRASS_CASING, CASING, COPPER_CASING, CUT_COPPER, DARK, IRON, IRON_BLOCK, box, write
 
 
 TURBO_WHEEL_TEXTURES = {"blade": BRASS, "hot": IRON_BLOCK, "shaft": IRON, "hub": IRON, "particle": BRASS}
+TURBO_PANEL = "create_engines:block/turbo_panel"
 
 
 def spun_box(a, b, tex, angle):
@@ -55,18 +56,44 @@ def turbo_wheel():
     return parts
 
 
+def housing_ring(y0, y1, hole, tex, **faces):
+    """A turbo housing: a square ring round the hole its wheel shows through."""
+    lo, hi = 8 - hole, 8 + hole
+    return [box((1, y0, 1), (15, y1, lo), tex, **faces), box((1, y0, hi), (15, y1, 15), tex, **faces),
+            box((1, y0, lo), (lo, y1, hi), tex, **faces), box((hi, y0, lo), (15, y1, hi), tex, **faces)]
+
+
+def one_face(a, b, tex, face, uv=None):
+    """A thin slab that shows only its outer face, so it never shares a plane with another box."""
+    slab = box(a, b, tex, uv={face: uv} if uv else None)
+    slab["faces"] = {face: slab["faces"][face]}
+    return slab
+
+
+def compressor_housing():
+    """The compressor housing, dressed as the cylinder heads are: an iron deck inside a lip of the casing's metal, and on
+    each side an iron panel inside a frame a pixel wide. The casing gives the frame's top and sides; its bottom is a strip
+    of the casing's own lower edge."""
+    elements = housing_ring(10, 16, 2.5, "compressor", up="deck")
+    for face, a, b in (("north", (1, 10, 0.9), (15, 11, 1)), ("south", (1, 10, 15), (15, 11, 15.1)),
+                       ("east", (15, 10, 1), (15.1, 11, 15)), ("west", (0.9, 10, 1), (1, 11, 15))):
+        elements.append(one_face(a, b, "compressor", face, uv=[1, 14, 15, 15]))
+    for face, a, b in (("north", (2, 11, 0.9), (14, 15, 1)), ("south", (2, 11, 15), (14, 15, 15.1)),
+                       ("east", (15, 11, 2), (15.1, 15, 14)), ("west", (0.9, 11, 2), (1, 15, 14))):
+        elements.append(one_face(a, b, "panel", face))
+    for a, b in (((1, 16, 1), (15, 16.1, 2)), ((1, 16, 14), (15, 16.1, 15)), ((1, 16, 2), (2, 16.1, 14)),
+                 ((14, 16, 2), (15, 16.1, 14))):
+        elements.append(one_face(a, b, "lip", "up"))
+    return elements
+
+
 def turbocharger():
     """Compressor housing up (+Y), turbine housing down, bearing housing between. The wheels are a separate model so
     they can spin; both housings are open at the middle of their outer faces so the wheels show."""
-    textures = {"compressor": COPPER_CASING, "turbine": DARK, "centre": IRON, "bolt": BRASS, "pipe": BRASS,
-                "particle": COPPER_CASING}
+    textures = {"compressor": COPPER_CASING, "lip": CUT_COPPER, "panel": TURBO_PANEL, "deck": IRON, "turbine": DARK,
+                "centre": IRON, "bolt": BRASS, "pipe": BRASS, "particle": COPPER_CASING}
 
-    def ring(y0, y1, hole, tex):
-        lo, hi = 8 - hole, 8 + hole
-        return [box((1, y0, 1), (15, y1, lo), tex), box((1, y0, hi), (15, y1, 15), tex),
-                box((1, y0, lo), (lo, y1, hi), tex), box((hi, y0, lo), (15, y1, hi), tex)]
-
-    elements = ring(10, 16, 2.5, "compressor") + ring(0, 6, 2, "turbine")
+    elements = compressor_housing() + housing_ring(0, 6, 2, "turbine")
     elements += [
         # Bearing housing between the two, with its oil feed and the clamp bands that hold the housings on
         box((4.5, 6, 4.5), (11.5, 10, 11.5), "centre"),
@@ -95,17 +122,13 @@ def turbo_port():
 
 
 def variable_turbocharger():
-    """A turbocharger with a ring of vanes round its turbine: the same housings and wheels, in gold-coloured
-    compressor casing, with a vane ring and an actuator on the turbine housing."""
-    textures = {"compressor": BRASS_CASING, "turbine": DARK, "centre": IRON, "bolt": BRASS, "pipe": BRASS,
-                "vane": IRON_BLOCK, "actuator": COPPER_CASING, "particle": BRASS_CASING}
+    """A turbocharger with a ring of vanes round its turbine: the same housings and wheels, with the compressor's in the
+    Precision Cylinder Head's brass, and a vane ring and an actuator on the turbine housing."""
+    textures = {"compressor": BRASS_CASING, "lip": BRASS, "panel": TURBO_PANEL, "deck": IRON, "turbine": DARK,
+                "centre": IRON, "bolt": BRASS, "pipe": BRASS, "vane": IRON_BLOCK, "actuator": COPPER_CASING,
+                "particle": BRASS_CASING}
 
-    def ring(y0, y1, hole, tex):
-        lo, hi = 8 - hole, 8 + hole
-        return [box((1, y0, 1), (15, y1, lo), tex), box((1, y0, hi), (15, y1, 15), tex),
-                box((1, y0, lo), (lo, y1, hi), tex), box((hi, y0, lo), (15, y1, hi), tex)]
-
-    elements = ring(10, 16, 2.5, "compressor") + ring(0, 6, 2, "turbine")
+    elements = compressor_housing() + housing_ring(0, 6, 2, "turbine")
     elements += [
         box((4.5, 6, 4.5), (11.5, 10, 11.5), "centre"),
         box((3.5, 6.5, 3.5), (12.5, 7.5, 12.5), "bolt"),

@@ -1,4 +1,4 @@
-"""Writes the textures of the pistons, the Wankel rotor, the oil filter, the plasma coil and the precision head's cover, drawn the way tools/generate_textures.py draws the metals.
+"""Writes the textures of the pistons, the Wankel rotor, the oil filter, the plasma coil, the turbos' panel and the precision head's cover, drawn the way tools/generate_textures.py draws the metals.
 
 Run from the repository root: python tools/part_textures.py
 """
@@ -149,9 +149,28 @@ def precision_head_cover():
     return retoned(read_png(ROOT + "/block/cylinder_head_cover.png"), COPPER, BRASS)
 
 
+# The head panel's rows and columns kept on a turbo's compressor housing, whose sides are too low for the whole plate:
+# the top rim, the two lit ridges and the bottom rim, with the plate's middle two columns dropped
+TURBO_PANEL_ROWS = (5, 7, 10, 13)
+TURBO_PANEL_COLUMNS = (1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14)
+
+
+def turbo_panel():
+    """The cylinder head's hand-made iron panel cut down to twelve by four, laid where a face at that height shows it;
+    the pixels round it repeat its edges, for the atlas's smaller levels."""
+    panel = read_png(ROOT + "/block/cylinder_head_panel.png")
+
+    def pixel(x, y):
+        column = TURBO_PANEL_COLUMNS[min(max(x - 2, 0), len(TURBO_PANEL_COLUMNS) - 1)]
+        row = TURBO_PANEL_ROWS[min(max(y - 1, 0), len(TURBO_PANEL_ROWS) - 1)]
+        return panel[row][column]
+
+    return [[pixel(x, y) for x in range(SIZE)] for y in range(SIZE)]
+
+
 def main():
     for name, rows in (
-            ("precision_cylinder_head_cover", precision_head_cover()),
+            ("precision_cylinder_head_cover", precision_head_cover()), ("turbo_panel", turbo_panel()),
             ("piston_steel", piston_side(STEEL, 7.5)), ("piston_forged", piston_side(OXIDE, 5.0)),
             ("piston_top", piston_crown(STEEL, (9.0, 9.0, 9.5, 6.0, 9.0, 10.0, 7.0, 5.0))),
             ("piston_forged_top", piston_crown(OXIDE, (5.0, 5.0, 5.5, 2.0, 5.0, 6.5, 4.0, 3.0))),

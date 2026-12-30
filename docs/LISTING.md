@@ -450,6 +450,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - Changed (looks only), **the Precision Cylinder Head** now matches the Cylinder Head: two brass rocker covers, each held by
   three bolts, on an iron deck in a brass lip, and the same iron panels inside its brass casing, running up to the lip. Its
   injector, plug and the other fittings sit lower to suit the flatter covers. Its outline is unchanged.
+- Changed (looks only), **the turbochargers match the heads again**: the compressor housing of each has the heads' iron
+  panels inside its casing sides and an iron deck in a metal lip on top, copper on the Turbocharger and brass on the
+  Variable Turbocharger. Their outlines are unchanged.
 - Changed (looks only), **pushrods are linked from the cam to the rocker**: a roller now rides each cam lobe, two straps
   join it to the foot of the pushrod, leaning at rest and standing up as the nose comes round, and a fork at the top is
   pinned through the rocker. Before, the pushrod stopped short of the cam. The brass rocker arm is now dark forged iron
