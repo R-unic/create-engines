@@ -1,6 +1,7 @@
 """The film cut's pieces and their captions (film_cut.py), after the reference trailer of docs/TRAILER.md: bottom left in
 Minecraft's own font, a chapter's heading over a short gold bar and one line under it. The heading comes first and the line
-after it, each easing in from the left; a caption that carries on into the next piece stays put over the cut.
+after it, each easing in from the left; a caption that carries on into the next piece stays put over the cut. Over a heading
+stands the chapter's little engine (film_chapter.py).
 """
 import subprocess
 from dataclasses import dataclass
@@ -8,7 +9,9 @@ from dataclasses import dataclass
 from PIL import Image, ImageDraw
 
 import cards
+import film_chapter
 import mcfont
+from film_look import ENCODE, FPS, IRIS, SIZE, TO_YUV, fitted, grade, pushed
 from media import ffmpeg_command
 
 LEFT = 110
@@ -18,10 +21,7 @@ BAR = (104, 8)
 ACCENT = (255, 176, 40, 255)  # the wordmark's gold
 FADE = 0.24
 SLIDE = 18  # pixels a caption eases in by
-# The Benchtop Designer's window in a 1920 wide recording, which a `screen` piece lifts out on to a blurred backdrop, so that
-# its caption has the room under it
-WINDOW = (1113, 784)
-WINDOW_HEIGHT, WINDOW_TOP = 796, 30
+COMES = 0.10  # seconds into its piece a caption starts to come
 
 
 @dataclass
@@ -32,6 +32,8 @@ class Caption:
     fades_in: bool = True
     fades_out: bool = True
     after: float = 0.0  # seconds into the piece before it comes
+    chapter: int = 0  # which chapter its heading opens, from 1: how many cylinders the engine over it has
+    since: int = 0  # frames it has been up for as the piece starts, when it carries on from the one before
 
 
 def _text(words, scale):
@@ -51,9 +53,9 @@ def layers(caption, work, name):
     """The caption as (picture file, x, y, seconds into the piece it comes) for each of its parts."""
     parts = []
     if caption.heading:
-        parts += [(*_text(caption.heading, HEADING_SCALE), HEADING_Y, 0.10), (*_bar(), BAR_Y, 0.20)]
+        parts += [(*_text(caption.heading, HEADING_SCALE), HEADING_Y, COMES), (*_bar(), BAR_Y, 0.20)]
     if caption.line:
-        parts.append((*_text(caption.line, LINE_SCALE), LINE_Y, 0.50 if caption.heading else 0.10))
+        parts.append((*_text(caption.line, LINE_SCALE), LINE_Y, 0.50 if caption.heading else COMES))
     found = []
     for i, (picture, pad, y, comes) in enumerate(parts):
         path = work / f"{name}_caption{i}.png"
@@ -62,39 +64,78 @@ def layers(caption, work, name):
     return found
 
 
-def render_black(ffmpeg, seconds, out):
-    """Writes `seconds` of black, in the form of the cut's other pieces."""
-    subprocess.run(ffmpeg_command(ffmpeg, "-f", "lavfi", "-i", "color=black:s=1920x1080:r=60", "-t", f"{seconds:.3f}", "-c:v",
-                                  "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(out)), check=True)
+def engine_file(caption, count, engines, work, name):
+    """The chapter's engine over `count` frames of a piece, as raw RGBA pictures in a file: the file and their size."""
+    path = work / f"{name}_engine.rgba"
+    first = round((caption.after + COMES) * FPS)
+    with open(path, "wb") as sink:
+        for number in range(count):
+            sink.write(engines[min(len(engines) - 1, max(0, caption.since + number - first))].tobytes())
+    return path, engines[0].size
 
 
-def render_piece(ffmpeg, raw, start, seconds, zoom, screen, caption, out, work, rise=0.0):
-    """Writes one piece of the cut: `seconds` of `raw` from `start`, zoomed to the middle or with the designer's window
-    lifted out, under its caption. It comes up out of black over its first `rise` seconds."""
+def render_black(ffmpeg, count, out):
+    """Writes `count` frames of black, in the form of the cut's other pieces."""
+    subprocess.run(ffmpeg_command(ffmpeg, "-f", "lavfi", "-i", f"color=black:s={SIZE[0]}x{SIZE[1]}:r={FPS}", "-frames:v",
+                                  str(count), "-vf", TO_YUV, *ENCODE, str(out)), check=True)
+
+
+def render_piece(ffmpeg, raw, start, count, caption, out, work, zoom=1.0, lift=1.0, screen=None, engines=None, rise=0.0, iris=None):
+    """Writes one piece of the cut: `count` frames of `raw` from `start`, graded, zoomed to the middle or with the designer's
+    window lifted out (`screen`, film_screen.py), under its caption and the chapter's `engines`. It comes up out of black over
+    its first `rise` seconds, and an `iris` (a file of film_look.py's, the point it closes on and when it has) closes under
+    the caption."""
+    seconds = count / FPS
+    inputs = ["-ss", f"{start:.4f}", "-t", f"{seconds + 0.1:.4f}", "-i", str(raw)]
     if screen:
-        graph = [f"[0:v]fps=60,split[whole][part]",
-                 "[whole]scale=1920:1080,boxblur=24:2,eq=brightness=-0.14[back]",
-                 f"[part]crop={WINDOW[0]}:{WINDOW[1]}:(iw-{WINDOW[0]})/2:(ih-{WINDOW[1]})/2,"
-                 f"scale=-2:{WINDOW_HEIGHT}:flags=lanczos[window]",
-                 f"[back][window]overlay=(W-w)/2:{WINDOW_TOP}[v0]"]
+        more, graph = screen.graph(start, seconds + 0.1)
+        inputs += more
     else:
-        graph = [f"[0:v]fps=60,crop=iw/{zoom}:ih/{zoom},scale=1920:1080[v0]"]
-    inputs = ["-ss", f"{start:.3f}", "-t", f"{seconds:.3f}", "-i", str(raw)]
+        graph = [f"[0:v]{fitted(zoom)}[f]", grade("f", "g0", lift), "[g0]format=gbrp[v0]"]
     last = "v0"
+
+    def laid(label, x, y, fades):
+        nonlocal last
+        graph.append(f"[{label}:v]{','.join(['format=rgba', *fades])}[c{label}]")
+        graph.append(f"[{last}][c{label}]overlay=x={x}:y={y}:eval=frame:format=gbrp:eof_action=repeat[v{label}]")
+        last = f"v{label}"
+
+    def added(*arguments):
+        inputs.extend(arguments)
+        return inputs.count("-i") - 1
+
     if rise:
         graph.append(f"[v0]fade=t=in:st=0:d={rise}[risen]")
         last = "risen"
-    for i, (path, x, y, comes) in enumerate(layers(caption, work, out.stem) if caption else [], 1):
-        inputs += ["-loop", "1", "-framerate", "60", "-t", f"{seconds:.3f}", "-i", str(path)]
-        fades, left = ["format=rgba"], str(x)
+    if iris:
+        closing, at, closes = iris
+        graph.append(f"[{last}]{pushed(at, closes)}[near]")
+        last = "near"
+        mask = added("-f", "rawvideo", "-pix_fmt", "gray", "-s", f"{IRIS[0]}x{IRIS[1]}", "-r", str(FPS), "-i", str(closing))
+        graph.append(f"[{mask}:v]scale={SIZE[0]}:{SIZE[1]}:flags=neighbor,format=gray[closing]")
+        graph.append(f"color=black:s={SIZE[0]}x{SIZE[1]}:r={FPS},format=rgba[night];[night][closing]alphamerge[shutter]")
+        graph.append(f"[{last}][shutter]overlay=0:0:format=gbrp:shortest=1[shut]")
+        last = "shut"
+
+    def eased(x, comes):
+        """How a part of the caption comes and goes: its x, and its fades."""
+        fades, left = [], str(x)
         if caption.fades_in:
             fades.append(f"fade=t=in:st={comes:.3f}:d={FADE}:alpha=1")
             left = f"'{x}-{SLIDE}*pow(max(0,1-(t-{comes:.3f})/{FADE * 1.4:.3f}),2)'"
         if caption.fades_out:
             fades.append(f"fade=t=out:st={seconds - FADE:.3f}:d={FADE - 0.03:.3f}:alpha=1")
-        graph.append(f"[{i}:v]{','.join(fades)}[c{i}]")
-        graph.append(f"[{last}][c{i}]overlay=x={left}:y={y}:eval=frame[v{i}]")
-        last = f"v{i}"
-    subprocess.run(ffmpeg_command(ffmpeg, *inputs, "-filter_complex", ";".join(graph), "-map", f"[{last}]", "-an", "-t",
-                                  f"{seconds:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt",
-                                  "yuv420p", str(out)), check=True)
+        return left, fades
+
+    if caption and engines:
+        path, (width, height) = engine_file(caption, count, engines, work, out.stem)
+        label = added("-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{width}x{height}", "-r", str(FPS), "-i", str(path))
+        left, fades = eased(LEFT - film_chapter.PAD, caption.after + COMES)
+        laid(label, left, HEADING_Y - 4 - height + film_chapter.PAD, fades)
+    for path, x, y, comes in layers(caption, work, out.stem) if caption else []:
+        label = added("-loop", "1", "-framerate", str(FPS), "-t", f"{seconds + 0.1:.3f}", "-i", str(path))
+        left, fades = eased(x, comes)
+        laid(label, left, y, fades)
+    graph.append(f"[{last}]{TO_YUV}[out]")
+    subprocess.run(ffmpeg_command(ffmpeg, *inputs, "-filter_complex", ";".join(graph), "-map", "[out]", "-an", "-frames:v",
+                                  str(count), *ENCODE, str(out)), check=True)

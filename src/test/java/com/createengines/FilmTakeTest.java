@@ -12,6 +12,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
@@ -80,6 +82,39 @@ class FilmTakeTest {
 			if (option.startsWith("at="))
 				return Math.min(Double.parseDouble(option.substring(3)), shot - seconds) + seconds;
 		return (shot - seconds) / 2 + seconds;
+	}
+
+	/** What the tools can do, as they write it themselves: the names in film_moves.py's MOVES or film_chapter.py's ORDERS. */
+	private static Set<String> named(String script, String table, String name) throws IOException {
+		String source = Files.readString(Path.of("tools/trailer").resolve(script), StandardCharsets.UTF_8);
+		Matcher written = Pattern.compile("^" + table + " = (?:dict\\(|\\{)(.*?)(?:\\)\\)|\\)\\})$", Pattern.DOTALL | Pattern.MULTILINE).matcher(source);
+		assertTrue(written.find(), script + " has no " + table + " table");
+		return Pattern.compile(name).matcher(written.group(1)).results().map(found -> found.group(1)).collect(Collectors.toSet());
+	}
+
+	@Test
+	void theRoughCutAsksOnlyForMovesAndChaptersTheToolsHave() throws IOException {
+		Set<String> moves = named("film_moves.py", "MOVES", "(\\w+)=Move\\(");
+		assertTrue(moves.contains("wheel"), "film_moves.py's moves were not read: " + moves);
+		int chapters = 0;
+		String before = null;
+		for (String[] word : lines("cut.txt")) {
+			if (word[0].equals("chapter")) {
+				chapters++;
+				continue;
+			}
+			for (String option : word)
+				if (option.startsWith("in=")) {
+					String move = option.substring(3);
+					assertTrue(moves.contains(move), "cut.txt gets to " + word[0] + " by " + move + ", which film_moves.py does not have");
+					assertTrue(move.equals("punch") || before != null && !Set.of("title", "black").contains(before),
+						"cut.txt moves into " + word[0] + " from a piece that is not footage");
+				}
+			before = word[0];
+		}
+		// The engine over the headings gains a cylinder a chapter, and a firing order is needed for each
+		int most = named("film_chapter.py", "ORDERS", "(\\d+): \\(").size();
+		assertTrue(chapters <= most, "cut.txt has " + chapters + " chapters; film_chapter.py's engine goes up to " + most + " cylinders");
 	}
 
 	@Test

@@ -82,6 +82,11 @@ def _faces(path):
     return faces
 
 
+def _faces_of(model):
+    """A model's faces: `model` is a path to one of the mod's, or a list of faces made elsewhere (film_cat.py)."""
+    return _faces(model) if isinstance(model, str) else model
+
+
 class Flame(NamedTuple):
     """A burning charge: a block of fire that is seen itself and lights the faces turned to it."""
     low: tuple  # its corners
@@ -105,13 +110,13 @@ def _fire(strength):
 
 def _covered(parts, view, size, scale, middle):
     """The box of the picture the parts fall in, a little wider: only that much of it need be drawn."""
-    points = np.concatenate([(view @ matrix @ face[0])[:2] for model, matrix in parts for face in _faces(model)], axis=1)
+    points = np.concatenate([(view @ matrix @ face[0])[:2] for model, matrix in parts for face in _faces_of(model)], axis=1)
     x, y = middle[0] + points[0] * scale, middle[1] - points[1] * scale
     return (max(0, int(x.min()) - 2), max(0, int(y.min()) - 2), min(size[0], int(x.max()) + 3), min(size[1], int(y.max()) + 3))
 
 
 def draw(parts, view, size, scale, middle, create_root, flame=None):
-    """Draws `parts`, a list of (model, matrix), through the matrix `view` as an RGBA picture of `size`. `scale` is screen
+    """Draws `parts`, a list of (model or its faces, matrix), through the matrix `view` as an RGBA picture of `size`. `scale` is screen
     pixels to a unit and `middle` where the scene's origin falls."""
     whole = Image.new("RGBA", size, (0, 0, 0, 0))
     left, top, right, bottom = _covered(parts, view, size, scale, middle)
@@ -134,7 +139,7 @@ def _drawn(parts, view, size, scale, middle, create_root, flame):
 
     for model, matrix in parts:
         whole = view @ matrix
-        for points, normal, name, uv, quarter in _faces(model):
+        for points, normal, name, uv, quarter in _faces_of(model):
             n = whole[:3, :3] @ normal
             if n[2] <= 1e-4:
                 continue

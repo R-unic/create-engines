@@ -2,7 +2,8 @@
 the reference trailer of docs/TRAILER.md: the title is put together as a machine. A bed of engine casings rolls in on two
 flywheels, the letters drop on to it as cylinders fire ("ENGINEER" in a V8's firing order, "ENGINE" in an inline six's) and
 "CREATE" slams down on top. A cylinder is then built on each flywheel's crank (film_engine.py), and as the version comes up the
-two of them catch and run, a turn to the beat, with the letters kicking in time. Nothing on it flashes white (the author,
+two of them catch and run, a turn to the beat, with the letters kicking in time. The works' cat looks over the end of
+"ENGINEER", hops up beside it, watches a piston go up and down, and then looks at you. Nothing on it flashes white (the author,
 2026-12-29): what is hot glows orange and cools.
 """
 import subprocess
@@ -18,9 +19,11 @@ from scipy import ndimage
 
 import band
 import cards
+import film_cat
 import film_engine
 import film_parts
 import mcfont
+from film_look import ENCODE, TO_YUV, fitted, grade
 from media import HERE, RATE, ffmpeg_command
 
 SIZE = (1920, 1080)
@@ -38,6 +41,8 @@ VERSION, STORES, NOTICE = 8 * BEAT, 9 * BEAT, 10 * BEAT
 REST = 60  # degrees past top dead centre the cranks stand at before they run
 # The cylinders start to turn, and run at full speed; as long apart as brings them to the top on every beat from then on
 CATCH, CAUGHT = VERSION, VERSION + 2 * (1 + REST / 360) * BEAT
+PEEK, HOP, TURNS = 8.4 * BEAT, 10.5 * BEAT, 14.5 * BEAT  # the cat looks over the letters, hops up, looks round at the viewer
+HOPS = 0.42  # how long it is in the air
 DROP = 0.16  # how long a letter falls
 PART_DROP = 0.24  # how long a part of a cylinder falls
 COOL = 0.7  # how long a letter glows from its landing
@@ -142,6 +147,29 @@ def pose(side, t):
     burnt = at - (720 if side < 0 else 360)
     fire = float(np.exp(-(burnt % 720) / 110)) if burnt >= 0 else 0.0
     return film_engine.Pose(round(at % 720, 1) % 720, tuple(lift), round(fire, 2) if fire > 0.02 else 0.0)
+
+
+def cat(t):
+    """The cat at a moment: how far under its place it is in pixels, and how it looks (film_cat.py); None while it is hidden."""
+    if t < PEEK:
+        return None
+    hidden, peeking = 190.0, 68.0
+    tail = 24 * np.sin((t - PEEK) * 2.3)
+    if t < HOP:
+        up = smoothstep((t - PEEK) / 0.28)
+        # A look along the letters and one at the engine, then down to spring
+        yaw = -62 * smoothstep((t - PEEK - 0.35) / 0.14) + 70 * smoothstep((t - PEEK - 0.8) / 0.14)
+        down = hidden + (peeking - hidden) * up + 26 * smoothstep((t - HOP + 0.18) / 0.16)
+        return down, film_cat.Look(round(yaw / 2) * 2, 0, 0)
+    since = t - HOP
+    if since < HOPS:
+        u = since / HOPS
+        return (peeking + 26) * (1 - u) - 4 * 78 * u * (1 - u), film_cat.Look(8, 14 - round(14 * u), 0)
+    watches = 1 - smoothstep((t - TURNS) / 0.16)
+    # Its nose goes up and down with the piston it is watching
+    nod = 6 + 15 * np.cos(np.radians(crank(t)))
+    look = film_cat.Look(round(-44 + 58 * watches), round(nod * watches / 2) * 2, round(tail / 3) * 3)
+    return settle(since - HOPS, 11, 11, 26), look
 
 
 def sounds():
@@ -345,6 +373,11 @@ class Card:
         self.create, self.create_x, self.create_y = lettering(CREATE_WIDTH, CREATE_TOP)
         self.create_shade, self.create_pad = shade_under(self.create, 12)
         self.plate = film_parts.plate(BLOCKS, BLOCK_SCALE, film_engine.PITCH, textures)
+        self.textures = textures
+        # Where it sits: on the bed behind the last letter, beside the shorter word's end
+        (e, *_, ex, _), (r, *_, rx, _) = self.marks[len(SIX) - 1], self.marks[-1]
+        self.perch = (ex + e[0].width + rx + r[0].width) // 2 - 4, PLATE_MIDDLE - self.plate.height // 2 + 3
+        self.sat(film_cat.Look(0, 0, 0))  # read its coat while the textures are still there
         self.rows = text_rows(sub)
         self.pool = vignette()
         moments = [number / FPS for number in range(round(seconds * FPS))]
@@ -364,6 +397,10 @@ class Card:
     def wheel_only(stands):
         # A flywheel looks the same after a turn, and has no part in the rest
         return film_engine.Pose(round(stands.crank % 360, 1) % 360, (None,) * len(film_engine.FALLING), 0.0)
+
+    @lru_cache(maxsize=None)
+    def sat(self, look):
+        return film_cat.picture(look, self.textures)
 
     def draw(self, footage, t):
         """The frame `t` seconds into the card. Until the cylinders run it is the mean of a few moments, so all that falls and
@@ -400,7 +437,11 @@ class Card:
                   for side in (-1, 1)]
         for picture, (x, y) in zip(engines[:2], places):
             stamped(frame, picture, x, y)
+        if t < HOP + HOPS / 2:
+            self.cat(frame, t, dx, dy)
         centred(frame, self.plate, middle + away + dx, PLATE_MIDDLE + dy)
+        if t >= HOP + HOPS / 2:
+            self.cat(frame, t, dx, dy)
         for picture, (x, y) in zip(engines[2:], places):
             stamped(frame, picture, x, y)
         self.exhaust(frame, t, places)
@@ -436,6 +477,12 @@ class Card:
                 centred(frame, picture, x + dx * 0.5, y + 26 * (1 - came) ** 3, alpha=smoothstep(came))
         return frame
 
+    def cat(self, frame, t, dx, dy):
+        """The cat: behind the bed until it is over it, then on it."""
+        seen = cat(t)
+        if seen:
+            stamped(frame, self.sat(seen[1]), self.perch[0] + dx - film_cat.FEET[0], self.perch[1] + dy + seen[0] - film_cat.FEET[1])
+
     @staticmethod
     def exhaust(frame, t, places):
         """A puff from the outer side of each head as it fires."""
@@ -446,17 +493,17 @@ class Card:
                     smoke(frame, x + film_engine.SHAFT[0] + side * 120 - 25, y + 120, 50, t - CATCH - n * BEAT, 200 + n)
 
 
-def render(ffmpeg, raw, start, seconds, sub, out):
-    """Writes the card as `seconds` of video, over `raw` from `start` on, with `sub` as the version line."""
+def render(ffmpeg, raw, start, seconds, sub, out, lift=1.0):
+    """Writes the card as `seconds` of video, over `raw` from `start` on, graded with `lift` (film_look.py), with `sub` as the
+    version line."""
     size = SIZE[0] * SIZE[1] * 3
     with tempfile.TemporaryDirectory(prefix="film_title_") as work:
         card = Card(sub, work, seconds)
-    source = subprocess.Popen(ffmpeg_command(ffmpeg, "-ss", f"{start:.3f}", "-i", str(raw), "-t", f"{seconds:.3f}", "-vf",
-                                             f"fps={FPS},scale={SIZE[0]}:{SIZE[1]}", "-an", "-f", "rawvideo", "-pix_fmt",
+    source = subprocess.Popen(ffmpeg_command(ffmpeg, "-ss", f"{start:.3f}", "-i", str(raw), "-t", f"{seconds:.3f}",
+                                             "-filter_complex", f"[0:v]{fitted()}[f];{grade('f', 'g', lift)}", "-map", "[g]", "-f", "rawvideo", "-pix_fmt",
                                              "rgb24", "-"), stdout=subprocess.PIPE)
     sink = subprocess.Popen(ffmpeg_command(ffmpeg, "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{SIZE[0]}x{SIZE[1]}", "-r",
-                                           str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-                                           "-pix_fmt", "yuv420p", str(out)), stdin=subprocess.PIPE)
+                                           str(FPS), "-i", "-", "-vf", TO_YUV, *ENCODE, str(out)), stdin=subprocess.PIPE)
     def finished(number, footage):
         t = number / FPS
         frame = card.draw(footage, t)

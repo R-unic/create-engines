@@ -138,14 +138,27 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
    that it was made with AI come under it, the last two in the words of `tools/trailer/captions.txt`, the version between two
    gold rules like the captions'. **No white flashes** (the author, 2026-12-29): what is hot glows orange. Its sounds are
    recordings (a fill on the toms for the letters, an anvil for the cylinders' parts, the band's chord for "CREATE"):
-   synthesised thumps sounded made up (the author, 2026-12-30).
+   synthesised thumps sounded made up (the author, 2026-12-30). The works' cat (`film_cat.py`, the game's own model) then looks
+   over the end of "ENGINEER", hops up beside it, follows a piston up and down with its nose, and turns to the viewer.
 10. Black for a second, with the music's last chord ringing over it.
 11. One turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn. "Good thing
-    wear mode is optional." The builder looks into the camera, and so does the cat.
+    wear mode is optional." The builder looks into the camera, and so does the cat. The camera goes in on the two as an iris
+    with an edge of blocks closes round them; then it goes to the cat alone, who meows, and shuts.
 
 The captions follow the reference trailer's way of setting them (`tools/trailer/film_captions.py`): bottom left in the
 game's own font, a chapter's heading over a short gold bar with one line under it, then a line a shot, and a line that
-carries over a cut stays put. The Designer's window is lifted out on to a blurred backdrop, so its caption covers none of it.
+carries over a cut stays put. Over each heading stands a little engine of the mod's own parts, turning once to the beat
+(`film_chapter.py`): every chapter sets one more cylinder down on it, so the single of the first is an inline eight by the last.
+
+**From shot to shot** (`film_moves.py`, the `in=` of a line in `cut.txt`). Most cuts are plain. A chapter may start with a move,
+which lies half on either side of the beat and changes no length: a flywheel of the mod rolls through with the next shot behind
+it, or the camera is flung there. The shot in which the engine catches lands with a jolt. The Designer's window
+(`film_screen.py`) comes up out of its own block on the bench, over the shop gone soft, and goes back into it, where the engine
+just drawn stands packed. The tooltip that lay over the window's corner in the take is covered with what the same shot shows
+there when it is gone. The game's sound of two shots crosses over each cut.
+
+**The grade** (`film_look.py`) is light, as the author wants it: a little more colour, and lamps, fire and the low sun glow. A
+shot filmed dark is opened up by its own `lift=`, with its blacks left black.
 
 The governor holds the engine at 96 rpm of its own, which the takes' speed scale of 3 (`power.rpmScale`, as in earlier
 trailers) makes 288 at the shaft, so its note is an engine's and not a slow thud; every governor's dial is turned up to
@@ -228,6 +241,13 @@ still clad), a more polished title card, and card sounds that do not sound machi
 All three were done and a fourth take recorded the same day; its cut runs 114 s. The game's sound was recorded quieter than
 the third's (peaks near -11 dB; `film_cut.py` brings it up), with short gaps in the catch and the Designer's test run, under
 a fifth of a second in all. The third take is kept in `run/trailer/film/take3`. The author has not judged the fourth yet.
+
+## The polish
+
+The author, 2026-12-30: a last pass, prettier, flowing better, charming and creative. It is all in the cut, on the fourth take,
+with nothing filmed again: the grade, the moves, the chapters' engine, the cat on the title card and the iris at the end. The
+golden wide shot replaces the dim one at dawn, the train gets the shot from over the ice, and a few captions hand over to the
+next ("Turn it over with a Starter..." "...and hear every cylinder fire"). The cut runs 120 s. The author has not judged it yet.
 
 ## Running the set
 

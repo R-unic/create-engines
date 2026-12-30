@@ -10,13 +10,14 @@ from pathlib import Path
 
 from PIL import Image, ImageFilter
 
+import mcfont
 from film_render import draw, move, turn
 
 DARK = (40, 6, 22)  # near the outline of the wordmark
 
 
 def create_textures(work):
-    """Create's textures, which some of the parts' models use, out of its jar in the Gradle cache into `work`."""
+    """Create's textures, which some of the parts' models use, out of its jar in the Gradle cache into `work`, and the cat's."""
     pattern = os.path.join(os.path.expanduser("~"), ".gradle", "caches", "modules-2", "files-2.1", "com.simibubi.create",
                            "create-1.21.1", "*", "*", "create-1.21.1-*.jar")
     jars = sorted(glob.glob(pattern), key=lambda p: [int(n) for n in re.findall(r"\d+", os.path.basename(p))])
@@ -26,6 +27,9 @@ def create_textures(work):
     with zipfile.ZipFile(jars[-1]) as jar:
         jar.extractall(root, [n for n in jar.namelist()
                               if n.startswith("assets/create/textures/block/") and n.endswith((".png", ".mcmeta"))])
+    # And the cat's own, out of the game's
+    with zipfile.ZipFile(mcfont.game_jar()) as jar:
+        jar.extract("assets/minecraft/textures/entity/cat/red.png", root)
     return str(root)
 
 
