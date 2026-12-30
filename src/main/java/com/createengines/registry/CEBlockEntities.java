@@ -193,6 +193,7 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<DynoBlockEntity> DYNO = REGISTRATE
 		.blockEntity("dyno", DynoBlockEntity::new)
 		.validBlocks(CEBlocks.DYNO)
+		.renderer(() -> com.createengines.client.DynoRenderer::new)
 		.register();
 
 	public static final BlockEntityEntry<BlackBoxBlockEntity> BLACK_BOX = REGISTRATE

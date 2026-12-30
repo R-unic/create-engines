@@ -7,7 +7,7 @@
     "axle": "create_engines:block/steel",
     "screen": "create_engines:block/screen",
     "bar": "create_engines:block/brass",
-    "trace": "create_engines:block/enamel_red",
+    "needle": "create_engines:block/enamel_red",
     "bolt": "create_engines:block/brass",
     "particle": "create:block/andesite_casing"
   },
@@ -303,12 +303,12 @@
     {
       "from": [
         4.5,
-        9.5,
+        9,
         13.4
       ],
       "to": [
         11.5,
-        11.5,
+        11.6,
         13.5
       ],
       "faces": {
@@ -334,13 +334,13 @@
     },
     {
       "from": [
-        5.0,
-        9.6,
-        13.3
-      ],
-      "to": [
-        5.6,
+        5.2,
         10.2,
+        13.3
+      ],
+      "to": [
+        5.8,
+        10.45,
         13.4
       ],
       "faces": {
@@ -366,45 +366,13 @@
     },
     {
       "from": [
-        6.0,
-        9.6,
-        13.3
-      ],
-      "to": [
-        6.6,
-        10.6,
-        13.4
-      ],
-      "faces": {
-        "north": {
-          "texture": "#bar"
-        },
-        "south": {
-          "texture": "#bar"
-        },
-        "east": {
-          "texture": "#bar"
-        },
-        "west": {
-          "texture": "#bar"
-        },
-        "up": {
-          "texture": "#bar"
-        },
-        "down": {
-          "texture": "#bar"
-        }
-      }
-    },
-    {
-      "from": [
-        7.0,
-        9.6,
-        13.3
-      ],
-      "to": [
-        7.6,
+        6.2,
         11.0,
+        13.3
+      ],
+      "to": [
+        6.8,
+        11.25,
         13.4
       ],
       "faces": {
@@ -430,13 +398,13 @@
     },
     {
       "from": [
-        8.0,
-        9.6,
+        7.7,
+        11.25,
         13.3
       ],
       "to": [
-        8.6,
-        11.4,
+        8.3,
+        11.5,
         13.4
       ],
       "faces": {
@@ -462,13 +430,13 @@
     },
     {
       "from": [
-        9.0,
-        9.6,
+        9.2,
+        11.0,
         13.3
       ],
       "to": [
-        9.6,
-        11.1,
+        9.8,
+        11.25,
         13.4
       ],
       "faces": {
@@ -494,13 +462,13 @@
     },
     {
       "from": [
-        10.0,
-        9.6,
+        10.2,
+        10.2,
         13.3
       ],
       "to": [
-        10.6,
-        10.6,
+        10.8,
+        10.45,
         13.4
       ],
       "faces": {
@@ -526,33 +494,33 @@
     },
     {
       "from": [
-        5,
-        11,
-        13.3
+        7.5,
+        9.05,
+        13.1
       ],
       "to": [
-        11,
-        11.2,
+        8.5,
+        9.75,
         13.4
       ],
       "faces": {
         "north": {
-          "texture": "#trace"
+          "texture": "#bar"
         },
         "south": {
-          "texture": "#trace"
+          "texture": "#bar"
         },
         "east": {
-          "texture": "#trace"
+          "texture": "#bar"
         },
         "west": {
-          "texture": "#trace"
+          "texture": "#bar"
         },
         "up": {
-          "texture": "#trace"
+          "texture": "#bar"
         },
         "down": {
-          "texture": "#trace"
+          "texture": "#bar"
         }
       }
     },

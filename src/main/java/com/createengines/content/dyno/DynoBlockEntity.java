@@ -120,6 +120,8 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	private @Nullable Readout previous;
 	private int ticks;
 	private int signal;
+	/** How the needle on the screen stands, stepped on the client. */
+	private final DynoNeedle needle = new DynoNeedle();
 
 	public DynoBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -138,10 +140,22 @@ public class DynoBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 		return readout;
 	}
 
+	/** The needle, for the renderer. */
+	public DynoNeedle needle() {
+		return needle;
+	}
+
 	@Override
 	public void tick() {
 		super.tick();
-		if (level == null || level.isClientSide || ++ticks % INTERVAL != 0)
+		if (level == null)
+			return;
+		if (level.isClientSide) {
+			Readout shown = readout;
+			needle.tick(shown == null ? 0 : DynoNeedle.reading(shown.rpm, shown.torque, shown.current, shown.rated));
+			return;
+		}
+		if (++ticks % INTERVAL != 0)
 			return;
 		Readout next = measure();
 		boolean changed = next == null ? sent != null : next.differsFrom(sent);

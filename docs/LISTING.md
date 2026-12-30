@@ -459,6 +459,9 @@ changes how an existing engine behaves says so in its changelog. More on
   move in a Packed Engine's miniature and in the Benchtop Designer's test run as well; the whirr is from the blocks in the
   world only. Their outlines move to match, and no saved data or number changes. Resource packs that replace their block models need the
   new moving parts.
+- New, **the Dynamometer has a needle**: a gauge in place of the drawn graph on its screen. The needle reads the power on the
+  rollers against the most the engine can make, so it climbs through a pull, tops out at the speed of peak power, and swings
+  and settles like a real one. Its outline is unchanged, and no number changes.
 
 ## Changelog for 2.10.0
 

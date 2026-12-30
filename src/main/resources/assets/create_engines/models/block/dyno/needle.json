@@ -1,0 +1,48 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "base": "create:block/andesite_casing",
+    "frame": "create_engines:block/cast_iron",
+    "drum": "create_engines:block/black_oxide",
+    "axle": "create_engines:block/steel",
+    "screen": "create_engines:block/screen",
+    "bar": "create_engines:block/brass",
+    "needle": "create_engines:block/enamel_red",
+    "bolt": "create_engines:block/brass",
+    "particle": "create:block/andesite_casing"
+  },
+  "elements": [
+    {
+      "from": [
+        7.8,
+        9.4,
+        13.15
+      ],
+      "to": [
+        8.2,
+        11.5,
+        13.3
+      ],
+      "faces": {
+        "north": {
+          "texture": "#needle"
+        },
+        "south": {
+          "texture": "#needle"
+        },
+        "east": {
+          "texture": "#needle"
+        },
+        "west": {
+          "texture": "#needle"
+        },
+        "up": {
+          "texture": "#needle"
+        },
+        "down": {
+          "texture": "#needle"
+        }
+      }
+    }
+  ]
+}

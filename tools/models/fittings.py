@@ -8,7 +8,7 @@ from models.core import (
 def dyno():
     """A chassis dynamometer: a low bench with a pair of rollers between two frames and a read-out screen behind."""
     textures = {"base": CASING, "frame": IRON, "drum": DARK, "axle": IRON_BLOCK, "screen": BLACK, "bar": BRASS,
-                "trace": RED, "bolt": BRASS, "particle": CASING}
+                "needle": RED, "bolt": BRASS, "particle": CASING}
     elements = [
         box((0, 0, 0), (16, 3, 16), "base"),
         box((0, 3, 1), (2.5, 9, 15), "frame"),
@@ -18,20 +18,26 @@ def dyno():
         box((2.5, 3.5, 9.5), (13.5, 7.5, 13.5), "drum"),
         box((1, 5, 4), (15, 6, 5), "axle"),
         box((1, 5, 11), (15, 6, 12), "axle"),
-        # The read-out: a screen on the back rail with a few bars of the curve
+        # The read-out: a gauge on the back rail, its needle drawn by DynoRenderer
         box((2.5, 7.5, 13.5), (13.5, 9, 15), "frame"),
         box((4, 9, 13.5), (12, 12, 15.5), "frame"),
-        box((4.5, 9.5, 13.4), (11.5, 11.5, 13.5), "screen"),
+        box((4.5, 9, 13.4), (11.5, 11.6, 13.5), "screen"),
     ]
-    for i, height in enumerate((0.6, 1.0, 1.4, 1.8, 1.5, 1.0)):
-        x = 5 + i * 1.0
-        elements.append(box((x, 9.6, 13.3), (x + 0.6, 9.6 + height, 13.4), "bar"))
-    elements.append(box((5, 11, 13.3), (11, 11.2, 13.4), "trace"))
+    # Brass ticks round the dial: one at each end of the needle's sweep, one straight up and one between
+    for x, y in ((5.2, 10.2), (6.2, 11.0), (7.7, 11.25), (9.2, 11.0), (10.2, 10.2)):
+        elements.append(box((x, y, 13.3), (x + 0.6, y + 0.25, 13.4), "bar"))
+    # The hub the needle turns on
+    elements.append(box((7.5, 9.05, 13.1), (8.5, 9.75, 13.4), "bar"))
     for x in (0.7, 14.2):
         for z in (2.2, 13.2):
             elements.append(box((x, 9, z), (x + 1, 9.5, z + 1), "bolt"))
     write("dyno/block", textures, elements)
-    write_item("dyno/item", "dyno/block")
+
+    # Upright about its hub; the item holds it low, where a still engine leaves it
+    needle = box((7.8, 9.4, 13.15), (8.2, 11.5, 13.3), "needle")
+    write("dyno/needle", textures, [needle])
+    at_rest = dict(needle, rotation={"angle": -45, "axis": "z", "origin": [8, 9.4, 13.2]})
+    write("dyno/item", textures, elements + [at_rest])
 
 
 def black_box():
