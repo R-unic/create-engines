@@ -1,9 +1,9 @@
-"""Cylinder head, injector, plug and valve."""
+"""Cylinder head, injector and plug."""
 
 from models.core import BRASS, COIL_CAN, COPPER_CASING, CUT_COPPER, IRON, IRON_BLOCK, QUARTZ, box, write
 
 
-# --- head, injector, plug, valve -----------------------------------------------------------------------------------
+# --- head, injector, plug ------------------------------------------------------------------------------------------
 
 def side_panels():
     """The iron panels inside the casing's copper frame: one element shows north and south, the other east and west, each
@@ -140,8 +140,3 @@ def head():
           {"ceramic": QUARTZ, "terminal": IRON, "particle": QUARTZ},
           [box((6, 0, 6), (10, 7, 10), "ceramic"), box((7, 7, 7), (9, 10, 9), "terminal"),
            box((5, 0, 5), (11, 2, 11), "terminal"), box((7.5, -3, 7.5), (8.5, 0, 8.5), "terminal")])
-
-
-def valve():
-    write("cylinder_head/valve", {"stem": IRON_BLOCK, "cap": BRASS, "particle": IRON_BLOCK},
-          [box((7.25, -2, 7.25), (8.75, 1.5, 8.75), "stem"), box((6.5, 1.5, 6.5), (9.5, 2.25, 9.5), "cap")])

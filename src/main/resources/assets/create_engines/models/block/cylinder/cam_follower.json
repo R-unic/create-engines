@@ -1,0 +1,213 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "gear": "create_engines:block/valve_gear",
+    "particle": "create_engines:block/valve_gear"
+  },
+  "elements": [
+    {
+      "from": [
+        7.1,
+        7,
+        19
+      ],
+      "to": [
+        8.9,
+        9,
+        21
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            11,
+            0,
+            13.5,
+            2.5
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            11,
+            0,
+            13.5,
+            2.5
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            11,
+            0,
+            13.5,
+            2.5
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            11,
+            0,
+            13.5,
+            2.5
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            11,
+            0,
+            13.5,
+            2.5
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            11,
+            0,
+            13.5,
+            2.5
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        7.4,
+        7.4,
+        15
+      ],
+      "to": [
+        8.6,
+        8.6,
+        19
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            12,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            12,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            12,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            12,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        7.6,
+        19.6
+      ],
+      "to": [
+        9.5,
+        8.4,
+        20.4
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            11
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            11
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            14,
+            0,
+            16,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            11
+          ]
+        }
+      }
+    }
+  ]
+}

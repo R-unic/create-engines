@@ -426,8 +426,12 @@ public final class EnginePoses {
 			.translate(-0.5f, 0, -0.5f);
 	}
 
-	/** The pushrods and rockers of a cylinder whose cam works its valves from beside its block, each pair posed for the lift. */
-	public record PushrodPose(Matrix4f intakeRod, Matrix4f intakeRocker, Matrix4f exhaustRod, Matrix4f exhaustRocker) {
+	/** The valve gear of a cylinder whose cam works its valves from beside its block, posed for each valve's lift. */
+	public record PushrodPose(ValveGear intake, ValveGear exhaust) {
+	}
+
+	/** One valve's gear, from its lobe up: the roller on the cam, the link, the pushrod and the rocker. */
+	public record ValveGear(Matrix4f follower, Matrix4f link, Matrix4f rod, Matrix4f rocker) {
 	}
 
 	/**
@@ -440,10 +444,33 @@ public final class EnginePoses {
 		SideCam cam = sideCam(cylinder, renderTime);
 		if (cam == null)
 			return null;
-		return new PushrodPose(rod(cam.frame(), PushrodGeometry.INTAKE_AT, cam.alignment(), cam.intake()),
-			rocker(cam.frame(), PushrodGeometry.INTAKE_AT, cam.alignment(), cam.intake()),
-			rod(cam.frame(), PushrodGeometry.EXHAUST_AT, cam.alignment(), cam.exhaust()),
-			rocker(cam.frame(), PushrodGeometry.EXHAUST_AT, cam.alignment(), cam.exhaust()));
+		return new PushrodPose(valveGear(cam, PushrodGeometry.INTAKE_AT, cam.intake()),
+			valveGear(cam, PushrodGeometry.EXHAUST_AT, cam.exhaust()));
+	}
+
+	private static ValveGear valveGear(SideCam cam, double lobeAt, double lift) {
+		return new ValveGear(follower(cam.frame(), lobeAt, cam.alignment(), lift),
+			link(cam.frame(), lobeAt, cam.alignment(), lift), rod(cam.frame(), lobeAt, cam.alignment(), lift),
+			rocker(cam.frame(), lobeAt, cam.alignment(), lift));
+	}
+
+	/** The roller slides towards the block and back as the lobe under it turns. */
+	private static Matrix4f follower(Matrix4f frame, double lobeAt, int alignment, double lift) {
+		return new Matrix4f(frame).translate(PushrodGeometry.across(lobeAt, alignment), 0,
+			(float) ((PushrodGeometry.rollerZ(lift) - PushrodGeometry.rollerZ(0)) / 16));
+	}
+
+	/**
+	 * The link from the roller's pin to the pushrod's. Its model stands along the bore over the rod; it is moved out to the
+	 * roller, leant back to the rod and stretched the fraction of a pixel by which the two pins' distance changes.
+	 */
+	private static Matrix4f link(Matrix4f frame, double lobeAt, int alignment, double lift) {
+		return new Matrix4f(frame)
+			.translate(PushrodGeometry.across(lobeAt, alignment), (float) (PushrodGeometry.CAM_Y / 16),
+				(float) (PushrodGeometry.rollerZ(lift) / 16))
+			.rotateX((float) Math.toRadians(PushrodGeometry.linkAngle(lift)))
+			.scale(1, (float) (PushrodGeometry.linkLength(lift) / PushrodGeometry.LINK_PX), 1)
+			.translate(0, (float) (-PushrodGeometry.CAM_Y / 16), (float) (-PushrodGeometry.ROD_Z / 16));
 	}
 
 	/** A cam beside a cylinder's block: the frame its valve gear is drawn in (+Y bore, +Z cam) and each valve's lift now. */

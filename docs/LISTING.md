@@ -450,6 +450,12 @@ changes how an existing engine behaves says so in its changelog. More on
 - Changed (looks only), **the Precision Cylinder Head** now matches the Cylinder Head: two brass rocker covers, each held by
   three bolts, on an iron deck in a brass lip, and the same iron panels inside its brass casing, running up to the lip. Its
   injector, plug and the other fittings sit lower to suit the flatter covers. Its outline is unchanged.
+- Changed (looks only), **pushrods are linked from the cam to the rocker**: a roller now rides each cam lobe, two straps
+  join it to the foot of the pushrod, leaning at rest and standing up as the nose comes round, and a fork at the top is
+  pinned through the rocker. Before, the pushrod stopped short of the cam. The brass rocker arm is now dark forged iron
+  with a steel tappet on the valve; pushrods, rockers and valves are painted to their own shapes, without the plate outline
+  they wore; and a cylinder's two rockers no longer run into each other. No number changes. Resource packs that replace the
+  pushrod, rocker or valve models need the two new ones, `cylinder/cam_follower` and `cylinder/cam_link`.
 - Fixed (looks only), **the Dynamometer's read-out floating**: its graph screen hung in the air over the back of the bench.
   It now stands on a rail between the two side frames. Its outline is unchanged.
 - New, **governors move and whirr**: a Governor's spindle turns with its engine and its flyweights swing out with speed,

@@ -40,7 +40,7 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 	private final TransformedInstance scorch;
 	private Boolean lastThrown;
 	private boolean lastSeized;
-	/** Intake and exhaust pushrods, then their rockers on the head, for a cylinder whose cam is beside its block. */
+	/** The intake's cam follower, link, pushrod and rocker, then the exhaust's, for a cylinder whose cam is beside its block. */
 	private final TransformedInstance[] pushrods;
 	/** Which piston was last posed, -1 until the first time, and whether the pushrods are showing. */
 	private int lastPiston = -1;
@@ -62,8 +62,9 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 			rods[kind.ordinal()] = instance(CEPartialModels.rod(kind));
 		wreck = instance(CEPartialModels.CYLINDER_WRECK);
 		scorch = instance(CEPartialModels.SEIZED_RING);
-		pushrods = new TransformedInstance[] {instance(CEPartialModels.PUSHROD), instance(CEPartialModels.PUSHROD),
-			instance(CEPartialModels.ROCKER), instance(CEPartialModels.ROCKER)};
+		pushrods = new TransformedInstance[] {instance(CEPartialModels.CAM_FOLLOWER), instance(CEPartialModels.CAM_LINK),
+			instance(CEPartialModels.PUSHROD), instance(CEPartialModels.ROCKER), instance(CEPartialModels.CAM_FOLLOWER),
+			instance(CEPartialModels.CAM_LINK), instance(CEPartialModels.PUSHROD), instance(CEPartialModels.ROCKER)};
 		animate();
 		if (AnimationDiagnostic.ENABLED)
 			org.slf4j.LoggerFactory.getLogger("CreateEngines")
@@ -134,7 +135,7 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 		}
 		EnginePoses.PushrodPose pushrodPose = EnginePoses.pushrods(blockEntity, AnimationTickHolder.getRenderTime(level));
 		if (pushrodPose == null) {
-			// Most cylinders have no pushrods: hide them once instead of re-posing and re-uploading four every frame
+			// Most cylinders have no pushrods: hide them once instead of re-posing and re-uploading them every frame
 			if (pushrodsShown) {
 				for (TransformedInstance pushrod : pushrods) {
 					pushrod.setVisible(false);
@@ -148,10 +149,15 @@ public class CylinderVisual extends AbstractBlockEntityVisual<CylinderBlockEntit
 			return;
 		pushrodsShown = true;
 		lastPushrodPose = pushrodPose;
-		pose(pushrods[0], true, origin, pushrodPose.intakeRod());
-		pose(pushrods[1], true, origin, pushrodPose.exhaustRod());
-		pose(pushrods[2], true, origin, pushrodPose.intakeRocker());
-		pose(pushrods[3], true, origin, pushrodPose.exhaustRocker());
+		poseValveGear(0, origin, pushrodPose.intake());
+		poseValveGear(4, origin, pushrodPose.exhaust());
+	}
+
+	private void poseValveGear(int first, BlockPos origin, EnginePoses.ValveGear gear) {
+		pose(pushrods[first], true, origin, gear.follower());
+		pose(pushrods[first + 1], true, origin, gear.link());
+		pose(pushrods[first + 2], true, origin, gear.rod());
+		pose(pushrods[first + 3], true, origin, gear.rocker());
 	}
 
 	private static void hide(TransformedInstance[] instances) {

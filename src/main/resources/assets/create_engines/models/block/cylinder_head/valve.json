@@ -1,9 +1,8 @@
 {
   "parent": "block/block",
   "textures": {
-    "stem": "create_engines:block/steel",
-    "cap": "create_engines:block/brass",
-    "particle": "create_engines:block/steel"
+    "gear": "create_engines:block/valve_gear",
+    "particle": "create_engines:block/valve_gear"
   },
   "elements": [
     {
@@ -19,46 +18,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#stem",
+          "texture": "#gear",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            10,
+            3,
+            12,
+            6.5
           ]
         },
         "south": {
-          "texture": "#stem",
+          "texture": "#gear",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            10,
+            3,
+            12,
+            6.5
           ]
         },
         "east": {
-          "texture": "#stem",
+          "texture": "#gear",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            10,
+            3,
+            12,
+            6.5
           ]
         },
         "west": {
-          "texture": "#stem",
+          "texture": "#gear",
           "uv": [
-            0,
-            0,
-            16,
-            16
+            10,
+            3,
+            12,
+            6.5
           ]
         },
         "up": {
-          "texture": "#stem"
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
         },
         "down": {
-          "texture": "#stem"
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
         }
       }
     },
@@ -75,22 +86,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#cap"
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            10.75
+          ]
         },
         "south": {
-          "texture": "#cap"
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            10.75
+          ]
         },
         "east": {
-          "texture": "#cap"
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            10.75
+          ]
         },
         "west": {
-          "texture": "#cap"
+          "texture": "#gear",
+          "uv": [
+            6,
+            10,
+            9,
+            10.75
+          ]
         },
         "up": {
-          "texture": "#cap"
+          "texture": "#gear",
+          "uv": [
+            6,
+            6,
+            9,
+            9
+          ]
         },
         "down": {
-          "texture": "#cap"
+          "texture": "#gear",
+          "uv": [
+            6,
+            6,
+            9,
+            9
+          ]
         }
       }
     }

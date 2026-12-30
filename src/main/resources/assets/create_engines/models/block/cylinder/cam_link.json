@@ -1,0 +1,145 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "gear": "create_engines:block/valve_gear",
+    "particle": "create_engines:block/valve_gear"
+  },
+  "elements": [
+    {
+      "from": [
+        6.7,
+        7.5,
+        16.625
+      ],
+      "to": [
+        7.0,
+        12,
+        17.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        9,
+        7.5,
+        16.625
+      ],
+      "to": [
+        9.3,
+        12,
+        17.625
+      ],
+      "faces": {
+        "north": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#gear",
+          "uv": [
+            10,
+            3,
+            11,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#gear",
+          "uv": [
+            12,
+            6,
+            14,
+            8
+          ]
+        }
+      }
+    }
+  ]
+}

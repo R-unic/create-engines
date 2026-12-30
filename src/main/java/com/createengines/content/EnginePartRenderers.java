@@ -225,11 +225,17 @@ public final class EnginePartRenderers {
 				draw(CEPartialModels.rod(be.rodKind()), be.getBlockState(), pose.rod(), ms, buffer, light);
 			EnginePoses.PushrodPose pushrods = EnginePoses.pushrods(be, renderTime);
 			if (pushrods != null) {
-				draw(CEPartialModels.PUSHROD, be.getBlockState(), pushrods.intakeRod(), ms, buffer, light);
-				draw(CEPartialModels.PUSHROD, be.getBlockState(), pushrods.exhaustRod(), ms, buffer, light);
-				draw(CEPartialModels.ROCKER, be.getBlockState(), pushrods.intakeRocker(), ms, buffer, light);
-				draw(CEPartialModels.ROCKER, be.getBlockState(), pushrods.exhaustRocker(), ms, buffer, light);
+				valveGear(pushrods.intake(), be, ms, buffer, light);
+				valveGear(pushrods.exhaust(), be, ms, buffer, light);
 			}
+		}
+
+		private void valveGear(EnginePoses.ValveGear gear, CylinderBlockEntity be, PoseStack ms, MultiBufferSource buffer,
+			int light) {
+			draw(CEPartialModels.CAM_FOLLOWER, be.getBlockState(), gear.follower(), ms, buffer, light);
+			draw(CEPartialModels.CAM_LINK, be.getBlockState(), gear.link(), ms, buffer, light);
+			draw(CEPartialModels.PUSHROD, be.getBlockState(), gear.rod(), ms, buffer, light);
+			draw(CEPartialModels.ROCKER, be.getBlockState(), gear.rocker(), ms, buffer, light);
 		}
 	}
 

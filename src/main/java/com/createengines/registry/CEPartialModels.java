@@ -61,7 +61,12 @@ public final class CEPartialModels {
 	public static final PartialModel ROTOR_WRECK = block("rotor_housing/wreck");
 	/** A scorched band and a ring of heat colour, drawn at a seized piston's own pose. */
 	public static final PartialModel SEIZED_RING = block("cylinder/seized_ring");
-	/** A pushrod beside a cylinder block that a cam works from the side, and the rocker on the head it tips. */
+	/**
+	 * The valve gear beside a cylinder block that a cam works from the side: the roller riding a lobe, the link from it,
+	 * the pushrod, and the rocker on the head it tips.
+	 */
+	public static final PartialModel CAM_FOLLOWER = block("cylinder/cam_follower");
+	public static final PartialModel CAM_LINK = block("cylinder/cam_link");
 	public static final PartialModel PUSHROD = block("cylinder/pushrod");
 	public static final PartialModel ROCKER = block("cylinder_head/rocker");
 	/** The flap of a rain cap, which the renderer lifts about its hinge. */
