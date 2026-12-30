@@ -10,7 +10,8 @@
 #                           some 20 s), lift (the truck goes on its wheels), drive on|off, donkey on|off (off also puts the
 #                           train together), leave <notches>, governor <rpm> (the hero's dial is turned), blow <throw>
 #                           (that head's gasket goes, with the wear mode on from then), pack slow|full (the lever on the
-#                           shop's Pack Controller), screen <1|2|3> (the designer's build, dyno or run tab), throttle <notches>
+#                           shop's Pack Controller), blank (the designer is emptied), design (the shop's engine is drawn up on
+#                           it, part by part), screen <1|2|3> (the designer's build, dyno or run tab), throttle <notches>
 #                           and load <notches> (the test run's sliders, a twentieth a notch)
 #   work, mark, open, shut  as in stage.txt, done as the camera cuts to the shot below
 
@@ -56,17 +57,19 @@ shot elbow          4   -12.2  6    -3.4  24  18   75   slide=2
 work builder design
 work fitter castings
 mark cat              7.5  1   -16    20   lie
-shot designer      12     5.5  3.4  -8.5 175  25   50   eye=screen
+shot designer      19     5.5  3.4  -8.5 175  25   50   eye=screen
+at -1.0 blank
 at 0.0 donkey off
-at 3.0 screen 2
-at 6.0 screen 3
-at 7.0 throttle 3
-at 7.5 throttle 3
-at 8.0 throttle 3
-at 8.5 throttle 5
-at 9.5 load 4
-at 10.0 load 4
-at 11.0 throttle -10
+at 0.2 design
+at 10.6 screen 2
+at 13.2 screen 3
+at 14.0 throttle 3
+at 14.5 throttle 3
+at 15.0 throttle 3
+at 15.5 throttle 5
+at 16.2 load 4
+at 16.7 load 4
+at 17.8 throttle -10
 work fitter send
 shot output         8    -2.2  7.6  5.2    8  45   48   push=0.4
 work fitter saw

@@ -15,7 +15,7 @@ ground under the machines, eases it into the hillside and fells the trees in the
 
 | Where (from the engine's corner: x east, z south) | What stands there |
 | --- | --- |
-| x 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open and its cylinders bare, so crank and pistons are always in sight, and its intake runs over the top of the heads, so the pushrods and rockers are too. A sump under each throw makes its oil pan. Beside it is the fuel tank with its pump |
+| x 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open and its cylinders bare, so crank and pistons are always in sight, and its intake runs over the top of the heads, so the pushrods and rockers are too. A sump under each throw makes its oil pan. No engine in the set has a muffler: behind one, only the turbo's whistle was heard (the author, 2026-12-29). Beside it is the fuel tank with its pump |
 | x -23 to 1, along the crank's line | The press hall: timber frames under a copper roof gone green, with a raised vent. Closed and windowed at its west end, open towards the engine and the dock |
 | x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that takes ore off a depot under a barrel of raw iron and drops it between the wheels. A tower roof stands over the crusher |
 | x -26, along the west wall | The mill race: a pond, a sluice, a water wheel two blocks wide, and the stream that runs on under the railway to a pool |
@@ -104,7 +104,9 @@ in survival:
   built touching.
 
 What the harness still does is what a player's hands would: it places the blocks, fills the tanks, sumps, radiators and barrels once,
-uses the Timing Tool, shows the arm its two places, feeds the burner, turns the governor's dial, pulls the hand cranks, tunes the link, throws the levers, takes out the dock's shaft and assembles the train at its station. The only thing
+uses the Timing Tool, shows the arm its two places, feeds the burner, turns the governor's dial, pulls the hand cranks, tunes the link, throws the levers, takes out the dock's shaft and assembles the train at its station. At the Benchtop Designer it works the screen with a
+pointer of its own (the take records none of the machine's): it picks each part from a draft's list and drags out the rows, and the
+blocks then set down are those of the engine that was packed. The only thing
 no player could place is light: unseen light blocks under the roofs and round the engine, so that the machines read on camera.
 
 ## A building by somebody else
@@ -123,15 +125,20 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
 3. Tune it: governor, turbo, exhaust.
 4. Put it to work: the Create machines.
 5. Two-strokes, new in 3.0: the sawmill's.
-6. The Benchtop Designer: the build, its dyno and its test run.
+6. The Benchtop Designer: the shop's engine drawn up on an empty one (crank, flywheel, cylinders, heads, camshaft, turbo,
+   exhaust and intake), then its dyno and its test run.
 7. Packed engines: on a bench, worked by a Pack Controller, and in the truck.
 8. Start a locomotive: the donkey engine, and the blown two-stroke that hauls the train.
 9. The title card (`tools/trailer/film_title.py`), over the last shot as it runs on. It is put together as a machine: a bed
-   plate rolls in on two flywheels, the letters drop on to it and fire as cylinders do, "ENGINE" in an inline six's order
-   and "ENGINEER" in a V8's, "CREATE" slams down on top, and a piston, a cylinder head and two turbocharger wheels pop up
-   (`film_parts.py` draws them from the mod's models). The version, the download sites and the notice that it was made with
-   AI come under it, the last two in the words of `tools/trailer/captions.txt`.
-10. After it, one turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn.
+   of engine casings rolls in on two flywheels, the letters drop on to it hot and cool to gold, "ENGINE" in an inline six's
+   firing order and "ENGINEER" in a V8's, and "CREATE" slams down on top. Then a cylinder is built on each flywheel's crank,
+   its rod and piston, its block and its head, and the two catch and run, one turn to the beat (`film_engine.py`, by the
+   game's own slider-crank sums; `film_render.py` draws the mod's models). The version, the download sites and the notice
+   that it was made with AI come under it, the last two in the words of `tools/trailer/captions.txt`. **No white flashes**
+   (the author, 2026-12-29): what is hot glows orange.
+10. Black for a second, with the music's last chord ringing over it.
+11. One turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn. "Good thing
+    wear mode is optional."
 
 The captions follow the reference trailer's way of setting them (`tools/trailer/film_captions.py`): bottom left in the
 game's own font, a chapter's heading over a short gold bar with one line under it, then a line a shot, and a line that
@@ -180,7 +187,7 @@ python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/ro
 
 `tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, the jobs the people have, and
 what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the governor, the train leaving,
-the designer's tabs and sliders, the Pack Controller's lever, the gasket). Its order is the order the set can be brought to
+the engine drawn up on the designer and its tabs and sliders, the Pack Controller's lever, the gasket). Its order is the order the set can be brought to
 life in, with the gasket last because the wear mode stays on from it; `film/cut.txt` puts the pieces in the trailer's order,
 at 96 beats a minute, with their captions, the title card and the music. The take runs about five minutes, plus the game's start. A proof run first costs the same
 time and not the screen, and shows a shot that is badly framed or a job that does not finish in it (the log says when each job is
@@ -202,7 +209,8 @@ Still missing:
 
 Since that take the cut has been given chapter captions, its title card and closing scene, the hero's cylinders, pushrods,
 rockers and oil pan have been opened to view, and the list films the Designer's other two tabs, a Pack Controller and the
-gaskets. All of that has been checked in proof runs and waits for a third recording.
+gaskets. The mufflers have come off, and the Designer's still has become an engine being drawn up. All of that has been checked
+in proof runs and waits for a third recording.
 
 ## Running the set
 

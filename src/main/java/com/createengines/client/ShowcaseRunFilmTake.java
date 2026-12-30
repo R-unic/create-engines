@@ -176,6 +176,10 @@ final class ShowcaseRunFilmTake {
 		case "governor" -> () -> server(server -> ShowcaseRunFilmHero.turn(server.overworld(), engine, Integer.parseInt(on)));
 		case "blow" -> () -> server(server -> ShowcaseRunFilmHero.blow(server.overworld(), engine, Integer.parseInt(on)));
 		case "pack" -> () -> server(server -> ShowcaseRunFilmShop.slow(server.overworld(), engine, on.equals("slow")));
+		case "blank" -> () -> server(server -> ShowcaseRunFilmShop.blank(server.overworld(), server.getPlayerList()
+			.getPlayers()
+			.get(0), engine));
+		case "design" -> () -> ShowcaseRunFilmDesigner.design(engine);
 		case "screen" -> () -> ShowcaseRunFilmDesigner.tab(Integer.parseInt(on));
 		case "throttle" -> () -> ShowcaseRunFilmDesigner.slide(0, Integer.parseInt(on));
 		case "load" -> () -> ShowcaseRunFilmDesigner.slide(1, Integer.parseInt(on));
@@ -223,6 +227,7 @@ final class ShowcaseRunFilmTake {
 		});
 		EngineNoteSound.hearOnly(ShowcaseRunFilmTake::inEarshot);
 		NeoForge.EVENT_BUS.addListener(ShowcaseRunFilmTake::onRenderFrame);
+		NeoForge.EVENT_BUS.addListener(ShowcaseRunFilmDesigner::draw);
 		// Create draws a block's value box when the crosshair is on it, and a flying camera's crosshair lands on many
 		NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ClientTickEvent.Pre.class, event -> lookAtNothing());
 		NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, ClientTickEvent.Post.class, event -> lookAtNothing());
@@ -333,6 +338,8 @@ final class ShowcaseRunFilmTake {
 			action.run()
 				.run();
 		}
+		if (take.eye == ShowcaseRunFilm.Eye.SCREEN)
+			ShowcaseRunFilmDesigner.frame();
 		if (proof() && pictured * PROOF_EVERY < take.seconds && t >= pictured * PROOF_EVERY)
 			ShowcaseRun.shot(String.format(Locale.ROOT, "film_proof_%02d_%s_%02d", shot + 1, take.name, pictured++));
 		double[] pose = pose(take, t);
@@ -352,8 +359,13 @@ final class ShowcaseRunFilmTake {
 
 	/** Cuts to the next shot, or ends the take after the last. */
 	private static boolean next(Minecraft minecraft) {
-		if (shot >= 0 && TAKES.get(shot).eye == ShowcaseRunFilm.Eye.SCREEN)
+		if (shot >= 0 && TAKES.get(shot).eye == ShowcaseRunFilm.Eye.SCREEN) {
+			ShowcaseRunFilmDesigner.away();
 			minecraft.player.closeContainer();
+			server(server -> ShowcaseRunFilmShop.restore(server.overworld(), server.getPlayerList()
+				.getPlayers()
+				.get(0), engine));
+		}
 		if (++shot >= TAKES.size()) {
 			over = true;
 			finish(minecraft);

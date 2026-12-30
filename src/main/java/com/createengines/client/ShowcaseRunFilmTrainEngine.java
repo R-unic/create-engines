@@ -105,11 +105,11 @@ final class ShowcaseRunFilmTrainEngine {
 		}
 		set(level, at, REAR_JOURNAL, ROOF + 1, RAIL, CEBlocks.EXHAUST_OUTLET.getDefaultState()
 			.setValue(PortOpeningBlock.FACING, Direction.UP));
-		set(level, at, REAR_JOURNAL, ROOF, RAIL, axisState(CEBlocks.MUFFLER.get(), Axis.Y));
 		for (int pass = 0; pass < 2; pass++) {
 			for (int x = FIRST; x <= REAR_JOURNAL; x++)
 				ShowcaseRunBuild.pipe(level, at.offset(x, HEAD, EXHAUST), CEBlocks.EXHAUST_MANIFOLD.get());
 			ShowcaseRunBuild.pipe(level, at.offset(REAR_JOURNAL, HEAD, RAIL), CEBlocks.EXHAUST_MANIFOLD.get());
+			ShowcaseRunBuild.pipe(level, at.offset(REAR_JOURNAL, ROOF, RAIL), CEBlocks.EXHAUST_MANIFOLD.get());
 		}
 	}
 

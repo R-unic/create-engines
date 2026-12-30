@@ -74,9 +74,8 @@ final class ShowcaseRunFilmSawmill {
 			.setValue(PortOpeningBlock.FACING, Direction.NORTH));
 		set(level, at, THROW, STACK, LINE + 1, CEBlocks.EXHAUST_OUTLET.getDefaultState()
 			.setValue(PortOpeningBlock.FACING, Direction.UP));
-		set(level, at, THROW, STACK - 1, LINE + 1, axisState(CEBlocks.MUFFLER.get(), Axis.Y));
 		for (int pass = 0; pass < 2; pass++)
-			for (int y = HEAD; y < STACK - 1; y++)
+			for (int y = HEAD; y < STACK; y++)
 				ShowcaseRunBuild.pipe(level, at.offset(THROW, y, LINE + 1), CEBlocks.EXHAUST_MANIFOLD.get());
 		ShowcaseRunFilmPacks.handStart(level, at.offset(STARTER), Direction.SOUTH);
 		for (int y = 0; y < CRANK; y++)

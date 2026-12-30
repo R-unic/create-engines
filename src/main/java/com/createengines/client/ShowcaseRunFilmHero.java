@@ -204,18 +204,19 @@ final class ShowcaseRunFilmHero {
 			set(level, at, THROWS + 2, y, CZ, red(CECasingBlocks.ENGINE_RIVETED_CASING.get()));
 	}
 
-	/** The exhaust goes up four blocks more before it opens, held to the engine by an iron arm. */
+	/**
+	 * The exhaust goes up four blocks more before it opens. It has no muffler: behind one, only the turbo's whistle could be
+	 * heard.
+	 */
 	private static void stack(ServerLevel level, BlockPos at) {
 		BlockPos turbo = at.offset(TURBO);
 		for (int i = 1; i <= STACK; i++)
 			level.setBlock(turbo.above(i), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
 		level.setBlock(turbo.above(STACK + 1), CEBlocks.EXHAUST_OUTLET.getDefaultState()
 			.setValue(PortOpeningBlock.FACING, Direction.UP), Block.UPDATE_ALL);
-		level.setBlock(turbo.above(STACK), CEBlocks.MUFFLER.getDefaultState()
-			.setValue(BlockStateProperties.AXIS, Axis.Y), Block.UPDATE_ALL);
-		for (int i = STACK - 1; i >= 1; i--)
+		for (int i = STACK; i >= 1; i--)
 			ShowcaseRunBuild.pipe(level, turbo.above(i), CEBlocks.EXHAUST_MANIFOLD.get());
-		for (int i = 1; i < STACK; i++)
+		for (int i = 1; i <= STACK; i++)
 			ShowcaseRunBuild.pipe(level, turbo.above(i), CEBlocks.EXHAUST_MANIFOLD.get());
 	}
 

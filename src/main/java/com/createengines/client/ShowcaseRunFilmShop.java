@@ -5,15 +5,19 @@ import static com.createengines.client.ShowcaseRun.set;
 import static com.createengines.client.ShowcaseRunFilmYard.stairs;
 import static com.createengines.client.ShowcaseRunWorks.axisState;
 
+import java.util.List;
+
 import com.createengines.CreateEngines;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.pack.BenchtopDesignerBlock;
 import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.content.pack.controller.ControlTarget;
 import com.createengines.content.pack.controller.PackControllerBlock;
 import com.createengines.content.pack.controller.PackControllerBlockEntity;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
+import com.createengines.content.pack.designer.DesignerCommands;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
 import com.createengines.registry.CEPackBlocks;
@@ -53,6 +57,9 @@ final class ShowcaseRunFilmShop {
 	private static final ShowcaseRunFilmSawLine LINE = new ShowcaseRunFilmSawLine(new BlockPos(COG, 1, PACK.getZ() - 2), 3);
 	/** An eighth-size pack of the same engine, finished and waiting on the bench. */
 	private static final BlockPos SAMPLE = new BlockPos(5, 1, -16);
+
+	/** The cell of the designer the engine's lowest corner stands in. */
+	private static final BlockPos DRAWN = new BlockPos(4, 0, 6);
 
 	private static BlockPos pack;
 
@@ -104,20 +111,7 @@ final class ShowcaseRunFilmShop {
 	static void fit(ServerLevel level, BlockPos at) {
 		if (ShowcaseRunFilmPacks.four == null)
 			return;
-		if (level.getBlockEntity(at.offset(DESIGNER)) instanceof BenchtopDesignerBlockEntity designer) {
-			designer.build()
-				.load(ShowcaseRunFilmPacks.four, new BlockPos(4, 0, 6));
-			// The figures it shows are of an engine with fuel in it
-			for (BlockPos pos : designer.build()
-				.blocks())
-				if (designer.build()
-					.level()
-					.getBlockEntity(pos) instanceof CylinderHeadBlockEntity head)
-					head.tank()
-						.fill(new FluidStack(CEFluids.DIESEL.get()
-							.getSource(), 250), IFluidHandler.FluidAction.EXECUTE);
-			designer.changed();
-		}
+		draw(level, at, ShowcaseRunFilmPacks.four.entries());
 		ShowcaseRunFilmPacks.place(level, at.offset(SAMPLE), ShowcaseRunFilmPacks.four, PackSize.EIGHTH);
 		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK), ShowcaseRunFilmPacks.four, PackSize.QUARTER);
 		ShowcaseRunFilmPacks.handStart(level, at.offset(STARTER), Direction.EAST);
@@ -133,6 +127,49 @@ final class ShowcaseRunFilmShop {
 			.getSource(), 14000));
 		ShowcaseRunWorks.pump(level, at, COG, y + 1, z, Direction.WEST);
 		ShowcaseRunWorks.pipes(level, at, new int[][] {{COG - 1, y + 1, z}});
+	}
+
+	/** The designer's cell for a block at that offset in the shop's engine. */
+	static BlockPos cell(BlockPos offset) {
+		return DRAWN.offset(offset);
+	}
+
+	/** Stands those blocks of the shop's engine on the designer, in place of what was there. */
+	static void draw(ServerLevel level, BlockPos at, List<PackedDesign.Entry> blocks) {
+		if (!(level.getBlockEntity(at.offset(DESIGNER)) instanceof BenchtopDesignerBlockEntity designer))
+			return;
+		designer.build()
+			.load(ShowcaseRunFilmPacks.four.with(blocks), DRAWN);
+		// The figures it shows are of an engine with fuel in it
+		for (BlockPos pos : designer.build()
+			.blocks())
+			if (designer.build()
+				.level()
+				.getBlockEntity(pos) instanceof CylinderHeadBlockEntity head)
+				head.tank()
+					.fill(new FluidStack(CEFluids.DIESEL.get()
+						.getSource(), 250), IFluidHandler.FluidAction.EXECUTE);
+		designer.changed();
+	}
+
+	/** Empties the designer and begins a draft on it, to be drawn up in front of the camera: its parts cost nothing. */
+	static void blank(ServerLevel level, ServerPlayer player, BlockPos at) {
+		if (level.getBlockEntity(at.offset(DESIGNER)) instanceof BenchtopDesignerBlockEntity designer) {
+			designer.build()
+				.clear();
+			DesignerCommands.draft(player, designer, true);
+			designer.changed();
+		}
+	}
+
+	/** Ends the draft and puts the engine back as it stood, so the shop looks the same in the shots that follow. */
+	static void restore(ServerLevel level, ServerPlayer player, BlockPos at) {
+		if (ShowcaseRunFilmPacks.four != null && level.getBlockEntity(at.offset(DESIGNER)) instanceof BenchtopDesignerBlockEntity designer) {
+			designer.build()
+				.clear();
+			DesignerCommands.draft(player, designer, false);
+			draw(level, at, ShowcaseRunFilmPacks.four.entries());
+		}
 	}
 
 	private static void control(ServerLevel level, BlockPos at) {
