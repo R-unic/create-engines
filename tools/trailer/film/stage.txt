@@ -62,7 +62,7 @@ still stoker         -10    5    -9.5 127  22   65
 still wing_inside    -13.2  4.8   2.2 167  12   75
 still kiln          -11    4    -8    60   8   65
 work fitter send
-still output         -2.2  7.6   5.2   8  42   62
+still output         -2.2  7.6   5.2   8  45   48
 still wheel          -31    3.5   9  -125  8    70
 still wheel_down     -29    8    -3   -25  32   70
 work fitter planting

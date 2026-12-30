@@ -222,6 +222,9 @@ Since that take, checked by a proof run and not yet recorded:
 - The author's four notes: the line runs past the view both ways; the arm feeds the crusher; the train stands at the dock before
   the plate is sent, and one high camera takes in the fitter at the barrel, the belt and the wagon it runs into; and the bonnet
   is finished inside its shot.
+- The clutch is shot from the lever's side, so the throw is seen with the presses behind it; the donkey engine has a lamp at
+  each end of its bed and fills its shot; the loading shot is on a narrower lens. The designer's "No fuel" was the mod's own
+  fault with a governed engine, and is fixed.
 - The crankshaft goes in on camera: the builder puts in the six throws and sets the firing order with the Timing Tool.
 - The hero's governor is turned from 96 to 160 rpm in "Trouble" and back, so the turbo and the engine's note rise under the
   works' load. Nothing in the set comes near the engine's full load: that would need another works.

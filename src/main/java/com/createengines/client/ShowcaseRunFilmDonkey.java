@@ -48,6 +48,9 @@ final class ShowcaseRunFilmDonkey {
 			return;
 		for (int x = COUPLING; x <= STARTER.getX(); x++)
 			set(level, at, x, 0, LINE - 1, axisX(Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()));
+		// Lamps at both ends of its bed, or it is a dark shape against the train
+		for (int x : new int[] {COUPLING, STARTER.getX()})
+			set(level, at, x, 1, LINE - 1, Blocks.LANTERN.defaultBlockState());
 		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK, 1, LINE - 1), ShowcaseRunFilmPacks.triple, PackSize.HALF);
 		ShowcaseRunFilmPacks.handStart(level, at.offset(STARTER), Direction.WEST);
 		set(level, at, COG, 1, LINE, axisX(AllBlocks.COGWHEEL.getDefaultState()));

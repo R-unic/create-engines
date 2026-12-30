@@ -33,7 +33,7 @@ at 3.5 packs
 
 # -- The works wake
 work fitter presses
-shot clutch         5    -7    3.6  -2     0   4   60   push=1
+shot clutch         5     1.2  5.4  2.8   62  17   60   push=0.6
 at 1.5 clutch
 work fitter inspect
 work builder ore
@@ -46,7 +46,7 @@ at 0.0 lift
 # The donkey engine turns the locomotive's long enough to start it; the train is put together while the designer's screen hides it
 mark builder away
 work fitter oil 1
-shot donkey        10   -10    4     6     40  18   60   push=2 time=12200
+shot donkey        10   -10.5  4    7.8   48  24   55   push=1 time=12200
 at 1.0 donkey on
 shot elbow          4   -12.2  6    -3.4  24  18   75   slide=2
 # -- What 3.0 adds
@@ -56,7 +56,7 @@ mark cat              7.5  1   -16    20   lie
 shot designer       4     5.5  3.4  -8.5 175  25   50   eye=screen
 at 0.0 donkey off
 work fitter send
-shot output         8    -2.2  7.6  5.2    8  42   62   push=0.8
+shot output         8    -2.2  7.6  5.2    8  45   48   push=0.4
 work fitter saw
 shot shop_near      5     7    3.6  -8  -170  20   60   push=1.5
 work builder mill
@@ -86,7 +86,7 @@ shot holds          6    12    5.5  10.5  132  12   60   push=-4 rise=1.5
 
 # -- Dusk: the train leaves
 work fitter send
-shot output_dusk    5    -2.2  7.6  5.2    8  42   62   push=0.8 time=12300
+shot output_dusk    5    -2.2  7.6  5.2    8  45   48   push=0.4 time=12300
 work builder lamps 1
 shot wide_dusk      6    36   18   -22     50  22   70   slide=4 time=12500>12900
 shot whole_train    6     1    6    36    180   6   70   slide=4 time=12200
