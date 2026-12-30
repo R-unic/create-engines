@@ -7,6 +7,7 @@ import static com.createengines.gametest.DesignerEditorGameTests.loadFuelled;
 import java.util.List;
 
 import com.createengines.CreateEngines;
+import com.createengines.compat.bits.BitsChains;
 import com.createengines.content.airflow.RunLock;
 import com.createengines.content.airflow.RunLockedBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
@@ -30,13 +31,19 @@ import com.simibubi.create.foundation.blockEntity.IMultiBlockEntityContainer;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
@@ -169,7 +176,62 @@ public class DesignerShiftGameTests {
 		helper.assertTrue(!bench.nudge(Direction.DOWN), "Nor down");
 		helper.assertTrue(bench.nudge(Direction.UP), "Up there is room");
 		helper.assertTrue(cells(bench.designer).equals(List.of(new BlockPos(0, 1, 3))), "It was lifted: " + cells(bench.designer));
-		helper.succeed();
+
+		// A lever on the floor has only the floor to hold it
+		helper.assertTrue(bench.nudge(Direction.DOWN), "Back on the floor");
+		bench.put(new BlockPos(4, 0, 3), Blocks.LEVER.defaultBlockState()
+			.setValue(BlockStateProperties.ATTACH_FACE, AttachFace.FLOOR));
+		bench.designer.changed();
+		CompoundTag standing = bench.kept();
+		helper.runAfterDelay(2, () -> {
+			helper.assertTrue(!bench.nudge(Direction.UP), "A lever cannot be lifted off the floor");
+			helper.assertTrue(bench.kept()
+				.equals(standing), "and nothing moved: " + bench.kept());
+			helper.succeed();
+		});
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 200)
+	public static void compatCheckABitsNBobsChainTurnsWithTheBuild(GameTestHelper helper) throws BitsChains.Refused {
+		if (CompatChecks.absent(helper, BitsChains.MOD_ID))
+			return;
+		Bench bench = new Bench(helper, GameType.CREATIVE);
+		BlockState cog = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(BitsChains.MOD_ID + ":small_flanged_cogwheel"))
+			.defaultBlockState()
+			.setValue(BlockStateProperties.AXIS, Direction.Axis.X);
+		BlockPos near = new BlockPos(2, 2, 2), far = new BlockPos(2, 2, 6);
+		bench.put(near, cog);
+		bench.put(far, cog);
+		BitsChains.Loop loop = BitsChains.loop(bench.designer.build()
+			.level(), List.of(DesignerGrid.at(near), DesignerGrid.at(far)), new ItemStack(Items.CHAIN, 64));
+		helper.assertTrue(loop != null && loop.place(bench.designer.build()
+			.level(), true), "A chain runs round the two cogwheels");
+		bench.designer.changed();
+		helper.assertTrue(chained(bench) == 2, "Both cogwheels are on the chain: " + chained(bench));
+
+		// Three askings to a tick: the screen is obeyed only so often
+		var sequence = helper.startSequence();
+		for (int turn = 1; turn <= 4; turn++) {
+			int made = turn;
+			sequence = sequence.thenExecuteAfter(2, () -> {
+				helper.assertTrue(bench.turn(), "The build turns");
+				helper.assertTrue(chained(bench) == 2, "Turned " + made + " times both are still on it: " + chained(bench));
+				// And it slides as it turned: what a cogwheel keeps of its chain holds whatever cell it is in
+				helper.assertTrue(bench.nudge(Direction.EAST), "It slides");
+				helper.assertTrue(chained(bench) == 2, "Slid, both are still on it: " + chained(bench));
+				helper.assertTrue(bench.nudge(Direction.WEST), "and back");
+			});
+		}
+		sequence.thenSucceed();
+	}
+
+	private static long chained(Bench bench) {
+		return bench.designer.build()
+			.blocks()
+			.stream()
+			.filter(at -> BitsChains.hasChain(bench.designer.build()
+				.level(), at))
+			.count();
 	}
 
 	/** Trying out each side the engine can stand, with the run that rates it: a turn must not change what it makes. */
