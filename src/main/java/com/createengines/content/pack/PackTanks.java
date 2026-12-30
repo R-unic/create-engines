@@ -5,7 +5,10 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.jetbrains.annotations.Nullable;
+
 import com.createengines.content.battery.BatteryBlockEntity;
+import com.createengines.content.sump.SumpBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -146,7 +149,7 @@ final class PackTanks {
 	}
 
 	private List<FluidStack> held(BlockPos pos) {
-		IFluidHandler handler = PackStores.handler(level, pos);
+		IFluidHandler handler = handler(pos);
 		if (handler == null)
 			return List.of();
 		List<FluidStack> held = new ArrayList<>(handler.getTanks());
@@ -156,10 +159,16 @@ final class PackTanks {
 		return held;
 	}
 
+	/** A pan's own tanks, not its line's: oil levelled from one pan to another is news though the line holds no more. */
+	private @Nullable IFluidHandler handler(BlockPos pos) {
+		return level.getBlockEntity(pos) instanceof SumpBlockEntity sump ? sump.ownCapability()
+			: PackStores.handler(level, pos);
+	}
+
 	private boolean differs(BlockPos pos, List<FluidStack> now, List<FluidStack> then) {
 		if (now.size() != then.size())
 			return true;
-		IFluidHandler handler = PackStores.handler(level, pos);
+		IFluidHandler handler = handler(pos);
 		for (int tank = 0; tank < now.size(); tank++) {
 			FluidStack is = now.get(tank);
 			FluidStack was = then.get(tank);

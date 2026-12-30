@@ -6,6 +6,7 @@ import java.util.List;
 import com.createengines.CreateEngines;
 import com.createengines.content.battery.BatteryBlock;
 import com.createengines.content.battery.BatteryBlockEntity;
+import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.display.BatteryDisplaySource;
 import com.createengines.content.pack.PackReadouts;
 import com.createengines.content.pack.PackSize;
@@ -23,6 +24,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -74,6 +76,62 @@ public class PackReadoutGameTests {
 					helper.succeed();
 				});
 			});
+		});
+	}
+
+	/** A line of pans in a pack is counted once by the casing, level in the miniature, and read once by the goggles. */
+	@GameTest(template = "empty_large", batch = "pack-readouts", timeoutTicks = 400)
+	public static void aPackCountsALineOfPansOnce(GameTestHelper helper) {
+		TestEngine.buildSpark(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
+		BlockPos pan = TestEngine.PRIMARY.south();
+		helper.setBlock(pan, CEBlocks.SUMP.getDefaultState());
+		helper.setBlock(pan.east(), CEBlocks.SUMP.getDefaultState());
+		((SumpBlockEntity) helper.getBlockEntity(pan)).fluidCapability()
+			.fill(new FluidStack(CEFluids.ENGINE_OIL.get()
+				.getSource(), 600), FluidAction.EXECUTE);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper), PackSize.HALF);
+		helper.runAfterDelay(30, () -> {
+			List<SumpBlockEntity> pans = PackReadouts.behind(pack, SumpBlockEntity.class);
+			helper.assertTrue(pans.size() == 2, "Both pans are packed, got " + pans.size());
+			int inPans = pans.get(0)
+				.tank()
+				.getFluidAmount() + pans.get(1)
+					.tank()
+					.getFluidAmount();
+			int inHeads = 0;
+			for (CylinderHeadBlockEntity head : PackReadouts.behind(pack, CylinderHeadBlockEntity.class))
+				inHeads += head.oilTank()
+					.getFluidAmount();
+			IFluidHandler casing = pack.fluidCapability(null);
+			int counted = 0;
+			for (int tank = 0; tank < casing.getTanks(); tank++)
+				if (CEFluids.isLubricant(casing.getFluidInTank(tank)))
+					counted += casing.getFluidInTank(tank)
+						.getAmount();
+			helper.assertTrue(inPans > 0 && counted == inPans + inHeads,
+				"The casing holds " + counted + " mB of oil: " + inPans + " in the pans, " + inHeads + " in the heads");
+
+			var registries = helper.getLevel()
+				.registryAccess();
+			PackedEngineBlockEntity client = new PackedEngineBlockEntity(pack.getType(), pack.getBlockPos(), pack.getBlockState());
+			client.setLevel(helper.getLevel());
+			client.handleUpdateTag(pack.getUpdateTag(registries), registries);
+			List<BlockEntity> entities = new ArrayList<>();
+			client.view()
+				.level()
+				.getBlockEntities()
+				.forEach(entities::add);
+			for (BlockEntity entity : entities)
+				if (entity instanceof SumpBlockEntity sump)
+					helper.assertTrue(Math.abs(sump.tank()
+						.getFluidAmount() - inPans / 2) <= 10, "Each pan in the miniature shows its share, got " + sump.tank()
+							.getFluidAmount() + " of " + inPans);
+			helper.assertTrue(PackReadouts.shown(entities)
+				.stream()
+				.filter(SumpBlockEntity.class::isInstance)
+				.count() == 1, "The goggles read the line once");
+			helper.succeed();
 		});
 	}
 
