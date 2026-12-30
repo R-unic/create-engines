@@ -132,7 +132,12 @@ public class PackDesignLevelGameTests {
 		helper.runAtTickTime(60, () -> {
 			var level = pack.engine()
 				.level();
-			helper.assertTrue(networks().containsKey(level), "A pack at work has a network of its own");
+			helper.assertTrue(!networks().containsKey(level), "A pack at work makes no network of its own");
+			// Should anything inside ever make one, the pack must take it along
+			pack.engine()
+				.crank()
+				.setNetwork(1L);
+			helper.assertTrue(networks().containsKey(level), "The network just made should be in Create's table");
 			helper.getLevel()
 				.removeBlock(pack.getBlockPos(), false);
 			helper.assertTrue(!networks().containsKey(level), "and takes it along when it goes");

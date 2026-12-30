@@ -12,7 +12,6 @@ import com.createengines.advancement.Milestone;
 import com.createengines.config.CEConfig;
 import com.createengines.content.battery.BatteryBank;
 import com.createengines.content.battery.BatteryBlockEntity;
-import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.GhostRotation;
 import com.createengines.engine.LoadedBlocks;
@@ -254,12 +253,6 @@ public class AlternatorBlockEntity extends KineticBlockEntity implements EngineM
 	public float calculateStressApplied() {
 		lastStressApplied = charging || supplying ? loadPerRpm() : 0;
 		return lastStressApplied;
-	}
-
-	/** In a pack's own level the blocks it joins are no line: the pack carries the load, so nothing there is overstressed. */
-	@Override
-	public void updateFromNetwork(float maxStress, float currentStress, int networkSize) {
-		super.updateFromNetwork(maxStress, level instanceof DesignLevel ? 0 : currentStress, networkSize);
 	}
 
 	private final TouchingBatteries beside = new TouchingBatteries();
