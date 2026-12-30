@@ -492,8 +492,8 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed (looks only), **cam lobes drawn half a turn out**: a lobe's nose was on the far side of its shaft while its valve
   was open, so it swung past the valve or pushrod while that stood still. The nose now meets what it moves, on cylinder
   heads and pushrods alike. Valve timing and every number are unchanged.
-- Changed (looks only), **the Crankshaft and Camshaft lose their wood**: the bearing on each was a block of Andesite
-  Casing's wood, and is now framed steel with a bolt in each corner. Their shape and outline are unchanged.
+- Changed (looks only), **the Crankshaft, Camshaft and Cam Lobe lose their wood**: the bearing on each shaft and the two
+  collars of a lobe showed the wood of Andesite Casing, and are now dark riveted iron. Shapes and outlines are unchanged.
 - Fixed (looks only), **the Dynamometer's read-out floating**: its graph screen hung in the air over the back of the bench.
   It now stands on a rail between the two side frames. Its outline is unchanged.
 - New, **governors move and whirr**: a Governor's spindle turns with its engine and its flyweights swing out with speed,

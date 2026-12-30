@@ -4,7 +4,7 @@
     "axis": "create:block/axis",
     "end": "create:block/axis_top",
     "lobe": "create_engines:block/cast_iron",
-    "bearing": "create:block/andesite_casing",
+    "bearing": "create_engines:block/rivet_plate",
     "particle": "create_engines:block/cast_iron"
   },
   "elements": [
@@ -53,16 +53,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "south": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "east": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "west": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "up": {
           "texture": "#bearing"
@@ -85,16 +109,40 @@
       ],
       "faces": {
         "north": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "south": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "east": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "west": {
-          "texture": "#bearing"
+          "texture": "#bearing",
+          "uv": [
+            5.5,
+            7,
+            10.5,
+            8
+          ]
         },
         "up": {
           "texture": "#bearing"

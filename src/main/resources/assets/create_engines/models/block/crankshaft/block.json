@@ -4,9 +4,9 @@
     "axis": "create:block/axis",
     "end": "create:block/axis_top",
     "journal": "create_engines:block/cast_iron",
-    "bearing": "create_engines:block/shaft_bearing",
+    "bearing": "create_engines:block/rivet_plate",
     "strap": "create_engines:block/brass",
-    "particle": "create_engines:block/shaft_bearing"
+    "particle": "create_engines:block/rivet_plate"
   },
   "elements": [
     {
@@ -150,58 +150,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#bearing",
-          "uv": [
-            0,
-            0,
-            8,
-            6
-          ]
+          "texture": "#bearing"
         },
         "south": {
-          "texture": "#bearing",
-          "uv": [
-            0,
-            0,
-            8,
-            6
-          ]
+          "texture": "#bearing"
         },
         "east": {
-          "texture": "#bearing",
-          "uv": [
-            0,
-            0,
-            8,
-            6
-          ]
+          "texture": "#bearing"
         },
         "west": {
-          "texture": "#bearing",
-          "uv": [
-            0,
-            0,
-            8,
-            6
-          ]
+          "texture": "#bearing"
         },
         "up": {
-          "texture": "#bearing",
-          "uv": [
-            8,
-            0,
-            16,
-            8
-          ]
+          "texture": "#bearing"
         },
         "down": {
-          "texture": "#bearing",
-          "uv": [
-            8,
-            0,
-            16,
-            8
-          ]
+          "texture": "#bearing"
         }
       }
     },

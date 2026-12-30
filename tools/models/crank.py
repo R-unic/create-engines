@@ -1,24 +1,19 @@
 """Crankshaft, throw, camshaft and cam lobe."""
 
-from models.core import AXIS, AXIS_TOP, BEARING, BRASS, CASING, DARK, IRON, IRON_BLOCK, ZINC, box, shaft, write
+from models.core import AXIS, AXIS_TOP, BRASS, DARK, IRON, IRON_BLOCK, RIVETED, ZINC, box, shaft, write
 
 
 # --- crank, throw, cam ---------------------------------------------------------------------------------------------
 
-def bearing_patches(side, end):
-    """The uv of a bearing block: its side patch round the shaft, its end patch on the two faces the shaft goes through."""
-    return {face: end if face in ("up", "down") else side for face in ("north", "south", "east", "west", "up", "down")}
-
-
 def crankshaft():
     """A main bearing on the crank's line: the journal with a flange at each end, and the split bearing round it."""
-    textures = {"axis": AXIS, "end": AXIS_TOP, "journal": IRON, "bearing": BEARING, "strap": BRASS, "particle": BEARING}
+    textures = {"axis": AXIS, "end": AXIS_TOP, "journal": IRON, "bearing": RIVETED, "strap": BRASS, "particle": RIVETED}
     elements = [
         shaft((6, 0, 6), (10, 16, 10)),
         box((4.5, 2, 4.5), (11.5, 4, 11.5), "journal"),
         box((4.5, 12, 4.5), (11.5, 14, 11.5), "journal"),
         box((5.5, 4, 5.5), (10.5, 12, 10.5), "journal"),
-        box((4, 5, 4), (12, 11, 12), "bearing", uv=bearing_patches([0, 0, 8, 6], [8, 0, 16, 8])),
+        box((4, 5, 4), (12, 11, 12), "bearing"),
         # The cap's ears, on the two sides the throws leave free
         box((3, 6.5, 6), (13, 9.5, 10), "strap"),
     ]
@@ -115,12 +110,12 @@ def crank_throws():
 
 def camshaft():
     """A bearing on the cam line, in the crankshaft's pattern and smaller."""
-    textures = {"axis": AXIS, "end": AXIS_TOP, "journal": IRON, "bearing": BEARING, "strap": BRASS, "particle": AXIS}
+    textures = {"axis": AXIS, "end": AXIS_TOP, "journal": IRON, "bearing": RIVETED, "strap": BRASS, "particle": AXIS}
     elements = [
         shaft((6.5, 0, 6.5), (9.5, 16, 9.5)),
         box((5.5, 2, 5.5), (10.5, 4, 10.5), "journal"),
         box((5.5, 12, 5.5), (10.5, 14, 10.5), "journal"),
-        box((5, 5.5, 5), (11, 10.5, 11), "bearing", uv=bearing_patches([0, 8, 6, 13], [8, 8, 14, 14])),
+        box((5, 5.5, 5), (11, 10.5, 11), "bearing"),
         box((4, 7, 6.5), (12, 9, 9.5), "strap"),
     ]
     write("camshaft/block", textures, elements)
@@ -139,11 +134,13 @@ def cam_disc(y0, y1):
 def cam_lobe():
     """The set of lobes on a camshaft: an intake, an exhaust and an injector cam, each with its nose towards +Z at angle
     zero, on the shaft between two bearing collars."""
-    textures = {"axis": AXIS, "end": AXIS_TOP, "lobe": IRON, "bearing": CASING, "particle": IRON}
+    textures = {"axis": AXIS, "end": AXIS_TOP, "lobe": IRON, "bearing": RIVETED, "particle": IRON}
+    # The collars' edges show a plain strip from the middle of the plate: where they sit, its rivets' shadows are black dots
+    edges = {face: [5.5, 7, 10.5, 8] for face in ("north", "south", "east", "west")}
     body = [
         shaft((6.5, 0, 6.5), (9.5, 16, 9.5)),
-        box((5.5, 2, 5.5), (10.5, 3, 10.5), "bearing"),
-        box((5.5, 13, 5.5), (10.5, 14, 10.5), "bearing"),
+        box((5.5, 2, 5.5), (10.5, 3, 10.5), "bearing", uv=edges),
+        box((5.5, 13, 5.5), (10.5, 14, 10.5), "bearing", uv=edges),
     ]
     lobes = (("intake", 4), ("exhaust", 7), ("injector", 10))
     write("cam_lobe/block", textures, body + [e for _, y in lobes for e in cam_disc(y, y + 2)])

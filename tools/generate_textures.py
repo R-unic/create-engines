@@ -343,39 +343,6 @@ def rivet_plate():
     return rimmed(IRON, inside)
 
 
-def shaft_bearing():
-    """The steel bearing blocks of the crankshaft and camshaft, drawn pixel for pixel in four patches the models name:
-    the crankshaft's side (8 by 6 at 0,0) and end (8 by 8 at 8,0), and the camshaft's side (6 by 5 at 0,8) and end
-    (6 by 6 at 8,8). Each is a lit frame with a bolt in each corner, and an oil port in the middle of a side."""
-    return painted(
-        (0, 0, ["bbbbbbb8",
-                "ad8888d3",
-                "a4866843",
-                "a8899883",
-                "ad8888d3",
-                "83333332"]),
-        (8, 0, ["bbbbbbb8",
-                "ad8888d3",
-                "a4888843",
-                "a8888883",
-                "a8888883",
-                "ad8888d3",
-                "a4888843",
-                "83333332"]),
-        (0, 8, ["bbbbb8",
-                "ad88d3",
-                "a46643",
-                "ad99d3",
-                "833332"]),
-        (8, 8, ["bbbbb8",
-                "ad88d3",
-                "a48843",
-                "a88883",
-                "ad88d3",
-                "833332"]),
-        metal=STEEL)
-
-
 def enamel_red():
     """Gloss paint: flat colour, one highlight along the top where the coat catches the light."""
 
@@ -1130,7 +1097,6 @@ def main():
                           ("intake_flange", intake_flange), ("intake_pipe", intake_pipe), ("intake_bell", intake_bell),
                           ("exhaust_flange", exhaust_flange),
                           ("cast_iron", cast_iron), ("black_oxide", black_oxide), ("rivet_plate", rivet_plate),
-                          ("shaft_bearing", shaft_bearing),
                           ("sump_frame", sump_frame), ("sump_pan", sump_pan),
                           ("enamel_red", enamel_red), ("enamel_blue", enamel_blue), ("flywheel_steel", flywheel_steel), ("flywheel_oxide", flywheel_oxide), ("flywheel_coil", flywheel_coil),
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),
