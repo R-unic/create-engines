@@ -339,6 +339,10 @@ changes how an existing engine behaves says so in its changelog. More on
   the throttle opens and dies down over about two as it shuts, its crack and growl with it. A load coming onto or off the
   shaft is heard the same way, and the bark of a stabbed throttle is much softer. The overrun's pops still come as soon as you
   let off. No ID, key or setting changed.
+- Changed (existing braking engines sound different), **the brakes sound like brakes**: the Compression Brake was a hissing
+  rush at each release and is now a Jake brake's bark, a fast run of hard cracks ringing the exhaust stack. A slow engine
+  goes "braaap, braaap" and a faster one runs it together. The Exhaust Brake's gas now whistles through the gap, each pulse
+  booms behind the blade and the blade clanks shut. How hard either brakes is unchanged. No ID, key or setting changed.
 - Changed (existing engines slow down faster), **letting off the throttle slows the engine**: it used to coast down on its
   friction alone and took many seconds to fall. After a Throttle or a fuel rack is closed, or a Governor turned down, it now
   loses speed two to three times as fast, to the same speed as before. Climbing, idling and running under load are as they

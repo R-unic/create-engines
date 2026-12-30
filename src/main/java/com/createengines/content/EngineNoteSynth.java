@@ -183,7 +183,7 @@ public final class EngineNoteSynth {
 	private static final float CRACK_WEIGHT = 105f;
 	private static final float CRACK_FLOOR = 0.12f;
 	/** The weight of a compression release's body in its pipe, under what {@link NoteBrakes} makes of it. */
-	private static final float RELEASE_BODY = 70f;
+	private static final float RELEASE_BODY = 30f;
 	/** Firings a second at which the crack has faded to half: on each of a hundred a second it would only hiss. */
 	private static final float CRACK_FADE_AT = 40;
 	/** Firings a second at which one thump has not quite died before the next starts. */

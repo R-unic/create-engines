@@ -758,28 +758,24 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
   lifted band (the first version) was only a change of tone, and harder drives clipped. Measured on a spark single at 96
   to 2048 RPM: no samples past 0.76 of full scale, and 0.3 to 1.0 dB quieter overall than before the change. A dense
   engine (an eight at 1024 RPM) is unchanged. Tests: `NoteSlamTest`.
-- **The brakes' sound (2026-12-01).** The author said the brakes work well and asked for proper sounds: the compression
-  brake had the body and crack of a diesel firing, and the exhaust brake had nothing but the coasting engine. `NoteBrakes`
-  makes both from shaped noise and the note's grains, with a noise of its own, so with no brake on the note is sample for
-  sample what it was.
-  - *Compression release.* At each firing's place: a blow into that outlet's pipe (falling to a third in 2 to 4 ms, longer
-    for a big cylinder), a tearing rush driven into its own clip (about 11 to 20 ms, from 250 to 2300 Hz at the widest,
-    never more than 0.3 of the gap to the next), a wavefront under 2.2 kHz and a smaller diesel body than before. Releases
-    crowding together give way, 3 dB each at 14 a second. A braked cylinder does not knock. On offline renders of an
-    inline six at full brake, 64 to 256 RPM, it is 0.4 to 2 dB louder than the same engine
-    pulling at 0.9 load, with 7 to 12 dB more from 500 to 1500 Hz and 4 to 7 dB more from 1.5 to 4 kHz. 1.1 to 1.7% of its
-    samples are above 0.9 of full scale (3.3% on a V12 at 256), against about 0.5% pulling.
-  - *Exhaust brake.* Each pulse out of a choked outlet swells a pressure behind the blade (falling to a third in 0.17 s)
-    that rushes past it, higher the further it is shut (450 Hz up to between 1.4 and 2.9 kHz), and lands as a low thud in
-    the pipe. The blade shutting claps; opening it lets the held pressure go in a breath that darkens over about 0.3 s. The
-    note behind a shut blade is also muffled by 0.65 of what a Muffler does (`NoteListening`). On offline renders
-    of two rotors, a full signal is 3.5 to 6 dB over the coast; half of it is, at 128 RPM, about as loud as the coast and heard
-    as the rush (turned down on 2026-12-01: the author found the first version a bit loud).
-  - A Muffler takes about 11 dB off either. A blade already shut when the engine is first heard does not clap, and one worked on
-    a still engine is silent. A second clap waits a sixth of a second.
-  - Offline, a sample of a braking engine's note takes about 30% (compression) to 40% (exhaust, which also runs the
-    muffled chain) longer than coasting. The sound bench and soak were not run.
-  - Tests: `NoteBrakesTest`, `BrakeBarkTest`, `ExhaustBrakeGameTests.theNoteIsToldHowFarTheBladeIsShut`.
+- **The brakes' sound (2026-12-01, remade 2026-12-30).** The first sounds were shaped noise, and the author then asked for
+  better ones, the compression brake to sound like a Jake brake. With no brake on the note is sample for sample what it was.
+  - *Compression release* (`NoteJake`). Each release is a run of hard, evenly spaced cracks, 62 to 96 a second, ringing
+    four modes of the stack (125 to 2150 Hz under a mid-sized cylinder, lower for a big one) and driven into a soft clip,
+    with no noise in it. The run starts where the engine fires and is cut into the gap to the next release, at most 0.17 s
+    long: a slow engine goes "braaap, braaap" and a faster one runs it together with each cylinder's first crack standing
+    out. The crack rate is the sound's own, since at this mod's shaft speeds one pop a release never sounds like a brake.
+    Releases crowding together give way, 3 dB each at 14 a second. A braked cylinder does not knock.
+  - *Exhaust brake* (`NoteBrakes`). Each pulse out of a choked outlet swells a pressure behind the blade (falling to a third
+    in 0.17 s) that rushes past it, higher the further it is shut (450 Hz up to between 1.4 and 2.9 kHz). The gap whistles
+    (950 to 1700 Hz), following the pressure too slowly to flutter with the pulses. Each pulse lands as a thud in the pipe
+    and a boom near 74 Hz. The blade shutting claps and clanks; opening it lets the held pressure go in a breath that darkens
+    over about 0.3 s. The note behind a shut blade is also muffled by 0.65 of what a Muffler does (`NoteListening`). The
+    held level is what it was before the remake, which the author had turned down once for being loud.
+  - A Muffler quietens both. A blade already shut when the engine is first heard does not clap, and one worked on a still
+    engine is silent. A second clap waits a sixth of a second.
+  - Heard only as offline clips so far, not in game. The sound bench and soak were not run.
+  - Tests: `NoteJakeTest`, `NoteBrakesTest`, `BrakeBarkTest`, `ExhaustBrakeGameTests.theNoteIsToldHowFarTheBladeIsShut`.
 - **One-shots in the note (sound plan step 3, 2026-11-26).**
   - *Backfire and spit.* An engine with a note plays them in its own stream (`NoteBangs`). A backfire is a big blow-down
     that opens over 8 ms, a soft crack, burning gas (down the pipe and straight from the mouth) and a thud, all of it struck
