@@ -465,6 +465,10 @@ changes how an existing engine behaves says so in its changelog. More on
 - New, **the Black Box has a lamp**: on the front corner of its lid, blinking green while it records an engine and red from a
   stall until the engine runs again, for as long as the stall is on the tape. It works on a Black Box in a Packed Engine
   too. Its outline now takes in the lamp.
+- New, **the Sump shows its oil**: a window in each side of the pan, with the oil behind them like the fluid in a tank. It
+  stands as deep as the pan is full, lies level in a still engine, slops about on a rough one and darkens as it goes off.
+  The same in a Packed Engine's miniature. Looks only: its outline and what it holds are unchanged. Resource packs that
+  replace its block model should leave the windows open.
 - New, **the Carburetor works**: a throttle lever on its lid swings as the engine breathes harder, and the red stem in the
   middle dips with each gulp of air, quicker as the engine turns faster. It moves in a Packed Engine's miniature and in the
   Benchtop Designer's test run too. Its outline is unchanged. Resource packs that replace its block model need the two new

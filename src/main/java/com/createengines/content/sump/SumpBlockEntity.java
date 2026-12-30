@@ -5,6 +5,8 @@ import java.util.List;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.GoggleLines;
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineSummary;
 import com.createengines.engine.sim.TankSignal;
 import com.createengines.engine.topology.EngineMember;
 import com.createengines.registry.CEDataMaps;
@@ -80,6 +82,19 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 	/** Oil swapped in the whole millibuckets the tanks deal in, with the fraction not yet moved carried here. */
 	private double exchangeCredit;
 	private IFluidHandler handler;
+	/** What a sump drawn in a miniature was told of its engine; null for one in the world, which asks its crank. */
+	private @Nullable Churn told;
+
+	/** The engine's part in how the oil looks. */
+	private record Churn(float condition, boolean turning, float roughness) {
+
+		private static final Churn STILL = new Churn(1, false, 0);
+
+		private static Churn of(EngineSummary summary) {
+			return new Churn(summary.condition(), summary.state()
+				.turning(), summary.roughness());
+		}
+	}
 
 	public SumpBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -156,6 +171,55 @@ public class SumpBlockEntity extends SmartBlockEntity implements IHaveGoggleInfo
 			signal = next;
 			level.updateNeighbourForOutputSignal(worldPosition, getBlockState().getBlock());
 		}
+	}
+
+	/** The oil seen through the windows, which lags the tank while it drains. */
+	public FluidStack shownOil() {
+		return tank.getPrimaryTank()
+			.getRenderedFluid();
+	}
+
+	/** How full the windows show it, 0 to 1, easing after the tank. */
+	public float oilShare(float partialTicks) {
+		return tank.getPrimaryTank()
+			.getFluidLevel()
+			.getValue(partialTicks);
+	}
+
+	/** One tick of the level easing, for a sump in a miniature, whose behaviours nothing ticks. */
+	public void easeOil() {
+		tank.getPrimaryTank()
+			.getFluidLevel()
+			.tickChaser();
+	}
+
+	/** Takes what a miniature's sump is to show of its engine. */
+	public void show(EngineSummary summary) {
+		told = Churn.of(summary);
+	}
+
+	private Churn churn() {
+		if (told != null)
+			return told;
+		if (level == null || primaryPos == null || !(level.getBlockEntity(primaryPos) instanceof CrankshaftBlockEntity crank))
+			return Churn.STILL;
+		EngineSummary summary = crank.summary();
+		return summary == null ? Churn.STILL : Churn.of(summary);
+	}
+
+	/** How fresh the engine's oil is, 1 new to 0 spent; new while no engine says. */
+	public float oilCondition() {
+		return churn().condition();
+	}
+
+	/** Whether its engine is turning, so that the oil moves. */
+	public boolean oilSlops() {
+		return churn().turning();
+	}
+
+	/** How unevenly its engine runs: see {@link EngineSummary#roughness()}. */
+	public float oilRoughness() {
+		return churn().roughness();
 	}
 
 	/** The engine oil tank. */

@@ -4,6 +4,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.airflow.CarburetorBlockEntity;
 import com.createengines.content.blackbox.BlackBoxBlockEntity;
+import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.engine.EngineSummary;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
@@ -27,7 +28,10 @@ final class PackGauges {
 		for (BlockEntity entity : miniature.getBlockEntities())
 			if (entity instanceof BlackBoxBlockEntity box)
 				box.show(summary.state());
-			else if (entity instanceof CarburetorBlockEntity carburetor) {
+			else if (entity instanceof SumpBlockEntity sump) {
+				sump.show(summary);
+				sump.easeOil();
+			} else if (entity instanceof CarburetorBlockEntity carburetor) {
 				carburetor.show(summary.rpm(), 0.25f + 0.75f * load);
 				carburetor.animate();
 			}

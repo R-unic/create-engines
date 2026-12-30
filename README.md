@@ -115,8 +115,8 @@ and Condensers on top. Its routes are the data recipe type `create_engines:refin
 **Flare Stack** burns off used oil, a **Soot Trap** catches soot from a rich exhaust, and a **Jerry Can** carries four
 buckets and can be set down as a tank.
 
-One **oil sump** against the engine takes oil, coolant and pilot fuel from any face. Oil ages: a spent charge adds some
-drag but damages nothing, the sump's Oil Exchange dial lets a running engine change its own oil, and an Oil Filter slows
+One **oil sump** against the engine takes oil, coolant and pilot fuel from any face, and shows its oil through a window
+in each side. Oil ages and darkens: a spent charge adds some drag but damages nothing, the sump's Oil Exchange dial lets a running engine change its own oil, and an Oil Filter slows
 the ageing. Pilot fuel piped into the sump lets a compression engine with no spark plug run on gasoline or ethanol.
 
 A cold engine drags until it warms up, and a cooled one makes about 6 to 9 percent more power. From 140 degrees an

@@ -206,6 +206,7 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<SumpBlockEntity> SUMP = REGISTRATE
 		.blockEntity("sump", SumpBlockEntity::new)
 		.validBlocks(CEBlocks.SUMP)
+		.renderer(() -> com.createengines.client.SumpRenderer::new)
 		.register();
 
 	public static final BlockEntityEntry<JerryCanBlockEntity> JERRY_CAN = REGISTRATE

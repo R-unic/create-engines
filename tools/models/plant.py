@@ -135,11 +135,14 @@ def radiator():
 
 
 def sump():
-    """An oil pan: a shallow sheet-metal tub under a flange, with one strengthening rib, a drain plug, dipstick and filler."""
+    """An oil pan with a window in each side, like a tank: a floor and four corner posts under a flange, a sill round the
+    foot of the windows, a drain plug, dipstick and filler. The oil behind the windows is drawn by SumpRenderer."""
     textures = {"pan": DARK, "flange": IRON, "rib": IRON_BLOCK, "bolt": BRASS, "cap": COPPER, "particle": DARK}
+    posts = [box((x, 3, z), (x + 2, 11, z + 2), "pan") for x in (2, 12) for z in (2, 12)]
     elements = [
-        box((2, 0, 2), (14, 11, 14), "pan"),
-        box((1, 5, 1), (15, 6, 15), "rib"),
+        box((2, 0, 2), (14, 3, 14), "pan"),
+        box((1, 2, 1), (15, 3, 15), "rib"),
+        *posts,
         box((0, 11, 0), (16, 14, 16), "flange"),
         box((1, 14, 1), (15, 16, 15), "pan"),
         # Drain plug in the bottom edge, dipstick handle, filler cap
