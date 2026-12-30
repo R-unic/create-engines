@@ -1,5 +1,5 @@
 # A take of the film set in motion (tools/trailer/film_take.py records it; client/ShowcaseRunFilmTake plays it). The shots are
-# in the order the set can be brought to life, not the order of the cut: cut.txt puts them in the story's order.
+# in the order the set can be brought to life, not the order of the cut: cut.txt puts them in the trailer's order.
 #
 #   shot <name> <seconds> <x> <y> <z> <yaw> <pitch> <fov> [option=value ...]
 #       the camera in the MIDDLE of the shot, from the engine's corner, and how long the part that may be used is. The game adds

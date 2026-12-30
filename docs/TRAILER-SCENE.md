@@ -1,12 +1,12 @@
 # The next trailer's scene
 
-The set and the story for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
+The set and the cut for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
 chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a second take of it has
 been recorded and rough cut (below). The film's music, title and end piece are not started; what is missing is in
 [TRAILER.md](TRAILER.md), "What the harness needs first".
 
-**The story in one sentence:** a dead mill in the woods comes back to life, one machine at a time, because somebody finishes its
-engine.
+**No story** (the author, 2026-12-29: "the story is stupid, focus on the mod"). Each piece of the cut shows one thing the
+mod does, and its caption names it. The mill is the place those things are seen working in.
 
 ## The place
 
@@ -83,8 +83,6 @@ All of these mods are other people's work, and the video credits them.
 | Truck, and the dock's donkey engine | Three of those, packed at half size. The two are the same design |
 | Locomotive | Three Precision Ported Cylinders with exhaust valves on a camshaft at the crank's own speed, blown by a Supercharger: the kind the big American locomotives had |
 
-The works stand still until the lever is thrown, which is the shot the film is built round.
-
 ## Nothing is faked
 
 The author's rule of 2026-12-28. Everything that moves in the set is moved by something in it, and could be built and run the same way
@@ -116,77 +114,23 @@ it. The stage opens a copy of a saved world or places `.nbt` schematics round th
 how), and without its `hall` line the roof, the railway and the train are left out. The race and the wheel stay: the engine is started
 by them.
 
-## The beat
+## The cut
 
-The governor holds the engine at 96 rpm of its own, which the takes' speed scale of 3 (`power.rpmScale`, as in earlier trailers)
-makes 288 at the shaft, so its note is an engine's and not a slow thud; every governor's dial is turned up to match, and the
-output belt is geared down so the plate is still seen, and the truck's wheels too, which its engine could not turn that
-fast. The music runs at **96 beats a minute**: the crank turns three times a beat and nine cylinders fire in it. A bar is
-2.5 s and the whole 150 s is 60 bars.
+The order, lengths and captions are `tools/trailer/film/cut.txt`:
 
-| Bars | From | What happens |
-| --- | --- | --- |
-| 2 | 0:00 | Night, close on the engine at full load, flames at the stack. Cut dead |
-| 4 | 0:05 | Dawn. The same place, silent and dark. A builder comes up the track and looks at an empty bed plate |
-| 8 | 0:15 | The engine goes together in held shots: crank, six cylinders, heads, camshaft, turbo. A part lands on each beat |
-| 4 | 0:35 | Oil, coolant, diesel along the rail. The music climbs |
-| 1 | 0:45 | The sluice, the wheel, the lever. The music stops. Only the starter |
-| 3 | 0:47 | It catches on the downbeat. Smoke clears, the crank fills the frame, it settles at its governed speed |
-| 8 | 0:55 | The lever. The chain case, the line shaft, then presses, crusher, fan and kiln wake in turn, one a bar, the camera going west with them and round the corner into the ore wing |
-| 8 | 1:15 | What 3.0 adds, done in this mill, each thing leading to the next. The builder draws a motor at the fitter's Benchtop Designer; it stands on the bench a quarter the size, and turns the saw that cuts ports in Cylinders (3 bars). One Ported Cylinder on one pipe of plant oil runs the sleeper mill (2 bars). Three of them, packed, go under a truck's bonnet: a pull on the crank, the lever, and it drives out of the yard with the camera behind it (3 bars) |
-| 8 | 1:35 | Trouble: too much ore. The speed sags, the governor opens, the vanes close, the turbo spools, the exhaust glows, it holds |
-| 6 | 1:55 | Dusk. The last plate goes into the container, and the train leaves with it over the viaduct into the sun. It starts with the donkey engine on the dock turning over the big blown two-stroke until that catches |
-| 5 | 2:10 | The title, built from the mod's parts and started |
-| 3 | 2:22 | The joke: a loose cog rolls down the track and the builder runs after it |
+1. The engine running, with the mod's name.
+2. Building it: the crank goes in, the Timing Tool sets the firing order, the Starter turns it, it runs.
+3. Its parts: governor, turbo, exhaust.
+4. What it drives: the Create machines.
+5. New in 3.0: two-strokes, the Benchtop Designer, Packed Engines on a bench, in the truck and on the dock, the blown
+   two-stroke locomotive.
+6. The name and version.
 
-### Shot by shot
-
-The same 60 bars as shots: a proposal, for the author to change before anything is recorded. *From* is the still in
-`tools/trailer/film/stage.txt` whose place the camera starts at, or near; a dash is a shot with no still yet. No shot is under a bar, and each
-has one move, one change and at most one caption.
-
-| Shot | Bars | From | The camera | What changes | Caption |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 2 | `hero_dusk` | Low along the turning crank, towards the stack | Flames at the stack; cut to black on the last beat | |
-| 2 | 2 | `wide` | Sinks from over the roofs to the yard | Mist, nothing turning; the first sun reaches the copper | The mill has stood still for years |
-| 3 | 2 | `hero_north` | Behind the builder, up the track | They stop at the empty bed plate; the cat sits on its step | It needs an engine |
-| 4 | 1 | `hero_north` | Still, low across the plinth | The crank goes down on its red pillars | |
-| 5 | 2 | `hero_south` | Slides west at the cylinders' height | Six cylinders, one a beat, then the bank is red | Six cylinders |
-| 6 | 2 | `hero_north` | Slides back over the top | Heads, then the camshaft and its big cogwheel | A camshaft to open the valves |
-| 7 | 2 | `hero_south` | Half round the end of the engine | Exhaust row, turbo, intercooler, the stack going up | A turbo on its own exhaust |
-| 8 | 1 | - | Over the builder's shoulder | The Timing Tool sets the firing order | |
-| 9 | 1 | - | Close on the sump | A Jerry Can is emptied into it | Oil |
-| 10 | 1 | - | Close, passing both radiators | They fill | Coolant |
-| 11 | 2 | `fuel` | Rises with the level behind the glass | The tank fills; the music climbs | Diesel |
-| 12 | 1 | `wheel` | Still | The sluice is drawn, the wheel turns, the fuel pump with it. No music, only the starter | |
-| 13 | 1 | - | The crank fills the frame | It catches on the downbeat | |
-| 14 | 2 | `hero_south` | Pulls back and up through the smoke | The flywheel comes up to speed, and the cat has gone | It runs |
-| 15 | 1 | `presses` | Close on the clutch | The lever is thrown and the chain case turns | Now give it work |
-| 16 | 2 | `presses` | West with the line shaft | Three presses come down in turn | |
-| 17 | 1 | `elbow` | On round the corner | The kiln's fire, seen through the gearbox and shafts | |
-| 18 | 1 | `crusher` | Still | Ore drops between the wheels | |
-| 19 | 1 | `stoker` | A short push in | The arm drops ore between the wheels and the fan blows the fire down the belt | |
-| 20 | 2 | `output` | Backs away before the plate | Plate rides out to the dock and into the train | |
-| 21 | 1 | `designer` | The bench, then its screen | An engine is drawn | Draw an engine on a bench |
-| 22 | 2 | `shop_near` | Down the stand to the saw | The same engine a quarter the size, cutting Cylinders | Pack it to a quarter of its size |
-| 23 | 2 | `sawmill_near` | Along the belt with a log | One cylinder squares it | One cylinder, one pipe of plant oil |
-| 24 | 1 | `truck_engine` | Still | The last of the bonnet goes on: a casing in each sheet of the lid, and it is green | |
-| 25 | 2 | `truck_off` | Behind the truck, out of the yard | The lever, and it drives | |
-| 26 | 2 | `crusher` | Up to the bunker and down again | The ore will not stop | Too much ore |
-| 27 | 2 | - | Close on the governor, then the turbo | The speed sags; the governor opens, the vanes close | |
-| 28 | 2 | - | Still, close on the exhaust row | It goes from grey to glowing | |
-| 29 | 2 | `hero_south` | Backs off to the whole engine | The dial comes back to its first setting and stays | It holds |
-| 30 | 1 | `output` | Still | The last plate goes in, in a red light | |
-| 31 | 1 | `donkey` | Along the dock | The donkey engine turns the big two-stroke until that fires | |
-| 32 | 1 | `wide_dusk` | A slow drift | Lamps come on along the plinth, one a beat | |
-| 33 | 1 | `leaving` | Still, by the rail | The train passes the lens | |
-| 34 | 2 | `crossing` | Turns with it | Over the viaduct into the sun | |
-| 35 | 5 | - | The last shot, blurred | The title, built from the mod's parts and started | |
-| 36 | 3 | `track` | Still, low on the line's edge | A cogwheel rolls past the cat; the builder runs after it | |
-
-The hero's fuel pump turns with the water wheel, so the rail can only fill in shot 12: shot 11 stops at the tank.
-
-The short vertical cut takes the lever and the wake-up (0:45 to 1:15), and has its own opening.
+The governor holds the engine at 96 rpm of its own, which the takes' speed scale of 3 (`power.rpmScale`, as in earlier
+trailers) makes 288 at the shaft, so its note is an engine's and not a slow thud; every governor's dial is turned up to
+match. The output belt is geared down so the plate is still seen, and the truck's wheels too, which its engine could not turn
+that fast. The music runs at **96 beats a minute**: the crank turns three times a beat and nine cylinders fire in it. A bar is
+2.5 s.
 
 ## Recording a take
 
@@ -199,23 +143,24 @@ python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/ro
 
 `tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, the jobs the people have, and
 what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the governor, the train leaving). Its order is
-the order the set can be brought to life in; `film/cut.txt` puts the pieces in the story's order, at 96 beats a minute, with
-a caption each and a temporary track. The take runs about five minutes, plus the game's start. A proof run first costs the same
+the order the set can be brought to life in; `film/cut.txt` puts the pieces in the trailer's order, at 96 beats a minute, with
+their captions and a temporary track. The take runs about five minutes, plus the game's start. A proof run first costs the same
 time and not the screen, and shows a shot that is badly framed or a job that does not finish in it (the log says when each job is
 done).
 
 ## The second take
 
 Recorded 2026-12-29, after the author's notes on the first: the line runs out of sight both ways, a job finishes inside its
-shot, a machine in frame visibly does something, and a loading job shows where the things go. All 36 shots read on the take's
-contact sheets, and the rough cut runs 135 s. It is the first take at the speed scale of 3, asked for by the author so the
-engines sound right; whether they do is for the author's ear (`film_cut.py --no-music` leaves the game's sound alone).
+shot, a machine in frame visibly does something, and a loading job shows where the things go. It is the first take at the
+speed scale of 3, asked for by the author so the engines sound right; whether they do is for the author's ear
+(`film_cut.py --no-music` leaves the game's sound alone). Its cut runs about 70 s.
 
 Still missing:
 
-- No title and no end joke (shots 35 and 36): the cut has no ending.
+- No title card and no download sites at the end: the name is a caption.
 - The music is a temporary track.
-- Nothing in the set comes near the hero's full load: "Trouble" is the governor turned up, and more would need another works.
+- The take does not film the Designer's Dyno and Run tabs, a Pack Controller, or wear.
+- Nothing in the set comes near the hero's full load: the governor is turned up, and more would need another works.
 - The game's sound is recorded quiet (peaks near -12 dB). `film_cut.py` brings it up, but turn the volume up for a take that
   is meant to be posted.
 

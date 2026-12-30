@@ -53,8 +53,8 @@ for this page):
 Ours has things the reference does not: engines that sound like themselves, flames, glowing exhausts and shaders. Keep those
 and put them in a film.
 
-- **Pick the hero first.** One engine or machine, chosen for the version's headline, carries the trailer from the first frame to
-  the last. Write its story in one sentence before naming a shot. A shot that does not move that sentence on is cut.
+- **Focus on the mod, with no story** (the author, 2026-12-29). Every shot shows something the mod does and its caption names
+  it; a shot that shows only scenery or another mod is cut. One engine, chosen for the version's headline, is the hero.
 - **Build a set.** One connected place with a background in every direction, instead of a courtyard a pad. The engine does a
   real job there (drives a mill, a crane, a vehicle), and the work is in frame.
 - **Put people in it.** Player figures who place, crank, tune, flinch and drive.
@@ -72,7 +72,7 @@ and put them in a film.
 - **Make the title a machine.** Built from the mod's own parts and started up, over the blurred last shot, at the end. The
   opening is the hero already running.
 - **Short captions.** A heading and one line when a chapter starts, then one line a shot: an action or a result, under nine words.
-- **End on a small joke** after the title, a few seconds long, with the AI notice and links already shown.
+- **End short**: the title, the AI notice and the links.
 
 ## Length
 
@@ -101,7 +101,7 @@ Work for when the next trailer starts, in this order. The first two are built.
 
 Watch the cut once with the sound off and once with the picture off, then ask:
 
-- Can someone who has never seen the mod say what the story was?
+- Can someone who has never seen the mod say what it does?
 - Pause anywhere: is it a picture worth a thumbnail?
 - Does something change in every shot?
 - Is there one moment that makes you want to play it again?

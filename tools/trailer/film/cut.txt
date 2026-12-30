@@ -1,5 +1,5 @@
-# The rough cut of a film take (tools/trailer/film_cut.py): the take's shots in the story's order (docs/TRAILER-SCENE.md,
-# "The beat"). The music runs at 96 beats a minute, so a beat is 0.625 s and a bar 2.5 s.
+# The rough cut of a film take (tools/trailer/film_cut.py). There is no story (the author, 2026-12-29): each piece shows one
+# thing the mod does and its caption names it. The music runs at 96 beats a minute, so a beat is 0.625 s and a bar 2.5 s.
 #
 #   <shot> <seconds> [at=<s>] [zoom=<x>] [engine|silent] | caption
 #
@@ -8,44 +8,30 @@
 # engine   the engine is the point: the music drops and the game's sound comes up
 # silent   the music stops: the game's sound only
 
-# Cold open: night, the engine at work, cut dead
-night_engine    5      engine
-# Dawn: the mill is still
-dawn_wide       5             | The mill has stood still for years
-cold_hero       5             | Its engine is in pieces
-cold_crank      2.5
-cold_wheel      2.5    silent
-assemble        10     at=1.0 | Build it
-# It starts
-start           5      silent
-catches         5      engine at=1.0 | It runs
-# The works wake, one a bar
-clutch          2.5    engine at=1.0 | Now give it work
+# The engine running, and whose it is
+night_engine    3.75   engine | Create: Engine Engineer
+# Building one
+assemble        5      at=1.0 | Build an engine part by part
+assemble        3.75   at=8.125 | Set its firing order
+start           3.75   silent at=1.0 | A Starter turns it over
+catches         5      engine at=1.0 | Its sound comes from its firings
+# Its parts
+governor        3.75   engine | A governor holds its speed
+turbo           5      engine at=0.0 | Turn it up and the turbo spools
+exhaust         3.75   engine at=0.0
+# What it drives
+clutch          2.5    engine at=1.0 | Run your Create machines
 crusher         2.5
-arm             2.5
-kiln            2.5
-output          5
-# What 3.0 adds
-designer        2.5    zoom=1.6 | Draw an engine on a bench
-shop_near       5             | Pack it to a quarter of its size
-sawmill_near    5             | One cylinder, one pipe of plant oil
-truck_engine    7.5    at=2.5
-truck           2.5           | Three of them fit a truck
+# New in 3.0
+sawmill_near    2.5    at=0.0 | New: two-stroke engines
+sawmill_near    2.5    at=2.5 | One cylinder, one pipe of plant oil
+designer        2.5    at=1.25 zoom=1.35 | New: the Benchtop Designer
+shop_near       2.5    at=0.0 | Pack a whole engine into one block
+shop_near       2.5    at=2.5 | It still runs, a quarter the size
+truck           2.5    | Packed engines fit in a truck
 truck_off       2.5    engine at=2.5
-# Trouble
-ore_again       2.5           | Too much ore
-governor        2.5    engine
-turbo           2.5    engine
-exhaust         5      engine
-holds           5      engine | It holds
-# Dusk: the train leaves
-output_dusk     2.5
-donkey          5      engine | A small engine starts the big one
-whole_train     2.5
-cab             2.5
-leaving         5      engine at=2.0
-crossing        2.5    at=0.0
-ahead           2.5    engine at=0.5
-over            5
-wide_dusk       5
-hero_dusk       5      engine
+donkey          3.75   engine | The same pack starts a locomotive
+leaving         3.75   engine at=2.0 | A blown two-stroke diesel hauls the train
+crossing        3.75   at=0.0
+# Out
+hero_dusk       3.75   engine | Create: Engine Engineer 3.0
