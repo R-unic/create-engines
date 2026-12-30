@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
@@ -33,8 +34,16 @@ class CECreativeOrderTest {
 	}
 
 	@Test
+	void everyRowFitsTheGrid() {
+		for (CECreativeOrder.Section section : CECreativeOrder.sections())
+			for (List<String> row : section.rows())
+				assertTrue(row.size() <= CreativeSectionLayout.COLUMNS, row + " does not fit one row of the tab");
+	}
+
+	@Test
 	void unplacedItemGoesLast() {
 		assertEquals(CECreativeOrder.order().size(), CECreativeOrder.rank("some_new_item"));
-		assertTrue(CECreativeOrder.rank("some_new_item") > CECreativeOrder.rank("creative_service_kit"));
+		assertTrue(CECreativeOrder.rank("some_new_item") > CECreativeOrder.rank("engine_window_cased_large_cogwheel"));
+		assertTrue(CECreativeOrder.lineOf("some_new_item") > CECreativeOrder.lineOf("engine_window_cased_large_cogwheel"));
 	}
 }

@@ -136,7 +136,8 @@ public class SealLeakGameTests {
 		helper.runAtTickTime(900, () -> {
 			helper.assertTrue(firing(helper), "still firing with its fuel shut: " + summary(helper));
 			helper.assertTrue(oil(helper) < oil[0], "on its own oil: " + oil(helper) + " of " + oil[0]);
-			throttle.idle.setValue(ThrottleBlockEntity.minIdle());
+			// The smallest stop above shut, 5%: it starves a runaway too, as it did when nothing shut further
+			throttle.idle.setValue(1);
 		});
 		helper.runAtTickTime(1400, () -> {
 			helper.assertTrue(!firing(helper), "starved of air it fires no more: " + summary(helper));

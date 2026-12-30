@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 class ConfigUpgradeTest {
 
 	private static final String BIOME_AIR = "altitude.biomeIntakeAir";
+	private static final String IDLE_MIN = "limits.throttleIdleMin";
 
 	@Test
 	void anOldFileWithTheOldDefaultIsTurnedOnOnce() {
@@ -33,6 +34,22 @@ class ConfigUpgradeTest {
 	@Test
 	void anOldFileThatHadItOnIsLeftAsItIs() {
 		assertTrue(ConfigCarryOver.changedDefaults(Map.<String, Object>of(BIOME_AIR, true)::get)
+			.isEmpty());
+	}
+
+	@Test
+	void anOldFileWithTheOldIdleFloorLetsAThrottleShutOnce() {
+		Map<String, Object> file = new HashMap<>(Map.of(BIOME_AIR, true, IDLE_MIN, 5));
+		file.putAll(ConfigCarryOver.changedDefaults(file::get));
+		assertEquals(0, file.get(IDLE_MIN));
+		file.put(IDLE_MIN, 5);
+		assertTrue(ConfigCarryOver.changedDefaults(file::get)
+			.isEmpty(), "a floor set in 3.0 is kept");
+	}
+
+	@Test
+	void aRaisedIdleFloorIsLeftAsItIs() {
+		assertTrue(ConfigCarryOver.changedDefaults(Map.<String, Object>of(IDLE_MIN, 20)::get)
 			.isEmpty());
 	}
 }

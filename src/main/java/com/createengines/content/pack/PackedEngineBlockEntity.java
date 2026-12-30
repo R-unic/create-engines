@@ -96,6 +96,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	private final PackControls controls = new PackControls(this);
 	/** The flanges and runs that join what stands against the casing to the engine inside. */
 	private final PackFittings fittings = new PackFittings(this);
+	private final PackCellOutlines outlines = new PackCellOutlines();
 
 	/** One handler for each face and one for none, made once: see {@link PackedFluidPort}. */
 	private final PackedFluidPort[] ports = new PackedFluidPort[7];
@@ -179,11 +180,12 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		PackCasing stands = casing;
 		if (look == null || stands == null)
 			return Shapes.block();
-		VoxelShape shape = look.outline(size, cell.subtract(stands.corner(worldPosition)));
+		BlockPos inside = cell.subtract(stands.corner(worldPosition));
+		VoxelShape shape = look.outline(size, inside);
 		// The pack's own cell can always be aimed at, wrenched and broken
 		if (shape.isEmpty() && cell.equals(worldPosition))
 			return Shapes.block();
-		return Shapes.or(shape, fittings.outline(cell.subtract(stands.corner(worldPosition))));
+		return outlines.join(inside, shape, fittings.outline(inside));
 	}
 
 	/** The flanges and runs that join what stands against the casing to the engine inside. */

@@ -43,18 +43,21 @@ public final class ConfigRegroup {
 		if (correcting != spec)
 			return;
 		// Before the regrouping, which would fill in the marker and hide that the file is an older one
-		if (upgradeDefaults(config))
+		Map<String, Object> changed = upgradeDefaults(config);
+		if (changed.containsKey("altitude.biomeIntakeAir"))
 			LOGGER.info("3.0 takes the intake air's temperature from the biome: altitude.biomeIntakeAir is now on."
 				+ " Set it to false to keep engines as they ran in 2.x");
+		if (changed.containsKey("limits.throttleIdleMin"))
+			LOGGER.info("3.0 lets a Throttle Body shut fully: limits.throttleIdleMin is now 0. Set it to 5 to keep the old floor");
 		if (regroup(config, defaults))
 			LOGGER.info("Moved the server settings to their new sections; every value is kept");
 	}
 
 	/** Writes the defaults {@link ConfigCarryOver#changedDefaults} names into an older file, and marks it as done. */
-	private static boolean upgradeDefaults(CommentedConfig config) {
+	private static Map<String, Object> upgradeDefaults(CommentedConfig config) {
 		Map<String, Object> changed = ConfigCarryOver.changedDefaults(key -> config.get(path(key)));
 		changed.forEach((key, value) -> config.set(path(key), value));
-		return !changed.isEmpty();
+		return changed;
 	}
 
 	/** Rewrites {@code config} if a setting in it is still under an old key, and says whether it did. */

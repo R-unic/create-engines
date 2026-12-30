@@ -187,6 +187,11 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- Change (creative tab only), **a tidier creative tab**: six sections become eight, each family of items starting a row of
+  its own. **Airflow and Cooling** splits into **Intake and Boost** and **Exhaust and Cooling** (the brakes move there from
+  Engine Parts and Airflow), and **Power and Tools** splits into **Power and Control** (starters, batteries, governors,
+  differentials) and **Tools and Packs** (instruments, service kits, blueprints, the Benchtop Designer, Engine Packs).
+  Fuel buckets come first in Fuel and Refining, ahead of the refinery, and Casings move to the end.
 - New, **oil sumps in a row join up**: the Oil Sump's windows are now framed in iron, with a heavy post at each corner between
   a sill and a flange. Set sumps end to end in a straight line, up to 16, and they become one long pan, a support where each
   meets the next, the oil running its whole length and slopping as one body while the engine turns. Their oil, used oil,
@@ -194,6 +199,11 @@ changes how an existing engine behaves says so in its changelog. More on
   comparator or Display Link reads the row, and one pan against the engine puts them all on it. The filler cap sits at one
   end and the breather at the other. A broken pan takes its share with it, and two rows side by side stay apart. Pans
   already standing in a row in an older world join when it loads.
+- New, **a Throttle Body can shut completely**: its Idle Stop now goes down to 0%. With no redstone signal such a valve
+  lets in no air and no fuel, so its engine stalls, which gives an engine with no camshaft to shut (a two-stroke or a
+  rotary) an off switch: hold it open with a signal, and let go to stop it. Throttles already set keep their setting, and
+  new ones still start at 20%. A server config that held the old floor, `throttleIdleMin = 5`, is moved to 0 once; set it
+  back to 5 to keep valves from shutting.
 - New, **recycling**: the parts that wear can be crushed in Create's Crushing Wheels for some of their materials back. Copper,
   zinc, brass and gold come out as nuggets and iron as **Engine Scrap**, which a fan washes (best) or smelts into iron
   nuggets. Pistons, rods, gaskets, spark plugs, Plasma Injection Systems, apex seals, turbochargers, rotor housings and

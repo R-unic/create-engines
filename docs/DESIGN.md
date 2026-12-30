@@ -135,7 +135,8 @@ before relying on it.
 - **A throttle trims air and, by a fixed linkage, fuel.** A throttle body is an intake pipe with a valve in it: it
   scales the intake flow of every head on its network (the most closed one wins when several sit in series), so air
   per cycle and work fall as it closes, and below about 15% opening a spinning engine loses more to pumping than it
-  makes. Its opening is the idle stop at no redstone signal, rising to wide open at 15, read every tick. Its linkage
+  makes. Its opening is the idle stop at no redstone signal, rising to wide open at 15, read every tick. An idle stop of
+  0% shuts it: no air and no fuel, so the engine stalls, the off switch for one with no camshaft to shut. Its linkage
   scales every injector's shot by `Throttle.fuelTrim(opening)`, a curve fitted to how air falls with opening at about
   64 RPM. That is a fixed curve, not the air the cylinder really breathed (which also falls with speed), so this is not
   the automatic mixture matching removed above: a throttled engine is no longer flooded by closing the valve, but a

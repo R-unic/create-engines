@@ -15,6 +15,7 @@ import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.engine.EngineState;
+import com.createengines.engine.LoadedBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.fluids.pump.PumpBlockEntity;
 import com.simibubi.create.content.fluids.tank.FluidTankBlockEntity;
@@ -25,6 +26,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.chunk.ChunkSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.NeoForge;
@@ -68,6 +71,34 @@ public class PackDesignLevelGameTests {
 		design.setBlock(cell, AllBlocks.FLUID_TANK.getDefaultState(), Block.UPDATE_ALL);
 		helper.assertTrue(design.getBlockEntity(cell) instanceof FluidTankBlockEntity,
 			"A tank in the pump's cell is a tank: " + design.getBlockEntity(cell));
+		helper.succeed();
+	}
+
+	/**
+	 * A design level's chunk source builds a whole new chunk for every question put to it, and a pack's parts look each other
+	 * up every tick, so none of those lookups may reach it.
+	 */
+	@GameTest(template = "empty", batch = "pack-design-level")
+	public static void lookingUpAPartOfADesignBuildsNoChunk(GameTestHelper helper) {
+		int[] asked = new int[1];
+		SchematicLevel design = new DesignLevel(PackedEngine.CORNER, helper.getLevel()) {
+			@Override
+			public ChunkSource getChunkSource() {
+				asked[0]++;
+				return super.getChunkSource();
+			}
+		};
+		BlockPos cell = at(new BlockPos(1, 1, 1));
+		design.setBlock(cell, AllBlocks.FLUID_TANK.getDefaultState(), Block.UPDATE_ALL);
+		BlockEntity tank = design.getBlockEntity(cell);
+		BlockPos above = new BlockPos(cell.getX(), design.getMaxBuildHeight() + 5, cell.getZ());
+		asked[0] = 0;
+		helper.assertTrue(LoadedBlocks.blockEntity(design, cell) == tank && tank != null, "The tank is found");
+		helper.assertTrue(LoadedBlocks.blockEntity(design, cell.east()) == null, "Air has no block entity");
+		helper.assertTrue(LoadedBlocks.isLoaded(design, cell) && design.isLoaded(cell), "A design holds all of its blocks");
+		helper.assertTrue(!LoadedBlocks.isLoaded(design, above) && !design.isLoaded(above)
+			&& LoadedBlocks.blockEntity(design, above) == null, "Nothing is above the world");
+		helper.assertTrue(asked[0] == 0, "The chunk source was asked " + asked[0] + " times");
 		helper.succeed();
 	}
 

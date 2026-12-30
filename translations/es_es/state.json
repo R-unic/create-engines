@@ -4261,10 +4261,6 @@
       "h": "09e778f9dce3",
       "t": "¿No hay espacio? Rómpelo, cárgalo en un Diseñador de mesa y presiona Vaciar para recuperar las piezas"
     },
-    "create_engines.pack.help.redstone": {
-      "h": "b9c40b28bb62",
-      "t": "Redstone: una señal en una cara alcanza las piezas del diseño de ese lado, como un Acelerador"
-    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "En funcionamiento. Si se cala, se queda sin combustible o se sumerge en agua, su Arrancador debe hacerlo girar de nuevo"
@@ -4320,6 +4316,22 @@
     "create_engines.pack.unpacked": {
       "h": "866e84c80b96",
       "t": "Motor desplegado a tamaño real: %1$s bloques"
+    },
+    "create_engines.pack_control.compression_brake": {
+      "h": "144905a5379b",
+      "t": "Freno de compresión"
+    },
+    "create_engines.pack_control.exhaust_brake": {
+      "h": "01fe92377205",
+      "t": "Freno de escape"
+    },
+    "create_engines.pack_control.governor": {
+      "h": "061a401b2dc9",
+      "t": "Regulador"
+    },
+    "create_engines.pack_control.throttle": {
+      "h": "289e3f2205c8",
+      "t": "Acelerador"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -5629,10 +5641,6 @@
       "h": "0878dacb411c",
       "t": "Un motor pequeño disipa el calor lentamente: si funciona a fondo durante mucho tiempo se sobrecalentará y perderá potencia, a menos que el diseño incluya radiadores o líquido refrigerante."
     },
-    "create_engines.ponder.packed_engine.text_5": {
-      "h": "c071ff3544e4",
-      "t": "La redstone en una cara alcanza los bloques de esa cara, por lo que un Acelerador integrado aún puede activarse con una palanca. Conecta aceite y refrigerante por tuberías a cualquier cara, y el combustible donde los conductos del diseño lleguen al borde, o en cualquier lugar si no hay ninguno."
-    },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
       "t": "Sostén una llave inglesa sobre él para ver dónde se situaría el motor completo, luego agáchate y usa la llave inglesa para desplegarlo. Haz clic derecho sobre él con la mano vacía para ver las instrucciones de uso."
@@ -6100,10 +6108,6 @@
     "create_engines.ponder.throttle.text_2": {
       "h": "a3396a840d46",
       "t": "Sustituye a una pieza de la línea de admisión entre la Toma de aire y los cilindros, y el aire fluye a través de ella como en cualquier tramo de colector. Solo los cilindros posteriores perciben la válvula."
-    },
-    "create_engines.ponder.throttle.text_3": {
-      "h": "1654b76fa367",
-      "t": "Su Tope de ralentí, ajustado en el panel de valores, determina la apertura de la válvula en reposo sin señal: del 5%% al 100%% en pasos del 5%%, siendo el 20%% el valor inicial. Ajústalo más alto para un ralentí fuerte; ajústalo bajo para que apenas mantenga el giro."
     },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
@@ -7506,8 +7510,8 @@
       "t": "Create: Engine Engineer"
     },
     "itemGroup.create_engines.section.airflow": {
-      "h": "2f183817f623",
-      "t": "Flujo de aire y refrigeración"
+      "h": "e2a68c62e36b",
+      "t": "Admisión y sobrealimentación"
     },
     "itemGroup.create_engines.section.casings": {
       "h": "78bb0d929e57",
@@ -7516,6 +7520,10 @@
     "itemGroup.create_engines.section.engine": {
       "h": "8e75ebbdb215",
       "t": "Motor"
+    },
+    "itemGroup.create_engines.section.exhaust": {
+      "h": "f34c07391a4e",
+      "t": "Escape y refrigeración"
     },
     "itemGroup.create_engines.section.fuel": {
       "h": "b65c77214dda",
@@ -7529,9 +7537,13 @@
       "h": "7ecc864c7263",
       "t": "Piezas de motor"
     },
+    "itemGroup.create_engines.section.power": {
+      "h": "8c350fbdb22d",
+      "t": "Potencia y control"
+    },
     "itemGroup.create_engines.section.tools": {
-      "h": "c0e7836bfb62",
-      "t": "Energía y herramientas"
+      "h": "2a677689898b",
+      "t": "Herramientas y paquetes"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",

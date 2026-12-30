@@ -8,6 +8,7 @@ import java.util.List;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.airflow.PortOpeningBlock;
+import com.createengines.content.airflow.ThrottleBlockEntity;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
@@ -153,6 +154,36 @@ public class TwoStrokeGameTests {
 			runsOnItsOwn(helper);
 			helper.assertTrue(cylinder(helper).lobe() == null, "No cam lobe times it");
 			toldToClients(helper, new EngineSound.TwoStrokes(1, 0));
+			helper.succeed();
+		});
+	}
+
+	/** With no camshaft there is no fuel rack to shut by redstone, so a Throttle with a 0% idle stop is what stops it. */
+	@GameTest(template = "empty", batch = BATCH, timeoutTicks = 1500)
+	public static void aThrottleShutToNothingStallsAnEngineWithNoCam(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), false, false);
+		port(helper);
+		removeCam(helper);
+		pipePlantOil(helper);
+		BlockPos body = TestEngine.AIR_INTAKE;
+		helper.setBlock(body, Blocks.AIR);
+		helper.setBlock(body, placePipe(helper, CEBlocks.THROTTLE.get(), body));
+		helper.setBlock(body.west(), CEBlocks.AIR_INTAKE.getDefaultState()
+			.setValue(PortOpeningBlock.FACING, Direction.WEST));
+		ThrottleBlockEntity throttle = helper.getBlockEntity(body);
+		throttle.idle.setValue(0);
+		// The pedal: held down to start and run, then let go
+		helper.setBlock(body.above(), Blocks.REDSTONE_BLOCK);
+		helper.runAtTickTime(300, () -> helper.setBlock(TestEngine.STARTER_POWER, Blocks.AIR));
+		helper.runAtTickTime(700, () -> {
+			runsOnItsOwn(helper);
+			helper.setBlock(body.above(), Blocks.AIR);
+		});
+		helper.runAtTickTime(1400, () -> {
+			helper.assertTrue(throttle.idle.getValue() == 0 && throttle.opening() == 0, "The valve shuts: " + throttle.opening());
+			CrankshaftBlockEntity crank = helper.getBlockEntity(TestEngine.PRIMARY);
+			helper.assertTrue(summary(helper).firing() == 0 && crank.getSpeed() == 0,
+				"A shut throttle should stall it: " + summary(helper));
 			helper.succeed();
 		});
 	}

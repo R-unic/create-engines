@@ -447,7 +447,7 @@ public final class AirFuelScenes {
 			.showText(130)
 			.attachKeyFrame()
 			.colored(PonderPalette.BLUE)
-			.text("Its Idle Stop, set with the value panel, is how far open the valve rests with no signal: 5%% to 100%% in steps of 5%%, and 20%% to begin with. Set it higher for an engine that should idle strongly; set it low for one that should barely tick over.")
+			.text("Its Idle Stop, set with the value panel, is how far open the valve rests with no signal: 0%% to 100%% in steps of 5%%, 20%% to begin with. Set it high for a strong idle, low for a weak one, or 0%% to stall the engine when the signal drops.")
 			.pointAt(util.vector()
 				.blockSurface(throttle, Direction.WEST))
 			.placeNearTarget();

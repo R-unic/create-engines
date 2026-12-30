@@ -58,11 +58,11 @@ final class SealLeaks {
 	}
 
 	/**
-	 * Whether a Throttle on this intake is as far shut as its idle stop goes. It never closes all the way (an engine has to idle), but a
-	 * runaway is stopped by choking it, so on a leaking engine that last crack counts as shut.
+	 * Whether a Throttle on this intake is shut, or down to the last crack above it: a runaway is stopped by choking it, so on a
+	 * leaking engine that crack counts as shut. A config that keeps valves further open counts its own smallest stop.
 	 */
 	private static boolean shut(Level level, EngineController engine, int port) {
-		double closed = ThrottleBlockEntity.minIdle() * ThrottleBlockEntity.IDLE_STEP / 100d;
+		double closed = Math.max(1, ThrottleBlockEntity.minIdle()) * ThrottleBlockEntity.IDLE_STEP / 100d;
 		for (BlockPos pos : engine.layout.ports()
 			.get(port)
 			.throttles())
