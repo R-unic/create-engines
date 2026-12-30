@@ -847,6 +847,10 @@ public final class CELang {
 		raw("goggles.alternator.no_battery", "No battery touching it or its engine to charge");
 		raw("goggles.alternator.idle", "Idle: needs a turning shaft and a battery that isn't full");
 		raw("goggles.battery.no_engine", "Not touching an engine's crankshaft or cylinder head");
+		// Terminals other mods' wires clip onto (compat/electric)
+		raw("goggles.terminals", "Terminals: %1$s V, %2$s A");
+		raw("terminal.positive", "Positive");
+		raw("terminal.negative", "Negative");
 		// The Jade overlay (compat/jade); the two un-prefixed keys are the ones Jade itself looks up for its settings screen
 		raw("jade.engine.boost", "Boost: %1$s");
 		REGISTRATE.addRawLang("config.jade.plugin_create_engines.engine", "Engine state");

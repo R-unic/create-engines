@@ -9,6 +9,9 @@ config="create_engines.mixins.json"
 [[mixins]]
 config="create_engines.client.mixins.json"
 
+[[mixins]]
+config="create_engines.electric.mixins.json"
+
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"

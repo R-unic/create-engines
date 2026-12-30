@@ -187,6 +187,11 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.0
 
+- New, **Create: Power Grid and Electro Energetics wires clip straight onto the Battery and the Alternator** (NeoForge 1.21.1):
+  a Battery is a real 12 V source that charges from their circuits, the Alternator a regulated 14.4 V one, and goggles show a
+  wired block's volts and amps. No bridge block needed ([INTEGRATIONS.md](INTEGRATIONS.md)).
+- **Changed, with Power Grid installed (existing builds are affected):** a Battery touching the input face of its FE Inverter
+  now feeds it; before, nothing moved. A reserve battery does not, and `electrical.batteryFeedsInverters` turns it off.
 - New, **two-strokes: the Ported Cylinder**, which fires every turn where a four-stroke fires every other one. A Mechanical
   Saw cuts intake ports into a Cylinder, or into a Precision Cylinder for the precise one. It sits on the same crank throw
   under the same head and takes the same pistons, rings, rod and injectors. With no camshaft its crankcase pumps it: a few

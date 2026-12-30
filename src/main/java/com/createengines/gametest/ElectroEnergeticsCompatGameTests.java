@@ -45,7 +45,7 @@ public class ElectroEnergeticsCompatGameTests {
 	private static final BlockPos SINK = new BlockPos(5, 1, 2);
 	private static final BlockPos SECOND_BANK = new BlockPos(6, 1, 2);
 
-	private static boolean absent(GameTestHelper helper) {
+	static boolean absent(GameTestHelper helper) {
 		if (ModList.get()
 			.isLoaded(MOD))
 			return false;
@@ -73,7 +73,7 @@ public class ElectroEnergeticsCompatGameTests {
 		helper.setBlock(at, state);
 	}
 
-	private static void alternator(GameTestHelper helper) {
+	static void alternator(GameTestHelper helper) {
 		helper.setBlock(MOTOR, com.simibubi.create.AllBlocks.CREATIVE_MOTOR.getDefaultState()
 			.setValue(CreativeMotorBlock.FACING, Direction.EAST));
 		CreativeMotorBlockEntity drive = helper.getBlockEntity(MOTOR);
@@ -112,7 +112,7 @@ public class ElectroEnergeticsCompatGameTests {
 	}
 
 	/** Runs a copper wire from each of the source converter's two terminals to the matching one of the sink. */
-	private static void wire(GameTestHelper helper, BlockPos from, BlockPos to) {
+	static void wire(GameTestHelper helper, BlockPos from, BlockPos to) {
 		ServerLevel level = helper.getLevel();
 		try {
 			Class<?> data = Class.forName(ROOT + "simulation.infrastructure.InfrastructureSavedData");

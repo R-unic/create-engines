@@ -4789,6 +4789,16 @@ nothing differs. The compile-only dependencies are optional, and no mod's jar is
 3. Which rows join `compatMatrix` and the gate? Cold Sweat (already in), Tough As Nails and Serene Seasons; the other three
    are run by hand.
 
+### Power Grid and Electro Energetics wires on the terminals (author, 2026-12-30; built, in 3.0)
+
+The author asked for more proper compatibility with both mods and chose: their own wires on this mod's Battery and Alternator
+first, then the bridge gaps and guide text; real voltages; both mods together. Built in `compat/electric` (NeoForge only):
+mixins applied only where the mod is installed, one two-terminal source a block, the numbers in
+[INTEGRATIONS.md](INTEGRATIONS.md). A Battery on the input face of Power Grid's FE Inverter now feeds it
+(`electrical.batteryFeedsInverters`), and its Device Connector keeps pushing Forge Energy into this mod's blocks instead of
+joining their terminals. Not done: a pass in a world (clip points, rendering of the wires, a lamp and a motor), and the port,
+which has neither mod's terminals.
+
 ## Not on this roadmap
 
 The Declined list in [ROADMAP.md](ROADMAP.md) stands, less two-strokes (reopened 2026-12-25). Nothing new is added to it. Two things to *not* assume from this draft:

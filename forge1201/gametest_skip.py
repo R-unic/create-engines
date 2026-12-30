@@ -12,7 +12,7 @@ def _skip(why, *names):
 
 _skip('its mod has no 1.20.1 Forge build',
       'AtmosphericsCompatGameTests', 'DeepSeasCompatGameTests', 'ElectroEnergeticsCompatGameTests', 'PetrochemCompatGameTests',
-      'PowerGridCompatGameTests')
+      'PowerGridCompatGameTests', 'ElectroEnergeticsTerminalGameTests', 'PowerGridTerminalGameTests')
 _skip('Create: Pocket Sized needs Sable, which has no 1.20.1 build', 'PocketCompatGameTests', 'PocketPlaceGameTests',
       'PocketTestSupport')
 # Its own fuel does not turn TFMG 1.0.2's engines in this rig either: they are other blocks than the 1.21 ones it builds

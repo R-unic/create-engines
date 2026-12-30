@@ -271,6 +271,9 @@ No known gap.
 | ✅ | Its sink Converter charges a Battery over two of its wires |  |
 | ✅ | The second Battery gains no more than the first lost |  |
 | ✅ | A battery its Alternator is charging takes nothing back from the circuit |  |
+| ✅ | Its wires on two Batteries' terminals charge one from the other with no gain |  |
+| ✅ | Its wire from the Alternator's terminals charges a Battery that does not touch it |  |
+| ✅ | A reserve Battery gives nothing to a wire on its terminals |  |
 | ✅ | All of this mod's recipes load beside it |  |
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes this mod's things |  |
@@ -313,6 +316,10 @@ No known gap.
 | ✅ | Its Device Connector charges this mod's battery |  |
 | ✅ | Energy taken round its circuit never comes out larger than it went in |  |
 | ✅ | A battery its Alternator is charging takes nothing back from the circuit |  |
+| ✅ | A Battery on the input face of its FE Inverter feeds it, and a reserve one does not |  |
+| ✅ | Its wires on two Batteries' terminals charge one from the other with no gain |  |
+| ✅ | Its wire from the Alternator's terminals charges a Battery that does not touch it |  |
+| ✅ | A reserve Battery gives nothing to a wire on its terminals |  |
 | ✅ | All of this mod's recipes load beside it |  |
 | ✅ | All of its recipes load beside this mod |  |
 | ✅ | None of its recipes makes this mod's things |  |

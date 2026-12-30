@@ -53,6 +53,7 @@ public final class CEConfig {
 	public static final ModConfigSpec.BooleanValue QUICK_THROTTLE;
 	public static final ModConfigSpec.DoubleValue LIFT_OFF_BRAKING;
 	public static final ModConfigSpec.DoubleValue ALTERNATOR_ENERGY;
+	public static final ModConfigSpec.BooleanValue BATTERY_FEEDS_INVERTERS;
 	public static final ModConfigSpec.DoubleValue RPM_SCALE;
 	public static final ModConfigSpec.DoubleValue FIRST_GEAR_RATIO;
 	public static final ModConfigSpec.DoubleValue REVERSE_RATIO;
@@ -382,6 +383,10 @@ public final class CEConfig {
 				"drawing it. It puts 2 stress units on the shaft for each RPM while it does, so the default of 2 makes",
 				"one stress unit worth about one FE a tick. 0 turns FE output off; spark charging is unaffected.")
 			.defineInRange("alternatorEnergy", 2.0, 0.0, 100.0));
+		BATTERY_FEEDS_INVERTERS = value("electrical.batteryFeedsInverters", builder.comment(
+				"With Create: Power Grid installed, a Battery touching the input face of its FE Inverter feeds it.",
+				"A battery set to reserve gives nothing. Off, the inverter takes only what is pushed by others, as before.")
+			.define("batteryFeedsInverters", true));
 		builder.pop();
 
 		builder.comment("What leaves the exhaust: soot, and air pollution with Pollution of the Realms installed.")

@@ -201,6 +201,29 @@ A bank that a turning Alternator charges (one touching it, or one of its engine'
 cannot feed it the same Alternator's energy and charge it twice for one load. It takes energy again two seconds after the
 Alternator stops. Wires can still draw from it.
 
+## Power Grid and Electro Energetics: wires straight onto the terminals
+
+With **Create: Power Grid** or **Create: Electro Energetics** installed (NeoForge 1.21.1), its own wire clips onto the Battery
+and the Alternator, with no bridge block between. Each has two terminals: a Battery's are the two posts on its lid (the brass
+one positive), an Alternator's are on its top, or on its north side when its shaft stands upright. Power Grid shows the
+terminal you point at; its bridge blocks and Electro Energetics' Converter still work as before.
+
+- **A Battery is a real source**: 11.8 V flat to 12.7 V full, with a little resistance of its own (0.25 ohm; 0.4 for a Dry
+  Cell, 0.1 for a Large Battery; more when a kind that minds the cold is cold), so it sags under load. A higher voltage across
+  it charges it. Wire batteries in series for more volts.
+- **The Alternator is a regulated source** of 14.4 V that only gives, and only while its shaft turns. It gives no more than the
+  Forge Energy it makes at that speed, and sags when asked for more. Loading it costs the shaft stress as any draw does.
+- **The energy is the block's own.** A watt is worth what the other mod's bridges make it worth (its setting), so a wire on a
+  terminal and a cable through a bridge move the same energy. A reserve battery gives nothing to a wire, and a bank its
+  Alternator is charging takes nothing from one, as for any cable.
+- **Goggles** show a wired block's volts and amps (negative while it is charging).
+- **Power Grid's FE Inverter** takes only energy pushed into it, so a Battery touching its input face now pushes: the server
+  setting `electrical.batteryFeedsInverters` ([CONFIG.md](CONFIG.md)) turns that off.
+
+The rates differ widely between the two mods. Electro Energetics counts 34 W to one FE a tick and builds its machines for
+around 100 V, so 12 V moves little energy there: wire batteries in series, or use its Converter to move more. A short across a
+Battery is a short: hundreds of watts, and the other mod's wires treat it as such.
+
 ## Sound, shader and energy mods
 
 Iris and Sodium, Sound Physics Remastered and AmbientSounds need no integration code. They are rows in the compatibility matrix
@@ -208,7 +231,7 @@ Iris and Sodium, Sound Physics Remastered and AmbientSounds need no integration 
 
 Of the energy mods, **Create Crafts & Additions 1.6.0** is tested (its Modular Accumulator and Electric Motor are charged by an
 alternator in a GameTest), and so is **Create: Power Grid 0.6.2** (an alternator feeds its FE Inverter, and its Device Connector
-charges a battery). Mekanism's energy cube and Create: New Age were tried and are not claimed: see COMPAT.md. Flux Networks
+charges a battery; its wires also go straight onto the terminals, above). Mekanism's energy cube and Create: New Age were tried and are not claimed: see COMPAT.md. Flux Networks
 could not be tried. Other mods that offer Forge Energy should work the same way but are untested.
 
 ## Checked how
