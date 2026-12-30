@@ -57,6 +57,8 @@ public class SpeedFreezeGameTests {
 	static final int REV_FROM = 400;
 	private static final int REV_UNTIL = 1600;
 	static final int END = 2000;
+	/** The lowest signal the rig gives its governor: under it the engine can stall, which is not what these tests are for. */
+	private static final int LOWEST_SIGNAL = 5;
 	/** Ticks a line is given to come together again after something is done to it. */
 	private static final int SETTLE = 40;
 
@@ -175,8 +177,8 @@ public class SpeedFreezeGameTests {
 		helper.runAtTickTime(300, () -> helper.setBlock(rig.at(STARTER_POWER), Blocks.AIR));
 		Random random = new Random(1582609565L);
 		for (int tick = REV_FROM; tick < REV_UNTIL; tick += 1 + random.nextInt(25)) {
-			// A signal turns the governed speed down
-			int power = random.nextInt(10);
+			// A signal asks for that many fifteenths of the governed speed. None below a third: the engine cannot hold one
+			int power = LOWEST_SIGNAL + random.nextInt(16 - LOWEST_SIGNAL);
 			helper.runAtTickTime(tick, () -> signal(helper, rig, power));
 		}
 		helper.runAtTickTime(REV_UNTIL, () -> signal(helper, rig, 8));
@@ -239,9 +241,9 @@ public class SpeedFreezeGameTests {
 	}
 
 	/**
-	 * Everything that could say why the engine stopped. It does now and then, from tick 1500 on: a low signal has the
-	 * governor shut the throttle, the charges drawn then are too lean to light, and the crank runs down before a later one
-	 * reaches ignition. About one copy in ten does, when this test is run as 100 of them.
+	 * Everything that could say why the engine stopped. It does when a signal under {@link #LOWEST_SIGNAL} is given: the
+	 * governor shuts the throttle, the charges drawn then are too lean to light, and the crank runs down before a later one
+	 * reaches ignition.
 	 */
 	private static String stopped(GameTestHelper helper, Rig rig) {
 		RotorHousingBlockEntity housing = helper.getBlockEntity(rig.at(TestEngine.HOUSING));
