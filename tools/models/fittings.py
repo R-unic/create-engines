@@ -65,6 +65,10 @@ def black_box():
             elements.append(box((x, 10, z), (x + 0.6, 10.4, z + 0.6), "bolt"))
     write("black_box/block", textures, elements)
     write_item("black_box/item", "black_box/block")
+    # The lamp on the lid's front corner, drawn by BlackBoxRenderer (the block above may be hand-made, so it is not in it)
+    for name, lens in (("lamp", BLACK), ("lamp_green", "minecraft:block/lime_concrete"), ("lamp_red", RED)):
+        write("black_box/" + name, {"rim": IRON, "lens": lens, "particle": IRON},
+              [box((11, 10, 2.5), (13, 10.5, 4.5), "rim"), box((11.25, 10.5, 2.75), (12.75, 11.5, 4.25), "lens")])
 
 
 def _can(textures, window=None):

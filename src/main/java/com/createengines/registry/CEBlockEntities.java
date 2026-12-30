@@ -199,6 +199,7 @@ public final class CEBlockEntities {
 	public static final BlockEntityEntry<BlackBoxBlockEntity> BLACK_BOX = REGISTRATE
 		.blockEntity("black_box", BlackBoxBlockEntity::new)
 		.validBlocks(CEBlocks.BLACK_BOX)
+		.renderer(() -> com.createengines.client.BlackBoxRenderer::new)
 		.register();
 
 	public static final BlockEntityEntry<SumpBlockEntity> SUMP = REGISTRATE

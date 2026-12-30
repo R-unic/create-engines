@@ -1,0 +1,74 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "rim": "create_engines:block/cast_iron",
+    "lens": "create_engines:block/enamel_red",
+    "particle": "create_engines:block/cast_iron"
+  },
+  "elements": [
+    {
+      "from": [
+        11,
+        10,
+        2.5
+      ],
+      "to": [
+        13,
+        10.5,
+        4.5
+      ],
+      "faces": {
+        "north": {
+          "texture": "#rim"
+        },
+        "south": {
+          "texture": "#rim"
+        },
+        "east": {
+          "texture": "#rim"
+        },
+        "west": {
+          "texture": "#rim"
+        },
+        "up": {
+          "texture": "#rim"
+        },
+        "down": {
+          "texture": "#rim"
+        }
+      }
+    },
+    {
+      "from": [
+        11.25,
+        10.5,
+        2.75
+      ],
+      "to": [
+        12.75,
+        11.5,
+        4.25
+      ],
+      "faces": {
+        "north": {
+          "texture": "#lens"
+        },
+        "south": {
+          "texture": "#lens"
+        },
+        "east": {
+          "texture": "#lens"
+        },
+        "west": {
+          "texture": "#lens"
+        },
+        "up": {
+          "texture": "#lens"
+        },
+        "down": {
+          "texture": "#lens"
+        }
+      }
+    }
+  ]
+}

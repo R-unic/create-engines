@@ -66,6 +66,9 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 	private boolean awarded;
 	private int ticks;
 	private int samples;
+	/** The lamp of a box drawn in a miniature, which is told the engine's state instead of keeping a tape. */
+	private BlackBoxLamp.@Nullable Watch watch;
+	private BlackBoxLamp.Colour watched = BlackBoxLamp.Colour.DARK;
 	/** The dial that moves the replay back along the tape: 0 is live, each notch after it is {@link FlightRecorder#REPLAY_STEP} seconds further back. */
 	public ScrollValueBehaviour replay;
 	/**
@@ -132,6 +135,20 @@ public class BlackBoxBlockEntity extends SmartBlockEntity implements IHaveGoggle
 
 	public boolean engineFound() {
 		return engineFound;
+	}
+
+	/** What the lamp on the lid shows, for the renderer. */
+	public BlackBoxLamp.Colour lamp() {
+		if (watch != null)
+			return watched;
+		return BlackBoxLamp.of(engineFound, readout == null ? List.of() : readout.events());
+	}
+
+	/** Takes the engine's state, for a box drawn in a miniature. */
+	public void show(EngineState state) {
+		if (watch == null)
+			watch = new BlackBoxLamp.Watch();
+		watched = watch.see(state);
 	}
 
 	/** The tape itself, for the server to inspect. */

@@ -283,6 +283,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			turbos.turn(boost.spool());
 			PackTanks.ease(view.level());
 			PackGovernors.animate(view.level(), turning != 0);
+			PackGauges.animate(view.level(), summary);
 		}
 	}
 

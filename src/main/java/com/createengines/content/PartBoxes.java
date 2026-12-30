@@ -22,7 +22,8 @@ public final class PartBoxes {
 	/** Black box: the case with its lid, and the carrying handle on top. */
 	public static final double[][] BLACK_BOX = {
 		{1, 0, 1, 15, 10, 15},
-		{5, 10, 7, 11, 13, 9}};
+		{5, 10, 7, 11, 13, 9},
+		{11, 10, 2.5, 13, 11.5, 4.5}};
 
 	/** Governor: the casing under its lid, the space the flyweights turn in above it, and the spindle's collar. */
 	public static final double[][] GOVERNOR = {

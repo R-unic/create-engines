@@ -112,7 +112,8 @@ class HitboxFitTest {
 
 	@Test
 	void flatShapesFitTheirModels() throws IOException {
-		fit("black_box", PartBoxes.BLACK_BOX, "black_box/block");
+		// The lamp on the lid is drawn in code, in whichever colour it shows
+		fit("black_box", PartBoxes.BLACK_BOX, List.of(new double[] {11, 10, 2.5, 13, 11.5, 4.5}), "black_box/block");
 		// The flyweights and the lever are drawn moving in code: what each sweeps is held here, and their travel in
 		// GovernorMotionTest
 		fit("governor", PartBoxes.GOVERNOR, List.of(new double[] {1.8, 10, 1.8, 14.2, 15.1, 14.2},

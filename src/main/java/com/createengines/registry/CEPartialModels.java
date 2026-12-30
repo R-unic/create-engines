@@ -189,6 +189,10 @@ public final class CEPartialModels {
 
 	/** A Dynamometer's gauge needle, standing straight up. */
 	public static final PartialModel DYNO_NEEDLE = block("dyno/needle");
+	/** The lamp on a Black Box's lid: dark, and lit in each of its colours. */
+	public static final PartialModel BLACK_BOX_LAMP = block("black_box/lamp");
+	public static final PartialModel BLACK_BOX_LAMP_GREEN = block("black_box/lamp_green");
+	public static final PartialModel BLACK_BOX_LAMP_RED = block("black_box/lamp_red");
 
 	/** A packed engine's fittings, each standing up from its block's floor: a flange, the runs stretched to length and a joint. */
 	public static final PartialModel PACK_FLANGE = block("pack_fitting/flange");

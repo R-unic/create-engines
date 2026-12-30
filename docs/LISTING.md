@@ -462,6 +462,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - New, **the Dynamometer has a needle**: a gauge in place of the drawn graph on its screen. The needle reads the power on the
   rollers against the most the engine can make, so it climbs through a pull, tops out at the speed of peak power, and swings
   and settles like a real one. Its outline is unchanged, and no number changes.
+- New, **the Black Box has a lamp**: on the front corner of its lid, blinking green while it records an engine and red from a
+  stall until the engine runs again, for as long as the stall is on the tape. It works on a Black Box in a Packed Engine
+  too. Its outline now takes in the lamp.
 
 ## Changelog for 2.10.0
 
