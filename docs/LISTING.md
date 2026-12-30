@@ -289,7 +289,10 @@ changes how an existing engine behaves says so in its changelog. More on
   Packs and addons add parts to the list with the `create_engines:draft_parts` item tag.
   The held block is shown in place before it is put down, and R turns it. Dragging with a block draws a straight row or
   column of it, every block turned as the first is, shown before you let go and taken back as one step; dragging with a
-  part fits one to each block it crosses.
+  part fits one to each block it crosses. Eight buttons in the view's corner move the whole build: a quarter turn either
+  way, a cell to any side, up or down (Ctrl with R, the arrows or Page Up and Page Down). A turn keeps the engine the same
+  engine, mirrored where it has to be so that it still runs its own way round, and every part keeps its wear, fuel and
+  settings.
   A middle click takes more of the block pointed at, Ctrl and the wheel sets a block's dial (a throw's angle, a cam's lobe), and the wrench and the Timing
   Tool work on the build. A Mechanical Belt goes on with a click on each of its two shafts, and a chain of Create: Bits 'n' Bobs
   with a click on each cogwheel and on the first again; both cost what they do in the world and come off whole. Placing and

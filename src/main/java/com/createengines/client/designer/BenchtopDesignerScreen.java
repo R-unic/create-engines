@@ -78,6 +78,7 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	private DesignerViewport view;
 	private DesignerPanel panel;
 	private DesignerLayers layers;
+	private DesignerPad pad;
 	private final List<DesignerButton> buttons = new ArrayList<>();
 	private int drawn = -1;
 	/** The parts of the build that want servicing, worst first. */
@@ -185,6 +186,10 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 		search = addRenderableWidget(parts.place(font, leftPos + layout.pocketsX(), topPos + layout.slotsY() - 1));
 		pockets();
 		tools();
+		pad = new DesignerPad(view, () -> mode == Mode.BUILD && !designer().report()
+			.empty(), this::send);
+		pad.buttons()
+			.forEach(button -> buttons.add(addRenderableWidget(button)));
 	}
 
 	/** Above the size buttons: begin or end a draft, buy what it holds, and reach the inventory it covers. */
@@ -350,7 +355,9 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 	}
 
 	private DesignerEditor.@Nullable Aim aim(double mouseX, double mouseY) {
-		return view.aim(mouseX, mouseY, held().getItem() instanceof BlockItem && !loadable(held()));
+		// Nothing under the pad's buttons is pointed at
+		return pad.holds(mouseX, mouseY) ? null
+			: view.aim(mouseX, mouseY, held().getItem() instanceof BlockItem && !loadable(held()));
 	}
 
 	private void edit(DesignerEditor.Op op, DesignerEditor.@Nullable Aim aim, int argument) {
@@ -533,9 +540,12 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			pressed = -1;
 			return true;
 		}
-		if (mode == Mode.DYNO)
-			// The pin button lies over the view
-			return super.mouseClicked(mouseX, mouseY, button);
+		// The pin button and the pad lie over the view
+		if (mode == Mode.DYNO || pad.holds(mouseX, mouseY)) {
+			boolean taken = super.mouseClicked(mouseX, mouseY, button);
+			setFocused(null);
+			return taken;
+		}
 		if (mode == Mode.RUN && button == 0 && run.press(mouseX, mouseY))
 			return true;
 		pressed = button;
@@ -683,6 +693,8 @@ public class BenchtopDesignerScreen extends AbstractContainerScreen<BenchtopDesi
 			send(key == GLFW.GLFW_KEY_Y || hasShiftDown() ? DesignerAction.REDO : DesignerAction.UNDO, 0);
 			return true;
 		}
+		if (hasControlDown() && mode == Mode.BUILD && pad.key(key, hasShiftDown()))
+			return true;
 		if (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN) {
 			layer(key == GLFW.GLFW_KEY_PAGE_UP ? 1 : -1);
 			return true;

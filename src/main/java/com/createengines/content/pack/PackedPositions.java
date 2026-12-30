@@ -1,5 +1,7 @@
 package com.createengines.content.pack;
 
+import java.util.function.UnaryOperator;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtUtils;
@@ -29,6 +31,16 @@ final class PackedPositions {
 
 	/** Moves each position within {@code size} of {@code from} to the same place within {@code to}; a copy, if anything moves. */
 	private static CompoundTag move(CompoundTag data, BlockPos from, BlockPos to, BlockPos size) {
+		return each(data, from, size, offset -> offset.offset(to));
+	}
+
+	/** {@code data} from {@link #relative} with each position inside the box of {@code size} where {@code place} puts it. */
+	static CompoundTag mapped(CompoundTag data, BlockPos size, UnaryOperator<BlockPos> place) {
+		return each(data, BlockPos.ZERO, size, place);
+	}
+
+	/** Each position within {@code size} of {@code from} rewritten from its offset; a copy, if anything moves. */
+	private static CompoundTag each(CompoundTag data, BlockPos from, BlockPos size, UnaryOperator<BlockPos> to) {
 		CompoundTag moved = data;
 		for (String key : KEYS) {
 			if (!data.contains(key))
@@ -43,7 +55,7 @@ final class PackedPositions {
 				continue;
 			if (moved == data)
 				moved = data.copy();
-			moved.put(key, NbtUtils.writeBlockPos(offset.offset(to)));
+			moved.put(key, NbtUtils.writeBlockPos(to.apply(offset)));
 		}
 		return moved;
 	}

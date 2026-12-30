@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.function.Function;
+import java.util.function.UnaryOperator;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -82,6 +83,18 @@ public final class PackedDesign {
 	/** The same box holding {@code other} blocks: the designer's view writes what a run taught each part over its data. */
 	public PackedDesign with(List<Entry> other) {
 		return new PackedDesign(size, List.copyOf(other));
+	}
+
+	/**
+	 * The design laid out anew in a box of {@code to}: each block, and each position it keeps about its structure, goes where
+	 * {@code place} says, and its state becomes what {@code turn} says. The designer turning its build.
+	 */
+	public PackedDesign moved(BlockPos to, UnaryOperator<BlockPos> place, UnaryOperator<BlockState> turn) {
+		List<Entry> moved = new ArrayList<>(entries.size());
+		for (Entry entry : entries)
+			moved.add(new Entry(place.apply(entry.offset()), turn.apply(entry.state()),
+				entry.data() == null ? null : PackedPositions.mapped(entry.data(), size, place)));
+		return new PackedDesign(to, moved);
 	}
 
 	/** Edges of the design's bounding box, in blocks. */
