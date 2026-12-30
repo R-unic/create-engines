@@ -78,6 +78,21 @@ public record ExhaustLook(int puffs, float red, float green, float blue, float a
 			clamp(alpha + 0.12f, 0, 0.95f), scale, speed, lift, lifetime, flame, pop);
 	}
 
+	/**
+	 * The same exhaust in cold air, {@code chill} from 0 (see {@link ColdAir}): the water in it condenses, into a whiter,
+	 * thicker, bigger plume that hangs longer. Soot stays dark.
+	 */
+	public ExhaustLook inColdAir(float chill) {
+		if (puffs == 0 || chill <= 0)
+			return this;
+		float cold = Math.min(1, chill);
+		// The darker the smoke, the less the vapour round it shows
+		float mix = 0.8f * cold * clamp((red + green + blue) / 3 / 0.44f, 0.15f, 1);
+		return new ExhaustLook(puffs, red + (0.95f - red) * mix, green + (0.95f - green) * mix, blue + (0.96f - blue) * mix,
+			clamp(alpha + 0.3f * cold, 0, 0.95f), scale + 0.45f * cold, speed, lift + 0.1f * cold,
+			Math.round(lifetime * (1 + 0.8f * cold)), flame, pop);
+	}
+
 	/** Fuel went in and nothing lit it: it leaves the cylinder as it came. */
 	public static boolean unlit(CycleResult result) {
 		return result == CycleResult.NO_IGNITION || result == CycleResult.NO_SPARK || result == CycleResult.TOO_LEAN

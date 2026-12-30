@@ -106,6 +106,7 @@ public final class EngineEffects {
 		ExhaustLook look = ExhaustLook.of(describe(status, engine, crank != null && crank.catching()));
 		if (burnsOil(level, status))
 			look = look.oily();
+		look = look.inColdAir(chill(level, outlet.at));
 		if (look.puffs() == 0)
 			return;
 		RandomSource random = level.random;
@@ -160,6 +161,16 @@ public final class EngineEffects {
 				}, status.flame());
 		else if (roll < look.pop() + look.flame())
 			ExhaustFire.flames(level, outlet.at, outlet.normal, look.flame() > 0.4f ? 4 : 2, 0.13 + 0.1 * look.flame(), status.flame());
+	}
+
+	/** How cold the air is round {@code at}, where it is in the world, for the look of what leaves a pipe there. */
+	public static float chill(Level level, Vec3 at) {
+		if (!CEClientConfig.coldVapour())
+			return 0;
+		Vec3 world = com.createengines.compat.sable.SableCompat.worldPosition(level, at);
+		return ColdAir.chill(level.getBiome(BlockPos.containing(world))
+			.value()
+			.getBaseTemperature(), world.y);
 	}
 
 	/** Whether this cylinder is a two-stroke its crankcase pumps, which burns its oil with its fuel. */

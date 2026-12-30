@@ -170,7 +170,7 @@ than muffled ones, slow big engines hit hard on each firing, and a passing engin
 spool, thin to a coasting whine off the throttle and flutter as you lift off, and an open exhaust burbles on the
 overrun. Exhaust smoke shows the mixture: a
 thin haze when right, black when rich, white while the block is cold. A hard-worked engine's exhaust throws up the sand,
-snow or leaves it blows on and ripples water.
+snow or leaves it blows on and ripples water. In cold biomes and high up it leaves as a thick white plume.
 
 A **Muffler** quiets the note without costing power. **Noise-cancelling headphones** muffle the world for the wearer.
 **Engine Casing** clads cylinders, pipes, cams, shafts and cogwheels in plain, riveted, louvred or window styles and any

@@ -153,6 +153,7 @@ final class PackEffects {
 			.strokes()
 			.crankcase() > 0)
 			look = look.oily();
+		look = look.inColdAir(EngineEffects.chill(level, mouth.at()));
 		if (look.puffs() == 0)
 			return;
 		float roll = random.nextFloat();
