@@ -314,6 +314,7 @@ What an engine looks like: particles, flashes, shake and steam. Volumes are in [
 | `engineShake` | `true` | on or off | A rough engine's pistons slap about in their bores and shake dust off the block. Off, they run straight. |
 | `exhaustFlames` | `true` | on or off | Flames, sparks and backfire fireballs at exhaust and intake openings. Off, smoke and sound stay. |
 | `heatSteam` | `true` | on or off | Rain boiling off a hot engine, steam from an overheating one and the shimmer over a dry-cooled one. |
+| `exhaustDust` | `true` | on or off | A hard-worked engine's exhaust throws up the sand, dirt, snow or leaves it blows on, and ripples water. |
 | `cameraRumble` | `true` | on or off | Standing beside a big, slow engine under load, the view shakes very slightly. Vanilla's Distortion Effects slider scales it, and at 0 there is none. Off, the view stays still. |
 | `cameraRumbleStrength` | `1.0` | 0.0 to 3.0 | How hard the view shakes beside a big engine: 2 is twice the default shake, 0 none. Needs cameraRumble. Distortion Effects still scales it. |
 | `engineShakeStrength` | `1.0` | 0.0 to 2.0 | How far a rough engine's pistons slap about, and how much dust they shake off: 2 is twice the default. Needs engineShake. |

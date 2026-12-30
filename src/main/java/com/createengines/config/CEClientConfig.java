@@ -18,6 +18,7 @@ public final class CEClientConfig {
 	public static final ModConfigSpec.BooleanValue ENGINE_SHAKE;
 	public static final ModConfigSpec.BooleanValue EXHAUST_FLAMES;
 	public static final ModConfigSpec.BooleanValue HEAT_STEAM;
+	public static final ModConfigSpec.BooleanValue EXHAUST_DUST;
 	public static final ModConfigSpec.BooleanValue CAMERA_RUMBLE;
 	public static final ModConfigSpec.DoubleValue CAMERA_RUMBLE_STRENGTH;
 	public static final ModConfigSpec.DoubleValue ENGINE_SHAKE_STRENGTH;
@@ -56,6 +57,8 @@ public final class CEClientConfig {
 			.define("exhaustFlames", true));
 		HEAT_STEAM = value("effects.heatSteam", builder.comment("Rain boiling off a hot engine, steam from an overheating one and the shimmer over a dry-cooled one.")
 			.define("heatSteam", true));
+		EXHAUST_DUST = value("effects.exhaustDust", builder.comment("A hard-worked engine's exhaust throws up the sand, dirt, snow or leaves it blows on, and ripples water.")
+			.define("exhaustDust", true));
 		CAMERA_RUMBLE = value("effects.cameraRumble", builder.comment("Standing beside a big, slow engine under load, the view shakes very slightly. Vanilla's",
 				"Distortion Effects slider scales it, and at 0 there is none. Off, the view stays still.")
 			.define("cameraRumble", true));
@@ -135,6 +138,11 @@ public final class CEClientConfig {
 	/** Whether flame and sparks are drawn at openings: not when switched off, nor in photosensitive mode. */
 	public static boolean exhaustFlames() {
 		return EXHAUST_FLAMES.get() && !PHOTOSENSITIVE.get();
+	}
+
+	/** Whether an exhaust throws up what it blows on. */
+	public static boolean exhaustDust() {
+		return EXHAUST_DUST.get();
 	}
 
 	/** Whether a hot engine steams and shimmers. */

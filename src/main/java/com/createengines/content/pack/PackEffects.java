@@ -15,6 +15,8 @@ import com.createengines.content.effects.ExhaustFire;
 import com.createengines.content.effects.ExhaustJet;
 import com.createengines.content.effects.ExhaustLook;
 import com.createengines.content.effects.GasParticleOptions;
+import com.createengines.content.effects.GroundDust;
+import com.createengines.content.effects.GroundWash;
 import com.createengines.content.effects.Pitches;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
@@ -142,6 +144,9 @@ final class PackEffects {
 		RandomSource random = level.random;
 		Mouth mouth = exhausts.get(random.nextInt(exhausts.size()));
 		float load = engine.availableTorque() > 0 ? Mth.clamp(engine.loadTorque() / engine.availableTorque(), 0, 1.3f) : 0;
+		// A smaller engine blows that much less hard
+		GroundDust.blow(level, mouth.at(), mouth.normal(),
+			(float) Math.sqrt(scale) * GroundWash.strength(Math.abs(engine.rpm()) / TOP_RPM, load, engine.boost()));
 		ExhaustLook look = ExhaustLook.of(new ExhaustLook.Engine(CycleResult.FIRED, false, false, 1, load,
 			Math.abs(engine.rpm()) / TOP_RPM, engine.temperature(), engine.thinning(), engine.firing() > 0, catching));
 		if (engine.sound()

@@ -100,6 +100,9 @@ public final class EngineEffects {
 			return;
 
 		EngineSummary engine = crank == null ? null : crank.engineSummary();
+		if (engine != null)
+			GroundDust.blow(level, outlet.at, outlet.normal, GroundWash.strength(Math.abs(engine.rpm()) / TOP_RPM,
+				engine.availableTorque() > 0 ? engine.loadTorque() / engine.availableTorque() : 0, engine.boost()));
 		ExhaustLook look = ExhaustLook.of(describe(status, engine, crank != null && crank.catching()));
 		if (burnsOil(level, status))
 			look = look.oily();

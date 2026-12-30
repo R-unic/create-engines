@@ -169,7 +169,8 @@ throttle turns the note to a growl. Open exhausts are louder and raspier
 than muffled ones, slow big engines hit hard on each firing, and a passing engine shifts in pitch. Turbos rush as they
 spool, thin to a coasting whine off the throttle and flutter as you lift off, and an open exhaust burbles on the
 overrun. Exhaust smoke shows the mixture: a
-thin haze when right, black when rich, white while the block is cold.
+thin haze when right, black when rich, white while the block is cold. A hard-worked engine's exhaust throws up the sand,
+snow or leaves it blows on and ripples water.
 
 A **Muffler** quiets the note without costing power. **Noise-cancelling headphones** muffle the world for the wearer.
 **Engine Casing** clads cylinders, pipes, cams, shafts and cogwheels in plain, riveted, louvred or window styles and any

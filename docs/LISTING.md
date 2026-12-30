@@ -469,6 +469,9 @@ changes how an existing engine behaves says so in its changelog. More on
   stands as deep as the pan is full, lies level in a still engine, slops about on a rough one and darkens as it goes off.
   The same in a Packed Engine's miniature. Looks only: its outline and what it holds are unchanged. Resource packs that
   replace its block model should leave the windows open.
+- New, **exhausts blow on what is in front of them**: a revved, loaded or boosted engine throws up the sand, gravel, dirt,
+  snow or leaves within a few blocks of an outlet, and ripples and spits water. Aim a stack at the ground, or fly low over
+  a lake. Idling stirs nothing, nothing is moved or broken, and `effects.exhaustDust` turns it off.
 - New, **the Carburetor works**: a throttle lever on its lid swings as the engine breathes harder, and the red stem in the
   middle dips with each gulp of air, quicker as the engine turns faster. It moves in a Packed Engine's miniature and in the
   Benchtop Designer's test run too. Its outline is unchanged. Resource packs that replace its block model need the two new
