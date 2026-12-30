@@ -21,8 +21,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * A manifold with nothing on it: the only kind Engine Casing goes over, so the only one that has a block entity, to hold the
- * dye of that casing. A throttle or a sensor has its own block entity and is not clad.
+ * A manifold with nothing on it: the only kind Engine Casing goes over, so its block entity holds the dye of that casing
+ * besides its {@link RunLock}. A throttle or a sensor has its own block entity and is not clad.
  * <p>
  * Since 2.8 a plain pipe is thin (the Intake and Exhaust Manifolds) or wide (the Hi-flow ones). A wide pipe carries more
  * air at high speed and a little less at low speed ({@link com.createengines.engine.sim.PipeBore}), and its block entity

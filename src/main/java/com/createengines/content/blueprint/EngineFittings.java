@@ -7,6 +7,9 @@ import java.util.Map;
 import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.WearService;
+import com.createengines.content.airflow.ManifoldBlock;
+import com.createengines.content.airflow.RunLock;
+import com.createengines.content.airflow.RunLockedBlockEntity;
 import com.createengines.content.cylinder.CylinderBlock;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.head.CylinderHeadBlock;
@@ -25,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * The parts a player fits into a cylinder, a cylinder head or a rotor housing that are not on the block's state: a light or
  * heavy connecting rod, a gasket, and a rotor housing's Plasma Injection System. They change how the engine runs with the wear
  * mode on or off, so a blueprint carries them beside the dials, under the names below, and a build fits them and pays for them.
+ * A manifold's {@link RunLock} is kept here too: it costs nothing, but like a part it is not on the state.
  * <p>
  * Only parts that differ from what a fresh block has are recorded, so a blueprint of a plain engine is the same as it always was.
  * Applying a blueprint to a standing engine leaves them alone: swapping parts is not setting a dial.
@@ -37,6 +41,8 @@ public final class EngineFittings {
 	public static final String GASKET = "gasket";
 	/** A rotor housing's Plasma Injection System, in its plug's place: 1. Not written for a spark plug. */
 	public static final String PLASMA = "plasma";
+	/** A manifold's lock, as its {@link RunLock} ordinal: 1 X, 2 Y, 3 Z. Not written for a pipe that is not locked. */
+	public static final String RUN_LOCK = "run_lock";
 
 	private EngineFittings() {
 	}
@@ -45,7 +51,7 @@ public final class EngineFittings {
 	public static boolean has(String blockId, String name) {
 		Block block = EngineBlueprintPolicy.block(blockId);
 		return ROD.equals(name) && block instanceof CylinderBlock || GASKET.equals(name) && block instanceof CylinderHeadBlock
-			|| PLASMA.equals(name) && block instanceof RotorHousingBlock;
+			|| PLASMA.equals(name) && block instanceof RotorHousingBlock || RUN_LOCK.equals(name) && block instanceof ManifoldBlock;
 	}
 
 	public static int min(String blockId, String name) {
@@ -57,6 +63,8 @@ public final class EngineFittings {
 			return Integer.MIN_VALUE;
 		if (PLASMA.equals(name))
 			return 1;
+		if (RUN_LOCK.equals(name))
+			return RunLock.values().length - 1;
 		return ROD.equals(name) ? Wear.Rod.values().length - 1 : Wear.Gasket.values().length;
 	}
 
@@ -73,6 +81,9 @@ public final class EngineFittings {
 		if (entity instanceof RotorHousingBlockEntity housing && housing.hasPlasma() && housing.getBlockState()
 			.getValue(RotorHousingBlock.HAS_SPARK_PLUG))
 			into.put(PLASMA, 1);
+		if (entity instanceof RunLockedBlockEntity pipe && pipe.runLock() != RunLock.NONE)
+			into.put(RUN_LOCK, pipe.runLock()
+				.ordinal());
 	}
 
 	/** Fits what the part records into the block entity just placed. */
@@ -83,6 +94,8 @@ public final class EngineFittings {
 			head.fit(Wear.Gasket.byId(dials.get(GASKET) - 1));
 		if (entity instanceof RotorHousingBlockEntity housing && dials.containsKey(PLASMA))
 			housing.setPlasma(true);
+		if (entity instanceof RunLockedBlockEntity pipe && dials.containsKey(RUN_LOCK))
+			pipe.setRunLock(RunLock.byId(dials.get(RUN_LOCK)));
 	}
 
 	/**

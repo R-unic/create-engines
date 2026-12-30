@@ -17,7 +17,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * What a {@link SensorBlock} knows. The engine pushes a reading in every tick; the redstone signal, for a block that has
  * one, follows it at once, and what goggles show is sent to clients at most twice a second.
  */
-public abstract class SensorBlockEntity extends SmartBlockEntity implements IHaveGoggleInformation, EngineMember {
+public abstract class SensorBlockEntity extends SmartBlockEntity
+	implements IHaveGoggleInformation, EngineMember, RunLockedBlockEntity {
+
+	private final RunLockedBlockEntity.Cell lock = new RunLockedBlockEntity.Cell();
 
 	private static final int SYNC_INTERVAL = 10;
 	/** Ticks without a reading after which a sensor counts itself off its engine: one that is split, broken or gone says nothing. */
@@ -34,6 +37,17 @@ public abstract class SensorBlockEntity extends SmartBlockEntity implements IHav
 
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
+	}
+
+	@Override
+	public RunLockedBlockEntity.Cell lockCell() {
+		return lock;
+	}
+
+	@Override
+	public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
+		super.writeSafe(tag, registries);
+		lock.write(tag);
 	}
 
 	/** The redstone strength this sensor is putting out, 0 to 15. */
@@ -90,11 +104,13 @@ public abstract class SensorBlockEntity extends SmartBlockEntity implements IHav
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
 		tag.putInt("Signal", signal);
+		lock.write(tag);
 	}
 
 	@Override
 	protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.read(tag, registries, clientPacket);
 		signal = tag.getInt("Signal");
+		lock.read(tag);
 	}
 }

@@ -2,6 +2,7 @@ package com.createengines.content.airflow;
 
 import com.createengines.content.CasingPaint;
 import com.createengines.content.PaintedBlockEntity;
+import com.simibubi.create.api.schematic.nbt.PartialSafeNBT;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -14,12 +15,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * What a plain manifold holds besides its shape: the dye of the casing it is clad in, and on a client when an exhaust pipe
- * turned hot, for its glow to fade in from. It does nothing else and never ticks.
+ * What a plain manifold holds besides its shape: its {@link RunLock}, the dye of the casing it is clad in, and on a client
+ * when an exhaust pipe turned hot, for its glow to fade in from. It does nothing else and never ticks.
  */
-public class ManifoldBlockEntity extends BlockEntity implements PaintedBlockEntity {
+public class ManifoldBlockEntity extends BlockEntity
+	implements PaintedBlockEntity, RunLockedBlockEntity, PartialSafeNBT {
 
 	private final PaintedBlockEntity.Cell paint = new PaintedBlockEntity.Cell();
+	private final RunLockedBlockEntity.Cell lock = new RunLockedBlockEntity.Cell();
 
 	public ManifoldBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -67,20 +70,36 @@ public class ManifoldBlockEntity extends BlockEntity implements PaintedBlockEnti
 	}
 
 	@Override
+	public RunLockedBlockEntity.Cell lockCell() {
+		return lock;
+	}
+
+	/** What a schematic carries: the lock, which was part of the pipe's shape before it moved here. */
+	@Override
+	public void writeSafe(CompoundTag tag, HolderLookup.Provider registries) {
+		lock.write(tag);
+	}
+
+	@Override
 	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.saveAdditional(tag, registries);
 		paint.write(tag);
+		lock.write(tag);
 	}
 
 	@Override
 	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
 		super.loadAdditional(tag, registries);
 		paint.read(tag, level, worldPosition, getBlockState());
+		lock.read(tag);
 	}
 
 	@Override
 	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-		return saveWithoutMetadata(registries);
+		CompoundTag tag = saveWithoutMetadata(registries);
+		// Never an empty tag: a client ignores one, and would go on showing a lock taken off or a dye washed out
+		RunLockedBlockEntity.Cell.write(tag, runLock());
+		return tag;
 	}
 
 	@Override

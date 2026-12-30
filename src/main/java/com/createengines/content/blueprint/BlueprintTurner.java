@@ -10,6 +10,7 @@ import org.joml.Vector3f;
 
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.engine.CrankGeometry;
+import com.createengines.content.airflow.RunLock;
 import com.createengines.engine.blueprint.Blueprint;
 
 import net.minecraft.core.Direction;
@@ -111,6 +112,15 @@ public final class BlueprintTurner {
 					return null;
 				dials = new TreeMap<>(dials);
 				dials.put("throw_angle", angle);
+			}
+			// A manifold's lock is an axis of the world, so it turns with the pipe's connections
+			Integer lock = part.dials()
+				.get(EngineFittings.RUN_LOCK);
+			if (lock != null) {
+				dials = new TreeMap<>(dials);
+				dials.put(EngineFittings.RUN_LOCK, RunLock.byId(lock)
+					.turned(rotation)
+					.ordinal());
 			}
 			// A split pin sits half the split angle either side of the throw angle, so the angle between the pins is the same
 			// after any turn or mirror, and only the throw angle above has to be worked out again
