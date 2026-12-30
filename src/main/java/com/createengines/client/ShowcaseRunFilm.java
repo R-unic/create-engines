@@ -409,7 +409,7 @@ final class ShowcaseRunFilm {
 		step(drive, () -> server(server -> ShowcaseRunFilmTruckDriver.drive(server.overworld(), true)));
 		// Out again before the levelled ground ends
 		step(drive + DRIVE, () -> server(server -> ShowcaseRunFilmTruckDriver.drive(server.overworld(), false)));
-		for (int tick = 770; tick < end; tick += tick < drive ? 200 : 20)
+		for (int tick = 770; tick < end; tick += tick < drive - 200 ? 200 : 20)
 			step(tick, () -> server(server -> ShowcaseRunFilmTruckDriver.report(engine)));
 	}
 

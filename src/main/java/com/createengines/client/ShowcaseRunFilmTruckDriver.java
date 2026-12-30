@@ -120,7 +120,10 @@ final class ShowcaseRunFilmTruckDriver {
 	static void report(BlockPos at) {
 		double[] where = position();
 		double bed = where == null ? 0 : PLACE.out(Vec3.atLowerCornerOf(cell(new BlockPos(0, 3, 0)))).y - at.getY();
-		CreateEngines.LOGGER.info("Film truck: at {}, its bed {} up, pack {}", where == null ? "nowhere" : String.format(Locale.ROOT, "%.1f %.1f %.1f",
-			where[0] - at.getX(), where[1] - at.getY(), where[2] - at.getZ()), String.format(Locale.ROOT, "%.2f", bed), pack == null ? "MISSING" : ShowcaseRunFilmPacks.report(pack));
+		// A truck that stays put is most often asking its engine for more than it has
+		var line = pack == null || !pack.hasNetwork() ? null : pack.getOrCreateNetwork();
+		String load = line == null ? "none" : String.format(Locale.ROOT, "%.0f of %.0f SU", line.calculateStress(), line.calculateCapacity());
+		CreateEngines.LOGGER.info("Film truck: at {}, its bed {} up, load {}, pack {}", where == null ? "nowhere" : String.format(Locale.ROOT, "%.1f %.1f %.1f",
+			where[0] - at.getX(), where[1] - at.getY(), where[2] - at.getZ()), String.format(Locale.ROOT, "%.2f", bed), load, pack == null ? "MISSING" : ShowcaseRunFilmPacks.report(pack));
 	}
 }

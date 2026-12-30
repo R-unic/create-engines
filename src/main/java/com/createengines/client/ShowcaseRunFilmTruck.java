@@ -95,6 +95,9 @@ final class ShowcaseRunFilmTruck {
 		// On this side of the truck and not the other, or it would drive backwards
 		set(level, at, REAR_AXLE + 1, 1, -1, axisState(AllBlocks.GEARBOX.get(), Axis.Y));
 		ShowcaseRunFilmWorks.chain(level, at.offset(REAR_AXLE, 1, 0), at.offset(REAR_AXLE + 1, 1, 0), Axis.Z);
+		// Turned up, the wheels would ask for more than the engine has. The redstone block is shut in under the bed: under the
+		// chassis it would drag on the ground
+		ShowcaseRunFilmWorks.gearDown(level, at.offset(REAR_AXLE, 1, 0), at.offset(REAR_AXLE - 1, 1, 0));
 		for (int x : new int[] {REAR_AXLE, NOSE}) {
 			ShowcaseRunRover.wheel(level, at.offset(x, 1, -1), Direction.NORTH);
 			ShowcaseRunRover.wheel(level, at.offset(x, 1, 1), Direction.SOUTH);

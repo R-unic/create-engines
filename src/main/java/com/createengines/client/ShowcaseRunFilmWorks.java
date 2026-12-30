@@ -13,6 +13,7 @@ import java.util.TreeMap;
 import com.createengines.CreateEngines;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.tool.TimingToolItem;
+import com.createengines.engine.EngineController;
 import com.createengines.engine.topology.FiringPlanner;
 import com.createengines.registry.CEBlocks;
 import com.simibubi.create.AllBlocks;
@@ -165,6 +166,7 @@ final class ShowcaseRunFilmWorks {
 			.setValue(LeverBlock.FACING, Direction.EAST)
 			.setValue(LeverBlock.POWERED, true));
 		chain(level, at.offset(CASE, BELT_Y, CZ), at.offset(CASE, CY, CZ), Axis.X);
+		gearDown(level, at.offset(CASE, BELT_Y, CZ), at.offset(CASE, BELT_Y - 1, CZ));
 		for (int x = CASE - 1; x > BELT_WEST; x--)
 			set(level, at, x, CY, CZ, shaft());
 		// The two dials the miller reads, on the line itself before the presses
@@ -172,6 +174,24 @@ final class ShowcaseRunFilmWorks {
 		set(level, at, CASE - 3, CY, CZ, ShowcaseRunFilmHero.dial(AllBlocks.STRESSOMETER.getDefaultState()));
 		set(level, at, BELT_WEST, CY, CZ, axisState(AllBlocks.GEARBOX.get(), Axis.Y));
 		chain(level, at.offset(BELT_WEST, BELT_Y, CZ + 1), at.offset(BELT_WEST, CY, CZ + 1), Axis.Z);
+	}
+
+	/**
+	 * Halves what a chain drive is handed, where the turned-up speed scale is too much: the output belt, whose plate would cross
+	 * before it was seen, and the truck's wheels, which would ask for more than its engine has. The chain drive at
+	 * {@code foot} becomes an Adjustable Chain Gearshift, powered by a redstone block at {@code power}; at the mod's own
+	 * scale the chain drive stays.
+	 */
+	static void gearDown(ServerLevel level, BlockPos foot, BlockPos power) {
+		if (EngineController.speedScale() <= 1)
+			return;
+		BlockState drive = level.getBlockState(foot);
+		level.setBlock(foot, AllBlocks.ADJUSTABLE_CHAIN_GEARSHIFT.getDefaultState()
+			.setValue(BlockStateProperties.AXIS, drive.getValue(BlockStateProperties.AXIS))
+			.setValue(ChainDriveBlock.PART, drive.getValue(ChainDriveBlock.PART))
+			.setValue(ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE, drive.getValue(ChainDriveBlock.CONNECTED_ALONG_FIRST_COORDINATE)),
+			Block.UPDATE_ALL | Block.UPDATE_KNOWN_SHAPE);
+		level.setBlock(power, Blocks.REDSTONE_BLOCK.defaultBlockState(), Block.UPDATE_ALL);
 	}
 
 	/** The works stand still until the lever is thrown: the clutch lets go of the line while it has a signal. */

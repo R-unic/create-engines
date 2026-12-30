@@ -72,7 +72,7 @@ mark builder truck
 work fitter deliver 1
 shot truck_off      7    45    3    -1    105   3   55   turn=6
 at 1.0 drive on
-at 6.5 drive off
+at 5.3 drive off
 
 # -- Trouble: the engine under load
 work builder ore

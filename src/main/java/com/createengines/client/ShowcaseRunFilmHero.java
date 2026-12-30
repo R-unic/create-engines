@@ -22,6 +22,7 @@ import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.radiator.RadiatorBlockEntity;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.content.tool.BankBuilderItem;
+import com.createengines.engine.EngineController;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CECasingBlocks;
 import com.createengines.registry.CEFluids;
@@ -130,13 +131,21 @@ final class ShowcaseRunFilmHero {
 	static void governor(ServerLevel level, BlockPos pos, int rpm) {
 		level.setBlock(pos, CEBlocks.GOVERNOR.getDefaultState(), Block.UPDATE_ALL);
 		if (level.getBlockEntity(pos) instanceof GovernorBlockEntity held)
-			held.target.setValue(rpm);
+			held.target.setValue(shaftRpm(rpm));
+	}
+
+	/**
+	 * What a governor's dial reads for an engine to turn at {@code rpm}. A dial is in shaft speed, which the take's speed scale
+	 * (tools/trailer/film_take.py) turns up: the engines run as the set was designed, and their shafts and their sound faster.
+	 */
+	private static int shaftRpm(int rpm) {
+		return (int) Math.round(rpm * EngineController.speedScale());
 	}
 
 	/** Turns the hero's governor to another speed, as a hand does its dial. */
 	static void turn(ServerLevel level, BlockPos at, int rpm) {
 		if (level.getBlockEntity(at.offset(THROWS + 2, CY + 1, CZ)) instanceof GovernorBlockEntity held)
-			held.target.setValue(rpm);
+			held.target.setValue(shaftRpm(rpm));
 		else
 			CreateEngines.LOGGER.error("Film: the hero has no governor");
 	}

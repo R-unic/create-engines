@@ -19,15 +19,17 @@ import tempfile
 from pathlib import Path
 
 from media import ffmpeg_command, find_ffmpeg
-from record import OUT, PRIVATE, record_take, sync
+from record import OUT, PRIVATE, TRAILER_POWER, record_take, sync, write_config
 
 TAKE = OUT / "film"
 RUN = "run/showcase-shaders"
 
 
 def film_config(run_dir):
-    """The set is designed for the mod's own settings: whatever an earlier trailer run left in the private copy is taken away."""
+    """The mod's own settings but for the trailers' speed scale, which turns every shaft faster so the engines sound as engines
+    do: whatever else an earlier trailer run left in the private copy is taken away. The set's governors and belt allow for it."""
     (PRIVATE / run_dir / "config" / "create_engines-v2-server.toml").unlink(missing_ok=True)
+    write_config(run_dir, (("power", TRAILER_POWER),))
 
 
 def proof(ffmpeg):

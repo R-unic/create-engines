@@ -157,12 +157,17 @@ TRAILER_CREATE = {"maxRotationSpeed": 768}
 
 
 def trailer_config(run_dir):
-    """Writes TRAILER_CONFIG and TRAILER_FEATURES into the private game folder's config for the mod (creating the file if the
-    game has not yet)."""
+    """Writes TRAILER_CONFIG, TRAILER_FEATURES and the speed scale into the private game folder's config."""
+    write_config(run_dir, (("crankshaft", TRAILER_CONFIG), ("wear", TRAILER_FEATURES), ("power", TRAILER_POWER)))
+
+
+def write_config(run_dir, sections):
+    """Writes each (section, values) of sections into the private game folder's config for the mod (creating the file if the game
+    has not yet), and raises Create's speed limit to go with them."""
     path = PRIVATE / run_dir / "config" / "create_engines-v2-server.toml"
     path.parent.mkdir(parents=True, exist_ok=True)
     text = path.read_text(encoding="utf-8") if path.is_file() else ""
-    for section, values in (("crankshaft", TRAILER_CONFIG), ("wear", TRAILER_FEATURES), ("power", TRAILER_POWER)):
+    for section, values in sections:
         header = f"[{section}]"
         if header not in text:
             text += header + chr(10)

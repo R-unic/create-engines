@@ -118,8 +118,11 @@ by them.
 
 ## The beat
 
-The governor holds the engine at 96 rpm, so the music runs at **96 beats a minute**: the crank turns once a beat and a cylinder
-fires on each third of it. A bar is 2.5 s and the whole 150 s is 60 bars.
+The governor holds the engine at 96 rpm of its own, which the takes' speed scale of 3 (`power.rpmScale`, as in earlier trailers)
+makes 288 at the shaft, so its note is an engine's and not a slow thud; every governor's dial is turned up to match, and the
+output belt is geared down so the plate is still seen, and the truck's wheels too, which its engine could not turn that
+fast. The music runs at **96 beats a minute**: the crank turns three times a beat and nine cylinders fire in it. A bar is
+2.5 s and the whole 150 s is 60 bars.
 
 | Bars | From | What happens |
 | --- | --- | --- |
@@ -128,7 +131,7 @@ fires on each third of it. A bar is 2.5 s and the whole 150 s is 60 bars.
 | 8 | 0:15 | The engine goes together in held shots: crank, six cylinders, heads, camshaft, turbo. A part lands on each beat |
 | 4 | 0:35 | Oil, coolant, diesel along the rail. The music climbs |
 | 1 | 0:45 | The sluice, the wheel, the lever. The music stops. Only the starter |
-| 3 | 0:47 | It catches on the downbeat. Smoke clears, the crank fills the frame, it settles at 96 |
+| 3 | 0:47 | It catches on the downbeat. Smoke clears, the crank fills the frame, it settles at its governed speed |
 | 8 | 0:55 | The lever. The chain case, the line shaft, then presses, crusher, fan and kiln wake in turn, one a bar, the camera going west with them and round the corner into the ore wing |
 | 8 | 1:15 | What 3.0 adds, done in this mill, each thing leading to the next. The builder draws a motor at the fitter's Benchtop Designer; it stands on the bench a quarter the size, and turns the saw that cuts ports in Cylinders (3 bars). One Ported Cylinder on one pipe of plant oil runs the sleeper mill (2 bars). Three of them, packed, go under a truck's bonnet: a pull on the crank, the lever, and it drives out of the yard with the camera behind it (3 bars) |
 | 8 | 1:35 | Trouble: too much ore. The speed sags, the governor opens, the vanes close, the turbo spools, the exhaust glows, it holds |
@@ -172,7 +175,7 @@ has one move, one change and at most one caption.
 | 26 | 2 | `crusher` | Up to the bunker and down again | The ore will not stop | Too much ore |
 | 27 | 2 | - | Close on the governor, then the turbo | The speed sags; the governor opens, the vanes close | |
 | 28 | 2 | - | Still, close on the exhaust row | It goes from grey to glowing | |
-| 29 | 2 | `hero_south` | Backs off to the whole engine | The dial comes back to 96 and stays | It holds |
+| 29 | 2 | `hero_south` | Backs off to the whole engine | The dial comes back to its first setting and stays | It holds |
 | 30 | 1 | `output` | Still | The last plate goes in, in a red light | |
 | 31 | 1 | `donkey` | Along the dock | The donkey engine turns the big two-stroke until that fires | |
 | 32 | 1 | `wide_dusk` | A slow drift | Lamps come on along the plinth, one a beat | |
@@ -226,7 +229,7 @@ Since that take, checked by a proof run and not yet recorded:
   each end of its bed and fills its shot; the loading shot is on a narrower lens. The designer's "No fuel" was the mod's own
   fault with a governed engine, and is fixed.
 - The crankshaft goes in on camera: the builder puts in the six throws and sets the firing order with the Timing Tool.
-- The hero's governor is turned from 96 to 160 rpm in "Trouble" and back, so the turbo and the engine's note rise under the
+- The hero's governor is turned from 96 to 160 rpm of the engine's own (288 to 480 on the dial) in "Trouble" and back, so the turbo and the engine's note rise under the
   works' load. Nothing in the set comes near the engine's full load: that would need another works.
 - The truck is lifted before it is loaded, drives past a standing camera, and the viaduct, the governor, the catch, the crusher and
   the night opening are framed afresh, with Create's value boxes and the autosave mark kept off the picture.
