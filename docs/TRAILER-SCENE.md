@@ -1,7 +1,7 @@
 # The next trailer's scene
 
 The set and the story for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
-chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a first take of it has
+chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a second take of it has
 been recorded and rough cut (below). The film's music, title and end piece are not started; what is missing is in
 [TRAILER.md](TRAILER.md), "What the harness needs first".
 
@@ -204,38 +204,20 @@ a caption each and a temporary track. The take runs about five minutes, plus the
 time and not the screen, and shows a shot that is badly framed or a job that does not finish in it (the log says when each job is
 done).
 
-## What the first take showed
+## The second take
 
-Recorded 2026-12-29 at the author's asking; the rough cut runs about two minutes. It holds 60 frames a second, and the mill, the
-people, the truck and the train read on camera. To change, the story's gaps first:
+Recorded 2026-12-29, after the author's notes on the first: the line runs out of sight both ways, a job finishes inside its
+shot, a machine in frame visibly does something, and a loading job shows where the things go. All 36 shots read on the take's
+contact sheets, and the rough cut runs 135 s. It is the first take at the speed scale of 3, asked for by the author so the
+engines sound right; whether they do is for the author's ear (`film_cut.py --no-music` leaves the game's sound alone).
 
-| What | Why it matters |
-| --- | --- |
-| The engine is never put together on camera, and nothing fills it (shots 4 to 11) | 8 bars of the story are missing, and the take opens on a finished engine |
-| The hero is never loaded hard: no glowing exhaust, no flames, no turbo or governor to see | The night opening and "Trouble" look like any other shot of the engine |
-| No title and no joke (shots 35 and 36) | The cut has no ending |
-| The Benchtop Designer's screen says "No fuel (x4)" | It reads as a broken design |
-| The fitter stands idle before the output belt, at day and at dusk | A job with no point |
-| The clutch lever is not in its shot, so the works start with no visible cause | The turning point of the story does not show |
-| The donkey engine is small and dark in frame | "A small engine starts the big one" does not show |
-| The hero's close-ups repeat one angle | Four shots read as one |
+Still missing:
 
-Since that take, checked by a proof run and not yet recorded:
-
-- The author's four notes: the line runs past the view both ways; the arm feeds the crusher; the train stands at the dock before
-  the plate is sent, and one high camera takes in the fitter at the barrel, the belt and the wagon it runs into; and the bonnet
-  is finished inside its shot.
-- The clutch is shot from the lever's side, so the throw is seen with the presses behind it; the donkey engine has a lamp at
-  each end of its bed and fills its shot; the loading shot is on a narrower lens. The designer's "No fuel" was the mod's own
-  fault with a governed engine, and is fixed.
-- The crankshaft goes in on camera: the builder puts in the six throws and sets the firing order with the Timing Tool.
-- The hero's governor is turned from 96 to 160 rpm of the engine's own (288 to 480 on the dial) in "Trouble" and back, so the turbo and the engine's note rise under the
-  works' load. Nothing in the set comes near the engine's full load: that would need another works.
-- The truck is lifted before it is loaded, drives past a standing camera, and the viaduct, the governor, the catch, the crusher and
-  the night opening are framed afresh, with Create's value boxes and the autosave mark kept off the picture.
-
-The first take was also about six times quieter than 2.7's (Windows' volume, going by the sync clap): `film_cut.py` brings it
-up, but turn the volume up for a take that is meant to be posted.
+- No title and no end joke (shots 35 and 36): the cut has no ending.
+- The music is a temporary track.
+- Nothing in the set comes near the hero's full load: "Trouble" is the governor turned up, and more would need another works.
+- The game's sound is recorded quiet (peaks near -12 dB). `film_cut.py` brings it up, but turn the volume up for a take that
+  is meant to be posted.
 
 ## Running the set
 
