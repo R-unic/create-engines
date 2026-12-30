@@ -1,75 +1,75 @@
 {
   "parent": "block/block",
   "textures": {
-    "pipe": "create_engines:block/intake_pipe",
-    "particle": "create_engines:block/brass"
+    "pipe": "create:block/pipes",
+    "particle": "create:block/pipes"
   },
   "elements": [
     {
       "from": [
-        5.5,
+        5.0,
         0,
-        5.5
+        5.0
       ],
       "to": [
-        10.5,
+        11.0,
         16,
-        10.5
+        11.0
       ],
       "faces": {
         "north": {
+          "texture": "#pipe",
           "uv": [
-            5,
+            0.5,
             0,
-            10,
-            16
-          ],
-          "texture": "#pipe"
+            3.5,
+            8
+          ]
         },
         "south": {
+          "texture": "#pipe",
           "uv": [
-            5,
+            0.5,
             0,
-            10,
-            16
-          ],
-          "texture": "#pipe"
+            3.5,
+            8
+          ]
         },
         "east": {
+          "texture": "#pipe",
           "uv": [
-            5,
+            0.5,
             0,
-            10,
-            16
-          ],
-          "texture": "#pipe"
+            3.5,
+            8
+          ]
         },
         "west": {
+          "texture": "#pipe",
           "uv": [
-            5,
+            0.5,
             0,
-            10,
-            16
-          ],
-          "texture": "#pipe"
+            3.5,
+            8
+          ]
         },
         "up": {
+          "texture": "#pipe",
           "uv": [
-            5,
-            5,
-            10,
-            10
-          ],
-          "texture": "#pipe"
+            1,
+            11,
+            6,
+            16
+          ]
         },
         "down": {
+          "texture": "#pipe",
           "uv": [
-            5,
-            5,
-            10,
-            10
-          ],
-          "texture": "#pipe"
+            1,
+            11,
+            6,
+            16
+          ]
         }
       }
     }

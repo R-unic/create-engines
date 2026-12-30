@@ -1,75 +1,76 @@
 {
   "parent": "block/block",
   "textures": {
+    "iron": "create_engines:block/cast_iron",
     "brass": "create_engines:block/brass",
-    "particle": "create_engines:block/brass"
+    "particle": "create_engines:block/cast_iron"
   },
   "elements": [
     {
       "from": [
-        5.5,
-        5.5,
-        5.5
+        6.0,
+        6,
+        6.0
       ],
       "to": [
-        10.5,
-        10.5,
-        10.5
+        10.0,
+        10,
+        10.0
       ],
       "faces": {
         "north": {
+          "texture": "#iron",
           "uv": [
-            5,
-            5,
+            6,
+            6,
             10,
             10
-          ],
-          "texture": "#brass"
+          ]
         },
         "south": {
+          "texture": "#iron",
           "uv": [
-            5,
-            5,
+            6,
+            6,
             10,
             10
-          ],
-          "texture": "#brass"
+          ]
         },
         "east": {
+          "texture": "#iron",
           "uv": [
-            5,
-            5,
+            6,
+            6,
             10,
             10
-          ],
-          "texture": "#brass"
+          ]
         },
         "west": {
+          "texture": "#iron",
           "uv": [
-            5,
-            5,
+            6,
+            6,
             10,
             10
-          ],
-          "texture": "#brass"
+          ]
         },
         "up": {
+          "texture": "#iron",
           "uv": [
-            5,
-            5,
+            6,
+            6,
             10,
             10
-          ],
-          "texture": "#brass"
+          ]
         },
         "down": {
+          "texture": "#iron",
           "uv": [
-            5,
-            5,
+            6,
+            6,
             10,
             10
-          ],
-          "texture": "#brass"
+          ]
         }
       }
     }

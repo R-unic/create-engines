@@ -20,6 +20,7 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -67,6 +68,9 @@ public class PackFittingGameTests {
 			double top = pack.outline(cell)
 				.max(Direction.Axis.Y);
 			helper.assertTrue(top == 1, "The flange is part of the outline, up to the face: " + top);
+			for (PackFittings.Fitting fitting : List.of(turning, fed))
+				helper.assertTrue(collarCovered(helper, pack, casing, fitting), "The " + fitting.kind()
+					+ " fitting's collar, wider than its run, is part of the outline");
 
 			helper.setBlock(pipe, Blocks.AIR);
 			helper.runAfterDelay(10, () -> {
@@ -88,6 +92,29 @@ public class PackFittingGameTests {
 			.all()
 			.size());
 		return null;
+	}
+
+	/** Whether the outline holds a point of the collar at the end of {@code fitting}'s last run: just short of it, to a side. */
+	private static boolean collarCovered(GameTestHelper helper, PackedEngineBlockEntity pack, PackCasing casing,
+		PackFittings.Fitting fitting) {
+		PackFittingPath.Run last = fitting.runs()
+			.get(fitting.runs()
+				.size() - 1);
+		double thick = pack.fittings()
+			.thickness();
+		double[] point = last.to()
+			.clone();
+		point[last.axis()] -= Math.signum(last.to()[last.axis()] - last.from()[last.axis()]) * thick / 16;
+		point[(last.axis() + 1) % 3] += 2.9 * thick / 16;
+		BlockPos cell = BlockPos.containing(point[0], point[1], point[2]);
+		BlockPos at = helper.absolutePos(PACK)
+			.offset(casing.corner(BlockPos.ZERO))
+			.offset(cell);
+		Vec3 within = new Vec3(point[0] - cell.getX(), point[1] - cell.getY(), point[2] - cell.getZ());
+		return pack.outline(at)
+			.toAabbs()
+			.stream()
+			.anyMatch(box -> box.contains(within));
 	}
 
 	private static boolean inside(double[] point, PackCasing casing) {

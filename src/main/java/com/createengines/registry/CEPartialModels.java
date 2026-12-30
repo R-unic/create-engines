@@ -202,12 +202,23 @@ public final class CEPartialModels {
 	public static final PartialModel CARBURETOR_LEVER = block("carburetor/lever");
 	public static final PartialModel CARBURETOR_STEM = block("carburetor/stem");
 
-	/** A packed engine's fittings, each standing up from its block's floor: a flange, the runs stretched to length and a joint. */
-	public static final PartialModel PACK_FLANGE = block("pack_fitting/flange");
+	/**
+	 * A packed engine's fittings, all pointing up: a flange and a run (stretched to length) standing on their block's floor, the
+	 * joint where a run turns and the collar where it goes into the engine about its middle. The link is a starter's or a Pack
+	 * Controller's.
+	 */
+	public static final PartialModel PACK_PIPE_FLANGE = block("pack_fitting/pipe_flange");
 	public static final PartialModel PACK_PIPE_RUN = block("pack_fitting/pipe");
+	public static final PartialModel PACK_PIPE_JOINT = block("pack_fitting/pipe_joint");
+	public static final PartialModel PACK_PIPE_END = block("pack_fitting/pipe_end");
+	public static final PartialModel PACK_SHAFT_FLANGE = block("pack_fitting/shaft_flange");
 	public static final PartialModel PACK_SHAFT_RUN = block("pack_fitting/shaft");
+	public static final PartialModel PACK_SHAFT_JOINT = block("pack_fitting/shaft_joint");
+	public static final PartialModel PACK_SHAFT_END = block("pack_fitting/shaft_end");
+	public static final PartialModel PACK_LINK_FLANGE = block("pack_fitting/link_flange");
 	public static final PartialModel PACK_LINK_RUN = block("pack_fitting/link");
-	public static final PartialModel PACK_JOINT = block("pack_fitting/joint");
+	public static final PartialModel PACK_LINK_JOINT = block("pack_fitting/link_joint");
+	public static final PartialModel PACK_LINK_END = block("pack_fitting/link_end");
 
 	private static PartialModel block(String path) {
 		return PartialModel.of(CreateEngines.asResource("block/" + path));

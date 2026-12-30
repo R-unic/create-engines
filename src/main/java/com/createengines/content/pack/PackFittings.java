@@ -35,17 +35,20 @@ public final class PackFittings {
 	private static final int LOOK_EVERY = 4;
 	/** The client is told where in the design the shaft leaves from, which it cannot work out for itself. */
 	private static final String SHAFT_FROM = "ShaftFrom";
-	/** Half a flange's width and its thickness. */
-	private static final double FLANGE = 4 / 16d, FLANGE_DEEP = 1 / 16d;
+	/** A flange's thickness, and a collar's where a run goes into the engine. */
+	private static final double FLANGE_DEEP = 2 / 16d, COLLAR_DEEP = 2 / 16d;
 
-	/** What a fitting joins, and half the width of its run. */
+	/** What a fitting joins, and half the widths of its flange, its run, the joint at a turn and the collar at its end. */
 	public enum Kind {
-		SHAFT(2 / 16d), PIPE(2.5 / 16d), MOUNT(2 / 16d);
+		SHAFT(4, 2, 3, 3), PIPE(4.5, 3, 3.5, 3.5), MOUNT(3.5, 1.5, 2, 2.25);
 
-		private final double half;
+		private final double flange, run, joint, collar;
 
-		Kind(double half) {
-			this.half = half;
+		Kind(double flange, double run, double joint, double collar) {
+			this.flange = flange / 16;
+			this.run = run / 16;
+			this.joint = joint / 16;
+			this.collar = collar / 16;
 		}
 	}
 
@@ -82,12 +85,12 @@ public final class PackFittings {
 		return fitted.all;
 	}
 
-	/** How thick a run is drawn at the pack's size: a smaller engine takes a finer one, or it would be hidden behind it. */
+	/** How thick a fitting is drawn at the pack's size: a smaller engine takes a finer one, or it would be hidden behind it. */
 	public float thickness() {
 		return switch (pack.size()) {
 			case HALF -> 1;
-			case QUARTER -> 0.75f;
-			case EIGHTH -> 0.5f;
+			case QUARTER -> 0.875f;
+			case EIGHTH -> 0.75f;
 		};
 	}
 
@@ -204,19 +207,38 @@ public final class PackFittings {
 				target = PackFittingPath.nearest(engine, at);
 			List<PackFittingPath.Run> runs = target == null ? List.of() : PackFittingPath.route(at, axis, inward, target);
 			all.add(new Fitting(plug.kind, face, at, runs));
-			boxes.add(around(at, axis, at[axis] + inward * FLANGE_DEEP, FLANGE));
-			for (PackFittingPath.Run run : runs)
-				// A shaft's first run is the shaft outside going on, so it keeps its girth
-				boxes.add(around(run.from(), run.axis(), run.to()[run.axis()],
-					plug.kind == Kind.SHAFT && run.into() ? plug.kind.half : plug.kind.half * thickness()));
+			boxes.add(around(at, axis, at[axis] + inward * FLANGE_DEEP, plug.kind.flange));
+			outlineRuns(boxes, plug.kind, runs);
 		}
 		return new Fitted(List.copyOf(all), boxes, new ConcurrentHashMap<>());
+	}
+
+	/** The boxes about a fitting's runs, its joints and its collar, as they are drawn. */
+	private void outlineRuns(List<double[]> boxes, Kind kind, List<PackFittingPath.Run> runs) {
+		double thick = thickness();
+		for (PackFittingPath.Run run : runs) {
+			// A shaft's first run is the shaft outside going on, so it keeps its girth
+			boxes.add(around(run.from(), run.axis(), run.to()[run.axis()],
+				kind == Kind.SHAFT && run.into() ? kind.run : kind.run * thick));
+			if (!run.into())
+				boxes.add(cube(run.from(), kind.joint * thick));
+		}
+		if (runs.isEmpty())
+			return;
+		PackFittingPath.Run last = runs.get(runs.size() - 1);
+		double back = last.to()[last.axis()] < last.from()[last.axis()] ? COLLAR_DEEP : -COLLAR_DEEP;
+		boxes.add(around(last.to(), last.axis(), last.to()[last.axis()] + back * thick, kind.collar * thick));
 	}
 
 	/** The middle of {@code face} of the block at {@code block}. */
 	private static double[] middleOf(BlockPos block, Direction face) {
 		return new double[] {block.getX() + 0.5 + 0.5 * face.getStepX(), block.getY() + 0.5 + 0.5 * face.getStepY(),
 			block.getZ() + 0.5 + 0.5 * face.getStepZ()};
+	}
+
+	/** The cube about {@code at}, {@code half} wide to every side. */
+	private static double[] cube(double[] at, double half) {
+		return new double[] {at[0] - half, at[1] - half, at[2] - half, at[0] + half, at[1] + half, at[2] + half};
 	}
 
 	/** The box from {@code at} along {@code axis} to {@code end}, {@code half} wide to every other side. */

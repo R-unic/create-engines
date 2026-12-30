@@ -4114,6 +4114,12 @@ Stages (each one ships and commits alone):
    the neighbours and they are part of the outline. Pipes of mods that do not use Create's pipe behaviour get none. Tests:
    `PackFittingPathTest`, `PackFittingGameTests`.
 
+   **Fittings redrawn (author, 2026-12-30: "make pipe/shaft connections to packed engines look nicer").** Each kind now
+   continues what is outside it, in place of a dark plate and thin brass rods: a pipe's is copper pipe with a rim, elbows and
+   a collar; a shaft's is shafts turning through small andesite gearboxes from a bearing plate; a Starter's and a Controller's
+   a clamped conduit. Fittings are less thinned on small packs, turn a pixel further in, and the outline follows the new
+   shapes (`tools/models/pack_fitting.py`). Looked at by `runVisualSmokeTestPacks` (`packs_fittings_*`).
+
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 
