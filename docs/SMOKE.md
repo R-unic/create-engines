@@ -622,13 +622,15 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
 `python tools/gallery.py` takes the mod page's pictures again with the trailer's shader pack: it runs `runShowcaseShaders`
 for the `gallery` set in a private copy (`create-engines-gallery`), keeps every still in `run/gallery/all`, and
 puts the ones `tools/gallery_shots.txt` names in `run/gallery/pick` under the gallery's file names. `--apply` copies the picks over
-`docs/images`; the git diff of the images is the review. Every picture is kept under 2,000,000 bytes (the sites' 2 MB limit): `gallery.py` shrinks a bigger still (optimised PNG, then 256 dithered colours, then smaller), and `GalleryImageSizeTest` fails a picture in `docs/images` that is over. It opens a real window, so do not run it while recording the trailer.
+`docs/images`; the git diff of the images is the review. Every picture is kept under 2,000,000 bytes (the sites' 2 MB limit): the gallery's stills are taken at 3840 by 2160 and
+`gallery.py` shrinks them to 1920 wide, which smooths every edge; one still too big has its colours rounded a little, and only then
+goes down to 256 dithered colours and a smaller size. `GalleryImageSizeTest` fails a picture in `docs/images` that is over. It opens a real window, so do not run it while recording the trailer.
 
 **The places.** `-PshowcaseSet=gallery` (`client/ShowcaseRunGallery`) opens a world of the game's own terrain from a fixed seed and
 gives each engine a place of its own in it: a farm, a fishing harbour, a desert filling station, a cherry garden, a tuner's garage at
 night, a snowed-in chalet, an airfield, a mine, a jungle temple, a test cell, a foundry and a machine shop. One class builds each
 (`ShowcaseRunGallery<Place>`, on the helpers `Brush`, `Ground`, `Props` and `Engines`), and `ShowcaseRunGallerySites` lists where it
-stands, the time of day, and the views photographed. The visit to a place takes about a minute: the land is made, levelled and built
+stands, the time of day, and the views photographed. The visit to a place takes about a minute and a half: the land is made, levelled and built
 on, the starter runs and lets go, and each view is taken twice (`showcase_<place>_<view>_a.png` and `_b.png`).
 
 - `--sites first,v8` (`-PgallerySites`) plays only those places, for work on one of them.
@@ -636,8 +638,13 @@ on, the starter runs and lets go, and each view is taken twice (`showcase_<place
   still picture that looks almost right.
 - `-PgallerySites=scout` looks for new ground instead: it measures spots of the biomes in `ShowcaseRunGalleryScout`, logs the best of
   each and photographs them, and one is picked by eye.
-- The pack's options for these pictures are `tools/gallery_shaders.txt` (coloured lamps, brighter interiors, sharper shadows). The
-  trailer does not use them. A roofed place needs daylight through its roof or many lamps: the shader pack leaves it dark otherwise.
+- The pack's options for these pictures are `tools/gallery_shaders.txt` (coloured lamps, brighter interiors, sharper shadows, soft
+  backgrounds). The trailer does not use them. For each view `ShowcaseRunGalleryLens` adds three of its own and has Iris load the pack
+  again: the focus at the view's distance (automatic focus slips past an engine through its gaps), how much the land behind is
+  blurred, and the sun over the north or the south, whichever is behind the camera.
+- The pack takes how bright lamplight is from the game's own light, and its colour from the lamps near by. Lanterns alone leave a
+  room orange, so a roofed place gets sea lanterns out of the picture (`ShowcaseRunGalleryProps.keyLights`), and an engine that
+  stands in the shade gets a row of invisible light blocks close by it (`fillLight`), which brighten it in the lamps' colour.
 - Each goggles picture is taken as a player in creative mode, because Create draws no read-out for a spectator.
 - The older `engines` and `accessories` sets photograph the same engines from every angle in a plain walled yard.
 

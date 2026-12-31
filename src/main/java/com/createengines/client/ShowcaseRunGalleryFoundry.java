@@ -56,8 +56,16 @@ final class ShowcaseRunGalleryFoundry {
 				brush.light(x, 4, z, 14);
 		hoist(brush);
 		stock(brush);
-		ShowcaseRunGalleryEngines.coupled(brush, new Plinth(Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.WAXED_CUT_COPPER, Blocks.DEEPSLATE_TILES,
-			Blocks.POLISHED_DEEPSLATE, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, CasingPaint.NONE));
+		ShowcaseRunGalleryEngines.coupled(brush, new Plinth(Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE, Blocks.POLISHED_DEEPSLATE,
+			Blocks.POLISHED_ANDESITE, Blocks.STONE_BRICK_STAIRS, CasingPaint.NONE));
+		// Castings and ingots waiting on the bed
+		brush.set(7, 1, -1, Blocks.COPPER_BLOCK);
+		brush.set(7, 1, 0, Blocks.IRON_BLOCK);
+		brush.set(7, 2, 0, Blocks.COPPER_BLOCK);
+		brush.set(6, 1, -1, Blocks.LANTERN);
+		ShowcaseRunGalleryProps.keyLights(brush, CEILING - 4, new int[] {-6, -3, 0, 3}, new int[] {-5, -2, 2, 5});
+		ShowcaseRunGalleryProps.fillLight(brush, 3, -1, 7, -2, -2);
+		ShowcaseRunGalleryProps.fillLight(brush, 3, -2, -2, 0, 6);
 	}
 
 	/** Brick piers with tall round-headed windows between them, and lattice girders overhead. */

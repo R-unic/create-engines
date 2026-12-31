@@ -34,7 +34,7 @@ final class ShowcaseRunGalleryWorkshop {
 	private static final int SOUTH = 12;
 	private static final int BEAM = 8;
 	private static final Plot PLOT = new Plot(WEST - 3, EAST + 10, NORTH - 2, SOUTH + 12);
-	private static final Plinth BED = new Plinth(Blocks.STONE_BRICKS, Blocks.STRIPPED_OAK_WOOD, Blocks.POLISHED_ANDESITE,
+	private static final Plinth BED = new Plinth(Blocks.STONE_BRICKS, Blocks.SPRUCE_PLANKS, Blocks.POLISHED_ANDESITE,
 		Blocks.SMOOTH_STONE, Blocks.STONE_BRICK_STAIRS, CasingPaint.BLUE);
 
 	private ShowcaseRunGalleryWorkshop() {
@@ -47,11 +47,27 @@ final class ShowcaseRunGalleryWorkshop {
 	static void management(ShowcaseRunGalleryBrush brush, ServerPlayer player) {
 		room(brush);
 		ShowcaseRunGalleryEngines.managed(brush, BED);
+		bedside(brush);
+		// On the parts laid out on the table
+		ShowcaseRunGalleryProps.fillLight(brush, 4, 9, 14, -2, -2);
+		ShowcaseRunGalleryProps.fillLight(brush, 3, 10, 13, -2, -2);
 	}
 
 	static void precision(ShowcaseRunGalleryBrush brush, ServerPlayer player) {
 		room(brush);
 		ShowcaseRunGalleryEngines.precision(brush, BED);
+		bedside(brush);
+	}
+
+	/** On the corners of the bed: tools, a plant in the sun, a stool with a mug's worth of light. */
+	private static void bedside(ShowcaseRunGalleryBrush brush) {
+		ShowcaseRunGalleryProps.kit(brush, 7, 1, -1, "brown");
+		brush.set(-1, 1, 5, Blocks.POTTED_FERN);
+		brush.set(0, 1, 5, Blocks.LANTERN);
+		brush.set(7, 1, 5, Blocks.POTTED_AZALEA);
+		ShowcaseRunGalleryProps.cans(brush, 4, 1, 5, 2, Direction.NORTH);
+		ShowcaseRunGalleryProps.keyLights(brush, BEAM, new int[] {-6, -2, 2}, new int[] {-7, -5, -2});
+		ShowcaseRunGalleryProps.fillLight(brush, 3, -1, 7, -2, -2);
 	}
 
 	private static void room(ShowcaseRunGalleryBrush brush) {

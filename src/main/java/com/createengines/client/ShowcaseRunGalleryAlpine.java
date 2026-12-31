@@ -53,8 +53,13 @@ final class ShowcaseRunGalleryAlpine {
 
 	static void build(ShowcaseRunGalleryBrush brush, ServerPlayer player) {
 		ShowcaseRunGalleryEngines.banked(brush, player, Layout.VEE, 4, new Kit(Fuel.GASOLINE, 2, false, 0, false, false, false), Direction.UP, false,
-			new Plinth(Blocks.STONE_BRICKS, Blocks.STRIPPED_SPRUCE_WOOD, Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.STONE_BRICK_STAIRS,
+			new Plinth(Blocks.STONE_BRICKS, Blocks.SPRUCE_PLANKS, Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE, Blocks.STONE_BRICK_STAIRS,
 				CasingPaint.BLUE));
+		ShowcaseRunGalleryProps.woodpile(brush, 9, 1, 2, 3, 1, Blocks.SPRUCE_LOG, Axis.Z);
+		brush.set(8, 1, 2, Blocks.LANTERN);
+		// The lamps' light on the engine, once the sun is low
+		for (int x = 0; x <= 9; x += 3)
+			brush.light(x, 3, 0, 12);
 		chalet(brush);
 		chimney(brush);
 		yard(brush);
@@ -157,7 +162,7 @@ final class ShowcaseRunGalleryAlpine {
 		ShowcaseRunGalleryProps.bench(brush, 15, 0, 3, 3, true, Blocks.SPRUCE_STAIRS, Direction.NORTH);
 		ShowcaseRunGalleryProps.barrels(brush, 13, 0, 10, Direction.NORTH);
 		ShowcaseRunGalleryProps.cans(brush, 4, 0, 11, 3, Direction.NORTH);
-		for (int[] lamp : new int[][] {{-5, 10}, {12, 0}, {20, 12}})
+		for (int[] lamp : new int[][] {{-5, 10}, {15, 2}, {20, 12}})
 			ShowcaseRunGalleryProps.lamp(brush, lamp[0], 0, lamp[1], 4, Blocks.COBBLESTONE_WALL, Blocks.SPRUCE_FENCE, Blocks.LANTERN,
 				lamp[0] < 0 ? Direction.EAST : Direction.WEST);
 		// A sledge with a barrel on it

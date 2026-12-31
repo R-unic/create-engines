@@ -32,6 +32,8 @@ final class ShowcaseRunGalleryHarbour {
 	private static final int BOAT_X = -5;
 	private static final int BOAT_Z = 20;
 	private static final int BOAT = 21;
+	/** How tall the lighthouse is, up to its gallery. */
+	private static final int TOWER = 18;
 
 	private ShowcaseRunGalleryHarbour() {
 	}
@@ -63,14 +65,18 @@ final class ShowcaseRunGalleryHarbour {
 
 	static void build(ShowcaseRunGalleryBrush brush, ServerPlayer player) {
 		ShowcaseRunGalleryEngines.banked(brush, player, Layout.INLINE, 6, new Kit(Fuel.DIESEL, 1, false, 0, false, false, false), Direction.UP, false,
-			new Plinth(Blocks.POLISHED_ANDESITE, Blocks.DARK_PRISMARINE, Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE,
+			new Plinth(Blocks.POLISHED_ANDESITE, Blocks.SPRUCE_PLANKS, Blocks.STONE_BRICKS, Blocks.POLISHED_ANDESITE,
 				Blocks.POLISHED_ANDESITE_STAIRS, CasingPaint.GREEN));
+		brush.set(12, 1, 8, brush.barrel(Direction.UP));
+		brush.set(12, 2, 8, Blocks.LANTERN);
+		brush.set(12, 1, 7, brush.barrel(Direction.NORTH));
 		quay(brush);
 		trawler(brush);
 		warehouse(brush);
 		crane(brush, 15, 11);
 		pier(brush, 24);
-		lighthouse(brush, 46, 52);
+		lighthouse(brush, -52, 28);
+		stall(brush, -11, 8);
 		goods(brush);
 	}
 
@@ -241,30 +247,53 @@ final class ShowcaseRunGalleryHarbour {
 	private static void lighthouse(ShowcaseRunGalleryBrush brush, int x, int z) {
 		brush.lump(x, SEA, z, 10, 4.2, 9, Blocks.STONE.defaultBlockState(), Blocks.ANDESITE.defaultBlockState(), Blocks.COBBLESTONE.defaultBlockState(),
 			Blocks.MOSSY_COBBLESTONE.defaultBlockState());
-		for (int y = 1; y <= 24; y++)
+		for (int y = 1; y <= TOWER; y++)
 			for (int dx = -4; dx <= 4; dx++)
 				for (int dz = -4; dz <= 4; dz++)
-					if (Math.hypot(dx, dz) <= 3.6 - 0.05 * y)
-						brush.raw(x + dx, y, z + dz, (y / 5 % 2 == 0 ? Blocks.WHITE_CONCRETE : Blocks.RED_CONCRETE).defaultBlockState());
+					if (Math.hypot(dx, dz) <= 3.6 - 0.06 * y)
+						brush.raw(x + dx, y, z + dz, (y / 4 % 2 == 0 ? Blocks.WHITE_CONCRETE : Blocks.RED_CONCRETE).defaultBlockState());
 		for (int dx = -4; dx <= 4; dx++)
 			for (int dz = -4; dz <= 4; dz++) {
 				double off = Math.hypot(dx, dz);
 				if (off <= 3.7) {
-					brush.set(x + dx, 25, z + dz, Blocks.POLISHED_BLACKSTONE);
+					brush.set(x + dx, TOWER + 1, z + dz, Blocks.POLISHED_BLACKSTONE);
 					if (off > 2.9)
-						brush.set(x + dx, 26, z + dz, Blocks.IRON_BARS);
+						brush.set(x + dx, TOWER + 2, z + dz, Blocks.IRON_BARS);
 					else if (off > 1.5 && off <= 2.3)
-						for (int y = 26; y <= 28; y++)
+						for (int y = TOWER + 2; y <= TOWER + 4; y++)
 							brush.set(x + dx, y, z + dz, Blocks.GLASS);
 				}
 				if (off <= 2.9)
-					brush.set(x + dx, 29, z + dz, Blocks.RED_CONCRETE);
+					brush.set(x + dx, TOWER + 5, z + dz, Blocks.RED_CONCRETE);
 				if (off <= 1.5)
-					brush.set(x + dx, 30, z + dz, Blocks.RED_CONCRETE);
+					brush.set(x + dx, TOWER + 6, z + dz, Blocks.RED_CONCRETE);
 			}
-		for (int y = 26; y <= 28; y++)
+		for (int y = TOWER + 2; y <= TOWER + 4; y++)
 			brush.set(x, y, z, Blocks.SEA_LANTERN);
-		brush.set(x, 31, z, Blocks.LIGHTNING_ROD);
+		brush.set(x, TOWER + 7, z, Blocks.LIGHTNING_ROD);
+	}
+
+	/** A fish stall under a striped awning, and lobster pots stacked beside it. */
+	private static void stall(ShowcaseRunGalleryBrush brush, int x, int z) {
+		for (int dx : new int[] {0, 5})
+			for (int dz : new int[] {0, 3})
+				for (int y = 0; y < (dz == 0 ? 3 : 4); y++)
+					brush.set(x + dx, y, z + dz, Blocks.DARK_OAK_FENCE);
+		for (int dx = -1; dx <= 6; dx++)
+			for (int dz = -1; dz <= 4; dz++)
+				brush.set(x + dx, dz < 2 ? 3 : 4, z + dz, block(dx % 2 == 0 ? "create:white_sail" : "create:blue_sail").defaultBlockState()
+					.setValue(BlockStateProperties.FACING, Direction.UP));
+		for (int dx = 1; dx <= 4; dx++) {
+			brush.set(x + dx, 0, z, dx % 2 == 0 ? brush.barrel(Direction.UP) : brush.barrel(Direction.NORTH));
+			brush.set(x + dx, 1, z, dx == 2 || dx == 3 ? Blocks.PACKED_ICE : Blocks.COMPOSTER);
+		}
+		brush.hang(x + 2, 2, z + 1, Blocks.LANTERN);
+		brush.hang(x + 4, 2, z + 1, Blocks.LANTERN);
+		for (int[] pot : new int[][] {{7, 0, 3}, {8, 0, 2}, {7, 1, 2}, {8, 1, 1}, {9, 1, 1}})
+			for (int y = 0; y < pot[2]; y++)
+				brush.set(x + pot[0], y, z + pot[1], Blocks.SCAFFOLDING);
+		ShowcaseRunGalleryProps.barrels(brush, x + 1, 0, z - 4, Direction.NORTH);
+		ShowcaseRunGalleryProps.lamp(brush, x + 6, 0, z - 5, 4, Blocks.POLISHED_ANDESITE, Blocks.DARK_OAK_FENCE, Blocks.LANTERN, Direction.WEST);
 	}
 
 	/** Boxes, barrels and nets along the quay, and two cats who know what is in them. */

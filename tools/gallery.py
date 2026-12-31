@@ -21,16 +21,25 @@ from PIL import Image
 # The sites take gallery images up to 2 MB; the limit here is 2,000,000 bytes, so it holds whichever megabyte is meant.
 # GalleryImageSizeTest keeps docs/images under it.
 LIMIT = 2_000_000
+# The game takes its stills larger (ShowcaseRunGallery); shrinking them to this smooths every edge.
+WIDTH = 1920
 
 
 def fit(source, dest):
-    """Copies a still to dest under LIMIT bytes: as it is when it fits, else an optimised PNG, else a 256-colour one, else that
-    one a tenth smaller at a time. The palette is refined and dithered by hand: Pillow does neither unless asked, and bands the sky."""
-    shutil.copy(source, dest)
-    if dest.stat().st_size < LIMIT:
+    """Writes a still to dest, at most WIDTH wide and under LIMIT bytes. One too big has its colours rounded to every second, third or
+    fourth of 256 steps, which nobody sees and which takes a quarter off a PNG or more; one still too big gets 256 dithered colours,
+    then a tenth less size at a time."""
+    image = Image.open(source)
+    if image.width <= WIDTH and source.stat().st_size < LIMIT:
+        shutil.copy(source, dest)
         return
-    image = Image.open(source).convert("RGB")
+    image = image.convert("RGB")
+    if image.width > WIDTH:
+        image = image.resize((WIDTH, round(image.height * WIDTH / image.width)), Image.LANCZOS)
     image.save(dest, optimize=True)
+    for step in (2, 3, 4):
+        if dest.stat().st_size >= LIMIT:
+            image.point([min((value + step // 2) // step * step, 255) for value in range(256)] * 3).save(dest, optimize=True)
     scale = 1.0
     while dest.stat().st_size >= LIMIT:
         picture = image if scale == 1.0 else image.resize((round(image.width * scale), round(image.height * scale)), Image.LANCZOS)

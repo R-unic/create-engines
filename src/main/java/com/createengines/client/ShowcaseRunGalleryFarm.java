@@ -50,8 +50,11 @@ final class ShowcaseRunGalleryFarm {
 	}
 
 	static void build(ShowcaseRunGalleryBrush brush, net.minecraft.server.level.ServerPlayer player) {
-		ShowcaseRunGalleryEngines.first(brush, new Plinth(Blocks.COBBLESTONE, Blocks.OAK_PLANKS, Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS,
+		ShowcaseRunGalleryEngines.first(brush, new Plinth(Blocks.COBBLESTONE, Blocks.SPRUCE_PLANKS, Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS,
 			Blocks.COBBLESTONE_STAIRS, CasingPaint.NONE));
+		ShowcaseRunGalleryProps.kit(brush, 7, 1, -1, "red");
+		brush.set(-1, 1, 5, Blocks.POTTED_OXEYE_DAISY);
+		ShowcaseRunGalleryProps.cans(brush, 5, 1, 5, 2, Direction.NORTH);
 		barn(brush);
 		silo(brush, 21, 20);
 		wheat(brush);
@@ -117,11 +120,10 @@ final class ShowcaseRunGalleryFarm {
 				for (int y = 0; y < 5; y++)
 					brush.set(x, y, z, Blocks.AIR);
 		}
-		// The leaf that is shut has a white cross on red; the other stands open against the wall
+		// One leaf is shut, red boards with white rails; the other stands open against the wall
 		for (int x = BARN_X - 3; x <= BARN_X - 1; x++)
 			for (int y = 0; y < 5; y++) {
-				boolean cross = x - (BARN_X - 3) == y - 1 || x - (BARN_X - 3) == 3 - y;
-				brush.set(x, y, z, cross ? TRIM : RED);
+				brush.set(x, y, z, y == 0 || y == 4 ? log(Blocks.STRIPPED_SPRUCE_LOG, Axis.X) : log(Blocks.STRIPPED_MANGROVE_LOG, Axis.Y));
 			}
 		for (int y = 0; y < 4; y++) {
 			brush.shutter(BARN_X + 4, y, z - 1, Blocks.MANGROVE_TRAPDOOR, Direction.NORTH);

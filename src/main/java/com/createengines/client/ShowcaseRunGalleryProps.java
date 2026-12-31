@@ -96,6 +96,35 @@ final class ShowcaseRunGalleryProps {
 		brush.set(x, y + 1, z, brush.barrel(out));
 	}
 
+	/** What a mechanic leaves on the corner of a bed: a barrel with a toolbox on it, a crate behind, a lamp and a can. */
+	static void kit(ShowcaseRunGalleryBrush brush, int x, int y, int z, String toolbox) {
+		brush.set(x, y, z, brush.barrel(Direction.UP));
+		brush.set(x, y + 1, z, facing(block("create:" + toolbox + "_toolbox"), Direction.WEST));
+		brush.set(x, y, z + 1, brush.barrel(Direction.WEST));
+		brush.set(x - 1, y, z, Blocks.LANTERN);
+	}
+
+	/**
+	 * White lamps over the camera's side of a room, higher than its pictures reach. The shader pack gives every lamp's light its own
+	 * colour, and a machine lit by lanterns alone is all one orange.
+	 */
+	static void keyLights(ShowcaseRunGalleryBrush brush, int y, int[] xs, int[] zs) {
+		for (int x : xs)
+			for (int z : zs)
+				if (brush.free(x, y, z))
+					brush.raw(x, y, z, Blocks.SEA_LANTERN.defaultBlockState());
+	}
+
+	/**
+	 * Unseen light close by a machine, along a line or over a patch of {@code y}. The pack takes how bright lamplight is from the game's
+	 * own light and only its colour from the lamps, so this lifts an engine out of the shade in the colour of the lamps about it.
+	 */
+	static void fillLight(ShowcaseRunGalleryBrush brush, int y, int x0, int x1, int z0, int z1) {
+		for (int x = x0; x <= x1; x++)
+			for (int z = z0; z <= z1; z++)
+				brush.light(x, y, z, 15);
+	}
+
 	/** Cans of fuel in a row. */
 	static void cans(ShowcaseRunGalleryBrush brush, int x, int y, int z, int count, Direction facing) {
 		for (int i = 0; i < count; i++) {

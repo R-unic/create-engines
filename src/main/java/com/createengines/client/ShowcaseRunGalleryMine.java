@@ -75,8 +75,13 @@ final class ShowcaseRunGalleryMine {
 		floor(brush);
 		ores(brush);
 		ShowcaseRunGalleryEngines.banked(brush, player, Layout.INLINE, 6, new Kit(Fuel.GASOLINE, 0, false, 1, true, true, false), Direction.UP, false,
-			new Plinth(Blocks.POLISHED_DEEPSLATE, Blocks.STRIPPED_DARK_OAK_WOOD, Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE,
+			new Plinth(Blocks.POLISHED_DEEPSLATE, Blocks.DARK_OAK_PLANKS, Blocks.DEEPSLATE_TILES, Blocks.POLISHED_DEEPSLATE,
 				Blocks.POLISHED_DEEPSLATE_STAIRS, CasingPaint.YELLOW));
+		// Ore brought up to be looked at
+		brush.set(12, 1, 2, Blocks.RAW_GOLD_BLOCK);
+		brush.set(12, 1, 3, brush.barrel(Direction.UP));
+		brush.set(12, 2, 3, Blocks.RAW_COPPER_BLOCK);
+		brush.set(11, 1, 2, Blocks.LANTERN);
 		timbers(brush);
 		railway(brush);
 		crystals(brush, 27, 4, 8);
@@ -175,7 +180,7 @@ final class ShowcaseRunGalleryMine {
 		}
 		for (int z = z0; z <= z1; z++)
 			brush.set(x, high, z, log(Blocks.STRIPPED_DARK_OAK_LOG, Axis.Z));
-		brush.hang(x, high - 3, z0 + 3, Blocks.LANTERN);
+		brush.hang(x, high - 3, z0 + 3, x > 0 && x < 20 ? Blocks.SOUL_LANTERN : Blocks.LANTERN);
 		brush.hang(x, high - 2, z1 - 2, Blocks.LANTERN);
 	}
 
@@ -299,17 +304,17 @@ final class ShowcaseRunGalleryMine {
 
 	/** Lamps on posts about the floor, and the unseen light that a camera needs down here. */
 	private static void lights(ShowcaseRunGalleryBrush brush) {
-		for (int[] lamp : new int[][] {{-4, 9}, {14, -3}, {19, 5}, {-6, -3}})
+		for (int[] lamp : new int[][] {{-4, 9}, {14, -3}, {19, 5}})
 			ShowcaseRunGalleryProps.lamp(brush, lamp[0], 0, lamp[1], 4, Blocks.COBBLED_DEEPSLATE_WALL, Blocks.DARK_OAK_FENCE, Blocks.LANTERN,
 				lamp[0] < 5 ? Direction.EAST : Direction.WEST);
+		ShowcaseRunGalleryProps.keyLights(brush, 11, new int[] {-3, 1, 5, 9, 13}, new int[] {-5, -2, 1, 4});
+		ShowcaseRunGalleryProps.keyLights(brush, 9, new int[] {-6, -2, 2}, new int[] {-7});
+		ShowcaseRunGalleryProps.fillLight(brush, 4, 0, 11, 0, 0);
+		ShowcaseRunGalleryProps.fillLight(brush, 2, 0, 11, -1, -1);
+		ShowcaseRunGalleryProps.fillLight(brush, 4, -3, -3, 0, 8);
 		for (int x = -8; x <= 26; x += 5)
 			for (int z = -4; z <= 26; z += 5)
 				for (int y : new int[] {5, 10})
 					brush.light(x, y, z, 12);
-		for (int x : new int[] {1, 5, 9, 12})
-			for (int z : new int[] {-1, 0, 9}) {
-				brush.light(x, 5, z, 15);
-				brush.light(x, 2, z, 15);
-			}
 	}
 }

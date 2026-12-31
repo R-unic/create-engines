@@ -1,6 +1,7 @@
 package com.createengines.client;
 
 import static com.createengines.client.ShowcaseRunGalleryBrush.facing;
+import static com.createengines.client.ShowcaseRunGalleryBrush.log;
 import static com.createengines.client.ShowcaseRunGalleryBrush.stair;
 import static com.createengines.client.ShowcaseRunGalleryProps.block;
 import static com.createengines.client.ShowcaseRunGalleryProps.casing;
@@ -11,14 +12,15 @@ import com.createengines.content.CasingPaint;
 import com.createengines.registry.CECasingBlocks;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 
 /**
- * The twin-rotor's place: a tuner's garage after dark. A chequered floor, tools and cabinets, strip lights in two colours, a small
- * white car, and a roller door up on the night street. Part of {@link ShowcaseRunGallery}.
+ * The twin-rotor's place: a tuner's garage after dark. Brick and timber, tools and cabinets, strips of light in two colours, an engine
+ * bed lit from under its glass, a small white car, and a roller door up on the night street. Part of {@link ShowcaseRunGallery}.
  */
 final class ShowcaseRunGalleryGarage {
 
@@ -47,37 +49,55 @@ final class ShowcaseRunGalleryGarage {
 		north(brush);
 		car(brush, 10, 5);
 		street(brush);
-		ShowcaseRunGalleryEngines.rotary(brush, new Plinth(Blocks.POLISHED_BLACKSTONE, Blocks.RED_CONCRETE, Blocks.POLISHED_BLACKSTONE_BRICKS,
-			Blocks.POLISHED_BLACKSTONE_BRICKS, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, CasingPaint.RED));
+		// The plinth's glass course is lit from under it; the shafts that come up through it are put in afterwards
+		for (int x = 0; x <= 6; x++)
+			for (int z = 0; z <= 4; z++)
+				if (x == 0 || x == 6 || z == 0 || z == 4)
+					brush.set(x, -1, z, Blocks.SEA_LANTERN);
+		ShowcaseRunGalleryEngines.rotary(brush, new Plinth(Blocks.POLISHED_BLACKSTONE, Blocks.LIGHT_BLUE_STAINED_GLASS, Blocks.POLISHED_ANDESITE,
+			Blocks.POLISHED_ANDESITE, Blocks.POLISHED_BLACKSTONE_BRICK_STAIRS, CasingPaint.RED));
+		brush.set(7, 1, -1, casing(CECasingBlocks.ENGINE_LOUVRED_CASING.get(), CasingPaint.RED));
+		brush.set(6, 1, -1, facing(block("create:red_toolbox"), Direction.WEST));
+		ShowcaseRunGalleryProps.keyLights(brush, CEILING, new int[] {-6, -2, 1, 5}, new int[] {-6, -4, -1});
+		ShowcaseRunGalleryProps.fillLight(brush, 3, -1, 7, -2, -2);
+		ShowcaseRunGalleryProps.fillLight(brush, 3, -2, -2, 0, 5);
 	}
 
-	/** Floor, pale walls with a red line round them on a dark skirting, and a ceiling with girders and strip lights under it. */
+	/** A pale floor, brick walls on a darker foot between timber columns, and boards overhead on girders with lamps hung from them. */
 	private static void shell(ShowcaseRunGalleryBrush brush) {
 		Block girder = block("create:metal_girder");
 		for (int x = WEST; x <= EAST; x++)
 			for (int z = NORTH; z <= SOUTH; z++) {
 				boolean wall = x == WEST || x == EAST || z == NORTH || z == SOUTH;
-				boolean line = x == WEST + 1 || x == EAST - 1 || z == NORTH + 1 || z == SOUTH - 1;
-				brush.set(x, -1, z, line ? Blocks.RED_CONCRETE : (Math.floorDiv(x, 2) + Math.floorDiv(z, 2)) % 2 == 0 ? Blocks.BLACK_CONCRETE
-					: Blocks.WHITE_CONCRETE);
-				brush.set(x, CEILING + 1, z, Blocks.GRAY_CONCRETE);
+				brush.set(x, -1, z, (Math.floorDiv(x, 2) + Math.floorDiv(z, 2)) % 2 == 0 ? Blocks.SMOOTH_STONE : Blocks.POLISHED_ANDESITE);
+				brush.set(x, CEILING + 1, z, Blocks.DARK_OAK_PLANKS);
 				for (int y = 0; y <= CEILING; y++)
 					if (wall)
-						brush.set(x, y, z, y == 0 ? Blocks.POLISHED_BLACKSTONE : y == 2 ? Blocks.RED_CONCRETE : y < 2 ? Blocks.GRAY_CONCRETE
-							: Math.floorMod(x + z, 6) == 0 ? Blocks.POLISHED_ANDESITE : Blocks.LIGHT_GRAY_CONCRETE);
+						brush.set(x, y, z, y == 0 ? Blocks.POLISHED_BLACKSTONE_BRICKS : y == 1 ? Blocks.DEEPSLATE_BRICKS
+							: brush.random.nextInt(14) == 0 ? Blocks.GRANITE : Blocks.BRICKS);
 			}
 		for (int x = WEST + 4; x < EAST; x += 6)
 			for (int z = NORTH + 1; z < SOUTH; z++)
 				brush.set(x, CEILING, z, girder.defaultBlockState()
 					.setValue(com.simibubi.create.content.decoration.girder.GirderBlock.Z, true)
 					.setValue(com.simibubi.create.content.decoration.girder.GirderBlock.X, false));
+		for (int x : new int[] {-4, 10, EAST - 1})
+			column(brush, x, SOUTH - 1, Direction.NORTH);
+		for (int z : new int[] {-6, 0, 10})
+			column(brush, EAST - 1, z, Direction.WEST);
 		for (int x = WEST + 3; x < EAST; x += 4)
 			for (int z = NORTH + 3; z < SOUTH - 1; z += 4)
-				brush.light(x, 4, z, 15);
-		for (int x : new int[] {WEST + 7, WEST + 13, WEST + 19})
-			for (int z = NORTH + 3; z < SOUTH - 2; z++)
-				if (z != 2 && z != 3)
-					brush.set(x, CEILING, z, Blocks.SEA_LANTERN);
+				brush.light(x, 4, z, 11);
+		for (int x : new int[] {WEST + 4, WEST + 10, WEST + 16})
+			for (int z : new int[] {6, 10})
+				if (x != WEST + 10 || z > 6)
+					brush.hang(x, CEILING - 2, z, Blocks.LANTERN);
+	}
+
+	private static void column(ShowcaseRunGalleryBrush brush, int x, int z, Direction out) {
+		brush.set(x, 0, z, Blocks.POLISHED_BLACKSTONE);
+		brush.post(x, 1, CEILING, z, Blocks.STRIPPED_DARK_OAK_LOG);
+		brush.bracket(x + out.getStepX(), CEILING, z + out.getStepZ(), Blocks.DARK_OAK_STAIRS, out.getOpposite());
 	}
 
 	/** The way out to the street, its shutter rolled up. */
@@ -85,52 +105,54 @@ final class ShowcaseRunGalleryGarage {
 		for (int z = 1; z <= 9; z++) {
 			for (int y = 0; y <= 4; y++)
 				brush.set(EAST, y, z, Blocks.AIR);
-			brush.set(EAST, 5, z, block("create:industrial_iron_block"));
+			brush.set(EAST, 5, z, log(Blocks.STRIPPED_DARK_OAK_LOG, Axis.Z));
 			brush.set(EAST - 1, 5, z, Blocks.IRON_TRAPDOOR);
-			brush.set(EAST, -1, z, z % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
+			brush.set(EAST, -1, z, Blocks.POLISHED_ANDESITE);
 		}
-		for (int z : new int[] {0, 10})
-			for (int y = 0; y <= 5; y++)
-				brush.set(EAST - 1, y, z, y % 2 == 0 ? Blocks.YELLOW_CONCRETE : Blocks.BLACK_CONCRETE);
 	}
 
-	/** The south wall, that the engine is seen against: a bench under a board of tools, cabinets, and light behind both. */
+	/** The south wall, that the engine is seen against: a bench under a board of tools, cabinets, and a strip of pink light over them. */
 	private static void south(ShowcaseRunGalleryBrush brush) {
 		int z = SOUTH - 1;
 		for (int x = 0; x <= 9; x++) {
-			brush.set(x, 0, z, x % 5 == 0 ? Blocks.POLISHED_BLACKSTONE.defaultBlockState() : casing(CECasingBlocks.ENGINE_LOUVRED_CASING.get(),
+			brush.set(x, 0, z, x % 5 == 0 ? Blocks.DARK_OAK_PLANKS.defaultBlockState() : casing(CECasingBlocks.ENGINE_LOUVRED_CASING.get(),
 				CasingPaint.RED));
 			brush.slab(x, 1, z, Blocks.SPRUCE_SLAB, false);
 			for (int y = 3; y <= 5; y++)
-				brush.set(x, y, SOUTH, y == 3 || y == 5 || x == 0 || x == 9 ? Blocks.STRIPPED_SPRUCE_WOOD : Blocks.LIGHT_GRAY_CONCRETE);
-			brush.set(x, 6, SOUTH, Blocks.PEARLESCENT_FROGLIGHT);
+				brush.set(x, y, SOUTH, y == 4 && x > 0 && x < 9 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : log(Blocks.STRIPPED_DARK_OAK_LOG, Axis.X));
 		}
+		for (int x = 1; x <= 8; x++)
+			brush.set(x, 6, SOUTH, Blocks.PEARLESCENT_FROGLIGHT);
 		String[] tools = {"create:wrench", "create_engines:timing_tool", "create_engines:spark_plug", "create:goggles", "create_engines:bank_builder",
 			"minecraft:shears", "create_engines:piston", "minecraft:spyglass"};
 		for (int i = 0; i < tools.length; i++)
 			ShowcaseRunGalleryProps.tool(brush, 1 + i, 4, z, Direction.NORTH, tools[i]);
-		// Tall cabinets either side, a pile of tyres, drums
-		for (int y = 0; y < 4; y++)
+		// On the bench: a toolbox, a part being worked on, a plant that lives on neglect
+		brush.set(1, 2, z, facing(block("create:red_toolbox"), Direction.NORTH));
+		brush.set(8, 2, z, Blocks.POTTED_FERN);
+		// Tall cabinets on the near side, a pile of tyres and a shelf of cans on the far one
+		for (int y = 0; y < 3; y++)
 			for (int x = -3; x <= -2; x++)
-				brush.set(x, y, z, casing(y == 3 ? CECasingBlocks.ENGINE_CASING.get() : CECasingBlocks.ENGINE_LOUVRED_CASING.get(), CasingPaint.RED));
+				brush.set(x, y, z, casing(CECasingBlocks.ENGINE_LOUVRED_CASING.get(), CasingPaint.RED));
 		for (int[] tyre : new int[][] {{11, 3}, {12, 2}, {13, 3}})
 			for (int y = 0; y < tyre[1]; y++)
-				brush.set(tyre[0], y, z, y % 2 == 0 ? Blocks.BLACK_WOOL : Blocks.BLACK_CONCRETE_POWDER);
+				brush.set(tyre[0], y, z, y % 2 == 0 ? Blocks.BLACK_WOOL : Blocks.COAL_BLOCK);
 		for (int x = 11; x <= 15; x++)
-			brush.slab(x, 5, z, Blocks.SPRUCE_SLAB, true);
-		brush.set(11, 6, z, Blocks.BARREL);
-		brush.set(13, 6, z, block("create_engines:jerry_can"));
-		brush.set(14, 6, z, block("create_engines:jerry_can"));
-		brush.set(15, 6, z, Blocks.BARREL);
+			brush.slab(x, 4, z, Blocks.SPRUCE_SLAB, true);
+		brush.set(11, 5, z, Blocks.BARREL);
+		brush.set(12, 5, z, Blocks.LANTERN);
+		brush.set(13, 5, z, block("create_engines:jerry_can"));
+		brush.set(14, 5, z, block("create_engines:jerry_can"));
+		brush.set(15, 5, z, Blocks.BARREL);
 	}
 
-	/** The wall by the door: a neon sign, and a drinks machine. */
+	/** The wall by the door: a strip of cold light over it, and a drinks machine. */
 	private static void east(ShowcaseRunGalleryBrush brush) {
 		int x = EAST - 1;
 		for (int z = 2; z <= 8; z++)
-			brush.set(EAST, 6, z, Blocks.OCHRE_FROGLIGHT);
-		brush.set(x, 0, 11, Blocks.LIGHT_BLUE_CONCRETE);
-		brush.set(x, 1, 11, Blocks.LIGHT_BLUE_CONCRETE);
+			brush.set(EAST, 6, z, Blocks.SEA_LANTERN);
+		brush.set(x, 0, 11, Blocks.WARPED_PLANKS);
+		brush.set(x, 1, 11, Blocks.WARPED_PLANKS);
 		brush.set(x, 2, 11, Blocks.SEA_LANTERN);
 		brush.sign(x - 1, 1, 11, facing(Blocks.CHERRY_WALL_SIGN, Direction.WEST), true, DyeColor.WHITE, "", "COLD", "DRINKS");
 	}

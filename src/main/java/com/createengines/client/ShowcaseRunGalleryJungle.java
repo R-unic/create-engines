@@ -54,8 +54,12 @@ final class ShowcaseRunGalleryJungle {
 
 	static void build(ShowcaseRunGalleryBrush brush, ServerPlayer player) {
 		ShowcaseRunGalleryEngines.banked(brush, player, Layout.INLINE, 4, new Kit(Fuel.DIESEL, 1, true, 0, false, true, false), Direction.UP, false,
-			new Plinth(Blocks.MOSSY_STONE_BRICKS, Blocks.JUNGLE_PLANKS, Blocks.STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS,
+			new Plinth(Blocks.MOSSY_STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS,
 				Blocks.MOSSY_STONE_BRICK_STAIRS, CasingPaint.ORANGE));
+		brush.set(10, 1, 2, Blocks.DECORATED_POT);
+		brush.set(10, 1, 3, brush.barrel(Direction.WEST));
+		brush.set(9, 1, 2, Blocks.LANTERN);
+		ShowcaseRunGalleryProps.fillLight(brush, 4, 0, 9, 10, 10);
 		temple(brush);
 		water(brush);
 		pillars(brush);

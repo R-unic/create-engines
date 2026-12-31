@@ -46,7 +46,10 @@ final class ShowcaseRunGallery {
 	/** Ticks for the land to be made, from the building to the first picture, and for each picture. */
 	private static final int LOAD = 300;
 	private static final int STARTED = 850;
-	private static final int SHOT = 60;
+	private static final int SHOT = 110;
+	/** The stills are taken at twice the pictures' size each way and shrunk by tools/gallery.py, which smooths every edge and leaf. */
+	private static final int WIDTH = 3840;
+	private static final int HEIGHT = 2160;
 
 	private static final List<ShowcaseRun.Step> STEPS = new ArrayList<>();
 	private static boolean worldRequested;
@@ -76,6 +79,14 @@ final class ShowcaseRunGallery {
 				.set(16);
 			minecraft.options.getSoundSourceOptionInstance(SoundSource.MASTER)
 				.set(0.0);
+			minecraft.getWindow()
+				.setWidth(WIDTH);
+			minecraft.getWindow()
+				.setHeight(HEIGHT);
+			// Twice the size a player has it, for the goggles' read-out
+			minecraft.options.guiScale()
+				.set(7);
+			minecraft.resizeDisplay();
 			server(server -> {
 				for (String rule : new String[] {"sendCommandFeedback false", "doDaylightCycle false", "doWeatherCycle false",
 					"doMobSpawning false", "announceAdvancements false", "randomTickSpeed 0"})
@@ -183,6 +194,7 @@ final class ShowcaseRunGallery {
 	private static void picture(ShowcaseRunGallerySites.Site site, ShowcaseRunGallerySites.View view, int tick) {
 		step(tick, () -> {
 			fov = view.fov();
+			ShowcaseRunGalleryLens.set(view);
 			Minecraft minecraft = Minecraft.getInstance();
 			minecraft.options.hideGui = !view.goggles();
 			server(server -> {
@@ -204,7 +216,7 @@ final class ShowcaseRunGallery {
 		step(tick + SHOT - 4, () -> ShowcaseRun.shot(name + "_b"));
 	}
 
-	static void step(int tick, Runnable action) {
+	private static void step(int tick, Runnable action) {
 		STEPS.add(new ShowcaseRun.Step(tick, action));
 	}
 

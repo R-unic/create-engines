@@ -34,7 +34,7 @@ import net.neoforged.neoforge.fluids.FluidStack;
  */
 final class ShowcaseRunGalleryEngines {
 
-	/** What a plinth is laid in: its rim, the line let into it, its two tiles, and the stairs round it; and the bed plate's paint. */
+	/** What a plinth is laid in: its rim, the course inside it, the two stones of its floor, and the stairs round it; and the bed plate's paint. */
 	record Plinth(Block rim, Block line, Block one, Block other, Block stairs, CasingPaint paint) {
 	}
 
@@ -46,7 +46,7 @@ final class ShowcaseRunGalleryEngines {
 		for (int x = x0; x <= x1; x++)
 			for (int z = z0; z <= z1; z++) {
 				int in = Math.min(Math.min(x - x0, x1 - x), Math.min(z - z0, z1 - z));
-				brush.set(x, 0, z, in == 0 ? of.rim() : in == 1 ? of.line() : (x + z) % 2 == 0 ? of.one() : of.other());
+				brush.set(x, 0, z, in == 0 ? of.rim() : in == 1 ? of.line() : brush.random.nextInt(3) > 0 ? of.one() : of.other());
 			}
 		for (int round = 0; round < 2; round++) {
 			for (int x = x0 - 1; x <= x1 + 1; x++) {
@@ -96,9 +96,9 @@ final class ShowcaseRunGalleryEngines {
 			brush.stairs(x, 1, CZ + 1, of.stairs(), Direction.NORTH);
 			ShowcaseRunFilmHero.sump(brush.level, brush.pos(x, CY - 1, CZ));
 		}
-		brush.set(last + 1, 1, CZ, casing);
+		brush.set(last + 1, 1, CZ, of.rim());
 		if (!kit.instruments())
-			brush.set(last + 1, 2, CZ, casing);
+			brush.set(last + 1, 2, CZ, of.rim());
 		if (flat)
 			for (int x : new int[] {2, last})
 				for (int z : new int[] {CZ - 2, CZ + 2})
@@ -137,7 +137,7 @@ final class ShowcaseRunGalleryEngines {
 		ShowcaseRunBuild.firstEngine(brush.level, brush.at);
 		small(brush, of);
 		ShowcaseRunFilmHero.sump(brush.level, brush.pos(2, 1, 2));
-		brush.set(3, 1, 2, casing(of));
+		brush.set(3, 1, 2, of.rim());
 	}
 
 	/** The twin-rotor engine, on the same. */
@@ -160,7 +160,7 @@ final class ShowcaseRunGalleryEngines {
 		ShowcaseRunFilmHero.sump(brush.level, brush.pos(2, 1, 2));
 		ShowcaseRunFilmHero.sump(brush.level, brush.pos(4, 1, 4));
 		for (int[] under : new int[][] {{3, 2}, {1, 4}, {2, 4}, {3, 4}})
-			brush.set(under[0], 1, under[1], casing(of));
+			brush.set(under[0], 1, under[1], of.rim());
 	}
 
 	/** A single whose air goes through a flow sensor, its cylinder metered to the full. */
@@ -175,7 +175,7 @@ final class ShowcaseRunGalleryEngines {
 		ShowcaseRun.register(brush.at.offset(TestEngine.HEAD), Fuel.DIESEL);
 		small(brush, of);
 		ShowcaseRunFilmHero.sump(brush.level, brush.pos(2, 1, 2));
-		brush.set(3, 1, 2, casing(of));
+		brush.set(3, 1, 2, of.rim());
 	}
 
 	/** A single of precision parts, a governor on its crank holding it at 80 RPM. */
@@ -196,7 +196,7 @@ final class ShowcaseRunGalleryEngines {
 			governor.target.setValue(80);
 		small(brush, of);
 		ShowcaseRunFilmHero.sump(brush.level, brush.pos(2, 1, 2));
-		brush.set(3, 1, 2, casing(of));
+		brush.set(3, 1, 2, of.rim());
 	}
 
 	private static void small(ShowcaseRunGalleryBrush brush, Plinth of) {

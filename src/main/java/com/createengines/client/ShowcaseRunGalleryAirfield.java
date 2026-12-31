@@ -44,7 +44,7 @@ final class ShowcaseRunGalleryAirfield {
 				boolean joint = Math.floorMod(x, 5) == 4 || Math.floorMod(z, 5) == 4;
 				if (patch + 0.25 * random.nextDouble() > 0.85)
 					return Blocks.GRASS_BLOCK.defaultBlockState();
-				return (z == LINE && x > 12 ? Blocks.YELLOW_CONCRETE : joint ? Blocks.ANDESITE : random.nextInt(8) == 0 ? Blocks.STONE
+				return (joint ? Blocks.ANDESITE : random.nextInt(8) == 0 ? Blocks.STONE
 					: Blocks.SMOOTH_STONE).defaultBlockState();
 			}
 			return Blocks.GRASS_BLOCK.defaultBlockState();
@@ -53,8 +53,12 @@ final class ShowcaseRunGalleryAirfield {
 
 	static void build(ShowcaseRunGalleryBrush brush, ServerPlayer player) {
 		ShowcaseRunGalleryEngines.banked(brush, player, Layout.FLAT, 3, new Kit(Fuel.GASOLINE, 0, false, 2, false, true, false), Direction.NORTH, false,
-			new Plinth(Blocks.POLISHED_DEEPSLATE, Blocks.YELLOW_CONCRETE, Blocks.SMOOTH_STONE, Blocks.POLISHED_ANDESITE,
+			new Plinth(Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.POLISHED_ANDESITE, Blocks.SMOOTH_STONE,
 				Blocks.POLISHED_DEEPSLATE_STAIRS, CasingPaint.YELLOW));
+		brush.set(9, 1, 2, brush.barrel(Direction.UP));
+		brush.set(9, 1, 3, brush.barrel(Direction.WEST));
+		brush.set(9, 2, 2, block("create_engines:jerry_can"));
+		ShowcaseRunGalleryProps.cans(brush, 7, 1, 2, 2, Direction.NORTH);
 		hangar(brush);
 		biplane(brush, 16, 4);
 		hut(brush, 15, 30);
@@ -63,9 +67,9 @@ final class ShowcaseRunGalleryAirfield {
 		ShowcaseRunGalleryGround.meadow(brush, PLOT, 0, 40, 0.9, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.DANDELION, Blocks.OXEYE_DAISY);
 	}
 
-	/** Ribbed sheet on iron hoops, open at the front, windows in its back wall. */
+	/** Boards on hoops of dark timber over low brick walls, open at the front, windows in its back wall. */
 	private static void hangar(ShowcaseRunGalleryBrush brush) {
-		Block rib = block("create:industrial_iron_block");
+		Block rib = Blocks.STRIPPED_DARK_OAK_WOOD;
 		Block window = block("create:industrial_iron_window");
 		for (int x = MOUTH; x <= BACK; x++)
 			for (int dz = -HALF - 1; dz <= HALF + 1; dz++) {
@@ -78,16 +82,19 @@ final class ShowcaseRunGalleryAirfield {
 					boolean shell = off <= HALF + 0.8 && off > HALF - 0.35;
 					boolean mouth = x == MOUTH || (x - MOUTH) % 5 == 0;
 					if (shell)
-						brush.set(x, y, z, y == 0 ? Blocks.BRICKS : mouth ? rib : (x - MOUTH) % 5 == 2 && y > 6 ? Blocks.LIGHT_GRAY_STAINED_GLASS
-							: Blocks.LIGHT_GRAY_CONCRETE);
+						brush.set(x, y, z, y == 0 ? Blocks.BRICKS : mouth ? rib : (x - MOUTH) % 5 == 2 && y > 6 ? Blocks.BROWN_STAINED_GLASS
+							: Blocks.SPRUCE_PLANKS);
 					else if (off <= HALF && x == BACK)
 						brush.set(x, y, z, y == 0 ? Blocks.BRICKS : (y == 3 || y == 4 || y == 5) && Math.floorMod(dz, 4) != 0 && Math.abs(dz) < 8 ? window
-							: Blocks.LIGHT_GRAY_CONCRETE);
+							: Math.floorMod(dz, 4) == 0 ? rib : Blocks.SPRUCE_PLANKS);
 				}
 			}
-		// Letters' board over the mouth, girders and lamps under the roof
-		for (int dz = -4; dz <= 4; dz++)
-			brush.set(MOUTH - 1, HALF + 1, LINE + dz, Math.abs(dz) == 4 ? Blocks.RED_CONCRETE : dz % 2 == 0 ? Blocks.WHITE_CONCRETE : Blocks.RED_CONCRETE);
+		// Lamps over the mouth, girders and more lamps under the roof
+		for (int dz : new int[] {-8, -4, 0, 4, 8}) {
+			int y = (int) Math.round(Math.sqrt(HALF * HALF - dz * dz) / 1.05) + 1;
+			brush.set(MOUTH - 1, y, LINE + dz, Blocks.DARK_OAK_FENCE);
+			brush.hang(MOUTH - 1, y - 1, LINE + dz, Blocks.LANTERN);
+		}
 		for (int x = MOUTH + 3; x < BACK; x += 5)
 			for (int dz = -7; dz <= 7; dz++) {
 				brush.set(x, 7, LINE + dz, block("create:metal_girder").defaultBlockState()

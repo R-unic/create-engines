@@ -61,8 +61,13 @@ final class ShowcaseRunGalleryCherry {
 
 	static void build(ShowcaseRunGalleryBrush brush, ServerPlayer player) {
 		ShowcaseRunGalleryEngines.banked(brush, player, Layout.FLAT, 3, Kit.plain(Fuel.GASOLINE), Direction.NORTH, false,
-			new Plinth(Blocks.DARK_OAK_PLANKS, Blocks.MANGROVE_PLANKS, Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.DARK_OAK_STAIRS,
+			new Plinth(Blocks.DARK_OAK_PLANKS, Blocks.SPRUCE_PLANKS, Blocks.POLISHED_DEEPSLATE, Blocks.DEEPSLATE_TILES, Blocks.DARK_OAK_STAIRS,
 				CasingPaint.RED));
+		// A lamp on a stone, and little trees in pots
+		brush.set(9, 1, 2, Blocks.CHISELED_DEEPSLATE);
+		brush.set(9, 2, 2, Blocks.LANTERN);
+		brush.set(8, 1, 2, Blocks.POTTED_CHERRY_SAPLING);
+		brush.set(9, 1, 3, Blocks.POTTED_BAMBOO);
 		water(brush);
 		bridge(brush);
 		house(brush);
