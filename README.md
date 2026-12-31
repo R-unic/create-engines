@@ -59,7 +59,7 @@ in it are blown by an Encased Fan in the design or at an open side of the casing
 unpack and read it. A shaft, pipe, Starter or Pack Controller against it is visibly joined to the engine inside: the
 shaft runs on in through small gearboxes, the pipe as copper pipe, the other two by a conduit. In goggles, looking at a
 part of the miniature reads that part (its sump's oil, a battery's charge, a cylinder's piston), and looking elsewhere
-lists what needs service; a Display Link or a CC: Tweaked computer on any cell reads the whole engine, so one built into a vehicle can be watched from the dashboard. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
+lists what needs service; a wrench held on a part shows its dial, which Ctrl and the wheel set; a Display Link or a CC: Tweaked computer on any cell reads the whole engine, so one built into a vehicle can be watched from the dashboard. Oil and coolant pipe into any face, a pump draws only used oil back out, and a
 bucket or Jerry Can works by hand. With Create: Pipes'n Physics, tanks above or beside a pack fill it and nothing runs back
 out but used oil, through the underside or to a pump sucking on it, and an Oil Sump in the world does the same; heads, rotor housings and Radiators fill
 the same way, and pipes draw nothing back out of them. A tank piped to the engine is the pack's fuel tank, its level seen in the miniature, and other mods' cogwheels, chains, tanks and silos (Create:

@@ -239,6 +239,9 @@ changes how an existing engine behaves says so in its changelog. More on
   walk round the pack to turn where it goes: with a wrench in hand the space is outlined, anything in the way in red. Right-click
   a pack with an empty hand to be told how to start, feed, control and unpack it; its goggles and item tooltips say what it
   unpacks to. With no room at all, load the pack onto the designer and clear it to get the parts back.
+  A pack's dials are set where it stands: hold a wrench on a part of the miniature to see its setting, hold Ctrl and turn the
+  wheel to change it, and right-click to move to the part's next one, so an Oil Sump's Oil Exchange, a Throttle Body's idle
+  or a Governor's speed needs no unpacking. The engine carries on as it was turning.
   Oil and coolant pipe into any face of a pack, whatever side its fuel pipe is on, and a pump on any face draws off the used
   oil of an Oil Sump in the design and nothing else. A bucket or Jerry Can pours in by hand, and an empty Jerry Can takes the
   used oil out.

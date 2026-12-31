@@ -8,6 +8,7 @@ import com.createengines.content.pack.PackService;
 import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.content.pack.PackedPartBlockEntity;
+import com.simibubi.create.AllItems;
 import com.simibubi.create.content.equipment.goggles.GogglesItem;
 
 import net.createmod.catnip.outliner.Outliner;
@@ -23,7 +24,8 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
  * Says which part of a packed engine's miniature the player is on, which its goggles then read, and outlines it. With a part
- * or kit in hand it outlines, too, every part of that pack it would set right. Client only.
+ * or kit in hand it outlines, too, every part of that pack it would set right; with a wrench, the part's dial is
+ * {@link PackDialControl}'s to turn. Client only.
  */
 public final class PackAimPreview {
 
@@ -44,13 +46,18 @@ public final class PackAimPreview {
 		if (last != null && last != pack)
 			last.lookAt(null);
 		last = pack;
-		if (pack == null)
+		if (pack == null) {
+			PackDialControl.aim(null, null);
 			return;
+		}
 		ItemStack held = minecraft.player.getItemInHand(InteractionHand.MAIN_HAND);
 		boolean service = PackService.isServiceItem(held);
+		boolean wrench = AllItems.WRENCH.isIn(held);
+		boolean goggles = GogglesItem.isWearingGoggles(minecraft.player);
 		PackView view = pack.view();
-		if (view == null || pack.casing() == null || !service && !GogglesItem.isWearingGoggles(minecraft.player)) {
+		if (view == null || pack.casing() == null || !service && !wrench && !goggles) {
 			pack.lookAt(null);
+			PackDialControl.aim(null, null);
 			return;
 		}
 		BlockHitResult hit = (BlockHitResult) minecraft.hitResult;
@@ -64,7 +71,8 @@ public final class PackAimPreview {
 			.isAir())
 			cell = null;
 		pack.lookAt(cell);
-		if (cell != null)
+		boolean dialled = PackDialControl.aim(wrench ? pack : null, cell);
+		if (cell != null && (service || goggles || dialled))
 			Outliner.getInstance()
 				.showAABB(BOX, PackAim.box(origin, divisor, cell))
 				.colored(AIMED)

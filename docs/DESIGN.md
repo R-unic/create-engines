@@ -1450,7 +1450,11 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   rebuilt from the snapshot with its motion kept. The server takes the list of wants once a second and sends it when it
   changes (`PackUpkeep`); it also sends the figures of whatever block a player in goggles is looking at, which
   `PackGoggles` draws through that block's own goggle readout. The outline on the aimed block is client only
-  (`PackAimPreview`).
+  (`PackAimPreview`). Dials are set there too: a wrench on a part has the action bar say its setting, Ctrl and the wheel
+  turn it and a use of the wrench moves to the next (`PackDialControl`, the designer's gesture), and the server, which wants
+  the wrench in hand, the right to build and the part within reach, turns it in the engine's own level and takes the design
+  over as a serviced one, rebuilt with its motion kept (`PackDialAction`). The dials are those a blueprint records
+  (`EngineDials`), so a new dial is turned on a pack with no code of its own.
   Advancement: Instrument Panel (`ENGINE_DISPLAYED`, a link reading a running engine). A Display Link has not been set up
   through its screen in play: the GameTest checks that every source is attached to the right blocks.
 - **Sump comparator.** The sump has a second dial, above the Oil Exchange one, that picks which tank a comparator reads:

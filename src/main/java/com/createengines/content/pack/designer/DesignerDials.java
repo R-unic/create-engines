@@ -16,8 +16,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * The value boxes of a block on the designer (a throw's angle, a lobe's, a head's metering), which in the world are set by
- * holding the use key on them. The list is the one a blueprint records ({@link EngineDials}).
+ * The value boxes of a block in a design level (a throw's angle, a lobe's, a head's metering), on the designer or in a
+ * Packed Engine, which in the world are set by holding the use key on them. The list is the one a blueprint records
+ * ({@link EngineDials}).
  */
 public final class DesignerDials {
 
@@ -61,7 +62,7 @@ public final class DesignerDials {
 	}
 
 	/** Moves one dial by {@code steps}: an angle goes round, anything else stops at its ends. Whether it moved. */
-	static boolean move(Level design, BlockPos at, int which, int steps) {
+	public static boolean move(Level design, BlockPos at, int which, int steps) {
 		List<Set> dials = on(design, at);
 		if (which < 0 || which >= dials.size() || Math.abs((long) steps) > MOST_STEPS)
 			return false;
