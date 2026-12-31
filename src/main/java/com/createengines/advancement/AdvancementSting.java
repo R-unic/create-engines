@@ -49,6 +49,7 @@ public final class AdvancementSting {
 		com.createengines.content.blueprint.BlueprintImport.register(registrar);
 		com.createengines.config.WearModeSync.register(registrar);
 		com.createengines.content.pack.designer.DesignerAction.register(registrar);
+		com.createengines.content.pack.PackDialAction.register(registrar);
 	}
 
 	public static void onEarned(AdvancementEvent.AdvancementEarnEvent event) {

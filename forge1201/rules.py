@@ -119,6 +119,8 @@ RULES = [(pattern, SHIM + r'\1') for pattern in SHIMMED] + [
     (r'\bRegistryEntry<[\w.]+(?:<\?>)?,\s*', 'RegistryEntry<'),
     (r'\bcontext\.get\(\)\.content\b', 'context.get().getFluid()'),
     (r'\bgetServerDirectory\(\)(?=\s*\.resolve\()', 'getServerDirectory().toPath()'),
+    # 1.20.1's wheel scrolls one way only
+    (r'\bevent\.getScrollDeltaY\(\)', 'event.getScrollDelta()'),
     (r'\bmodContainer\.registerConfig\(', 'net.minecraftforge.fml.ModLoadingContext.get().registerConfig('),
 
     # packages that moved between NeoForge 21.1 and Forge 47

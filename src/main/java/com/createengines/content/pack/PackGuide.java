@@ -53,6 +53,7 @@ final class PackGuide {
 		say(player, line("pack.help.fluids"), ChatFormatting.GRAY);
 		say(player, line("pack.help.redstone"), ChatFormatting.GRAY);
 		say(player, line("pack.help.look"), ChatFormatting.GRAY);
+		say(player, line("pack.help.dials"), ChatFormatting.GRAY);
 		if (Tuning.wearMode)
 			say(player, line("pack.help.service"), ChatFormatting.GRAY);
 		say(player, line("pack.help.unpack", full.getX(), full.getY(), full.getZ()), ChatFormatting.AQUA);

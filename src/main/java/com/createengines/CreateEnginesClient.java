@@ -75,6 +75,9 @@ public class CreateEnginesClient {
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PackUnpackPreview::onClientTick);
 		// Which part of a packed engine the player is on, for its goggles, and outlined
 		NeoForge.EVENT_BUS.addListener(com.createengines.client.PackAimPreview::onClientTick);
+		// Ctrl and the wheel, or a use of the wrench, on the dial of the part aimed at
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.PackDialControl::onScroll);
+		NeoForge.EVENT_BUS.addListener(com.createengines.client.PackDialControl::onUse);
 		// What the engine notes, loops and starter whirs are aged and rested by
 		NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Pre event) ->
 			com.createengines.content.VoiceClock.tick());

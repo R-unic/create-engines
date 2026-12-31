@@ -43,6 +43,9 @@ final class CEPackLang {
 
 		raw("pack.help.service", "Wear: click a part with a Service Kit or a new part. No need to unpack it");
 		raw("pack.help.look", "Goggles: look at a part of it to read that part");
+		raw("pack.help.dials", "Settings: hold a wrench on a part and turn the wheel with Ctrl held; use the wrench for its next setting");
+		raw("pack.dial", "%1$s: %2$s (Ctrl + wheel)");
+		raw("pack.dial.more", "%1$s: %2$s (Ctrl + wheel, right-click for the next)");
 		raw("goggles.pack.part", "In a %1$s size Packed Engine");
 		raw("goggles.pack.service", "Needs service:");
 		raw("goggles.pack.service.more", "and %1$s more");
