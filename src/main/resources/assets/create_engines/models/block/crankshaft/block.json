@@ -4,9 +4,9 @@
     "axis": "create:block/axis",
     "end": "create:block/axis_top",
     "journal": "create_engines:block/cast_iron",
-    "bearing": "create:block/andesite_casing",
+    "bearing": "create_engines:block/rivet_plate",
     "strap": "create_engines:block/brass",
-    "particle": "create:block/andesite_casing"
+    "particle": "create_engines:block/rivet_plate"
   },
   "elements": [
     {
