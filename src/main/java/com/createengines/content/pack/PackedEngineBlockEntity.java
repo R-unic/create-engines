@@ -57,7 +57,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	private static final int KEEP_EVERY = 10;
 
 	private @Nullable PackedDesign design;
-	private PackSize size = PackSize.HALF;
+	private PackSize size = PackSize.THIRD;
 	/** The cells the pack stands in; null with no design. */
 	private @Nullable PackCasing casing;
 	/** The running engine, built from {@link #design} on the first server tick; never saved, the design is. */
@@ -181,7 +181,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		if (look == null || stands == null)
 			return Shapes.block();
 		BlockPos inside = cell.subtract(stands.corner(worldPosition));
-		VoxelShape shape = look.outline(size, inside);
+		VoxelShape shape = look.outline(size, stands, inside);
 		// The pack's own cell can always be aimed at, wrenched and broken
 		if (shape.isEmpty() && cell.equals(worldPosition))
 			return Shapes.block();
@@ -358,7 +358,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 				return;
 			}
 			if (casing != null)
-				engine.open(level, casing.corner(worldPosition));
+				engine.open(level, casing.origin(worldPosition, size));
 			fittings.started(engine);
 			rebuilds = 0;
 			// The engine's blocks now know which crank they belong to, which drawing them needs
@@ -416,7 +416,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			sendData();
 		if (changed || crankSpeed != 0 && level.getGameTime() % KEEP_EVERY == 0)
 			keep();
-		if (size == PackSize.EIGHTH && level.getGameTime() % 20 == 0 && working(reported))
+		if (size == PackSize.NINTH && level.getGameTime() % 20 == 0 && working(reported))
 			Achievements.award(level, List.of(worldPosition), Milestone.POCKET_POWER);
 	}
 
@@ -602,7 +602,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	/** Takes a design and size from {@link #packedTag}'s form; a damaged or oversized one leaves the block idle, not crashed. */
 	private void readPacked(CompoundTag tag, HolderLookup.Provider registries) {
 		int saved = tag.getInt("PackSize");
-		size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
+		size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.THIRD;
 		stopEngine();
 		refused = false;
 		newLook();
@@ -672,7 +672,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		publishedLoad = SavedNumbers.read(tag, "PackLoad", 0);
 		if (clientPacket) {
 			int saved = tag.getInt("PackSize");
-			size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
+			size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.THIRD;
 		} else if (tag.contains("Design", Tag.TAG_COMPOUND))
 			readPacked(tag, registries);
 		if (clientPacket)

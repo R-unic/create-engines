@@ -127,7 +127,7 @@ public class PackedEngineItem extends BlockItem {
 		if (packed == null || !packed.contains("Design", Tag.TAG_COMPOUND))
 			return null;
 		int saved = packed.getInt("PackSize");
-		PackSize size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
+		PackSize size = saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.THIRD;
 		try {
 			HolderLookup.Provider registries = context.getLevel()
 				.registryAccess();

@@ -69,7 +69,7 @@ public final class PackPlan {
 	/** The size the pack is built at. */
 	public static PackSize size(CompoundTag tag) {
 		int saved = tag.getInt(SIZE);
-		return saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.HALF;
+		return saved >= 0 && saved < PackSize.values().length ? PackSize.values()[saved] : PackSize.THIRD;
 	}
 
 	/** Every kind of part, in the order they are fitted; empty if any of them is not an item of this game. */

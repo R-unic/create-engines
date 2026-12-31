@@ -6,7 +6,7 @@
       "conditions": {
         "items": [
           {
-            "items": "create_engines:half_pack_casing"
+            "items": "create_engines:third_pack_casing"
           }
         ]
       }
@@ -14,7 +14,7 @@
   },
   "rewards": {
     "recipes": [
-      "create_engines:quarter_pack_casing"
+      "create_engines:fifth_pack_casing"
     ]
   }
 }

@@ -21,16 +21,17 @@ public final class PackOutline {
 	 * The boxes of one cell of the casing, counted from the cell's own corner.
 	 *
 	 * @param design  the design's boxes, counted from the design's lowest corner, in full-size blocks
+	 * @param inset   how far in from the casing's lowest corner the design's stands, {@code {x, y, z}} in full-size blocks
 	 * @param divisor the pack size's divisor
 	 * @param cell    the cell's place in the casing, {@code {x, y, z}}
 	 */
-	public static List<double[]> cell(List<double[]> design, int divisor, int[] cell) {
+	public static List<double[]> cell(List<double[]> design, int[] inset, int divisor, int[] cell) {
 		List<double[]> boxes = new ArrayList<>();
 		next: for (double[] full : design) {
 			double[] box = new double[6];
 			for (int axis = 0; axis < 3; axis++) {
-				double low = Math.max(0, full[axis] / divisor - cell[axis]);
-				double high = Math.min(1, full[axis + 3] / divisor - cell[axis]);
+				double low = Math.max(0, (full[axis] + inset[axis]) / divisor - cell[axis]);
+				double high = Math.min(1, (full[axis + 3] + inset[axis]) / divisor - cell[axis]);
 				if (high <= low)
 					continue next;
 				box[axis] = Math.floor(low * GRID + 1e-6) / GRID;

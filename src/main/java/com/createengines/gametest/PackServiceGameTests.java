@@ -65,7 +65,7 @@ public class PackServiceGameTests {
 	private static PackedEngineBlockEntity pack(GameTestHelper helper, boolean wear) {
 		GameTestConfig.wearMode(wear);
 		GameTestConfig.wearRate(0);
-		return PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		return PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.THIRD);
 	}
 
 	/** The design's block of {@code type}, as it runs, and its place in the design. */
@@ -89,7 +89,7 @@ public class PackServiceGameTests {
 	/** Uses what the player holds on the top of the miniature's block {@code cell}, as a click in the world would. */
 	private static void click(GameTestHelper helper, PackedEngineBlockEntity pack, Player player, BlockPos cell) {
 		AABB box = PackAim.box(pack.casing()
-			.corner(pack.getBlockPos()), pack.size()
+			.origin(pack.getBlockPos(), pack.size()), pack.size()
 				.divisor(), cell);
 		Vec3 point = new Vec3(box.getCenter().x, box.maxY, box.getCenter().z);
 		BlockPos at = BlockPos.containing(box.getCenter());
@@ -273,7 +273,7 @@ public class PackServiceGameTests {
 				helper.assertTrue(EngineStats.wear(level, asked) > 0, "and the engine's total");
 				helper.assertTrue(EngineStats.packed(level, asked)
 					.get("size")
-					.equals("half"), "and its size");
+					.equals("third"), "and its size");
 				helper.assertTrue(EngineApi.viewAt(level, asked)
 					.isPresent(), "The addon API sees a pack as an engine");
 				helper.assertTrue(!EngineApi.firingOrder(level, asked)

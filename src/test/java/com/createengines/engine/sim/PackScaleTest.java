@@ -14,7 +14,7 @@ import com.createengines.content.pack.PackSize;
 /**
  * Benchtop designer (docs/ROADMAP-3.0.md): a packed engine's size is applied to each cylinder from outside the simulation,
  * as {@link PartStats} scales, and to the block's heat as a share of its surface. This holds that the scales of each size
- * (1/2, 1/4 and 1/8) are accepted by {@link CylinderSpec} and give an engine that runs at the output share the size
+ * (1/3, 1/5 and 1/9) are accepted by {@link CylinderSpec} and give an engine that runs at the output share the size
  * promises.
  */
 class PackScaleTest {
@@ -74,7 +74,7 @@ class PackScaleTest {
 
 	@Test
 	void theScalesAPackNeedsPassTheSpecAndAreNeverClampedAwayFromWhatWasAsked() {
-		for (double size : new double[] {0.5, 0.25, 0.125}) {
+		for (double size : new double[] {1 / 3.0, 0.2, 1 / 9.0}) {
 			CylinderSpec spec = at(size).apply(CylinderSpec.CRUDE);
 			assertEquals(CylinderSpec.CRUDE.displacement() * size, spec.displacement(), 1e-12);
 			assertEquals(CylinderSpec.CRUDE.maxFuelPerShot() * size, spec.maxFuelPerShot(), 1e-12);

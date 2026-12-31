@@ -55,7 +55,7 @@ designer        3.75   engine at=13.75 screen | And test it before you pack it
 
 chapter Packed engines
 shop_near       2.5    in=shut at=0.0 act=packed lift=1.25 | Pack a whole engine into one block
-shop_near       2.5    at=2.5 lift=1.25 | A quarter the size, and still running
+shop_near       2.5    at=2.5 lift=1.25 | A fifth the size, and still running
 pack_control    3.75   engine at=0.75 lift=1.25 | Control it with redstone
 truck_bay       2.5    in=whip engine at=0.5 lift=1.35 | Small enough to fit under a hood
 truck_engine    2.5    at=5.0 | +

@@ -16,10 +16,10 @@ import net.minecraft.world.item.Item;
  */
 public final class CEPackItems {
 
-	public static final ItemEntry<Item> HALF_PACK_CASING = casingItem("half_pack_casing", "Half-Size Pack Casing", PackSize.HALF);
-	public static final ItemEntry<Item> QUARTER_PACK_CASING = casingItem("quarter_pack_casing", "Quarter-Size Pack Casing",
-		PackSize.QUARTER);
-	public static final ItemEntry<Item> EIGHTH_PACK_CASING = casingItem("eighth_pack_casing", "Eighth-Size Pack Casing", PackSize.EIGHTH);
+	public static final ItemEntry<Item> THIRD_PACK_CASING = casingItem("third_pack_casing", "Third-Size Pack Casing", PackSize.THIRD);
+	public static final ItemEntry<Item> FIFTH_PACK_CASING = casingItem("fifth_pack_casing", "Fifth-Size Pack Casing",
+		PackSize.FIFTH);
+	public static final ItemEntry<Item> NINTH_PACK_CASING = casingItem("ninth_pack_casing", "Ninth-Size Pack Casing", PackSize.NINTH);
 
 	/** A design as the designer printed it: what a Deployer holds to a casing, or a player to the designer. */
 	public static final ItemEntry<Item> ENGINE_PLAN = REGISTRATE.item("engine_plan", p -> (Item) new EnginePlanItem(p))
@@ -44,9 +44,9 @@ public final class CEPackItems {
 	/** The casing a pack of this size is built into, and gives back. */
 	public static Item casing(PackSize size) {
 		return switch (size) {
-			case HALF -> HALF_PACK_CASING.get();
-			case QUARTER -> QUARTER_PACK_CASING.get();
-			case EIGHTH -> EIGHTH_PACK_CASING.get();
+			case THIRD -> THIRD_PACK_CASING.get();
+			case FIFTH -> FIFTH_PACK_CASING.get();
+			case NINTH -> NINTH_PACK_CASING.get();
 		};
 	}
 

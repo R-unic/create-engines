@@ -50,7 +50,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class BenchtopDesignerBlock extends Block implements IWrenchable, IBE<BenchtopDesignerBlockEntity> {
 
-	/** Index into {@link PackSize#values}: 0 is 1/2, 1 is 1/4, 2 is 1/8. */
+	/** Index into {@link PackSize#values}: 0 is 1/3, 1 is 1/5, 2 is 1/9. */
 	public static final IntegerProperty SIZE = IntegerProperty.create("size", 0, PackSize.values().length - 1);
 
 	/** The side the drawer is on; the screen stands at the other. */

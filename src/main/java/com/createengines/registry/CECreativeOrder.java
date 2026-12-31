@@ -74,7 +74,7 @@ public final class CECreativeOrder {
 		section("tools",
 			row("timing_tool", "headphones", "dyno", "black_box", "service_kit", "creative_service_kit", "maker_plate"),
 			row("blueprint", "framed_blueprint", "bank_builder", "benchtop_designer", "engine_plan"),
-			row("half_pack_casing", "quarter_pack_casing", "eighth_pack_casing", "engine_assembly", "packed_engine",
+			row("third_pack_casing", "fifth_pack_casing", "ninth_pack_casing", "engine_assembly", "packed_engine",
 				"pack_controller")),
 
 		// Decoration. The encased shafts and cogwheels have no item of their own, but keep a place in case one gets one

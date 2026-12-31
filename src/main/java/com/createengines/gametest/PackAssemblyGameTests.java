@@ -153,7 +153,7 @@ public class PackAssemblyGameTests {
 			.blocks()
 			.size() == recorded.parts(), "The design stays on the designer");
 		var tag = PackPlan.read(first(player, CEPackItems.ENGINE_PLAN.get()));
-		helper.assertTrue(PackPlan.size(tag) == PackSize.HALF && PackPlan.total(tag) >= recorded.parts(),
+		helper.assertTrue(PackPlan.size(tag) == PackSize.THIRD && PackPlan.total(tag) >= recorded.parts(),
 			"The plan is of the designer's size and bills every block and part: " + PackPlan.total(tag));
 		helper.succeed();
 	}
@@ -170,23 +170,23 @@ public class PackAssemblyGameTests {
 		helper.assertTrue(parts == PackPlan.total(tag), "The pockets hold the bill: " + parts);
 		helper.assertTrue(!DesignerAssembly.build(player, designer, plan) && everything(player) == parts, "With no casing nothing is taken");
 		player.getInventory()
-			.add(new ItemStack(CEPackItems.QUARTER_PACK_CASING.get()));
+			.add(new ItemStack(CEPackItems.FIFTH_PACK_CASING.get()));
 		helper.assertTrue(!DesignerAssembly.build(player, designer, plan), "A casing of another size does not do");
 		player.getInventory()
-			.add(new ItemStack(CEPackItems.HALF_PACK_CASING.get()));
+			.add(new ItemStack(CEPackItems.THIRD_PACK_CASING.get()));
 		helper.assertTrue(DesignerAssembly.build(player, designer, plan), "With every part and its casing it is built");
-		helper.assertTrue(everything(player) == 2 && count(player, CEPackItems.QUARTER_PACK_CASING.get()) == 1,
+		helper.assertTrue(everything(player) == 2 && count(player, CEPackItems.FIFTH_PACK_CASING.get()) == 1,
 			"The pack and the other casing are all that is left: " + everything(player));
 		helper.assertTrue(plan.getCount() == 1, "The plan is kept");
 
 		ItemStack pack = first(player, CEPackBlocks.PACKED_ENGINE.asItem());
 		CompoundTag packed = pack.get(CEComponents.PACKED_DESIGN.get());
-		helper.assertTrue(packed != null && packed.getInt("PackSize") == PackSize.HALF.ordinal(), "It is a pack of the plan's size");
+		helper.assertTrue(packed != null && packed.getInt("PackSize") == PackSize.THIRD.ordinal(), "It is a pack of the plan's size");
 		PackedDesign design = PackedDesign.load(packed.getCompound("Design"), helper.getLevel()
 			.registryAccess());
 		helper.assertTrue(design.entries()
 			.size() == recorded.parts(), "holding every block");
-		helper.assertTrue(PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.HALF) != null,
+		helper.assertTrue(PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.THIRD) != null,
 			"and it starts as an engine");
 		helper.succeed();
 	}
@@ -217,8 +217,8 @@ public class PackAssemblyGameTests {
 	public static void everyStepTakesTheNextNewPartAndAHalfBuiltEngineComesApart(GameTestHelper helper) throws BlueprintException {
 		ItemStack plan = printed(helper, recordedTestEngine(helper));
 		var tag = PackPlan.read(plan);
-		ItemStack casing = new ItemStack(CEPackItems.HALF_PACK_CASING.get());
-		helper.assertTrue(PackAssemblyRecipes.step(new ItemStack(CEPackItems.EIGHTH_PACK_CASING.get()), plan)
+		ItemStack casing = new ItemStack(CEPackItems.THIRD_PACK_CASING.get());
+		helper.assertTrue(PackAssemblyRecipes.step(new ItemStack(CEPackItems.NINTH_PACK_CASING.get()), plan)
 			.isEmpty(), "A casing of another size starts nothing");
 		helper.assertTrue(PackAssemblyRecipes.step(casing, new ItemStack(CEPackItems.ENGINE_PLAN.get()))
 			.isEmpty(), "A plan with nothing on it starts nothing");
@@ -239,7 +239,7 @@ public class PackAssemblyGameTests {
 		Player player = player(helper, GameType.SURVIVAL);
 		ItemStack half = third.copy();
 		helper.assertTrue(DesignerAssembly.dismantle(player, half) && half.isEmpty(), "A half-built engine comes apart");
-		helper.assertTrue(everything(player) == 4 && count(player, CEPackItems.HALF_PACK_CASING.get()) == 1,
+		helper.assertTrue(everything(player) == 4 && count(player, CEPackItems.THIRD_PACK_CASING.get()) == 1,
 			"giving its casing and the three parts in it: " + everything(player));
 
 		ItemStack current = made;
@@ -281,7 +281,7 @@ public class PackAssemblyGameTests {
 		huge.put("Parts", parts);
 		stack.set(CEComponents.ENGINE_PLAN.get(), huge);
 		helper.assertTrue(PackPlan.read(stack) == null, "and so do counts no design could have");
-		helper.assertTrue(PackAssemblyRecipes.step(new ItemStack(CEPackItems.HALF_PACK_CASING.get()), stack)
+		helper.assertTrue(PackAssemblyRecipes.step(new ItemStack(CEPackItems.THIRD_PACK_CASING.get()), stack)
 			.isEmpty(), "A blank plan starts nothing");
 		helper.succeed();
 	}
@@ -309,7 +309,7 @@ public class PackAssemblyGameTests {
 		int start = 5;
 		helper.runAfterDelay(start, () -> {
 			hold(helper, plan.copy());
-			depot.setHeldItem(new TransportedItemStack(new ItemStack(CEPackItems.HALF_PACK_CASING.get())));
+			depot.setHeldItem(new TransportedItemStack(new ItemStack(CEPackItems.THIRD_PACK_CASING.get())));
 			// A speed set by hand, with no network behind it, is cleared again within 60 ticks: keep it turning
 			EveryTick.run(helper, () -> deployer.setSpeed(32));
 		});

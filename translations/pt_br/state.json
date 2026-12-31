@@ -405,10 +405,6 @@
       "h": "227be2c43fa4",
       "t": "Potência de Bolso"
     },
-    "advancement.create_engines.power.pocket_power.desc": {
-      "h": "5e423e626b90",
-      "t": "Coloque um Motor Compactado de tamanho 1/8 para funcionar, carregando pelo menos metade da carga que suporta."
-    },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
       "t": "Usina de Energia"
@@ -1336,14 +1332,6 @@
     "create_engines.designer.help.take_part.key": {
       "h": "9f7c05b6d21f",
       "t": "Shift + clique com o botão direito"
-    },
-    "create_engines.designer.help.turn": {
-      "h": "ce2a9c8e378d",
-      "t": "Girar o que segura ou aponta"
-    },
-    "create_engines.designer.help.turn.key": {
-      "h": "8c2574892063",
-      "t": "R"
     },
     "create_engines.designer.help.undo": {
       "h": "79c1cc4152d8",
@@ -4513,10 +4501,6 @@
       "h": "b0b783ebd6e3",
       "t": "O Projetista de Bancada é onde um motor é compactado. Use um Esquema gravado nele para compactar esse motor em um Motor Compactado, retirando as peças do seu inventário."
     },
-    "create_engines.ponder.benchtop_designer.text_2": {
-      "h": "6dd3bbf6a030",
-      "t": "Use-o com a mão vazia para construir um motor diretamente no projetista e agache-se para alterar o tamanho: metade, um quarto ou um oitavo. Apenas um motor é compactado por vez, e qualquer item que não faça parte dele será recusado, identificando os blocos."
-    },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
       "t": "A Caixa-preta"
@@ -7313,10 +7297,6 @@
       "h": "96a3b328c09e",
       "t": "Balde de Diesel"
     },
-    "item.create_engines.eighth_pack_casing": {
-      "h": "7576c0e9874d",
-      "t": "Revestimento de Compactação de 1/8"
-    },
     "item.create_engines.engine_assembly": {
       "h": "ae6f9db090ec",
       "t": "Motor em Montagem"
@@ -7348,10 +7328,6 @@
     "item.create_engines.glycerin_bucket": {
       "h": "61d7cf52b546",
       "t": "Balde de Glicerina"
-    },
-    "item.create_engines.half_pack_casing": {
-      "h": "d1c7405d9406",
-      "t": "Revestimento de Compactação de 1/2"
     },
     "item.create_engines.headphones": {
       "h": "c3dcca903695",
@@ -7456,10 +7432,6 @@
     "item.create_engines.precision_rotor": {
       "h": "43926b97861a",
       "t": "Rotor de Precisão"
-    },
-    "item.create_engines.quarter_pack_casing": {
-      "h": "372a1d54fce2",
-      "t": "Revestimento de Compactação de 1/4"
     },
     "item.create_engines.rotor": {
       "h": "a70a491eb877",

@@ -118,7 +118,7 @@ def write_all():
 CLEAR = (0, 0, 0, 0)
 
 # The casings' outlines by size: the box's edge in pixels, so a smaller size is a visibly smaller casing
-CASING_EDGES = {"half_pack_casing": 14, "quarter_pack_casing": 11, "eighth_pack_casing": 8}
+CASING_EDGES = {"third_pack_casing": 14, "fifth_pack_casing": 11, "ninth_pack_casing": 8}
 
 
 def casing_item(edge):
@@ -164,7 +164,7 @@ def engine_plan():
 
 
 def engine_assembly():
-    """A half-size casing with its front off: two pistons stand in the hollow and the third bore is still empty."""
+    """A third-size casing with its front off: two pistons stand in the hollow and the third bore is still empty."""
     rows = casing_item(14)
     for x in (4, 7):
         for y in range(5, 8):

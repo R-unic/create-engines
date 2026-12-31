@@ -66,7 +66,7 @@ public final class CEPackBlocks {
 			.register();
 
 	/** The designer's model for each size, the model engine on it smaller at each. */
-	private static final String[] DESIGNER_MODELS = {"block", "block_quarter", "block_eighth"};
+	private static final String[] DESIGNER_MODELS = {"block", "block_fifth", "block_ninth"};
 
 	/** Where a design is packed: a recorded Blueprint used on it packs that engine at the size it is set to. */
 	public static final BlockEntry<BenchtopDesignerBlock> BENCHTOP_DESIGNER =

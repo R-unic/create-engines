@@ -17,19 +17,21 @@ public final class PackAim {
 	private PackAim() {
 	}
 
-	/** The design's block, counted from its lowest corner, that a hit at {@code point} on {@code face} of a pack is on. */
-	public static BlockPos cell(BlockPos casingCorner, int divisor, Vec3 point, Direction face) {
-		return BlockPos.containing((point.x - casingCorner.getX()) * divisor - face.getStepX() * INTO,
-			(point.y - casingCorner.getY()) * divisor - face.getStepY() * INTO,
-			(point.z - casingCorner.getZ()) * divisor - face.getStepZ() * INTO);
+	/**
+	 * The design's block, counted from its lowest corner, that a hit at {@code point} on {@code face} of a pack is on, with that
+	 * corner drawn at {@code origin} ({@link PackCasing#origin}).
+	 */
+	public static BlockPos cell(Vec3 origin, int divisor, Vec3 point, Direction face) {
+		return BlockPos.containing((point.x - origin.x) * divisor - face.getStepX() * INTO,
+			(point.y - origin.y) * divisor - face.getStepY() * INTO, (point.z - origin.z) * divisor - face.getStepZ() * INTO);
 	}
 
 	/** Where in the world the design's block {@code cell} is drawn. */
-	public static AABB box(BlockPos casingCorner, int divisor, BlockPos cell) {
+	public static AABB box(Vec3 origin, int divisor, BlockPos cell) {
 		double size = 1.0 / divisor;
-		double x = casingCorner.getX() + cell.getX() * size;
-		double y = casingCorner.getY() + cell.getY() * size;
-		double z = casingCorner.getZ() + cell.getZ() * size;
+		double x = origin.x + cell.getX() * size;
+		double y = origin.y + cell.getY() * size;
+		double z = origin.z + cell.getZ() * size;
 		return new AABB(x, y, z, x + size, y + size, z + size);
 	}
 }

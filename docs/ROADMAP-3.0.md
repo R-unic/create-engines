@@ -4120,6 +4120,19 @@ Stages (each one ships and commits alone):
    a clamped conduit. Fittings are less thinned on small packs, turn a pixel further in, and the outline follows the new
    shapes (`tools/models/pack_fitting.py`). Looked at by `runVisualSmokeTestPacks` (`packs_fittings_*`).
 
+   **Odd sizes, and the miniature centred (author, 2026-12-30: "can we get odd fractions for sizes so that minis can be
+   centered").** 1/2, 1/4 and 1/8 are replaced by **1/3, 1/5 and 1/9** (the author's choice), so the entries above that name the old
+   sizes are history. A cell of an odd size has a block of the design in its middle; an even one has a seam there. The design
+   used to stand in its casing's lowest corner. It now stands in from it by whole blocks of the design (`PackCasing.inset`,
+   `PackSize.inset`): across the shaft, with the shaft as near the middle of the pack's block as it gets without another cell;
+   along the shaft, and with no shaft, in the middle; always on the floor. Five wide at 1/3 (two cells) cannot have its middle crank
+   lined up, and its fitting takes the step. Figures follow the old curve to the new sizes (the author's choice): output 44 / 29 /
+   18%, fuel +15 / +24 / +38%, cooling 0.18 / 0.13 / 0.08. The stage 5 rule, that a half pack must not beat the twin rotary which
+   fills the same room, has no size left to hold at: a third-size four takes 3 cells to the rotary's 16. `PackHeatTest` now holds that it
+   does not out-work the rotary at all. The casings are `third_pack_casing`, `fifth_pack_casing` and `ninth_pack_casing`. Packs are in
+   no release, so nothing is migrated: a pack from a development world keeps its step and takes the new size of it. Tests:
+   `PackSizeTest`, `PackOutlineTest`, `theShaftStandsInTheMiddleOfItsBlock`; looked at by `runVisualSmokeTestPacks`.
+
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 

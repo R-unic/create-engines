@@ -542,10 +542,6 @@
       "h": "227be2c43fa4",
       "t": "Cep Boyut Güç"
     },
-    "advancement.create_engines.power.pocket_power.desc": {
-      "h": "5e423e626b90",
-      "t": "Sekizde bir boyutlu bir Paketlenmiş Motoru işe koy ve taşıyabileceği yükün en az yarısını taşımasını sağla."
-    },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
       "t": "Güç Santrali"
@@ -1473,14 +1469,6 @@
     "create_engines.designer.help.take_part.key": {
       "h": "9f7c05b6d21f",
       "t": "Shift + sağ tık"
-    },
-    "create_engines.designer.help.turn": {
-      "h": "ce2a9c8e378d",
-      "t": "Tuttuğunu veya doğrulttuğunu döndür"
-    },
-    "create_engines.designer.help.turn.key": {
-      "h": "8c2574892063",
-      "t": "R"
     },
     "create_engines.designer.help.undo": {
       "h": "79c1cc4152d8",
@@ -4650,10 +4638,6 @@
       "h": "b0b783ebd6e3",
       "t": "Tezgâh Üstü Tasarımcı bir motorun paketlendiği yerdir. Üzerinde kaydedilmiş bir Tasarı kullan ve parçaları senden alarak o motoru bir Paketlenmiş Motora paketlesin."
     },
-    "create_engines.ponder.benchtop_designer.text_2": {
-      "h": "6dd3bbf6a030",
-      "t": "Doğrudan tasarımcı üzerinde bir motor inşa etmek için boş bir elle kullan ve boyutu değiştirmek için çömel: yarım, çeyrek veya sekizde bir. Aynı anda yalnızca bir motor paketlenir ve o motorun parçası olmayan her şey, blok isimleri belirtilerek reddedilir."
-    },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
       "t": "Kara Kutu"
@@ -7450,10 +7434,6 @@
       "h": "96a3b328c09e",
       "t": "Dizel Kovası"
     },
-    "item.create_engines.eighth_pack_casing": {
-      "h": "7576c0e9874d",
-      "t": "Sekizde Bir Boyutlu Paket Kaplaması"
-    },
     "item.create_engines.engine_assembly": {
       "h": "ae6f9db090ec",
       "t": "Montajdaki Motor"
@@ -7485,10 +7465,6 @@
     "item.create_engines.glycerin_bucket": {
       "h": "61d7cf52b546",
       "t": "Gliserin Kovası"
-    },
-    "item.create_engines.half_pack_casing": {
-      "h": "d1c7405d9406",
-      "t": "Yarı Boyutlu Paket Kaplaması"
     },
     "item.create_engines.headphones": {
       "h": "c3dcca903695",
@@ -7593,10 +7569,6 @@
     "item.create_engines.precision_rotor": {
       "h": "43926b97861a",
       "t": "Hassas Rotor"
-    },
-    "item.create_engines.quarter_pack_casing": {
-      "h": "372a1d54fce2",
-      "t": "Çeyrek Boyutlu Paket Kaplaması"
     },
     "item.create_engines.rotor": {
       "h": "a70a491eb877",

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "S": {
+      "item": "create:sturdy_sheet"
+    },
+    "Q": {
+      "item": "create_engines:fifth_pack_casing"
+    },
+    "P": {
+      "item": "create:precision_mechanism"
+    }
+  },
+  "pattern": [
+    "S",
+    "Q",
+    "P"
+  ],
+  "result": {
+    "count": 1,
+    "id": "create_engines:ninth_pack_casing"
+  }
+}

@@ -134,7 +134,7 @@ public class PackDesignLevelGameTests {
 	@GameTest(template = "empty", batch = "pack-design-level", timeoutTicks = 600)
 	public static void aPacksOwnEngineIsNotReportedToListeners(GameTestHelper helper) {
 		PackedDesign design = PackedEngineGameTests.design(helper);
-		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(new BlockPos(0, 1, 0)), design, PackSize.HALF);
+		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(new BlockPos(0, 1, 0)), design, PackSize.THIRD);
 		helper.assertTrue(pack != null, "The design should start");
 		List<Event> heard = new ArrayList<>();
 		// Lambdas, not method references: the bus reads which event each one wants from its parameter
@@ -159,7 +159,7 @@ public class PackDesignLevelGameTests {
 	/** A pack that is broken leaves nothing of its level in Create's table of rotation networks, which is kept for the whole session. */
 	@GameTest(template = "empty", timeoutTicks = 200)
 	public static void aPackThatIsGoneIsForgottenByCreate(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper), PackSize.THIRD);
 		helper.runAtTickTime(60, () -> {
 			var level = pack.engine()
 				.level();

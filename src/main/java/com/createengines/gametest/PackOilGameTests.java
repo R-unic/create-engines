@@ -90,7 +90,7 @@ public class PackOilGameTests {
 		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState()
 			.setValue(DirectionalKineticBlock.FACING, Direction.EAST));
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
-		pack.pack(design, PackSize.HALF);
+		pack.pack(design, PackSize.THIRD);
 		return pack;
 	}
 

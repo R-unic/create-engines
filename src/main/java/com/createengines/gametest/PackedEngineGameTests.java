@@ -85,13 +85,13 @@ public class PackedEngineGameTests {
 
 	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)
 	public static void aPackGearedDownOffersTheStressItsEngineMakes(GameTestHelper helper) {
-		sameStress(helper, run(helper, design(helper), PackSize.HALF), 0.5f);
+		sameStress(helper, run(helper, design(helper), PackSize.THIRD), 0.5f);
 		helper.succeed();
 	}
 
 	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)
 	public static void aPackGearedUpOffersTheStressItsEngineMakes(GameTestHelper helper) {
-		sameStress(helper, run(helper, gearedUp(helper), PackSize.HALF), 2);
+		sameStress(helper, run(helper, gearedUp(helper), PackSize.THIRD), 2);
 		helper.succeed();
 	}
 
@@ -111,8 +111,8 @@ public class PackedEngineGameTests {
 	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)
 	public static void twoPacksOfOneDesignKeepTheirOwnFuel(GameTestHelper helper) {
 		PackedDesign design = design(helper);
-		PackedEngine first = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.HALF);
-		PackedEngine second = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.HALF);
+		PackedEngine first = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.THIRD);
+		PackedEngine second = PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), design, PackSize.THIRD);
 		helper.assertTrue(first != null && second != null, "Both packs start");
 		helper.assertTrue(first.level() != second.level(), "Each pack has a level of its own");
 		var head = headOf(first);
@@ -140,7 +140,7 @@ public class PackedEngineGameTests {
 	public static void aDesignWithNoEngineDoesNotStart(GameTestHelper helper) {
 		helper.setBlock(BlockPos.ZERO, Blocks.STONE);
 		PackedDesign stone = PackedDesign.capture(helper.getLevel(), List.of(helper.absolutePos(BlockPos.ZERO)));
-		helper.assertTrue(PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), stone, PackSize.HALF) == null,
+		helper.assertTrue(PackedEngine.start(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), stone, PackSize.THIRD) == null,
 			"A design with no engine in it does not start");
 		helper.succeed();
 	}

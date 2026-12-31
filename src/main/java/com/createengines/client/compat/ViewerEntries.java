@@ -51,8 +51,8 @@ public final class ViewerEntries {
 	/** Every fuel the engines know of: ours, and any other mod's that a tag or a data map entry makes one. */
 	/** The designer and what a Deployer line builds a pack from: no recipe file says those steps, so they share one page of words. */
 	public static List<ItemStack> packing() {
-		return List.of(CEPackBlocks.BENCHTOP_DESIGNER.asStack(), new ItemStack(CEPackItems.HALF_PACK_CASING.get()),
-			new ItemStack(CEPackItems.QUARTER_PACK_CASING.get()), new ItemStack(CEPackItems.EIGHTH_PACK_CASING.get()),
+		return List.of(CEPackBlocks.BENCHTOP_DESIGNER.asStack(), new ItemStack(CEPackItems.THIRD_PACK_CASING.get()),
+			new ItemStack(CEPackItems.FIFTH_PACK_CASING.get()), new ItemStack(CEPackItems.NINTH_PACK_CASING.get()),
 			new ItemStack(CEPackItems.ENGINE_PLAN.get()), new ItemStack(CEPackItems.ENGINE_ASSEMBLY.get()));
 	}
 

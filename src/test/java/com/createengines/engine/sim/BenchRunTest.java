@@ -88,7 +88,7 @@ class BenchRunTest {
 		SustainedRating full = forecast(four(null));
 		assertTrue(full.held() > 0.98, "The full-size engine keeps " + full.held());
 		assertTrue(full.temperature() < Thermal.HOT, "and runs at " + full.temperature());
-		SustainedRating packed = forecast(four(PackSize.QUARTER));
+		SustainedRating packed = forecast(four(PackSize.FIFTH));
 		assertTrue(packed.held() < 0.92, "A quarter pack keeps " + packed.held());
 		assertTrue(packed.temperature() > Thermal.OVERHEATING, "since it runs at " + packed.temperature());
 		assertTrue(packed.fresh() > 0 && packed.fresh() < full.fresh());
@@ -96,7 +96,7 @@ class BenchRunTest {
 
 	@Test
 	void theForecastIsNotSaidBeforeTheRunIsOver() {
-		SustainedRating rating = new SustainedRating(four(PackSize.QUARTER), RPM);
+		SustainedRating rating = new SustainedRating(four(PackSize.FIFTH), RPM);
 		assertFalse(rating.advance(10));
 		assertEquals(1, rating.held());
 		assertEquals(0, rating.fresh());
@@ -105,8 +105,8 @@ class BenchRunTest {
 
 	@Test
 	void aRadiatorHelpsAndNothingIsTakenFromTheEngineItself() {
-		double bare = forecast(four(PackSize.QUARTER)).held();
-		EngineSimulation engine = four(PackSize.QUARTER);
+		double bare = forecast(four(PackSize.FIFTH)).held();
+		EngineSimulation engine = four(PackSize.FIFTH);
 		Counted radiator = new Counted();
 		engine.setRadiators(radiator);
 		double temperature = engine.thermal()
@@ -206,7 +206,7 @@ class BenchRunTest {
 
 	@Test
 	void theForecastStartsWarmAndReadsFortyTicksWarmAndFortySettled() {
-		EngineSimulation live = four(PackSize.QUARTER);
+		EngineSimulation live = four(PackSize.FIFTH);
 		live.thermal()
 			.setTemperature(Thermal.OVERHEATING);
 		SustainedRating rating = new SustainedRating(live, RPM);
@@ -274,7 +274,7 @@ class BenchRunTest {
 
 	@Test
 	void aRatingCopyTurnsTheSameWayAndHoldsItsTemperature() {
-		EngineSimulation live = four(PackSize.EIGHTH);
+		EngineSimulation live = four(PackSize.NINTH);
 		live.restore(0, 0, -1);
 		EngineSimulation copy = Dynamometer.rig(live, false);
 		assertEquals(-1, copy.direction());
@@ -288,7 +288,7 @@ class BenchRunTest {
 
 	@Test
 	void workedHardAPackWarms() {
-		BenchRun run = run(PackSize.EIGHTH);
+		BenchRun run = run(PackSize.NINTH);
 		ticks(run, 20, 1, 0.8);
 		double early = run.temperature();
 		ticks(run, 800, 1, 0.8);

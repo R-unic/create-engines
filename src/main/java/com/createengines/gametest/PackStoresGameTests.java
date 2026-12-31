@@ -92,7 +92,7 @@ public class PackStoresGameTests {
 	}
 
 	static PackedEngine start(GameTestHelper helper, PackedDesign design) {
-		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(new BlockPos(0, 1, 0)), design, PackSize.HALF);
+		PackedEngine pack = PackedEngine.start(helper.getLevel(), helper.absolutePos(new BlockPos(0, 1, 0)), design, PackSize.THIRD);
 		helper.assertTrue(pack != null, "The design should start");
 		return pack;
 	}
@@ -193,7 +193,7 @@ public class PackStoresGameTests {
 			built.getTankInventory()
 				.fill(diesel(12000), FluidAction.EXECUTE);
 			PackedDesign design = capture(helper);
-			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.HALF);
+			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, design, PackSize.THIRD);
 			helper.runAfterDelay(100, () -> {
 				PackedDesign ran = pack.currentDesign();
 				PackUnpacker.Result result = PackUnpacker.unpack(helper.makeMockPlayer(GameType.SURVIVAL), helper.getLevel(),
@@ -234,7 +234,7 @@ public class PackStoresGameTests {
 		helper.runAfterDelay(5, () -> {
 			tankAt(helper, STORE).getTankInventory()
 				.fill(diesel(8000), FluidAction.EXECUTE);
-			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, capture(helper), PackSize.HALF);
+			PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, capture(helper), PackSize.THIRD);
 			helper.runAfterDelay(30, () -> {
 				var registries = helper.getLevel()
 					.registryAccess();

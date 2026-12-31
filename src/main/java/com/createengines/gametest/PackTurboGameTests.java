@@ -56,7 +56,7 @@ public class PackTurboGameTests {
 
 	@GameTest(template = "empty", timeoutTicks = 400)
 	public static void aPackTellsItsClientHowFastItsTurboSpins(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design(helper), PackSize.THIRD);
 		helper.succeedWhen(() -> {
 			helper.assertTrue(pack.spool() > 0.02f, "The wheel spools up: " + pack.spool());
 			float sent = pack.getUpdateTag(helper.getLevel()
@@ -102,7 +102,7 @@ public class PackTurboGameTests {
 				helper.assertTrue(((CrankshaftBlockEntity) helper.getBlockEntity(TestEngine.PRIMARY)).getTheoreticalSpeed() != 0,
 					"The engine is at work when it is recorded");
 				helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
-				pack[0] = PackUnpackGameTests.runningPack(helper, captured(helper), PackSize.HALF);
+				pack[0] = PackUnpackGameTests.runningPack(helper, captured(helper), PackSize.THIRD);
 			}
 			// Cranked to life, then left to run by itself
 			if (t == 260)
@@ -117,14 +117,15 @@ public class PackTurboGameTests {
 	}
 
 	/** A supercharger in a pack blows for as long as the engine runs, and not only until the engine has weighed its shaft. */
-	@GameTest(template = "empty", timeoutTicks = 700)
+	@GameTest(template = "empty", timeoutTicks = 800)
 	public static void aPacksSuperchargerBlowsForAsLongAsItRuns(GameTestHelper helper) {
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, blown(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, blown(helper), PackSize.THIRD);
 		float[] least = {Float.MAX_VALUE};
 		int[] worst = {0};
 		EveryTick.run(helper, () -> {
 			int t = (int) helper.getTick();
-			if (t < 120)
+			// A third-size engine is still spinning up before this, and its blower with it
+			if (t < 200)
 				return;
 			for (var part : pack.engine()
 				.level()
@@ -136,7 +137,7 @@ public class PackTurboGameTests {
 						worst[0] = t;
 					}
 				}
-			if (t < 600)
+			if (t < 680)
 				return;
 			helper.assertTrue(least[0] > 0.4f, "It is down to " + least[0] + " atmospheres at tick " + worst[0]);
 			helper.succeed();

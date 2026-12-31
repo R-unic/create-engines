@@ -31,7 +31,7 @@ public class PackGovernorGameTests {
 		helper.setBlock(new BlockPos(3, 3, 2), CEControlBlocks.VARIABLE_GOVERNOR.getDefaultState());
 		helper.setBlock(new BlockPos(3, 2, 1), CEBlocks.GOVERNOR.getDefaultState());
 		PackedDesign design = PackTurboGameTests.captured(helper);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.THIRD);
 		helper.succeedWhen(() -> {
 			helper.assertTrue(pack.turning() != 0, "The pack runs");
 			// The client's half: a second pack block entity that is only ever sent what this one sends

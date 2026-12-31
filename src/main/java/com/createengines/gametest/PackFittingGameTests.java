@@ -38,7 +38,7 @@ public class PackFittingGameTests {
 	public static void aShaftAndAPipeAgainstAPackGetFittings(GameTestHelper helper) {
 		helper.setBlock(PACK, CEPackBlocks.PACKED_ENGINE.getDefaultState());
 		PackedEngineBlockEntity pack = (PackedEngineBlockEntity) helper.getBlockEntity(PACK);
-		pack.pack(PackedEngineGameTests.design(helper), PackSize.HALF);
+		pack.pack(PackedEngineGameTests.design(helper), PackSize.THIRD);
 		PackCasing casing = pack.casing();
 		helper.assertTrue(casing != null && casing.face() != null, "The test engine has a shaft out of its box: " + casing);
 		Direction out = pack.getBlockState()

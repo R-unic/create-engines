@@ -149,8 +149,8 @@ packed_engine: packed_sizes
 packed_engine_part: skip - the other cells of a packed engine's casing, shown in the packed engine's shot
 benchtop_designer: pack_line
 pack_controller: later - new in 3.0, the trailer is composed when 3.0 is nearly ready; it belongs on a packed engine with a lever
-half_pack_casing: skip - a crafting part, an empty box; seen as the pack it becomes
-quarter_pack_casing: skip - a variant of half_pack_casing
-eighth_pack_casing: skip - a variant of half_pack_casing
+third_pack_casing: skip - a crafting part, an empty box; seen as the pack it becomes
+fifth_pack_casing: skip - a variant of third_pack_casing
+ninth_pack_casing: skip - a variant of third_pack_casing
 engine_plan: pack_line
 engine_assembly: skip - the same pack half built, on the Deployer line that the engine_plan shot shows

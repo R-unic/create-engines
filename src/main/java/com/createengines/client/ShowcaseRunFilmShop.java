@@ -40,22 +40,22 @@ import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 
 /**
- * The fitter's shop across the yard from the hero: a Benchtop Designer with an engine drawn up on it, and that engine a quarter its size on a
+ * The fitter's shop across the yard from the hero: a Benchtop Designer with an engine drawn up on it, and that engine a fifth its size on a
  * stand, turning a saw that cuts plain Cylinders into Ported ones, the two-strokes' own. It draws its diesel from a tank by a pump on
  * its own shaft, and is started by hand. The roof is {@link ShowcaseRunFilmRoofs}'s. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmShop {
 
 	private static final BlockPos DESIGNER = new BlockPos(5, 1, -12);
-	/** The pack's west end, on its stand; it is three blocks long, one wide and one high. */
-	private static final BlockPos PACK = new BlockPos(8, 1, -12);
-	private static final int LENGTH = 3;
+	/** The pack's west end, on its stand; it is two blocks long, one wide and one high. */
+	private static final BlockPos PACK = new BlockPos(9, 1, -12);
+	private static final int LENGTH = 2;
 	private static final int COG = PACK.getX() + LENGTH;
 	private static final BlockPos STARTER = PACK.west();
 	/** A Pack Controller against the pack's front, on its governor, with a lever on top. */
 	private static final BlockPos CONTROLLER = PACK.offset(LENGTH - 1, 0, 1);
 	private static final ShowcaseRunFilmSawLine LINE = new ShowcaseRunFilmSawLine(new BlockPos(COG, 1, PACK.getZ() - 2), 3);
-	/** An eighth-size pack of the same engine, finished and waiting on the bench. */
+	/** A ninth-size pack of the same engine, finished and waiting on the bench. */
 	private static final BlockPos SAMPLE = new BlockPos(5, 1, -16);
 
 	/** The cell of the designer the engine's lowest corner stands in. */
@@ -112,8 +112,8 @@ final class ShowcaseRunFilmShop {
 		if (ShowcaseRunFilmPacks.four == null)
 			return;
 		draw(level, at, ShowcaseRunFilmPacks.four.entries());
-		ShowcaseRunFilmPacks.place(level, at.offset(SAMPLE), ShowcaseRunFilmPacks.four, PackSize.EIGHTH);
-		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK), ShowcaseRunFilmPacks.four, PackSize.QUARTER);
+		ShowcaseRunFilmPacks.place(level, at.offset(SAMPLE), ShowcaseRunFilmPacks.four, PackSize.NINTH);
+		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK), ShowcaseRunFilmPacks.four, PackSize.FIFTH);
 		ShowcaseRunFilmPacks.handStart(level, at.offset(STARTER), Direction.EAST);
 		control(level, at);
 		int y = PACK.getY();

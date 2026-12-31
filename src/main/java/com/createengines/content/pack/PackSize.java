@@ -3,7 +3,9 @@ package com.createengines.content.pack;
 import com.createengines.engine.EngineScale;
 
 /**
- * The three sizes a design is packed at (benchtop designer, docs/ROADMAP-3.0.md) and what each does to the engine inside. The
+ * The three sizes a design is packed at (benchtop designer, docs/ROADMAP-3.0.md) and what each does to the engine inside. Every
+ * size is an odd fraction, so a block of the world has a block of the design in its very middle and a pack's shaft can stand in
+ * line with the shaft outside ({@link #inset(int, int)}); an even one has a seam there. The
  * {@link Figures} here are what the mod ships with; a datapack can retune them through the {@code create_engines:pack_figures}
  * data map on the size's casing item, which is what a running pack reads ({@code CEDataMaps.packFigures}).
  * <p>
@@ -11,12 +13,12 @@ import com.createengines.engine.EngineScale;
  */
 public enum PackSize {
 
-	/** Half size: eight times less volume, 60% of the output. */
-	HALF(2, 0.60, 1.10, 0.24, 1.2f, 0.75f),
-	/** Quarter size. */
-	QUARTER(4, 0.35, 1.20, 0.15, 1.4f, 0.55f),
-	/** Eighth size. */
-	EIGHTH(8, 0.20, 1.35, 0.09, 1.6f, 0.4f);
+	/** A third of the size: 27 times less volume, 44% of the output. */
+	THIRD(3, 0.44, 1.15, 0.18, 1.3f, 0.63f),
+	/** A fifth of the size. */
+	FIFTH(5, 0.29, 1.24, 0.13, 1.45f, 0.5f),
+	/** A ninth of the size. */
+	NINTH(9, 0.18, 1.38, 0.08, 1.65f, 0.37f);
 
 	/** Most blocks of the world one pack's casing takes: a design bigger than that is not packed at that size. */
 	public static final int MAX_CELLS = 256;
@@ -25,7 +27,7 @@ public enum PackSize {
 	 * How much more a small cylinder has to sweep than its share of the output, per part of the output given up: pumping and
 	 * the fuel penalty's extra friction do not shrink with the cylinder, so sweeping the share alone lands under it.
 	 */
-	private static final double MAKE_UP = 0.045;
+	private static final double MAKE_UP = 0.04;
 
 	/**
 	 * What a size does to the engine inside. All of it is applied from outside {@code engine/sim}, but for the cooling, which the
@@ -76,7 +78,7 @@ public enum PackSize {
 		return figures;
 	}
 
-	/** The edge of a design box is divided by this: 2, 4 or 8. */
+	/** The edge of a design box is divided by this: 3, 5 or 9, always odd. */
 	public int divisor() {
 		return divisor;
 	}
@@ -89,7 +91,38 @@ public enum PackSize {
 		return new int[] {cells(width), cells(height), cells(depth)};
 	}
 
-	/** The cell of the casing, along one axis, that a design's block at {@code offset} along it falls in. */
+	/**
+	 * How far in from its casing's lowest corner a design {@code edge} blocks long stands along one axis, in blocks of the design,
+	 * to be in the middle of the cells it takes. An odd block over is left on the far side.
+	 */
+	public int inset(int edge) {
+		return spare(edge) / 2;
+	}
+
+	/**
+	 * The same for a design with something to line up: its block at {@code offset} comes as near to the middle of a cell as it can
+	 * without the design taking another cell, and of two places as near, the one that stands the design more in the middle.
+	 */
+	public int inset(int edge, int offset) {
+		int best = 0;
+		for (int inset = 1; inset <= spare(edge); inset++) {
+			int nearer = fromMiddle(offset + best) - fromMiddle(offset + inset);
+			if (nearer > 0 || nearer == 0 && Math.abs(2 * inset - spare(edge)) < Math.abs(2 * best - spare(edge)))
+				best = inset;
+		}
+		return best;
+	}
+
+	/** How many blocks of the design are left over in the cells an {@code edge} takes. */
+	public int spare(int edge) {
+		return cells(edge) * divisor - edge;
+	}
+
+	private int fromMiddle(int offset) {
+		return Math.abs(Math.floorMod(offset, divisor) - divisor / 2);
+	}
+
+	/** The cell of the casing, along one axis, that a block of the design at {@code offset} from the casing's corner falls in. */
 	public int cell(int offset) {
 		return Math.floorDiv(offset, divisor);
 	}
@@ -106,7 +139,7 @@ public enum PackSize {
 		return Math.max(1, (edge + divisor - 1) / divisor);
 	}
 
-	/** The size whose name is {@code name} ("half", "quarter" or "eighth", any case), or null. */
+	/** The size whose name is {@code name} ("third", "fifth" or "ninth", any case), or null. */
 	public static PackSize byName(String name) {
 		for (PackSize size : values())
 			if (size.name().equalsIgnoreCase(name))

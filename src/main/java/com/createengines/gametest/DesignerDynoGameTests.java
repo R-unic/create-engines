@@ -58,9 +58,9 @@ public class DesignerDynoGameTests {
 				helper.assertTrue(run.figures() != null, "Every size is run: " + report);
 				helper.assertTrue(run.held() > 0 && run.held() <= 1 && run.temperature() > 0, "and soaked: " + run);
 			}
-			helper.assertTrue(report.run(PackSize.EIGHTH.ordinal())
+			helper.assertTrue(report.run(PackSize.NINTH.ordinal())
 				.figures()
-				.peakPower() < report.run(PackSize.HALF.ordinal())
+				.peakPower() < report.run(PackSize.THIRD.ordinal())
 					.figures()
 					.peakPower(),
 				"A smaller pack makes less");

@@ -43,10 +43,10 @@ public class PackPipesCompatGameTests {
 
 	private static final String MOD = "pipesnphysics";
 
-	/** The casing's lowest corner; the test engine at half size is four cells east of it, two up and two south. */
+	/** The casing's lowest corner; the test engine at a third of its size is three cells long. */
 	private static final BlockPos PACK = PackUnpackGameTests.PACK;
 	/** The first cell past the casing's east end. */
-	private static final BlockPos EAST = PACK.east(4);
+	private static final BlockPos EAST = PACK.east(3);
 
 	/** A pack of the test engine with a dry head and its oil in: no pipes in the design, so every face is an inlet. */
 	private static PackedEngineBlockEntity pack(GameTestHelper helper) {
@@ -56,7 +56,7 @@ public class PackPipesCompatGameTests {
 			.tank()
 			.drain(Integer.MAX_VALUE, FluidAction.EXECUTE);
 		PackedDesign design = PackStoresGameTests.capture(helper);
-		return PackUnpackGameTests.standingPack(helper, design, PackSize.HALF);
+		return PackUnpackGameTests.standingPack(helper, design, PackSize.THIRD);
 	}
 
 	static void pipe(GameTestHelper helper, BlockPos at, Direction.Axis axis) {
@@ -192,7 +192,7 @@ public class PackPipesCompatGameTests {
 		((SumpBlockEntity) helper.getBlockEntity(pan)).usedTank()
 			.fill(new FluidStack(CEFluids.USED_OIL.get()
 				.getSource(), 300), FluidAction.EXECUTE);
-		return PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper), PackSize.HALF);
+		return PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper), PackSize.THIRD);
 	}
 
 	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 300)

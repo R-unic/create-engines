@@ -106,7 +106,7 @@ final class PackUpkeep {
 				|| !hit.getBlockPos()
 					.equals(pack.getBlockPos()) && !pack.isPart(hit.getBlockPos()))
 				continue;
-			BlockPos at = PackedEngine.CORNER.offset(PackAim.cell(casing.corner(pack.getBlockPos()), pack.size()
+			BlockPos at = PackedEngine.CORNER.offset(PackAim.cell(casing.origin(pack.getBlockPos(), pack.size()), pack.size()
 				.divisor(), hit.getLocation(), hit.getDirection()));
 			if (engine.level()
 				.getBlockEntity(at) == null)

@@ -108,7 +108,7 @@ final class VisualSmokeTestPacks {
 	}
 
 	/**
-	 * In goggles with a piston in hand, looking at the quarter pack after one of its pistons is taken out: the outlines on its
+	 * In goggles with a piston in hand, looking at the fifth-size pack after one of its pistons is taken out: the outlines on its
 	 * miniature, the readout of the part aimed at and the whole-engine one with what needs service ("PACK GOGGLES").
 	 */
 	private static void goggles(int start) {
@@ -173,7 +173,7 @@ final class VisualSmokeTestPacks {
 			.getBlockEntities())
 			if (part instanceof CylinderHeadBlockEntity head) {
 				minecraft.player.lookAt(EntityAnchorArgument.Anchor.EYES, PackAim.box(pack.casing()
-					.corner(pack.getBlockPos()), pack.size()
+					.origin(pack.getBlockPos(), pack.size()), pack.size()
 						.divisor(), head.getBlockPos())
 					.getCenter());
 				return;
@@ -207,12 +207,12 @@ final class VisualSmokeTestPacks {
 				.setValue(BlockStateProperties.AXIS, Direction.Axis.Y));
 			set(level, TestEngine.AIR_INTAKE.west(), CEBlocks.AIR_INTAKE.getDefaultState()
 				.setValue(PortOpeningBlock.FACING, Direction.WEST));
-			setDown(level, PackedDesign.capture(level, blocks(level)), PackSize.HALF);
+			setDown(level, PackedDesign.capture(level, blocks(level)), PackSize.THIRD);
 			for (BlockPos part : List.of(new BlockPos(5, 2, 1), new BlockPos(4, 2, 1), new BlockPos(3, 2, 1), new BlockPos(2, 2, 1),
 				new BlockPos(2, 3, 1), TestEngine.AIR_INTAKE.west()))
 				set(level, part, Blocks.AIR.defaultBlockState());
 			VisualSmokeTest.addTurbo(level, origin);
-			setDown(level, PackedDesign.capture(level, blocks(level)), PackSize.HALF);
+			setDown(level, PackedDesign.capture(level, blocks(level)), PackSize.THIRD);
 		})));
 		STEPS.add(new Step(start + 5, () -> view(18, 1.4, -1.5, 0, 25)));
 		report(start + 60, "boosted, starting");

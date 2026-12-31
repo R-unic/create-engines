@@ -72,8 +72,8 @@ public class CEPonderPlugin implements PonderPlugin {
 		scenes.forComponents(com.createengines.registry.CEPackBlocks.BENCHTOP_DESIGNER)
 			.addStoryBoard("blueprint", PackScenes::designer)
 			.addStoryBoard("blueprint", PackScenes::assembly);
-		scenes.forComponents(com.createengines.registry.CEPackItems.HALF_PACK_CASING, com.createengines.registry.CEPackItems.QUARTER_PACK_CASING,
-			com.createengines.registry.CEPackItems.EIGHTH_PACK_CASING, com.createengines.registry.CEPackItems.ENGINE_PLAN,
+		scenes.forComponents(com.createengines.registry.CEPackItems.THIRD_PACK_CASING, com.createengines.registry.CEPackItems.FIFTH_PACK_CASING,
+			com.createengines.registry.CEPackItems.NINTH_PACK_CASING, com.createengines.registry.CEPackItems.ENGINE_PLAN,
 			com.createengines.registry.CEPackItems.ENGINE_ASSEMBLY)
 			.addStoryBoard("blueprint", PackScenes::assembly);
 		scenes.forComponents(CEBlocks.THROTTLE)

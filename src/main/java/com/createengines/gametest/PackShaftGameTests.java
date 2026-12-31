@@ -25,7 +25,7 @@ public class PackShaftGameTests {
 		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
 		helper.setBlock(TestEngine.PRIMARY.west(), TestEngine.axisX(AllBlocks.SHAFT.getDefaultState()));
 		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
-		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackTurboGameTests.captured(helper), PackSize.HALF);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackTurboGameTests.captured(helper), PackSize.THIRD);
 		helper.runAfterDelay(200, () -> {
 			CrankshaftBlockEntity crank = pack.engine()
 				.crank();

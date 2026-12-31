@@ -18,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 /**
@@ -53,11 +54,11 @@ public final class PackAimPreview {
 			return;
 		}
 		BlockHitResult hit = (BlockHitResult) minecraft.hitResult;
-		BlockPos corner = pack.casing()
-			.corner(pack.getBlockPos());
+		Vec3 origin = pack.casing()
+			.origin(pack.getBlockPos(), pack.size());
 		int divisor = pack.size()
 			.divisor();
-		BlockPos cell = PackAim.cell(corner, divisor, hit.getLocation(), hit.getDirection());
+		BlockPos cell = PackAim.cell(origin, divisor, hit.getLocation(), hit.getDirection());
 		if (view.level()
 			.getBlockState(cell)
 			.isAir())
@@ -65,7 +66,7 @@ public final class PackAimPreview {
 		pack.lookAt(cell);
 		if (cell != null)
 			Outliner.getInstance()
-				.showAABB(BOX, PackAim.box(corner, divisor, cell))
+				.showAABB(BOX, PackAim.box(origin, divisor, cell))
 				.colored(AIMED)
 				.lineWidth(1 / 64f);
 		if (!service)
@@ -75,7 +76,7 @@ public final class PackAimPreview {
 			if (shown >= MOST || !PackService.wouldDo(held, need))
 				continue;
 			Outliner.getInstance()
-				.showAABB(BOX + shown++, PackAim.box(corner, divisor, need.cell())
+				.showAABB(BOX + shown++, PackAim.box(origin, divisor, need.cell())
 					.inflate(1 / 256d))
 				.colored(WANTS)
 				.lineWidth(1 / 64f);

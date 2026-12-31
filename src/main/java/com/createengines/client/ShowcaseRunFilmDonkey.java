@@ -28,12 +28,12 @@ import net.neoforged.neoforge.fluids.FluidStack;
  */
 final class ShowcaseRunFilmDonkey {
 
-	/** The line of its shaft along the dock, and its west end, which the shaft leaves by. It is four long, three wide and two high. */
+	/** The line of its shaft along the dock, and its west end, which the shaft leaves by. It is three long, two wide and one high. */
 	private static final int LINE = ShowcaseRunFilmRails.RAIL - 4;
 	private static final int COUPLING = ShowcaseRunFilmTrain.COUPLING_X;
 	private static final int COG = COUPLING + 1;
 	private static final int PACK = COG + 1;
-	private static final int LENGTH = 4;
+	private static final int LENGTH = 3;
 	private static final BlockPos STARTER = new BlockPos(PACK + LENGTH, 1, LINE);
 	private static final BlockPos CLUTCH = new BlockPos(COUPLING, 1, LINE + 1);
 
@@ -51,7 +51,7 @@ final class ShowcaseRunFilmDonkey {
 		// Lamps at both ends of its bed, or it is a dark shape against the train
 		for (int x : new int[] {COUPLING, STARTER.getX()})
 			set(level, at, x, 1, LINE - 1, Blocks.LANTERN.defaultBlockState());
-		pack = ShowcaseRunFilmPacks.place(level, at.offset(PACK, 1, LINE - 1), ShowcaseRunFilmPacks.triple, PackSize.HALF);
+		pack = ShowcaseRunFilmPacks.placeByShaft(level, at.offset(PACK, 1, LINE), ShowcaseRunFilmPacks.triple, PackSize.THIRD);
 		ShowcaseRunFilmPacks.handStart(level, at.offset(STARTER), Direction.WEST);
 		set(level, at, COG, 1, LINE, axisX(AllBlocks.COGWHEEL.getDefaultState()));
 		set(level, at, COUPLING, 1, LINE, axisState(AllBlocks.GEARBOX.get(), Axis.Y));
@@ -59,6 +59,7 @@ final class ShowcaseRunFilmDonkey {
 		ShowcaseRunWorks.stockTank(level, at.offset(COUPLING, 2, LINE), new FluidStack(CEFluids.PLANT_OIL.get()
 			.getSource(), 14000));
 		ShowcaseRunWorks.pump(level, at, COG, 2, LINE, Direction.EAST);
+		ShowcaseRunWorks.pipes(level, at, new int[][] {{PACK, 2, LINE}});
 		// Held out until the lever is thrown, so the donkey can be started by hand with nothing on it
 		set(level, at, CLUTCH.getX(), CLUTCH.getY(), CLUTCH.getZ(), axisState(AllBlocks.CLUTCH.get(), Axis.Z));
 		level.setBlock(at.offset(CLUTCH)

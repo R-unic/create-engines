@@ -10,7 +10,7 @@ from models.core import BRASS, IRON, box, write, write_item
 CASING = "create:block/brass_casing"
 COPPER = "create_engines:block/copper"
 
-# The maquette at each size, 1/2, 1/4 and 1/8: (length, height, depth) of its block and the height of its heads
+# The maquette at each size, 1/3, 1/5 and 1/9: (length, height, depth) of its block and the height of its heads
 MAQUETTES = ((6, 3, 4, 2), (4, 2, 3, 1.5), (3, 1.5, 2, 1))
 # Where it stands: on the mat, clear of the drawing down its east edge
 CENTRE_X, CENTRE_Z = 6, 6
@@ -44,7 +44,7 @@ def designer():
     textures = {"casing": CASING, "brass": BRASS, "iron": IRON, "copper": COPPER, "particle": CASING,
                 "top": "create_engines:block/designer_top", "screen": "create_engines:block/designer_screen",
                 "drawer": "create_engines:block/designer_drawer"}
-    for size, name in enumerate(("block", "block_quarter", "block_eighth")):
+    for size, name in enumerate(("block", "block_fifth", "block_ninth")):
         write("benchtop_designer/" + name, textures, designer_boxes(size))
     write_item("benchtop_designer/item", "benchtop_designer/block")
 

@@ -27,8 +27,8 @@ public final class DraftPalette {
 	private static final Set<String> NOT_PARTS = Set.of("jerry_can", "compost_cake", "nitre", "soot", "used_oil_bucket",
 		"sugar_mash_bucket", "nitre_solution_bucket", "wood_liquor_bucket", "reboiler", "column_section", "catalyst_section",
 		"condenser", "compression_condenser", "dyno", "transmission", "headphones", "blueprint", "framed_blueprint",
-		"bank_builder", "service_kit", "creative_service_kit", "benchtop_designer", "half_pack_casing", "quarter_pack_casing",
-		"eighth_pack_casing", "engine_plan", "engine_assembly", "packed_engine");
+		"bank_builder", "service_kit", "creative_service_kit", "benchtop_designer", "third_pack_casing", "fifth_pack_casing",
+		"ninth_pack_casing", "engine_plan", "engine_assembly", "packed_engine");
 
 	private DraftPalette() {
 	}

@@ -146,7 +146,7 @@ public final class PackService {
 		List<BlockPos> blocks = blocks(design);
 		try {
 			BlockPos aimed = PackAim.cell(pack.casing()
-				.corner(pack.getBlockPos()), pack.size()
+				.origin(pack.getBlockPos(), pack.size()), pack.size()
 					.divisor(), hit.getLocation(), hit.getDirection());
 			List<PackNeed> needs = PackNeed.of(bench, blocks, PackedEngine.CORNER);
 			BlockPos target = target(job, stack, bench, needs, aimed);
