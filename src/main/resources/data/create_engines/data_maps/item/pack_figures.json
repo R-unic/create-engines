@@ -3,17 +3,20 @@
     "create_engines:third_pack_casing": {
       "output": 0.44,
       "fuel": 1.15,
-      "cooling": 0.18
+      "cooling": 0.18,
+      "weight": 0.29
     },
     "create_engines:fifth_pack_casing": {
       "output": 0.29,
       "fuel": 1.24,
-      "cooling": 0.13
+      "cooling": 0.13,
+      "weight": 0.16
     },
     "create_engines:ninth_pack_casing": {
       "output": 0.18,
       "fuel": 1.38,
-      "cooling": 0.08
+      "cooling": 0.08,
+      "weight": 0.08
     }
   }
 }

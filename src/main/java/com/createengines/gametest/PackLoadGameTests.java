@@ -81,6 +81,10 @@ public class PackLoadGameTests {
 		boolean[] drew = new boolean[2];
 		String[] failed = new String[1];
 		long from = helper.getTick() + SETTLED;
+		// At speed a plug fires again before the alternator has given up on a full battery, so for it to let go the sparks have to
+		// stop taking charge half way through
+		if (!outweighed)
+			helper.runAfterDelay(SETTLED + WATCHED / 2, () -> Balance.sparkCost = 0);
 		EveryTick.run(helper, () -> {
 			if (helper.getTick() < from || failed[0] != null)
 				return;

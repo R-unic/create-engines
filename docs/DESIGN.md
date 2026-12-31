@@ -1443,6 +1443,12 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   A Packed Engine and its casing offer the crankshaft's engine sources, and Battery Charge and Oil Sump Levels for what is
   inside, added up (`PackReadouts`). Engine Wear and Engine Service List (`EngineStats`, `PackNeed`) are on crankshaft
   blocks and packs alike; `EngineStats` is also what the ComputerCraft peripheral reads parts and tanks through.
+- **What a pack's size costs** (`PackSize.Figures`, `PackTuning`, `EngineScale`). The size's figures come from the mod or the
+  `pack_figures` data map ([DATA.md](DATA.md)), and the server's `[packed]` settings are laid over them in one place
+  (`CEDataMaps.packFigures`). The weight scales every mass on the crank, so a pack revs quicker than the engine it was made from
+  (author, 2026-12-31); with the full weight it took two to eight times as long. The settings move output and weight together, so
+  more power alone is no quicker and no rougher. A running pack looks at its figures each second and starts again from what it
+  has run when they have changed (`PackTuningTest`, `PackTuningGameTests`).
 - **Looking after a placed pack** (`content.pack`). The pack's outline is its design's own block shapes scaled, so the spot a
   player clicks or looks at names a block of the design with no new packet (`PackAim`). A Service Kit or a new part used on
   the pack goes to that block, or to the worst one it would help (`PackService`), works on the engine's private level with the

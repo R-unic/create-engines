@@ -219,6 +219,8 @@ FILE_RULES = [
     # 1.20.1's optionalFieldOf swallows an out-of-range value and takes the default; 1.21 refuses the entry
     ('com/createengines/registry/CEDataMaps.java', r'scale\(\)\.optionalFieldOf\(',
      'com.createengines.forge.shim.StrictFields.optionalFieldOf(scale(), '),
+    ('com/createengines/registry/CEDataMaps.java', r'Codec\.doubleRange\(0\.01, 1\)\.optionalFieldOf\(',
+     'com.createengines.forge.shim.StrictFields.optionalFieldOf(Codec.doubleRange(0.01, 1), '),
     # Forge 1.20.1 builds a creative tab's contents through ForgeHooksClient, so only a client can: this test is not a
     # GameTest on the dedicated test server, and the client audit runs the same checks (porttest/.../CreativeTabOnce)
     ('com/createengines/gametest/EngineGameTests.java',

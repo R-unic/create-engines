@@ -7,18 +7,19 @@ import com.createengines.engine.EngineScale;
  * size is an odd fraction, so a block of the world has a block of the design in its very middle and a pack's shaft can stand in
  * line with the shaft outside ({@link #inset(int, int)}); an even one has a seam there. The
  * {@link Figures} here are what the mod ships with; a datapack can retune them through the {@code create_engines:pack_figures}
- * data map on the size's casing item, which is what a running pack reads ({@code CEDataMaps.packFigures}).
+ * data map on the size's casing item, and the server's settings are laid over either ({@link PackTuning}), which is what a running
+ * pack reads ({@code CEDataMaps.packFigures}).
  * <p>
  * No Minecraft imports: the arithmetic is held by unit tests.
  */
 public enum PackSize {
 
 	/** A third of the size: 27 times less volume, 44% of the output. */
-	THIRD(3, 0.44, 1.15, 0.18, 1.3f, 0.63f),
+	THIRD(3, 0.44, 1.15, 0.18, 0.29, 1.3f, 0.63f),
 	/** A fifth of the size. */
-	FIFTH(5, 0.29, 1.24, 0.13, 1.45f, 0.5f),
+	FIFTH(5, 0.29, 1.24, 0.13, 0.16, 1.45f, 0.5f),
 	/** A ninth of the size. */
-	NINTH(9, 0.18, 1.38, 0.08, 1.65f, 0.37f);
+	NINTH(9, 0.18, 1.38, 0.08, 0.08, 1.65f, 0.37f);
 
 	/** Most blocks of the world one pack's casing takes: a design bigger than that is not packed at that size. */
 	public static final int MAX_CELLS = 256;
@@ -29,6 +30,9 @@ public enum PackSize {
 	 */
 	private static final double MAKE_UP = 0.04;
 
+	/** The weight of figures that name none, as a power of their output: weight falls away faster than output does. */
+	private static final double WEIGHT_POWER = 1.5;
+
 	/**
 	 * What a size does to the engine inside. All of it is applied from outside {@code engine/sim}, but for the cooling, which the
 	 * simulation takes as the share of a block's surface.
@@ -37,8 +41,16 @@ public enum PackSize {
 	 * @param fuel    friction on top, per SU: a small engine is thirstier, above 1
 	 * @param cooling share of the full-size engine's cooling a pack sheds, from its block to the air and from its radiators,
 	 *                (0, 1]
+	 * @param weight  share of the full-size engine's weight on the crank (cylinders, crank blocks and flywheels), (0, 1]. Below
+	 *                {@link #output}, a pack speeds up and slows down more quickly than the engine it was made from. 0 works it out
+	 *                from the output
 	 */
-	public record Figures(double output, double fuel, double cooling) {
+	public record Figures(double output, double fuel, double cooling, double weight) {
+
+		public Figures {
+			if (weight == 0)
+				weight = Math.pow(output, WEIGHT_POWER);
+		}
 
 		/** The share of its displacement and fuel shot each cylinder of a pack is left with: a little more than {@link #output}. */
 		public double swept() {
@@ -47,7 +59,7 @@ public enum PackSize {
 
 		/** What the pack does to its engine. Friction scales with the sweep (a smaller cylinder rubs less) and the penalty on top. */
 		public EngineScale scale() {
-			return new EngineScale(swept(), swept() * fuel, cooling);
+			return new EngineScale(swept(), swept() * fuel, cooling, weight);
 		}
 	}
 
@@ -56,9 +68,9 @@ public enum PackSize {
 	private final float pitch;
 	private final float loudness;
 
-	PackSize(int divisor, double output, double fuel, double cooling, float pitch, float loudness) {
+	PackSize(int divisor, double output, double fuel, double cooling, double weight, float pitch, float loudness) {
 		this.divisor = divisor;
-		this.figures = new Figures(output, fuel, cooling);
+		this.figures = new Figures(output, fuel, cooling, weight);
 		this.pitch = pitch;
 		this.loudness = loudness;
 	}

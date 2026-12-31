@@ -77,6 +77,10 @@ public final class PackedEngine {
 	private @Nullable IFluidHandler fluids;
 	/** What clients are told of the stores' levels, set once by {@link #start}. */
 	private PackTanks tanks;
+	/** The figures its size gave it when it was built, how often they are looked at again, and whether they have changed since. */
+	private final PackSize.Figures figures;
+	private static final int FIGURES_EVERY = 20;
+	private boolean retuned;
 	/** The wear mode the engine was built under: its controller reads each part's faults once, when it is built. */
 	private final boolean builtWithWear = Tuning.wearMode;
 	/** What had failed in the engine when it was last built, and how often it has been built again since it started. */
@@ -86,8 +90,9 @@ public final class PackedEngine {
 	private int ticks;
 	private boolean closed;
 
-	private PackedEngine(DesignLevel design, List<BlockPos> blocks, PackSize size, CrankshaftBlockEntity crank,
+	private PackedEngine(DesignLevel design, List<BlockPos> blocks, PackSize size, PackSize.Figures figures, CrankshaftBlockEntity crank,
 		Map<BlockPos, Float> ratios, PackPorts ports, PackStores stores) {
+		this.figures = figures;
 		this.ports = ports;
 		this.stores = stores;
 		this.design = design;
@@ -138,14 +143,14 @@ public final class PackedEngine {
 			|| !(level.getBlockEntity(layout.primary()) instanceof CrankshaftBlockEntity crank))
 			return null;
 
-		crank.anchorTo(new EngineAnchor(world, anchor, CEDataMaps.packFigures(size)
-			.scale(), mount));
+		PackSize.Figures figures = CEDataMaps.packFigures(size);
+		crank.anchorTo(new EngineAnchor(world, anchor, figures.scale(), mount));
 		// With no mount its crank is already turning, warmed through and oiled; a mounted one takes what the crank saved
 		crank.adoptLayout(layout, mount != null ? null
 			: new EngineController.Motion(0, EngineSimulation.rpmToOmega(STARTING_RPM), 1, 1, 0, 1, Thermal.NORMAL, false, null));
 		List<BlockPos> crankLine = crankLine(layout);
 		Map<BlockPos, Float> ratios = GearRatios.from(level, crankLine, DRIVE_LIMIT);
-		PackedEngine engine = new PackedEngine(level, blocks, size, crank, ratios,
+		PackedEngine engine = new PackedEngine(level, blocks, size, figures, crank, ratios,
 			PackPorts.find(level, blocks, ratios, crankLine, layout.members()), PackStores.of(level, blocks, verdict.roles()));
 		List<BlockPos> told = new ArrayList<>(engine.stores.at());
 		told.addAll(PackReadouts.of(level, blocks));
@@ -269,6 +274,8 @@ public final class PackedEngine {
 		crank.tick();
 		partsLoad = parts.tick(ratios);
 		ticks++;
+		if (ticks % FIGURES_EVERY == 0)
+			retuned = !figures.equals(CEDataMaps.packFigures(size));
 		if (builtWithWear && ticks % WearKeeper.INTERVAL == 0 && readFailures())
 			rebuild();
 	}
@@ -336,12 +343,13 @@ public final class PackedEngine {
 	}
 
 	/**
-	 * Whether this engine is done with, closed or because the wear mode has been switched since it was built. An engine in the world is then rebuilt by the world's
+	 * Whether this engine is done with, closed or because the wear mode has been switched, or its size's figures changed by the
+	 * server's settings or a datapack, since it was built. An engine in the world is then rebuilt by the world's
 	 * topology index; a design level is in none, so the packed block starts the pack again from {@link #snapshot} instead, and until
 	 * it does the engine does nothing.
 	 */
 	public boolean stale() {
-		return closed || builtWithWear != Tuning.wearMode;
+		return closed || retuned || builtWithWear != Tuning.wearMode;
 	}
 
 	public PackSize size() {

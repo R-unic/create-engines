@@ -9,21 +9,23 @@ import com.createengines.engine.sim.Radiator;
 
 /**
  * What a packed engine's size does to the engine inside it (benchtop designer, docs/ROADMAP-3.0.md), applied from outside
- * {@code engine/sim}: each cylinder's swept volume, shot and friction through {@link PartStats}, and the radiators' quality
- * through {@link Radiator.Supply}. An engine built in the world has {@link #FULL}, which changes nothing and hands back the very
- * spec and supply it was given.
+ * {@code engine/sim}: each cylinder's swept volume, shot, friction and moving mass through {@link PartStats}, the rest of the
+ * crank's mass by {@link EngineController}, and the radiators' quality through {@link Radiator.Supply}. An engine built in the
+ * world has {@link #FULL}, which changes nothing and hands back the very spec and supply it was given.
  *
  * @param output   share of the full-size output, by swept volume and the fuel a shot holds (0 to 1)
  * @param friction scale on both frictions: the output share times the size's fuel penalty, so a smaller engine is thirstier per SU
  * @param cooling  share of the full-size cooling the radiators shed (0 to 1)
+ * @param weight   share of the full-size inertia on the crank, cylinders, crank blocks and flywheels alike (0 to 1)
  */
-public record EngineScale(double output, double friction, double cooling) {
+public record EngineScale(double output, double friction, double cooling, double weight) {
 
-	public static final EngineScale FULL = new EngineScale(1, 1, 1);
+	public static final EngineScale FULL = new EngineScale(1, 1, 1, 1);
 
 	public EngineScale {
-		if (!(output > 0 && output <= 1) || !(friction > 0) || !(cooling > 0 && cooling <= 1))
-			throw new IllegalArgumentException("A scale needs output and cooling in (0, 1] and a positive friction: " + output + ", " + friction + ", " + cooling);
+		if (!(output > 0 && output <= 1) || !(friction > 0) || !(cooling > 0 && cooling <= 1) || !(weight > 0 && weight <= 1))
+			throw new IllegalArgumentException("A scale needs output, cooling and weight in (0, 1] and a positive friction: " + output + ", "
+				+ friction + ", " + cooling + ", " + weight);
 	}
 
 	/** The size of the engine standing at {@code anchor}: a packed engine's own, and full size for an engine built in the world (no anchor). */
@@ -37,7 +39,7 @@ public record EngineScale(double output, double friction, double cooling) {
 
 	/** The scales a cylinder is handed. */
 	public PartStats stats() {
-		return isFull() ? PartStats.NONE : new PartStats(1, 1, 1, output, 1, 1, friction, friction, 1, output, 1);
+		return isFull() ? PartStats.NONE : new PartStats(1, 1, 1, output, 1, 1, friction, friction, weight, output, 1);
 	}
 
 	/** The spec with the size applied: the same instance at full size. */

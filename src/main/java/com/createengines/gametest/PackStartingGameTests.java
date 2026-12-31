@@ -140,11 +140,28 @@ public class PackStartingGameTests {
 				.crank()
 				.getTheoreticalSpeed());
 			PackRigs.clear(helper, outside);
-			helper.runAfterDelay(300, () -> {
+			// Its light crank stops within the time watched, and a starter on a shaft that stands still is not fed by anything
+			int[] coasting = new int[1];
+			boolean[] watched = new boolean[1];
+			EveryTick.run(helper, () -> {
+				if (watched[0])
+					return;
 				float now = Math.abs(pack.engine()
 					.crank()
 					.getTheoreticalSpeed());
-				helper.assertTrue(fed.isUnfed() && !fed.isTurning() && now < cranked,
+				helper.assertTrue(!fed.isTurning() && now <= cranked, "A dry pack left to its own shaft only runs down: " + now + " from " + cranked);
+				if (now == 0 || fed.getSpeed() == 0)
+					return;
+				coasting[0]++;
+				helper.assertTrue(fed.isUnfed(), "Its starter is fed by nothing but the pack while it runs down, at " + now);
+			});
+			helper.runAfterDelay(300, () -> {
+				watched[0] = true;
+				float now = Math.abs(pack.engine()
+					.crank()
+					.getTheoreticalSpeed());
+				helper.assertTrue(coasting[0] > 10, "The pack should have been seen running down: " + coasting[0] + " ticks");
+				helper.assertTrue(!fed.isTurning() && now < cranked,
 					"A dry pack left to its own shaft only runs down: " + now + " from " + cranked);
 				helper.succeed();
 			});

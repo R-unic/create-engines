@@ -341,7 +341,8 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 			return;
 		}
 		if (engine != null && engine.stale()) {
-			// The wear mode was switched: start again from what it has run, as a rebuilt engine in the world would carry on
+			// The wear mode or what its size costs was changed: start again from what it has run, as a rebuilt engine in the world
+			// would carry on
 			design = asRun(engine);
 			stopEngine();
 		}

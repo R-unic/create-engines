@@ -42,6 +42,7 @@ just stop doing that job.
 | [`[wear]`](#wear) | The opt-in wear and tear mode (wearMode). Nothing else in this section does anything while the mode is off. | `wearMode`, `wearRate`, `pistonWear`, `rodWear`, `gasketWear`, `sealWear`, `turboWear`, `plugWear`, `knockWear`, `batteryWear`, `failureChance`, `seizeRate` |
 | [`[limits]`](#limits) | How far the engine scanner looks, and what a Throttle Body's dials offer. Bigger builds need bigger limits and cost more to scan. | `maxCrankSegments`, `maxManifoldBlocks`, `maxCoupledLines`, `maxCouplingWalk`, `maxBankBatteries`, `throttleIdleMin`, `throttleIdleMax`, `throttleWideMin`, `throttleWideMax` |
 | [`[transmission]`](#transmission) | The transmission block's gear ratios: input turns per output turn. | `firstGearRatio`, `reverseRatio` |
+| [`[packed]`](#packed) | Packed engines: what the Benchtop Designer's small engines make, burn and shed, and how that changes with their size. | `packedOutput`, `thirdOutput`, `fifthOutput`, `ninthOutput`, `packedFuelPenalty`, `packedCooling`, `packedSpinUp`, `sizeFalloff` |
 <!-- /generated:server-index -->
 
 <!-- generated:server-settings -->
@@ -229,6 +230,21 @@ The transmission block's gear ratios: input turns per output turn.
 |---|---|---|---|
 | `firstGearRatio` | `12.0` | 1.5 to 40.0 | Input turns per output turn in first gear. The thirteen forward gears are spaced evenly in ratio from this down to a direct drive (1) in thirteenth, so a larger number makes a lower first gear and a wider spread. Auto mode follows. |
 | `reverseRatio` | `3.0` | 0.5 to 40.0 | Input turns per output turn in reverse (the output turns the other way). |
+
+### `[packed]`
+
+Packed engines: what the Benchtop Designer's small engines make, burn and shed, and how that changes with their size.
+
+| Setting | Default | Range | What it does |
+|---|---|---|---|
+| `packedOutput` | `1.0` | 0.1 to 10.0 | Scales what every packed engine makes. At 1 a pack at a third of the size makes 44 percent of the full engine's output, a fifth 29 and a ninth 18, or what a datapack's pack_figures says; at 2 twice that. A pack never makes more than the engine it was made from. More power is more heat, so a pack may want packedCooling raised with it. |
+| `thirdOutput` | `1.0` | 0.1 to 10.0 | The same for packs at a third of the size alone, on top of packedOutput. |
+| `fifthOutput` | `1.0` | 0.1 to 10.0 | The same for packs at a fifth of the size alone, on top of packedOutput. |
+| `ninthOutput` | `1.0` | 0.1 to 10.0 | The same for packs at a ninth of the size alone, on top of packedOutput. |
+| `packedFuelPenalty` | `1.0` | 0.0 to 5.0 | Scales the extra fuel a packed engine burns for each SU: 15 percent at a third of the size, 24 at a fifth and 38 at a ninth at 1. 0 makes a pack as thrifty as the full engine. |
+| `packedCooling` | `1.0` | 0.1 to 20.0 | Scales the share of its cooling a packed engine keeps: 18 percent at a third of the size, 13 at a fifth and 8 at a ninth at 1, and never more than all of it. Higher lets a pack be worked hard for longer before it overheats. |
+| `packedSpinUp` | `1.0` | 0.25 to 4.0 | How many times as quickly packed engines speed up and slow down, on top of what their lighter parts give them. Higher makes them run rougher too, as crankshaft.revResponse does, which costs a rough engine some of its rating. |
+| `sizeFalloff` | `1.0` | 0.0 to 3.0 | How steeply packed engines change with size, as a power on every figure above. 0 runs every pack like the full engine, 0.5 is gentler than the default 1, and 2 is steep: a third then makes 19 percent and a ninth 3. |
 <!-- /generated:server-settings -->
 
 ### `[meta]`

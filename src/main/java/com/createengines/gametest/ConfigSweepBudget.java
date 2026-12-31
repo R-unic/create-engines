@@ -8,7 +8,7 @@ package com.createengines.gametest;
 final class ConfigSweepBudget {
 
 	/** The sweep test's timeout in ticks: room for every variant, and a few more settings. */
-	static final int TIMEOUT = 36000;
+	static final int TIMEOUT = 42000;
 
 	private static final int TICKS_PER_VARIANT = 500;
 

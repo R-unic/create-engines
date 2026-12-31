@@ -29,6 +29,7 @@ class PackSizeTest {
 			assertTrue(figures.output() < larger.output(), "output falls with size");
 			assertTrue(figures.cooling() < larger.cooling(), "cooling falls with size");
 			assertTrue(figures.fuel() > larger.fuel(), "fuel per SU rises as size falls");
+			assertTrue(figures.weight() / figures.output() < larger.weight() / larger.output(), "weight falls faster than output");
 		}
 	}
 
@@ -48,6 +49,16 @@ class PackSizeTest {
 			.output() > 0.35, "more than 35% at 1/3");
 	}
 
+	/** What a datapack's entry written before {@code weight} existed gets. */
+	@Test
+	void figuresThatNameNoWeightHaveOneFromTheirOutput() {
+		for (PackSize size : PackSize.values()) {
+			PackSize.Figures own = size.figures();
+			assertEquals(own.weight(), new PackSize.Figures(own.output(), own.fuel(), own.cooling(), 0).weight(), 0.01, size + "");
+		}
+		assertEquals(1, new PackSize.Figures(1, 1, 1, 0).weight(), 0);
+	}
+
 	/** The data map the mod ships says what the code falls back on, so tuning one without the other fails here. */
 	@Test
 	void theShippedDataMapHoldsTheFigures() throws IOException {
@@ -62,7 +73,8 @@ class PackSizeTest {
 			assertEquals(size.figures(), new PackSize.Figures(entry.get("output")
 				.getAsDouble(), entry.get("fuel")
 					.getAsDouble(), entry.get("cooling")
-						.getAsDouble()), size + " in the data map");
+						.getAsDouble(), entry.get("weight")
+							.getAsDouble()), size + " in the data map");
 		}
 	}
 

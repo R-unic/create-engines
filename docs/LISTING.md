@@ -234,7 +234,11 @@ changes how an existing engine behaves says so in its changelog. More on
   its blocks, moved over so that its shaft lines up with the shaft outside wherever it can without taking up more room: an engine
   three blocks wide with its crank in the middle fills one block at a third, dead centre. It makes 44, 29 or 18 percent of the full engine's output, burns
   15, 24 or 38 percent more fuel for each SU and sheds only 18, 13 or 8 percent of the heat the full engine would, from its
-  block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. It is
+  block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Everything
+  turning in it is lighter too (29, 16 or 8 percent of the full engine's weight), so it revs up and dies down quicker than the
+  engine it was made from; a one-cylinder pack runs a little rougher for it. Server owners can tune all of this in the new
+  `[packed]` section of the server settings: how much every pack or one size makes, its extra thirst, its cooling, how quickly
+  it spins up and how steeply it all changes with size. A running pack takes a change within a second or so. The pack is
   light: on a Create Aeronautics (Sable) structure a pack weighs 0.5 for each block it takes, where a single full-size
   cylinder weighs 2.0, so a small engine weighs far less than the same one at full size. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were. It reaches away from you, so

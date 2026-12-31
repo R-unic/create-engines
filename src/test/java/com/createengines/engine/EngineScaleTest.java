@@ -52,8 +52,8 @@ class EngineScaleTest {
 	}
 
 	@Test
-	void aSizeScalesSweptVolumeShotAndFrictionAndLeavesTheRest() {
-		EngineScale scale = new EngineScale(0.5, 0.6, 0.4);
+	void aSizeScalesSweptVolumeShotFrictionAndWeightAndLeavesTheRest() {
+		EngineScale scale = new EngineScale(0.5, 0.6, 0.4, 0.3);
 		CylinderSpec spec = CylinderSpec.CRUDE;
 		CylinderSpec scaled = scale.apply(spec);
 		assertEquals(spec.displacement() * 0.5, scaled.displacement(), 1e-12);
@@ -61,14 +61,14 @@ class EngineScaleTest {
 		assertEquals(spec.frictionStatic() * 0.6, scaled.frictionStatic(), 1e-12);
 		assertEquals(spec.frictionViscous() * 0.6, scaled.frictionViscous(), 1e-12);
 		assertEquals(spec.compressionRatio(), scaled.compressionRatio(), 1e-12);
-		assertEquals(spec.inertia(), scaled.inertia(), 1e-12);
+		assertEquals(spec.inertia() * 0.3, scaled.inertia(), 1e-12);
 		assertEquals(spec.intakeFlow(), scaled.intakeFlow(), 1e-12);
 	}
 
 	@Test
 	void coolingScalesQualityAndTellsTheRadiatorWhatItShedAgainstItsOwnHeat() {
 		Recording radiators = new Recording();
-		Radiator.Supply cooled = new EngineScale(1, 1, 0.25).cool(radiators);
+		Radiator.Supply cooled = new EngineScale(1, 1, 0.25, 1).cool(radiators);
 		assertNotSame(radiators, cooled);
 		assertEquals(2, cooled.count());
 		assertEquals(0.25, cooled.quality(0), 1e-12);
@@ -99,6 +99,7 @@ class EngineScaleTest {
 			assertTrue(scale.cooling() < previous.cooling(), size + " sheds less than the size above it");
 			assertEquals(figures.swept(), scale.output(), 0);
 			assertEquals(figures.cooling(), scale.cooling(), 0);
+			assertEquals(figures.weight(), scale.weight(), 0);
 			assertEquals(figures.swept() * figures.fuel(), scale.friction(), 1e-12);
 			previous = scale;
 		}
@@ -106,11 +107,13 @@ class EngineScaleTest {
 
 	@Test
 	void aScaleOutsideWhatAnEngineCanBeIsRefused() {
-		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0, 1, 1));
-		assertThrows(IllegalArgumentException.class, () -> new EngineScale(1.5, 1, 1));
-		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 0, 1));
-		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 1, 0));
-		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 1, 2));
-		assertThrows(IllegalArgumentException.class, () -> new EngineScale(Double.NaN, 1, 1));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0, 1, 1, 1));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(1.5, 1, 1, 1));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 0, 1, 1));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 1, 0, 1));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 1, 2, 1));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 1, 1, 0));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(0.5, 1, 1, 1.1));
+		assertThrows(IllegalArgumentException.class, () -> new EngineScale(Double.NaN, 1, 1, 1));
 	}
 }

@@ -277,9 +277,9 @@ the size's **pack casing** item. New in 3.0. The mod ships these figures:
 ```json
 {
   "values": {
-    "create_engines:third_pack_casing": { "output": 0.44, "fuel": 1.15, "cooling": 0.18 },
-    "create_engines:fifth_pack_casing": { "output": 0.29, "fuel": 1.24, "cooling": 0.13 },
-    "create_engines:ninth_pack_casing": { "output": 0.18, "fuel": 1.38, "cooling": 0.08 }
+    "create_engines:third_pack_casing": { "output": 0.44, "fuel": 1.15, "cooling": 0.18, "weight": 0.29 },
+    "create_engines:fifth_pack_casing": { "output": 0.29, "fuel": 1.24, "cooling": 0.13, "weight": 0.16 },
+    "create_engines:ninth_pack_casing": { "output": 0.18, "fuel": 1.38, "cooling": 0.08, "weight": 0.08 }
   }
 }
 ```
@@ -289,9 +289,11 @@ the size's **pack casing** item. New in 3.0. The mod ships these figures:
 | `output` | yes | 0.05 to 1 | the share of the full-size engine's output the pack makes |
 | `fuel` | yes | 1 to 4 | fuel burned for each SU, against the full-size engine |
 | `cooling` | yes | 0.01 to 1 | the share of its cooling the pack sheds, from its block to the air and from its radiators |
+| `weight` | no, worked out from `output` | 0.01 to 1 | the share of the full-size engine's weight on the pack's crank, flywheels included. The further below `output`, the quicker the pack speeds up and slows down, and the rougher it runs |
 
 A size the files leave out keeps the mod's figures. The values are synced, so the designer's tooltips show a pack's numbers. A
-pack that is already running takes new figures when its chunk next loads.
+pack that is already running takes new figures within a second or so. The server's own settings for packed engines
+([CONFIG.md](CONFIG.md#packed)) are laid over whatever this file says, so a server can tune packs with no datapack.
 
 ## Refining recipes
 

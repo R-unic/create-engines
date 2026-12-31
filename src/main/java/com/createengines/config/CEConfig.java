@@ -90,6 +90,14 @@ public final class CEConfig {
 	public static final ModConfigSpec.DoubleValue POLLUTION_ENGINE_CEILING;
 	public static final ModConfigSpec.DoubleValue CARBON_RATE;
 	public static final ModConfigSpec.DoubleValue SULFUR_RATE;
+	public static final ModConfigSpec.DoubleValue PACKED_OUTPUT;
+	public static final ModConfigSpec.DoubleValue THIRD_OUTPUT;
+	public static final ModConfigSpec.DoubleValue FIFTH_OUTPUT;
+	public static final ModConfigSpec.DoubleValue NINTH_OUTPUT;
+	public static final ModConfigSpec.DoubleValue PACKED_FUEL_PENALTY;
+	public static final ModConfigSpec.DoubleValue PACKED_COOLING;
+	public static final ModConfigSpec.DoubleValue PACKED_SPIN_UP;
+	public static final ModConfigSpec.DoubleValue PACKED_FALLOFF;
 
 	private static final ModConfigSpec.BooleanValue CARRIED_OVER;
 
@@ -111,6 +119,7 @@ public final class CEConfig {
 				"  [wear]       the opt-in wear mode and every wear rate",
 				"  [limits]     largest builds, throttle dial ranges",
 				"  [transmission] first gear and reverse ratios",
+				"  [packed]     packed engines: power, thirst, cooling, spin-up, how they scale with size",
 				"A switch turned off never destroys blocks: the machines just stop doing that job.",
 				"carriedOver and defaults below record what has been carried over from an older version. Leave them alone.")
 			.push("meta");
@@ -553,6 +562,40 @@ public final class CEConfig {
 			.defineInRange("reverseRatio", 3.0, 0.5, 40.0));
 		builder.pop();
 
+		builder.comment("Packed engines: what the Benchtop Designer's small engines make, burn and shed, and how that changes with", "their size.")
+			.push("packed");
+		PACKED_OUTPUT = value("packed.packedOutput", builder.comment(
+				"Scales what every packed engine makes. At 1 a pack at a third of the size makes 44 percent of the full engine's",
+				"output, a fifth 29 and a ninth 18, or what a datapack's pack_figures says; at 2 twice that. A pack never makes",
+				"more than the engine it was made from. More power is more heat, so a pack may want packedCooling raised with it.")
+			.defineInRange("packedOutput", 1.0, 0.1, 10.0));
+		THIRD_OUTPUT = value("packed.thirdOutput", builder.comment(
+				"The same for packs at a third of the size alone, on top of packedOutput.")
+			.defineInRange("thirdOutput", 1.0, 0.1, 10.0));
+		FIFTH_OUTPUT = value("packed.fifthOutput", builder.comment(
+				"The same for packs at a fifth of the size alone, on top of packedOutput.")
+			.defineInRange("fifthOutput", 1.0, 0.1, 10.0));
+		NINTH_OUTPUT = value("packed.ninthOutput", builder.comment(
+				"The same for packs at a ninth of the size alone, on top of packedOutput.")
+			.defineInRange("ninthOutput", 1.0, 0.1, 10.0));
+		PACKED_FUEL_PENALTY = value("packed.packedFuelPenalty", builder.comment(
+				"Scales the extra fuel a packed engine burns for each SU: 15 percent at a third of the size, 24 at a fifth and 38",
+				"at a ninth at 1. 0 makes a pack as thrifty as the full engine.")
+			.defineInRange("packedFuelPenalty", 1.0, 0.0, 5.0));
+		PACKED_COOLING = value("packed.packedCooling", builder.comment(
+				"Scales the share of its cooling a packed engine keeps: 18 percent at a third of the size, 13 at a fifth and 8 at a",
+				"ninth at 1, and never more than all of it. Higher lets a pack be worked hard for longer before it overheats.")
+			.defineInRange("packedCooling", 1.0, 0.1, 20.0));
+		PACKED_SPIN_UP = value("packed.packedSpinUp", builder.comment(
+				"How many times as quickly packed engines speed up and slow down, on top of what their lighter parts give them.",
+				"Higher makes them run rougher too, as crankshaft.revResponse does, which costs a rough engine some of its rating.")
+			.defineInRange("packedSpinUp", 1.0, 0.25, 4.0));
+		PACKED_FALLOFF = value("packed.sizeFalloff", builder.comment(
+				"How steeply packed engines change with size, as a power on every figure above. 0 runs every pack like the full",
+				"engine, 0.5 is gentler than the default 1, and 2 is steep: a third then makes 19 percent and a ninth 3.")
+			.defineInRange("sizeFalloff", 1.0, 0.0, 3.0));
+		builder.pop();
+
 		CEBalanceConfig.collect(BY_PATH);
 		SPEC = builder.build();
 		Map<String, Object> defaults = new LinkedHashMap<>();
@@ -628,6 +671,9 @@ public final class CEConfig {
 		Tuning.altitudeScale = ALTITUDE_SCALE.get();
 		Tuning.altitudeFloor = ALTITUDE_FLOOR.get();
 		com.createengines.content.transmission.Gears.configure(FIRST_GEAR_RATIO.get(), REVERSE_RATIO.get());
+		com.createengines.content.pack.PackTuning.configure(new com.createengines.content.pack.PackTuning(PACKED_OUTPUT.get(),
+			THIRD_OUTPUT.get(), FIFTH_OUTPUT.get(), NINTH_OUTPUT.get(), PACKED_FUEL_PENALTY.get(), PACKED_COOLING.get(),
+			PACKED_SPIN_UP.get(), PACKED_FALLOFF.get()));
 		CEBalanceConfig.apply();
 		// The throttle dial ranges come from the config, so the blueprint table is rebuilt on the next read
 		com.createengines.content.blueprint.EngineDials.invalidate();

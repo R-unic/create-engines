@@ -4,6 +4,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.CreateEngines;
 import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackTuning;
 import com.createengines.engine.FlywheelSpec;
 import com.createengines.engine.sim.FuelSpec;
 import com.createengines.engine.sim.PartStats;
@@ -166,26 +167,28 @@ public final class CEDataMaps {
 	private static final Codec<PackSize.Figures> PACK_FIGURES_CODEC = RecordCodecBuilder.create(i -> i.group(
 			Codec.doubleRange(0.05, 1).fieldOf("output").forGetter(PackSize.Figures::output),
 			Codec.doubleRange(1, 4).fieldOf("fuel").forGetter(PackSize.Figures::fuel),
-			Codec.doubleRange(0.01, 1).fieldOf("cooling").forGetter(PackSize.Figures::cooling))
+			Codec.doubleRange(0.01, 1).fieldOf("cooling").forGetter(PackSize.Figures::cooling),
+			Codec.doubleRange(0.01, 1).optionalFieldOf("weight", 0.0).forGetter(PackSize.Figures::weight))
 		.apply(i, PackSize.Figures::new));
 
 	/**
 	 * What each size of packed engine does to the engine inside (3.0), keyed by the size's casing item:
 	 * {@code data/<namespace>/data_maps/item/pack_figures.json}. {@code output} is the share of the full-size engine's output,
-	 * {@code fuel} the fuel per SU against it, {@code cooling} the share of its cooling the pack sheds. A size a pack leaves out
-	 * keeps the mod's own figures.
+	 * {@code fuel} the fuel per SU against it, {@code cooling} the share of its cooling the pack sheds and {@code weight} (optional,
+	 * worked out from the output) the share of the weight on its crank. A size a pack leaves out keeps the mod's own figures.
 	 */
 	public static final DataMapType<Item, PackSize.Figures> PACK_FIGURES =
 		DataMapType.builder(CreateEngines.asResource("pack_figures"), Registries.ITEM, PACK_FIGURES_CODEC)
 			.synced(PACK_FIGURES_CODEC, false)
 			.build();
 
-	/** The figures of a pack of this size: the data map's for its casing item, or the mod's own. */
+	/** The figures of a pack of this size: the data map's for its casing item, or the mod's own, under the server's settings. */
 	public static PackSize.Figures packFigures(PackSize size) {
 		Item casing = CEPackItems.casing(size);
 		PackSize.Figures figures = casing.builtInRegistryHolder()
 			.getData(PACK_FIGURES);
-		return figures == null ? size.figures() : figures;
+		return PackTuning.current()
+			.apply(size, figures == null ? size.figures() : figures);
 	}
 
 	/** What to answer in place of the flywheel data map, for the GameTests. Null in play. */

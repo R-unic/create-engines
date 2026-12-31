@@ -250,9 +250,9 @@ public final class EngineController {
 			inertia += segment.isThrow() ? CEConfig.THROW_INERTIA.get() * segment.type().inertia : CEConfig.JOURNAL_INERTIA.get();
 		double friction = idleStatic + layout.segments()
 			.size() * CEConfig.BEARING_FRICTION.get();
-		sim = new EngineSimulation(working, inertia, friction, idleViscous);
+		sim = new EngineSimulation(working, inertia * size.weight(), friction, idleViscous);
 		shaft = new ShaftPublisher(primary, sim);
-		sim.setIsolatedMass(layout.isolatedInertia(), CEConfig.DUAL_MASS_RESONANCE.get() * layout.isolatedResonanceFactor());
+		sim.setIsolatedMass(layout.isolatedInertia() * size.weight(),CEConfig.DUAL_MASS_RESONANCE.get() * layout.isolatedResonanceFactor());
 		// What packs and addons drive the crank with besides cylinders, and the networks any of it breathes from
 		List<EngineProviders.Provided> provided = EngineProviders.sourcesFor(level, layout);
 		int[] providedIntake = new int[provided.size()];

@@ -231,6 +231,14 @@ class ConfigMatrixTest {
 		java.util.Map.entry("pollutedIntake", "no effect on the sim tuning: it scales the air density by what is read at the intakes; IntakeAirTest, AirFilterGameTests"),
 		java.util.Map.entry("pollutionEngineCeiling", "no effect on the sim: it only reports gas to another mod; EmissionsTest"),
 		java.util.Map.entry("meltSnow", "no effect on the sim: it only takes snow layers out of the world; SnowMeltGameTests"),
+		java.util.Map.entry("packedOutput", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
+		java.util.Map.entry("thirdOutput", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
+		java.util.Map.entry("fifthOutput", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
+		java.util.Map.entry("ninthOutput", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
+		java.util.Map.entry("packedFuelPenalty", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
+		java.util.Map.entry("packedCooling", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
+		java.util.Map.entry("packedSpinUp", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
+		java.util.Map.entry("sizeFalloff", "PackTuningTest.everySettingAtItsExtremesLeavesAPackSound"),
 		java.util.Map.entry("carriedOver", "bookkeeping of the 1.x file carry-over, ConfigCarryOverTest"));
 
 	/** The matrix is only worth anything if it covers every setting the config file offers, not just the Tuning fields. */

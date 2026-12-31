@@ -51,7 +51,7 @@ carry, exports it as a Create schematic or as text, and hangs on the wall in a F
 
 The **Benchtop Designer** packs a whole engine into a small block, the **Packed Engine**, at a third, a fifth or a ninth of
 its size, centred on its block where it fits: it is cranked by a Starter put against it, runs, shows itself in miniature, takes redstone through a Pack Controller, makes less
-power and sheds much less heat, weighs far less than the full-size engine on an Aeronautics aircraft, and
+power and sheds much less heat, revs up quicker on its lighter crank, weighs far less than the full-size engine on an Aeronautics aircraft, and
 unpacks to full size with a sneak and wrench, into a space outlined while you hold the wrench; an empty-hand right-click says
 how to use it. An Alternator in the design charges its batteries and takes its share of the pack's output; a flat battery
 needs a drive or a Hand Crank on the starter. Gearing on its shaft changes its speed, not the stress it offers. Radiators

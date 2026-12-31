@@ -12,6 +12,7 @@ import com.createengines.content.pack.DesignOutlet;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackTuning;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import net.minecraft.server.level.ServerPlayer;
@@ -70,6 +71,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	/** The shaft gearing and Create's speed limit it was rated under: the figures are in shaft speeds. */
 	private double reportedScale;
 	private int reportedLimit;
+	private PackTuning reportedTuning = PackTuning.NONE;
 
 	/** The design being run only to be measured, while a screen is open; thrown away once it has been. */
 	private @Nullable DesignerMeasuring measuring;
@@ -163,7 +165,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		if (watched <= 0 && !reported)
 			report();
 		else if (reported && (reportedWithWear != Tuning.wearMode || reportedScale != EngineController.speedScale()
-			|| reportedLimit != AllConfigs.server().kinetics.maxRotationSpeed.get())) {
+			|| reportedLimit != AllConfigs.server().kinetics.maxRotationSpeed.get() || !reportedTuning.equals(PackTuning.current()))) {
 			assess();
 			sendData();
 		}
@@ -178,6 +180,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 		reportedWithWear = Tuning.wearMode;
 		reportedScale = EngineController.speedScale();
 		reportedLimit = AllConfigs.server().kinetics.maxRotationSpeed.get();
+		reportedTuning = PackTuning.current();
 		stopMeasuring();
 		stopTrial();
 		rated = false;

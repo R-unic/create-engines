@@ -209,7 +209,7 @@ public class CrossoverGameTests {
 			.map(entry -> entry.getKey())
 			.toList();
 		List<String> expected = List.of("meta", "power", "crankshaft", "fuel", "induction", "heat", "oil", "electrical", "exhaust",
-			"altitude", "wear", "limits", "transmission");
+			"altitude", "wear", "limits", "transmission", "packed");
 		if (!sections.equals(expected))
 			helper.fail("the file should hold the topic sections in order, not " + sections);
 		if (!CEConfig.SPEC.isCorrect(file))

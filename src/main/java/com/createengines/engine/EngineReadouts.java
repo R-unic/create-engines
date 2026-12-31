@@ -197,7 +197,8 @@ final class EngineReadouts {
 	 * Whole percentages, so a drifting speed does not make the readout sync every tick.
 	 */
 	@Nullable StatusLine flywheelLine() {
-		double mass = engine.layout.flywheelInertia();
+		double mass = engine.layout.flywheelInertia() * EngineScale.of(engine.primary.anchor())
+			.weight();
 		double inertia = engine.sim.inertia();
 		double bare = inertia - mass;
 		double ripple = engine.sim.ripple();

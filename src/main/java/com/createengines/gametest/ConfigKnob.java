@@ -42,7 +42,15 @@ record ConfigKnob(String name, net.neoforged.neoforge.common.ModConfigSpec.Confi
 		new ConfigKnob("carbonRate", com.createengines.config.CEConfig.CARBON_RATE, 0, 10, false),
 		new ConfigKnob("sulfurRate", com.createengines.config.CEConfig.SULFUR_RATE, 0, 10, false),
 		new ConfigKnob("pollutionAreaCap", com.createengines.config.CEConfig.POLLUTION_AREA_CAP, 0, 100000, false),
-		new ConfigKnob("pollutionEngineCeiling", com.createengines.config.CEConfig.POLLUTION_ENGINE_CEILING, 0, 100000, false));
+		new ConfigKnob("pollutionEngineCeiling", com.createengines.config.CEConfig.POLLUTION_ENGINE_CEILING, 0, 100000, false),
+		new ConfigKnob("packedOutput", com.createengines.config.CEConfig.PACKED_OUTPUT, 0.1, 10, false),
+		new ConfigKnob("thirdOutput", com.createengines.config.CEConfig.THIRD_OUTPUT, 0.1, 10, false),
+		new ConfigKnob("fifthOutput", com.createengines.config.CEConfig.FIFTH_OUTPUT, 0.1, 10, false),
+		new ConfigKnob("ninthOutput", com.createengines.config.CEConfig.NINTH_OUTPUT, 0.1, 10, false),
+		new ConfigKnob("packedFuelPenalty", com.createengines.config.CEConfig.PACKED_FUEL_PENALTY, 0, 5, false),
+		new ConfigKnob("packedCooling", com.createengines.config.CEConfig.PACKED_COOLING, 0.1, 20, false),
+		new ConfigKnob("packedSpinUp", com.createengines.config.CEConfig.PACKED_SPIN_UP, 0.25, 4, false),
+		new ConfigKnob("sizeFalloff", com.createengines.config.CEConfig.PACKED_FALLOFF, 0, 3, false));
 
 	/**
 	 * Every setting in the config file is swept: here, or by the tuning sweep because {@code CEConfig.applyTuning} copies it to
