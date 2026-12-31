@@ -234,7 +234,9 @@ changes how an existing engine behaves says so in its changelog. More on
   its blocks, moved over so that its shaft lines up with the shaft outside wherever it can without taking up more room: an engine
   three blocks wide with its crank in the middle fills one block at a third, dead centre. It makes 44, 29 or 18 percent of the full engine's output, burns
   15, 24 or 38 percent more fuel for each SU and sheds only 18, 13 or 8 percent of the heat the full engine would, from its
-  block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. Sneak and
+  block and its radiators, so a pack of precision parts worked hard overheats and gives up some of that output. It is
+  light: on a Create Aeronautics (Sable) structure a pack weighs 0.5 for each block it takes, where a single full-size
+  cylinder weighs 2.0, so a small engine weighs far less than the same one at full size. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were. It reaches away from you, so
   walk round the pack to turn where it goes: with a wrench in hand the space is outlined, anything in the way in red. Right-click
   a pack with an empty hand to be told how to start, feed, control and unpack it; its goggles and item tooltips say what it

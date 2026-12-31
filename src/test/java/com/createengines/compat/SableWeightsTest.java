@@ -115,7 +115,7 @@ class SableWeightsTest {
 		"engine_riveted_cased_large_cogwheel", "engine_riveted_cased_shaft", "engine_riveted_casing",
 		"engine_window_cased_cogwheel", "engine_window_cased_large_cogwheel", "engine_window_cased_shaft", "engine_window_casing",
 		"flare_stack", "framed_blueprint",
-		"intercooler", "maker_plate", "muffler", "nitrous_vaporiser", "packed_engine", "packed_engine_part", "precision_cylinder_head", "radiator",
+		"intercooler", "maker_plate", "muffler", "nitrous_vaporiser", "precision_cylinder_head", "radiator",
 		"reboiler", "soot_trap", "starter", "summing_differential", "torsen_differential");
 
 	/** Fluids have a blockstate but are not parts, so they are not weighed here. */
@@ -153,6 +153,11 @@ class SableWeightsTest {
 		assertTrue(masses.get("medium") < masses.get("heavy"), "a rotor housing weighs less than a cylinder");
 		assertTrue(blocksOf("light").contains("create_engines:exhaust_manifold"));
 		assertTrue(masses.get("light") < 1.0);
+		// A packed engine weighs by the block it stands in, and the smallest engine at full size is a crankshaft and a cylinder,
+		// so the pack's one block has to weigh less than those two
+		for (String pack : new String[] { "packed_engine", "packed_engine_part" })
+			assertTrue(blocksOf("light").contains("create_engines:" + pack), pack);
+		assertTrue(masses.get("light") < 2 * masses.get("heavy"));
 		assertTrue(blocksOf("flywheel").contains("create_engines:cast_flywheel"));
 		assertTrue(blocksOf("flywheel").contains("create_engines:dual_mass_flywheel"));
 		assertEquals(4.0, masses.get("flywheel"), 0);

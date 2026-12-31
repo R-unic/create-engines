@@ -4133,6 +4133,10 @@ Stages (each one ships and commits alone):
    no release, so nothing is migrated: a pack from a development world keeps its step and takes the new size of it. Tests:
    `PackSizeTest`, `PackOutlineTest`, `theShaftStandsInTheMiddleOfItsBlock`; looked at by `runVisualSmokeTestPacks`.
 
+   **Weight (author, 2026-12-31: "make minis weigh less than full size engines").** Both pack blocks joined the light weight
+   tag: 0.5 for each block of the casing on a Sable structure, where they had Sable's own 1.0. The same at every size; a bigger
+   design takes more blocks. Tests: `SableWeightsTest`, `engineBlocksWeighWhatTheirDataFilesSay`.
+
 **Size:** very large, the biggest 2.9 item after the port. It stays in 2.9 Tier 2 and can ship stage by stage: stages 0 and 1
 alone give small engines from blueprints.
 

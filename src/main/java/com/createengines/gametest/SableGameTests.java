@@ -213,6 +213,9 @@ public class SableGameTests {
 		check(helper, pos, com.createengines.registry.CEBlocks.INTAKE_MANIFOLD.getDefaultState(), 0.5);
 		check(helper, pos, com.createengines.registry.CEBlocks.CAST_FLYWHEEL.getDefaultState(), 4.0);
 		check(helper, pos, com.createengines.registry.CEBlocks.DUAL_MASS_FLYWHEEL.getDefaultState(), 4.0);
+		// Their shapes come from a block entity, and a block Sable reads as not solid weighs nothing, so these are asked too
+		check(helper, pos, com.createengines.registry.CEPackBlocks.PACKED_ENGINE.getDefaultState(), 0.5);
+		check(helper, pos, com.createengines.registry.CEPackBlocks.PACKED_PART.getDefaultState(), 0.5);
 		helper.succeed();
 	}
 
