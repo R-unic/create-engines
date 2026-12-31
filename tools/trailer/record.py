@@ -19,9 +19,12 @@
 The cuts land in run/trailer of this project (trailer.mp4 and trailer_teaser.mp4, each with a .srt, thumbnail.png and the
 description; a vertical cut adds its own of each), with the raw recordings next to them. --post-only cuts the last recordings again (after a change to
 captions.txt or the music) without playing the game.
+
+The monitor has to be awake when a recording starts: Windows draws nothing on one that sleeps. It is kept awake until the end.
 """
 import argparse
 import collections
+import ctypes
 import json
 import re
 import shutil
@@ -55,6 +58,22 @@ def encoder_args(ffmpeg):
     if probe.returncode == 0:
         return ["-c:v", "h264_nvenc", "-preset", "p1", "-rc", "constqp", "-qp", "16", "-pix_fmt", "yuv420p"]
     return ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", "-pix_fmt", "yuv420p"]
+
+
+def keep_awake(on):
+    """Asks Windows not to turn the display off, as a video player does, until this is called with False or the program ends."""
+    if sys.platform == "win32":
+        continuous, system, display = 0x80000000, 0x1, 0x2
+        ctypes.windll.kernel32.SetThreadExecutionState(continuous | (system | display if on else 0))
+
+
+def needs_picture(ffmpeg):
+    """Stops here when the screen gives no picture: on a sleeping monitor the grabber waits for its first one for ever."""
+    try:
+        subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", SCREEN, "-frames:v", "2", "-f", "null", "-"],
+                       capture_output=True, timeout=15, check=True)
+    except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
+        sys.exit("the screen gives no picture to record. Is the monitor asleep, or the machine locked? Wake it and run this again.")
 
 
 class SoundRecorder:
@@ -282,6 +301,8 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", con
         shutil.copy(HERE / "options.txt", options)
     (PRIVATE / run_dir / "trailer_sync.json").unlink(missing_ok=True)
     (config or trailer_config)(run_dir)
+    keep_awake(True)
+    needs_picture(ffmpeg)
     encoder = encoder_args(ffmpeg)  # probed now: doing it after the game's ready line would make the picture start late
     game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={name}", *extra, "--offline", "--console=plain"],
                             cwd=PRIVATE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",

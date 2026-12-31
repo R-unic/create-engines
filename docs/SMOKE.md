@@ -465,7 +465,7 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   Iris, Sodium and a shader pack (`runShowcaseShaders`; the pack is the first .zip in `tools/trailer/shaderpacks`, which is not
   committed; `--no-shaders` runs the game without them). At the same moment it records what the speakers play (WASAPI loopback, the
   `soundcard` package), which is the game's engine sound: keep the speakers on and nothing else playing, and leave the machine alone
-  and other windows off the game while it runs. ffmpeg comes from `winget install Gyan.FFmpeg`; the graphics card's encoder is used
+  and other windows off the game while it runs. The monitor has to be awake at the start, and is kept awake until the end. ffmpeg comes from `winget install Gyan.FFmpeg`; the graphics card's encoder is used
   when it has one. A take is made in `run/trailer/recording` and moved into place only when it has worked, so a failed run
   leaves the last good recording and its pickups to cut from (and the disk needs room for both for the length of a run).
 - **Keeping sound and picture together.** The two recorders do not start at the same instant and the speakers lag the screen, so the

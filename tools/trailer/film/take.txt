@@ -81,16 +81,20 @@ at 1.0 pack slow
 at 3.5 pack full
 work builder mill
 mark cat             34    0     1.8    -60  sit
-shot sawmill_near   5    32    4    12    150  12   65   push=1.5
+# Over the saw's belt, or it hides the engine
+shot sawmill_near   5    30.6  4.3   9.6  172  10   55   push=0.6
+# The packed engine is seen in its bay before the bonnet goes on
 open truck
-work builder bonnet 14
-shot truck_engine  11    33    4.6   3.5  131  20   55   push=1
+shot truck_bay      4    28.2  5    -3    155  55   50   push=0.4
+work builder bonnet 10
+shot truck_engine  12    30.6  5.8  -1.2  122  40   58   push=0.6
 work builder rounds
 shut truck
 shot truck          4    34.5  3.6   1.6  128  12   60   push=1.5
 mark builder truck
 work fitter deliver 1
-shot truck_off      7    45    3    -1    105   3   55   turn=6
+# Beside the track, clear of the mudguards: any nearer and it drives through the camera
+shot truck_off      7    44    2.4   2    112   2   55   turn=6
 at 1.0 drive on
 at 5.3 drive off
 
@@ -127,11 +131,14 @@ shot hero_dusk     14    15.2  5.2  -6     41  11   55   push=3 time=13000
 shot night_engine   6     0.5  4.8   2.5  -65   6   55   push=2.5 time=18000
 
 # -- After the title: one turn too many. Last, for the wear mode stays on from here
+mark builder away
+shot breakdown      5     5.8  6.6   8    155  15   50   push=0.4 time=12800
+at -1.0 governor 200
+at 0.8 blow 5
+at 1.7 blow 3
+at 2.6 blow 4
 work builder redline
 mark cat             7.2   0     9.6  -60  sit
-shot redline        8    13.2  7    13   134  23   52   push=0.8 time=12800
-at 0.4 governor 200
-at 2.8 blow 5
-at 3.2 blow 3
-at 3.7 blow 6
-at 4.8 cat watch
+shot redline        8    13.2  7    13   134  23   46   push=0.8 time=12800
+at 1.0 blow 6
+at 3.5 cat watch

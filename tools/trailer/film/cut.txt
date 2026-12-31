@@ -46,7 +46,7 @@ clutch          2.5    in=wheel engine at=1.0 lift=1.1 | Run your Create machine
 crusher         2.5    act=work lift=1.1 | +
 
 chapter Two-strokes, new in 3.0
-sawmill_near    5      in=whip at=0.0 lift=1.2 | Start small: one cylinder, fed plant oil
+sawmill_near    5      in=whip at=0.0 lift=1.2 | Start small: one cylinder, running on plant oil
 
 chapter The Benchtop Designer
 designer        7.5    in=open at=0.0 screen act=bench | Design an engine at the bench
@@ -57,12 +57,13 @@ chapter Packed engines
 shop_near       2.5    in=shut at=0.0 act=packed lift=1.25 | Pack a whole engine into one block
 shop_near       2.5    at=2.5 lift=1.25 | A quarter the size, and still running
 pack_control    3.75   engine at=0.75 lift=1.25 | Control it with redstone
-truck           2.5    in=whip | Small enough to fit under a hood
-truck_off       3.75   engine at=3.25 | +
+truck_bay       2.5    in=whip engine at=0.5 lift=1.35 | Small enough to fit under a hood
+truck_engine    2.5    at=5.0 | +
+truck_off       2.5    engine at=3.0 | +
 
 chapter Rail power
 donkey          3.75   in=wheel engine act=train lift=1.15 | A packed engine starts the big diesel
-leaving         5      engine at=2.0 | Then its supercharged two-stroke hauls the train
+leaving         5      engine at=2.0 | Then the locomotive's supercharged two-stroke hauls the train
 crossing        3.75   at=1.25 lift=1.1 | +
 over            3.75   at=0.0 lift=1.15
 
@@ -70,6 +71,7 @@ over            3.75   at=0.0 lift=1.15
 hero_dusk       2.5    engine at=0.0 lift=1.4
 title           11.25  | 3.0, out now
 
-# After the title: black for a second, then the joke, and the cat has the last word
+# After the title: black for a second, three gaskets close by, then the fourth and the joke, and the cat has the last word
 black           1.25
-redline         7.5    engine at=0.5 say=3.5 act=tag lift=1.3 iris=815,820,725,894 | Good thing wear mode is optional
+breakdown       3.75   engine at=0.25 act=tag lift=1.5
+redline         7.5    engine at=0.5 say=2.5 lift=1.3 iris=800,860,689,940 | Good thing wear mode is optional

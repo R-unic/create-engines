@@ -54,7 +54,8 @@ the body's thin sheets go outside that.
 **The truck** is a green lorry on wheels from [Create Aeronautics](https://modrinth.com/mod/create-aeronautics)' Offroad, with the
 shop's Ported Cylinders on its bed. Its whole engine is one half-size packed engine under a long bonnet with louvred sides, with the hand crank out
 in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the job begins and shut in at its end. That takes longer
-than a shot, so the take's shot begins with the sides on and the first of the lid, and ends on the last casing and the builder coming down. The truck is loaded from the loading bank, over the boards of that side, which lie folded
+than a shot, so the take looks into the open bay first, and its next shot begins with the sides on and the lid still off, and ends on the last
+casing and the builder coming down. The truck is loaded from the loading bank, over the boards of that side, which lie folded
 down until the last barrel is on.
 
 **The sheet metal** of both is Create's Copycat Panels and Steps copying painted Engine Casings. They are three sixteenths of a block thick, so
@@ -132,7 +133,8 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
 5. Two-strokes, new in 3.0: the sawmill's.
 6. The Benchtop Designer: the shop's engine drawn up on an empty one (crank, flywheel, cylinders, heads, camshaft, turbo,
    exhaust and intake), then its dyno and its test run.
-7. Packed engines: on a bench, worked by a Pack Controller, and in the truck.
+7. Packed engines: on a bench, worked by a Pack Controller, and in the truck: its engine in the open bay, the bonnet
+   going on over it, and the truck driving off.
 8. Rail power: the donkey engine, and the blown two-stroke that hauls the train.
 9. The title card (`tools/trailer/film_title.py`), over the last shot as it runs on. It is put together as a machine: a bed
    of engine casings rolls in on two flywheels, the letters drop on to it hot and cool to gold, "ENGINE" in an inline six's
@@ -145,8 +147,8 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
    synthesised thumps sounded made up (the author, 2026-12-30). The works' cat (`film_cat.py`, the game's own model) then looks
    over the end of "ENGINEER", hops up beside it, follows a piston up and down with its nose, and turns to the viewer.
 10. Black for a second, with the music's last chord ringing over it.
-11. One turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn. "Good thing
-    wear mode is optional." The builder looks into the camera, and so does the cat. The camera goes in on the two as an iris
+11. One turn too many: the hero's governor is turned up, and with the wear mode on three gaskets blow in turn, close
+    by, and a fourth as the whole engine is seen. Only then: "Good thing wear mode is optional." The builder looks into the camera, and so does the cat. The camera goes in on the two as an iris
     with an edge of blocks closes round them; then it goes to the cat alone, who meows, and shuts.
 
 The captions follow the reference trailer's way of setting them (`tools/trailer/film_captions.py`): bottom left in the
@@ -205,7 +207,7 @@ author's ear.
 
 ```
 python tools/trailer/film_take.py --proof   # plays the take in a window for pictures only: run/trailer/film/proof
-python tools/trailer/film_take.py           # plays the set and records screen and sound: leave the machine alone
+python tools/trailer/film_take.py           # plays the set and records screen and sound: wake the monitor, leave the machine alone
 python tools/trailer/film_cut.py --sheet    # stills of every shot, to check the framing
 python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/rough.mp4
 ```
@@ -260,11 +262,26 @@ hangs over its west end again, where the mill race used to cut it away, the slee
 tree felling used to take for dead trunks, and the truck's ruts run unbroken with grass along them.
 
 A fifth take was recorded the same day, with the new pack sizes in it, and the Pack Controller seen from the side its engine is on.
-It was filmed twice: the cut (`run/trailer/film/take5_cut.mp4`) is all from the second, but for its last piece, `redline`, which is
+It was filmed twice: the cut (`run/trailer/film/take5/take5_cut.mp4`) is all from the second, but for its last piece, `redline`, which is
 from the first (`run/trailer/film/take5_first`). The builder's look into the camera came too late in both: in the first they are just
-turning round as the iris leaves them for the cat, in the second they walk out of it. So the `redline` job is shorter now; no take has
-been recorded with that yet. The fourth take is kept in `run/trailer/film/take4`. The cut runs 120 s and was posted to the QA
+turning round as the iris leaves them for the cat, in the second they walk out of it. So the `redline` job is shorter now. The fourth take is kept in `run/trailer/film/take4`. The cut runs 120 s and was posted to the QA
 team the same day to judge.
+
+## What the QA team said
+
+2026-12-30, on the fifth take: "way better than I thought". Nobody has said anything of the sound yet. What was wrong, and what was done:
+
+- The mill's two-stroke was hard to pick out behind the saw's belt: it is filmed from over the belt, with the cylinder in the middle.
+- "Under a hood", with no look under it: `truck_bay` looks into the open bay at the running engine, then the bonnet goes on.
+- The truck drove through the camera: the camera stands clear of it.
+- The breakdown was small and far off, and the joke came before the worst of it: `breakdown` has three gaskets blow close by, and
+  the line waits for the fourth, in the wide shot.
+- "Fed plant oil" sounded odd, and it was not clear whose two-stroke hauls the train: both captions are reworded.
+
+The new shots were checked with `--proof`: no errors, every job done in its shot, and the builder looks into the camera from the middle
+of the last one. They are not recorded yet: the monitor was asleep, and Windows draws nothing on one that sleeps. `record.py`
+now says so at once, and keeps the display on while it runs. The cut list asks for these shots, so it needs the next take; the fifth's
+own cut is kept.
 
 ## Running the set
 
