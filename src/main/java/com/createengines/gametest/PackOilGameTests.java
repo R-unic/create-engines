@@ -7,6 +7,7 @@ import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.content.pack.designer.DesignerDials;
 import com.createengines.content.sump.SumpBlockEntity;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEFluids;
@@ -180,6 +181,38 @@ public class PackOilGameTests {
 				.isEmpty() && head(engine).tank()
 					.getFluidAmount() == fuel, "The fuel stayed in the head");
 			helper.succeed();
+		});
+	}
+
+	/**
+	 * The whole of it, as a player has it: the pan's Oil Exchange is set on the block (in the world or on the designer, a pack
+	 * having no dial of its own), the running pack wears its oil into used oil, and a Mechanical Pump beside it draws that off.
+	 */
+	@GameTest(template = "empty_large", batch = "pack-oil", timeoutTicks = 600)
+	public static void aPumpEmptiesARunningPacksExchange(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(TestEngine.MOTOR, Blocks.AIR);
+		helper.setBlock(SUMP, CEBlocks.SUMP.getDefaultState());
+		SumpBlockEntity built = (SumpBlockEntity) helper.getBlockEntity(SUMP);
+		built.tank()
+			.fill(oil(1000), FluidAction.EXECUTE);
+		helper.assertTrue(DesignerDials.on(helper.getLevel(), helper.absolutePos(SUMP))
+			.stream()
+			.anyMatch(set -> set.box() == built.exchange), "The designer should offer the pan's Oil Exchange");
+		built.exchange.setValue(SumpBlockEntity.EXCHANGE_RATES.length - 1);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.standingPack(helper, PackStoresGameTests.capture(helper),
+			PackSize.THIRD);
+		helper.runAfterDelay(10, () -> {
+			PackRigs.starter(helper, pack, TestEngine.MOTOR_RPM);
+			BlockPos east = PackUnpackGameTests.PACK.east(3);
+			var drawn = PackPipesCompatGameTests.tank(helper, east.east(3), 0);
+			PackPipesCompatGameTests.pump(helper, east.east(), Direction.EAST);
+			helper.runAfterDelay(400, () -> {
+				FluidStack got = drawn.getTankInventory()
+					.getFluid();
+				helper.assertTrue(CEFluids.isUsedOil(got) && got.getAmount() > 0, "The pump should get used oil: " + said(got));
+				helper.succeed();
+			});
 		});
 	}
 
