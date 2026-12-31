@@ -58,7 +58,7 @@ shop_near       2.5    in=shut at=0.0 act=packed lift=1.25 | Pack a whole engine
 shop_near       2.5    at=2.5 lift=1.25 | A fifth the size, and still running
 pack_control    3.75   engine at=0.75 lift=1.25 | Control it with redstone
 truck_bay       2.5    in=whip engine at=0.5 lift=1.35 | Small enough to fit under a hood
-truck_engine    2.5    at=5.0 | +
+truck_engine    2.5    at=4.0 | +
 truck_off       2.5    engine at=3.0 | +
 
 chapter Rail power
@@ -74,4 +74,4 @@ title           11.25  | 3.0, out now
 # After the title: black for a second, three gaskets close by, then the fourth and the joke, and the cat has the last word
 black           1.25
 breakdown       3.75   engine at=0.25 act=tag lift=1.5
-redline         7.5    engine at=0.5 say=2.5 lift=1.3 iris=800,860,689,940 | Good thing wear mode is optional
+redline         7.5    engine at=0.5 say=2.5 lift=1.3 iris=790,848,638,940 | Good thing wear mode is optional

@@ -278,10 +278,10 @@ team the same day to judge.
   the line waits for the fourth, in the wide shot.
 - "Fed plant oil" sounded odd, and it was not clear whose two-stroke hauls the train: both captions are reworded.
 
-The new shots were checked with `--proof`: no errors, every job done in its shot, and the builder looks into the camera from the middle
-of the last one. They are not recorded yet: the monitor was asleep, and Windows draws nothing on one that sleeps. `record.py`
-now says so at once, and keeps the display on while it runs. The cut list asks for these shots, so it needs the next take; the fifth's
-own cut is kept.
+A sixth take was recorded with all of it on 2026-12-31, after one try that gave no picture: the monitor was asleep, and Windows draws
+nothing on one that sleeps. `record.py` now says so at once, and keeps the display on while it runs. The cut runs 125 s; the
+builder and the cat both look into the camera at its end. The fifth take and its cut are kept in `run/trailer/film/take5`. The author
+has not judged the sixth yet, and nobody has checked its sound by ear.
 
 ## Running the set
 
