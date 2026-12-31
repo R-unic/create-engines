@@ -57,6 +57,9 @@ final class ShowcaseRunFilmWater {
 	private static final int UNDER = -2;
 	private static final int UNDER_Z = CZ - 2;
 
+	/** Nothing of the mill's hangs lower than this over the race. */
+	private static final int UNDER_EAVES = 5;
+
 	private ShowcaseRunFilmWater() {
 	}
 
@@ -146,6 +149,9 @@ final class ShowcaseRunFilmWater {
 			for (int x = RACE - 1; x <= RACE + WIDE; x++) {
 				boolean bank = x < RACE || x >= RACE + WIDE;
 				int natural = ShowcaseRunFilmYard.top(level, at, x, z);
+				// Beside the mill that is its roof, which hangs over the race and stays
+				if (z < rough)
+					natural = Math.min(natural, UNDER_EAVES);
 				int head = bank ? z < FALL ? 0 : -1 : water;
 				if (bank && z >= rough)
 					head = Math.min(natural - 1, water + 1);

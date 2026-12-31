@@ -26,7 +26,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /**
  * The sleeper mill at the end of the siding: one big crude two-stroke that burns plant oil and is oiled by it too, by one pipe, and turns a
  * saw that squares logs for the railway. No camshaft, no wiring: the plainest engine of the film, and it fires every turn. The roof is
- * {@link ShowcaseRunFilmHall}'s. Part of {@link ShowcaseRunFilm}.
+ * {@link ShowcaseRunFilmRoofs}'s. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmSawmill {
 
@@ -38,7 +38,7 @@ final class ShowcaseRunFilmSawmill {
 	private static final int BARREL = CRANK + 1;
 	private static final int HEAD = CRANK + 2;
 	/** Where the exhaust opens, over the ridge. */
-	private static final int STACK = HEAD + 7;
+	private static final int STACK = HEAD + 8;
 	private static final BlockPos STARTER = new BlockPos(THROW - 1, CRANK, LINE - 1);
 	private static final ShowcaseRunFilmSawLine SAW = new ShowcaseRunFilmSawLine(new BlockPos(THROW - 2, CRANK, LINE + 2), 4);
 

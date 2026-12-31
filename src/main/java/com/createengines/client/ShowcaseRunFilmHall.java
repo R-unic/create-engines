@@ -1,89 +1,46 @@
 package com.createengines.client;
 
-import static com.createengines.client.ShowcaseRun.CY;
-import static com.createengines.client.ShowcaseRun.CZ;
+import static com.createengines.client.ShowcaseRunFilmRoofs.FRAMED;
+import static com.createengines.client.ShowcaseRunFilmRoofs.HALL;
+import static com.createengines.client.ShowcaseRunFilmRoofs.MILL;
+import static com.createengines.client.ShowcaseRunFilmRoofs.PARTS;
+import static com.createengines.client.ShowcaseRunFilmRoofs.SHOP;
+import static com.createengines.client.ShowcaseRunFilmRoofs.TOWER;
+import static com.createengines.client.ShowcaseRunFilmRoofs.WING;
+import static com.createengines.client.ShowcaseRunFilmRoofs.highest;
+import static com.createengines.client.ShowcaseRunFilmRoofs.place;
 import static com.createengines.client.ShowcaseRunFilmYard.shaped;
 import static com.createengines.client.ShowcaseRunFilmYard.stairs;
 import static com.createengines.client.ShowcaseRunWorks.axisState;
+
+import com.createengines.client.ShowcaseRunFilmRoofs.Part;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.SlabType;
-import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /**
  * The mill over the film's works, in three parts: the press hall along the line shaft, the ore wing that meets it at a right angle,
- * and a tower over the crusher; and the two small roofs that stand by themselves, the fitter's shop and the sleeper mill. Each has a gabled roof of copper gone green from the eaves up, on timber frames; where two roofs meet
- * the higher one stands, so the valleys fall where they would. The sides towards the camera stay open. Part of
- * {@link ShowcaseRunFilm}.
+ * and a tower over the crusher; and the two small roofs that stand by themselves, the fitter's shop and the sleeper mill. This is
+ * their timber frames, with plaster and windows between them; the sides towards the camera stay open. The roofs are
+ * {@link ShowcaseRunFilmRoofs}. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmHall {
 
-	/**
-	 * One gabled part. Its ridge runs along x or z at {@code line}, its roof from {@code from} to {@code to}. The frames stand at
-	 * {@code frames} with their posts {@code reach} to either side and their crossbeams at {@code beam}.
-	 */
-	private record Part(boolean alongX, int line, int from, int to, int beam, int reach, int eaves, boolean vent, int... frames) {
-
-		BlockPos pos(BlockPos at, int along, int y, int across) {
-			return alongX ? at.offset(along, y, line + across) : at.offset(line + across, y, along);
-		}
-
-		/** Towards more along the ridge, and towards more across it. */
-		Direction along() {
-			return alongX ? Direction.EAST : Direction.SOUTH;
-		}
-
-		Direction across() {
-			return alongX ? Direction.SOUTH : Direction.EAST;
-		}
-
-		int last() {
-			return frames[frames.length - 1];
-		}
-
-		/** The roof's height over a column in half blocks, or far below ground where it does not cover it. */
-		int halves(int x, int z) {
-			int along = alongX ? x : z;
-			int off = Math.abs((alongX ? z : x) - line);
-			if (along < from || along > to || off > eaves)
-				return -1000;
-			// Half a block up for each block in; the vent stands a block over the rest
-			return 2 * (beam + 2) + eaves - off - 2 + (vent && off <= VENT ? 2 : 0);
-		}
-	}
-
-	private static final int VENT = 1;
-	/** The height of the ore wing's crossbeams, which the bunker hangs from. */
-	static final int WING_BEAM = CY + 7;
-	private static final Part HALL = new Part(true, CZ, -24, 1, CY + 6, 5, 7, true, -4, -10, -22);
-	private static final Part WING = new Part(false, ShowcaseRunFilmWing.LINE, -17, 4, WING_BEAM, 5, 7, true, -2, -8, -14);
-	private static final Part TOWER = new Part(false, ShowcaseRunFilmWing.LINE, -12, -4, CY + 11, 4, 5, false);
-	private static final Part SHOP = new Part(true, -14, 1, 16, CY + 2, 4, 5, false, 14, 3);
-	private static final Part MILL = new Part(true, 7, 22, 35, CY + 3, 4, 5, false, 33, 24);
-	private static final Part[] PARTS = {HALL, WING, TOWER, SHOP, MILL};
-	/** The parts that stand on posts of their own; the tower stands on the wing. */
-	private static final Part[] FRAMED = {HALL, WING, SHOP, MILL};
-
-	/** Copper from the brown of the ridge to the green of the eaves. */
-	private static final Block[] COPPER = {Blocks.WAXED_EXPOSED_CUT_COPPER_SLAB, Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB,
-		Blocks.WAXED_OXIDIZED_CUT_COPPER_SLAB};
+	/** Between the timbers of a wall. */
+	static final Block PLASTER = Blocks.MUSHROOM_STEM;
 
 	private ShowcaseRunFilmHall() {
 	}
 
 	static void build(ServerLevel level, BlockPos at) {
-		for (Part part : PARTS)
-			roof(level, at, part);
+		ShowcaseRunFilmRoofs.build(level, at);
 		for (Part part : PARTS)
 			cheeks(level, at, part);
 		gable(level, at, HALL, HALL.frames()[0]);
@@ -143,43 +100,7 @@ final class ShowcaseRunFilmHall {
 		level.setBlock(pos, state, Block.UPDATE_ALL);
 	}
 
-	/** The highest roof over a column among these parts, in half blocks. */
-	private static int highest(int x, int z) {
-		int highest = -1000;
-		for (Part part : PARTS)
-			highest = Math.max(highest, part.halves(x, z));
-		return highest;
-	}
-
-	/** A part's copper where no other stands over it, the bars in its vent, and the posts that hold its ridge. */
-	private static void roof(ServerLevel level, BlockPos at, Part part) {
-		SimplexNoise noise = new SimplexNoise(RandomSource.create(9));
-		RandomSource random = RandomSource.create(9);
-		int eaves = part.beam() + 2;
-		for (int a = part.from(); a <= part.to(); a++)
-			for (int c = -part.eaves(); c <= part.eaves(); c++) {
-				BlockPos column = part.pos(BlockPos.ZERO, a, 0, c);
-				int halves = part.halves(column.getX(), column.getZ());
-				double age = Math.abs(c) / (double) part.eaves() * 1.9 + 0.8 * noise.getValue(a * 0.18, c * 0.3) + 0.4 * random.nextDouble();
-				if (halves < highest(column.getX(), column.getZ()))
-					continue;
-				place(level, part.pos(at, a, Math.floorDiv(halves, 2), c), COPPER[Math.max(0, Math.min(2, (int) age))].defaultBlockState()
-					.setValue(SlabBlock.TYPE, halves % 2 == 0 ? SlabType.BOTTOM : SlabType.TOP));
-				// Iron bars close the vent's sides to the birds, not to the light
-				if (part.vent() && Math.abs(c) == VENT)
-					shaped(level, part.pos(at, a, eaves + 2, c), Blocks.IRON_BARS.defaultBlockState());
-			}
-		for (int a : part.frames()) {
-			BlockPos ridge = part.pos(BlockPos.ZERO, a, 0, 0);
-			for (int y = eaves - 1; y < Math.floorDiv(part.halves(ridge.getX(), ridge.getZ()), 2); y++)
-				place(level, part.pos(at, a, y, 0), log(Axis.Y));
-			for (int c : new int[] {-3, 3})
-				for (int y = eaves - 1; y <= eaves; y++)
-					place(level, part.pos(at, a, y, c), log(Axis.Y));
-		}
-	}
-
-	/** Boards between a roof and the lower one it stands over, with a row of small windows where there is room for one. */
+	/** Plaster between a roof and the lower one it stands over, with a row of small windows where there is room for one. */
 	private static void cheeks(ServerLevel level, BlockPos at, Part part) {
 		int first = part.from() + 1;
 		int last = part.to() - 1;
@@ -190,7 +111,7 @@ final class ShowcaseRunFilmHall {
 				if (!side && !end)
 					continue;
 				BlockPos column = part.pos(BlockPos.ZERO, a, 0, c);
-				int top = Math.floorDiv(part.halves(column.getX(), column.getZ()), 2);
+				int top = part.height(a, c);
 				int under = -1000;
 				for (Part other : PARTS)
 					if (other != part && other.beam() < part.beam())
@@ -200,27 +121,30 @@ final class ShowcaseRunFilmHall {
 				boolean post = side && end || !end && (a - first) % 4 == 0;
 				for (int y = under; y < top; y++)
 					place(level, part.pos(at, a, y, c), post ? log(Axis.Y) : top - under >= 4 && y >= top - 3 && y < top - 1
-						? Blocks.BROWN_STAINED_GLASS.defaultBlockState() : Blocks.SPRUCE_PLANKS.defaultBlockState());
+						? Blocks.BROWN_STAINED_GLASS.defaultBlockState() : PLASTER.defaultBlockState());
 			}
 	}
 
-	/** Boards in the triangle under a gable, up to its own roof, with a small window to either side of the post in the middle. */
+	/**
+	 * Plaster in the triangle under a gable, up to its own roof, with a post in the middle, two more in a wide one, and a window to
+	 * either side of the middle.
+	 */
 	private static void gable(ServerLevel level, BlockPos at, Part part, int along) {
-		int beam = part.beam();
-		for (int c = -part.reach(); c <= part.reach(); c++) {
-			BlockPos column = part.pos(BlockPos.ZERO, along, 0, c);
-			int top = Math.floorDiv(part.halves(column.getX(), column.getZ()), 2);
-			for (int y = beam + 1; y < top; y++)
-				if (Math.abs(c) != 1 || y != beam + 2)
-					place(level, part.pos(at, along, y, c), c == 0 ? log(Axis.Y) : Blocks.SPRUCE_PLANKS.defaultBlockState());
-		}
+		int sill = part.beam() + 2;
+		int panes = part.height(along, 1) - sill >= 4 ? 2 : 1;
+		for (int c = -part.reach(); c <= part.reach(); c++)
+			for (int y = part.beam() + 1; y < part.height(along, c); y++)
+				if (Math.abs(c) != 1 || y < sill || y >= sill + panes)
+					place(level, part.pos(at, along, y, c), c == 0 || Math.abs(c) == 3 && part.reach() > 4 ? log(Axis.Y)
+						: PLASTER.defaultBlockState());
 		// Panes take the shape of what is beside them, so they go in last
-		for (int c : new int[] {-1, 1}) {
-			BlockPos pane = part.pos(at, along, beam + 2, c);
-			if (level.getBlockState(pane)
-				.canBeReplaced())
-				shaped(level, pane, Blocks.GLASS_PANE.defaultBlockState());
-		}
+		for (int c : new int[] {-1, 1})
+			for (int y = sill; y < sill + panes; y++) {
+				BlockPos pane = part.pos(at, along, y, c);
+				if (level.getBlockState(pane)
+					.canBeReplaced())
+					shaped(level, pane, Blocks.GLASS_PANE.defaultBlockState());
+			}
 	}
 
 	/**
@@ -252,14 +176,14 @@ final class ShowcaseRunFilmHall {
 		place(level, foot.above(), Blocks.STONE_BRICK_SLAB.defaultBlockState());
 	}
 
-	/** One column of a timber-framed wall: stone and brick at its foot, a window between two rails, boards over it. */
+	/** One column of a timber-framed wall: stone and brick at its foot, a window between two rails, plaster over it. */
 	private static void panel(ServerLevel level, BlockPos foot, boolean post, int beam, Axis along) {
 		for (int y = 0; y <= beam; y++) {
 			BlockState state = y == 0 ? Blocks.STONE_BRICKS.defaultBlockState()
 				: post ? log(Axis.Y)
 					: y == 2 || y == 6 || y == beam ? log(along)
 						: y == 1 ? Blocks.BRICKS.defaultBlockState()
-							: y > 6 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.GLASS_PANE.defaultBlockState();
+							: y > 6 ? PLASTER.defaultBlockState() : Blocks.GLASS_PANE.defaultBlockState();
 			BlockPos pos = foot.above(y);
 			if (level.getBlockState(pos)
 				.canBeReplaced() || level.getBlockState(pos)
@@ -286,12 +210,5 @@ final class ShowcaseRunFilmHall {
 				for (int side : new int[] {-3, 3})
 					place(level, part.pos(at, a, 5, side), Blocks.LIGHT.defaultBlockState()
 						.setValue(BlockStateProperties.LEVEL, 13));
-	}
-
-	/** Nothing the roof meets on its way, such as the chimney, is cut by it. */
-	private static void place(ServerLevel level, BlockPos pos, BlockState state) {
-		if (level.getBlockState(pos)
-			.canBeReplaced())
-			level.setBlock(pos, state, Block.UPDATE_ALL);
 	}
 }

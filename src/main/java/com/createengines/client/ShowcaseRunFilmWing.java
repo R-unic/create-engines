@@ -148,7 +148,7 @@ final class ShowcaseRunFilmWing {
 	private static void bunker(ServerLevel level, BlockPos at) {
 		for (int side : new int[] {-1, 1}) {
 			// It hangs from the frame over it, so nothing stands in front of the wheels
-			for (int y = STOCK_Y + 1; y < ShowcaseRunFilmHall.WING_BEAM; y++)
+			for (int y = STOCK_Y + 1; y < ShowcaseRunFilmRoofs.WING_BEAM; y++)
 				put(level, at, CRUSHER, y, 2 * side, Blocks.CHAIN.defaultBlockState());
 			Direction in = side < 0 ? Direction.WEST : Direction.EAST;
 			for (int north = CRUSHER - 1; north <= CRUSHER + 1; north++) {

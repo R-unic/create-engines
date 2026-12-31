@@ -262,8 +262,9 @@ def measured_offsets(ffmpeg, raw, sound_path, sync_file, first_shot, video_start
 
 def sync():
     PRIVATE.mkdir(exist_ok=True)
-    # robocopy returns 0-7 for success; /XD also protects the private copy's own run, build and .gradle from /MIR
-    result = subprocess.run(["robocopy", str(ROOT), str(PRIVATE), "/MIR", "/XD", "run", "build", ".gradle", ".git", "/NFL",
+    # robocopy returns 0-7 for success; /XD also protects the private copy's own run, build and .gradle from /MIR, and leaves
+    # out .claude, whose worktrees are whole checkouts
+    result = subprocess.run(["robocopy", str(ROOT), str(PRIVATE), "/MIR", "/XD", "run", "build", ".gradle", ".git", ".claude", "/NFL",
                              "/NDL", "/NJH", "/NJS", "/NP"], capture_output=True)
     if result.returncode >= 8:
         sys.exit(f"robocopy failed ({result.returncode})")

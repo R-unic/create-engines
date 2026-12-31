@@ -128,7 +128,7 @@ final class ShowcaseRunFilmLineside {
 				.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.EAST));
 	}
 
-	/** The platelayers' hut: timber on a stone foot, a stove pipe through a steep roof, and the door towards the line. */
+	/** The platelayers' hut: timber and plaster on a stone foot, a stove pipe through a steep roof, and the door towards the line. */
 	private static void hut(ServerLevel level, BlockPos at) {
 		int north = RAIL + 5;
 		int wide = 4;
@@ -145,7 +145,7 @@ final class ShowcaseRunFilmLineside {
 				footing(level, at, x, y, z);
 				for (int up = 0; up <= 3; up++) {
 					BlockState wall = edgeX && edgeZ ? axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y)
-						: edgeX || edgeZ ? (up == 0 ? Blocks.STONE_BRICKS : Blocks.SPRUCE_PLANKS).defaultBlockState()
+						: edgeX || edgeZ ? (up == 0 ? Blocks.STONE_BRICKS : ShowcaseRunFilmHall.PLASTER).defaultBlockState()
 							: up == 0 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState();
 					set(level, at, x, y + up, z, wall);
 				}
@@ -164,17 +164,23 @@ final class ShowcaseRunFilmLineside {
 		// The ridge runs along the line, and the roof hangs a block over every wall
 		int middle = north + deep / 2;
 		for (int x = HUT - 1; x <= HUT + wide + 1; x++) {
+			boolean end = x < HUT || x > HUT + wide;
 			for (int out = 1; out <= 3; out++)
 				for (int side : new int[] {-1, 1}) {
-					set(level, at, x, y + 6 - out, middle + side * out, stairs(Blocks.DARK_OAK_STAIRS, side < 0 ? Direction.SOUTH : Direction.NORTH, false));
+					set(level, at, x, y + 6 - out, middle + side * out, stairs(end ? Blocks.SPRUCE_STAIRS : ShowcaseRunFilmRoofs.SLATE_STAIRS, side < 0 ? Direction.SOUTH : Direction.NORTH, false));
 					if ((x == HUT || x == HUT + wide) && out < 2)
-						set(level, at, x, y + 4, middle + side * out, Blocks.SPRUCE_PLANKS.defaultBlockState());
+						set(level, at, x, y + 4, middle + side * out, ShowcaseRunFilmHall.PLASTER.defaultBlockState());
 				}
 			if (x == HUT || x == HUT + wide)
 				for (int up = 4; up <= 5; up++)
-					set(level, at, x, y + up, middle, Blocks.SPRUCE_PLANKS.defaultBlockState());
-			set(level, at, x, y + 6, middle, Blocks.DARK_OAK_SLAB.defaultBlockState());
+					set(level, at, x, y + up, middle, ShowcaseRunFilmHall.PLASTER.defaultBlockState());
+			set(level, at, x, y + 6, middle, (end ? Blocks.SPRUCE_SLAB : ShowcaseRunFilmRoofs.SLATE_SLAB).defaultBlockState());
 		}
+		// The stem's inside shows where a window was cut into it, unless it is put back whole
+		for (BlockPos pos : BlockPos.betweenClosed(at.offset(HUT, y, north), at.offset(HUT + wide, y + 5, north + deep)))
+			if (level.getBlockState(pos)
+				.is(ShowcaseRunFilmHall.PLASTER))
+				level.setBlock(pos, ShowcaseRunFilmHall.PLASTER.defaultBlockState(), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
 		for (int up = 5; up <= 7; up++)
 			set(level, at, HUT + 3, y + up, middle + 1, Blocks.BRICK_WALL.defaultBlockState());
 		set(level, at, HUT + 3, y + 8, middle + 1, Blocks.CAMPFIRE.defaultBlockState()
@@ -208,7 +214,7 @@ final class ShowcaseRunFilmLineside {
 				for (int up = 0; up < 3; up++)
 					set(level, at, x, y + up, across, AllBlocks.METAL_GIRDER.getDefaultState());
 				ShowcaseRunWorks.tank(level, at, x, y + 3, across, 2);
-				set(level, at, x, y + 5, across, Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB.defaultBlockState());
+				set(level, at, x, y + 5, across, Blocks.WAXED_CUT_COPPER_SLAB.defaultBlockState());
 			}
 		ShowcaseRunWorks.stockTank(level, at.offset(STAND, y + 3, z), new FluidStack(CEFluids.DIESEL.get()
 			.getSource(), 40000));

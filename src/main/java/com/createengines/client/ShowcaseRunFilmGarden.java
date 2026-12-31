@@ -59,6 +59,7 @@ final class ShowcaseRunFilmGarden {
 		fallen(level, at);
 		banks(level, at);
 		meadow(level, at);
+		lane(level, at);
 	}
 
 	private static boolean paddock(int x, int z) {
@@ -143,6 +144,17 @@ final class ShowcaseRunFilmGarden {
 					plant(level, pos, Blocks.FERN);
 				else if (roll < 0.485 && !walked(x, z))
 					plant(level, pos, Blocks.TALL_GRASS);
+			}
+	}
+
+	/** Short grass along either side of the truck's track, clear of its wheels. */
+	private static void lane(ServerLevel level, BlockPos at) {
+		RandomSource random = RandomSource.create(64);
+		for (int x = 14; x <= 50; x++)
+			for (int z : new int[] {-9, -8, -2, -1}) {
+				BlockPos pos = at.offset(x, top(level, at, x, z), z);
+				if (random.nextInt(5) < 2 && turf(level, pos))
+					plant(level, pos, random.nextInt(4) == 0 ? Blocks.FERN : Blocks.SHORT_GRASS);
 			}
 	}
 

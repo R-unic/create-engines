@@ -115,9 +115,10 @@ final class ShowcaseRunFilmYard {
 
 	/** Takes down a trunk that has hardly a leaf left round its upper half, from its top log. */
 	private static void bareTrunk(ServerLevel level, BlockPos top) {
-		if (!level.getBlockState(top)
-			.is(BlockTags.LOGS) || level.getBlockState(top.above())
-				.is(BlockTags.LOGS))
+		BlockState log = level.getBlockState(top);
+		// A stripped one is a building's post
+		if (!log.is(BlockTags.LOGS) || log.is(Blocks.STRIPPED_SPRUCE_LOG) || level.getBlockState(top.above())
+			.is(BlockTags.LOGS))
 			return;
 		int leaves = 0;
 		for (BlockPos pos : BlockPos.betweenClosed(top.offset(-2, -5, -2), top.offset(2, 2, 2)))
@@ -204,7 +205,7 @@ final class ShowcaseRunFilmYard {
 					: pick(random, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS, Blocks.STONE_BRICKS,
 						Blocks.CRACKED_STONE_BRICKS));
 		if (rut)
-			return (patch > 0.4 ? Blocks.GRAVEL : Blocks.COARSE_DIRT).defaultBlockState();
+			return Blocks.COARSE_DIRT.defaultBlockState();
 		if (wander < 3)
 			return pick(random, Blocks.COBBLESTONE, Blocks.COBBLESTONE, patch < 0 ? Blocks.MOSSY_COBBLESTONE : Blocks.ANDESITE);
 		return (wander < 4.3 + 0.9 * patch ? Blocks.GRAVEL : Blocks.GRASS_BLOCK).defaultBlockState();

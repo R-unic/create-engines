@@ -16,7 +16,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -56,7 +55,7 @@ final class ShowcaseRunFilmFittings {
 		west(level, at);
 		north(level, at);
 		hoist(level, at);
-		for (int[] rod : new int[][] {{HALL_WEST, 15, CZ}, {-16, 18, -12}, {-16, 18, -4}, {1, 9, -14}, {16, 9, -14}})
+		for (int[] rod : new int[][] {{HALL_WEST, 17, CZ}, {-16, 20, -12}, {-16, 20, -4}, {1, 11, -14}, {16, 11, -14}})
 			place(level, at.offset(rod[0], rod[1], rod[2]), Blocks.LIGHTNING_ROD.defaultBlockState());
 		// The works bell, on the hall's post towards the yard
 		place(level, at.offset(-4, 3, -1), Blocks.BELL.defaultBlockState()
@@ -75,20 +74,16 @@ final class ShowcaseRunFilmFittings {
 	/** Copper plates on edge round a chimney's fire, so that its smoke is seen and its logs are not. */
 	static void cowl(ServerLevel level, BlockPos fire) {
 		for (Direction side : Direction.Plane.HORIZONTAL)
-			level.setBlock(fire.relative(side), Blocks.WAXED_EXPOSED_COPPER_TRAPDOOR.defaultBlockState()
+			level.setBlock(fire.relative(side), Blocks.WAXED_COPPER_TRAPDOOR.defaultBlockState()
 				.setValue(TrapDoorBlock.FACING, side)
 				.setValue(TrapDoorBlock.OPEN, true), Block.UPDATE_ALL);
 	}
 
-	private static BlockState copper(RandomSource random, SlabType type) {
-		return slab(random.nextInt(4) == 0 ? Blocks.WAXED_WEATHERED_CUT_COPPER_SLAB : Blocks.WAXED_OXIDIZED_CUT_COPPER_SLAB, type);
-	}
-
-	/** Two rows of copper along a wall: {@code foot} is the wall's outer side, {@code out} away from it. */
-	private static void pent(ServerLevel level, BlockPos foot, Direction out, RandomSource random) {
-		place(level, foot.above(PENT), copper(random, SlabType.TOP));
+	/** Two rows of slate along a wall: {@code foot} is the wall's outer side, {@code out} away from it. */
+	private static void pent(ServerLevel level, BlockPos foot, Direction out) {
+		place(level, foot.above(PENT), ShowcaseRunFilmRoofs.slate(SlabType.TOP));
 		place(level, foot.relative(out)
-			.above(PENT), copper(random, SlabType.BOTTOM));
+			.above(PENT), ShowcaseRunFilmRoofs.slate(SlabType.BOTTOM));
 	}
 
 	/** A bracket under the small roof, and a lantern at its end. */
@@ -127,10 +122,9 @@ final class ShowcaseRunFilmFittings {
 
 	/** The two walls over the race: the hall's end with the wheel in front of it, and the wing's side. */
 	private static void west(ServerLevel level, BlockPos at) {
-		RandomSource random = RandomSource.create(14);
 		Block[] pots = {Blocks.POTTED_CORNFLOWER, Blocks.POTTED_OXEYE_DAISY, Blocks.POTTED_FERN, Blocks.POTTED_ALLIUM};
 		for (int z = CZ - 6; z <= CZ + 6; z++)
-			pent(level, at.offset(HALL_WEST, 0, z), Direction.WEST, random);
+			pent(level, at.offset(HALL_WEST, 0, z), Direction.WEST);
 		for (int c : new int[] {-5, -2, 2, 5}) {
 			BlockPos foot = at.offset(HALL_WEST, 0, CZ + c);
 			bracket(level, foot, Direction.WEST, Math.abs(c) == 5);
@@ -141,7 +135,7 @@ final class ShowcaseRunFilmFittings {
 
 		for (int z = WING_NORTH + 1; z < 0; z++) {
 			BlockPos foot = at.offset(WING_WEST, 0, z);
-			pent(level, foot, Direction.WEST, random);
+			pent(level, foot, Direction.WEST);
 			if (Math.floorMod(z, 3) == 1) {
 				// The sluice's own lantern hangs further on
 				bracket(level, foot, Direction.WEST, z == -11);
@@ -157,9 +151,8 @@ final class ShowcaseRunFilmFittings {
 
 	/** Over the door the ore comes in by. */
 	private static void north(ServerLevel level, BlockPos at) {
-		RandomSource random = RandomSource.create(15);
 		for (int x = -22; x <= -10; x++)
-			pent(level, at.offset(x, 0, WING_NORTH), Direction.NORTH, random);
+			pent(level, at.offset(x, 0, WING_NORTH), Direction.NORTH);
 		for (int x : new int[] {-21, -18, -14, -11})
 			bracket(level, at.offset(x, 0, WING_NORTH), Direction.NORTH, x == -18 || x == -14);
 		ivy(level, at.offset(-21, 0, WING_NORTH), Direction.SOUTH, 6);

@@ -42,7 +42,7 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 /**
  * The fitter's shop across the yard from the hero: a Benchtop Designer with an engine drawn up on it, and that engine a quarter its size on a
  * stand, turning a saw that cuts plain Cylinders into Ported ones, the two-strokes' own. It draws its diesel from a tank by a pump on
- * its own shaft, and is started by hand. The roof is {@link ShowcaseRunFilmHall}'s. Part of {@link ShowcaseRunFilm}.
+ * its own shaft, and is started by hand. The roof is {@link ShowcaseRunFilmRoofs}'s. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmShop {
 

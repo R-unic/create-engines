@@ -16,7 +16,7 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | Where (from the engine's corner: x east, z south) | What stands there |
 | --- | --- |
 | x 0 to 16, in the open | The hero on a dark plinth with a copper line let into it: a red precision diesel inline six with a variable turbo, an intercooler, a governor, two radiators, a tall stack and a great flywheel behind brass rails. Its throws stay open and its cylinders bare, so crank and pistons are always in sight, and its intake runs over the top of the heads, so the pushrods and rockers are too. A sump under each throw makes its oil pan. No engine in the set has a muffler: behind one, only the turbo's whistle was heard (the author, 2026-12-29). Beside it is the fuel tank with its pump |
-| x -23 to 1, along the crank's line | The press hall: timber frames under a copper roof gone green, with a raised vent. Closed and windowed at its west end, open towards the engine and the dock |
+| x -23 to 1, along the crank's line | The press hall: timber frames with plaster between them, under a slate roof with a lantern turret on its ridge. Closed and windowed at its west end, open towards the engine and the dock |
 | x -21 to -11, z -17 to 4 | The ore wing, at a right angle to the hall: an ore bunker, crushing wheels, a fan behind a Blaze Burner, a brick kiln with a tall chimney, and a mechanical arm that takes ore off a depot under a barrel of raw iron and drops it between the wheels. A tower roof stands over the crusher |
 | x -26, along the west wall | The mill race: a pond, a sluice, a water wheel two blocks wide, and the stream that runs on under the railway to a pool |
 | x -18 to 6, z 11 to 12 | The loading dock, where the output belt's funnel feeds a Portable Storage Interface. The donkey engine that starts locomotives stands at its west end |
@@ -33,7 +33,11 @@ ground under the machines, eases it into the hillside and fells the trees in the
 earth. Flowers stand in drifts of one kind. Every step in the ground has ferns or a bush over its foot, and rock where it is steep, so no bare
 side of a dirt block faces a camera.
 
-**The buildings** have what wears and what is used on them: a small copper roof with lanterns under it over the west and north windows,
+**The roofs** are all one slate, shallow over the eaves and steep to the ridge, with timber boards along the gables, and the walls are pale
+plaster between spruce timbers. Until 2026-12-30 they were copper in three stages of weathering over spruce boards, which the author
+found ugly: no weathered copper on the set.
+
+**The buildings** have what wears and what is used on them: a small slate roof with lanterns under it over the west and north windows,
 shutters, flower pots on the sills, ivy, a hoist over the wheel, lightning rods, cowls that hide the chimneys' fires, a works bell, and
 in the shop its tools on the wall, a job sheet and a sign.
 
@@ -249,6 +253,19 @@ with nothing filmed again: the grade, the moves, the chapters' engine, the cat o
 golden wide shot replaces the dim one at dawn, the train gets the shot from over the ice, and a few captions hand over to the
 next ("Turn it over with a Starter..." "...and hear every cylinder fire"). The cut runs 120 s. The author has not judged it yet.
 
+## After the polish
+
+The author, 2026-12-30: the scene should look nicer, the roofs above all. The set has new roofs and walls (above), the hall's roof
+hangs over its west end again, where the mill race used to cut it away, the sleeper mill stands on its own front posts, which the
+tree felling used to take for dead trunks, and the truck's ruts run unbroken with grass along them.
+
+A fifth take was recorded the same day, with the new pack sizes in it, and the Pack Controller seen from the side its engine is on.
+It was filmed twice: the cut (`run/trailer/film/take5_cut.mp4`) is all from the second, but for its last piece, `redline`, which is
+from the first (`run/trailer/film/take5_first`). The builder's look into the camera came too late in both: in the first they are just
+turning round as the iris leaves them for the cat, in the second they walk out of it. So the `redline` job is shorter now; no take has
+been recorded with that yet. The fourth take is kept in `run/trailer/film/take4`. The cut runs 120 s and was posted to the QA
+team the same day to judge.
+
 ## Running the set
 
 `runShowcaseShaders -PshowcaseSet=film`, in a private copy of the checkout ([SMOKE.md](SMOKE.md), "The trailer", has the shader
@@ -266,7 +283,7 @@ the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT
   stage). `ShowcaseRunFilmTake` (`-PfilmTake`) plays `take.txt` in place of the stage's stills.
 - `ShowcaseRunFilmHero` is the engine and its tank, `ShowcaseRunFilmWater` the ponds, the race, the wheel and the shaft to the starter.
 - `ShowcaseRunFilmWorks` is the line shaft, the presses and the output, `ShowcaseRunFilmWing` the ore wing's machines,
-  `ShowcaseRunFilmHall` the frames, roofs and walls over both.
+  `ShowcaseRunFilmHall` the frames and walls round both, `ShowcaseRunFilmRoofs` the roofs of all the buildings.
 - `ShowcaseRunFilmCast` puts the people to the jobs, and the cat in the places, that `stage.txt` gives them. The jobs are in
   `tools/trailer/film/jobs.txt`, read by `ShowcaseRunFilmJobs`. `ShowcaseRunFilmHand` does them, `ShowcaseRunFilmDeeds` is what they change in the
   world, `ShowcaseRunFilmReach` what they can click on from where they stand, `ShowcaseRunFilmPillar` how they get up to what is over their head, and
