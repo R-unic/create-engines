@@ -548,7 +548,7 @@ final class ShowcaseRunFilm {
 				if (save != null)
 					openCopy(minecraft);
 				else
-					createNatural(minecraft);
+					createNatural(minecraft, "engine_film_", seed);
 			}
 			return;
 		}
@@ -574,8 +574,9 @@ final class ShowcaseRunFilm {
 					.run();
 	}
 
-	private static void createNatural(Minecraft minecraft) {
-		LevelSettings settings = new LevelSettings("engine_film_" + System.currentTimeMillis(), GameType.CREATIVE, false,
+	/** A fresh world of the game's own terrain, opened in creative mode. */
+	static void createNatural(Minecraft minecraft, String name, long seed) {
+		LevelSettings settings = new LevelSettings(name + System.currentTimeMillis(), GameType.CREATIVE, false,
 			Difficulty.PEACEFUL, true, new GameRules(), WorldDataConfiguration.DEFAULT);
 		minecraft.createWorldOpenFlows()
 			.createFreshLevel(settings.levelName(), settings, new WorldOptions(seed, false, false), registries -> registries

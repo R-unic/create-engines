@@ -1,0 +1,10 @@
+#Complementary's options for the gallery pictures (runShowcaseShaders -PshowcaseSet=gallery): sharper shadows, lamps that light in their own colour, brighter interiors
+ANISOTROPIC_FILTER=8
+CAVE_LIGHTING=200
+CLOUD_QUALITY=3
+COLORED_LIGHTING=256
+DETAIL_QUALITY=3
+LIGHTSHAFT_QUALI_DEFINE=3
+SHADOW_QUALITY=3
+XLIGHT_I=1.50
+shadowDistance=224.0

@@ -9,6 +9,7 @@ engine_showcase_rotary.png	A twin-rotor Wankel
 engine_showcase_inline6.png	A turbocharged inline six
 engine_accessory_blown_flat6.png	A supercharged flat six, a blower and intercooler on each bank
 engine_management_overview.png	Engine with management sensors
+engine_precision_overview.png	An engine of precision parts, held at 80 RPM by a governor
 engine_new_parts.png	Flywheel, dynamometer and turbos
 engine_goggles_cylinder.png	Goggle readout on a firing cylinder
 engine_ponder_firing_order_960.png	Firing order Ponder scene

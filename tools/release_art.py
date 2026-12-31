@@ -1,6 +1,6 @@
 """Retakes every picture a release shows: the mod page gallery (Modrinth, CurseForge) and the listing art.
 
-    python tools/release_art.py [--apply] [--sets engines,accessories,ponder] [--skip-game]
+    python tools/release_art.py [--apply] [--sets gallery,ponder] [--skip-game]
 
 1. tools/gallery.py plays the showcase sets in a private copy (engine stills with the trailer's shader pack, and every Ponder
    page, scene by scene, in the plain game) and picks the stills tools/gallery_shots.txt names. With --apply the picks replace
@@ -48,7 +48,7 @@ def check():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--apply", action="store_true", help="put the picks in docs/images")
-    parser.add_argument("--sets", default="engines,accessories,ponder")
+    parser.add_argument("--sets", default="gallery,ponder")
     parser.add_argument("--skip-game", action="store_true", help="only redraw the listing art and check the gallery")
     args = parser.parse_args()
 

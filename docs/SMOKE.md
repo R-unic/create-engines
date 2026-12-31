@@ -619,11 +619,27 @@ python tools/tutorial/record.py --post-only  # cuts the last recordings again (n
 
 ## The gallery pictures
 
-`python tools/gallery.py` takes the mod page's engine pictures again with the trailer's shader pack: it runs `runShowcaseShaders`
-for the `engines` and `accessories` sets in a private copy (`create-engines-gallery`), keeps every still in `run/gallery/all`, and
+`python tools/gallery.py` takes the mod page's pictures again with the trailer's shader pack: it runs `runShowcaseShaders`
+for the `gallery` set in a private copy (`create-engines-gallery`), keeps every still in `run/gallery/all`, and
 puts the ones `tools/gallery_shots.txt` names in `run/gallery/pick` under the gallery's file names. `--apply` copies the picks over
-`docs/images`; the git diff of the images is the review. Every picture is kept under 2,000,000 bytes (the sites' 2 MB limit): `gallery.py` shrinks a bigger still (optimised PNG, then 256 colours, then smaller), and `GalleryImageSizeTest` fails a picture in `docs/images` that is over. It opens a real window, so do not run it while recording the trailer.
-Pictures from other runs (goggles, management, coupled, new parts) are not in the table and are left alone.
+`docs/images`; the git diff of the images is the review. Every picture is kept under 2,000,000 bytes (the sites' 2 MB limit): `gallery.py` shrinks a bigger still (optimised PNG, then 256 dithered colours, then smaller), and `GalleryImageSizeTest` fails a picture in `docs/images` that is over. It opens a real window, so do not run it while recording the trailer.
+
+**The places.** `-PshowcaseSet=gallery` (`client/ShowcaseRunGallery`) opens a world of the game's own terrain from a fixed seed and
+gives each engine a place of its own in it: a farm, a fishing harbour, a desert filling station, a cherry garden, a tuner's garage at
+night, a snowed-in chalet, an airfield, a mine, a jungle temple, a test cell, a foundry and a machine shop. One class builds each
+(`ShowcaseRunGallery<Place>`, on the helpers `Brush`, `Ground`, `Props` and `Engines`), and `ShowcaseRunGallerySites` lists where it
+stands, the time of day, and the views photographed. The visit to a place takes about a minute: the land is made, levelled and built
+on, the starter runs and lets go, and each view is taken twice (`showcase_<place>_<view>_a.png` and `_b.png`).
+
+- `--sites first,v8` (`-PgallerySites`) plays only those places, for work on one of them.
+- The log has a `Gallery <place>:` line with the engine's readout after its last picture. Read them: a `STALLED` engine makes a
+  still picture that looks almost right.
+- `-PgallerySites=scout` looks for new ground instead: it measures spots of the biomes in `ShowcaseRunGalleryScout`, logs the best of
+  each and photographs them, and one is picked by eye.
+- The pack's options for these pictures are `tools/gallery_shaders.txt` (coloured lamps, brighter interiors, sharper shadows). The
+  trailer does not use them. A roofed place needs daylight through its roof or many lamps: the shader pack leaves it dark otherwise.
+- Each goggles picture is taken as a player in creative mode, because Create draws no read-out for a spectator.
+- The older `engines` and `accessories` sets photograph the same engines from every angle in a plain walled yard.
 
 **Ponder pictures.** `--sets` also takes `ponder` (on by default): the game opens every Ponder page this mod registers, scene by
 scene, and photographs each one just before every keyframe and at its last frame, at most eight a scene
@@ -633,10 +649,11 @@ release is photographed with no list to update. The stills are `showcase_ponder_
 README, add a line to `tools/gallery_shots.txt` (`<gallery file>` tab `ponder_<component>_<scene>_<step>`); the next run replaces it.
 It needs no shader pack and runs in the plain game (`runShowcase -PshowcaseSet=ponder`).
 
-**Every release.** `python tools/release_art.py --apply` does all of it: `gallery.py` for the engine and Ponder pictures,
+**Every release.** `python tools/release_art.py --apply` does all of it: `gallery.py` for the gallery and Ponder pictures,
 `listing_art.py` for the golden listing tile, then a check that each picture `docs/images/gallery.txt` lists exists and is under
 2 MB, and the list of what changed in `docs/images` (the git diff is the review). `--skip-game` redraws the tile and checks
-without opening a window. `GalleryTablesTest` keeps `gallery.txt` and `gallery_shots.txt` consistent with `docs/images`. Modrinth's
+without opening a window. `GalleryTablesTest` keeps `gallery.txt` and `gallery_shots.txt` consistent with `docs/images` and
+with the views the gallery run takes. Modrinth's
 gallery is uploaded by the tag (`gallery.yml`); CurseForge's is replaced by hand.
 
 Two small sets check one look each, with and without the shader pack (`runShowcase` and `runShowcaseShaders`, in a private
