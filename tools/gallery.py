@@ -1,16 +1,18 @@
 """Takes the mod page's gallery pictures again, with shaders.
 
-    python tools/gallery.py [--no-copy] [--apply] [--sets engines,accessories]
+    python tools/gallery.py [--no-copy] [--apply] [--sets gallery,ponder] [--sites first,v8]
 
 1. Copies the project to a private folder beside it (create-engines-gallery), as record.py does, and runs
    `gradlew runShowcaseShaders -PshowcaseSet=<set>` there for each set: the game with Iris, Sodium and the shader pack in
-   tools/trailer/shaderpacks (the same pack as the trailer), photographing every engine from every angle at 1920x1080.
+   tools/trailer/shaderpacks (the same pack as the trailer, with the options of tools/gallery_shaders.txt for these pictures).
+   The gallery set builds each engine its own place in a natural world (client/ShowcaseRunGallery*) and photographs it from a few
+   sides; --sites plays only some of the places. The sets engines and accessories still photograph the plain courtyard from every angle.
 2. Copies every still to run/gallery/all, and the ones tools/gallery_shots.txt names to run/gallery/pick, under the gallery's
    own file names, so they can be looked at next to the pictures in docs/images.
-3. With --apply the picks replace the files in docs/images. Nothing else in docs/images is touched (the Ponder, goggle,
-   management and other pictures come from other runs). The git diff of the images is the review.
+3. With --apply the picks replace the files in docs/images. Nothing else in docs/images is touched. The git diff of the images
+   is the review.
 
-Do not run it while the trailer is being recorded or anything else is using the screen: it opens a real window for a few minutes.
+Do not run it while the trailer is being recorded or anything else is using the screen: it opens a real window for about twenty minutes.
 """
 import argparse
 import shutil
@@ -19,21 +21,33 @@ from PIL import Image
 # The sites take gallery images up to 2 MB; the limit here is 2,000,000 bytes, so it holds whichever megabyte is meant.
 # GalleryImageSizeTest keeps docs/images under it.
 LIMIT = 2_000_000
+# The game takes its stills larger (ShowcaseRunGallery); shrinking them to this smooths every edge.
+WIDTH = 1920
 
 
 def fit(source, dest):
-    """Copies a still to dest under LIMIT bytes: as it is when it fits, else an optimised PNG, else a 256-colour one, else that
-    one a tenth smaller at a time (a shaded scene has few enough colours that the palette is rarely noticed)."""
-    shutil.copy(source, dest)
-    if dest.stat().st_size < LIMIT:
+    """Writes a still to dest, at most WIDTH wide and under LIMIT bytes. One too big has its colours rounded to every second, third or
+    fourth of 256 steps, which nobody sees and which takes a quarter off a PNG or more; one still too big gets 256 dithered colours,
+    then a tenth less size at a time."""
+    image = Image.open(source)
+    if image.width <= WIDTH and source.stat().st_size < LIMIT:
+        shutil.copy(source, dest)
         return
-    image = Image.open(source).convert("RGB")
+    image = image.convert("RGB")
+    if image.width > WIDTH:
+        image = image.resize((WIDTH, round(image.height * WIDTH / image.width)), Image.LANCZOS)
     image.save(dest, optimize=True)
+    for step in (2, 3, 4):
+        if dest.stat().st_size >= LIMIT:
+            image.point([min((value + step // 2) // step * step, 255) for value in range(256)] * 3).save(dest, optimize=True)
     scale = 1.0
     while dest.stat().st_size >= LIMIT:
         picture = image if scale == 1.0 else image.resize((round(image.width * scale), round(image.height * scale)), Image.LANCZOS)
-        picture.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(dest, optimize=True)
+        palette = picture.quantize(256, method=Image.Quantize.MEDIANCUT, kmeans=3)
+        picture.quantize(palette=palette, dither=Image.Dither.FLOYDSTEINBERG).save(dest, optimize=True)
         scale -= 0.1
+
+
 import subprocess
 import sys
 from pathlib import Path
@@ -57,12 +71,13 @@ def sync():
 PLAIN_SETS = {"ponder": ("runShowcase", Path("run") / "showcase")}
 
 
-def play(shot_set):
+def play(shot_set, sites):
     task, run_dir = PLAIN_SETS.get(shot_set, ("runShowcaseShaders", RUN_DIR))
     screenshots = PRIVATE / run_dir / "screenshots"
     shutil.rmtree(screenshots, ignore_errors=True)
-    result = subprocess.run([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={shot_set}", "--offline",
-                             "--console=plain"], cwd=PRIVATE)
+    # A daemon of its own: a shared one dies with the session that started it, and takes the game along
+    result = subprocess.run([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={shot_set}", f"-PgallerySites={sites}", "--offline",
+                             "--no-daemon", "--console=plain"], cwd=PRIVATE)
     if result.returncode != 0:
         sys.exit(f"the {shot_set} run failed ({result.returncode}); see {PRIVATE / run_dir / 'logs'}")
     return sorted(screenshots.glob("showcase_*.png"))
@@ -83,8 +98,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--no-copy", action="store_true", help="run in the private copy as it is")
     parser.add_argument("--apply", action="store_true", help="replace the pictures in docs/images with the picks")
-    parser.add_argument("--sets", default="engines,accessories,ponder",
+    parser.add_argument("--sets", default="gallery,ponder",
                         help="showcase sets to play; ponder photographs every Ponder page (its index is run/showcase/ponder-shots.txt)")
+    parser.add_argument("--sites", default="", help="only these places of the gallery set (client/ShowcaseRunGallerySites), commas between")
     parser.add_argument("--picks-only", action="store_true", help="pick again from run/gallery/all without playing the game")
     args = parser.parse_args()
 
@@ -104,7 +120,7 @@ def main():
         everything.mkdir(parents=True)
         chosen.mkdir()
         for shot_set in args.sets.split(","):
-            for still in play(shot_set):
+            for still in play(shot_set, args.sites):
                 shutil.copy(still, everything / still.name)
                 stills[still.stem] = everything / still.name  # the copy: the next set clears the folder this one came from
             index = PRIVATE / PLAIN_SETS.get(shot_set, ("", RUN_DIR))[1] / "ponder-shots.txt"

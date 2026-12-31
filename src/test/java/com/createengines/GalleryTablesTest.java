@@ -6,7 +6,11 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
@@ -49,5 +53,26 @@ class GalleryTablesTest {
 				stray.add(row[0]);
 		}
 		assertTrue(stray.isEmpty(), "tools/gallery_shots.txt retakes pictures docs/images/gallery.txt does not show: " + stray);
+	}
+
+	/** A place or view renamed in the run would leave its picture without a still, which shows only after a run of twenty minutes. */
+	@Test
+	void everyRetakenPictureHasAViewThatTakesIt() throws IOException {
+		String source = Files.readString(ROOT.resolve("src/main/java/com/createengines/client/ShowcaseRunGallerySites.java"));
+		Set<String> stills = new HashSet<>();
+		String place = null;
+		Matcher names = Pattern.compile("new (Site|View)\\(\"(\\w+)\"|View\\.(goggles)\\(\"(\\w+)\"")
+			.matcher(source);
+		while (names.find())
+			if ("Site".equals(names.group(1)))
+				place = names.group(2);
+			else
+				stills.add(place + "_" + (names.group(2) != null ? names.group(2) : names.group(4)));
+		assertTrue(stills.size() > 20, "Only these views were found in ShowcaseRunGallerySites: " + stills);
+		List<String> missing = new ArrayList<>();
+		for (String[] row : rows("tools/gallery_shots.txt"))
+			if (!row[1].startsWith("ponder_") && !stills.contains(row[1]))
+				missing.add(row[0] + " <- " + row[1]);
+		assertTrue(missing.isEmpty(), "tools/gallery_shots.txt names views ShowcaseRunGallerySites does not have: " + missing);
 	}
 }

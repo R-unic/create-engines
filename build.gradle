@@ -356,6 +356,8 @@ neoForge {
             systemProperty 'create_engines.showcase.set', project.hasProperty('showcaseSet') ? project.property('showcaseSet') : 'engines'
             systemProperty 'create_engines.showcase.trailerShots', project.hasProperty('trailerShots') ? project.property('trailerShots') : ''
             // -PfilmTake shoots the film stage in motion, with sound, for tools/trailer/film_take.py; =proof takes pictures instead
+            // -PgallerySites=first,v8 takes only those places of the gallery set again; =scout looks for new ones
+            systemProperty 'create_engines.showcase.gallerySites', project.hasProperty('gallerySites') ? project.property('gallerySites') : ''
             systemProperty 'create_engines.showcase.filmTake', project.hasProperty('filmTake') ? (project.property('filmTake') ?: 'true') : 'false'
             programArguments.addAll '--width', '1920', '--height', '1080'
             additionalRuntimeClasspathConfiguration.extendsFrom(configurations.sodiumRuntime)
@@ -747,6 +749,8 @@ def irisShowcaseMods = configurations.getByName('irisRuntime').incoming.files
 def showcaseShadersDir = file('run/showcase-shaders')
 def showcaseShaderPacks = fileTree(dir: 'tools/trailer/shaderpacks', include: '*.zip')
 def showcaseShaderOptions = file('tools/trailer/options.txt')
+// The gallery's stills can afford more than the trailer's film: the pack's own options file, with coloured lamps and brighter interiors
+def showcasePackOptions = project.findProperty('showcaseSet') == 'gallery' ? file('tools/gallery_shaders.txt') : null
 // -PwithAeronautics also puts Create Aeronautics and Sable (and their jars of Simulated and Offroad) in the mods folder, for the trailer's wheeled car
 def showcaseWithAeronautics = project.hasProperty('withAeronautics')
 def showcaseAeronauticsJars = configurations.getByName('aeronauticsRuntime').incoming.files
@@ -766,6 +770,8 @@ tasks.matching { it.name == 'runShowcaseShaders' }.configureEach {
         packsDir.deleteDir()
         packsDir.mkdirs()
         new File(packsDir, packs[0].name).bytes = packs[0].bytes
+        if (showcasePackOptions != null)
+            new File(packsDir, "${packs[0].name}.txt").text = showcasePackOptions.text
         def config = new File(gameDir, 'config')
         config.mkdirs()
         new File(config, 'iris.properties').text = "enableShaders=true\nshaderPack=${packs[0].name}\n"

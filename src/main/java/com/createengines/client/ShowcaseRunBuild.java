@@ -188,6 +188,12 @@ final class ShowcaseRunBuild {
 
 	static void bank(ServerLevel level, ServerPlayer player, BlockPos at, BankBuilderItem.Layout layout, int count,
 		Kit kit, int stages, boolean precision) {
+		bank(level, player, at, layout, count, kit, stages, precision, Direction.UP);
+	}
+
+	/** As above, its first bank bored towards {@code side}: a flat engine built to the north lies down, its cams and intakes on top. */
+	static void bank(ServerLevel level, ServerPlayer player, BlockPos at, BankBuilderItem.Layout layout, int count,
+		Kit kit, int stages, boolean precision, Direction side) {
 		Fuel fuel = kit.fuel();
 		boolean spark = fuel == Fuel.GASOLINE;
 		boolean vee = layout == BankBuilderItem.Layout.VEE;
@@ -229,11 +235,11 @@ final class ShowcaseRunBuild {
 
 		if ((stages & STAGE_BANK) != 0) {
 		// The cylinders, heads, plugs and cam lobes, as the Bank Builder lays them
-		var result = BankBuilderItem.build(level, at.offset(2, CY, CZ), Direction.UP, layout, precision, player, true);
+		var result = BankBuilderItem.build(level, at.offset(2, CY, CZ), side, layout, precision, player, true);
 		CreateEngines.LOGGER.info("Showcase bank {} at {}: {}", layout, at, result);
 
 		// The cam line is carried on from its last lobe to a large cog meshing with the small one on the crank
-		for (BlockPos beside : BankBuilderItem.camOffsets(layout, Axis.X, Direction.UP)) {
+		for (BlockPos beside : BankBuilderItem.camOffsets(layout, Axis.X, side)) {
 			int y = CY + beside.getY();
 			int z = CZ + beside.getZ();
 			for (int x = lastThrow + 1; x <= lastThrow + 2; x++)
@@ -252,7 +258,7 @@ final class ShowcaseRunBuild {
 		int bankIndex = 0;
 		// Laid after every bank's fittings: a vee's two banks share the row between them
 		Set<BlockPos> intakes = new LinkedHashSet<>();
-		for (Bank bank : banks(layout)) {
+		for (Bank bank : banks(layout, side)) {
 			boolean turbo = kit.turbos() == 2 || (kit.turbos() == 1 && bankIndex == 0);
 			boolean blower = kit.blowers() == 2 || (kit.blowers() == 1 && bankIndex == 0);
 			bankIndex++;
@@ -367,7 +373,11 @@ final class ShowcaseRunBuild {
 
 	/** The banks of a layout on a crank along X. A vee's take their air from between them and exhaust outwards. */
 	static List<Bank> banks(BankBuilderItem.Layout layout) {
-		return BankBuilderItem.seats(layout, Axis.X, Direction.UP)
+		return banks(layout, Direction.UP);
+	}
+
+	static List<Bank> banks(BankBuilderItem.Layout layout, Direction side) {
+		return BankBuilderItem.seats(layout, Axis.X, side)
 			.stream()
 			.map(seat -> {
 				Direction intake = seat.lean() != null ? seat.lean()
