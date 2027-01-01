@@ -35,6 +35,11 @@ record PortedDrive(boolean cammed, double portFlow, double pumping, double scave
 
 	/** Shaft degrees of one two-stroke cycle. */
 	static final double CYCLE = 360;
+	/**
+	 * Less than a four-stroke's floor: a throttled two-stroke's fresh charge is a small share of what stays in the cylinder, and
+	 * under a four-stroke's floor it cut out while it revved down.
+	 */
+	private static final double LEAST_AIR = 0.01;
 	/** The extra oil a crankcase engine burns with its charge, as moving parts' worth of demand. */
 	private static final double BURNT_OIL_PARTS = 2;
 
@@ -44,6 +49,11 @@ record PortedDrive(boolean cammed, double portFlow, double pumping, double scave
 
 	static PortedDrive uniflow(double portFlow, double scavenge) {
 		return new PortedDrive(true, portFlow, 1, scavenge, 0, 0, 1, 0);
+	}
+
+	@Override
+	public double leastAir() {
+		return LEAST_AIR;
 	}
 
 	/** Grows in a straight line from nothing at {@link #TUNED_RPM} to {@link #offTune} at a standstill. */

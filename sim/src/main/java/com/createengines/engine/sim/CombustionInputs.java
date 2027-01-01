@@ -34,6 +34,11 @@ interface CombustionInputs {
 	/** What that oil burns as. */
 	FuelSpec sealFuel();
 
+	/** Fresh charge below which there is no air to burn. */
+	default double leastAir() {
+		return CylinderModel.MIN_FRESH_AIR;
+	}
+
 	// Lighting the charge
 	IgnitionSource ignition();
 

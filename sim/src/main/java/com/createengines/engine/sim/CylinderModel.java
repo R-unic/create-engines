@@ -29,7 +29,10 @@ public final class CylinderModel implements Breather {
 	static final double FUEL_EPSILON = 1e-6;
 	/** Most an injector can deliver as a multiple of {@link CylinderSpec#maxFuelPerShot()}: Fuel Metering's top setting. */
 	public static final double INJECTOR_CAPACITY = 2;
-	/** Fresh charge below which a cylinder counts as having no air at all, rather than too little for the shot. */
+	/**
+	 * Fresh charge below which a full-size four-stroke cylinder counts as having no air at all, rather than too little for the
+	 * shot; see {@link #leastAir()}.
+	 */
 	static final double MIN_FRESH_AIR = 0.05;
 	/** Pilot fuel injected to light a charge, as a share of the main shot (by volume). */
 	public static final double PILOT_SHARE = 0.08;
@@ -252,6 +255,14 @@ public final class CylinderModel implements Breather {
 	/** The oil burned with the charge, as the {@link Lubrication} demand of this many moving parts beyond the oiled ones. */
 	public double burntOilParts() {
 		return drive.burntOilParts();
+	}
+
+	/**
+	 * {@link #MIN_FRESH_AIR} as it is for this cylinder: less in one smaller than usual, as a packed engine's is, which holds
+	 * less of everything, and less in a two-stroke, whose closed throttle leaves a thin share of fresh charge in spent gas.
+	 */
+	double leastAir() {
+		return drive.leastAir() * Math.min(1, spec.displacement() / drive.usualDisplacement());
 	}
 
 	double shortCircuit() {
@@ -754,7 +765,7 @@ public final class CylinderModel implements Breather {
 
 	private void finishCycle() {
 		combustion.settle();
-		CycleOutcome.settle(current);
+		CycleOutcome.settle(current, leastAir());
 
 		soiling.endCycle(current, ignition.installed(), ignition.plasma(), combustion.burningFuel());
 

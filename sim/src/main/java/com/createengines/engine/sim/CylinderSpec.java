@@ -63,7 +63,7 @@ public record CylinderSpec(double compressionRatio, double rodRatio, double inta
 	 * Swept volume of a rotor's chamber against an ordinary cylinder's. A rotor fires once a turn of the shaft to a
 	 * cylinder's once in two, so this puts one rotor at a little over two cylinders' worth of power.
 	 */
-	private static final double ROTARY_DISPLACEMENT = 0.65;
+	static final double ROTARY_DISPLACEMENT = 0.65;
 
 	/**
 	 * One chamber of a Wankel rotor. A rotor has three, and the housing shares what they burn between them, so each is a

@@ -86,6 +86,16 @@ interface CycleDrive {
 		return intakePressure;
 	}
 
+	/** The fresh charge below which a full-size cylinder of this kind has no air to burn. */
+	default double leastAir() {
+		return CylinderModel.MIN_FRESH_AIR;
+	}
+
+	/** The swept volume of a full-size cylinder of this kind, as {@link CylinderSpec#displacement}. */
+	default double usualDisplacement() {
+		return 1;
+	}
+
 	/** Share of a spark fuel's shot that leaves through the exhaust unburned, as it goes in. */
 	default double shortCircuit() {
 		return 0;
@@ -157,6 +167,11 @@ interface CycleDrive {
 
 		RotaryDrive(double cycleOffset) {
 			this.cycleOffset = cycleOffset;
+		}
+
+		@Override
+		public double usualDisplacement() {
+			return CylinderSpec.ROTARY_DISPLACEMENT;
 		}
 
 		@Override

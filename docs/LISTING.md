@@ -467,6 +467,9 @@ changes how an existing engine behaves says so in its changelog. More on
   output kept at its old speed while its inputs slowed did the same, by up to 4% all the time, and by far more while the change
   waited for a flickering line. Inputs that stopped, slowed or were overloaded went on giving for up to half a second. A side
   now gives no more than its line makes, the output no more than its inputs make, and a weakened input is noticed at once.
+- Fixed, **a smaller-than-usual cylinder cutting out at a light throttle**, with `rotaryPower` below 1.0 or a data pack's
+  smaller displacement: the least air that counts as any now shrinks with the cylinder. Cylinders of the usual size run as
+  they did.
 - Fixed, **free charge from a dry engine on its batteries** (existing builds can be affected): an Alternator further along
   the line of an engine that a battery starter was cranking made several times what the starter drew. Every Alternator on
   that line now makes nothing until the engine fires, and a Summing Differential gets nothing from the starter's carry.

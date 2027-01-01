@@ -193,7 +193,7 @@ final class Combustion {
 		}
 		// A MAF sensor holds the shot to the air, so with next to none it gives next to nothing: a plug cannot light a charge
 		// with no air, and fuel put in for it would only wash into the oil
-		if (fuel != null && inputs.airMatch() > 0 && inputs.ignition().installed() && air < CylinderModel.MIN_FRESH_AIR && shot > 0) {
+		if (fuel != null && inputs.airMatch() > 0 && inputs.ignition().installed() && air < inputs.leastAir() && shot > 0) {
 			current.mafCut = 1;
 			shot = 0;
 		}
@@ -214,7 +214,7 @@ final class Combustion {
 			if (oil <= 0)
 				return;
 		} else {
-			if (air >= CylinderModel.MIN_FRESH_AIR)
+			if (air >= inputs.leastAir())
 				current.equivalence = kept * fuel.airPerMb() / air;
 			evaporativeCooling = fuel.chargeCooling() * Math.min(current.equivalence, MAX_COOLED_EQUIVALENCE);
 			fuelPending += kept;
@@ -234,7 +234,7 @@ final class Combustion {
 			burningFuel = spec;
 		current.oilBled += worth;
 		fuelPending += worth;
-		if (air >= CylinderModel.MIN_FRESH_AIR)
+		if (air >= inputs.leastAir())
 			current.equivalence = (delivered + worth) * burningFuel.airPerMb() / air;
 	}
 
@@ -263,7 +263,7 @@ final class Combustion {
 				current.deadCoils++;
 		}
 		double air = charge.fresh * charge.moles;
-		double equivalence = air < CylinderModel.MIN_FRESH_AIR ? Double.MAX_VALUE
+		double equivalence = air < inputs.leastAir() ? Double.MAX_VALUE
 			: fuelPending * burningFuel.airPerMb() / air;
 		if (inputs.wear() != Wear.NONE && inputs.missesSpark(inputs.wear().misfire()))
 			return;
@@ -308,7 +308,7 @@ final class Combustion {
 	private void startBurning() {
 		burning = true;
 		double air = charge.fresh * charge.moles;
-		burnEquivalence = air < CylinderModel.MIN_FRESH_AIR ? CylinderModel.RICH_LIMIT
+		burnEquivalence = air < inputs.leastAir() ? CylinderModel.RICH_LIMIT
 			: fuelPending * burningFuel.airPerMb() / air;
 		// Below the speed its exhaust is tuned for, a spark two-stroke loses some of a charge the plug has already judged
 		if (inputs.ignition().installed()) {

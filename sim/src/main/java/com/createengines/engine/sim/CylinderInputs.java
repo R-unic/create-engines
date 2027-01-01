@@ -97,6 +97,11 @@ record CylinderInputs(CylinderModel model) implements CombustionInputs {
 	}
 
 	@Override
+	public double leastAir() {
+		return model.leastAir();
+	}
+
+	@Override
 	public double shortCircuit() {
 		return model.shortCircuit();
 	}

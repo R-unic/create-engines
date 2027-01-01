@@ -1938,6 +1938,12 @@ The plan and what each stage measured are in [ROADMAP-3.0.md](ROADMAP-3.0.md); t
 
 The voices and the looks have not been judged by the author.
 
+**The least air that counts** (2027-01-01). A cylinder with less fresh charge than a floor at injection has no air: its sensor
+gives no fuel and nothing lights. The floor (`CylinderModel.leastAir`) is 0.05 of a full-size cylinder's sweep for a
+four-stroke or a rotor chamber, 0.01 for a two-stroke, whose throttled charge is a thin share of what stays in the cylinder, and
+less in proportion in a cylinder smaller than full size. With one floor of 0.05 for all, a packed two-stroke V-twin cut out
+while it revved down. A shut throttle still lets in nothing and stalls.
+
 ## 1. The one idea everything hangs on
 
 An engine is a **rotor** (crankshaft + anything rigidly coaxial with it) with **inertia**, acted on by **torque
