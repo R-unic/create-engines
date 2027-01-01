@@ -278,10 +278,16 @@ final class ShowcaseRunFilmTake {
 			server(server -> ShowcaseRunFilmTrainDriver.watch(engine));
 		}
 		if (take.from >= 0 && take.from != take.to) {
-			double u = Math.min(1, Math.max(0, (seconds(shotStart) - LEAD) / take.seconds));
-			long time = Math.round(take.from + (take.to - take.from) * u) % 24000;
+			long time = timeOf(take, seconds(shotStart) - LEAD);
 			server(server -> command(server, "time set " + time));
 		}
+	}
+
+	/** The time of day {@code t} seconds into a shot's usable part. Past 24000 it is the next day's: the clouds drift by it, and would jump back. */
+	private static long timeOf(Take take, double t) {
+		if (take.from < 0)
+			return ShowcaseRunFilm.time();
+		return Math.round(take.from + (take.to - take.from) * Math.min(1, Math.max(0, t / take.seconds)));
 	}
 
 	private static void look(MinecraftServer server, double[] pose) {
@@ -364,6 +370,8 @@ final class ShowcaseRunFilmTake {
 			ShowcaseRun.shot(String.format(Locale.ROOT, "film_proof_%02d_%s_%02d", shot + 1, take.name, pictured++));
 		double[] pose = pose(take, t);
 		camera = pose;
+		// The server tells the time only once a second, and the sun would jump along with it
+		minecraft.level.setDayTime(timeOf(take, t));
 		ShowcaseRunFilm.fov = pose[5];
 		double along = Math.min(1, Math.max(0, t / take.seconds));
 		ShowcaseRunFilmLens.set(take.focus + (take.focusTo - take.focus) * along, take.blur);
@@ -415,7 +423,7 @@ final class ShowcaseRunFilmTake {
 		server(server -> {
 			for (Consumer<ServerLevel> cue : take.cues)
 				cue.accept(server.overworld());
-			command(server, "time set " + (take.from >= 0 ? Math.round(take.from) % 24000 : ShowcaseRunFilm.time()));
+			command(server, "time set " + timeOf(take, 0));
 			if (take.eye == ShowcaseRunFilm.Eye.CHASE)
 				vehicle = ShowcaseRunFilmTrainDriver.position();
 			else if (take.eye == ShowcaseRunFilm.Eye.FOLLOW)
