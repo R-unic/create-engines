@@ -156,6 +156,11 @@ final class VisualSmokeTestDesigner {
 		over(start + 1106, at -> at.toolX(7), at -> at.toolY(7));
 		STEPS.add(new Step(start + 1110, () -> shot("designer_640_help")));
 		STEPS.add(new Step(start + 1114, () -> Minecraft.getInstance()
+			.getWindow()
+			.setWindowed(1280, 720)));
+		VisualSmokeTestDesignerPipes.run(start + 1118);
+		press(start + 1138, org.lwjgl.glfw.GLFW.GLFW_KEY_F);
+		STEPS.add(new Step(start + 1154, () -> Minecraft.getInstance()
 			.stop()));
 	}
 

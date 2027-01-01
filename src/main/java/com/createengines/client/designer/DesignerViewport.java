@@ -1,8 +1,10 @@
 package com.createengines.client.designer;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -37,6 +39,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.client.model.data.ModelData;
 
 /**
  * The designer's build drawn in its screen, and what the mouse points at in it. Blocks are drawn one by one, moving parts by their
@@ -64,6 +67,8 @@ final class DesignerViewport {
 	private int layer = -1;
 	/** Blocks whose own renderer failed: they are left undrawn rather than tried every frame. */
 	private final Set<BlockPos> broken = new HashSet<>();
+	/** What each block's model is told of its neighbours, worked out once for each build shown. */
+	private final Map<BlockPos, ModelData> data = new HashMap<>();
 	/** One to each block of a row being drawn, so each keeps what it drew last. */
 	private final List<DesignerGhost> ghosts = new ArrayList<>();
 
@@ -84,6 +89,7 @@ final class DesignerViewport {
 		this.build = build;
 		all = standing(build);
 		broken.clear();
+		data.clear();
 	}
 
 	/**
@@ -439,11 +445,9 @@ final class DesignerViewport {
 		BlockState state = build.getBlockState(at);
 		ms.pushPose();
 		ms.translate(cell.getX(), cell.getY(), cell.getZ());
-		if (state.getRenderShape() == RenderShape.MODEL)
-			Minecraft.getInstance()
-				.getBlockRenderer()
-				.renderSingleBlock(state, ms, buffer, LIGHT, OverlayTexture.NO_OVERLAY);
 		BlockEntity entity = build.getBlockEntity(at);
+		if (state.getRenderShape() == RenderShape.MODEL)
+			DesignerModel.draw(ms, buffer, state, data.computeIfAbsent(cell, key -> DesignerModel.data(build, at, state, entity)), LIGHT);
 		BlockEntityRenderer<BlockEntity> renderer = entity == null || broken.contains(cell) ? null : Minecraft.getInstance()
 			.getBlockEntityRenderDispatcher()
 			.getRenderer(entity);

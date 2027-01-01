@@ -185,6 +185,12 @@ changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 3.0.1
+
+- Fix, **pipes and cased manifolds on the Benchtop Designer**: in the designer's view Create's fluid pipes came apart into
+  loose stubs, and a run of cased manifold showed as separate boxes. Both are now drawn as they are in the world, casings
+  joined and pipes with their rims, and so is the held block shown before it is put down.
+
 ## Changelog for 3.0.0
 
 - Change (creative tab only), **a tidier creative tab**: six sections become eight, each family of items starting a row of
