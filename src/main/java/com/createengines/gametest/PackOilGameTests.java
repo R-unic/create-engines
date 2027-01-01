@@ -252,6 +252,34 @@ public class PackOilGameTests {
 		});
 	}
 
+	/** A head is listed before the pan, and oil in it kept the rest of a bucket, or of a pipe's flow, from the pan behind it. */
+	@GameTest(template = "empty_large", batch = "pack-oil", timeoutTicks = 100)
+	public static void oilInTheHeadDoesNotKeepABucketOrAPipeFromThePan(GameTestHelper helper) {
+		PackedEngineBlockEntity pack = pack(helper, design(helper, 0));
+		helper.runAfterDelay(10, () -> {
+			PackedEngine engine = pack.engine();
+			helper.assertTrue(engine != null, "The pack should be running");
+			IFluidHandler port = port(helper, PACK, Direction.NORTH);
+			port.fill(oil(100), FluidAction.EXECUTE);
+			helper.assertTrue(pan(engine).tank()
+				.isEmpty() && oilIn(engine) > 0, "The first oil goes to the head");
+
+			int before = oilIn(engine);
+			Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+			player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(CEFluids.ENGINE_OIL.get()
+				.getBucket()));
+			helper.useBlock(PACK, player);
+			helper.assertTrue(player.getMainHandItem()
+				.is(Items.BUCKET) && oilIn(engine) - before == 1000,
+				"The bucket should fill the head and then the pan: " + (oilIn(engine) - before));
+
+			before = oilIn(engine);
+			helper.assertTrue(port.fill(oil(20), FluidAction.EXECUTE) == 20 && oilIn(engine) - before == 20,
+				"A pipe should fill the pan once the head is full");
+			helper.succeed();
+		});
+	}
+
 	/** A cell of the pack's casing that is not the pack's own block. */
 	private static BlockPos cell(GameTestHelper helper, PackedEngineBlockEntity pack) {
 		for (Direction side : Direction.values()) {
