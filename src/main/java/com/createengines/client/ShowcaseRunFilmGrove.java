@@ -32,7 +32,7 @@ import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 final class ShowcaseRunFilmGrove {
 
 	/** The trees that a shot has in it: behind the truck, by the paddock, over the pool and above the pond. */
-	private static final int[][] TREES = {{20, -21}, {31, -21}, {43, -20}, {-16, 29}, {-34, 28}, {-38, -7}, {-43, 9}, {13, 29}, {57, -6}};
+	private static final int[][] TREES = {{20, -21}, {31, -21}, {43, -20}, {-16, 29}, {-34, 28}, {-38, -7}, {-43, 9}, {13, 29}, {56, -16}};
 	/** How far from its place a tree may be planted when the ground there is too uneven for it. */
 	private static final int ABOUT = 4;
 	/** The trees beyond them, on the hillside, and how far from the works those stand. */

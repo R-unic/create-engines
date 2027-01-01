@@ -53,7 +53,7 @@ at 0.0 lift
 # The donkey engine turns the locomotive's long enough to start it; the train is put together while the designer's screen hides it
 mark builder away
 work fitter oil 1
-shot donkey        10   -10.5  4    7.8   48  24   55   push=0.6 orbit=10 focus=4 time=12200
+shot donkey        10   -10.5  4    7.8   48  24   55   push=0.6 orbit=10 focus=4 time=9000
 at 1.0 donkey on
 # -- What 3.0 adds
 work builder design
@@ -75,8 +75,9 @@ at 17.8 throttle -10
 work fitter send
 shot output         8    -2.2  7.6  5.2    8  45   48   push=0.4 focus=6 blur=0.07
 work fitter saw
-shot shop_near      5     7.4  3.5  -8.4 -165 22   57   push=0.8 orbit=10 focus=4.4
+# Or they stand before the packed engine
 mark builder away
+shot shop_near      5     7.4  3.5  -8.4 -165 22   57   push=0.8 orbit=10 focus=4.4
 shot pack_control   6     8.2  3.1  -9.0 -145  28   48   push=0.4 orbit=10 focus=3.2
 at 1.0 pack slow
 at 3.5 pack full
