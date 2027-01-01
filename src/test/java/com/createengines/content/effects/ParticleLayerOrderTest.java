@@ -11,8 +11,17 @@ class ParticleLayerOrderTest {
 	@Test
 	void flamesDrawOverSmoke() {
 		assertTrue(ParticleLayerOrder.GAS.ordinal() < ParticleLayerOrder.FLAME.ordinal());
-		assertTrue(ParticleLayerOrder.GAS.writesDepth(), "clouds are drawn after particles and would paint over smoke");
 		assertFalse(ParticleLayerOrder.FLAME.additive());
+	}
+
+	@Test
+	void smokeLeavesItsDepthInAPassOfItsOwn() {
+		assertFalse(ParticleLayerOrder.GAS.writesDepth(), "a puff is drawn where it is, and hides nothing behind it there");
+		assertTrue(ParticleLayerOrder.GAS_DEPTH.writesDepth(), "clouds are drawn after particles and would paint over smoke");
+		assertTrue(ParticleLayerOrder.GAS_DEPTH.depthOnly(), "moved back to be seen, a puff sinks into the ground it is over");
+		assertFalse(ParticleLayerOrder.GAS.depthOnly());
+		assertTrue(ParticleLayerOrder.GAS.ordinal() < ParticleLayerOrder.GAS_DEPTH.ordinal());
+		assertTrue(ParticleLayerOrder.GAS_DEPTH.ordinal() < ParticleLayerOrder.FLAME.ordinal());
 	}
 
 	@Test
@@ -27,7 +36,7 @@ class ParticleLayerOrderTest {
 	@Test
 	void instancesSortAsTheParticleEngineDrawsThem() {
 		for (int run = 0; run < 100; run++) {
-			Object[] drawn = ParticleLayerOrder.inDrawOrder(new Object[] {new Object(), new Object(), new Object()});
+			Object[] drawn = ParticleLayerOrder.inDrawOrder(new Object[] {new Object(), new Object(), new Object(), new Object()});
 			for (int i = 1; i < drawn.length; i++)
 				assertTrue(System.identityHashCode(drawn[i - 1]) <= System.identityHashCode(drawn[i]));
 		}

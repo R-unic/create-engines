@@ -4,17 +4,20 @@ import java.util.Arrays;
 import java.util.Comparator;
 
 /**
- * The mod's own particle layers, in the order they are drawn: gas, then flame, then glow, so a flame is always painted
- * over exhaust smoke. All are drawn after vanilla's layers.
+ * The mod's own particle layers, in the order they are drawn: gas, then the depth of the gas, then flame, then glow, so a
+ * flame is always painted over exhaust smoke. All are drawn after vanilla's layers.
  */
 public enum ParticleLayerOrder {
 
+	/** Puffs of smoke, steam and air, drawn where they are and leaving no depth. */
+	GAS(false, false),
 	/**
-	 * Puffs of smoke, steam and air. They leave depth behind, so clouds (which vanilla draws after particles) cannot paint
-	 * over them, but each puff's depth is {@link #GAS_DEPTH_PUSH} blocks farther than where it is drawn, so a flame
-	 * at the pipe mouth is not cut out by a puff nearer the camera.
+	 * The same puffs again, leaving depth and no colour, so clouds (which vanilla draws after particles) cannot paint over
+	 * them. Each lies {@link #GAS_DEPTH_PUSH} blocks farther than the puff appears, so a flame at the pipe mouth is not
+	 * cut out by a puff nearer the camera. Only the depth is moved: drawn there, a puff near the ground or a wall would
+	 * sink into it, and take its light from inside the block.
 	 */
-	GAS(true, false),
+	GAS_DEPTH(true, false),
 	/** Tongues of exhaust flame. */
 	FLAME(true, false),
 	/** Blobs added to what is behind them, so crowds of them brighten instead of covering each other. */
@@ -41,6 +44,11 @@ public enum ParticleLayerOrder {
 
 	public boolean writesDepth() {
 		return writesDepth;
+	}
+
+	/** Whether the layer leaves the picture as it was, and is drawn only for the depth it writes. */
+	public boolean depthOnly() {
+		return this == GAS_DEPTH;
 	}
 
 	public boolean additive() {

@@ -454,6 +454,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **frost and rime that moved in jerks in an old world**: past some weeks of play, frost on a cold engine and the rime of
   a nitrous leak grew and faded in steps, coarser the older the world.
 - Fixed, **a blueprint import refused while the game is frozen**: under `/tick freeze` the wait between two imports never ended.
+- Fixed, **smoke missing near the ground or a wall, and black squares under it**: looking down at an exhaust over the ground,
+  or at one close in front of a block, its puffs sank into the block, so the smoke seemed to start well away from the pipe and
+  left black slivers. Puffs are now drawn where they are; clouds are still hidden behind them and flames still show over them.
 - Fixed, **endless power from a Summing Differential wired back to itself** (existing builds can be affected): two of them
   feeding each other's sides added the other's output to their own for ever, and an engine at a side whose crankshaft was
   also on the output's line was counted twice. A side that the output is wired back into, directly or through other Summing

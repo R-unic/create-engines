@@ -20,9 +20,10 @@ final class ParticleLayer implements ParticleRenderType {
 
 	/** Made before any is given its layer, so they can be dealt out in the order the engine will draw them. */
 	private static final ParticleLayer[] DRAWN = ParticleLayerOrder.inDrawOrder(
-		new ParticleLayer[] {new ParticleLayer(), new ParticleLayer(), new ParticleLayer()});
+		new ParticleLayer[] {new ParticleLayer(), new ParticleLayer(), new ParticleLayer(), new ParticleLayer()});
 
 	static final ParticleLayer GAS = of(ParticleLayerOrder.GAS);
+	static final ParticleLayer GAS_DEPTH = of(ParticleLayerOrder.GAS_DEPTH);
 	static final ParticleLayer FLAME = of(ParticleLayerOrder.FLAME);
 	static final ParticleLayer GLOW = of(ParticleLayerOrder.GLOW);
 
@@ -47,7 +48,10 @@ final class ParticleLayer implements ParticleRenderType {
 		RenderSystem.setShader(GameRenderer::getParticleShader);
 		RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_PARTICLES);
 		RenderSystem.enableBlend();
-		if (layer.additive())
+		// Keeping what is there, by the blend and not a colour mask: nothing would turn a mask back on for the layer after
+		if (layer.depthOnly())
+			RenderSystem.blendFunc(GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE);
+		else if (layer.additive())
 			RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
 		else
 			RenderSystem.defaultBlendFunc();

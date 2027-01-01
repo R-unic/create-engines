@@ -7,6 +7,7 @@ import com.createengines.content.effects.ParticleLayerOrder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import net.minecraft.client.Camera;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -81,6 +82,11 @@ public class GasParticle extends TextureSheetParticle {
 		pickSprite(sprites);
 	}
 
+	/** Where the puff is, which the game lets only the puff itself read. */
+	Vec3 where() {
+		return new Vec3(x, y, z);
+	}
+
 	@Override
 	public ParticleRenderType getRenderType() {
 		return ParticleLayer.GAS;
@@ -93,11 +99,11 @@ public class GasParticle extends TextureSheetParticle {
 	}
 
 	/**
-	 * Draws the puff farther along the line of sight, and bigger by as much, so it looks the same but its depth lies
-	 * behind it ({@link ParticleLayerOrder#GAS}): clouds are hidden by it, yet a flame at the pipe mouth is not cut out.
+	 * Draws the puff farther along the line of sight, and bigger by as much, so it covers the same of the screen but lies
+	 * behind where it is: the depth of it ({@link ParticleLayerOrder#GAS_DEPTH}), which hides clouds behind it without
+	 * cutting out a flame at the pipe mouth.
 	 */
-	@Override
-	public void render(VertexConsumer buffer, Camera camera, float partialTick) {
+	void renderBehind(VertexConsumer buffer, Camera camera, float partialTick) {
 		Vec3 eye = camera.getPosition();
 		double px = Mth.lerp(partialTick, xo, x), py = Mth.lerp(partialTick, yo, y), pz = Mth.lerp(partialTick, zo, z);
 		double dx = px - eye.x, dy = py - eye.y, dz = pz - eye.z;
@@ -173,7 +179,9 @@ public class GasParticle extends TextureSheetParticle {
 		@Override
 		public Particle createParticle(GasParticleOptions options, ClientLevel level, double x, double y, double z,
 									   double xSpeed, double ySpeed, double zSpeed) {
-			return new GasParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, options, sprites);
+			GasParticle puff = new GasParticle(level, x, y, z, xSpeed, ySpeed, zSpeed, options, sprites);
+			Minecraft.getInstance().particleEngine.add(new GasDepthParticle(level, puff));
+			return puff;
 		}
 	}
 }
