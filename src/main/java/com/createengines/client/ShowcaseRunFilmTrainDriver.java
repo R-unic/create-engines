@@ -52,6 +52,10 @@ final class ShowcaseRunFilmTrainDriver {
 	private static BlockEntity transmission;
 	private static AnalogLeverBlockEntity lever;
 	private static boolean rolling;
+	/** Where it was when last looked at, and the most it has moved in a tick. */
+	private static double lastSeen = Double.NaN;
+	private static int lastLook;
+	private static double fastest;
 
 	private ShowcaseRunFilmTrainDriver() {
 	}
@@ -159,10 +163,10 @@ final class ShowcaseRunFilmTrainDriver {
 			.subtract(ShowcaseRunFilmTrain.LEVER);
 	}
 
-	/** Names what still stands in the way of a train as wide as this one, where only air should be once it is put together. */
+	/** Names what still stands in the way of a train as wide as this one as far as it goes, where only air should be once it is put together. */
 	static void obstacles(ServerLevel level, BlockPos at) {
 		Map<String, Integer> found = new TreeMap<>();
-		for (BlockPos pos : BlockPos.betweenClosed(at.offset(ShowcaseRunFilmTrain.LOCO_WEST - 60, 1, ShowcaseRunFilmRails.RAIL - 2),
+		for (BlockPos pos : BlockPos.betweenClosed(at.offset(STOP + ShowcaseRunFilmTrain.LOCO_WEST, 1, ShowcaseRunFilmRails.RAIL - 2),
 			at.offset(ShowcaseRunFilmRails.EAST_END, ShowcaseRunFilmTrain.ROOF + 3, ShowcaseRunFilmRails.RAIL + 2)))
 			if (!level.getBlockState(pos)
 				.getCollisionShape(level, pos)
@@ -170,13 +174,30 @@ final class ShowcaseRunFilmTrainDriver {
 				found.merge(level.getBlockState(pos)
 					.getBlock() + " from " + pos.subtract(at)
 						.toShortString(), 1, Integer::sum);
-		CreateEngines.LOGGER.info("Film train: in its way: {}", found);
+		if (found.isEmpty())
+			CreateEngines.LOGGER.info("Film train: nothing in its way");
+		else
+			CreateEngines.LOGGER.error("Film train: in its way: {}", found);
 	}
 
-	/** Holds the train again before the end of the track. */
+	/** Holds the train again before the end of the track, and says so if it was stopped by anything else. */
 	static void watch(BlockPos at) {
 		double[] where = position();
-		if (rolling && where != null && where[0] < at.getX() + STOP)
+		if (!rolling || where == null)
+			return;
+		int tick = locomotive.getLevel()
+			.getServer()
+			.getTickCount();
+		if (tick == lastLook)
+			return;
+		double moved = Math.abs(where[0] - lastSeen) / (tick - lastLook);
+		lastSeen = where[0];
+		lastLook = tick;
+		if (moved < fastest / 2)
+			CreateEngines.LOGGER.error("Film train: something stopped it at {}", String.format(Locale.ROOT, "%.1f", where[0] - at.getX()));
+		if (!Double.isNaN(moved))
+			fastest = moved < fastest / 2 ? 0 : Math.max(fastest, moved);
+		if (where[0] < at.getX() + STOP)
 			drive(0);
 	}
 

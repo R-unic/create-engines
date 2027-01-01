@@ -37,7 +37,8 @@ final class ShowcaseRunFilmLineside {
 	/** The telegraph's posts stand on every second pier of the viaduct, and at the same distance where there is none. */
 	private static final int POSTS = 2 * SPAN;
 	private static final int POST_Z = RAIL - 3;
-	private static final int WIRE = 7;
+	/** Well over the train's roof: arms on a level with it caught the locomotive's sheets as it swayed, and stopped the train dead. */
+	private static final int WIRE = 10;
 	private static final int TELEGRAPH_EAST = -31;
 
 	private static final int STAND = -35;
