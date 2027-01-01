@@ -62,7 +62,10 @@ final class ShowcaseRunFilmTake {
 		double seconds;
 		ShowcaseRunFilm.Eye eye = ShowcaseRunFilm.Eye.STILL;
 		double x, y, z, yaw, pitch, fov;
-		double push, slide, rise, turn, tilt, lens;
+		double push, slide, rise, turn, tilt, lens, orbit;
+		/** How far off the picture is sharp at the shot's start and end, in blocks; 0 for a shot that is sharp all through. */
+		double focus, focusTo;
+		double blur = ShowcaseRunFilmLens.BLUR;
 		double from = -1, to = -1;
 		final List<Consumer<ServerLevel>> cues = new ArrayList<>();
 		final List<Action> actions = new ArrayList<>();
@@ -152,6 +155,13 @@ final class ShowcaseRunFilmTake {
 			case "turn" -> take.turn = Double.parseDouble(value);
 			case "tilt" -> take.tilt = Double.parseDouble(value);
 			case "lens" -> take.lens = Double.parseDouble(value);
+			case "orbit" -> take.orbit = Double.parseDouble(value);
+			case "blur" -> take.blur = Double.parseDouble(value);
+			case "focus" -> {
+				String[] pull = value.split(">");
+				take.focus = Double.parseDouble(pull[0]);
+				take.focusTo = pull.length > 1 ? Double.parseDouble(pull[1]) : take.focus;
+			}
 			case "time" -> {
 				String[] sweep = value.split(">");
 				take.from = Double.parseDouble(sweep[0]);
@@ -160,6 +170,8 @@ final class ShowcaseRunFilmTake {
 			default -> throw new IllegalArgumentException("unknown option " + word[i] + ": " + text);
 			}
 		}
+		if (take.orbit != 0 && take.focus <= 0)
+			throw new IllegalArgumentException("an orbit goes round what is in focus, so it needs a focus=: " + text);
 		return take;
 	}
 
@@ -288,13 +300,18 @@ final class ShowcaseRunFilmTake {
 		double[] moving = take.eye == ShowcaseRunFilm.Eye.CHASE || take.eye == ShowcaseRunFilm.Eye.FOLLOW ? follow() : null;
 		if (moving != null)
 			from = moving;
-		double yaw = Math.toRadians(take.yaw);
+		double yaw = Math.toRadians(take.yaw + take.orbit * k);
 		double pitch = Math.toRadians(take.pitch);
 		double push = take.push * k;
 		double slide = take.slide * k;
-		return new double[] {from[0] + take.x - Math.sin(yaw) * Math.cos(pitch) * push - Math.cos(yaw) * slide,
+		// Round the point in focus: back along the new line of sight as far as the old one went to it
+		double round = take.focus * Math.cos(pitch);
+		double swingX = round * (Math.sin(yaw) - Math.sin(Math.toRadians(take.yaw)));
+		double swingZ = round * (Math.cos(Math.toRadians(take.yaw)) - Math.cos(yaw));
+		return new double[] {from[0] + take.x + swingX - Math.sin(yaw) * Math.cos(pitch) * push - Math.cos(yaw) * slide,
 			from[1] + take.y - Math.sin(pitch) * push + take.rise * k,
-			from[2] + take.z + Math.cos(yaw) * Math.cos(pitch) * push - Math.sin(yaw) * slide, take.yaw + take.turn * k,
+			from[2] + take.z + swingZ + Math.cos(yaw) * Math.cos(pitch) * push - Math.sin(yaw) * slide,
+			take.yaw + (take.turn + take.orbit) * k,
 			take.pitch + take.tilt * k, take.fov + take.lens * k};
 	}
 
@@ -348,6 +365,10 @@ final class ShowcaseRunFilmTake {
 		double[] pose = pose(take, t);
 		camera = pose;
 		ShowcaseRunFilm.fov = pose[5];
+		double along = Math.min(1, Math.max(0, t / take.seconds));
+		ShowcaseRunFilmLens.set(take.focus + (take.focusTo - take.focus) * along, take.blur);
+		if (t >= 0 && t <= take.seconds)
+			ShowcaseRunFilmLens.frame();
 		double feet = pose[1] - 1.62;
 		player.setPos(pose[0], feet, pose[2]);
 		player.xo = player.xOld = pose[0];
@@ -362,6 +383,8 @@ final class ShowcaseRunFilmTake {
 
 	/** Cuts to the next shot, or ends the take after the last. */
 	private static boolean next(Minecraft minecraft) {
+		if (shot >= 0)
+			ShowcaseRunFilmLens.report(TAKES.get(shot).name);
 		if (shot >= 0 && TAKES.get(shot).eye == ShowcaseRunFilm.Eye.SCREEN) {
 			ShowcaseRunFilmDesigner.away();
 			minecraft.player.closeContainer();

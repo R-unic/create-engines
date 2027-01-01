@@ -191,9 +191,9 @@ final class ShowcaseRunFilmWater {
 		int z = SLUICE + 3;
 		for (int x : new int[] {RACE - 1, RACE + WIDE})
 			for (int y = 1; y <= 4; y++)
-				set(level, at, x, y, z, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y));
+				set(level, at, x, y, z, axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y));
 		for (int x = RACE - 1; x <= RACE + WIDE; x++)
-			set(level, at, x, 5, z, axisX(Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()));
+			set(level, at, x, 5, z, axisX(ShowcaseRunFilmHall.TIMBER.defaultBlockState()));
 		for (int x = RACE; x < RACE + WIDE; x++) {
 			for (int y = 2; y <= 3; y++)
 				set(level, at, x, y, z, Blocks.SPRUCE_TRAPDOOR.defaultBlockState()

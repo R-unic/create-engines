@@ -4,7 +4,9 @@
 #   shot <name> <seconds> <x> <y> <z> <yaw> <pitch> <fov> [option=value ...]
 #       the camera in the MIDDLE of the shot, from the engine's corner, and how long the part that may be used is. The game adds
 #       1.5 s before it and 1 s after it. Options: push= (blocks forward, over the whole shot), slide= (right), rise= (up),
-#       turn= (yaw, degrees), tilt= (pitch), lens= (change of fov), time=<ticks> or time=<from>><to> (the day passes),
+#       turn= (yaw, degrees), tilt= (pitch), lens= (change of fov),
+#       focus=<blocks> or <from>><to> (what is that far off is sharp, and the rest softens; sharp all through without it),
+#       blur= (how much it softens, 0.1 if not said), orbit= (degrees round the point in focus, looking at it all the while), time=<ticks> or time=<from>><to> (the day passes),
 #       eye=chase|follow|screen (from the locomotive, from the truck, over the Benchtop Designer's screen)
 #   at <seconds> <action>   in the shot above: starter on|off, clutch, gate, packs (the small engines are set down and cranked,
 #                           some 20 s), lift (the truck goes on its wheels), drive on|off, donkey on|off (off also puts the
@@ -27,33 +29,32 @@ shot cold_wheel     4   -31    3.5   9  -125   8   70   push=1 time=23600>23900
 
 # -- The crankshaft goes in
 work builder assemble
-shot assemble      12    10.2  4.3  9.6  119    9   50   push=1.5 time=23800>24000
+shot assemble      12    10.2  4.3  9.6  119    9   50   push=1.5 focus=6 blur=0.06 time=23900>24200
 
 # -- The engine starts
-shot start          8     9    4.5   0    39   9   50   push=1.5 time=0>400
+shot start          8     9    4.5   0    39   9   50   push=1 orbit=12 focus=6 blur=0.08 time=300>700
 at 1.0 starter on
-shot catches        7     9    6     11  160  18   60   push=-3 rise=1 time=400>900
+shot catches        7     9    6     11  160  18   60   push=-3 rise=1 orbit=-8 focus=6>8 blur=0.07 time=700>1200
 at 3.5 starter off
 at 3.5 packs
 
 # -- The works wake
 work fitter presses
-shot clutch         5     1.2  5.4  2.8   62  17   60   push=0.6
+shot clutch         5     1.2  5.4  2.8   62  17   60   push=0.6 focus=4.5 blur=0.06
 at 1.5 clutch
 work fitter inspect
 work builder ore
 shot line           5     0    6   -10    45   8   70   slide=-3
 at 4.0 gate
 shot crusher        5    -10.7 4.3 -11.4  57  10   65   push=1.5
-shot arm            4   -10.5  5.5  -8.5 115  25   70   push=1
+shot arm            5   -10.5  5.5  -8.5 115  25   60   orbit=14 focus=5 blur=0.08
 shot kiln           4   -11    4    -8    60   8   65   turn=12
 at 0.0 lift
 # The donkey engine turns the locomotive's long enough to start it; the train is put together while the designer's screen hides it
 mark builder away
 work fitter oil 1
-shot donkey        10   -10.5  4    7.8   48  24   55   push=1 time=12200
+shot donkey        10   -10.5  4    7.8   48  24   55   push=0.6 orbit=10 focus=4 time=12200
 at 1.0 donkey on
-shot elbow          4   -12.2  6    -3.4  24  18   75   slide=2
 # -- What 3.0 adds
 work builder design
 work fitter castings
@@ -72,53 +73,57 @@ at 16.2 load 4
 at 16.7 load 4
 at 17.8 throttle -10
 work fitter send
-shot output         8    -2.2  7.6  5.2    8  45   48   push=0.4
+shot output         8    -2.2  7.6  5.2    8  45   48   push=0.4 focus=6 blur=0.07
 work fitter saw
-shot shop_near      5     7    3.6  -8  -170  20   60   push=1.5
+shot shop_near      5     7.4  3.5  -8.4 -165 22   57   push=0.8 orbit=10 focus=4.4
 mark builder away
-shot pack_control   6     8.2  3.1  -9.0 -145  28   48   push=0.5
+shot pack_control   6     8.2  3.1  -9.0 -145  28   48   push=0.4 orbit=10 focus=3.2
 at 1.0 pack slow
 at 3.5 pack full
 work builder mill
 mark cat             34    0     1.8    -60  sit
 # Over the saw's belt, or it hides the engine
-shot sawmill_near   5    30.6  4.3   9.6  172  10   55   push=0.6
+shot sawmill_near   5    30.6  4.3   9.6  172  10   55   orbit=12 focus=3.4
 # The packed engine is seen in its bay before the bonnet goes on
 open truck
-shot truck_bay      4    28.2  5    -3    155  55   50   push=0.4
+shot truck_bay      4    28.2  5    -3    155  55   50   orbit=14 focus=3
 work builder bonnet 10
-shot truck_engine  12    30.6  5.8  -1.2  122  40   58   push=0.6
+shot truck_engine  12    30.6  5.8  -1.2  122  40   58   push=0.6 focus=5 blur=0.07
 work builder rounds
 shut truck
-shot truck          4    34.5  3.6   1.6  128  12   60   push=1.5
+shot truck          4    34.5  3.6   1.6 128  12   60   orbit=12 focus=8
 mark builder truck
 work fitter deliver 1
 # Beside the track, clear of the mudguards: any nearer and it drives through the camera
-shot truck_off      7    44    2.4   2    112   2   55   turn=6
+shot truck_off      7    44    2.4   2    112   2   55   turn=6 focus=18>7
 at 1.0 drive on
 at 5.3 drive off
 
 # -- Trouble: the engine under load
 work builder ore
 shot ore_again      4    -10.7 4.3 -11.4  57  10   50   push=1.5
-shot governor       5    10    5.8   3     31  24   42   push=0.5
-shot turbo          5    11.5  7     9    125  20   42   turn=8
+shot governor       5    10    5.8   3     31  24   42   push=0.4 orbit=12 focus=4
+shot turbo          5    11.5  7     9    125  20   42   orbit=18 focus=5.5
 at 0.5 governor 160
-shot exhaust        5     4    6.2   9.2  180  16   55   slide=3
+shot exhaust        5     4    5.5   8.9  180  15   46   slide=3 focus=3.5
 at 4.0 governor 96
-shot holds          6    12    5.5  10.5  132  12   60   push=-4 rise=1.5
+shot holds          6    12    5.5  10.5  132  12   60   push=-3 rise=1.5 orbit=14 focus=8 blur=0.07
 
 # -- Dusk: the train leaves
 work fitter send
-shot output_dusk    5    -2.2  7.6  5.2    8  45   48   push=0.4 time=12300
+shot output_dusk    5    -2.2  7.6  5.2    8  45   48   push=0.4 focus=6 blur=0.07 time=12300
 work builder lamps 1
-shot wide_dusk      6    36   18   -22     50  22   70   slide=4 time=12500>12900
+shot wide_dusk      6    36   18   -22     50  22   70   orbit=12 focus=36 blur=0.03 time=12500>12900
 shot whole_train    6     1    6    36    180   6   70   slide=4 time=12200
+# The locomotive's own engine, running, with the sheets of its engine room off. They come off only once the train is put together
+open locomotive
+shot loco_engine    6   -13    5    20    172  14   52   orbit=14 focus=4.5 blur=0.06 time=9000
+shut locomotive
 mark builder locomotive
-shot cab            5   -29    4    20   -127   0   45   push=1 time=12200
+shot cab            5   -29    4    20   -127   0   45  orbit=10 focus=7 time=12200
 work fitter farewell
 mark cat            -18    1    11.6  -20  sit
-shot leaving        7   -41    3.2  12.6  -80   2   65   time=12300
+shot leaving        7   -41    3.2  12.6  -80   2   65   focus=22>9 time=12300
 at 0.5 leave 4
 shot crossing       8   -70   14    42    143  18   60   turn=14 time=12500
 shot ahead          5   -17    2.5   0    -90   2   55   eye=chase push=1 time=12400
@@ -127,18 +132,18 @@ shot over           6    18   12   -16     48  27   70   eye=chase rise=2 time=1
 # -- Night
 work builder rounds
 mark cat             10.5  1     1.6  150  sit
-shot hero_dusk     14    15.2  5.2  -6     41  11   55   push=3 time=13000
-shot night_engine   6     0.5  4.8   2.5  -65   6   55   push=2.5 time=18000
+shot hero_dusk     14    15.2  5.2  -6     41  11   55   push=2 orbit=12 focus=10 blur=0.06 time=13000
+shot night_engine   6     0.5  4.8   2.5  -65   6   55   push=2 orbit=10 focus=3>7 time=18000
 
 # -- After the title: one turn too many. Last, for the wear mode stays on from here
 mark builder away
-shot breakdown      5     5.8  6.6   8    155  15   50   push=0.4 time=12800
+shot breakdown      5     5.8  6.6   8    155  15   50   push=0.4 focus=4 time=12500
 at -1.0 governor 200
 at 0.8 blow 5
 at 1.7 blow 3
 at 2.6 blow 4
 work builder redline
 mark cat             7.2   0     9.6  -60  sit
-shot redline        8    13.2  7    13   134  23   46   push=0.8 time=12800
+shot redline        8    13.2  7    13   134  23   46   push=0.8 focus=8 blur=0.06 time=12500
 at 1.0 blow 6
 at 3.5 cat watch

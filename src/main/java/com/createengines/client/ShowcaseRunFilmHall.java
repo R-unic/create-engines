@@ -33,6 +33,10 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
  */
 final class ShowcaseRunFilmHall {
 
+	/** The posts and beams of every building: dark, so that the copper and brass of the engines stand out from it. */
+	static final Block TIMBER = Blocks.STRIPPED_DARK_OAK_LOG;
+	/** What props them, and the braces under the small roofs. */
+	static final Block BRACE = Blocks.DARK_OAK_STAIRS;
 	/** Between the timbers of a wall. */
 	static final Block PLASTER = Blocks.MUSHROOM_STEM;
 
@@ -58,10 +62,10 @@ final class ShowcaseRunFilmHall {
 	}
 
 	private static BlockState log(Axis axis) {
-		return axisState(Blocks.STRIPPED_SPRUCE_LOG, axis);
+		return axisState(TIMBER, axis);
 	}
 
-	/** Spruce frames on stone feet with knee braces, two long beams over them, and lanterns. */
+	/** Timber frames on stone feet with knee braces, two long beams over them, and lanterns. */
 	static void frames(ServerLevel level, BlockPos at) {
 		for (Part part : FRAMED) {
 			int beam = part.beam();
@@ -77,10 +81,10 @@ final class ShowcaseRunFilmHall {
 					put(level, part.pos(at, a, 1, post), Blocks.STONE_BRICKS.defaultBlockState());
 					for (int y = 2; y <= beam; y++)
 						put(level, part.pos(at, a, y, post), log(Axis.Y));
-					put(level, part.pos(at, a, beam - 1, post - side), stairs(Blocks.SPRUCE_STAIRS, out, true));
-					put(level, part.pos(at, a, beam, post + side), stairs(Blocks.SPRUCE_STAIRS, out.getOpposite(), true));
+					put(level, part.pos(at, a, beam - 1, post - side), stairs(BRACE, out, true));
+					put(level, part.pos(at, a, beam, post + side), stairs(BRACE, out.getOpposite(), true));
 					for (int by : new int[] {-1, 1})
-						put(level, part.pos(at, a + by, beam, post), stairs(Blocks.SPRUCE_STAIRS, by < 0 ? along : along.getOpposite(), true));
+						put(level, part.pos(at, a + by, beam, post), stairs(BRACE, by < 0 ? along : along.getOpposite(), true));
 				}
 			}
 			for (int a : part.frames()) {
@@ -187,7 +191,7 @@ final class ShowcaseRunFilmHall {
 			BlockPos pos = foot.above(y);
 			if (level.getBlockState(pos)
 				.canBeReplaced() || level.getBlockState(pos)
-					.is(Blocks.SPRUCE_STAIRS))
+					.is(BRACE))
 				shaped(level, pos, state);
 		}
 	}
@@ -209,6 +213,6 @@ final class ShowcaseRunFilmHall {
 			for (int a = part.from() + 3; a < part.to(); a += 4)
 				for (int side : new int[] {-3, 3})
 					place(level, part.pos(at, a, 5, side), Blocks.LIGHT.defaultBlockState()
-						.setValue(BlockStateProperties.LEVEL, 13));
+						.setValue(BlockStateProperties.LEVEL, 15));
 	}
 }

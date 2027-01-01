@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /**
- * The loading bank beside the truck's tail: stone between timber posts, a plank deck as high as the truck's bed, and steps up to it from
+ * The loading bank beside the truck's tail: brick on a stone foot, a timber deck as high as the truck's bed, and steps up to it from
  * the yard. From the ground nobody sees the bed, so nobody could put anything on it. Part of {@link ShowcaseRunFilm}.
  */
 final class ShowcaseRunFilmBank {
@@ -30,11 +30,11 @@ final class ShowcaseRunFilmBank {
 	static void build(ServerLevel level, BlockPos at) {
 		for (int x = WEST; x <= EAST; x++)
 			for (int z = NORTH; z <= SOUTH; z++) {
-				boolean post = x == WEST || x == EAST;
-				for (int y = 0; y < HIGH - 1; y++)
-					set(level, at, x, y, z, post ? Blocks.STRIPPED_SPRUCE_LOG.defaultBlockState()
-						.setValue(BlockStateProperties.AXIS, Axis.Y) : (y == 0 ? Blocks.COBBLESTONE : Blocks.STONE_BRICKS).defaultBlockState());
-				set(level, at, x, HIGH - 1, z, Blocks.SPRUCE_PLANKS.defaultBlockState());
+				boolean corner = (x == WEST || x == EAST) && z == SOUTH;
+				set(level, at, x, 0, z, (corner ? Blocks.CHISELED_STONE_BRICKS : (x + z) % 3 == 0 ? Blocks.MOSSY_STONE_BRICKS : Blocks.STONE_BRICKS).defaultBlockState());
+				set(level, at, x, 1, z, (corner ? Blocks.STONE_BRICKS : Blocks.BRICKS).defaultBlockState());
+				set(level, at, x, HIGH - 1, z, ShowcaseRunFilmHall.TIMBER.defaultBlockState()
+					.setValue(BlockStateProperties.AXIS, x == WEST || x == EAST ? Axis.Z : Axis.X));
 				clear(level, at, x, HIGH, z);
 			}
 		// One flight along the truck's side, past the lamp post

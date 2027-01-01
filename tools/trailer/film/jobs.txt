@@ -148,12 +148,12 @@ job ore -10.5 0 -9.5 120
 # some dirt for the rest of it
 job lamp_post -7.5 0 -4.5 -120
   put -6 0 -3 minecraft:cobblestone_wall
-  put -6 1 -3 minecraft:spruce_fence
+  put -6 1 -3 minecraft:dark_oak_fence
   climb -8 0 -2 minecraft:dirt 3
-  put -6 2 -3 minecraft:spruce_fence
-  put -6 3 -3 minecraft:spruce_fence
-  put -6 4 -3 minecraft:spruce_fence
-  put -6 4 -2 minecraft:spruce_fence north
+  put -6 2 -3 minecraft:dark_oak_fence
+  put -6 3 -3 minecraft:dark_oak_fence
+  put -6 4 -3 minecraft:dark_oak_fence
+  put -6 4 -2 minecraft:dark_oak_fence north
   descend -8 0 -2 3
   put -6 3 -2 minecraft:lantern up
   look -6 3.4 -1.5 60

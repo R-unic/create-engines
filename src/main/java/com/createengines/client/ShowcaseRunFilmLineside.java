@@ -79,15 +79,15 @@ final class ShowcaseRunFilmLineside {
 				BlockPos foot = at.offset(x, Math.max(-12, top(level, at, x, POST_Z)), POST_Z);
 				place(level, foot, Blocks.COBBLESTONE_WALL.defaultBlockState());
 				for (BlockPos pos = foot.above(); pos.getY() < at.getY() + WIRE; pos = pos.above())
-					place(level, pos, Blocks.SPRUCE_FENCE.defaultBlockState());
+					place(level, pos, Blocks.DARK_OAK_FENCE.defaultBlockState());
 				for (int side : new int[] {-1, 1, 0})
-					place(level, at.offset(x, WIRE, POST_Z + side), Blocks.SPRUCE_FENCE.defaultBlockState());
+					place(level, at.offset(x, WIRE, POST_Z + side), Blocks.DARK_OAK_FENCE.defaultBlockState());
 				// The two arms were up before the post they hang on
 				for (int side : new int[] {-1, 1}) {
 					BlockPos arm = at.offset(x, WIRE, POST_Z + side);
 					if (level.getBlockState(arm)
-						.is(Blocks.SPRUCE_FENCE))
-						shaped(level, arm, Blocks.SPRUCE_FENCE.defaultBlockState());
+						.is(Blocks.DARK_OAK_FENCE))
+						shaped(level, arm, Blocks.DARK_OAK_FENCE.defaultBlockState());
 				}
 			}
 		}
@@ -144,7 +144,7 @@ final class ShowcaseRunFilmLineside {
 				boolean edgeZ = z == north || z == north + deep;
 				footing(level, at, x, y, z);
 				for (int up = 0; up <= 3; up++) {
-					BlockState wall = edgeX && edgeZ ? axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y)
+					BlockState wall = edgeX && edgeZ ? axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y)
 						: edgeX || edgeZ ? (up == 0 ? Blocks.STONE_BRICKS : ShowcaseRunFilmHall.PLASTER).defaultBlockState()
 							: up == 0 ? Blocks.SPRUCE_PLANKS.defaultBlockState() : Blocks.AIR.defaultBlockState();
 					set(level, at, x, y + up, z, wall);
@@ -195,7 +195,7 @@ final class ShowcaseRunFilmLineside {
 		set(level, at, HUT + wide, y + 1, north - 1, Blocks.LANTERN.defaultBlockState());
 	}
 
-	/** Where the locomotive is fuelled: a tank on iron legs, with a pipe that reaches out towards the line. */
+	/** Where the locomotive is fuelled: a tank on a brick pier under a slate cap, with a pipe that reaches out towards the line. */
 	private static void fuelStand(ServerLevel level, BlockPos at) {
 		int z = RAIL + 5;
 		int y = -20;
@@ -212,10 +212,25 @@ final class ShowcaseRunFilmLineside {
 		for (int x = STAND; x <= STAND + 1; x++)
 			for (int across = z; across <= z + 1; across++) {
 				for (int up = 0; up < 3; up++)
-					set(level, at, x, y + up, across, AllBlocks.METAL_GIRDER.getDefaultState());
+					set(level, at, x, y + up, across, (up == 1 ? Blocks.BRICKS : Blocks.STONE_BRICKS).defaultBlockState());
 				ShowcaseRunWorks.tank(level, at, x, y + 3, across, 2);
-				set(level, at, x, y + 5, across, Blocks.WAXED_CUT_COPPER_SLAB.defaultBlockState());
+				set(level, at, x, y + 6, across, ShowcaseRunFilmRoofs.SLATE_SLAB.defaultBlockState());
 			}
+		// A slate cap that hangs a block over on every side, with a timber ledge under the tank to stand on
+		for (int x = STAND - 1; x <= STAND + 2; x++)
+			for (int across = z - 1; across <= z + 2; across++) {
+				boolean outX = x < STAND || x > STAND + 1;
+				boolean outZ = across < z || across > z + 1;
+				if (!outX && !outZ)
+					continue;
+				Direction in = outZ ? across < z ? Direction.SOUTH : Direction.NORTH : x < STAND ? Direction.EAST : Direction.WEST;
+				set(level, at, x, y + 5, across, stairs(ShowcaseRunFilmRoofs.SLATE_STAIRS, in, false));
+				if (outX != outZ)
+					set(level, at, x, y + 2, across, stairs(ShowcaseRunFilmHall.BRACE, in, true));
+			}
+		for (int x : new int[] {STAND - 1, STAND + 2})
+			for (int across : new int[] {z - 1, z + 2})
+				shaped(level, at.offset(x, y + 5, across), level.getBlockState(at.offset(x, y + 5, across)));
 		ShowcaseRunWorks.stockTank(level, at.offset(STAND, y + 3, z), new FluidStack(CEFluids.DIESEL.get()
 			.getSource(), 40000));
 		ShowcaseRunWorks.pipes(level, at, new int[][] {{STAND, y + 3, z - 1}, {STAND, y + 3, z - 2}, {STAND, y + 2, z - 2}});
@@ -256,7 +271,7 @@ final class ShowcaseRunFilmLineside {
 				continue;
 			int y = top(level, at, x, z);
 			if (y > -5)
-				place(level, at.offset(x, y, z), Blocks.SPRUCE_FENCE.defaultBlockState());
+				place(level, at.offset(x, y, z), Blocks.DARK_OAK_FENCE.defaultBlockState());
 		}
 	}
 }

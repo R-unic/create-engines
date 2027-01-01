@@ -46,7 +46,7 @@ record ShowcaseRunFilmSawLine(BlockPos saw, int belt) {
 				set(level, at, x, down, z, AllBlocks.METAL_GIRDER.getDefaultState());
 		for (int x : new int[] {west(), east()}) {
 			for (int down = 0; down <= y; down++)
-				set(level, at, x, down, z, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y));
+				set(level, at, x, down, z, axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y));
 			set(level, at, x, y + 1, z, Blocks.BARREL.defaultBlockState()
 				.setValue(BlockStateProperties.FACING, Direction.UP));
 		}

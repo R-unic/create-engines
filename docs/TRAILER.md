@@ -91,7 +91,8 @@ Work for when the next trailer starts, in this order. The first two are built.
    unused; its jobs are not yet timed to the beat.
 3. **Changes on camera.** Cues that place blocks and swap parts one at a time in a held shot, on the beat.
 4. **Camera paths through a place.** Built in part: a take's camera is placed by hand, moves along a straight line, and can
-   go with the locomotive or the truck. Paths that curve, and a move round the engine, are not built.
+   go with the locomotive or the truck. The film's can go round what it looks at, with the
+   focus on it (`orbit=`, `focus=` in `tools/trailer/film/take.txt`). Any other path that curves is not built.
 5. **Music with acts.** Built for the film cut: `tools/trailer/score.py` plays the acts the cut list names
    ([TRAILER-SCENE.md](TRAILER-SCENE.md), "The music"). The edit's tools still use `tools/trailer/music.py`, which builds
    steadily at 80 beats a minute; their bar length is also in `tools/trailer/plan.py` and `TrailerCoverageTest`. A finished

@@ -43,7 +43,8 @@ exhaust         3.75   engine at=0.0 lift=1.1 | You can even see it burn
 
 chapter Put it to work
 clutch          2.5    in=wheel engine at=1.0 lift=1.1 | Run your Create machines
-crusher         2.5    act=work lift=1.1 | +
+arm             2.5    act=work lift=1.1 | +
+output          2.5    at=2.5 lift=1.1 | +
 
 chapter Two-strokes, new in 3.0
 sawmill_near    5      in=whip at=0.0 lift=1.2 | Start small: one cylinder, running on plant oil
@@ -63,7 +64,8 @@ truck_off       2.5    engine at=3.0 | +
 
 chapter Rail power
 donkey          3.75   in=wheel engine act=train lift=1.15 | A packed engine starts the big diesel
-leaving         5      engine at=2.0 | Then the locomotive's supercharged two-stroke hauls the train
+loco_engine     3.75   engine at=1.0 lift=1.2 | In the locomotive: a supercharged two-stroke
+leaving         5      engine at=2.0 | Haul a whole train with it
 crossing        3.75   at=1.25 lift=1.1 | +
 over            3.75   at=0.0 lift=1.15
 

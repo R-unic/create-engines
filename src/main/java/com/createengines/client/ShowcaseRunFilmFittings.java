@@ -88,7 +88,7 @@ final class ShowcaseRunFilmFittings {
 
 	/** A bracket under the small roof, and a lantern at its end. */
 	private static void bracket(ServerLevel level, BlockPos foot, Direction out, boolean lit) {
-		place(level, foot.above(PENT - 1), stairs(Blocks.SPRUCE_STAIRS, out.getOpposite(), true));
+		place(level, foot.above(PENT - 1), stairs(ShowcaseRunFilmHall.BRACE, out.getOpposite(), true));
 		if (lit)
 			place(level, foot.relative(out)
 				.above(PENT - 1), Blocks.LANTERN.defaultBlockState()
@@ -163,7 +163,7 @@ final class ShowcaseRunFilmFittings {
 	private static void hoist(ServerLevel level, BlockPos at) {
 		int end = HALL_WEST - 2;
 		for (int x = end; x <= HALL_WEST; x++)
-			place(level, at.offset(x, 12, CZ), axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.X));
+			place(level, at.offset(x, 12, CZ), axisState(ShowcaseRunFilmHall.TIMBER, Axis.X));
 		place(level, at.offset(end, 11, CZ), Blocks.GRINDSTONE.defaultBlockState()
 			.setValue(BlockStateProperties.ATTACH_FACE, AttachFace.CEILING)
 			.setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH));
