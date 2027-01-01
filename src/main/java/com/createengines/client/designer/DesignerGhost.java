@@ -57,11 +57,9 @@ final class DesignerGhost {
 		RenderSystem.setShaderColor(1, 1, 1, STRENGTH);
 		MultiBufferSource through = type -> buffer.getBuffer(seeThrough(type));
 		try {
-			if (state.getRenderShape() == RenderShape.MODEL)
-				Minecraft.getInstance()
-					.getBlockRenderer()
-					.renderSingleBlock(state, ms, through, light, OverlayTexture.NO_OVERLAY);
 			BlockEntity moving = entityFor(build, placing, state);
+			if (state.getRenderShape() == RenderShape.MODEL)
+				DesignerModel.draw(ms, through, state, DesignerModel.data(build, placing.target(), state, moving), light);
 			BlockEntityRenderer<BlockEntity> renderer = moving == null ? null : Minecraft.getInstance()
 				.getBlockEntityRenderDispatcher()
 				.getRenderer(moving);

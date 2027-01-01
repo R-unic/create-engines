@@ -191,6 +191,9 @@ changes how an existing engine behaves says so in its changelog. More on
   list, ending in "...", stopped the game as soon as it was drawn. Longer translations, such as Russian, met it sooner.
 - Fix, **Create's Flywheel stood still on a packed engine**: its wheel now turns with its shaft on the miniature and in the
   Benchtop Designer's view.
+- Fix, **pipes and cased manifolds on the Benchtop Designer**: in the designer's view Create's fluid pipes came apart into
+  loose stubs, and a run of cased manifold showed as separate boxes. Both are now drawn as they are in the world, casings
+  joined and pipes with their rims, and so is the held block shown before it is put down.
 
 ## Changelog for 3.0.0
 

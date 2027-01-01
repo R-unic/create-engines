@@ -36,6 +36,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
@@ -225,6 +226,31 @@ public class DesignerEditorGameTests {
 			"Turned to face away: " + standing(designer, beside));
 		helper.assertTrue(open(designer, CELL, Direction.EAST), "and the pipe opens to it: " + standing(designer, CELL));
 		helper.succeed();
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 200)
+	public static void createsFluidPipesJoinOnTheDesigner(GameTestHelper helper) {
+		BenchtopDesignerBlockEntity designer = designer(helper);
+		Player player = player(helper, GameType.CREATIVE);
+		Held held = new Held();
+		BlockPos first = CELL.east(), bend = first.east(), last = bend.south();
+
+		held.stack = AllBlocks.FLUID_TANK.asStack();
+		edit(helper, player, designer, DesignerEditor.Op.USE, CELL, Direction.UP, held);
+		for (BlockPos at : new BlockPos[] {first, bend, last}) {
+			held.stack = AllBlocks.FLUID_PIPE.asStack();
+			edit(helper, player, designer, DesignerEditor.Op.USE, at, Direction.UP, held);
+		}
+		helper.assertTrue(piped(designer, first, Direction.WEST) && piped(designer, first, Direction.EAST),
+			"A pipe runs from the tank to the next: " + standing(designer, first));
+		helper.assertTrue(piped(designer, bend, Direction.WEST) && piped(designer, bend, Direction.SOUTH),
+			"and on round the bend: " + standing(designer, bend));
+		helper.assertTrue(piped(designer, last, Direction.NORTH), "to the last: " + standing(designer, last));
+		helper.succeed();
+	}
+
+	private static boolean piped(BenchtopDesignerBlockEntity designer, BlockPos cell, Direction side) {
+		return standing(designer, cell).getValue(PipeBlock.PROPERTY_BY_DIRECTION.get(side));
 	}
 
 	private static FluidTankBlockEntity tank(BenchtopDesignerBlockEntity designer, BlockPos cell) {
