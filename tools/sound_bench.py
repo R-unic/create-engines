@@ -25,7 +25,7 @@ import warnings
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).with_name("trailer")))
-from record import SAMPLE_RATE, SoundRecorder  # noqa: E402
+from record import SoundRecorder  # noqa: E402
 import sound_audit  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,35 +33,13 @@ PRIVATE = ROOT.parent / (ROOT.name + "-soundbench")
 
 
 class BenchRecorder(SoundRecorder):
-    """The trailer's recorder, made to look again before it fills a hole.
-
-    The library pads with zeros when no audio has come for four device periods (about 40 ms), but it judges that after
-    sleeping, without looking again: a thread woken late pads over audio that is waiting, and the recording grows. Here it
-    is only handed over to the library once audio is waiting, or after half a second of none. The recorder's hiss keeps audio
-    coming. It reaches into the library, so the audit still looks for padded holes.
+    """The trailer's recorder with a louder hiss.
 
     Its hiss is 1e-4 of full scale (-80 dB), not the trailer's 1e-6: the speakers the bench ran on in 2.6 round the quieter one
     to nothing, deliver no audio while the game is silent, and the recorder then pads the gaps (90 holes, 106 s in a run).
     """
 
     HISS = 1e-4
-
-    def __init__(self):
-        # Half a second of buffer: with the library's 10 ms, a busy machine loses audio
-        super().__init__(blocksize=SAMPLE_RATE // 2)
-
-    def _opened(self, recorder):
-        library = getattr(recorder, "_record_chunk", None)
-        available = getattr(recorder, "_capture_available_frames", None)
-        if library is None or available is None:
-            return
-
-        def patient():
-            asked = time.perf_counter()
-            while available() == 0 and time.perf_counter() - asked < 0.5:
-                time.sleep(0.002)
-            return library()
-        recorder._record_chunk = patient
 
 
 def hurry():

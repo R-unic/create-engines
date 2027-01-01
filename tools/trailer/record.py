@@ -129,13 +129,20 @@ class SoundRecorder:
     under the least a 16-bit WAV holds: a cut that raises the game's quiet sound would raise it with it. The sound bench
     plays it louder (``HISS``): some speaker devices round the quiet one to nothing and then deliver no audio while the game
     is silent, and the recorder pads those stretches with zeros.
+
+    The library also pads with zeros when no audio has come for four device periods (about 40 ms), but it judges that after
+    sleeping, without looking again: a thread woken late pads over audio that is waiting, and the recording grows. Here it
+    is only handed over to the library once audio is waiting, or after half a second of none (``_opened``). It reaches into
+    the library, so the sound bench's audit still looks for padded holes.
     """
 
     HISS = 1e-6
+    # Frames each end of the loopback may buffer: half a second. With the library's default of about 10 ms a busy machine
+    # loses audio, which left dropouts of 40 to 170 ms in a take
+    BLOCKSIZE = SAMPLE_RATE // 2
 
-    def __init__(self, blocksize=None):
-        # Frames each end of the loopback may buffer. None is the library's default, about 10 ms, which a busy machine overruns
-        self.blocksize = blocksize
+    def __init__(self):
+        self.blocksize = self.BLOCKSIZE
         self.stop = threading.Event()
         self.started = None
         self.chunks = []
@@ -166,7 +173,18 @@ class SoundRecorder:
             self.error = f"could not record the speakers: {error}"
 
     def _opened(self, recorder):
-        """For a subclass that has something to set on the library's recorder."""
+        """Has the library wait for audio that is on its way before it fills a hole (the class's own notes)."""
+        library = getattr(recorder, "_record_chunk", None)
+        available = getattr(recorder, "_capture_available_frames", None)
+        if library is None or available is None:
+            return
+
+        def patient():
+            asked = time.perf_counter()
+            while available() == 0 and time.perf_counter() - asked < 0.5:
+                time.sleep(0.002)
+            return library()
+        recorder._record_chunk = patient
 
     def _keep_alive(self):
         try:
