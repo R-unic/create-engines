@@ -475,7 +475,8 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   committed; `--no-shaders` runs the game without them). At the same moment it records what the speakers play (WASAPI loopback, the
   `soundcard` package), which is the game's engine sound: keep the speakers on and nothing else playing, and leave the machine alone
   and other windows off the game while it runs. A sleeping display is turned on and kept on until the end; a locked machine has to be unlocked first. ffmpeg comes from `winget install Gyan.FFmpeg`; the graphics card's encoder is used
-  when it has one. A take is made in `run/trailer/recording` and moved into place only when it has worked, so a failed run
+  when it has one. With NVIDIA's, the picture goes from the screen to the encoder without leaving the card, which takes fewer
+  frames from the game, and its colours are converted to BT.709 after the run. A take is made in `run/trailer/recording` and moved into place only when it has worked, so a failed run
   leaves the last good recording and its pickups to cut from (and the disk needs room for both for the length of a run).
 - **Keeping sound and picture together.** The two recorders do not start at the same instant and the speakers lag the screen, so the
   game makes a sync mark in the lead-in: the screen goes white and an anvil clap plays, at one wall-clock moment it writes to

@@ -41,8 +41,11 @@ PRIVATE = ROOT.parent / (ROOT.name + "-trailer")
 OUT = ROOT / "run" / "trailer"
 # The whole first screen at 60 frames a second, through Desktop Duplication: gdigrab managed under 50 and the picture
 # stuttered. With Windows HDR on this grabber's picture comes out far too bright, so HDR must be off while recording.
-SCREEN = ("ddagrab=framerate=60:draw_mouse=0,hwdownload,format=bgra,scale=out_color_matrix=bt709:out_range=tv,"
-          "format=yuv420p")
+GRAB = "ddagrab=framerate=60:draw_mouse=0"
+# With NVIDIA's encoder the picture never leaves the graphics card (recolour puts its colours right afterwards). Without it,
+# it is brought back to the processor and converted there, which takes frames from the game while it is recorded.
+SCREEN = GRAB + ",hwdownload,format=bgra,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
+BT709 = ["-colorspace", "bt709", "-color_range", "tv"]
 # Each cut's video and its thumbnail, in OUT
 CUTS = {
     "full": ("trailer.mp4", "thumbnail.png"),
@@ -58,6 +61,23 @@ def encoder_args(ffmpeg):
     if probe.returncode == 0:
         return ["-c:v", "h264_nvenc", "-preset", "p1", "-rc", "constqp", "-qp", "16", "-pix_fmt", "yuv420p"]
     return ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", "-pix_fmt", "yuv420p"]
+
+
+def grab_command(ffmpeg, encoder, raw):
+    """The ffmpeg run that records the screen into raw, and whether its colours have to be put right afterwards."""
+    if "h264_nvenc" in encoder:
+        return [ffmpeg, "-y", "-hide_banner", "-f", "lavfi", "-i", GRAB, *encoder[:encoder.index("-pix_fmt")], str(raw)], True
+    return [ffmpeg, "-y", "-hide_banner", "-f", "lavfi", "-i", SCREEN, *encoder, *BT709, str(raw)], False
+
+
+def recolour(ffmpeg, encoder, raw):
+    """The encoder turns a picture it takes straight off the screen into video by the older BT.601 weights. Everything after
+    reads BT.709, so the recording is converted once, when the game has closed."""
+    fixed = raw.with_name("recoloured.mp4")
+    subprocess.run([ffmpeg, "-y", "-hide_banner", "-loglevel", "error", "-i", str(raw), "-vf",
+                    "scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=tv:out_range=tv,format=yuv420p",
+                    "-fps_mode", "passthrough", *encoder, *BT709, str(fixed)], check=True)
+    fixed.replace(raw)
 
 
 WAKE = 0.4  # seconds between the requests: a display that went to sleep by itself is off again a second or two after one
@@ -333,6 +353,7 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", con
                             cwd=PRIVATE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                             errors="replace")
     video = None
+    grab, off_colour = grab_command(ffmpeg, encoder, raw)
     sound = SoundRecorder()
     video_started = [None]
     ended = False
@@ -341,10 +362,8 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", con
         tail.append(line.rstrip())
         if f"Showcase {name} ready" in line and video is None:
             raw.parent.mkdir(parents=True, exist_ok=True)
-            video = subprocess.Popen(
-                [ffmpeg, "-y", "-hide_banner", "-f", "lavfi", "-i", SCREEN, *encoder, "-colorspace", "bt709",
-                 "-color_range", "tv", str(raw)],
-                stdin=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
+            video = subprocess.Popen(grab, stdin=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="utf-8",
+                                     errors="replace")
             sound.start()
 
             def watch(stream=video.stderr):
@@ -373,6 +392,8 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", con
     if not ended:
         sys.exit("the game closed before the tour ended (closed by hand, or it crashed): nothing was cut from the partial take. "
                  "The game's log is in " + str(PRIVATE / run_dir / "logs"))
+    if off_colour:
+        recolour(ffmpeg, encoder, raw)
     shots = json.loads((PRIVATE / run_dir / f"{name}_shots.json").read_text(encoding="utf-8"))
     shutil.copy(PRIVATE / run_dir / f"{name}_shots.json", raw.parent / f"{name}_shots.json")
     first_shot = shots["startEpochMs"] / 1000.0
