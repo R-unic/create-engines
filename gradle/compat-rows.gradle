@@ -24,6 +24,8 @@ tasks.matching { it.name.startsWith('runGameTestServer') }.configureEach {
     def oneThread = it.name == 'runGameTestServerPowerGrid'
     // Crash reports without the hardware in them (GameTestReportMixin)
     jvmArgs '-Dcreate_engines.bareCrashReports=true'
+    // A chunk unload pass that ends (GameTestUnloadMixin): without it this server can spin in one for good
+    jvmArgs '-Dcreate_engines.boundedUnloads=true'
     doFirst {
         fml.parentFile.mkdirs()
         // FML fills in every other setting with its default

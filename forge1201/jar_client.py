@@ -37,7 +37,8 @@ ASSETS = os.path.join(os.path.expanduser('~'), '.gradle', 'caches', 'neoformrunt
 JOIN = re.compile(r'\[Server thread/INFO\].*: (\w+) joined the game')
 # Mixins whose target a player's game never loads, with the reason; each must still be in the jar and must not apply
 NOT_IN_PLAY = {'GameTestStartMixin': 'its target, GameTestInfo, is loaded only when GameTests run',
-               'GameTestBatchMixin': 'its target, GameTestBatchRunner, is loaded only when GameTests run'}
+               'GameTestBatchMixin': 'its target, GameTestBatchRunner, is loaded only when GameTests run',
+               'GameTestUnloadMixin': 'MixinGate applies it on GameTest runs alone'}
 BAD = [
     # With countInjections, an injector that found fewer targets than it expects fails with "Injection validation failed";
     # the mod's configs set defaultRequire 0, so without it a target the refmap does not resolve would do nothing, silently

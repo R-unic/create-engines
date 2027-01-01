@@ -316,6 +316,8 @@ if (project.hasProperty('generated')) {
 tasks.matching { it.name == 'runGameTestServer' }.configureEach {
     // Crash reports without the hardware in them (GameTestReportMixin)
     jvmArgs '-Dcreate_engines.bareCrashReports=true'
+    // A chunk unload pass that ends (GameTestUnloadMixin)
+    jvmArgs '-Dcreate_engines.boundedUnloads=true'
     doFirst {
         project.file("run/gametest${devSuffix}/world").deleteDir()
         project.file("run/gametest${devSuffix}/logs/latest.log").delete()

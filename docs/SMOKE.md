@@ -214,6 +214,13 @@ reads a saved file back about half a second later, by then inside another test, 
 its chunks tick block entities (`GameTestStartMixin`): the game starts it as soon as they count as entity ticking, while
 their entity data may still be loading, and a server ticking flat out can then finish a test before its engine has ticked.
 
+**And two keep one from hanging.** A GameTest server ticks far faster than twenty a second, so the time the game gives a tick
+is never up, and its pass over unloading chunks could then spin for good on a chunk that generation still held and that only
+the same thread could finish: CI rows stopped mid-run, or while saving after the last test, until Gradle's timeout. On these
+runs alone a pass now runs only what was queued when it began (`GameTestUnloadMixin`, which `MixinGate` keeps out of a
+game; `ChunkUnloadGameTests` checks it). And a server whose tick has not finished in two minutes logs every thread's stack
+and halts (`GameTestHangWatch`; the system property `create_engines.gameTestHangSeconds` changes the limit), so another hang says where it was.
+
 **A copy that is reused must have its test world cleared.** `robocopy /MIR /XD run ...` leaves `run/` alone, and the GameTest world in
 `run/gametest/world` keeps its entities between runs. The stress tests (`StressWorldGameTests` and its siblings) drop hundreds of thousands of items in the
 chunks they use (a casing for every state of every clad block, a piston and rod for every state of a cylinder), so a second run in the same

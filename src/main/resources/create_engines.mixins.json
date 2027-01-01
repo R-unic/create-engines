@@ -2,6 +2,7 @@
   "required": false,
   "minVersion": "0.8",
   "package": "com.createengines.mixin",
+  "plugin": "com.createengines.MixinGate",
   "compatibilityLevel": "JAVA_21",
   "injectors": {
     "defaultRequire": 0
@@ -9,6 +10,7 @@
   "mixins": [
     "GameTestReportMixin",
     "GameTestStartMixin",
+    "GameTestUnloadMixin",
     "KineticFlickerAccess",
     "KineticLentStressMixin",
     "KineticNetworkLentMixin",
