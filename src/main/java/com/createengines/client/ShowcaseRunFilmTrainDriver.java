@@ -44,8 +44,12 @@ final class ShowcaseRunFilmTrainDriver {
 	/** The station's mark on the track, past the bridge before the locomotive's nose, and the station beside it. */
 	private static final BlockPos MARK = new BlockPos(ShowcaseRunFilmTrain.LOCO_WEST - 7, 0, ShowcaseRunFilmRails.RAIL);
 	private static final BlockPos STATION = MARK.north(4);
-	/** Where on the line the train is stopped again, far enough from the track's end that no camera near it sees that. */
-	private static final int STOP = -175;
+	/**
+	 * Where on the line the train is stopped again: past where the last of its shots leaves it, so it is not seen standing, and far
+	 * enough from the track's end that no camera near it sees that. It coasts some 45 blocks more. At -175 it was slowing down all
+	 * through the shot from the air.
+	 */
+	private static final int STOP = -270;
 
 	private static ServerSubLevel locomotive;
 	private static final List<ServerSubLevel> WAGONS = new ArrayList<>();
