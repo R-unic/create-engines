@@ -99,7 +99,7 @@ public final class SmokeAudit {
 	private static long lastFrame;
 	private static PonderAudit ponder;
 	private static ThreadChurnAudit churn;
-	private static final int LAST_PHASE = 6;
+	private static final int LAST_PHASE = 7;
 	private static final Path DIRECTORY = Path.of("smoke", "client");
 
 	private SmokeAudit() {
@@ -174,6 +174,7 @@ public final class SmokeAudit {
 				case 4 -> threads(t);
 				case 5 -> gallery(t);
 				case 6 -> goggles(t);
+				case 7 -> designer(t);
 				default -> true;
 			};
 			if (done) {
@@ -732,6 +733,11 @@ public final class SmokeAudit {
 	private static boolean goggles(int t) {
 		phaseName = "goggle readout";
 		return GoggleFitAudit.step(REPORT, t, origin.offset(TestEngine.PRIMARY));
+	}
+
+	private static boolean designer(int t) {
+		phaseName = "benchtop designer";
+		return DesignerAudit.step(REPORT, t, origin);
 	}
 
 	// Cameras and pictures
