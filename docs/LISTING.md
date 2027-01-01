@@ -212,7 +212,7 @@ changes how an existing engine behaves says so in its changelog. More on
   head, which gave nothing before, gives a **Scrapped Head**; both can be crushed. The figures are in
   [RECYCLING.md](RECYCLING.md).
 - New, **two-strokes: the Ported Cylinder**, which fires every turn where a four-stroke fires every other one. A Mechanical
-  Saw cuts intake ports into a Cylinder, or into a Precision Cylinder for the precise one. It sits on the same crank throw
+  Saw cuts intake ports into a Cylinder, or into a Precision Cylinder for the **Precision Ported Cylinder**. It sits on the same crank throw
   under the same head and takes the same pistons, rings, rod and injectors. With no camshaft its crankcase pumps it: a few
   parts, one pipe of plant oil, no spark plug or battery, or gasoline with a spark plug for a small engine that revs hard.
   It burns oil as it runs. With a camshaft geared **1:1** to the crank and a Supercharger in its intake it is a blown diesel:
@@ -332,7 +332,7 @@ changes how an existing engine behaves says so in its changelog. More on
   Every pack also takes a **pack casing** of its size, crafted from brass, with a precision mechanism for each smaller step and
   a sturdy sheet for the ninth; unpacking gives it back. For a sheet of paper the designer prints what stands on it as an
   **Engine Plan**: a Deployer holding the plan to a casing on a belt or a Depot starts the engine, and Deployers holding the
-  parts it asks for, all new ones, finish it; the part it takes next is drawn in the corner of its slot. A plan also builds by hand on the designer, and a half-built engine used on the
+  parts it asks for, all new ones, finish it; until then it is an **Engine in Assembly**, and the part it takes next is drawn in the corner of its slot. A plan also builds by hand on the designer, and a half-built engine used on the
   designer comes apart again.
 - New, **lock a manifold to its run**: a Wrench on a bare side of a straight pipe locks it, and other manifolds then
   join only its two ends, however they are placed. Two runs can be built side by side without cutting each join by hand.
