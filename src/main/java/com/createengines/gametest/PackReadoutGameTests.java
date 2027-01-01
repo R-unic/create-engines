@@ -54,7 +54,6 @@ public class PackReadoutGameTests {
 			client.setLevel(helper.getLevel());
 			client.handleUpdateTag(pack.getUpdateTag(registries), registries);
 			assertRead(helper, client, pack);
-			assertGoggles(helper, client);
 			assertDisplayLinks(helper, pack);
 			for (BatteryBlockEntity battery : PackReadouts.behind(pack, BatteryBlockEntity.class))
 				battery.draw(battery.charge() * 0.4f);
@@ -127,10 +126,6 @@ public class PackReadoutGameTests {
 					helper.assertTrue(Math.abs(sump.tank()
 						.getFluidAmount() - inPans / 2) <= 10, "Each pan in the miniature shows its share, got " + sump.tank()
 							.getFluidAmount() + " of " + inPans);
-			helper.assertTrue(PackReadouts.shown(entities)
-				.stream()
-				.filter(SumpBlockEntity.class::isInstance)
-				.count() == 1, "The goggles read the line once");
 			helper.succeed();
 		});
 	}
@@ -175,19 +170,6 @@ public class PackReadoutGameTests {
 					.getValue(BatteryBlock.CHARGE)),
 				"Its lamps should show the charge it has");
 		}
-	}
-
-	/**
-	 * One readout for the pan and one for the bank of two. The goggle text itself loads client classes, so a server test can only
-	 * ask which blocks a pack's goggles read.
-	 */
-	private static void assertGoggles(GameTestHelper helper, PackedEngineBlockEntity client) {
-		List<BlockEntity> shown = PackReadouts.shown(client.view()
-			.level()
-			.getBlockEntities());
-		helper.assertTrue(shown.size() == 2 && shown.get(0) instanceof SumpBlockEntity && shown.get(1) instanceof BatteryBlockEntity battery
-			&& battery.bank()
-				.size() == 2, "The goggles should read the pan, then the bank once: " + shown);
 	}
 
 	/** Both sources are offered on the pack and on its casing, and read what is inside. */

@@ -168,7 +168,7 @@ public final class ClientAudit {
 		packReadouts(report);
 	}
 
-	/** A pack's goggles carry the readouts of the sump and the battery inside it, which cannot be aimed at. */
+	/** A pack's own readout leaves out the sump and the battery inside it; aiming at one in the miniature reads it. */
 	private static void packReadouts(SmokeReport report) {
 		var block = com.createengines.registry.CEPackBlocks.PACKED_ENGINE.get();
 		var pack = (com.createengines.content.pack.PackedEngineBlockEntity) block.newBlockEntity(net.minecraft.core.BlockPos.ZERO,
@@ -189,14 +189,24 @@ public final class ClientAudit {
 		var level = client.level;
 		// Said as level.registryAccess(), which the 1.20.1 build's rewrite of this call knows
 		pack.handleUpdateTag(tag, level.registryAccess());
-		List<net.minecraft.network.chat.Component> lines = new ArrayList<>();
-		pack.addToGoggleTooltip(lines, false);
-		for (String key : List.of("goggles.sump", "goggles.battery")) {
-			boolean said = lines.stream()
-				.anyMatch(line -> line.toString()
-					.contains("'create_engines." + key + "'"));
-			report.check("gui", "a packed engine's goggles carry " + key, said, lines.size() + " lines");
+		for (var part : java.util.Map.of("goggles.sump", sump, "goggles.battery", battery)
+			.entrySet()) {
+			String key = part.getKey();
+			List<net.minecraft.network.chat.Component> whole = new ArrayList<>();
+			pack.lookAt(null);
+			pack.addToGoggleTooltip(whole, false);
+			report.check("gui", "a packed engine's own readout leaves out " + key, !says(whole, key), whole.size() + " lines");
+			List<net.minecraft.network.chat.Component> aimed = new ArrayList<>();
+			pack.lookAt(part.getValue());
+			pack.addToGoggleTooltip(aimed, false);
+			report.check("gui", "aiming at it in a packed engine reads " + key, says(aimed, key), aimed.size() + " lines");
 		}
+	}
+
+	private static boolean says(List<net.minecraft.network.chat.Component> lines, String key) {
+		return lines.stream()
+			.anyMatch(line -> line.toString()
+				.contains("'create_engines." + key + "'"));
 	}
 
 	/** The fuel and part pages the recipe viewers show, whether or not a viewer is installed: every shipped fuel has one. */

@@ -15,8 +15,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * What a placed Packed Engine tells a player about using it: the last lines of its goggle readout, and the card an empty hand
- * gets for right-clicking it, which says how it is started, fed, controlled and unpacked as it stands now.
+ * What a placed Packed Engine tells a player about using it: the last lines of its goggle readout while sneaking, and the
+ * card an empty hand gets for right-clicking it, which says how it is started, fed, controlled and unpacked as it stands now.
  */
 final class PackGuide {
 

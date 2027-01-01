@@ -782,9 +782,10 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		PackView look = view();
 		if (look != null && PackGoggles.part(look, size, upkeep.lookedAt(), tooltip, isPlayerSneaking))
 			return true;
-		PackGoggles.whole(this, look, tooltip, isPlayerSneaking);
+		PackGoggles.whole(this, tooltip, isPlayerSneaking);
 		super.addToGoggleTooltip(tooltip, isPlayerSneaking);
-		PackGuide.goggles(tooltip, design != null ? design : view.seen());
+		if (isPlayerSneaking)
+			PackGuide.goggles(tooltip, design != null ? design : view.seen());
 		return true;
 	}
 

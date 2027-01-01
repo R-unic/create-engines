@@ -21,7 +21,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 
 /**
  * A pack's goggles, read as a full engine's are: looking at a part of the miniature gives that part's own readout, and
- * anywhere else gives the pack's, which lists what wants servicing.
+ * anywhere else gives the pack's, the size of a full engine's with what wants servicing. Sneaking adds what the size costs.
  */
 final class PackGoggles {
 
@@ -52,14 +52,16 @@ final class PackGoggles {
 		return true;
 	}
 
-	/** The pack's own readout: its size, its engine, what wants servicing and what its sumps and batteries hold. */
-	static void whole(PackedEngineBlockEntity pack, @Nullable PackView view, List<Component> tooltip, boolean sneaking) {
+	/** The pack's own readout: its size, its engine and what wants servicing. Its sumps and batteries are read as parts. */
+	static void whole(PackedEngineBlockEntity pack, List<Component> tooltip, boolean sneaking) {
 		CELang.translate("goggles.pack", BenchtopDesigner.sizeName(pack.size()))
 			.forGoggles(tooltip);
-		PackSize.Figures figures = CEDataMaps.packFigures(pack.size());
-		GoggleLines.add(CELang.translate("goggles.pack.figures", Math.round(figures.output() * 100), Math.round((figures.fuel() - 1) * 100),
-			Math.round(figures.cooling() * 100))
-			.style(ChatFormatting.GRAY), tooltip, 1);
+		if (sneaking) {
+			PackSize.Figures figures = CEDataMaps.packFigures(pack.size());
+			GoggleLines.add(CELang.translate("goggles.pack.figures", Math.round(figures.output() * 100),
+				Math.round((figures.fuel() - 1) * 100), Math.round(figures.cooling() * 100))
+				.style(ChatFormatting.GRAY), tooltip, 1);
+		}
 		EngineSummary summary = pack.summary();
 		if (pack.refused())
 			GoggleLines.add(CELang.translate("goggles.pack.refused")
@@ -72,9 +74,6 @@ final class PackGoggles {
 					.style(ChatFormatting.GOLD), tooltip, 1);
 		}
 		needs(pack.needs(), tooltip);
-		if (view != null)
-			PackReadouts.goggles(tooltip, view.level()
-				.getBlockEntities(), sneaking);
 	}
 
 	/** What wants servicing, worst first. */

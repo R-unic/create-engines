@@ -243,8 +243,8 @@ changes how an existing engine behaves says so in its changelog. More on
   cylinder weighs 2.0, so a small engine weighs far less than the same one at full size. Sneak and
   wrench a pack to set the engine down again at full size, with its fuel and wear as they were. It reaches away from you, so
   walk round the pack to turn where it goes: with a wrench in hand the space is outlined, anything in the way in red. Right-click
-  a pack with an empty hand to be told how to start, feed, control and unpack it; its goggles and item tooltips say what it
-  unpacks to. With no room at all, load the pack onto the designer and clear it to get the parts back.
+  a pack with an empty hand to be told how to start, feed, control and unpack it; its item tooltip, and its goggles while you
+  sneak, say what it unpacks to. With no room at all, load the pack onto the designer and clear it to get the parts back.
   A pack's dials are set where it stands: hold a wrench on a part of the miniature to see its setting, hold Ctrl and turn the
   wheel to change it, and right-click to move to the part's next one, so an Oil Sump's Oil Exchange, a Throttle Body's idle
   or a Governor's speed needs no unpacking. The engine carries on as it was turning.
@@ -275,7 +275,8 @@ changes how an existing engine behaves says so in its changelog. More on
   from a fan at that side of the casing, and every Radiator in a pack on a moving Sable structure takes its wind. A Black
   Box in the design records the engine, to be read once it is unpacked. In goggles, looking at a part of the miniature
   outlines it and reads it as the full-size block reads: a sump's oil and coolant, a battery's charge, a head, a cylinder.
-  Looking elsewhere at the pack shows the whole engine, what needs service and its sumps and batteries, and its miniature
+  Looking elsewhere at the pack shows the whole engine in a readout the size of a full engine's, with what needs service
+  (sneak for what the pack's size costs and how to unpack it), and its miniature
   batteries light their lamps by their charge. A Display Link against any cell of the casing reads the same sources as a
   crankshaft (state, speed, power, load, temperature, oil, wear and the rest), Sump Levels and Battery Charge (several sumps
   or batteries added up) and the **Engine Service List**, so a pack built into a vehicle can be watched from the dashboard;
