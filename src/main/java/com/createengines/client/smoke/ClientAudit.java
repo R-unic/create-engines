@@ -63,6 +63,7 @@ public final class ClientAudit {
 		ServerAudit.guard(report, "models", "battery joins on the client", () -> batteryJoins(report));
 		ServerAudit.guard(report, "gui", "flywheel goggles", () -> flywheelGoggles(report));
 		ServerAudit.guard(report, "gui", "packed engine goggles", () -> packGoggles(report));
+		ServerAudit.guard(report, "models", "miniature flywheel", () -> MiniatureAudit.flywheel(report));
 		ServerAudit.guard(report, "gui", "item tooltips", () -> ReadoutAudit.itemTooltips(report));
 		ServerAudit.guard(report, "tab", "creative tab", () -> creativeTab(report));
 		ServerAudit.guard(report, "compat", "viewer pages", () -> viewerPages(report));

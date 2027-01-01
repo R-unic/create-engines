@@ -189,6 +189,8 @@ changes how an existing engine behaves says so in its changelog. More on
 
 - Fix, **the Benchtop Designer could crash the game with Modern UI installed**: a problem too long for its row in the
   list, ending in "...", stopped the game as soon as it was drawn. Longer translations, such as Russian, met it sooner.
+- Fix, **Create's Flywheel stood still on a packed engine**: its wheel now turns with its shaft on the miniature and in the
+  Benchtop Designer's view.
 
 ## Changelog for 3.0.0
 

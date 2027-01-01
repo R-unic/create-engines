@@ -31,6 +31,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
@@ -77,7 +78,7 @@ public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBl
 		miniature.blocks(ms, buffer, light);
 
 		if (near(pack)) {
-			turn(view, pack.turning());
+			turn(view.level(), view.ratios(), pack.turning());
 			miniature.parts(ms, buffer, light);
 		}
 		ms.popPose();
@@ -97,13 +98,14 @@ public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBl
 	}
 
 	/** Each block of the drive line at its own share of the crank's speed, which is all its renderer poses it by. */
-	private static void turn(PackView view, float crank) {
-		view.ratios()
-			.forEach((pos, ratio) -> {
-				if (view.level()
-					.getBlockEntity(pos) instanceof KineticBlockEntity part && part.getTheoreticalSpeed() != crank * ratio)
-					part.setSpeed(crank * ratio);
-			});
+	public static void turn(Level design, Map<BlockPos, Float> ratios, float crank) {
+		ratios.forEach((pos, ratio) -> {
+			if (!(design.getBlockEntity(pos) instanceof KineticBlockEntity part))
+				return;
+			if (part.getTheoreticalSpeed() != crank * ratio)
+				part.setSpeed(crank * ratio);
+			FlywheelPose.set(part);
+		});
 	}
 
 	/** The design's mesh and the list of its block entities. */

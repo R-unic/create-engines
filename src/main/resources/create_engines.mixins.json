@@ -8,6 +8,7 @@
     "defaultRequire": 0
   },
   "mixins": [
+    "FlywheelAngleAccess",
     "GameTestReportMixin",
     "GameTestStartMixin",
     "GameTestUnloadMixin",
