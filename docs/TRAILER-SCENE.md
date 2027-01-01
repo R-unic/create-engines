@@ -299,17 +299,6 @@ The author, 2026-12-31: polish the trailer even more, and make the scene prettie
 timbers, a brick loading bank and the light described above; the camera got its lens and goes round what it looks at. The cut gained
 the arm, the plate on the belt and the locomotive's own engine, and runs 131 s. The crusher's old piece is out of it.
 
-## The eighth take
-
-The author, 2026-12-31, on the seventh: the change from day to dusk is choppy and the sun teleports, the notice should say "my" and not
-"the author's", and the music can be better.
-
-- **The sun.** The game tells a client the time once a second, so a day run fast moves in jumps. The take now sets the time for every frame
-  drawn, and the train's shots run on from afternoon into dusk instead of each having its own hour.
-- **The music.** Written again: a riff the whole band plays, lead guitars and a saxophone for the tune where a sampled trumpet had it, the
-  players moving together instead of each being off at random, and quiet parts that are quiet. Measured for tuning, balance and
-  loudness; nobody has judged it by ear yet.
-
 It was recorded the same evening, twice: in the first the builder stood before the packed engine in the shop. What was found on the way:
 
 - A branch of a cherry tree held the truck fast and pushed its driver about, so the trees are pruned out of its lane and from before the cameras.
@@ -317,7 +306,20 @@ It was recorded the same evening, twice: in the first the builder stood before t
 - A take on a display that had gone to sleep gave no file at all: `record.py` now wakes the display and keeps it on.
 - The game draws some 32 to 52 frames a second while it is recorded, as in the sixth take, and lighter shader settings hardly changed that.
 
-The author has not judged it yet, and nobody has checked its sound by ear.
+## The eighth take
+
+The author, 2026-12-31, on the seventh: the change from day to dusk is choppy and the sun teleports, the notice should say "my" and not
+"the author's", and the music can be better.
+
+- **The sun.** The game tells a client the time once a second, so a day run fast moves in jumps. The take now sets the time for every frame
+  drawn, and the train's shots run on from afternoon into dusk instead of each having its own hour. Measured on the sky of `wide_dusk`,
+  the largest step from one frame to the next fell from 15 levels of brightness (of 255) to 1.3.
+- **The train from the air** starts once the iceberg in front of the locomotive has gone by.
+- **The music.** Written again: a riff the whole band plays, lead guitars and a saxophone for the tune where a sampled trumpet had it, the
+  players moving together instead of each being off at random, and quiet parts that are quiet. Measured for tuning, balance and
+  loudness; nobody has judged it by ear yet.
+
+Its cut runs 131 s. The seventh take's cut is kept in `run/trailer/film/take7`. The author has not judged the eighth yet.
 
 ## Running the set
 

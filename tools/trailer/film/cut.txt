@@ -27,7 +27,7 @@ night_engine    3.75   engine act=intro lift=1.35
 
 # What this is, for whoever has never heard of it
 chapter Create Engine Engineer
-wide_dusk       3.75   at=0.0 lift=1.15 | An addon for the Create mod
+wide_dusk       3.75   at=0.0 lift=1.1 | An addon for the Create mod
 holds           5      engine at=0.0 lift=1.1 | Build working engines to power your factory
 
 chapter Build it
@@ -66,8 +66,8 @@ chapter Rail power
 donkey          3.75   in=wheel engine act=train lift=1.1 | A packed engine starts the big diesel
 loco_engine     3.75   engine at=1.0 lift=1.35 | In the locomotive: a supercharged two-stroke
 leaving         5      engine at=2.0 | Haul a whole train with it
-crossing        3.75   at=1.25 lift=1.1 | +
-over            3.75   at=0.0 lift=1.15
+crossing        3.75   at=1.25 | +
+over            3.75   at=2.25 lift=1.15
 
 # Out
 hero_dusk       2.5    engine at=0.0 lift=1.25
