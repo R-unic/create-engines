@@ -70,9 +70,7 @@ final class NoteTwoStroke {
 	private Kind kind = Kind.NONE;
 	/** What one firing strikes, once those still ringing are allowed for. */
 	private float share;
-	private float load;
 	private int random = 0x2F6E2B1D;
-	private boolean missed;
 
 	static Kind kind(TwoStrokeVoice voice, boolean compression) {
 		return switch (voice) {
@@ -86,9 +84,8 @@ final class NoteTwoStroke {
 	 * Keeps the rings tuned: {@code size} of the cylinders 0 to 1, {@code rev} the engine's speed against its fastest and
 	 * {@code firingsASecond} how often it is struck.
 	 */
-	void follow(TwoStrokeVoice voice, boolean compression, float size, float rev, float firingsASecond, float working) {
+	void follow(TwoStrokeVoice voice, boolean compression, float size, float rev, float firingsASecond) {
 		kind = kind(voice, compression);
-		load = working;
 		if (kind == Kind.NONE)
 			return;
 		float speed = Math.clamp(rev, 0, 1);
@@ -109,20 +106,11 @@ final class NoteTwoStroke {
 		return kind == Kind.POP ? 0.35f : 1;
 	}
 
-	/** A firing this strong, out of an outlet muffled this much. */
+	/** A firing this strong, out of an outlet muffled this much. Every firing rings: a miss is heard only where the engine has one. */
 	void fired(float strength, float muffle) {
 		if (kind == Kind.NONE)
 			return;
-		float chance = chance();
-		float struck = strength * share * (0.8f + 0.4f * chance) * (1 - (kind == Kind.POP ? 0.5f : 0.85f) * muffle);
-		// A dirt bike off load "four-strokes": it misses now and then, and the next charge goes off the harder for it
-		if (kind == Kind.RING && load < 0.35f) {
-			if (missed)
-				struck *= 1.5f;
-			missed = !missed && chance < 0.3f;
-			if (missed)
-				struck *= 0.2f;
-		}
+		float struck = strength * share * (0.8f + 0.4f * chance()) * (1 - (kind == Kind.POP ? 0.5f : 0.85f) * muffle);
 		first.strike(struck);
 		second.strike(struck * kind.overLevel);
 	}
@@ -135,7 +123,6 @@ final class NoteTwoStroke {
 	void clear() {
 		first.clear();
 		second.clear();
-		missed = false;
 	}
 
 	private float chance() {

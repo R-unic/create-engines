@@ -715,7 +715,7 @@ public final class EngineNoteSynth {
 		strengthSpread = scattered.strength();
 		wanderDepth = scattered.wanderDepth();
 		twoStroke.follow(p.voice().stroke(), p.voice().ignition() == Ignition.COMPRESSION, p.size,
-			rpm / Math.max(1, topRpm), eventsPerSecond, load);
+			rpm / Math.max(1, topRpm), eventsPerSecond);
 		listening.follow(p.voice().muffle(), p.voice().choke(), outlets);
 		brakes.follow(p.voice().choke(), listening.lined, outlets, p.combustion() > 0 && p.rpm() > 1);
 		exit.barks(NoteStraight.bark(listening.asked, outlets, p.voice()), dense.share());

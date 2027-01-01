@@ -29,7 +29,7 @@ class NoteTwoStrokeTest {
 	void aFiringRingsFromSilenceAndDiesAway() {
 		for (TwoStrokeVoice voice : new TwoStrokeVoice[] {TwoStrokeVoice.CRANKCASE, TwoStrokeVoice.BLOWN}) {
 			NoteTwoStroke ring = new NoteTwoStroke();
-			ring.follow(voice, false, 0.5f, 0.5f, 4, 0.8f);
+			ring.follow(voice, false, 0.5f, 0.5f, 4);
 			assertEquals(0, ring.next(), "silent until it is struck");
 			ring.fired(1, 0);
 			float first = Math.abs(ring.next());
@@ -46,9 +46,27 @@ class NoteTwoStrokeTest {
 	}
 
 	@Test
+	void everyFiringRingsAsHardAsTheLast() {
+		NoteTwoStroke ring = new NoteTwoStroke();
+		ring.follow(TwoStrokeVoice.CRANKCASE, false, 0.5f, 0.5f, 4);
+		float least = 1, most = 0;
+		for (int firing = 0; firing < 200; firing++) {
+			ring.clear();
+			ring.fired(1, 0);
+			float loudest = 0;
+			for (int i = 0; i < 100; i++)
+				loudest = Math.max(loudest, Math.abs(ring.next()));
+			least = Math.min(least, loudest);
+			most = Math.max(most, loudest);
+		}
+		// Chance scatters them a little, and none drops out to sound like a cylinder that did not fire
+		assertTrue(least > 0.6f * most, least + " of " + most);
+	}
+
+	@Test
 	void aFourStrokeIsNeverRung() {
 		NoteTwoStroke ring = new NoteTwoStroke();
-		ring.follow(TwoStrokeVoice.NONE, true, 0.5f, 0.5f, 4, 0.8f);
+		ring.follow(TwoStrokeVoice.NONE, true, 0.5f, 0.5f, 4);
 		ring.fired(1, 0);
 		for (int i = 0; i < 100; i++)
 			assertEquals(0, ring.next());
@@ -61,7 +79,7 @@ class NoteTwoStrokeTest {
 		NoteTwoStroke muffled = new NoteTwoStroke();
 		float loud = 0, quiet = 0;
 		for (NoteTwoStroke ring : new NoteTwoStroke[] {open, muffled})
-			ring.follow(TwoStrokeVoice.BLOWN, true, 0.5f, 0.5f, 10, 0.8f);
+			ring.follow(TwoStrokeVoice.BLOWN, true, 0.5f, 0.5f, 10);
 		open.fired(1, 0);
 		muffled.fired(1, 1);
 		for (int i = 0; i < 400; i++) {
