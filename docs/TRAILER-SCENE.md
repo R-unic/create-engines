@@ -319,7 +319,16 @@ The author, 2026-12-31, on the seventh: the change from day to dusk is choppy an
   players moving together instead of each being off at random, and quiet parts that are quiet. Measured for tuning, balance and
   loudness; nobody has judged it by ear yet.
 
-Its cut runs 131 s. The seventh take's cut is kept in `run/trailer/film/take7`. The author has not judged the eighth yet.
+Its cut runs 131 s. The seventh take's cut is kept in `run/trailer/film/take7`. 
+The author, on the eighth: the take is laggy, and the train stops for a second in the first wide shot on the ice.
+
+- **The train** hit the arms of the telegraph's posts, which were level with the top of the locomotive's sheets: they caught on one as it
+  swayed. The wires are three blocks higher now, and the log has an error when anything reaches into the train's way or stops it.
+- **The lag** is open. The game drew 28 to 48 frames a second while the screen was recorded, and a fifth of the frames in the shot on the ice
+  were the one before again.
+
+A ninth take was recorded the same night. The train ran through without a stop, but the take is not used: the game drew 18 to 46 frames a
+second, and its sound has some 1600 gaps, two minutes in all.
 
 ## Running the set
 
