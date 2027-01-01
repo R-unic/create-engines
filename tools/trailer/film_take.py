@@ -39,7 +39,7 @@ def proof(ffmpeg):
         old.unlink()
     film_config(RUN)
     game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), "runShowcaseShaders", "-PshowcaseSet=film", "-PfilmTake=proof",
-                             "--offline", "--console=plain"], cwd=PRIVATE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                             "--offline", "--no-daemon", "--console=plain"], cwd=PRIVATE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8", errors="replace")
     ended = False
     for line in game.stdout:

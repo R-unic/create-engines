@@ -349,7 +349,8 @@ def record(ffmpeg, raw, sound_path, task, run_dir, extra=(), name="trailer", con
     keep_awake(True)
     needs_picture(ffmpeg)
     encoder = encoder_args(ffmpeg)  # probed now: doing it after the game's ready line would make the picture start late
-    game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={name}", *extra, "--offline", "--console=plain"],
+    game = subprocess.Popen([str(PRIVATE / "gradlew.bat"), task, f"-PshowcaseSet={name}", *extra, "--offline", "--no-daemon",
+                             "--console=plain"],
                             cwd=PRIVATE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                             errors="replace")
     video = None
