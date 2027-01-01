@@ -190,6 +190,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fix, **pipes and cased manifolds on the Benchtop Designer**: in the designer's view Create's fluid pipes came apart into
   loose stubs, and a run of cased manifold showed as separate boxes. Both are now drawn as they are in the world, casings
   joined and pipes with their rims, and so is the held block shown before it is put down.
+- Fix, **a Packed Engine is heard from its exhaust**: its note, and the bangs heard in place of it, came from the block
+  that holds the shaft, which on a larger pack could be across the engine from its pipes. They now come from the middle of
+  its open exhaust outlets, or the middle of the casing for a design with none.
 
 ## Changelog for 3.0.0
 
@@ -267,7 +270,7 @@ changes how an existing engine behaves says so in its changelog. More on
   Redstone goes into a pack through a **Pack Controller** (brass casing, a brass sheet and two redstone) set against it. Its
   dial picks what it controls: Throttle, Governor, Fuel Cut, Compression Brake, Exhaust Brake, Turbo Wastegate,
   Supercharger Bypass or Nitrous. The signal it receives goes to every part of that kind in the design, wherever it is;
-  goggles on it say how many there are. A running pack smokes, pops and breathes from its miniature openings. It sounds like the engine it was made
+  goggles on it say how many there are. A running pack smokes, pops and breathes from its miniature openings, and is heard from its exhausts. It sounds like the engine it was made
   from, higher and quieter the smaller it is, and a two-stroke keeps the ring of its full-length pipes: a turbo whistles and blows off, a supercharger whines, nitrous hisses. A pack does
   not start itself: put a Starter or Heavy Starter against any side of its casing, pinion towards it, and power it as on a full
   engine: a drive and a redstone signal, a Hand Crank, or, for a spark engine with charged batteries in its design, a signal

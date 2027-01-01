@@ -243,6 +243,12 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 			EngineRoomScene.reportOpening(cylinder.primary(), opening, loudness, now);
 	}
 
+	/** Has the note of the packed engine at {@code primary} heard from {@code mouth}; reported as it ticks. */
+	public static void reportMouth(BlockPos primary, Vec3 mouth) {
+		if (Minecraft.getInstance().level != null)
+			EngineRoomScene.reportOpening(primary, mouth, Minecraft.getInstance().level.getGameTime());
+	}
+
 	/**
 	 * Has the note of the engine at {@code primary} carry a turbo's whistle, in place of its loop.
 	 *

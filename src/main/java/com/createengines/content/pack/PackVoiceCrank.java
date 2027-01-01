@@ -49,6 +49,11 @@ public final class PackVoiceCrank extends CrankshaftBlockEntity {
 		ambience.offerIntake(mouth);
 	}
 
+	/** Where the pack's exhaust comes out, which its note is heard from. */
+	void offerExhaust(Vec3 mouth) {
+		EngineNoteSound.reportMouth(getBlockPos(), mouth);
+	}
+
 	/** A voice that has nothing more to say: its note winds up. */
 	public void silence() {
 		silenced = true;

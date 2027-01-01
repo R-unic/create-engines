@@ -58,6 +58,8 @@ final class PackEffects {
 	private final PackView view;
 	private final List<Mouth> exhausts;
 	private final List<Mouth> intakes;
+	/** Where the engine is heard from, see {@link PackCasing#heardFrom}. */
+	private final Vec3 heard;
 	/** One bang, and one of anti-lag's pops, at a time: see {@link EffectRate}. */
 	private final EffectRate bangs = new EffectRate(EffectRate.BANG_INTERVAL);
 	private final EffectRate pops = new EffectRate(EffectRate.BANG_INTERVAL * 2);
@@ -68,9 +70,12 @@ final class PackEffects {
 		this.view = view;
 		this.exhausts = mouths(pack, view, casing, PortKind.EXHAUST);
 		this.intakes = mouths(pack, view, casing, PortKind.INTAKE);
+		this.heard = casing.heardFrom(pack.getBlockPos(), exhausts.stream()
+			.map(Mouth::at)
+			.toList());
 	}
 
-	/** Called each client tick by a pack: makes what its engine gives off, and tells its voice where it breathes in. */
+	/** Called each client tick by a pack: makes what its engine gives off, and tells its voice where it breathes. */
 	static @Nullable PackEffects show(PackedEngineBlockEntity pack, @Nullable PackVoiceCrank voice, @Nullable PackEffects effects) {
 		EngineSummary summary = pack.summary();
 		PackView view = pack.view();
@@ -79,6 +84,8 @@ final class PackEffects {
 			return effects;
 		if (effects == null || effects.view != view)
 			effects = new PackEffects(pack, view, casing);
+		if (voice != null)
+			voice.offerExhaust(effects.heard);
 		if (voice != null && !effects.intakes.isEmpty())
 			voice.offerIntake(effects.intakes.get(0)
 				.at());
@@ -124,7 +131,7 @@ final class PackEffects {
 		float volume = CEClientConfig.bangVolume() * Muffling.volume(engine.muffling()) * pack.size()
 			.loudness();
 		if (volume > 0 && !EngineNoteSound.heard(pack.getBlockPos()) && bangs.allow(level))
-			level.playLocalSound(pack.getBlockPos(), CESounds.CYLINDER_FIRE.get(), SoundSource.BLOCKS, volume, Pitches.near(pack.size()
+			level.playLocalSound(heard.x, heard.y, heard.z, CESounds.CYLINDER_FIRE.get(), SoundSource.BLOCKS, volume, Pitches.near(pack.size()
 				.pitch(), level.random.nextFloat()), false);
 	}
 

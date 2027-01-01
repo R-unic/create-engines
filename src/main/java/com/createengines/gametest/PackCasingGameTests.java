@@ -78,6 +78,24 @@ public class PackCasingGameTests {
 				.add(0, 0.5, 0), Direction.UP, floor, false)));
 	}
 
+	/** Its note is heard from its exhaust outlets, not from the block that holds the shaft, which can be across the engine. */
+	@GameTest(template = "empty")
+	public static void packIsHeardFromItsExhaust(GameTestHelper helper) {
+		// Three blocks long, the pack's own at the east end
+		PackCasing casing = new PackCasing(new BlockPos(3, 1, 2), new BlockPos(2, 0, 0), Direction.EAST, BlockPos.ZERO);
+		BlockPos pack = new BlockPos(12, 64, 20);
+		heardFrom(helper, casing, pack, List.of(new Vec3(10.4, 64.3, 21.9)), new Vec3(10.4, 64.3, 21.9));
+		heardFrom(helper, casing, pack, List.of(new Vec3(10, 64.25, 21), new Vec3(12, 64.75, 21)), new Vec3(11, 64.5, 21));
+		// No outlet: the middle of the casing
+		heardFrom(helper, casing, pack, List.of(), new Vec3(11.5, 64.5, 21));
+		helper.succeed();
+	}
+
+	private static void heardFrom(GameTestHelper helper, PackCasing casing, BlockPos pack, List<Vec3> exhausts, Vec3 expected) {
+		Vec3 from = casing.heardFrom(pack, exhausts);
+		helper.assertTrue(from.distanceTo(expected) < 1.0e-6, "Heard from " + from + " for outlets " + exhausts + ", not " + expected);
+	}
+
 	private static PackedEngineBlockEntity placed(GameTestHelper helper, PackSize size) {
 		Player player = helper.makeMockPlayer(GameType.SURVIVAL);
 		InteractionResult result = put(helper, player, item(helper, size));
