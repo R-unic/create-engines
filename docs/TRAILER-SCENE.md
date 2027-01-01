@@ -215,7 +215,7 @@ author's ear.
 
 ```
 python tools/trailer/film_take.py --proof   # plays the take in a window for pictures only: run/trailer/film/proof
-python tools/trailer/film_take.py           # plays the set and records screen and sound: wake the monitor, leave the machine alone
+python tools/trailer/film_take.py           # plays the set and records screen and sound: unlock it, leave the machine alone
 python tools/trailer/film_cut.py --sheet    # stills of every shot, to check the framing
 python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/rough.mp4
 ```

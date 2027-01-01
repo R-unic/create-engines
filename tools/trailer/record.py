@@ -20,7 +20,7 @@ The cuts land in run/trailer of this project (trailer.mp4 and trailer_teaser.mp4
 description; a vertical cut adds its own of each), with the raw recordings next to them. --post-only cuts the last recordings again (after a change to
 captions.txt or the music) without playing the game.
 
-The monitor has to be awake when a recording starts: Windows draws nothing on one that sleeps. It is kept awake until the end.
+Windows draws nothing on a display that sleeps, so it is turned on and kept on until the end. A locked machine has to be unlocked first.
 """
 import argparse
 import collections
@@ -60,11 +60,36 @@ def encoder_args(ffmpeg):
     return ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "14", "-pix_fmt", "yuv420p"]
 
 
+WAKE = 0.4  # seconds between the requests: a display that went to sleep by itself is off again a second or two after one
+awake = threading.Event()
+
+
 def keep_awake(on):
-    """Asks Windows not to turn the display off, as a video player does, until this is called with False or the program ends."""
-    if sys.platform == "win32":
-        continuous, system, display = 0x80000000, 0x1, 0x2
-        ctypes.windll.kernel32.SetThreadExecutionState(continuous | (system | display if on else 0))
+    """Turns the display on and keeps it on, as a video player does, until this is called with False or the program ends.
+
+    Windows draws nothing on a display that sleeps, and the grabber then waits for its first picture for ever. Asking once
+    wakes it only for a moment when nobody is at the machine, so it is asked again and again. It does not unlock a locked one."""
+    if sys.platform != "win32":
+        return
+    continuous, system, display = 0x80000000, 0x1, 0x2
+    ctypes.windll.kernel32.SetThreadExecutionState(continuous | (system | display if on else 0))
+    if on and not awake.is_set():
+        awake.set()
+        threading.Thread(target=_display_on, daemon=True).start()
+        time.sleep(2)  # the monitor itself takes a moment
+    elif not on:
+        awake.clear()
+
+
+def _display_on():
+    user32 = ctypes.WinDLL("user32")
+    user32.CreateWindowExW.restype = ctypes.c_void_p
+    user32.DefWindowProcW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_ssize_t]
+    command, monitor_power, turn_on = 0x0112, 0xF170, -1
+    window = user32.CreateWindowExW(0, "STATIC", "display on", 0, 0, 0, 0, 0, None, None, None, None)
+    while awake.is_set():
+        user32.DefWindowProcW(window, command, monitor_power, turn_on)
+        time.sleep(WAKE)
 
 
 def needs_picture(ffmpeg):
@@ -73,7 +98,7 @@ def needs_picture(ffmpeg):
         subprocess.run([ffmpeg, "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", SCREEN, "-frames:v", "2", "-f", "null", "-"],
                        capture_output=True, timeout=15, check=True)
     except (subprocess.TimeoutExpired, subprocess.CalledProcessError):
-        sys.exit("the screen gives no picture to record. Is the monitor asleep, or the machine locked? Wake it and run this again.")
+        sys.exit("the screen gives no picture to record. Is the monitor switched off, or the machine locked? See to that and run this again.")
 
 
 class SoundRecorder:
