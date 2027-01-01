@@ -84,8 +84,9 @@ switch ($Set) {
         $lang = "$d\src\generated\resources\assets\create_engines\lang\en_us.json"
         [System.IO.File]::WriteAllLines($lang, ([System.IO.File]::ReadAllLines($lang) | Where-Object { $_ -notmatch '"block.create_engines.sump":' }))
         $expect += 'EXPECT [lang] block sump has a translation'
-        Edit-File "$d\src\main\resources\assets\create_engines\models\block\sump\block.json" '"pan": "create_engines:block/black_oxide"' '"pan": "create_engines:block/does_not_exist"'
-        $expect += 'EXPECT [models] block sump - state Block{create_engines:sump}[facing=north] has a face with the missing texture (unculled)'
+        # The pan as it stands in the world: the sump's multipart core (block.json is the item's)
+        Edit-File "$d\src\main\resources\assets\create_engines\models\block\sump\core.json" '"pan": "create_engines:block/sump_pan"' '"pan": "create_engines:block/does_not_exist"'
+        $expect += 'EXPECT [models] block sump - state Block{create_engines:sump}[east=true,facing=north,north=true,south=true,west=true] has a face with the missing texture (unculled)'
         $expect += 'EXPECT [render] gallery_0 has no missing-texture pink'
         Edit-File "$d\src\main\java\com\createengines\ponder\StartingOilScenes.java" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tscene.title(`"sump`", `"An Oil Sump`");" "CreateSceneBuilder scene = new CreateSceneBuilder(builder);`n`t`tif (builder != null) throw new IllegalStateException(`"mutation: broken storyboard`");`n`t`tscene.title(`"sump`", `"An Oil Sump`");"
         $expect += 'EXPECT [ponder] sump (sump) plays'
@@ -94,7 +95,7 @@ switch ($Set) {
         Edit-File "$d\src\main\java\com\createengines\client\SharedCasingModels.java" 'if (own != wanted) {' 'if (false) {'
         $expect += "EXPECT [models] every multipart state of the mod shares its block's one baked model"
         # A face whose texture coordinates run past the edge of its sprite shows the sprite beside it (the 1.4.0 purple rockers)
-        Edit-File "$d\src\main\resources\assets\create_engines\models\block\cylinder_head\rocker.json" "`"uv`": [`n            0,`n            0,`n            16,`n            16`n          ]" "`"uv`": [`n            0,`n            0,`n            24,`n            16`n          ]"
+        Edit-File "$d\src\main\resources\assets\create_engines\models\block\cylinder_head\rocker.json" "`"uv`": [`n            0,`n            0,`n            2,`n            1.5`n          ]" "`"uv`": [`n            0,`n            0,`n            24,`n            1.5`n          ]"
         $expect += 'EXPECT [models] partial model ROCKER keeps its texture coordinates inside its sprites'
         Edit-File "$d\src\main\java\com\createengines\content\EngineNotePcm.java" 'public ByteBuffer read(int size) {' "public static final java.util.List<ByteBuffer> LEAK = new java.util.ArrayList<>();`n`tpublic ByteBuffer read(int size) {`n`t`tLEAK.add(ByteBuffer.allocateDirect(256 * 1024));"
         $expect += 'EXPECT [perf] direct memory does not climb while engines run'
