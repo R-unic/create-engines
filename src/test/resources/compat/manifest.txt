@@ -9,6 +9,7 @@ data:data/c/tags/fluid/methanol.json
 data:data/c/tags/fluid/naphtha.json
 data:data/c/tags/fluid/plantoil.json
 data:data/create_engines/data_maps/fluid/fuel.json	d6130114571665bbf54aad347f9a7bd71d4b89ee
+data:data/create_engines/data_maps/item/pack_figures.json	520f351178b7a0a37e9c781b230959d11e0cd3ba
 data:data/create_engines/loot_table/advancement/chief_engineer.json	28b298041108ca73ffe6fa38b375092b40c92113
 data:data/create_engines/loot_table/blocks/air_filter.json	f7e304a867ee71b0228e4950edf0e716806f3c08
 data:data/create_engines/loot_table/blocks/air_intake.json	c67253912979b22a0381f88427a063466c73394f
@@ -71,9 +72,12 @@ data:data/create_engines/loot_table/blocks/maf_sensor.json	a987ca9024d0a1d4b8b78
 data:data/create_engines/loot_table/blocks/maker_plate.json	e9f250566c609adbba83e7eac8716e2a45262eb9
 data:data/create_engines/loot_table/blocks/muffler.json	200c1c89d2c4aa040e8749b66a3dad5759bc4d64
 data:data/create_engines/loot_table/blocks/nitrous_vaporiser.json	392655478c7325ce01ea10cb3bb6af1819b20228
+data:data/create_engines/loot_table/blocks/pack_controller.json	f28f72ad08b864f429d9689387addddd4ffc81ed
 data:data/create_engines/loot_table/blocks/packed_engine.json	1381cca4de7ace2e11c02de70276c1376af09296
+data:data/create_engines/loot_table/blocks/ported_cylinder.json	2a1dcc9758999c3c1d74ec3764a963c903b6c337
 data:data/create_engines/loot_table/blocks/precision_cylinder.json	0a0c4e53304a78d08c8c74397fb279cdeab54b85
 data:data/create_engines/loot_table/blocks/precision_cylinder_head.json	8ca861870ed73ac27189d2571e077e4c3084a2ac
+data:data/create_engines/loot_table/blocks/precision_ported_cylinder.json	1e2be303a4b3c6173133aa0cbc68f16b97f5b110
 data:data/create_engines/loot_table/blocks/radiator.json	e241a4884a4cf75216a76f17bfc412ccf89cf2fa
 data:data/create_engines/loot_table/blocks/rain_cap.json	71f865046bcf88af39e234e50c188c1bd2d7a6f4
 data:data/create_engines/loot_table/blocks/reboiler.json	805be9dbc0a8b9226bdcefeae4e59e4f8858ffb1
@@ -97,6 +101,7 @@ data:data/create_engines/recipe/apex_seals.json	b322e9b5593dc7ebd525e79d29558524
 data:data/create_engines/recipe/balanced_crank_throw.json	92220a5dfaa206c8dc50174e755ddabef5e75f76
 data:data/create_engines/recipe/bank_builder.json	c0c262184ff1344edf3bd5984eb8a196dcfdaeb4
 data:data/create_engines/recipe/battery.json	ab6c5fa8ada875e62424f2d3e2fa1a19ecb2b379
+data:data/create_engines/recipe/benchtop_designer.json	24c5ceddf20fdc3761234e29547fe92b34f415eb
 data:data/create_engines/recipe/black_box.json	6717900f2417a4598709110a4198fd06a3b7dada
 data:data/create_engines/recipe/black_dye_from_soot.json	4ba80ea31d6b360979f7909261119b451f826fc9
 data:data/create_engines/recipe/blueprint.json	7a5d217ebe6610280931d52b074f411a8b18cfaf
@@ -126,6 +131,88 @@ data:data/create_engines/recipe/connecting_rod.json	70877361c899d8110f3a79337af5
 data:data/create_engines/recipe/copper_gasket.json	8012ae17221a43f7364f26375ada4cb7cb166954
 data:data/create_engines/recipe/crank_throw.json	5f6597aeba82b34293b2fae5aac820a150f260c8
 data:data/create_engines/recipe/crankshaft.json	14988c9b3e974c984cd4654b742dc6876e494a2b
+data:data/create_engines/recipe/crushing/recycle/apex_seals_heavy.json	867bf74ebc897c467d8aa3990af02055076032b5
+data:data/create_engines/recipe/crushing/recycle/apex_seals_light.json	670abf0d732f0e8817da724bb9a71bb1c18a9d78
+data:data/create_engines/recipe/crushing/recycle/apex_seals_new.json	848f796e395b6054f4996e1c949b6759bb64562f
+data:data/create_engines/recipe/crushing/recycle/apex_seals_spent.json	dcdc829540fd0bfb2f7ba73ef5b8af0cc22669e5
+data:data/create_engines/recipe/crushing/recycle/battery_heavy.json	0d51baf879f59ede615de5fcbc6bcd3bb31c8637
+data:data/create_engines/recipe/crushing/recycle/battery_light.json	ce723b0ab8c1922b715b069035562e3b913e7a85
+data:data/create_engines/recipe/crushing/recycle/battery_new.json	97641e9db2fc3555630d8169dacd8ef44a1f2112
+data:data/create_engines/recipe/crushing/recycle/battery_spent.json	59ab2baf9e225f361670a72d079804d4fa19f40d
+data:data/create_engines/recipe/crushing/recycle/cardboard_gasket_heavy.json	324309de05845c9e47f71ae2d723148d13dbd5dd
+data:data/create_engines/recipe/crushing/recycle/cardboard_gasket_light.json	22da4ff108c3f632b243a17354a98bd2da6e8698
+data:data/create_engines/recipe/crushing/recycle/cardboard_gasket_new.json	0645918cfe037a53156be23b7442d56257f97924
+data:data/create_engines/recipe/crushing/recycle/cardboard_gasket_spent.json	648e8450e6d1a78878cb07d0c6eb645fd9427fe6
+data:data/create_engines/recipe/crushing/recycle/connecting_rod_heavy.json	ed88b9b211d8bea95441100afa0db19f2ef9ad64
+data:data/create_engines/recipe/crushing/recycle/connecting_rod_light.json	bf8e0b2c1bd351b0d8499ae73c584f34c5445d2a
+data:data/create_engines/recipe/crushing/recycle/connecting_rod_new.json	46d5626f5c63b122736b6c0ba6056be5d9ea6ed1
+data:data/create_engines/recipe/crushing/recycle/connecting_rod_spent.json	50bc72712d8e1d7025e507ada762e3903e40d645
+data:data/create_engines/recipe/crushing/recycle/copper_gasket_heavy.json	994770116d321dceae630f13d742d6db330833f0
+data:data/create_engines/recipe/crushing/recycle/copper_gasket_light.json	4995738d32139f1eed33823b7c51fac5f0858ab7
+data:data/create_engines/recipe/crushing/recycle/copper_gasket_new.json	eed0e060ae68c5e8581196179d6d201c70327832
+data:data/create_engines/recipe/crushing/recycle/copper_gasket_spent.json	1de3c312777be58816e76b11b9c600bbe3cc72ea
+data:data/create_engines/recipe/crushing/recycle/dry_cell_heavy.json	2fa0c50d8da03fc0edcacd98216c404371702837
+data:data/create_engines/recipe/crushing/recycle/dry_cell_light.json	343bfe060ee6efc6a18a34fcf0366b8bb539971d
+data:data/create_engines/recipe/crushing/recycle/dry_cell_new.json	048f115b004a1edde43f1b75cb690279927e72f1
+data:data/create_engines/recipe/crushing/recycle/dry_cell_spent.json	e82711ada9f2e35c32497e1d427d6464434d390c
+data:data/create_engines/recipe/crushing/recycle/engine_wreckage.json	9cafa09ac8fbbc68af9be248a20dd92d64fe5285
+data:data/create_engines/recipe/crushing/recycle/forged_piston_heavy.json	a23c32a2b652b14657e139f5b93d547f79784ea1
+data:data/create_engines/recipe/crushing/recycle/forged_piston_light.json	bc3a4b26f1adc86ea8221f6ee4517e13bb027508
+data:data/create_engines/recipe/crushing/recycle/forged_piston_new.json	897c8bb606b5b47b07fc3e47bf2cc6d573506cf9
+data:data/create_engines/recipe/crushing/recycle/forged_piston_spent.json	a86c1ec12e8e44243e785e4cd6e745ed2500081e
+data:data/create_engines/recipe/crushing/recycle/heavy_connecting_rod_heavy.json	b746fb5be4a0f3ec9b3e04fd85618ef6ed791cf2
+data:data/create_engines/recipe/crushing/recycle/heavy_connecting_rod_light.json	1b0156ffe1576a8179acdd3c2a5e02b9fd0ff1fb
+data:data/create_engines/recipe/crushing/recycle/heavy_connecting_rod_new.json	85ba0aa3cfe9d09ca2b4c8c268ccd5e07991bfd7
+data:data/create_engines/recipe/crushing/recycle/heavy_connecting_rod_spent.json	5016f3e38f16eff827b89306eaa5e0cf1dbf8600
+data:data/create_engines/recipe/crushing/recycle/high_compression_piston_heavy.json	e91f86e846c9831931c81ea399846b17d787f720
+data:data/create_engines/recipe/crushing/recycle/high_compression_piston_light.json	3dd89c25a348ff9a6e1a43ec4120d806b28f811b
+data:data/create_engines/recipe/crushing/recycle/high_compression_piston_new.json	fc784fac608e33919c8a2b65e43920e30932f2a6
+data:data/create_engines/recipe/crushing/recycle/high_compression_piston_spent.json	3956f1bceb4eb6abaf7a9f157e8955f75b5a9a33
+data:data/create_engines/recipe/crushing/recycle/large_battery_heavy.json	8a81d23478d1b729c99701c63222d36c086fdfb2
+data:data/create_engines/recipe/crushing/recycle/large_battery_light.json	fbeedd7feb872af6167128487d521c6bb7aa67a4
+data:data/create_engines/recipe/crushing/recycle/large_battery_new.json	10e6e9d93746f396b9a7ed624b48359a9fd5bdf2
+data:data/create_engines/recipe/crushing/recycle/large_battery_spent.json	7d2d62d5bc046ada53dba2aafff29a44e04d2ad6
+data:data/create_engines/recipe/crushing/recycle/light_connecting_rod_heavy.json	8847aa04b4c3f8fce8d9c074d4f3e7733fad81ec
+data:data/create_engines/recipe/crushing/recycle/light_connecting_rod_light.json	581e4d17dcd05f435824f9f9c3b4cee6156b8797
+data:data/create_engines/recipe/crushing/recycle/light_connecting_rod_new.json	81dbad552c796978bf2f39d9f3f243c9ca45d731
+data:data/create_engines/recipe/crushing/recycle/light_connecting_rod_spent.json	f8c8e0991c6b5521b57b1b69c2c43d7059855723
+data:data/create_engines/recipe/crushing/recycle/low_compression_piston_heavy.json	5525a6e255a5faf542f0a63f2fb67e8ae00bc2da
+data:data/create_engines/recipe/crushing/recycle/low_compression_piston_light.json	40f1c532c6c61d3c86949359fecb23353c45fe80
+data:data/create_engines/recipe/crushing/recycle/low_compression_piston_new.json	40d3c25534ba8776e0ac60a3d3bedc3f61870b65
+data:data/create_engines/recipe/crushing/recycle/low_compression_piston_spent.json	20b8d28a18d45724c64ab2d3dc75a2dac64b86ad
+data:data/create_engines/recipe/crushing/recycle/piston_heavy.json	09ac50906ee55fe48b815a7e4fe15f4dfb51fc10
+data:data/create_engines/recipe/crushing/recycle/piston_light.json	14cbecf8ab548c909d68562540eea0013d239b35
+data:data/create_engines/recipe/crushing/recycle/piston_new.json	7f9bdc437aa025c24e18be7aa0389fe30ce8a382
+data:data/create_engines/recipe/crushing/recycle/piston_spent.json	bec1218f3aa2db8c2e7f2f4933264a6f2ae7b27c
+data:data/create_engines/recipe/crushing/recycle/plasma_injection_system_heavy.json	c3c2763e8de617a8b6b3831f14171b7a049160b0
+data:data/create_engines/recipe/crushing/recycle/plasma_injection_system_light.json	5c1d56da11a22547080913861f83f04db74e368c
+data:data/create_engines/recipe/crushing/recycle/plasma_injection_system_new.json	e4bdada07b7b08385520bb15e4ea399ca1c3dcc4
+data:data/create_engines/recipe/crushing/recycle/plasma_injection_system_spent.json	b6e522e6e37308b84e3568d22159425addb899b7
+data:data/create_engines/recipe/crushing/recycle/rotor_housing_heavy.json	6199a3987656123c7600a2480fb44f864999376c
+data:data/create_engines/recipe/crushing/recycle/rotor_housing_light.json	099dc4059b335ca7c981a9b40f1475717a7114ff
+data:data/create_engines/recipe/crushing/recycle/rotor_housing_new.json	0a4c96b2f896dd8e2d44e759efc9b3720da81631
+data:data/create_engines/recipe/crushing/recycle/rotor_housing_spent.json	07f5bf0e6261f270fbdedf46ccb8b18f164e1801
+data:data/create_engines/recipe/crushing/recycle/rubber_gasket_heavy.json	7de2d40a2e7182436aa0cd6a46789ebcb18e397a
+data:data/create_engines/recipe/crushing/recycle/rubber_gasket_light.json	352d1b12961ca4d5861e29603aa7de5bfa13d1d0
+data:data/create_engines/recipe/crushing/recycle/rubber_gasket_new.json	4a707e3f7f98c51e3092cb96fe33d5321b658e91
+data:data/create_engines/recipe/crushing/recycle/rubber_gasket_spent.json	94ac2d189258db42e78053dd510435aae79d1bb1
+data:data/create_engines/recipe/crushing/recycle/scrapped_head.json	f7030d4e66a31476510557ab726e66d3f63c85d1
+data:data/create_engines/recipe/crushing/recycle/spark_plug_heavy.json	b71d9dfbbd8a5fbc091cf3286e10c3d011b66a47
+data:data/create_engines/recipe/crushing/recycle/spark_plug_light.json	a08e10196dba9996a7c8b77a7cd11840c299d98f
+data:data/create_engines/recipe/crushing/recycle/spark_plug_new.json	36f3b40e684a3b337eeb3a2feb23fe19cf4404f4
+data:data/create_engines/recipe/crushing/recycle/spark_plug_spent.json	3eb0c96c1b3afb22e51949399acd5330c42dcf36
+data:data/create_engines/recipe/crushing/recycle/stock_gasket_heavy.json	b8ef7920220042c18d5f0698467271ad79fb67ad
+data:data/create_engines/recipe/crushing/recycle/stock_gasket_light.json	ed902a9bf3367c13a90dadacf08e9ae3be99bbe7
+data:data/create_engines/recipe/crushing/recycle/stock_gasket_new.json	3ae03c351d8959ba3cc1d437b8798e0293e8a330
+data:data/create_engines/recipe/crushing/recycle/stock_gasket_spent.json	5f4d25f95ed895541899f7a125f72e5ba6942072
+data:data/create_engines/recipe/crushing/recycle/turbocharger_heavy.json	bb5d8aa9c20905d2e233516ad660e9a6d8df16c8
+data:data/create_engines/recipe/crushing/recycle/turbocharger_light.json	26d765db89673a4597f7fe29f0fe28923527b580
+data:data/create_engines/recipe/crushing/recycle/turbocharger_new.json	7ccd70bcac2236023d5bf6ecff4b1eec523c9a5c
+data:data/create_engines/recipe/crushing/recycle/turbocharger_spent.json	91fec7cb07fd826f5bd9e36adaedf8daffaa520f
+data:data/create_engines/recipe/crushing/recycle/variable_turbocharger_heavy.json	be5b0a70d221a445afc228bb3d1ec30b6d70e8d7
+data:data/create_engines/recipe/crushing/recycle/variable_turbocharger_light.json	a32459dd55995ab0fd6af427c2cf25f0be9e91db
+data:data/create_engines/recipe/crushing/recycle/variable_turbocharger_new.json	ce6f94b84c4acd06ba66fefe8526980b0266e418
+data:data/create_engines/recipe/crushing/recycle/variable_turbocharger_spent.json	e401975b0788b99126f6ee964f0ff699b50603d1
 data:data/create_engines/recipe/cylinder.json	c718b97df68b2e599ed14be956e1d88852193208
 data:data/create_engines/recipe/cylinder_head.json	5fd1937693bf1fb5de787505c019605d8f105fa0
 data:data/create_engines/recipe/differential.json	9159092984cc69b6a14ca4f3b5f58577c0cfde95
@@ -139,6 +226,7 @@ data:data/create_engines/recipe/engine_window_casing.json	3c4b463f314f845ca24115
 data:data/create_engines/recipe/exhaust_brake.json	0b95ebef916c27167a9efab1aa2d057f6d39fee9
 data:data/create_engines/recipe/exhaust_manifold.json	31cf412c551515f9485a094a8f2ad235933524af
 data:data/create_engines/recipe/exhaust_outlet.json	7a40e5a0d017e12aef4307f4a353336f835d757f
+data:data/create_engines/recipe/fifth_pack_casing.json	6d5268531bb31bdba51c56f8427db097bf2dde9a
 data:data/create_engines/recipe/flare_stack.json	5894db84be718d0487925cca15e1eee21abc223f
 data:data/create_engines/recipe/forged_piston.json	16f242471940364ab906ddec4e538ef41768b57f
 data:data/create_engines/recipe/framed_blueprint.json	950126846ddc44734880b1640420d4b80e9c2af4
@@ -158,6 +246,8 @@ data:data/create_engines/recipe/ignition_coil.json	84e50d9597a6f88fa14518e3cf60b
 data:data/create_engines/recipe/injector_assist.json	81ef378da03091963c8f53324de092154454597e
 data:data/create_engines/recipe/intake_manifold.json	3b9dbab62da90b2f6cc0494c3831d64e2c538e9d
 data:data/create_engines/recipe/intercooler.json	aa47c3b438eb83b21bb4ce13390d718612568a88
+data:data/create_engines/recipe/iron_nugget_from_blasting_engine_scrap.json	079293c71577f08ecbde3ed43976af32f64ec00a
+data:data/create_engines/recipe/iron_nugget_from_smelting_engine_scrap.json	f90b16af2c39bc107b7b49e9b3b7dad5b94f87a7
 data:data/create_engines/recipe/jerry_can.json	18375f370fffe6e3d27a729549ce274650ed451f
 data:data/create_engines/recipe/large_battery.json	0b7663626558605f5dfa3f70483c8be12a89414e
 data:data/create_engines/recipe/light_connecting_rod.json	2571680513563a0559c8741ef614965105c23423
@@ -188,14 +278,18 @@ data:data/create_engines/recipe/mixing/nitre_solution.json	a8116eb76384ff99a46f4
 data:data/create_engines/recipe/mixing/used_oil_coking.json	99828c0102226fcafe8b7600386e421d4b0b77a7
 data:data/create_engines/recipe/mixing/wood_liquor.json	c073784e8f3a84aad38fa5bda73b91c19da355a0
 data:data/create_engines/recipe/muffler.json	864a395480f07c166f4a706285ed9600367c2c09
+data:data/create_engines/recipe/ninth_pack_casing.json	55dd065ea8f125bfc0a9ccbe18e0785e37eff901
 data:data/create_engines/recipe/nitrous_vaporiser.json	b5df80b8fae60c4de355f716b417790837132a56
 data:data/create_engines/recipe/oil_filter.json	62c44a4d17bea6ba52f6a9c9a42859641b9e487f
+data:data/create_engines/recipe/pack_controller.json	8dc385892ae4720aafa7b069269a682fed6d28f7
 data:data/create_engines/recipe/piston.json	61ec10f0ff3fc780f65c89e50d6993d5120d3631
 data:data/create_engines/recipe/piston_ring.json	e4e9002a96bd092e2da44133c1444c277aa6891a
 data:data/create_engines/recipe/plasma_injection_system.json	54f64d7f896a74c11266ee4f354255aa488f1e0f
+data:data/create_engines/recipe/ported_cylinder.json	5fbf176e98c7df08d6a2d59646fef89f01db8970
 data:data/create_engines/recipe/precision_cylinder.json	3001ddbbd605cddb49996647c143ac072fa66d5d
 data:data/create_engines/recipe/precision_cylinder_head.json	a1b87ea035deaa6e1ae80fe92d128cc1c37f3192
 data:data/create_engines/recipe/precision_injector.json	0a9bcad7700759f4fe70c3f441f0843f1aa7599f
+data:data/create_engines/recipe/precision_ported_cylinder.json	f6ef24c757aa6fd20d0d39db7b12245d8312c15b
 data:data/create_engines/recipe/precision_rotor.json	d30a2de3509c2ce8f48df1d5a0059117efd37926
 data:data/create_engines/recipe/radiator.json	8273c477b18f6fe3238b308d25fdf662df1c9fd5
 data:data/create_engines/recipe/rain_cap.json	54ea71a03612b41c88607626218c8298b24e5f84
@@ -214,6 +308,7 @@ data:data/create_engines/recipe/rubber_gasket.json	c7d48b8c9d28c596a6b1bef4c133b
 data:data/create_engines/recipe/service_kit.json	3d8732e7837cca45263eeb88da114c9f863eb983
 data:data/create_engines/recipe/soot_trap.json	67b41c2da2baf9b530e6f9167b5fb2e3596b94d2
 data:data/create_engines/recipe/spark_plug.json	7094217cda0ec6985913935375ca6614ed445b75
+data:data/create_engines/recipe/splashing/engine_scrap.json	3c08f197c9f86f94d2c9d1228e77e328d3df8a3f
 data:data/create_engines/recipe/splashing/nitre.json	de2f67bcf6c2c029d43321a56bbde766d3dd132a
 data:data/create_engines/recipe/split_pin.json	db95a4382418972424f3574cb5936e591cdef901
 data:data/create_engines/recipe/starter.json	01c323ef686cfdeebfb4578d55d86c643872cd37
@@ -221,6 +316,7 @@ data:data/create_engines/recipe/stock_gasket.json	c308b8b3f0a3be2d0b44ef255b5dbb
 data:data/create_engines/recipe/summing_differential.json	c3ec7fc583e12468957fa15c4f831ac43f8829dd
 data:data/create_engines/recipe/sump.json	778a923465949b69a5c44140f23f96d5765d9cb9
 data:data/create_engines/recipe/supercharger.json	0c5321784f7d3ba6a940965e4b14f481a7a73768
+data:data/create_engines/recipe/third_pack_casing.json	922077b8eda613cd807e11b640a88b25be86b7e3
 data:data/create_engines/recipe/throttle.json	3e7d878b761ce2f7db1f8f2df47ce9642a2604fa
 data:data/create_engines/recipe/timing_tool.json	9a38a6f273181e624966d20eb045c469d39efec6
 data:data/create_engines/recipe/torsen_differential.json	c984c977f2951f4a93cb5877c178002c1082df14
@@ -238,6 +334,7 @@ data:data/create_engines/tags/fluid/carburetor_fuels.json
 data:data/create_engines/tags/fluid/coolants.json
 data:data/create_engines/tags/fluid/lubricants.json
 data:data/create_engines/tags/fluid/poor_lubricants.json
+data:data/create_engines/tags/item/draft_parts.json
 data:data/create_engines/tags/item/ferments_mash.json
 data:data/create_engines/tags/item/sunflowers.json
 enumvalue:CasingPaint:black
@@ -257,6 +354,8 @@ enumvalue:CasingPaint:purple
 enumvalue:CasingPaint:red
 enumvalue:CasingPaint:white
 enumvalue:CasingPaint:yellow
+enumvalue:CasingStyle:engine_
+enumvalue:CasingStyle:engine_casing
 enumvalue:CasingStyle:louvred
 enumvalue:CasingStyle:plain
 enumvalue:CasingStyle:riveted
@@ -271,6 +370,10 @@ enumvalue:PartCompression:standard
 enumvalue:RotorMake:lightweight
 enumvalue:RotorMake:precision
 enumvalue:RotorMake:standard
+enumvalue:RunLock:none
+enumvalue:RunLock:x
+enumvalue:RunLock:y
+enumvalue:RunLock:z
 nbt:AlternatorBlockEntity:Batteries
 nbt:AlternatorBlockEntity:ChargeRate
 nbt:AlternatorBlockEntity:ChargeRateSetting
@@ -289,6 +392,13 @@ nbt:BatteryBlockEntity:Wear
 nbt:BatteryPriorityGameTests:Reserve
 nbt:BatteryTierBlocksGameTests:Charge
 nbt:BatteryTierGameTests:Charge
+nbt:BenchtopDesignerBlockEntity:Build
+nbt:BenchtopDesignerBlockEntity:Linked
+nbt:BenchtopDesignerBlockEntity:Redo
+nbt:BenchtopDesignerBlockEntity:Report
+nbt:BenchtopDesignerBlockEntity:Size
+nbt:BenchtopDesignerBlockEntity:Stash
+nbt:BenchtopDesignerBlockEntity:Undo
 nbt:BenchtopDesignerGameTests:Design
 nbt:BenchtopDesignerGameTests:PackSize
 nbt:BlackBoxBlockEntity:Ago
@@ -321,6 +431,7 @@ nbt:BlueprintGameTests:text
 nbt:BlueprintSchematic:DataVersion
 nbt:BlueprintSchematic:blocks
 nbt:BlueprintSchematic:entities
+nbt:BlueprintSchematic:nbt
 nbt:BlueprintSchematic:palette
 nbt:BlueprintSchematic:pos
 nbt:BlueprintSchematic:size
@@ -334,14 +445,20 @@ nbt:CamshaftBlockEntity:Primary
 nbt:CamshaftBlockEntity:Rack
 nbt:CamshaftBlockEntity:Ratio
 nbt:CamshaftBlockEntity:Timing
+nbt:CamshaftBlockEntity:TwoStroke
 nbt:CarburetorBlockEntity:Added
 nbt:CarburetorBlockEntity:Charge
 nbt:CarburetorBlockEntity:Cut
 nbt:CarburetorBlockEntity:OnEngine
 nbt:CarburetorBlockEntity:Overrides
 nbt:CarburetorBlockEntity:Refused
+nbt:CarburetorBlockEntity:Rpm
 nbt:CastFlywheelBlockEntity:SpringPackSetting
 nbt:CenterDifferentialBlockEntity:Coupled
+nbt:ClientAudit:Design
+nbt:ClientAudit:PackSize
+nbt:ClientAudit:quad
+nbt:ClientAudit:textures
 nbt:ColumnPortBlockEntity:BaseX
 nbt:ColumnPortBlockEntity:BaseY
 nbt:ColumnPortBlockEntity:BaseZ
@@ -365,6 +482,7 @@ nbt:CompatComputer:On
 nbt:CompatComputer:battery
 nbt:CompatComputer:done
 nbt:CompatComputer:engine
+nbt:CompatComputer:firing
 nbt:CompatComputer:sump
 nbt:CompatComputer:transmission
 nbt:CompatJade:load
@@ -419,6 +537,33 @@ nbt:CylinderStatus:Result
 nbt:CylinderStatus:Rich
 nbt:CylinderStatus:Tdc
 nbt:CylinderStatus:Timing
+nbt:DesignerInspectionGameTests:Locked
+nbt:DesignerLinkGameTests:Linked
+nbt:DesignerReport:cells
+nbt:DesignerReport:cylinders
+nbt:DesignerReport:empty
+nbt:DesignerReport:faults
+nbt:DesignerReport:faults_at
+nbt:DesignerReport:faulty
+nbt:DesignerReport:found
+nbt:DesignerReport:found_at
+nbt:DesignerReport:fuel
+nbt:DesignerReport:fuelled
+nbt:DesignerReport:gaps
+nbt:DesignerReport:measured
+nbt:DesignerReport:offenders
+nbt:DesignerReport:power
+nbt:DesignerReport:power_rpm
+nbt:DesignerReport:reason
+nbt:DesignerReport:runs
+nbt:DesignerReport:shaft
+nbt:DesignerReport:torque
+nbt:DesignerReport:torque_rpm
+nbt:DesignerRun:fuel
+nbt:DesignerRun:held
+nbt:DesignerRun:rpm
+nbt:DesignerRun:temperature
+nbt:DesignerRun:torque
 nbt:DifferentialBlockEntity:LeftShare
 nbt:DifferentialBlockEntity:RightShare
 nbt:DifferentialBlockEntity:Signal
@@ -479,6 +624,8 @@ nbt:EngineSummary:SoundOutlets
 nbt:EngineSummary:SoundPipes
 nbt:EngineSummary:SoundPrecision
 nbt:EngineSummary:SoundRotary
+nbt:EngineSummary:SoundStrokes
+nbt:EngineSummary:SoundThrottle
 nbt:EngineSummary:Sources
 nbt:EngineSummary:Starter
 nbt:EngineSummary:State
@@ -541,13 +688,47 @@ nbt:MakerPlateBlockEntity:ReferenceScale
 nbt:MakerPlateBlockEntity:Rim
 nbt:MakerPlateBlockEntity:Scale
 nbt:MakerPlateBlockEntity:Stale
+nbt:ManifoldLockGameTests:RunLock
+nbt:ManifoldLockGameTests:blocks
+nbt:ManifoldLockGameTests:nbt
 nbt:MovedBlockDropGameTests:Plan
 nbt:NitrousVaporiserBlockEntity:Feeding
 nbt:Operators:Entries
 nbt:Operators:Player
 nbt:Operators:Pos
 nbt:Operators:Time
+nbt:PackAssemblyGameTests:Design
+nbt:PackAssemblyGameTests:PackSize
+nbt:PackAssemblyGameTests:Parts
+nbt:PackAssemblyGameTests:id
+nbt:PackAssemblyGameTests:n
+nbt:PackBoost:Blower
+nbt:PackBoost:BlowerBoost
+nbt:PackBoost:Blowing
+nbt:PackBoost:Boost
+nbt:PackBoost:Spool
+nbt:PackCasingGameTests:Design
+nbt:PackCasingGameTests:Look
+nbt:PackCasingGameTests:Turning
+nbt:PackControllerBlockEntity:Signal
+nbt:PackGovernors:Command
+nbt:PackGovernors:Held
+nbt:PackGovernors:Speed
+nbt:PackGovernors:pos
+nbt:PackNeed:Cell
+nbt:PackNeed:Kind
+nbt:PackNeed:Kit
+nbt:PackNeed:Percent
+nbt:PackSavingGameTests:Design
+nbt:PackSavingGameTests:tooMuch
+nbt:PackUnpacker:Network
+nbt:PackUnpacker:Source
+nbt:PackUnpacker:Speed
+nbt:PackWearGameTests:Design
+nbt:PackWearGameTests:Summary
+nbt:PackedDesign:Motion
 nbt:PackedDesign:Name
+nbt:PackedDesign:Omega
 nbt:PackedDesignGameTests:Name
 nbt:PackedDesignGameTests:blocks
 nbt:PackedDesignGameTests:padding
@@ -555,9 +736,16 @@ nbt:PackedDesignGameTests:pos
 nbt:PackedDesignGameTests:size
 nbt:PackedDesignGameTests:state
 nbt:PackedEngineBlockEntity:Design
+nbt:PackedEngineBlockEntity:Look
 nbt:PackedEngineBlockEntity:PackCapacity
+nbt:PackedEngineBlockEntity:PackLoad
 nbt:PackedEngineBlockEntity:PackSize
 nbt:PackedEngineBlockEntity:PackSpeed
+nbt:PackedEngineBlockEntity:Refused
+nbt:PackedEngineBlockEntity:Summary
+nbt:PackedEngineBlockEntity:Turning
+nbt:PackedEngineItem:Design
+nbt:PackedEngineItem:PackSize
 nbt:PaintMigration:Name
 nbt:PaintMigration:Properties
 nbt:PaintMigration:Y
@@ -613,6 +801,27 @@ nbt:RotorHousingBlockEntity:ScrollValue
 nbt:SensorBlockEntity:Signal
 nbt:ServerAudit:Items
 nbt:ServerAudit:x
+nbt:ShowcaseRunFilm:Name
+nbt:ShowcaseRunFilm:palette
+nbt:ShowcaseRunFilmTrain:A
+nbt:ShowcaseRunFilmTrain:Align
+nbt:ShowcaseRunFilmTrain:B
+nbt:ShowcaseRunFilmTrain:Links
+nbt:ShowcaseRunFilmTrain:Parts
+nbt:ShowcaseRunFilmTrain:Slot
+nbt:ShowcaseRunFilmTrain:setSpeedFrequency
+nbt:ShowcaseRunFilmTrain:top_left
+nbt:ShowcaseRunFilmTrainDriver:LastException
+nbt:ShowcaseRunFilmTrainDriver:TargetDirection
+nbt:ShowcaseRunFilmTrainDriver:TargetTrack
+nbt:ShowcaseRunFilmTrainDriver:all
+nbt:ShowcaseRunFilmTrainDriver:assembleFromStation
+nbt:ShowcaseRunFilmTrainDriver:car
+nbt:ShowcaseRunFilmTrainDriver:subLevelId
+nbt:ShowcaseRunFilmWing:InteractionPoints
+nbt:ShowcaseRunFilmWing:Mode
+nbt:ShowcaseRunFilmWing:Pos
+nbt:ShowcaseRunFilmWing:Type
 nbt:SmallBlockEdgeGameTests:Builder
 nbt:SmallBlockEdgeGameTests:Figures
 nbt:SmallBlockEdgeGameTests:Name
@@ -644,7 +853,9 @@ nbt:SummingDifferentialBlockEntity:Speed
 nbt:SummingLoadGameTests:Network
 nbt:SummingLoadGameTests:Stress
 nbt:SumpBlockEntity:Filtered
+nbt:SumpBlockEntity:Lined
 nbt:SumpBlockEntity:Primary
+nbt:SumpLineGameTests:Lined
 nbt:SuperchargerBlockEntity:Boost
 nbt:SuperchargerBlockEntity:Bypass
 nbt:SuperchargerBlockEntity:Drag
@@ -678,6 +889,7 @@ nbt:TurbochargerBlockEntity:Wear
 nbt:TurbochargerBlockEntity:WearFailed
 nbt:TurbochargerBlockEntity:WearSealLeak
 nbt:VariableGovernorBlockEntity:Command
+nbt:VariableGovernorGameTests:Command
 nbt:VariableGovernorGameTests:idle_target
 nbt:VariableGovernorGameTests:target
 nbt:WearBatteryRotaryGameTests:ApexFailed
@@ -737,11 +949,13 @@ prop:RotorHousingBlock:rotor
 prop:RotorHousingBlock:spark_plug
 reg:CEComponents:blueprint
 reg:CEComponents:can_fluid
+reg:CEComponents:engine_plan
 reg:CEComponents:failed
 reg:CEComponents:packed_design
 reg:CEComponents:seal_leak
 reg:CEComponents:wear
 reg:CECreativeTabs:main
+reg:CEMenus:benchtop_designer
 reg:CEParticles:draught
 reg:CEParticles:exhaust_flame
 reg:CEParticles:fuel_flame
@@ -750,6 +964,7 @@ reg:CEParticles:glow
 reg:CEParticles:spark
 reg:CERecipes:new_part
 reg:CERecipes:refining
+reg:CERecipes:worn_part
 reg:CESounds:advancement_sting
 reg:CESounds:apex_fail
 reg:CESounds:bearing_squeal
@@ -766,6 +981,7 @@ reg:CESounds:exhaust_pop
 reg:CESounds:exhaust_spit
 reg:CESounds:flare_whoosh
 reg:CESounds:gasket_blow
+reg:CESounds:governor_whirr
 reg:CESounds:head_warp
 reg:CESounds:intake_roar
 reg:CESounds:metal_tick
@@ -837,9 +1053,13 @@ reg:block:maf_sensor
 reg:block:maker_plate
 reg:block:muffler
 reg:block:nitrous_vaporiser
+reg:block:pack_controller
 reg:block:packed_engine
+reg:block:packed_engine_part
+reg:block:ported_cylinder
 reg:block:precision_cylinder
 reg:block:precision_cylinder_head
+reg:block:precision_ported_cylinder
 reg:block:radiator
 reg:block:rain_cap
 reg:block:reboiler
@@ -858,6 +1078,7 @@ reg:block:variable_supercharger
 reg:block:variable_turbocharger
 reg:blockEntity:alternator
 reg:blockEntity:battery
+reg:blockEntity:benchtop_designer
 reg:blockEntity:black_box
 reg:blockEntity:camshaft
 reg:blockEntity:carburetor
@@ -887,7 +1108,9 @@ reg:blockEntity:maf_sensor
 reg:blockEntity:maker_plate
 reg:blockEntity:manifold
 reg:blockEntity:nitrous_vaporiser
+reg:blockEntity:pack_controller
 reg:blockEntity:packed_engine
+reg:blockEntity:packed_engine_part
 reg:blockEntity:radiator
 reg:blockEntity:rain_cap
 reg:blockEntity:rotor_housing
@@ -911,6 +1134,7 @@ reg:displaySource:engine_firing_order
 reg:displaySource:engine_load
 reg:displaySource:engine_oil
 reg:displaySource:engine_power
+reg:displaySource:engine_service
 reg:displaySource:engine_smoothness
 reg:displaySource:engine_speed
 reg:displaySource:engine_status
@@ -945,6 +1169,10 @@ reg:item:compost_cake
 reg:item:connecting_rod
 reg:item:copper_gasket
 reg:item:creative_service_kit
+reg:item:engine_assembly
+reg:item:engine_plan
+reg:item:engine_scrap
+reg:item:engine_wreckage
 reg:item:forged_piston
 reg:item:fuel_injector
 reg:item:headphones
@@ -970,6 +1198,7 @@ reg:item:precision_injector
 reg:item:precision_rotor
 reg:item:rotor
 reg:item:rubber_gasket
+reg:item:scrapped_head
 reg:item:service_kit
 reg:item:soot
 reg:item:spark_plug
