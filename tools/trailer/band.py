@@ -107,11 +107,18 @@ def struck(x, key):
     return float(12 * np.log2(best * RATE / size / hz))
 
 
-def shifted(x, ratio):
-    """A recording read at `ratio` times its own speed, by four-point interpolation."""
-    if abs(ratio - 1) < 1e-4:
+def shifted(x, ratio, curve=None):
+    """A recording read at `ratio` times its own speed, by four-point interpolation. `curve` is how many semitones the player
+    bends it, sample by sample from the note's start; it holds its last value."""
+    if curve is not None:
+        count = int(len(x) / ratio)
+        bend = np.pad(curve[:count], (0, max(0, count - len(curve))), mode="edge")
+        at = 1 + np.cumsum(ratio * 2 ** (bend / 12)) - ratio
+        at = at[at < len(x) - 2]
+    elif abs(ratio - 1) < 1e-4:
         return x
-    at = np.arange(1, len(x) - 2, ratio)
+    else:
+        at = np.arange(1, len(x) - 2, ratio)
     i = at.astype(np.int64)
     f = (at - i)[:, None]
     a, b, c, d = x[i - 1], x[i], x[i + 1], x[i + 2]
@@ -133,7 +140,7 @@ def files(folder, pattern):
 def loudness(layer):
     """Where a layer's name (mf, f, v2) stands from soft to loud."""
     marks = dict(p=1, mp=2, mf=3, f=4)
-    return marks[layer] if layer in marks else int(layer[1:] or 0)
+    return marks[layer] if layer in marks else int(re.sub(r"\D", "", layer) or 0)
 
 
 class Voice:
@@ -167,8 +174,8 @@ class Voice:
         self.turn = {}
         self.lead = 0.0  # how long the last note played takes to speak
 
-    def play(self, midi, seconds, velocity=1.0, release=0.05, layer=None):
-        """The note `midi` held `seconds` and let go over `release`, from the nearest note recorded."""
+    def play(self, midi, seconds, velocity=1.0, release=0.05, layer=None, curve=None):
+        """The note `midi` held `seconds` and let go over `release`, from the nearest note recorded, bent by `curve`."""
         key = min(self.notes, key=lambda k: (abs(k - midi), k))
         layers = self.notes[key]
         names = sorted(layers, key=loudness)
@@ -177,7 +184,8 @@ class Voice:
         path, off, speaks = layers[name][turn % len(layers[name])]
         ratio = 2 ** ((midi - key - off) / 12)
         self.lead = speaks / ratio
-        x = shifted(trimmed(path), ratio)
+        n = int((seconds + release) * RATE)
+        x = shifted(trimmed(path)[:int(n * ratio * 1.2) + 64], ratio, curve)
         n = min(len(x), int((seconds + release) * RATE))
         out = x[:n].copy()
         fade = min(n, int(release * RATE))
@@ -270,6 +278,10 @@ class Band:
         stac, ring = r"staccato_(?P<note>[a-g]b?\d)_rr\d\.wav", r"twang_(?P<note>[a-g]b?\d)_f_rr\d\.wav"
         self.chug = [Voice(f"guitars/Samples/{side}/stac", stac) for side in ("black", "green")]
         self.ring = [Voice(f"guitars/Samples/{side}/ord", ring) for side in ("black", "green")]
+        self.hammer = Voice("guitars/Samples/green/hammer", r"hammer_(?P<note>[a-g]b?\d)_rr\d\.wav")
+        self.alto = Voice("alto", r"(?P<note>[a-g]b?\d)_f_rr\d_cnd\.wav")
+        self.bari = Voice("baritone", r"(?P<note>[a-g]b?\d)_(?P<layer>vl[34])_rr\d\.wav")
+        self.bari_long = Voice("baritone", r"(?P<note>[a-g]b?\d)_looped_f\.wav")
         self.bass = Voice("bass", r"darkblack_(?P<note>[a-g]b?\d)_(?P<layer>mf|f)_rr\d\.wav")
         brass = "orchestra/Brass"
         self.trumpet = Voice(f"{brass}/Trumpet/stac", r"Sum_SHTrumpet_stac_(?P<note>[A-G]#?\d)_(?P<layer>v\d)_rr\d\.wav")

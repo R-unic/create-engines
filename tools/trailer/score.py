@@ -1,11 +1,14 @@
-"""The film cut's music: an original tune in D, bright and driving, played on the free recordings of samples.py.
+"""The film cut's music: an original tune in D for a rock band with saxophones and brass, played on the free recordings of
+samples.py.
 
 It is written to the cut. Each piece of film/cut.txt belongs to an act (`act=`), and each act is played for as long as its
-pieces run: the hook arrives when the machines go to work, the drums double for the train, the big chord lands as the title's
-top word does, and the music stops where the cut says `silent`. Change the cut and the music follows it.
+pieces run: the riff arrives with the running engine, the tune when the machines go to work, everything goes up a tone as the
+train leaves, the big chord lands as the title's top word does, and the music stops where the cut says `silent`. Change the
+cut and the music follows it.
 
-The players are not exact: each note lands a few milliseconds early or late and a little louder or softer, the offbeat
-sixteenths swing, strings of a chord are struck one after another, and no two recordings of a note follow each other. The seed
+Who does what: the guitars, bass and baritone saxophone play the riff together; two lead guitars in harmony carry the tune,
+and the alto saxophone takes it over once; trumpets and trombone only answer them, in the gaps. The players are not exact, but
+they are together: the whole band leans forward and back over a beat or two, and each is a few milliseconds off that. The seed
 is fixed, so a cut renders the same each time.
 """
 from typing import NamedTuple
@@ -19,24 +22,33 @@ from media import RATE
 BPM = 96
 BEAT = 60.0 / BPM
 STEP = BEAT / 4  # a sixteenth; a bar is sixteen of them
-SWING = 0.012  # seconds the offbeat sixteenths come late
+SWING = 0.014  # seconds the offbeat sixteenths come late
 
 # chord: (root's pitch class, semitones to its third)
 CHORDS = dict(D=(2, 4), C=(0, 4), G=(7, 4), A=(9, 4), Em=(4, 3), Bm=(11, 3))
-# The hook: four bars as "note:sixteenths", each bar's two chords beside it
+# The riff, as "note:sixteenths" where a guitar plays it, and the chord over each half of the bar
+RIFF = (
+    ("D3:3 D3:1 r:2 F#3:2 G3:2 A3:3 r:1 C4:2", ("D", "D")),
+    ("D3:3 D3:1 r:2 F#3:2 G3:3 F#3:1 E3:2 D3:2", ("D", "D")),
+    ("G3:3 G3:1 r:2 B3:2 C4:2 D4:3 r:1 B3:2", ("G", "G")),
+    ("C4:3 C4:1 r:2 B3:2 A3:3 G3:1 F#3:2 E3:2", ("C", "A")),
+)
+# The tune: four bars, each with a gap the horns answer in
 HOOK = (
-    ("A4:2 D5:2 F#5:3 E5:1 D5:2 E5:2 F#5:4", ("D", "D")),
-    ("G5:3 E5:3 C5:2 D5:3 B4:3 G4:2", ("C", "G")),
-    ("A4:2 D5:2 F#5:3 G5:1 A5:6 F#5:2", ("D", "D")),
-    ("G5:3 F#5:3 E5:2 E5:2 C#5:2 A4:4", ("C", "A")),
+    ("F#5:3 G5:3 A5:4 r:2 A5:2 B5:2", ("D", "D")),
+    ("C6:3 B5:3 G5:4 r:2 D5:2 E5:2", ("C", "G")),
+    ("F#5:3 G5:3 A5:4 r:2 F#5:2 D5:2", ("D", "Bm")),
+    ("B4:2 D5:2 G5:3 F#5:1 E5:4 C#5:4", ("G", "A")),
 )
 # The second tune, for the train: longer notes over faster drums
 SOAR = (
-    ("B5:6 A5:2 G5:4 D5:4", ("G", "G")),
-    ("F#5:6 E5:2 F#5:4 A5:4", ("D", "D")),
-    ("G5:6 F#5:2 E5:4 G5:4", ("Em", "Em")),
-    ("A5:8 G5:2 F#5:2 E5:4", ("A", "A")),
+    ("B5:6 A5:1 B5:1 D6:4 B5:4", ("G", "G")),
+    ("A5:6 G5:1 F#5:1 A5:4 D5:4", ("D", "D")),
+    ("B5:6 C#6:2 D6:4 C#6:2 B5:2", ("Bm", "Bm")),
+    ("C#6:6 B5:1 C#6:1 D6:4 C#6:4", ("A", "A")),
 )
+# act: semitones everything is played higher
+KEYS = dict(train=2, title=2, tag=2)
 
 
 class Piece(NamedTuple):
@@ -52,13 +64,13 @@ def midi(name):
     return 12 * (int(name[-1]) + 1) + step
 
 
-def phrase(bar):
-    """A written bar as (sixteenth it starts on, sixteenths it lasts, MIDI note)."""
+def phrase(bar, steps=16):
+    """A written bar, or its first `steps`, as (sixteenth it starts on, sixteenths it lasts, MIDI note)."""
     at = 0
     for word in bar.split():
         name, long = word.split(":")
-        if name != "r":
-            yield at, int(long), midi(name)
+        if name != "r" and at < steps:
+            yield at, min(int(long), steps - at), midi(name)
         at += int(long)
 
 
@@ -91,331 +103,427 @@ def under(note, chord):
     return note - 5
 
 
+def bend(seconds, scoop=0.0, vibrato=0.0, rate=5.4):
+    """How a player bends a held note, in semitones sample by sample: up into it from `scoop` below, then a vibrato that
+    only starts once the note has settled."""
+    t = np.arange(int((seconds + 0.3) * RATE)) / RATE
+    settled = np.clip((t - 0.22) / 0.25, 0, 1)
+    return -scoop * np.clip(1 - t / 0.08, 0, 1) ** 1.5 + vibrato * settled * np.sin(2 * np.pi * rate * (t - 0.22))
+
+
 class Score:
     def __init__(self, band, desk, seed=5):
         self.band, self.desk = band, desk
         self.rng = np.random.default_rng(seed)
         self.start = 0.0  # where the section being played starts, in seconds
+        self.up = 0  # semitones the section is played higher
+        # How far the whole band is ahead or behind, beat by beat
+        sway, self.sway = 0.0, []
+        for _ in range(int(desk.length / RATE / BEAT) + 2):
+            sway = 0.7 * sway + self.rng.normal(0, 0.0028)
+            self.sway.append(sway)
 
     # --- the players ---------------------------------------------------------------------------------------------------
 
-    def when(self, step, lag=0.0, loose=0.005):
-        """When a player lands on a sixteenth of the section: swung, and never quite to the grid."""
+    def when(self, step, lag=0.0, loose=0.003):
+        """When a player lands on a sixteenth of the section: swung, with the band, and never quite to the grid."""
         swing = SWING if int(step) % 2 else 0.0
-        return max(0.0, self.start + step * STEP + swing + lag + self.rng.normal(0, loose))
+        at = self.start + step * STEP
+        return max(0.0, at + swing + lag + np.interp(at / BEAT, np.arange(len(self.sway)), self.sway) + self.rng.normal(0, loose))
 
     def felt(self, velocity):
-        return float(np.clip(velocity * (1 + self.rng.normal(0, 0.07)), 0.05, 1.0))
+        return float(np.clip(velocity * (1 + self.rng.normal(0, 0.05)), 0.05, 1.0))
 
-    # drum: (channel, dB beside the others on it, where it stands)
-    KIT = dict(kick=("kick", 0, 0.0), snare=("snare", 0, 0.05), hat=("cymbals", 0, 0.3), hat_half=("cymbals", 0, 0.3),
-               hat_open=("cymbals", 1, 0.3), crash=("cymbals", 7, -0.35), ride=("cymbals", 1, 0.35), tom_high=("toms", 0, -0.25),
-               tom_low=("toms", 0, 0.3))
+    # drum: (channel, dB beside the others on it, where it stands, seconds its player is ahead or behind)
+    KIT = dict(kick=("kick", 0, 0.0, -0.002), snare=("snare", 0, 0.05, 0.005), hat=("cymbals", 0, 0.3, -0.003),
+               hat_half=("cymbals", 0, 0.3, -0.003), hat_open=("cymbals", 1, 0.3, -0.003), crash=("cymbals", 7, -0.35, 0.0),
+               ride=("cymbals", 1, 0.35, -0.002), tom_high=("toms", 0, -0.25, 0.0), tom_low=("toms", 0, 0.3, 0.0))
 
     def drum(self, name, step, velocity):
-        channel, level, pan = self.KIT[name]
-        self.desk.add(channel, self.when(step, -0.002, 0.004), self.band.kit.hit(name, self.felt(velocity)), level, pan)
+        channel, level, pan, lag = self.KIT[name]
+        self.desk.add(channel, self.when(step, lag), self.band.kit.hit(name, self.felt(velocity)), level, pan)
+
+    def swell(self, step, long=8, velocity=0.7):
+        """A crash played backwards, sucked into the sixteenth `step`."""
+        sound = self.band.kit.hit("crash", 0.95)[:int(long * STEP * RATE)][::-1].copy()
+        sound *= np.linspace(0, 1, len(sound))[:, None] ** 1.3
+        self.desk.add("cymbals", self.start + step * STEP - len(sound) / RATE, sound * velocity, 8, 0.1)
 
     def perc(self, name, step, velocity):
         level, pan = dict(clap=(0, -0.3), tambourine=(-3, 0.45), anvil=(3, 0.35))[name]
-        self.desk.add("percussion", self.when(step, 0.0, 0.007), getattr(self.band, name).hit(self.felt(velocity)), level, pan)
+        self.desk.add("percussion", self.when(step, 0.002, 0.005), getattr(self.band, name).hit(self.felt(velocity)), level, pan)
 
     def bass(self, step, long, note, velocity):
         velocity = self.felt(velocity)
         layer = "f" if velocity > 0.75 else "mf"
-        self.desk.add("bass", self.when(step, 0.008), self.band.bass.play(note, long * STEP * 0.92, velocity, layer=layer))
+        sound = self.band.bass.play(note + self.up, long * STEP * 0.92, velocity, layer=layer)
+        self.desk.add("bass", self.when(step, 0.006), sound)
 
-    def strum(self, step, long, chord, velocity, open_=False, shape=(0, 7, 12)):
-        """Both guitars on a power chord: the left and the right are two players, so neither is a copy of the other."""
-        root = guitar_note(chord)
+    def strum(self, step, long, root, velocity, open_=False, shape=(0, 7, 12)):
+        """Both rhythm guitars on one chord or note: the left and the right are two players, so neither copies the other."""
         down = int(step) % 4 < 2
-        for side, (name, pan) in enumerate((("guitar_left", -0.75), ("guitar_right", 0.75))):
+        for side, (name, pan) in enumerate((("guitar_left", -0.8), ("guitar_right", 0.8))):
             voice = (self.band.ring if open_ else self.band.chug)[side]
-            at = self.when(step, 0.004 if side else -0.003, 0.008)
+            at = self.when(step, 0.004 if side else -0.003, 0.005)
             for n, interval in enumerate(shape if down else shape[::-1]):
-                sound = voice.play(root + interval, long * STEP * (1.0 if open_ else 0.7), self.felt(velocity), 0.04)
-                self.desk.add(name, at + n * (0.009 + 0.002 * side), sound, pan=pan)
+                sound = voice.play(root + interval + self.up, long * STEP * (0.95 if open_ else 0.7), self.felt(velocity), 0.04)
+                self.desk.add(name, at + n * (0.007 + 0.002 * side), sound, pan=pan)
 
     def pick(self, step, long, note, velocity, pan=-0.25):
-        """One clean, ringing guitar note."""
-        sound = self.band.ring[int(step) % 2].play(note, long * STEP, self.felt(velocity), 0.25)
+        """One clean, ringing guitar note; the desk sends it round an echo."""
+        sound = self.band.ring[int(step) % 2].play(note + self.up, long * STEP, self.felt(velocity), 0.25)
         self.desk.add("clean", self.when(step), sound, pan=pan)
 
-    def horn_line(self, step, long, note, velocity, voice="trumpet", pan=0.15, lag=0.0, channel="brass"):
+    def solo(self, step, written, chords, steps=16, velocity=0.95, both=True):
+        """A bar of the tune on the two lead guitars. A note that follows close on its neighbour is hammered on and not
+        picked, the first after a gap is bent up into, and a long one gets a vibrato."""
+        notes = list(phrase(written, steps))
+        for side in range(2 if both else 1):
+            ended, last = -1, None
+            for at, long, note in notes:
+                played = under(note, chords[min(1, at // 8)]) if side else note
+                tied = at == ended and abs(played - last) in (1, 2, 3)
+                seconds = long * STEP
+                curve = bend(seconds, 0.0 if tied else 1.0 if long >= 3 else 0.35, 0.28 if long >= 4 else 0.0,
+                             5.6 if side else 5.2)
+                voice = self.band.hammer if tied else self.band.ring[side]
+                loud = self.felt(velocity * (1.0 if at % 4 == 0 or long >= 3 else 0.88))
+                sound = voice.play(played + self.up, seconds, loud, 0.035, curve=curve)
+                self.desk.add(("solo_high", "solo_low")[side], self.when(step + at, 0.009 * side, 0.004), sound,
+                              pan=(-0.28, 0.32)[side])
+                ended, last = at + long, played
+
+    def alto(self, step, written, steps=16, velocity=0.9, down=12):
+        """The same on the alto saxophone, an octave lower unless told."""
+        ended, last = -1, None
+        for at, long, note in phrase(written, steps):
+            tied = at == ended
+            seconds = long * STEP * (1.0 if long >= 3 else 0.88)
+            curve = bend(seconds, 0.2 if tied else 0.9, 0.3 if long >= 4 else 0.0, 5.0)
+            sound = self.band.alto.play(note - down + self.up, seconds, self.felt(velocity), 0.06, curve=curve)
+            self.desk.add("alto", self.when(step + at, -0.6 * self.band.alto.lead, 0.005), sound, pan=0.12)
+            ended, last = at + long, note
+
+    def baritone(self, step, long, note, velocity):
+        voice = self.band.bari if long <= 2 else self.band.bari_long
+        sound = voice.play(note + self.up, long * STEP * 0.85, self.felt(velocity), 0.05)
+        self.desk.add("bari", self.when(step, 0.004 - 0.6 * voice.lead), sound, pan=-0.12)
+
+    def horn_line(self, step, long, note, velocity, voice="trumpet", pan=0.15, lag=0.0):
         """A brass player: tongued for a short note, held for a long one."""
         short = long <= 2
         instrument = getattr(self.band, voice if short else f"{voice}_long")
         seconds = long * STEP * (0.85 if short else 0.95)
-        sound = instrument.play(note, seconds, self.felt(velocity), 0.05 if short else 0.11)
+        sound = instrument.play(note + self.up, seconds, self.felt(velocity), 0.05 if short else 0.11)
         # A player starts a slow note early, so that it is heard on the beat
-        self.desk.add(channel, self.when(step, lag - 0.8 * instrument.lead, 0.009), sound, pan=pan)
+        self.desk.add("brass", self.when(step, lag - 0.8 * instrument.lead, 0.005), sound, pan=pan)
+
+    def horns(self, step, long, chord, velocity=0.85):
+        """The horn section on one chord, close together."""
+        root, third, fifth = tones(chord, 62)
+        for note, pan, lag in ((third, 0.25, 0.0), (fifth, 0.05, 0.004), (root + 12, 0.4, 0.002)):
+            self.horn_line(step, long, note, velocity, pan=pan, lag=lag)
+        self.horn_line(step, long, root - 12, velocity, "trombone", -0.35)
+        self.baritone(step, long, bass_note(chord) + 12, velocity)
 
     def pad(self, step, long, chord, velocity=0.6):
         root, _, fifth = tones(chord, 50)
         for note, pan in ((root, -0.35), (fifth, 0.35)):
-            sound = self.band.horn.play(note, long * STEP, velocity, 0.25)
-            self.desk.add("horns", self.when(step, -0.8 * self.band.horn.lead, 0.012), sound, pan=pan)
+            sound = self.band.horn.play(note + self.up, long * STEP, velocity, 0.25)
+            self.desk.add("horns", self.when(step, -0.8 * self.band.horn.lead, 0.01), sound, pan=pan)
 
     def string(self, section, step, note, velocity, pan):
         voice = dict(violins=self.band.violins, violas=self.band.violas, cellos=self.band.cellos)[section]
-        sound = voice.play(note, 0.35, self.felt(velocity), 0.08)
-        self.desk.add("strings", self.when(step, -0.8 * voice.lead, 0.009), sound, pan=pan)
+        sound = voice.play(note + self.up, 0.35, self.felt(velocity), 0.08)
+        self.desk.add("strings", self.when(step, -0.8 * voice.lead, 0.006), sound, pan=pan)
 
     def bell(self, step, note, velocity, pan=0.3):
-        self.desk.add("glock", self.when(step, 0.0, 0.004), self.band.glock.play(note, 1.2, self.felt(velocity), 0.2), pan=pan)
+        sound = self.band.glock.play(note + self.up, 1.2, self.felt(velocity), 0.2)
+        self.desk.add("glock", self.when(step, 0.0, 0.004), sound, pan=pan)
 
     def boom(self, step, chord, velocity=1.0):
         """A kettledrum on the chord's root."""
-        self.desk.add("timpani", self.when(step, -0.004, 0.003), self.band.timpani.play(bass_note(chord) + 12, velocity), pan=-0.2)
+        sound = self.band.timpani.play(bass_note(chord) + 12 + self.up, velocity)
+        self.desk.add("timpani", self.when(step, -0.004, 0.003), sound, pan=-0.2)
 
     def stab(self, step, chord, long=2, velocity=0.95):
         """Everyone at once on one chord."""
-        root, third, fifth = tones(chord, 62)
-        for note, pan in ((root, -0.2), (third, 0.25), (fifth, 0.05), (root + 12, 0.15)):
-            self.horn_line(step, long, note, 0.8 * velocity, pan=pan)
-        self.horn_line(step, long, root - 12, 0.9 * velocity, "trombone", -0.3)
+        self.horns(step, long, chord, 0.9 * velocity)
         self.drum("kick", step, velocity)
         self.drum("crash", step, velocity)
-        self.strum(step, max(long, 4), chord, velocity, open_=True)
+        self.strum(step, max(long, 4), guitar_note(chord), velocity, open_=True)
         self.bass(step, long, bass_note(chord), velocity)
         self.boom(step, chord, velocity)
 
     # --- the parts -----------------------------------------------------------------------------------------------------
 
-    def beat(self, bar, steps, style, anvil=False, loud=1.0):
+    # style: (the kicks of two bars that take turns, the snares, what keeps time, and how hard on the beat and off it)
+    GROOVES = dict(
+        light=(((0, 10), (0, 7, 10)), (4, 12), "hat", 0.55, 0.38),
+        rock=(((0, 3, 8, 10), (0, 3, 8, 11, 14)), (4, 12), "hat_half", 0.72, 0.5),
+        stomp=(((0, 4, 8, 12), (0, 4, 8, 12, 14)), (4, 12), "hat_open", 0.45, 0.72),
+        half=(((0, 10), (0, 6)), (8,), "ride", 0.5, 0.36),
+        gallop=(((0, 3, 4, 8, 11, 12), (0, 4, 7, 8, 12, 14)), (2, 6, 10, 14), "ride", 0.78, 0.55),
+    )
+
+    def beat(self, bar, steps, style, loud=1.0, clap=False, tambourine=False, anvil=False):
         """One bar of drums from sixteenth `bar`, `steps` of them long, in a style."""
-        kicks = dict(light=(0, 8, 10), drive=(0, 6, 8, 11), full=(0, 3, 8, 10, 14), gallop=(0, 3, 4, 8, 11, 12))[style]
-        snares = (2, 6, 10, 14) if style == "gallop" else (4, 12)
+        kicks, snares, time, on, off = self.GROOVES[style]
+        kicks = kicks[(bar // 16) % len(kicks)]
         for i in range(steps):
             step = bar + i
             if i in kicks:
-                self.drum("kick", step, loud * (0.95 if i % 8 == 0 else 0.75))
+                self.drum("kick", step, loud * (0.97 if i % 8 == 0 else 0.8))
             if i in snares:
-                self.drum("snare", step, loud * (0.65 if style == "light" else 0.92))
-                if style in ("light", "full"):
-                    self.perc("clap", step, 0.7 * loud)
-            elif style in ("drive", "full") and i in (7, 15) and self.rng.random() < 0.7:
-                self.drum("snare", step, 0.18)  # a ghost note
-            if style == "gallop":
-                if i % 2 == 0:
-                    self.drum("ride", step, loud * (0.7 if i % 4 == 0 else 0.5))
-                self.perc("tambourine", step, (0.8 if i % 4 == 2 else 0.35) * loud)
-            elif style == "full":
-                if i % 2 == 0:
-                    self.drum("hat_half", step, loud * (0.75 if i % 4 == 0 else 0.55))
-                self.perc("tambourine", step, (0.75 if i % 4 == 2 else 0.3) * loud)
-            elif style == "drive":
-                self.drum("hat_open" if i == 14 else "hat", step, loud * (0.8, 0.3, 0.55, 0.3)[i % 4])
-            elif i % 2 == 0:
-                self.drum("hat", step, loud * (0.6 if i % 4 == 0 else 0.4))
+                self.drum("snare", step, loud * (0.65 if style == "light" else 0.94))
+                if clap:
+                    self.perc("clap", step, 0.75 * loud)
+            elif style in ("rock", "stomp") and i in (7, 9, 15) and self.rng.random() < 0.5:
+                self.drum("snare", step, 0.17)  # a ghost note
+            if i % 2 == 0:
+                lifted = style == "rock" and i == 14 and (bar // 16) % 2
+                self.drum("hat_open" if lifted else time, step, loud * (on if i % 4 == 0 else off))
+            if tambourine and i % 2 == 0:
+                self.perc("tambourine", step, (0.75 if i % 4 == 2 else 0.35) * loud)
             if anvil and i in (4, 12):
-                self.perc("anvil", step, 0.9 if i == 12 else 0.75)
+                self.perc("anvil", step, 0.9 if i == 12 else 0.7)
 
-    def walk(self, bar, steps, chords, style, loud=1.0):
-        """One bar of bass: its two chords, and a step up or down into the next."""
-        shapes = dict(
-            light=((0, 0, 3, 0.85), (4, 0, 2, 0.6), (6, 12, 2, 0.7)),
-            drive=((0, 0, 2, 0.95), (2, 0, 1, 0.6), (3, 0, 1, 0.55), (4, 12, 2, 0.85), (6, 0, 1, 0.7), (7, 7, 1, 0.6)),
-            full=((0, 0, 2, 1.0), (2, 12, 1, 0.7), (3, 0, 2, 0.75), (5, 7, 1, 0.65), (6, 12, 2, 0.85)),
-            gallop=((0, 0, 2, 1.0), (2, 12, 2, 0.75), (4, 0, 2, 0.9), (6, 12, 2, 0.7)))[style]
+    # fill: what is hit, as (sixteenths from its start, drum, how hard)
+    FILLS = {
+        4: (((0, "snare", 0.8), (1, "snare", 0.55), (2, "tom_high", 0.85), (3, "tom_low", 0.95)),
+            ((0, "tom_high", 0.85), (1, "tom_high", 0.7), (2, "tom_low", 0.9), (3, "snare", 0.9))),
+        8: (((0, "snare", 0.85), (1, "snare", 0.45), (2, "snare", 0.75), (3, "tom_high", 0.8), (4, "tom_high", 0.85), (5, "tom_low", 0.75),
+             (6, "tom_low", 0.9), (7, "snare", 0.95)),
+            ((0, "snare", 0.9), (3, "snare", 0.85), (4, "tom_high", 0.85), (5, "tom_high", 0.65), (6, "tom_low", 0.95), (7, "tom_low", 0.85))),
+    }
+
+    def fill(self, first, steps, which=0):
+        """A drummer's run into what comes next."""
+        for at, name, velocity in self.FILLS[steps][which]:
+            self.drum(name, first + at, velocity)
+        for at in range(0, steps, 4):
+            self.drum("kick", first + at, 0.75)
+
+    def riff(self, bar, steps, n, loud=1.0, sax=True, guitars=True):
+        """One bar of the riff, by everyone who plays low."""
+        written, _ = RIFF[n]
+        for at, long, note in phrase(written, steps):
+            hard = loud * (0.97 if at % 8 == 0 else 0.86)
+            if guitars:
+                self.strum(bar + at, long, note, hard, open_=long >= 3, shape=(0, 7) if long >= 2 else (0,))
+            self.bass(bar + at, long, note - 12, hard)
+            if sax:
+                self.baritone(bar + at, long, note - 12, 0.9 * hard)
+
+    def walk(self, bar, steps, chords, loud=1.0, busy=True):
+        """One bar of bass under the tune."""
+        shape = ((0, 0, 3, 1.0), (3, 0, 1, 0.65), (4, 12, 2, 0.8), (6, 7, 2, 0.75)) if busy else ((0, 0, 6, 0.9), (6, 12, 2, 0.6))
         for half, chord in enumerate(chords):
-            for at, interval, long, velocity in shapes:
+            for at, interval, long, velocity in shape:
                 if half * 8 + at < steps:
                     self.bass(bar + half * 8 + at, long, bass_note(chord) + interval, velocity * loud)
 
-    def chugs(self, bar, steps, chords, accents=(0, 6, 12), loud=1.0):
-        """One bar of rhythm guitar in eighths, the accented strokes let ring and the rest muted."""
-        marked = sorted({*accents, *range(0, 16, 2)})
-        for i in marked:
-            if i >= steps:
-                break
-            chord = chords[i // 8]
-            if i in accents:
-                self.strum(bar + i, 3, chord, 0.95 * loud, open_=True)
-            else:
-                self.strum(bar + i, 2, chord, 0.6 * loud, shape=(0, 7))
+    def chords(self, bar, steps, chords, accents, loud=1.0, muted=True):
+        """One bar of rhythm guitar: the accented strokes ring until the next, and between them the hand mutes the strings."""
+        marks = [i for i in accents if i < steps]
+        for i in range(0, steps, 2) if muted else ():
+            if i not in accents:
+                self.strum(bar + i, 1, guitar_note(chords[i // 8]), 0.5 * loud, shape=(0,))
+        for i, after in zip(marks, marks[1:] + [steps]):
+            self.strum(bar + i, min(6, after - i), guitar_note(chords[i // 8]), 0.92 * loud, open_=True)
 
     def arpeggio(self, bar, steps, chords, velocity=0.7):
-        """Clean guitar rolling up and down a chord in eighths."""
-        for i in range(0, steps, 2):
-            root, third, fifth = tones(chords[i // 8], 50)
-            roll = (root, fifth, root + 12, third + 12, fifth + 12, third + 12, root + 12, fifth)
-            self.pick(bar + i, 4, roll[i // 2], velocity * (1.0 if i % 8 == 0 else 0.75), -0.35 if i % 4 == 0 else 0.3)
-
-    def tune(self, bar, steps, written, chords, voices):
-        """One written bar of a tune. `voices` names who plays it: lead, second, low, bells."""
-        for at, long, note in phrase(written):
-            if at >= steps:
-                break
-            long = min(long, steps - at)
-            chord = chords[at // 8]
-            if "lead" in voices:
-                self.horn_line(bar + at, long, note, 0.95 if at % 4 == 0 else 0.85, pan=0.0, channel="lead")
-                self.horn_line(bar + at, long, note, 0.7, pan=0.3, lag=0.016, channel="lead")
-            if "second" in voices:
-                self.horn_line(bar + at, long, under(note, chord), 0.65, pan=-0.3, lag=0.009)
-            if "low" in voices:
-                # Under the trumpets it fills out the section; without them the tune is its own
-                alone = "lead" not in voices
-                self.horn_line(bar + at, long, note - 12, 0.95 if alone else 0.75, "trombone", 0.0 if alone else -0.2, 0.006,
-                               "lead" if alone else "brass")
-            if "bells" in voices:
-                self.bell(bar + at, note + 12, 0.75 if at % 4 == 0 else 0.55)
-
-    def fill(self, first, steps):
-        """Toms and snare running down into what comes next."""
-        for i in range(steps):
-            velocity = 0.5 + 0.5 * i / max(1, steps - 1)
-            run = i / steps
-            name = "snare" if run < 0.4 else "tom_high" if run < 0.7 else "tom_low"
-            self.drum(name, first + i, velocity)
-        self.drum("kick", first, 0.8)
+        """Clean guitar over a chord in threes, which the echo fills in between."""
+        for i in range(0, steps, 3):
+            root, third, fifth = tones(chords[i // 8], 62)
+            self.pick(bar + i, 5, (root, fifth, root + 12, third, fifth, root + 12)[(i // 3) % 6], velocity * (1.0 if i % 8 == 0 else 0.8),
+                      -0.35 if i % 2 == 0 else 0.35)
 
     # --- the acts ------------------------------------------------------------------------------------------------------
 
     def intro(self, steps):
-        chords = ("D", "D", "G", "A")
-        for bar in range(0, steps, 16):
-            n = min(16, steps - bar)
-            two = chords[(bar // 8) % 4], chords[(bar // 8 + 1) % 4]
-            self.arpeggio(bar, n, two, 0.8)
-            for i in range(0, n, 4):
-                self.perc("tambourine", bar + i + 2, 0.5)
-        self.bass(8, max(1, steps - 16), bass_note("D"), 0.7)
-        self.bell(0, midi("A5"), 0.6)
-        self.bell(6, midi("D6"), 0.7)
-        self.fill(max(0, steps - 6), min(6, steps))
+        """A guitar and its echo over the engine, a pad under the wide shot, and the riff before anybody has explained it."""
+        chords = (("D", "D"), ("D", "G"), ("Bm", "G"))
+        riffs = max(32, steps - 32)
+        for n, bar in enumerate(range(0, riffs, 16)):
+            self.arpeggio(bar, 16, chords[n % 3], 0.75)
+            if n:
+                for half in range(2):
+                    self.pad(bar + 8 * half, 8, chords[n % 3][half], 0.5)
+                    self.bass(bar + 8 * half, 7, bass_note(chords[n % 3][half]), 0.6)
+                for i in range(0, 16, 4):
+                    self.drum("hat", bar + i, 0.4)
+                    self.drum("kick", bar + i, 0.5)
+        self.swell(riffs, 12)
+        self.drum("crash", riffs, 0.8)
+        for n, bar in enumerate(range(riffs, steps, 16)):
+            length = min(16, steps - bar)
+            self.riff(bar, length, n % 2, 0.9, sax=n > 0)
+            self.beat(bar, min(length, 16 if n == 0 else 8), "rock", 0.85)
+        self.fill(steps - 8, 8)
 
     def build(self, steps):
-        self.drum("crash", 0, 0.8)
+        """Hands and a plucked tune while the engine goes together, a little more with each bar, and a dead stop."""
+        self.drum("crash", 0, 0.7)
         for n, bar in enumerate(range(0, steps, 16)):
             length = min(16, steps - bar)
             written, chords = HOOK[n % 4]
-            self.beat(bar, length, "light" if n < 2 else "drive")
-            self.walk(bar, length, chords, "light" if n < 2 else "drive", 0.85)
-            self.tune(bar, length, written, chords, ("bells",))
-            if n < 2:
-                self.arpeggio(bar, length, chords, 0.65)
-            else:
-                self.chugs(bar, length, chords, loud=0.75)
-                self.pad(bar, length, chords[0])
-        # A flourish, and a dead stop: what follows is often the engine alone
-        self.fill(steps - 5, 3)
+            self.beat(bar, length - (2 if bar + length == steps else 0), "light", 0.9 + 0.05 * n, clap=True, tambourine=n >= 2)
+            self.walk(bar, length, chords, 0.8, busy=n >= 1)
+            for at, long, note in phrase(written, length):
+                self.pick(bar + at, long, note - 12, 0.85, 0.0)
+                if n >= 1:
+                    self.bell(bar + at, note, 0.55)
+            if n >= 2:
+                self.chords(bar, length, chords, (0, 6, 8, 14), 0.75)
+        # What follows is often the engine alone
+        self.fill(steps - 6, 4, 1)
         self.drum("kick", steps - 2, 1.0)
-        self.drum("crash", steps - 2, 0.7)
+        self.drum("snare", steps - 2, 1.0)
+        self.strum(steps - 2, 1, guitar_note("A"), 0.95, open_=True)
 
     def catch(self, steps):
+        """One hit as it fires, then single blows with the engine heard between them."""
         self.stab(0, "D", 5, 1.0)
         self.perc("anvil", 0, 1.0)
-        for i in range(8, steps - 8, 4):
-            self.drum("kick", i, 0.6)
-            self.drum("hat", i + 2, 0.5)
-        for i in range(8, steps, 2):
-            self.bass(i, 2, bass_note("D"), 0.45 + 0.4 * i / steps)
-        for i in range(8, steps - 8):
-            self.drum("hat", i, 0.2 + 0.4 * i / steps)
-        self.fill(max(0, steps - 8), min(8, steps))
+        for at, chord in ((10, "D"), (14, "C"), (16, "G")):
+            if at < steps - 8:
+                self.strum(at, 3, guitar_note(chord), 0.85, open_=True, shape=(0, 7))
+                self.bass(at, 3, bass_note(chord), 0.9)
+                self.drum("kick", at, 0.9)
+        for i in range(4, steps - 8, 4):
+            self.drum("hat", i, 0.5)
+        self.swell(steps, 12)
+        self.fill(max(0, steps - 8), 8, 1)
 
     def drive(self, steps):
-        riff = (("D", "D"), ("D", "C"), ("G", "G"), ("D", "D"), ("C", "A"))
-        bars = range(0, steps, 16)
-        self.drum("crash", 0, 0.75)
+        """The riff, and no tune: an engine has to be heard over it."""
+        order = (0, 1, 0, 1, 2, 3)
+        self.drum("crash", 0, 0.9)
+        bars = list(range(0, steps, 16))
         for n, bar in enumerate(bars):
             length = min(16, steps - bar)
-            chords = riff[n % len(riff)]
-            self.beat(bar, length, "drive", anvil=True)
-            self.walk(bar, length, chords, "drive")
-            self.chugs(bar, length, chords, loud=0.85)
-            if n % 2 == 1:
-                for at, note in ((8, "A5"), (11, "F#5"), (14, "D5")):
-                    if at < length:
-                        self.bell(bar + at, midi(note), 0.6)
-        # Strings climb into the hook
+            left = len(bars) - n
+            which = order[-left] if left <= 2 else order[n % 4]
+            self.riff(bar, length, which, 0.95, sax=n >= 1)
+            self.beat(bar, length - (8 if left == 1 and length == 16 else 0), "rock", anvil=n % 2 == 1, tambourine=n >= 2)
+            if left <= 2:
+                for half in range(2):
+                    self.pad(bar + 8 * half, 8, RIFF[which][1][half], 0.7)
+            if n in (2, 4):
+                self.drum("crash", bar, 0.7)
         climb = [midi(n) for n in ("A4", "B4", "C#5", "D5", "E5", "F#5", "G5", "A5")]
         for i, note in enumerate(climb):
             self.string("violins", steps - 8 + i, note, 0.5 + 0.06 * i, 0.3)
             self.string("violas", steps - 8 + i, note - 12, 0.5 + 0.06 * i, -0.3)
-        self.fill(steps - 6, 6)
+        self.swell(steps, 10)
+        self.fill(steps - 8, 8)
 
-    def theme(self, steps, variant=False):
-        """The hook in full. `variant` is its second time round: the trombone leads the call and the trumpets answer."""
-        self.drum("crash", 0, 1.0)
-        self.boom(0, "D", 0.9)
-        bars = list(range(0, steps, 16))
-        for n, bar in enumerate(bars):
-            length = min(16, steps - bar)
-            written, chords = HOOK[n % 4]
-            if variant:
-                voices = ("low", "bells") if n % 4 < 2 else ("lead", "second", "low", "bells")
-            else:
-                voices = ("lead", "low") if n % 4 < 2 else ("lead", "second", "low")
-            self.beat(bar, length, "full", anvil=variant)
-            self.walk(bar, length, chords, "full")
-            self.chugs(bar, length, chords, accents=(0, 3, 6, 10, 12))
-            self.tune(bar, length, written, chords, voices)
-            for half in range((length + 7) // 8):
-                self.pad(bar + half * 8, min(8, length - half * 8), chords[half])
-            if variant:
-                for i in range(0, length, 2):
-                    root, _, fifth = tones(chords[i // 8], 45)
-                    self.string("cellos", bar + i, root if i % 4 == 0 else fifth, 0.7, -0.4)
-        self.fill(steps - 4, 4)
+    def answer(self, bar, n, steps, loud=0.85):
+        """The horns in the tune's gap: two short blows and a push, or a held chord under its last bar."""
+        chords = HOOK[n % 4][1]
+        for at, long in ((10, 1), (11, 1)) if n % 4 < 3 else ((0, 2), (8, 6)):
+            if at + long <= steps:
+                self.horns(bar + at, long, chords[at // 8], loud * (1.0 if at != 10 else 0.9))
 
     def work(self, steps):
-        self.theme(steps)
-
-    def packed(self, steps):
-        self.theme(steps, variant=True)
+        """The tune in full, by the two lead guitars."""
+        self.boom(0, "D", 0.9)
+        for n, bar in enumerate(range(0, steps, 16)):
+            length = min(16, steps - bar)
+            written, chords = HOOK[n % 4]
+            if n % 2 == 0:
+                self.drum("crash", bar, 0.95)
+            self.beat(bar, length, "rock", tambourine=True)
+            self.walk(bar, length, chords)
+            self.chords(bar, length, chords, (0, 3, 6, 10, 14))
+            self.solo(bar, written, chords, length)
+            self.answer(bar, n, length)
+        self.fill(steps - 4, 4)
 
     def bench(self, steps):
-        """The breakdown: the bench is quiet work, so the band thins to guitar, bells and claps, then gathers itself."""
+        """The bench is quiet work: a guitar and its echo, a slow beat, and the alto thinking aloud. Then it gathers itself."""
         chords = (("Bm", "G"), ("D", "A"), ("Bm", "G"), ("Em", "A"))
+        said = ("F#5:6 D5:2 r:2 E5:2 F#5:4", "A5:6 F#5:2 E5:8", "F#5:6 D5:2 r:2 B4:2 D5:4", "G5:4 F#5:4 E5:8")
+        rise = min(24, steps // 2)
         for n, bar in enumerate(range(0, steps, 16)):
             length = min(16, steps - bar)
             two = chords[n % 4]
             self.arpeggio(bar, length, two, 0.85)
-            for i in range(0, length, 8):
-                self.drum("kick", bar + i, 0.65)
-                if i + 4 < length:
-                    self.perc("clap", bar + i + 4, 0.8)
-                self.bass(bar + i, 5, bass_note(two[i // 8]), 0.65)
-                self.bass(bar + i + 6, 2, bass_note(two[i // 8]) + 12, 0.5)
-            self.tune(bar, length, HOOK[0 if n % 2 == 0 else 2][0], two, ("bells",))
-            for i in range(0, length, 2):
-                self.drum("hat", bar + i, 0.45 if i % 4 == 0 else 0.25)
-            if bar >= steps // 2:
-                for i in range(0, length, 2):
-                    root, third, _ = tones(two[i // 8], 57)
-                    self.string("violas", bar + i, third if i % 4 else root, 0.45 + 0.3 * (bar + i) / steps, 0.3)
-        rise = min(16, steps // 2)
-        for i in range(rise):
-            self.drum("snare", steps - rise + i, 0.15 + 0.5 * (i / rise) ** 1.5)
+            self.walk(bar, length, two, 0.72, busy=False)
+            self.beat(bar, min(length, max(0, steps - rise - bar)), "half", 0.7, clap=True)
+            if 1 <= n < 5 and length == 16:
+                self.alto(bar, said[(n - 1) % 4], length, 0.7)
+            for half in range((length + 7) // 8):
+                self.pad(bar + 8 * half, 8, two[half], 0.45)
+        for i in range(0, rise, 2):
+            level = i / rise
+            root, third, fifth = tones(chords[((steps - rise + i) // 16) % 4][((steps - rise + i) % 16) // 8], 57)
+            self.string("violas", steps - rise + i, (root, fifth)[i // 2 % 2], 0.4 + 0.4 * level, 0.3)
+            self.string("violins", steps - rise + i, (third, root)[i // 2 % 2] + 12, 0.35 + 0.45 * level, -0.3)
+            self.drum("tom_low" if level < 0.6 else "snare", steps - rise + i, 0.3 + 0.45 * level)
+            if i % 4 == 0:
+                self.drum("kick", steps - rise + i, 0.6 + 0.3 * level)
+        self.swell(steps, 16, 0.85)
         self.fill(steps - 4, 4)
 
-    def train(self, steps):
-        """The climax: drums at double time, the second tune on top and the strings sawing under it, then the hook home."""
-        tunes = list(SOAR) + [HOOK[2], HOOK[3]]
+    def packed(self, steps):
+        """Hands on every beat: the alto has the tune first and the guitars join it, then the riff carries the truck off."""
         bars = list(range(0, steps, 16))
+        self.drum("crash", 0, 1.0)
         for n, bar in enumerate(bars):
             length = min(16, steps - bar)
-            # The last two bars are always the hook's answer, however long the act is
-            left = len(bars) - n
-            written, chords = tunes[n % 4] if left > 2 or len(bars) < 3 else tunes[-left]
-            self.beat(bar, length, "gallop")
-            self.walk(bar, length, chords, "gallop")
-            self.chugs(bar, length, chords, accents=(0, 4, 8, 12))
-            self.tune(bar, length, written, chords, ("lead", "second", "low", "bells"))
+            if n < 4:
+                written, chords = HOOK[n]
+                self.beat(bar, length, "stomp", clap=True, tambourine=n >= 2)
+                self.walk(bar, length, chords)
+                self.chords(bar, length, chords, (2, 6, 10, 14), 0.85, muted=False)
+                self.alto(bar, written, length, 0.95)
+                if n >= 2:
+                    self.solo(bar, written, chords, length, 0.9)
+                self.answer(bar, n, length, 0.8)
+            else:
+                self.beat(bar, length, "rock", tambourine=True)
+                self.riff(bar, length, (2, 3, 0)[(n - 4) % 3])
+                for half in range((length + 7) // 8):
+                    self.horns(bar + 8 * half + 6, 1, RIFF[(2, 3, 0)[(n - 4) % 3]][1][half], 0.8)
+            if n in (2, 4):
+                self.drum("crash", bar, 0.9)
+        self.swell(steps, 8)
+        self.fill(steps - 4, 4, 1)
+
+    def train(self, steps):
+        """Everything a tone higher: a bar of the riff at double time, the second tune on top, then the first one home."""
+        bars = list(range(0, steps, 16))
+        tunes = [None, *SOAR, *HOOK][:len(bars)] if len(bars) <= 9 else [None, *(SOAR * 3)[:len(bars) - 5], *HOOK]
+        for n, (bar, tune) in enumerate(zip(bars, tunes)):
+            length = min(16, steps - bar)
+            self.beat(bar, length, "gallop", tambourine=True)
+            if n in (0, 1, 3, 5, 7):
+                self.drum("crash", bar, 1.0)
+            if tune is None:
+                self.riff(bar, length, 0)
+                continue
+            written, chords = tune
+            home = tune in HOOK
+            self.walk(bar, length, chords)
+            self.chords(bar, length, chords, (0, 3, 6, 8, 11, 14) if home else (0, 4, 8, 12), muted=False)
+            self.solo(bar, written, chords, length, 1.0)
+            self.alto(bar, written, length, 0.85)
             self.boom(bar, chords[0], 0.85)
-            if n % 2 == 0:
-                self.drum("crash", bar, 0.95)
+            if home:
+                self.answer(bar, HOOK.index(tune), length, 0.95)
+            else:
+                # Held chords under the long notes, and a push into the next bar
+                self.horns(bar, 6, chords[0], 0.7)
+                self.horns(bar + 14, 2, chords[1], 0.85)
             for half in range((length + 7) // 8):
-                self.pad(bar + half * 8, min(8, length - half * 8), chords[half], 0.8)
-            for i in range(length):
+                self.pad(bar + 8 * half, 8, chords[half], 0.75)
+            for i in range(0, length, 2):
                 root, third, fifth = tones(chords[i // 8], 62)
-                self.string("violins", bar + i, (root, fifth, third, fifth)[i % 4] + 12, 0.75 if i % 4 == 0 else 0.45, 0.45)
-                if i % 2 == 0:
-                    self.string("cellos", bar + i, root - 24 if i % 4 == 0 else fifth - 24, 0.7, -0.45)
-        self.fill(steps - 6, 6)
+                self.string("violins", bar + i, (root + 12, fifth, third + 12, fifth)[i // 2 % 4], 0.72 if i % 4 == 0 else 0.5, 0.45)
+                self.string("cellos", bar + i, root - 24 if i % 4 == 0 else fifth - 24, 0.7, -0.45)
+        self.fill(steps - 8, 8)
 
     def title(self, steps):
         """Keyed to film_title.py's beats: a roll while the plate comes in, a stab for each word of the mark, and the big chord
@@ -430,29 +538,35 @@ class Score:
         self.bass(0, 7, bass_note("A"), 0.7)
         self.stab(8, "A", 3, 0.8)
         self.stab(16, "C", 3, 0.85)
+        self.swell(24, 8)
         self.stab(24, "D", 14, 1.0)
+        # The two leads hold the chord's top between them
+        self.solo(24, "A5:12", ("D", "D"), 12, 0.95)
         self.desk.add("gong", self.when(24), self.band.gong.hit(0.9))
         self.pad(24, max(4, steps - 24), "D", 0.8)
-        # The hook's opening once more on a guitar, small, and the last chord
-        for at, note in ((34, "A4"), (36, "D5"), (38, "F#5")):
-            self.pick(at, 3, midi(note) - 12, 0.8)
-        for interval, pan in ((0, -0.4), (4, 0.0), (7, 0.4), (12, 0.2)):
-            self.pick(40, max(4, steps - 40), 62 + interval, 0.85, pan)
-        self.bell(40, midi("D6"), 0.8)
-        self.bass(40, max(4, steps - 40), bass_note("D"), 0.9)
-        self.drum("kick", 40, 0.9)
-        self.drum("crash", 40, 0.6)
+        # The tune's opening once more on a guitar, small, and the last chord
+        for at, long, note in phrase("F#5:3 G5:3 A5:4"):
+            if 42 + at < steps:
+                self.pick(42 + at, max(long, 4), note - 12, 0.75, 0.0)
+        last = min(52, steps - 4)
+        for n, (interval, pan) in enumerate(((0, -0.4), (7, 0.1), (12, 0.4), (16, 0.0))):
+            self.pick(last + 0.12 * n, max(4, steps - last), 50 + interval, 0.8, pan)
+        self.bass(last, max(4, steps - last), bass_note("D"), 0.8)
+        self.drum("kick", last, 0.7)
 
     def tag(self, steps):
-        """After the title: something sly and small while the engine is pushed too far, and one button to end on."""
-        sly = ((0, "D", 2), (3, "D", 1), (6, "C", 2), (10, "D", 2), (14, "A", 2))
+        """After the title: the riff on tiptoe, baritone and bass, while the engine is pushed too far, and one button to end on."""
+        sly = "D3:1 r:2 D3:1 F3:1 F#3:1 r:2 A3:1 r:2 G3:1 F3:1 D3:1 r:2"
         for bar in range(0, steps - 12, 16):
-            for at, chord, long in sly:
-                if bar + at < steps - 8:
-                    self.strum(bar + at, long, chord, 0.45, shape=(0, 7))
-                    self.bass(bar + at, long, bass_note(chord), 0.55)
-            for i in range(0, min(16, steps - 8 - bar), 4):
-                self.drum("hat", bar + i + 2, 0.4)
+            length = min(16, steps - 10 - bar)
+            for at, long, note in phrase(sly, length):
+                self.bass(bar + at, 1, note - 12, 0.7)
+                self.baritone(bar + at, 1, note - 12, 0.5)
+                self.strum(bar + at, 1, note, 0.4, shape=(0,))
+            for i in range(0, length, 4):
+                self.drum("hat", bar + i + 2, 0.42)
+                if i % 8 == 4:
+                    self.perc("clap", bar + i, 0.55)
         self.stab(steps - 8, "D", 4, 0.9)
 
     ACTS = dict(intro=intro, build=build, catch=catch, drive=drive, work=work, bench=bench, packed=packed, train=train,
@@ -476,15 +590,18 @@ def sections(pieces):
     return [(act, at, round(seconds / STEP)) for act, at, seconds in found]
 
 
+def played(pieces, seed=5, band=None):
+    """Every note of a cut's music on the desk, not mixed yet."""
+    score = Score(band or Band(), Desk(max(p.at + p.seconds for p in pieces), 3 * STEP), seed)
+    for act, at, steps in sections(pieces):
+        score.start, score.up = at, KEYS.get(act, 0)
+        score.ACTS[act](score, steps)
+    return score.desk
+
+
 def render(pieces, seed=5, band=None):
     """The music of a cut as stereo floats at RATE, as long as the cut."""
-    length = max(p.at + p.seconds for p in pieces)
-    desk = Desk(length)
-    score = Score(band or Band(), desk, seed)
-    for act, at, steps in sections(pieces):
-        score.start = at
-        score.ACTS[act](score, steps)
-    track = desk.mixed([(act, at, steps * STEP) for act, at, steps in sections(pieces)])
+    track = played(pieces, seed, band).mixed([(act, at, steps * STEP) for act, at, steps in sections(pieces)])
     # The music stops where the cut says so, rung out in a tenth of a second and not snapped off
     fade = int(0.1 * RATE)
     for piece in pieces:

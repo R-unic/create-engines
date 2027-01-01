@@ -182,7 +182,8 @@ that fast. The music runs at **96 beats a minute**: the crank turns three times 
 
 ## The music
 
-Bright and driving (the author, 2026-12-29): an original tune in D for a rock band with brass, written and arranged by
+Bright and driving (the author, 2026-12-29): an original tune in D for a rock band with
+saxophones and brass, written and arranged by
 Claude and played by `tools/trailer/score.py` on free recordings of real instruments. `python tools/trailer/samples.py`
 fetches them once into `run/trailer/samples/`; all are CC0, and `tools/trailer/film/credits.txt` credits their makers for the
 video's description.
@@ -191,22 +192,22 @@ It follows the cut. A piece of `film/cut.txt` marked `act=` opens a part of the 
 
 | Act | What is played |
 | --- | --- |
-| `intro` | Clean guitar and bells under the running engine, and a drum pick-up |
-| `build` | The hook on the glockenspiel, the band coming in, and a dead stop |
-| `catch` | One hit as the engine catches, then bass and a roll |
-| `drive` | Guitars, bass, drums and anvil, with no tune, so an engine can be heard over it |
-| `work` | The hook on brass, in full |
-| `bench` | A breakdown: guitar, bells and claps, gathering into a roll |
-| `packed` | The hook again, with the trombone leading it and cellos under it |
-| `train` | Drums at double time, a second tune and sawing strings, then the hook home |
+| `intro` | A clean guitar and its echo over the running engine, then two bars of the riff |
+| `build` | The tune on guitar and glockenspiel over claps, the band coming in, and a dead stop |
+| `catch` | One hit as the engine catches, then single blows with room for it between them |
+| `drive` | The riff on guitars, bass and baritone saxophone, with the anvil and no tune, so an engine can be heard over it |
+| `work` | The tune in full on two lead guitars in harmony, the horns answering in its gaps |
+| `bench` | The quiet part: guitar and echo, a slow beat and an alto saxophone, gathering into a roll |
+| `packed` | The tune on the alto over a stomp, the guitars joining it, then the riff |
+| `train` | Everything a tone higher: drums at double time, a second tune and sawing strings, then the first tune home |
 | `title` | A drummer's roll and two stabs as the mark drops, the big chord as "CREATE" lands, a few guitar notes and a last chord |
-| `tag` | Small and sly, and one button to end on |
+| `tag` | The riff on tiptoe, and one button to end on |
 
 `silent` pieces stop it. Under `engine` pieces the cut turns it down and brings the engine to a set level above it.
 
 It is mixed in `tools/trailer/desk.py`. Every recording is first brought to the same loudness (`band.py`), so a note is as loud
 as it is played; then each instrument has its own channel, with the tune in front, drums and bass behind it and the guitars at
-the sides, and each act is ridden to its own loudness. The cut takes one gain for its whole length, so nothing pumps.
+the sides, and each act is ridden to its own loudness: the train is about 7 LU over the bench. The cut takes one gain for its whole length, so nothing pumps.
 
 `python tools/trailer/film_cut.py --score OUT.wav` writes the music alone, with no take. Whether it sounds right is for the
 author's ear.
@@ -297,6 +298,17 @@ has not judged the sixth yet, and nobody has checked its sound by ear.
 The author, 2026-12-31: polish the trailer even more, and make the scene prettier. The set got its cherry trees, the lanterns over the yard, dark oak
 timbers, a brick loading bank and the light described above; the camera got its lens and goes round what it looks at. The cut gained
 the arm, the plate on the belt and the locomotive's own engine, and runs 131 s. The crusher's old piece is out of it.
+
+## The eighth take
+
+The author, 2026-12-31, on the seventh: the change from day to dusk is choppy and the sun teleports, the notice should say "my" and not
+"the author's", and the music can be better.
+
+- **The sun.** The game tells a client the time once a second, so a day run fast moves in jumps. The take now sets the time for every frame
+  drawn, and the train's shots run on from afternoon into dusk instead of each having its own hour.
+- **The music.** Written again: a riff the whole band plays, lead guitars and a saxophone for the tune where a sampled trumpet had it, the
+  players moving together instead of each being off at random, and quiet parts that are quiet. Measured for tuning, balance and
+  loudness; nobody has judged it by ear yet.
 
 It was recorded the same evening, twice: in the first the builder stood before the packed engine in the shop. What was found on the way:
 
