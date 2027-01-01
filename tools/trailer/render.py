@@ -18,9 +18,12 @@ FIT_Y = 420
 
 
 class FilterGraph:
-    """An ffmpeg filter graph as it is built up: its inputs, its chains, and the label of the picture so far."""
+    """An ffmpeg filter graph as it is built up: its inputs, its chains, and the label of the picture so far. `overlaid` is
+    added to every overlay's options and `finish` is the last filter: a cut that composes in RGB (film_teaser.py) sets
+    both, so that its colours keep their matrix."""
 
-    def __init__(self):
+    def __init__(self, overlaid="", finish="format=yuv420p"):
+        self.overlaid, self.finish = overlaid, finish
         self.inputs = []
         self.chains = []
         self.picture = "v0"
@@ -84,7 +87,7 @@ def _punch(graph, layout, piece):
     graph.chains.append(f"[moving]scale=w='trunc({width}*{grow}/2)*2':h='trunc({height}*{grow}/2)*2':eval=frame:"
                         f"flags=bicubic[pushed]")
     graph.chains.append(f"[still][pushed]overlay=x='(W-w)/2':y='(H-h)/2':eval=frame:"
-                        f"enable='lt(t,{PUNCH_SECONDS + 0.05})'[v1]")
+                        f"enable='lt(t,{PUNCH_SECONDS + 0.05})'{graph.overlaid}[v1]")
     graph.picture = "v1"
 
 
@@ -98,7 +101,7 @@ def _title(graph, piece, card):
     # Over a hook (the teaser's first frame, which a feed shows before it plays) it is there from the start
     fade_in = "" if piece.hook else "fade=t=in:st=0:d=0.12:alpha=1,"
     graph.chains.append(f"[{source}:v]format=rgba,{fade_in}fade=t=out:st={piece.dur - 1.3:.2f}:d=1.0:alpha=1[title]")
-    graph.then("v3", "[title]overlay=0:0")
+    graph.then("v3", f"[title]overlay=0:0{graph.overlaid}")
 
 
 def _caption(graph, layout, piece, png):
@@ -116,7 +119,7 @@ def _caption(graph, layout, piece, png):
     x0 = lay.caption_x - pad
     y0 = lay.size[1] - lay.letterbox - lay.caption_gap - h + pad
     x = f"{x0}-48*pow(max(0,1-(t-{s:.3f})/0.45),3)" if caption.enter else str(x0)
-    graph.then("v4", f"[cap]overlay=x='{x}':y={y0}:enable='between(t,{s:.3f},{e:.3f})'")
+    graph.then("v4", f"[cap]overlay=x='{x}':y={y0}:enable='between(t,{s:.3f},{e:.3f})'{graph.overlaid}")
 
 
 def _big(graph, layout, piece, png):
@@ -146,13 +149,13 @@ def _big(graph, layout, piece, png):
     else:
         y0 = lay.size[1] - lay.letterbox - lay.big_gap - h
     # Placed by their centre, so the pop grows out of one spot
-    graph.then("v5", f"[big]overlay=x=(W-w)/2:y='{y0}+({h}-h)/2':eval=frame:enable='between(t,{s},{e:.3f})'")
+    graph.then("v5", f"[big]overlay=x=(W-w)/2:y='{y0}+({h}-h)/2':eval=frame:enable='between(t,{s},{e:.3f})'{graph.overlaid}")
 
 
 def _end_card(graph, piece, card):
     source = graph.add_still(card, piece.dur)
     graph.chains.append(f"[{source}:v]format=rgba,fade=t=in:st={piece.end_at or 0:.3f}:d=0.25:alpha=1[endcard]")
-    graph.then("v7", "[endcard]overlay=0:0")
+    graph.then("v7", f"[endcard]overlay=0:0{graph.overlaid}")
 
 
 # The pointer to the related video: in a little after the end card, low on the left, bobbing down at the link
@@ -169,7 +172,7 @@ def _pointer(graph, piece, png):
     # Its shadow may reach a little past SAFE_BOTTOM, as the big words' does; the arrow's tip stays above it at the bottom of a bob
     base = SAFE_BOTTOM + 20 - height
     y = f"{base - POINTER_BOB}+{POINTER_BOB}*abs(sin(PI*t/{POINTER_BEAT}))"
-    graph.then("v8", f"[pointer]overlay=x={POINTER_X}:y='{y}':eval=frame:enable='gte(t,{s:.2f})'")
+    graph.then("v8", f"[pointer]overlay=x={POINTER_X}:y='{y}':eval=frame:enable='gte(t,{s:.2f})'{graph.overlaid}")
 
 
 def render_piece(ffmpeg, layout, piece, index, work, cards):
@@ -181,6 +184,19 @@ def render_piece(ffmpeg, layout, piece, index, work, cards):
         graph.chains.append(f"[0:v]fps={FPS},format=yuv420p[v0]")
     else:
         _footage(graph, layout, piece)
+    dress(graph, layout, piece, index, work, cards)
+
+    script = work / f"graph_{index:03d}.txt"
+    script.write_text(";\n".join(graph.chains), encoding="utf-8")
+    subprocess.run(ffmpeg_command(
+        ffmpeg, *graph.inputs, "-/filter_complex", str(script), "-map", "[v]", "-frames:v", str(round(piece.dur * FPS)),
+        "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "-an", str(out)),
+        check=True)
+    return out
+
+
+def dress(graph, layout, piece, index, work, cards):
+    """Everything laid over a piece's footage, which is `graph`'s picture so far; the result is [v]."""
     if piece.punch:
         _punch(graph, layout, piece)
     if LAYOUTS[layout].letterbox and piece.kind == "shot":
@@ -200,12 +216,4 @@ def render_piece(ffmpeg, layout, piece, index, work, cards):
         fades.append(f"fade=t=in:st=0:d={piece.fade_in}")
     if piece.fade_out:
         fades.append(f"fade=t=out:st={piece.dur - piece.fade_out:.3f}:d={piece.fade_out}")
-    graph.then("v", ",".join(fades + ["format=yuv420p", "setsar=1"]))
-
-    script = work / f"graph_{index:03d}.txt"
-    script.write_text(";\n".join(graph.chains), encoding="utf-8")
-    subprocess.run(ffmpeg_command(
-        ffmpeg, *graph.inputs, "-/filter_complex", str(script), "-map", "[v]", "-frames:v", str(round(piece.dur * FPS)),
-        "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", "-an", str(out)),
-        check=True)
-    return out
+    graph.then("v", ",".join(fades + [graph.finish, "setsar=1"]))

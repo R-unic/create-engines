@@ -1,0 +1,42 @@
+# The vertical teaser of the film (9:16, for YouTube Shorts and the like), cut by tools/trailer/film_teaser.py from the same
+# take as the full trailer. TrailerTeaserTest checks that every shot it names is in take.txt and long enough, that every piece
+# is a whole number of beats (0.625 s), at least 3 s long and has words, that the last is the end piece and that the whole
+# teaser keeps inside 45 s. It is cut for a feed, where a viewer decides in the first second whether to stay:
+#
+# - no title card: it opens full frame on the hero running, with words on the first frame that say what the mod is;
+# - only shots whose subject holds up in the tall window, each showing something move;
+# - every word above the bottom 28% (y 1380 of 1920), where the app draws its description;
+# - the end piece lays the title and the AI notice over the hero at night, with an arrow down to the Short's related video,
+#   which is to be set to the full trailer on upload. No fade, so it loops back into the opening.
+#
+#   <shot> <seconds> [at=<s>] [x=<0..1>[><0..1>]] [zoom=<1..2>] [lift=<x>] [act=<a>] [engine|silent] [punch] [screen] [end] | WORDS
+#
+# at=      where in the shot's usable part the piece starts (default: its middle)
+# x=       where across the 16:9 shot the 9:16 window sits, 0 the left edge, 1 the right (default 0.5); a>b slides it over
+# zoom=    takes a window that much smaller, for a small subject
+# lift=    opens up a shot that was filmed dark (film_look.py): 1 is as filmed
+# act=     the music's next part starts here (score.py)
+# engine   the music drops and the game's sound comes up; silent stops the music
+# punch    the shot comes in pushed in and settles
+# screen   the engine in the Benchtop Designer's preview, cut out of its window and laid over the shot gone soft
+# end      the end piece; its WORDS are the line under the title. Last, and only once
+# WORDS    on two lines, a small white one then a big gold one; a `/` says where the gold line starts
+
+catches       3.75  at=1.0  engine punch act=drive lift=1.25  | In Create, build / real engines
+sawmill_near  3.75  at=0.5  engine act=work lift=1.2          | New in 3.0: / two-strokes
+designer      5     at=4.5  screen                            | Design one on the / Benchtop Designer
+pack_control  3.75  at=0.75 x=0.4 act=packed lift=1.3         | Then pack it / into one block
+truck_off     3.75  at=1.5  engine punch                      | Small enough to / drive a truck
+loco_engine   3.75  at=1.0  x=0.48 engine act=train lift=1.35 | Supercharge / a two-stroke
+leaving       3.75  at=2.0  x=0.47>0.58 engine                | Haul a whole / train with it
+night_engine  5     at=0.5  x=0.62 lift=1.2 end               | 3.0, out now
+
+# The words beside the footage. The AI notice, its docs line and the links are captions.txt's, shared with the full trailer.
+vertical_pointer: Watch the|full trailer
+vertical_thumbnail: loco_engine
+vertical_thumbnail_at: 1.0
+vertical_thumbnail_x: 0.48
+vertical_title: TWO|STROKES
+vertical_sub: for Create
+vertical_badge: Update 3.0
+vertical_description: Real combustion engines for Create, now with two-strokes: build them piece by piece, design one on the Benchtop Designer, pack it into one block and put it in a truck or a locomotive. Filmed with the server setting rpmScale at 3.

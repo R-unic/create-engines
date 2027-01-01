@@ -180,6 +180,21 @@ match. The output belt is geared down so the plate is still seen, and the truck'
 that fast. The music runs at **96 beats a minute**: the crank turns three times a beat and nine cylinders fire in it. A bar is
 2.5 s.
 
+## The vertical teaser
+
+For YouTube Shorts and the like, `tools/trailer/film_teaser.py` cuts a 9:16 teaser from the same take by
+`tools/trailer/film/teaser.txt`, whose header has the rules of a cut for a feed and what each option does. It is composed on
+its own, not trimmed from the film: it opens on the hero running under "In Create, build real engines", then the sawmill's
+two-stroke, an engine drawn up on the Benchtop Designer, the packed engine, the truck, the locomotive's engine and the train,
+and ends on the title over the hero at night, with an arrow to the full trailer. It runs 32.5 s and loops.
+
+Each shot is cropped from the take's 1920x1080 picture (`x=` places the tall window), so nothing is filmed for it, at the
+price of a picture enlarged about 1.8 times; the Designer's preview is cut out of its window and enlarged more. It takes the
+film's grade and music, and the big words, end card, thumbnail and description of the vertical cuts before it
+([SMOKE.md](SMOKE.md), "The trailer"). The AI notice is `captions.txt`'s, and the description ends with the music credits.
+It writes `teaser.mp4`, `teaser.srt`, `teaser_thumbnail.png` and `teaser_description.txt` into the take's folder.
+`TrailerTeaserTest` holds the cut list to the take's shots and the rules.
+
 ## The music
 
 Bright and driving (the author, 2026-12-29): an original tune in D for a rock band with
@@ -219,7 +234,10 @@ python tools/trailer/film_take.py --proof   # plays the take in a window for pic
 python tools/trailer/film_take.py           # plays the set and records screen and sound: unlock it, leave the machine alone
 python tools/trailer/film_cut.py --sheet    # stills of every shot, to check the framing
 python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/rough.mp4
+python tools/trailer/film_teaser.py         # the vertical teaser, run/trailer/film/teaser.mp4
 ```
+
+`film_cut.py` and `film_teaser.py` take `--take DIR` for a take kept in another folder.
 
 `tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, or how far round the thing in focus it goes
 (`orbit=`), what is sharp (`focus=`, `blur=`), the jobs the people have, and

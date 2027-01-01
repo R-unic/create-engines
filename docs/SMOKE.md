@@ -552,7 +552,8 @@ python tools/trailer/record.py --post-only  # cuts the last recordings again (ne
   notice and the address of AI.md (`ai_docs_url`) in its first lines; the full description carries that address as well.
   `TrailerCoverageTest` checks the edit names real shots on the beat, has words on every piece and ends on the end piece,
   that every shot filmed for it is in it and in no other edit, and that the AI lines are there and AI.md exists;
-  `TrailerFramingTest` holds a tall shot to the window.
+  `TrailerFramingTest` holds a tall shot to the window. The film set's takes have a vertical teaser of their own
+  ([TRAILER-SCENE.md](TRAILER-SCENE.md), "The vertical teaser").
 - **The gameplay clips.** The first-person shots keep the player's hand and the item in it; the recorder hides the hotbar, the
   crosshair and the picked item's name (`ShowcaseRunHooks.onRenderGuiLayer`).
 - **The video description.** Every full cut also writes `run/trailer/description.txt` (`export.py`, so `--post-only` too): the pitch, the links, chapters from the `chapter <shot>` lines (a chapter under ten seconds long is dropped, as YouTube would ignore it), the version line and the AI notice with the address of [AI.md](AI.md). The words, links and chapters are in `captions.txt`; the Modrinth and CurseForge addresses are not there yet (`export.py` does not guess them).

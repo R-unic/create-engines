@@ -137,9 +137,9 @@ def frame(seconds):
     return round(seconds * film_look.FPS)
 
 
-def load_take():
-    meta = json.loads((TAKE / "meta.json").read_text(encoding="utf-8"))
-    listed = json.loads((TAKE / "film_shots.json").read_text(encoding="utf-8"))["shots"]
+def load_take(take=TAKE):
+    meta = json.loads((take / "meta.json").read_text(encoding="utf-8"))
+    listed = json.loads((take / "film_shots.json").read_text(encoding="utf-8"))["shots"]
     return meta, {shot["name"]: (shot["start"], shot["end"]) for shot in listed}
 
 
@@ -177,8 +177,8 @@ def soundtrack(pieces, plan, extras, meta, length, args, ffmpeg, work):
     game = np.zeros((total, 2))
     under = np.zeros(total)
     recorded = None
-    if meta.get("audio_offset") is not None and (TAKE / "game.wav").is_file():
-        recorded = read_wav(TAKE / "game.wav")
+    if meta.get("audio_offset") is not None and (args.take / "game.wav").is_file():
+        recorded = read_wav(args.take / "game.wav")
     at = 0.0
     parts = []
     # Two shots' sounds cross over one another, each running on a little past the cut
@@ -232,8 +232,8 @@ class Cutter:
 
     def __init__(self, ffmpeg, args, work):
         self.ffmpeg, self.args, self.work = ffmpeg, args, work
-        self.meta, self.shots = load_take()
-        self.raw = TAKE / "raw.mp4"
+        self.meta, self.shots = load_take(args.take)
+        self.raw = args.take / "raw.mp4"
         self.textures = film_parts.create_textures(work)
         self.files, self.heard, self.plan, self.extras = [], [], [], []
         self.length = 0.0
@@ -361,7 +361,7 @@ def cut(ffmpeg, args):
         sound = soundtrack(cutter.heard, cutter.plan, cutter.extras, cutter.meta, length, args, ffmpeg, work)
         listing = work / "pieces.txt"
         listing.write_text("".join(f"file '{f.as_posix()}'\n" for f in cutter.files), encoding="utf-8")
-        out = args.out or TAKE / "rough.mp4"
+        out = args.out or args.take / "rough.mp4"
         subprocess.run(ffmpeg_command(ffmpeg, "-f", "concat", "-safe", "0", "-i", str(listing), "-i", str(sound), "-map", "0:v",
                                       "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", str(RATE), "-t",
                                       f"{length:.3f}", "-movflags", "+faststart", str(out)), check=True)
@@ -370,9 +370,9 @@ def cut(ffmpeg, args):
         shutil.rmtree(work, ignore_errors=True)
 
 
-def sheet(ffmpeg):
+def sheet(ffmpeg, take):
     """One row for each shot of the take: its start, middle and end; six shots to a sheet."""
-    meta, shots = load_take()
+    meta, shots = load_take(take)
     work = Path(tempfile.mkdtemp(prefix="film_sheet_"))
     try:
         rows = []
@@ -381,7 +381,7 @@ def sheet(ffmpeg):
             for i, t in enumerate((begins + 0.1, (begins + ends) / 2, ends - 0.1)):
                 frame = work / f"{name}_{i}.png"
                 label = f",drawtext=fontfile='{FONT}':text='{name}':fontsize=28:fontcolor=yellow:x=8:y=8" if i == 0 else ""
-                subprocess.run(ffmpeg_command(ffmpeg, "-ss", f"{meta['offset'] + t:.3f}", "-i", str(TAKE / "raw.mp4"), "-frames:v",
+                subprocess.run(ffmpeg_command(ffmpeg, "-ss", f"{meta['offset'] + t:.3f}", "-i", str(take / "raw.mp4"), "-frames:v",
                                               "1", "-vf", "scale=640:360" + label, str(frame)), check=True)
                 frames.append(frame)
             row = work / f"row_{len(rows):02d}.png"
@@ -390,7 +390,7 @@ def sheet(ffmpeg):
             rows.append(row)
         for number, first in enumerate(range(0, len(rows), 6), 1):
             some = rows[first:first + 6]
-            out = TAKE / f"sheet_{number}.png"
+            out = take / f"sheet_{number}.png"
             if len(some) == 1:
                 shutil.copy(some[0], out)
             else:
@@ -414,6 +414,7 @@ def music_alone(path, out):
 def main():
     parser = argparse.ArgumentParser(description="Cuts a rough edit of a film take.")
     parser.add_argument("--sheet", action="store_true", help="stills of every shot instead of the cut")
+    parser.add_argument("--take", type=Path, default=TAKE, help="the folder of another take; the cut and sheets go there too")
     parser.add_argument("--no-music", action="store_true", help="the game's sound only")
     parser.add_argument("--music", help="a music file to use instead of the film's own")
     parser.add_argument("--cut", type=Path, default=CUT, help="another cut list")
@@ -425,7 +426,7 @@ def main():
         return
     ffmpeg = find_ffmpeg()
     if args.sheet:
-        sheet(ffmpeg)
+        sheet(ffmpeg, args.take)
     else:
         cut(ffmpeg, args)
 
