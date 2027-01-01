@@ -201,12 +201,12 @@ final class ShowcaseRunFilmRails {
 	private static void buffer(ServerLevel level, BlockPos at) {
 		int x = EAST_END + 1;
 		for (int side : new int[] {-1, 1}) {
-			set(level, at, x, 0, RAIL + side, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y));
+			set(level, at, x, 0, RAIL + side, axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y));
 			set(level, at, x + 1, 0, RAIL + side, stairs(Blocks.SPRUCE_STAIRS, Direction.WEST, false));
 		}
 		set(level, at, x, 0, RAIL, Blocks.GRAVEL.defaultBlockState());
 		for (int z = RAIL - 2; z <= RAIL + 2; z++)
-			set(level, at, x, 1, z, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Z));
+			set(level, at, x, 1, z, axisState(ShowcaseRunFilmHall.TIMBER, Axis.Z));
 		set(level, at, x, 2, RAIL, Blocks.LANTERN.defaultBlockState());
 	}
 
@@ -216,7 +216,7 @@ final class ShowcaseRunFilmRails {
 			set(level, at, x, 0, DOCK_EDGE, Blocks.POLISHED_ANDESITE.defaultBlockState());
 			if (level.getBlockState(at.offset(x, 0, DOCK_EDGE - 1))
 				.canBeReplaced())
-				set(level, at, x, 0, DOCK_EDGE - 1, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.X));
+				set(level, at, x, 0, DOCK_EDGE - 1, axisState(ShowcaseRunFilmHall.TIMBER, Axis.X));
 		}
 		for (int z : new int[] {DOCK_EDGE - 1, DOCK_EDGE})
 			set(level, at, DOCK_WEST - 1, 0, z, stairs(Blocks.POLISHED_ANDESITE_STAIRS, Direction.EAST, false));
@@ -224,7 +224,7 @@ final class ShowcaseRunFilmRails {
 		for (int x : new int[] {DOCK_WEST, -9, DOCK_EAST}) {
 			for (int y = 1; y <= 3; y++)
 				ShowcaseRunFilmYard.shaped(level, at.offset(x, y, DOCK_EDGE - 1), Blocks.SPRUCE_FENCE.defaultBlockState());
-			set(level, at, x, 4, DOCK_EDGE - 1, axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Z));
+			set(level, at, x, 4, DOCK_EDGE - 1, axisState(ShowcaseRunFilmHall.TIMBER, Axis.Z));
 			set(level, at, x, 4, DOCK_EDGE, stairs(Blocks.SPRUCE_STAIRS, Direction.NORTH, true));
 			set(level, at, x, 3, DOCK_EDGE, Blocks.LANTERN.defaultBlockState()
 				.setValue(LanternBlock.HANGING, true));

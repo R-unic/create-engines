@@ -16,7 +16,7 @@ WIDTH = round(WINDOW[0] * HEIGHT / WINDOW[1])
 LEFT = (SIZE[0] - WIDTH) // 2
 SHOP = "shop_near"  # the shot whose start shows the block
 SHOP_LIFT = 1.25
-BLOCK, BLOCK_WIDTH = (522, 690), 170  # where the block's top is as that shot starts, and how wide
+BLOCK, BLOCK_WIDTH = (200, 700), 300  # where the block's top is as that shot starts, and how wide
 SOFT, DIM = 15, 0.5
 DRIFT = 60  # pixels the shop slides by behind the window over a piece
 # A tooltip lies over the window's corner for as long as the dyno is open. What is under it is seen in the same recording: the

@@ -57,6 +57,7 @@ final class ShowcaseRunFilmGarden {
 		kitchenGarden(level, at);
 		jetty(level, at);
 		fallen(level, at);
+		ShowcaseRunFilmGrove.build(level, at);
 		banks(level, at);
 		meadow(level, at);
 		lane(level, at);
@@ -68,7 +69,7 @@ final class ShowcaseRunFilmGarden {
 	}
 
 	/** Where nothing may be planted: under the truck and along its way, and on the line. */
-	private static boolean kept(int x, int z) {
+	static boolean kept(int x, int z) {
 		return x >= 14 && x <= 50 && z >= -9 && z <= -1 || Math.abs(z - RAIL) <= 3;
 	}
 
@@ -77,13 +78,13 @@ final class ShowcaseRunFilmGarden {
 		return ShowcaseRunFilmYard.away(x, z) < 5 || paddock(x, z) || Math.abs(z - RAIL) <= 6;
 	}
 
-	private static boolean turf(ServerLevel level, BlockPos free) {
+	static boolean turf(ServerLevel level, BlockPos free) {
 		return level.getBlockState(free)
 			.isAir() && level.getBlockState(free.below())
 				.is(Blocks.GRASS_BLOCK);
 	}
 
-	private static void plant(ServerLevel level, BlockPos pos, Block plant) {
+	static void plant(ServerLevel level, BlockPos pos, Block plant) {
 		if (plant instanceof DoublePlantBlock)
 			DoublePlantBlock.placeAt(level, plant.defaultBlockState(), pos, Block.UPDATE_CLIENTS);
 		else
@@ -137,7 +138,7 @@ final class ShowcaseRunFilmGarden {
 				double roll = random.nextDouble();
 				if (drift.getValue(x * 0.11, z * 0.11) > 0.45 && roll < 0.45) {
 					double which = kind.getValue(x * 0.045, z * 0.045);
-					plant(level, pos, which > 0.4 ? Blocks.CORNFLOWER : which > -0.1 ? Blocks.OXEYE_DAISY : which > -0.5 ? Blocks.ALLIUM : Blocks.AZURE_BLUET);
+					plant(level, pos, which > 0.6 ? Blocks.POPPY : which > 0.3 ? Blocks.CORNFLOWER : which > -0.1 ? Blocks.OXEYE_DAISY : which > -0.5 ? Blocks.ALLIUM : Blocks.AZURE_BLUET);
 				} else if (roll < 0.4)
 					plant(level, pos, Blocks.SHORT_GRASS);
 				else if (roll < 0.46)
@@ -147,15 +148,20 @@ final class ShowcaseRunFilmGarden {
 			}
 	}
 
-	/** Short grass along either side of the truck's track, clear of its wheels. */
+	/** Short grass and small flowers along either side of the truck's track, clear of its wheels. */
 	private static void lane(ServerLevel level, BlockPos at) {
 		RandomSource random = RandomSource.create(64);
-		for (int x = 14; x <= 50; x++)
+		// The truck stands at the lane's west end, and its deck is built over the ground there
+		for (int x = 24; x <= 50; x++)
 			for (int z : new int[] {-9, -8, -2, -1}) {
 				BlockPos pos = at.offset(x, top(level, at, x, z), z);
 				if (random.nextInt(5) < 2 && turf(level, pos))
-					plant(level, pos, random.nextInt(4) == 0 ? Blocks.FERN : Blocks.SHORT_GRASS);
+					plant(level, pos, pickOne(random, Blocks.FERN, Blocks.OXEYE_DAISY, x < 30 ? Blocks.POPPY : Blocks.CORNFLOWER, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS, Blocks.SHORT_GRASS));
 			}
+	}
+
+	private static Block pickOne(RandomSource random, Block... blocks) {
+		return blocks[random.nextInt(blocks.length)];
 	}
 
 	/** The way people have trodden along the line's far side, and the planks it goes over the stream by. */

@@ -73,7 +73,7 @@ final class ShowcaseRunFilmShop {
 		// The designer stands on a bench of its own at the front, with its lamp
 		for (int x = DESIGNER.getX() - 1; x <= DESIGNER.getX(); x++)
 			set(level, at, x, 0, DESIGNER.getZ(), x == DESIGNER.getX() ? Blocks.CRAFTING_TABLE.defaultBlockState()
-				: axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y));
+				: axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y));
 		set(level, at, DESIGNER.getX() - 1, 1, DESIGNER.getZ(), Blocks.LANTERN.defaultBlockState());
 		for (int x = PACK.getX(); x < COG; x++)
 			set(level, at, x, 0, PACK.getZ(), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
@@ -89,7 +89,7 @@ final class ShowcaseRunFilmShop {
 	private static void bench(ServerLevel level, BlockPos at) {
 		int back = SAMPLE.getZ();
 		for (int x = 4; x <= 8; x++)
-			set(level, at, x, 0, back, x == 4 || x == 8 ? axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y)
+			set(level, at, x, 0, back, x == 4 || x == 8 ? axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y)
 				: stairs(Blocks.SPRUCE_STAIRS, Direction.NORTH, true));
 		set(level, at, 4, 1, back, Blocks.LANTERN.defaultBlockState());
 		set(level, at, 8, 1, back, CETwoStrokeBlocks.PORTED_CYLINDER.getDefaultState()

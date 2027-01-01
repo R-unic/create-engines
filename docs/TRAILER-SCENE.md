@@ -1,7 +1,7 @@
 # The next trailer's scene
 
 The set and the cut for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
-chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a second take of it has
+chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and seven takes of it have
 been recorded and rough cut (below). The cut ends on a title card and a small scene after it, and has its own music
 ("The music"); what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
 
@@ -28,13 +28,21 @@ ground under the machines, eases it into the hillside and fells the trees in the
 | beside the railway | Telegraph posts and wires, a signal, lamps on the viaduct, a platelayers' hut with a stove and a kitchen garden, a diesel stand, stacks of sleepers and rail, an old fence |
 | x -48 to -11, z 19 to 21 | A trodden path from the paddock's gate to the hut, over the stream by a plank footbridge |
 | x -25 to -20, z 30 | A jetty on the pool the stream ends in, with a rowing boat |
+| over the yard, x 1 to 18, z -3 to 11 | Lanterns on chains between tall posts |
+| round all of it | Cherry trees in flower between the spruces, with their petals on the grass under them: a few placed for the shots that see them, the rest strewn over the hillside |
 
 **The ground** goes from one thing to the next once: setts round the machines, cobbles, gravel, then grass, with only the truck's ruts in bare
-earth. Flowers stand in drifts of one kind. Every step in the ground has ferns or a bush over its foot, and rock where it is steep, so no bare
+earth. Flowers stand in drifts of one kind, and along the lane east of the truck. Every step in the ground has ferns or a bush over its foot, and rock where it is steep, so no bare
 side of a dirt block faces a camera.
 
+**The light.** The shader pack's options for this run only are `tools/trailer/film_shaders.txt`: lamps light in their own colour, clouds are
+round and soft, and nothing in it is so dear that a take falls short of its frames. **The lens** is the pack's depth of field, which has one
+focus for a whole run; the film's copy of the pack (`gradle/film.gradle` changes it, in the run's own folder) reads the focus and the strength
+from the game's brightness setting instead, and `ShowcaseRunFilmLens` turns that in every frame. So each shot says what is sharp and how much
+the rest softens, and can pull the focus from one thing to another.
+
 **The roofs** are all one slate, shallow over the eaves and steep to the ridge, with timber boards along the gables, and the walls are pale
-plaster between spruce timbers. Until 2026-12-30 they were copper in three stages of weathering over spruce boards, which the author
+plaster between dark oak timbers (spruce until 2026-12-31: too orange under lamps). Until 2026-12-30 the roofs were copper in three stages of weathering over spruce boards, which the author
 found ugly: no weathered copper on the set.
 
 **The buildings** have what wears and what is used on them: a small slate roof with lanterns under it over the west and north windows,
@@ -56,7 +64,7 @@ shop's Ported Cylinders on its bed. Its whole engine is one third-size packed en
 in front. The bonnet comes off, and the film shows it being fitted: the engine is bare as the job begins and shut in at its end. That takes longer
 than a shot, so the take looks into the open bay first, and its next shot begins with the sides on and the lid still off, and ends on the last
 casing and the builder coming down. The truck is loaded from the loading bank, over the boards of that side, which lie folded
-down until the last barrel is on.
+down until the last barrel is on. The bank is brick and dressed stone under a timber deck.
 
 **The sheet metal** of both is Create's Copycat Panels and Steps copying painted Engine Casings. They are three sixteenths of a block thick, so
 they close an engine in without making the vehicle wider.
@@ -129,13 +137,13 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
    and working engines built to power a factory (the author, 2026-12-30: going straight into building confused).
 2. Build it: the crank goes in, the Timing Tool sets the firing order, the Starter turns it, it runs.
 3. Tune it: governor, turbo, exhaust.
-4. Put it to work: the Create machines.
+4. Put it to work: the presses, the arm that feeds the crusher, and the plate going down the belt to the train.
 5. Two-strokes, new in 3.0: the sawmill's.
 6. The Benchtop Designer: the shop's engine drawn up on an empty one (crank, flywheel, cylinders, heads, camshaft, turbo,
    exhaust and intake), then its dyno and its test run.
 7. Packed engines: on a bench, worked by a Pack Controller, and in the truck: its engine in the open bay, the bonnet
    going on over it, and the truck driving off.
-8. Rail power: the donkey engine, and the blown two-stroke that hauls the train.
+8. Rail power: the donkey engine, the blown two-stroke with the sheets of its engine room off, and the train it hauls.
 9. The title card (`tools/trailer/film_title.py`), over the last shot as it runs on. It is put together as a machine: a bed
    of engine casings rolls in on two flywheels, the letters drop on to it hot and cool to gold, "ENGINE" in an inline six's
    firing order and "ENGINEER" in a V8's, and "CREATE" slams down on top. Then a cylinder is built on each flywheel's crank,
@@ -207,12 +215,13 @@ author's ear.
 
 ```
 python tools/trailer/film_take.py --proof   # plays the take in a window for pictures only: run/trailer/film/proof
-python tools/trailer/film_take.py           # plays the set and records screen and sound: wake the monitor, leave the machine alone
+python tools/trailer/film_take.py           # plays the set and records screen and sound: unlock it, leave the machine alone
 python tools/trailer/film_cut.py --sheet    # stills of every shot, to check the framing
 python tools/trailer/film_cut.py            # the rough cut, run/trailer/film/rough.mp4
 ```
 
-`tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, the jobs the people have, and
+`tools/trailer/film/take.txt` lists the shots: a camera in the middle of each, how far it moves, or how far round the thing in focus it goes
+(`orbit=`), what is sharp (`focus=`, `blur=`), the jobs the people have, and
 what is done on camera (the starter, the clutch, the ore gate, the truck, the donkey engine, the governor, the train leaving,
 the engine drawn up on the designer and its tabs and sliders, the Pack Controller's lever, the gasket). Its order is the order the set can be brought to
 life in, with the gasket last because the wear mode stays on from it; `film/cut.txt` puts the pieces in the trailer's order,
@@ -283,6 +292,21 @@ nothing on one that sleeps. `record.py` now says so at once, and keeps the displ
 builder and the cat both look into the camera at its end. The fifth take and its cut are kept in `run/trailer/film/take5`. The author
 has not judged the sixth yet, and nobody has checked its sound by ear.
 
+## The seventh take
+
+The author, 2026-12-31: polish the trailer even more, and make the scene prettier. The set got its cherry trees, the lanterns over the yard, dark oak
+timbers, a brick loading bank and the light described above; the camera got its lens and goes round what it looks at. The cut gained
+the arm, the plate on the belt and the locomotive's own engine, and runs 131 s. The crusher's old piece is out of it.
+
+It was recorded the same evening, twice: in the first the builder stood before the packed engine in the shop. What was found on the way:
+
+- A branch of a cherry tree held the truck fast and pushed its driver about, so the trees are pruned out of its lane and from before the cameras.
+- The sheets of the locomotive's engine room come off only once the train is put together, so its shot comes after that.
+- A take on a display that had gone to sleep gave no file at all: `record.py` now wakes the display and keeps it on.
+- The game draws some 32 to 52 frames a second while it is recorded, as in the sixth take, and lighter shader settings hardly changed that.
+
+The author has not judged it yet, and nobody has checked its sound by ear.
+
 ## Running the set
 
 `runShowcaseShaders -PshowcaseSet=film`, in a private copy of the checkout ([SMOKE.md](SMOKE.md), "The trailer", has the shader
@@ -297,7 +321,8 @@ runs, its fuel and what is aboard. `Film locomotive:`, `Film donkey:`, `Film sho
 the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT.png NAME...` puts stills side by side on one sheet.
 
 - `ShowcaseRunFilm` reads the stage and runs it; `ShowcaseRunFilmScout` finds building sites in a generated world (`scout` in the
-  stage). `ShowcaseRunFilmTake` (`-PfilmTake`) plays `take.txt` in place of the stage's stills.
+  stage). `ShowcaseRunFilmTake` (`-PfilmTake`) plays `take.txt` in place of the stage's stills, and
+  `ShowcaseRunFilmLens` is its camera's focus. The log's `Showcase film frames` lines say how many frames a second each shot was drawn at, and its longest.
 - `ShowcaseRunFilmHero` is the engine and its tank, `ShowcaseRunFilmWater` the ponds, the race, the wheel and the shaft to the starter.
 - `ShowcaseRunFilmWorks` is the line shaft, the presses and the output, `ShowcaseRunFilmWing` the ore wing's machines,
   `ShowcaseRunFilmHall` the frames and walls round both, `ShowcaseRunFilmRoofs` the roofs of all the buildings.
@@ -311,7 +336,7 @@ the other engines and what each has cut. `python tools/trailer/film_sheet.py OUT
   the way is a warning.
 - `ShowcaseRunFilmAnimals` is the paddock and its animals. `Film animals:` counts any that got out.
 - `ShowcaseRunFilmYard` is the ground, `ShowcaseRunFilmGarden` what grows on it and what people have made of it, `ShowcaseRunFilmClutter` what lies
-  about, and `ShowcaseRunFilmFittings` the small things on the buildings.
+  about, `ShowcaseRunFilmFittings` the small things on the buildings, and `ShowcaseRunFilmGrove` the cherry trees and the lanterns over the yard.
 - `ShowcaseRunFilmRails` is the track, the viaduct and the dock, `ShowcaseRunFilmLineside` what stands beside the line,
   `ShowcaseRunFilmTrain` the locomotive's frame, `ShowcaseRunFilmTrainBody` its body, `ShowcaseRunFilmTrainEngine` its engine, `ShowcaseRunFilmTrainWagons` what it
   pulls, `ShowcaseRunFilmDonkey` the engine that starts it, and `ShowcaseRunFilmTrainDriver` what assembles and drives it.

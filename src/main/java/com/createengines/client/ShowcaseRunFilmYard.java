@@ -117,7 +117,7 @@ final class ShowcaseRunFilmYard {
 	private static void bareTrunk(ServerLevel level, BlockPos top) {
 		BlockState log = level.getBlockState(top);
 		// A stripped one is a building's post
-		if (!log.is(BlockTags.LOGS) || log.is(Blocks.STRIPPED_SPRUCE_LOG) || level.getBlockState(top.above())
+		if (!log.is(BlockTags.LOGS) || log.is(ShowcaseRunFilmHall.TIMBER) || level.getBlockState(top.above())
 			.is(BlockTags.LOGS))
 			return;
 		int leaves = 0;
@@ -227,7 +227,7 @@ final class ShowcaseRunFilmYard {
 		ShowcaseRunFilmHall.frames(level, at);
 		ShowcaseRunFilmClutter.build(level, at);
 		ShowcaseRunFilmHall.lights(level, at);
-		for (int[] lamp : new int[][] {{18, CZ - 5}, {18, CZ + 6}, {1, CZ - 8}, {-8, -11}, {-32, 1}})
+		for (int[] lamp : new int[][] {{18, CZ + 6}, {-8, -11}, {-32, 1}})
 			lamp(level, at, lamp[0], lamp[1]);
 		if (!ShowcaseRunFilm.hall)
 			return;
@@ -274,7 +274,7 @@ final class ShowcaseRunFilmYard {
 		}
 	}
 
-	/** A spruce post with a lantern on an arm. */
+	/** A timber post with a lantern on an arm. */
 	static void lamp(ServerLevel level, BlockPos at, int x, int z) {
 		int top = 0;
 		while (top < 6 && level.getBlockState(at.offset(x, top, z))
@@ -285,11 +285,11 @@ final class ShowcaseRunFilmYard {
 			top--;
 		set(level, at, x, top, z, Blocks.COBBLESTONE_WALL.defaultBlockState());
 		for (int y = 1; y <= 3; y++)
-			shaped(level, at.offset(x, top + y, z), Blocks.SPRUCE_FENCE.defaultBlockState());
+			shaped(level, at.offset(x, top + y, z), Blocks.DARK_OAK_FENCE.defaultBlockState());
 		int arm = z < CZ ? 1 : -1;
-		shaped(level, at.offset(x, top + 4, z), Blocks.SPRUCE_FENCE.defaultBlockState());
-		shaped(level, at.offset(x, top + 4, z + arm), Blocks.SPRUCE_FENCE.defaultBlockState());
-		shaped(level, at.offset(x, top + 4, z), Blocks.SPRUCE_FENCE.defaultBlockState());
+		shaped(level, at.offset(x, top + 4, z), Blocks.DARK_OAK_FENCE.defaultBlockState());
+		shaped(level, at.offset(x, top + 4, z + arm), Blocks.DARK_OAK_FENCE.defaultBlockState());
+		shaped(level, at.offset(x, top + 4, z), Blocks.DARK_OAK_FENCE.defaultBlockState());
 		set(level, at, x, top + 3, z + arm, Blocks.LANTERN.defaultBlockState()
 			.setValue(LanternBlock.HANGING, true));
 	}

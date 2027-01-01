@@ -202,11 +202,11 @@ final class ShowcaseRunFilmRoofs {
 		for (int a : part.frames())
 			for (int c : new int[] {-3, 0, 3})
 				for (int y = part.beam() + 1; y < part.height(a, c); y++)
-					place(level, part.pos(at, a, y, c), axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y));
+					place(level, part.pos(at, a, y, c), axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y));
 		for (int a = part.from() + 1; a < part.to(); a++) {
 			BlockPos column = part.pos(BlockPos.ZERO, a, 0, 0);
 			if (part.halves(column.getX(), column.getZ()) == highest(column.getX(), column.getZ()))
-				place(level, part.pos(at, a, part.height(a, 0) - 1, 0), axisState(Blocks.STRIPPED_SPRUCE_LOG, part.along()
+				place(level, part.pos(at, a, part.height(a, 0) - 1, 0), axisState(ShowcaseRunFilmHall.TIMBER, part.along()
 					.getAxis()));
 		}
 	}
@@ -222,7 +222,7 @@ final class ShowcaseRunFilmRoofs {
 				if (out != 1)
 					continue;
 				boolean corner = x != 0 && z != 0;
-				BlockState post = axisState(Blocks.STRIPPED_SPRUCE_LOG, Axis.Y);
+				BlockState post = axisState(ShowcaseRunFilmHall.TIMBER, Axis.Y);
 				level.setBlock(foot, corner ? post : Blocks.SPRUCE_PLANKS.defaultBlockState(), Block.UPDATE_ALL);
 				if (corner)
 					level.setBlock(foot.above(), post, Block.UPDATE_ALL);

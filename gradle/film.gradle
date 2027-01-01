@@ -17,3 +17,42 @@ if (project.findProperty('showcaseSet') == 'film' && !project.hasProperty('witho
         }
     }
 }
+
+// The film's own shader settings (tools/trailer/film_shaders.txt), and a lens: the pack has one focus for a whole run, so the run's copy of it
+// reads the focus and the strength of the blur from the game's brightness setting, which client/ShowcaseRunFilmLens turns in every shot. Only the copy in the run's
+// own game folder is changed. This comes after build.gradle's block has put the pack there, since that is applied later and its doFirst runs first.
+if (project.findProperty('showcaseSet') == 'film') {
+    def filmPacksDir = file('run/showcase-shaders/shaderpacks')
+    def filmPackOptions = file('tools/trailer/film_shaders.txt')
+    tasks.matching { it.name == 'runShowcaseShaders' }.configureEach {
+        doFirst {
+            def changes = [
+                'shaders/lib/common.glsl': ['float vsBrightness = clamp(screenBrightness, 0.0, 1.0);', 'float vsBrightness = 1.0;'],
+                'shaders/program/composite3.glsl': ['float coc = clamp(abs(lViewPos0 * 0.005 - pow2(vsBrightness)), 0.0, 0.1) * WB_DOF_I * 0.03;',
+                    'float coc = min(abs(1.0 - floor(screenBrightness * 1024.0) / 8.0 / max(lViewPos0, 0.5)), 3.0) * fract(screenBrightness * 1024.0);'],
+            ]
+            def pack = filmPacksDir.listFiles().find { it.name.endsWith('.zip') }
+            new File(filmPacksDir, "${pack.name}.txt").text = filmPackOptions.text
+            def whole = new java.util.zip.ZipInputStream(new ByteArrayInputStream(pack.bytes))
+            def out = new java.util.zip.ZipOutputStream(new FileOutputStream(pack))
+            def changed = 0
+            for (def entry = whole.nextEntry; entry != null; entry = whole.nextEntry) {
+                byte[] bytes = whole.readAllBytes()
+                def change = changes[entry.name]
+                if (change != null) {
+                    def text = new String(bytes, 'UTF-8')
+                    if (!text.contains(change[0]))
+                        throw new GradleException("the shader pack's ${entry.name} is not the one the film's lens was made for")
+                    bytes = text.replace(change[0], change[1]).getBytes('UTF-8')
+                    changed++
+                }
+                out.putNextEntry(new java.util.zip.ZipEntry(entry.name))
+                out.write(bytes)
+                out.closeEntry()
+            }
+            out.close()
+            if (changed != changes.size())
+                throw new GradleException('the shader pack has not the files the film\'s lens changes')
+        }
+    }
+}
