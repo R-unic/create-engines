@@ -36,7 +36,7 @@ subtitle: Combustion engines for Create
 outro: Create: Engine Engineer
 outro_sub: Modrinth | CurseForge
 outro_links: Links in the description
-outro_notice: Built with AI: nearly all of this mod, its sounds and models, and this trailer's music were made by an AI (Claude) at the author's direction.
+outro_notice: Built with AI: nearly all of this mod, its sounds and models, and this trailer's music were made by an AI (Claude) at my direction.
 
 ai_docs: How AI is used: docs/AI.md on GitHub (R-unic/create-engines)
 ai_docs_url: https://github.com/R-unic/create-engines/blob/master/docs/AI.md

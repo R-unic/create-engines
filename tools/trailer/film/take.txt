@@ -53,7 +53,7 @@ at 0.0 lift
 # The donkey engine turns the locomotive's long enough to start it; the train is put together while the designer's screen hides it
 mark builder away
 work fitter oil 1
-shot donkey        10   -10.5  4    7.8   48  24   55   push=0.6 orbit=10 focus=4 time=9000
+shot donkey        10   -10.5  4    7.8   48  24   55   push=0.6 orbit=10 focus=4 time=10300>10500
 at 1.0 donkey on
 # -- What 3.0 adds
 work builder design
@@ -114,26 +114,26 @@ shot holds          6    12    5.5  10.5  132  12   60   push=-3 rise=1.5 orbit=
 work fitter send
 shot output_dusk    5    -2.2  7.6  5.2    8  45   48   push=0.4 focus=6 blur=0.07 time=12300
 work builder lamps 1
-shot wide_dusk      6    36   18   -22     50  22   70   orbit=12 focus=36 blur=0.03 time=12500>12900
+shot wide_dusk      6    36   18   -22     50  22   70   orbit=12 focus=36 blur=0.03 time=12350>12900
 shot whole_train    6     1    6    36    180   6   70   slide=4 time=12200
 # The locomotive's own engine, running, with the sheets of its engine room off. They come off only once the train is put together
 open locomotive
-shot loco_engine    6   -13    5    20    172  14   52   orbit=14 focus=4.5 blur=0.06 time=9000
+shot loco_engine    6   -13    5    20    172  14   52   orbit=14 focus=4.5 blur=0.06 time=11100>11300
 shut locomotive
 mark builder locomotive
 shot cab            5   -29    4    20   -127   0   45  orbit=10 focus=7 time=12200
 work fitter farewell
 mark cat            -18    1    11.6  -20  sit
-shot leaving        7   -41    3.2  12.6  -80   2   65   focus=22>9 time=12300
+shot leaving        7   -41    3.2  12.6  -80   2   65   focus=22>9 time=11850>12050
 at 0.5 leave 4
-shot crossing       8   -70   14    42    143  18   60   turn=14 time=12500
+shot crossing       8   -70   14    42    143  18   60   turn=14 time=12150>12400
 shot ahead          5   -17    2.5   0    -90   2   55   eye=chase push=1 time=12400
-shot over           6    18   12   -16     48  27   70   eye=chase rise=2 time=12600
+shot over           6    18   12   -16     48  27   70   eye=chase rise=2 time=12450>12650
 
 # -- Night
 work builder rounds
 mark cat             10.5  1     1.6  150  sit
-shot hero_dusk     14    15.2  5.2  -6     41  11   55   push=2 orbit=12 focus=10 blur=0.06 time=13000
+shot hero_dusk     14    15.2  5.2  -6     41  11   55   push=2 orbit=12 focus=10 blur=0.06 time=12850>13050
 shot night_engine   6     0.5  4.8   2.5  -65   6   55   push=2 orbit=10 focus=3>7 time=18000
 
 # -- After the title: one turn too many. Last, for the wear mode stays on from here

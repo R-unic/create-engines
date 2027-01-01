@@ -38,7 +38,15 @@ LIBRARIES = {
     )),
     "guitars": Library("sfzinstruments/karoryfer.black-and-green-guitars", "b3b3249d37dc977a1a297bd2dc053e6d9b6b805c", (
         r"Samples/(black|green)/stac/staccato_[a-g]b?[345]_rr[12]\.wav",
-        r"Samples/(black|green)/ord/twang_[a-g]b?[345]_f_rr[12]\.wav",
+        r"Samples/(black|green)/ord/twang_[a-g]b?[3456]_f_rr[12]\.wav",
+        r"Samples/green/hammer/hammer_[a-g]b?[456]_rr[12]\.wav",
+    )),
+    "baritone": Library("sfzinstruments/karoryfer.bear-sax", "7abb3c652525a15dfac80e1b5dfbba9964ee568f", (
+        r"Samples/[a-g]b?[123]_vl[34]_rr\d\.wav",
+        r"Samples/[a-g]b?[123]_looped_f\.wav",
+    )),
+    "alto": Library("sfzinstruments/karoryfer.weresax", "a4d756b21d2a573aca0d840cce7e71ba5effd4c6", (
+        r"Samples/alto/[a-g]b?[234]_f_rr[12]_cnd\.wav",
     )),
     "bass": Library("sfzinstruments/karoryfer.black-and-blue-basses", "6e7d674cdb41be7a54dbccb15472401ad01099b9", (
         r"Samples/darkblack/reg/darkblack_[a-g]b?[123]_(f|mf)_rr[12]\.wav",
