@@ -1,5 +1,13 @@
 package com.createengines.ponder;
 
+import java.util.List;
+import java.util.concurrent.atomic.AtomicReference;
+
+import com.createengines.content.pack.PackCasing;
+import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackedDesign;
+import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.content.pack.SentDesign;
 import com.createengines.content.pack.controller.PackControllerBlock;
 import com.createengines.content.starter.StarterBlock;
 import com.createengines.registry.CEBlocks;
@@ -10,19 +18,69 @@ import com.simibubi.create.content.kinetics.base.DirectionalKineticBlock;
 import com.simibubi.create.content.kinetics.base.RotatedPillarKineticBlock;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
 
+import net.createmod.ponder.api.level.PonderLevel;
 import net.createmod.ponder.api.scene.SceneBuilder;
 import net.createmod.ponder.api.scene.SceneBuildingUtil;
 import net.createmod.ponder.api.scene.Selection;
 import net.createmod.catnip.math.Pointing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** The designer, its plans and the Packed Engine: a design running at a fraction of its size. Text here is the English source; datagen writes it to the lang file. */
 public final class PackScenes {
 
+	/** The speed the page's pack runs at once it is cranked. */
+	private static final int CATCHES_AT = 48;
+	/** Where the crankshaft that drives the shaft stands in the page's design, counted from its lowest corner. */
+	private static final BlockPos OUTPUT = new BlockPos(2, 0, 1);
+	/** The box the page's full-size engine stands in. */
+	private static final BlockPos FROM = new BlockPos(1, 1, 2);
+	private static final BlockPos TO = new BlockPos(3, 3, 4);
+
 	private PackScenes() {
+	}
+
+	/** The page's full-size engine as it stands, as a design a pack can be seen to hold. */
+	private static PackedDesign capture(PonderLevel level) {
+		List<BlockPos> blocks = BlockPos.betweenClosedStream(FROM, TO)
+			.filter(pos -> !level.getBlockState(pos)
+				.isAir())
+			.map(BlockPos::immutable)
+			.toList();
+		return PackedDesign.seen(level, blocks);
+	}
+
+	/** Sends the page's pack what a server would send of one holding the design, its crank turning at {@code turning}. */
+	private static void hold(CreateSceneBuilder scene, BlockPos at, AtomicReference<PackedDesign> design, float turning) {
+		scene.addInstruction(ponderScene -> {
+			PonderLevel level = ponderScene.getWorld();
+			if (!(level.getBlockEntity(at) instanceof PackedEngineBlockEntity pack))
+				return;
+			CompoundTag tag = new CompoundTag();
+			tag.putInt("PackSize", PackSize.THIRD.ordinal());
+			tag.putFloat("Turning", turning);
+			// Where in the design the shaft leaves, for the run that joins it to the shaft outside
+			tag.putLong("ShaftFrom", OUTPUT.asLong());
+			SentDesign.put(tag, "Look", design.get()
+				.save());
+			PackCasing.of(design.get(), PackSize.THIRD, OUTPUT, Direction.EAST)
+				.save(tag);
+			pack.readClient(tag, level.registryAccess());
+		});
+		plug(scene, at);
+	}
+
+	/** Joins what stands against the pack to the engine inside, which a pack in the world looks to do by itself. */
+	private static void plug(CreateSceneBuilder scene, BlockPos at) {
+		scene.addInstruction(ponderScene -> {
+			if (ponderScene.getWorld()
+				.getBlockEntity(at) instanceof PackedEngineBlockEntity pack)
+				pack.fittings()
+					.look();
+		});
 	}
 
 	public static void designer(SceneBuilder builder, SceneBuildingUtil util) {
@@ -164,19 +222,14 @@ public final class PackScenes {
 			.at(2, 1, 3);
 		BlockPos shaft = util.grid()
 			.at(3, 1, 3);
+		// The page first shows an engine at full size, then the pack that holds that very engine
+		Selection engine = util.select()
+			.fromTo(FROM, TO);
+		SceneHelpers.setThrow(scene, util.select()
+			.position(2, 1, 3), SceneHelpers.THROW_HALF_TURN);
 		scene.world()
-			.setBlock(pack, CEPackBlocks.PACKED_ENGINE.getDefaultState()
-				.setValue(DirectionalKineticBlock.FACING, Direction.EAST), false);
-		scene.world()
-			.setBlock(shaft, AllBlocks.SHAFT.getDefaultState()
-				.setValue(RotatedPillarKineticBlock.AXIS, Direction.Axis.X), false);
-		Selection both = util.select()
-			.fromTo(2, 1, 3, 3, 1, 3);
-		scene.world()
-			.showSection(both, Direction.DOWN);
-		scene.world()
-			.setKineticSpeed(both, 48);
-		scene.idle(20);
+			.showSection(engine, Direction.DOWN);
+		scene.idle(50);
 
 		scene.overlay()
 			.showText(130)
@@ -185,7 +238,27 @@ public final class PackScenes {
 			.pointAt(util.vector()
 				.topOf(pack))
 			.placeNearTarget();
-		scene.idle(140);
+		scene.idle(30);
+
+		AtomicReference<PackedDesign> design = new AtomicReference<>();
+		scene.addInstruction(ponderScene -> design.set(capture(ponderScene.getWorld())));
+		scene.world()
+			.hideSection(engine, Direction.UP);
+		scene.idle(20);
+		scene.world()
+			.setBlocks(engine, Blocks.AIR.defaultBlockState(), false);
+		scene.world()
+			.setBlock(pack, CEPackBlocks.PACKED_ENGINE.getDefaultState()
+				.setValue(DirectionalKineticBlock.FACING, Direction.EAST), false);
+		scene.world()
+			.setBlock(shaft, AllBlocks.SHAFT.getDefaultState()
+				.setValue(RotatedPillarKineticBlock.AXIS, Direction.Axis.X), false);
+		hold(scene, pack, design, 0);
+		Selection both = util.select()
+			.fromTo(2, 1, 3, 3, 1, 3);
+		scene.world()
+			.showSection(both, Direction.DOWN);
+		scene.idle(90);
 
 		BlockPos starter = util.grid()
 			.at(2, 1, 2);
@@ -209,6 +282,9 @@ public final class PackScenes {
 		scene.world()
 			.setKineticSpeed(cranking, 32);
 		scene.idle(20);
+		hold(scene, pack, design, CATCHES_AT);
+		scene.world()
+			.setKineticSpeed(both, CATCHES_AT);
 		scene.overlay()
 			.showText(130)
 			.attachKeyFrame()
@@ -244,6 +320,7 @@ public final class PackScenes {
 		scene.world()
 			.showSection(util.select()
 				.position(controller), Direction.NORTH);
+		plug(scene, pack);
 		scene.idle(10);
 		scene.overlay()
 			.showText(130)

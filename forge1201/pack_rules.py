@@ -21,6 +21,8 @@ FILE_RULES = [
     (PACK + 'PackedDesign.java', r'target\.handleUpdateTag\(PackedPositions\.absolute\(entry\.data\(\), corner, size\), template\.registryAccess\(\)\);',
      'target.handleUpdateTag(PackedPositions.absolute(entry.data(), corner, size));'),
     (PACK + 'PackedEngineBlockEntity.java', r'readPacked\(packed, level\.registryAccess\(\)\);', 'readPacked(packed);'),
+    # 1.20.1's readClient takes no registries
+    (BASE + 'ponder/PackScenes.java', r'pack\.readClient\(tag, level\.registryAccess\(\)\);', 'pack.readClient(tag);'),
     # 1.20.1 asks the block entity for a fluid handler; there are no block capabilities
     (PACK + 'PackStores.java', r'return level\.getCapability\(Capabilities\.FluidHandler\.BLOCK, pos, null\);',
      'return level.getBlockEntity(pos) == null ? null : level.getBlockEntity(pos)\n\t\t\t.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.FLUID_HANDLER)\n\t\t\t.resolve()\n\t\t\t.orElse(null);'),

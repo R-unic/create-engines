@@ -23,6 +23,7 @@ import net.createmod.catnip.animation.AnimationTickHolder;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.createmod.catnip.render.CachedBuffers;
 import net.createmod.catnip.render.SuperByteBuffer;
+import net.createmod.ponder.api.level.PonderLevel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -75,17 +76,24 @@ public class PackedEngineRenderer extends SafeBlockEntityRenderer<PackedEngineBl
 		ms.scale(scale, scale, scale);
 		miniature.blocks(ms, buffer, light);
 
-		// A pack on a moving structure is kept far away from where it is seen
-		if (Minecraft.getInstance()
-			.getCameraEntity() != null && SableCompat.worldPosition(pack.getLevel(), pack.getBlockPos())
-				.closerThan(Minecraft.getInstance()
-					.getCameraEntity()
-					.position(), MOVING_PARTS_WITHIN)) {
+		if (near(pack)) {
 			turn(view, pack.turning());
 			miniature.parts(ms, buffer, light);
 		}
 		ms.popPose();
 		PackFittingRenderer.draw(pack, from, ms, buffer, light);
+	}
+
+	/** Whether the camera is close enough for the moving parts. A Ponder page's pack is in no world, so it is always close. */
+	private static boolean near(PackedEngineBlockEntity pack) {
+		if (pack.getLevel() instanceof PonderLevel)
+			return true;
+		// A pack on a moving structure is kept far away from where it is seen
+		return Minecraft.getInstance()
+			.getCameraEntity() != null && SableCompat.worldPosition(pack.getLevel(), pack.getBlockPos())
+				.closerThan(Minecraft.getInstance()
+					.getCameraEntity()
+					.position(), MOVING_PARTS_WITHIN);
 	}
 
 	/** Each block of the drive line at its own share of the crank's speed, which is all its renderer poses it by. */

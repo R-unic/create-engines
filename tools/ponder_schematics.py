@@ -853,6 +853,21 @@ write_schematic("blueprint", (6, 6, 6), [
     (2, 4, 3, ce("cylinder_head"), head("up")),
 ])
 
+# The Packed Engine's page: a small twin at full size, which the scene then packs into one block (PackScenes.packedEngine)
+write_schematic("packed_engine", (6, 6, 6), [
+    (1, 1, 3, ce("crank_throw"), axis("x")),
+    (2, 1, 3, ce("crank_throw"), axis("x")),
+    (3, 1, 3, ce("crankshaft"), axis("x")),
+    (1, 2, 3, ce("cylinder"), cylinder("up")),
+    (2, 2, 3, ce("cylinder"), cylinder("up")),
+    (1, 3, 3, ce("cylinder_head"), head("up")),
+    (2, 3, 3, ce("cylinder_head"), head("up")),
+    (1, 3, 2, ce("intake_manifold"), pipe("east", "south")),
+    (2, 3, 2, ce("intake_manifold"), pipe("west", "south")),
+    (1, 3, 4, ce("exhaust_manifold"), pipe("north", "east")),
+    (2, 3, 4, ce("exhaust_manifold"), pipe("north", "west")),
+])
+
 # The Ported Cylinder's page: a crankcase engine, then the blower, its drive and the camshaft of the blown one
 write_schematic("two_stroke", (7, 6, 7), [
     (1, 1, 3, ce("crankshaft"), axis("x")),
