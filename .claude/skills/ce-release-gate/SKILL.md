@@ -49,8 +49,10 @@ description: Run the Create Engines release gate and fill in the sign-off record
 - **`runSmokeAudit --rerun verifyClientSmoke`:** `--rerun` goes after the run task, or Gradle reports UP-TO-DATE and
   rereads the old report. Likewise, an UP-TO-DATE `check` runs no tests, so use `unit check` after docs edits.
 - **`jarServer` in a `.claude/worktrees` copy** needs `-PserverInstall=`.
-- **Heap:** each block state costs the client about 4 KB, so a new property on a block with thousands of states costs tens
-  of MB (the 2.6 and 2.8 heap scares). Compare with the last record (634 MB at 2.5.0, about 700 MB at 2.8.0).
+- **Heap:** each block state cost the client about 4 KB up to 3.0, so a new property on a block with thousands of states
+  cost tens of MB (the 2.6 and 2.8 heap scares). 3.0's compact neighbour tables (`state.CompactStates`) take about 1.5 KB of
+  that off; the rest (the state, its model's name, its wrapper) still grows with each property. Compare with the last record
+  (634 MB at 2.5.0, about 700 MB at 2.8.0, 724 MB at 3.0.0 after the tables).
 - **Sound bench:** it sets its own recorder hiss level. An untrusted run shows as "holes filled with zeros".
 - **Uploads:** Modrinth and CurseForge use `fail-mode: skip`, so a green Publish does not prove the upload. Check both
   pages. Modrinth's public API has answered 404 since 2.2.0: the author's to check.

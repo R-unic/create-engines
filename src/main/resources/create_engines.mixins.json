@@ -15,7 +15,8 @@
     "KineticLentStressMixin",
     "KineticNetworkLentMixin",
     "ModConfigSpecMixin",
-    "PlayerAdvancementsMixin"
+    "PlayerAdvancementsMixin",
+    "StateHolderMixin"
   ],
   "client": [
     "BasinGoggleMixin"

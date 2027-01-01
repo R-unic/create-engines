@@ -1600,6 +1600,14 @@ list of IDs are in each release's record (`docs/releases/`) and changelog (`docs
   models are on the 1.4 list. The states of a block share one baked model (`client.SharedCasingModels`), one more for each
   casing over a pipe: a multipart has a single break-particle sprite, its first part's, so a pipe lists its own parts first
   and the cased states are wrapped to break in their casing.
+- **Block states' neighbour tables (3.0).** Vanilla builds each block state a table, with its own key maps, of the states one
+  value away from it. For the mod's 53,000 states (the Rotor Housing, the four cylinders and the pipe family have most) that
+  was 99 MB of heap on client and server. `state.CompactStates` replaces each, as it is built (`mixin.StateHolderMixin`), with
+  a `state.NeighbourTable` that holds only where the state stands in its block's `state.StateGrid`: 16 MB, measured by building
+  every definition again and reading the heap after collection (the client audit's settled heap fell from 802 MB to 724 MB).
+No state, property or saved value changes, and only blocks of
+  the mod's own classes are touched. FerriteCore does the same for every block by overwriting the method, so `MixinGate`
+  leaves the mixin out beside it. A new property still costs heap elsewhere (the state, its model's name, its wrapper).
 - **1.3, the Refinery.** The numbers live in `engine.sim` as plain Java and are tested without Minecraft:
   `ColumnShape` finds the column from any part (a square of Reboilers 1 to 3 wide, layers of Column Sections, a layer of
   Condensers, at most 32 section layers, a `Fault` for why it did not form), `RefiningColumn` does one column's work a tick

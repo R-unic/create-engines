@@ -569,6 +569,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - New look, **a redrawn mod icon**: the same piston, rod and crank throw, rendered again from the parts as they are now.
   The rod's big end visibly clamps the crank pin, the crank's pieces are edged so they read when small, and the flames
   and smoke on the piston are gone.
+- Better, **less memory**: the mod's block states use about 80 MB less of the game's memory, on a client and on a server.
+  Nothing about a block, a world or a build changes. With FerriteCore installed there is no difference, as it already saves
+  this for every mod.
 
 ## Changelog for 2.10.0
 
