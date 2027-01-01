@@ -487,6 +487,16 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		return summary;
 	}
 
+	@Override
+	public float publishedCapacity() {
+		return publishedCapacity;
+	}
+
+	@Override
+	public float networkStress() {
+		return stress;
+	}
+
 	private void offer(float speed, float capacity, float load) {
 		// A falling capacity follows its load down and a rising one goes up ahead of it, or the line would be overstressed
 		// between the two

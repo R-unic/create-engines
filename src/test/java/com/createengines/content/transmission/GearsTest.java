@@ -51,6 +51,41 @@ class GearsTest {
 		}
 	}
 
+	/**
+	 * Create checks a shaft beside the box by converting its speed back to the input side, in floats and with no tolerance.
+	 * A hair above the input there turns the box round on its own output, and at maxRotationSpeed breaks the shaft
+	 * (SilverThorn, 2026-12-31).
+	 */
+	@Test
+	void aSpeedSentThroughAGearAndBackNeverComesOutFaster() {
+		double[][] configured = { { Gears.DEFAULT_LOWEST_RATIO, Gears.DEFAULT_REVERSE_RATIO }, { 6, 2 }, { 7.3, 0.7 },
+			{ 1.9999, 2.0001 }, { Gears.MAX_RATIO, Gears.MIN_REVERSE_RATIO } };
+		try {
+			for (double[] ratios : configured) {
+				Gears.configure(ratios[0], ratios[1]);
+				for (int gear = Gears.FIRST; gear <= Gears.REVERSE; gear++) {
+					float modifier = Gears.speedModifier(gear);
+					assertEquals(1 / Gears.ratio(gear), Math.abs(modifier), 1e-3 / Gears.ratio(gear), "Gear " + gear);
+					for (int speed = 1; speed <= 20_000; speed++)
+						assertReturns(gear, speed, modifier);
+					// Between whole speeds too: what another box or a geared pack sends
+					for (float speed = 1.0137f; speed < 20_000; speed *= 1.0007f)
+						assertReturns(gear, speed, modifier);
+				}
+			}
+		} finally {
+			Gears.configure(Gears.DEFAULT_LOWEST_RATIO, Gears.DEFAULT_REVERSE_RATIO);
+		}
+	}
+
+	/** The two products as RotationPropagator works them out: speed × modifier, then that × (1 / modifier). */
+	private static void assertReturns(int gear, float speed, float modifier) {
+		float out = speed * modifier;
+		float back = out * (1 / modifier);
+		if (Math.abs(back) > speed)
+			throw new AssertionError("Gear " + gear + " turns " + speed + " rpm into " + back + " on the way back");
+	}
+
 	@Test
 	void neutralPassesNothingAndReverseTurnsBack() {
 		assertEquals(0, Gears.speedModifier(Gears.NEUTRAL));

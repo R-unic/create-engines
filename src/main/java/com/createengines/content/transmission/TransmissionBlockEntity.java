@@ -9,6 +9,7 @@ import com.createengines.advancement.Milestone;
 import com.createengines.advancement.Operators;
 import com.createengines.content.GoggleLines;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
+import com.createengines.engine.EngineOutput;
 import com.createengines.engine.FlickerBudget;
 import com.createengines.engine.LoadedBlocks;
 import com.createengines.engine.Signals;
@@ -285,7 +286,7 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 			updateGear();
 			return;
 		}
-		CrankshaftBlockEntity engine = engine();
+		EngineOutput engine = engine();
 		if (engine == null)
 			return;
 		double speed = Math.abs(engine.getTheoreticalSpeed());
@@ -302,8 +303,8 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 		}
 	}
 
-	/** The primary crankshaft of the engine driving this block, found by following the drive back to its source. */
-	private @Nullable CrankshaftBlockEntity engine() {
+	/** The primary crankshaft, or the packed engine, driving this block, found by following the drive back to its source. */
+	private @Nullable EngineOutput engine() {
 		KineticBlockEntity at = this;
 		for (int steps = 0; steps < MAX_WALK && at != null; steps++) {
 			if (at instanceof CrankshaftBlockEntity crank) {
@@ -312,6 +313,9 @@ public class TransmissionBlockEntity extends SplitShaftBlockEntity {
 					return main;
 				return crank;
 			}
+			// A packed engine's block: it has no crankshaft on this network
+			if (at instanceof EngineOutput packed)
+				return packed;
 			if (at.source == null)
 				return null;
 			at = LoadedBlocks.blockEntity(level, at.source) instanceof KineticBlockEntity next ? next : null;

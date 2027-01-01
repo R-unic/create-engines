@@ -463,6 +463,11 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **firing intervals of cylinders that fire together**: goggles and the Benchtop Designer counted them as 720° apart
   instead of 0° (two pairs read `720° / 360° / 720° / 360°`, now `0° / 360° / 0° / 360°`). The sneaking goggles' hint for a
   rough engine blames the spacing whenever two fire together. Reported by Levi.
+- Fixed, **a Transmission that broke its line or crashed the server in some gears**: Create converts the speed past the box
+  back again to check it, and in most gears a rounding slip made some speeds come out a hair above the input. With the input
+  at Create's `maxRotationSpeed` that broke the shaft after the box, and which gears did it changed with the limit. At lower
+  speeds the box could end up driven by its own output, which in testing crashed the server with a stack overflow. Gear
+  speeds move by a few millionths at most. Reported by SilverThorn.
 - Fixed, **a Transmission that left its redstone gear**: with a chunk beside it not loaded, it took its signal for gone and
   shifted to the gear on its panel. It now holds its gear until it can read the signal.
 - Fixed, **the mod's own flywheels behind a shaft led to no engine**: with a shaft between it and the crank, a Dynamometer, Black

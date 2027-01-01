@@ -30,15 +30,39 @@ public final class Gears {
 	/** The smallest reverse ratio taken: below it the reverse output would turn faster than a float can say. */
 	public static final double MIN_REVERSE_RATIO = 0.01;
 
-	/** Input turns per output turn, by position. Neutral has none. Replaced whole by {@link #configure}. */
-	private static volatile double[] ratios = build(DEFAULT_LOWEST_RATIO, DEFAULT_REVERSE_RATIO);
+	/**
+	 * By position: input turns per output turn, and the signed output speed over input speed that the network is given. Neutral
+	 * has neither.
+	 */
+	private record Table(double[] ratios, float[] modifiers) {
+	}
 
-	private static double[] build(double lowest, double reverse) {
-		double[] table = new double[POSITIONS];
+	/** Replaced whole by {@link #configure}. */
+	private static volatile Table table = build(DEFAULT_LOWEST_RATIO, DEFAULT_REVERSE_RATIO);
+
+	private static Table build(double lowest, double reverse) {
+		double[] ratios = new double[POSITIONS];
 		for (int gear = FIRST; gear <= TOP; gear++)
-			table[gear] = Math.round(lowest * Math.pow(1 / lowest, (gear - FIRST) / (double) (TOP - FIRST)) * 100) / 100d;
-		table[REVERSE] = reverse;
-		return table;
+			ratios[gear] = Math.round(lowest * Math.pow(1 / lowest, (gear - FIRST) / (double) (TOP - FIRST)) * 100) / 100d;
+		ratios[REVERSE] = reverse;
+		float[] modifiers = new float[POSITIONS];
+		for (int gear = FIRST; gear < POSITIONS; gear++)
+			modifiers[gear] = (gear == REVERSE ? -1 : 1) * neverFaster(ratios[gear]);
+		return new Table(ratios, modifiers);
+	}
+
+	/**
+	 * 1 / ratio as a float, stepped up by as little as it takes for a speed sent through it and back to come out no faster
+	 * than it went in. Create checks a shaft beside the box by converting its speed back to the input side, as
+	 * {@code (speed * m) * (1 / m)} in floats with no tolerance: a hair above the input turns the box round to be driven by its
+	 * own output, and with the input at {@code maxRotationSpeed} breaks the shaft. That cannot happen for any speed when m is
+	 * a power of two, or when {@code m * (1f / m)} is no more than 1 - 2^-25. The step is a few millionths at most.
+	 */
+	private static float neverFaster(double ratio) {
+		float modifier = (float) (1 / ratio);
+		while ((Float.floatToIntBits(modifier) & 0x7FFFFF) != 0 && (double) modifier * (double) (1f / modifier) > 1 - 0x1p-25)
+			modifier = Math.nextUp(modifier);
+		return modifier;
 	}
 
 	/**
@@ -49,7 +73,7 @@ public final class Gears {
 	public static void configure(double firstGear, double reverse) {
 		double lowest = firstGear > 1 && firstGear <= MAX_RATIO ? firstGear : DEFAULT_LOWEST_RATIO;
 		double back = reverse >= MIN_REVERSE_RATIO && reverse <= MAX_RATIO ? reverse : DEFAULT_REVERSE_RATIO;
-		ratios = build(lowest, back);
+		table = build(lowest, back);
 	}
 
 	private Gears() {
@@ -67,16 +91,12 @@ public final class Gears {
 
 	/** Output speed over input speed: 0 in neutral, negative in reverse. */
 	public static float speedModifier(int position) {
-		int clamped = clamp(position);
-		if (clamped == NEUTRAL)
-			return 0;
-		float modifier = (float) (1 / ratios[clamped]);
-		return clamped == REVERSE ? -modifier : modifier;
+		return table.modifiers()[clamp(position)];
 	}
 
 	/** Input turns per output turn, 0 in neutral. */
 	public static double ratio(int position) {
-		return ratios[clamp(position)];
+		return table.ratios()[clamp(position)];
 	}
 
 	public static boolean isForward(int position) {
