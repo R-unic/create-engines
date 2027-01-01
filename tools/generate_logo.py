@@ -4,11 +4,12 @@ Run from the repository root: python tools/generate_logo.py [output_dir]
 The parts are rendered from the mod's own models (cylinder/forged_piston, cylinder/rod and crank_throw/block) with the mod's own
 textures, in the inventory view, using the depth-buffered renderer of tools/preview_models.py at 3x supersampling. The crank
 throw is turned so its shaft runs along the piston's pin and its pin sits in the rod's big end, as it does in an engine.
+The rod, its big end and the piston's brass band are drawn heavier than the models have them, so they read in a mod list.
 Create's shaft and casing textures are read out of Create's jar in the Gradle cache. Around the parts: contact shadows where one
-part sits close in front of another, a warm light from the top left and a cool fill, a rim light, a dark outline, a spotlight on
-the blueprint and a cast shadow. The parts are centred by their mass, not their bounding box. Pure Python, because this machine
-has no Pillow. Writes icon.png (512x512) and logo.png (256x256); without an argument they go to build/logo/.
-See docs/LISTING.md for where the two PNGs go.
+part sits close in front of another, dark edges between parts, a warm light from the top left and a cool fill, a rim light, a
+white outline, a spotlight on the blueprint and a cast shadow. The parts are centred by their mass, not their bounding box.
+Pure Python, so it needs no packages. Writes icon.png (512x512) and logo.png (256x256); without an argument they go to
+build/logo/. See docs/LISTING.md for where the two PNGs go.
 """
 import glob
 import math
@@ -31,15 +32,10 @@ R_OUT = 256 - MARGIN   # the disc's outer radius, in output pixels
 R_IN = R_OUT - 17      # the blueprint's radius, inside the rim
 LIMIT = R_IN - 5       # nothing the parts draw, outline and particles included, may reach further than this from the centre
 REACH = 222            # how far from the centre the parts' farthest corner may be, in output pixels
-CRANK = True
 CRANK_DEGREES = 140   # the crank angle from top dead centre: 0 is straight up, so the rod and piston stand in one line
 CORNER_RADIUS = 11     # output pixels: how much the silhouette's corners are rounded
-EMBERS = True          # square flame particles above the crown
-SMOKE = True           # pale square puffs above the embers
-OUTLINE = 3.0          # output pixels of dark outline around the parts
+OUTLINE = 3.0          # output pixels of white outline around the parts
 GLOSS = 1.0            # strength of the sheen on upward faces
-RIM = "white"          # the disc's rim: "white", or "brass" with rivets, as on Create's own blocks
-COG = False            # a cogwheel pressed into the blueprint behind the parts
 SPOT = 0.2            # strength of the spotlight in the middle of the disc
 VIGNETTE = 0.6         # how far the blueprint darkens toward the rim, under the parts only
 GRID = 1.0             # strength of the blueprint grid
@@ -52,14 +48,17 @@ TINT = {"up": (1.03, 1.01, 0.97), "east": (1.02, 1.0, 0.98), "west": (0.94, 0.98
         "north": (0.92, 0.96, 1.07), "down": (0.9, 0.95, 1.08)}
 TONE = 0.72            # exponent applied to the texture's brightness: below 1 lifts the shadows
 
-NAVY = (14, 28, 60)
 SEAM = (12, 20, 44)
 EDGE = (206, 214, 228)    # the soft light edge of the disc, so it does not look cut out with a black line
 GLOW = (246, 249, 253)     # the outline round the parts, which keeps them apart from the blue
 COPPER_RAMP = ((58, 24, 12), (170, 78, 36), (232, 128, 62), (255, 196, 128))   # the conrod, so it stands out from the crank
 TEXTURE_DETAIL = 0.55      # how much of each texture's pixel-level detail is kept: less reads better when the picture is small
-GROUP_GAIN = (1.28, 1.15, 1.0)   # crank, rod and piston: the lighter crank and rod stand off the dark piston by tone
-RING_BOOST = 2.0           # the brass rings are drawn this much thicker than the model's, so they show as bands
+GROUP_GAIN = (1.04, 1.15, 1.04)  # crank, rod and piston: the crank stays low enough that its pale faces keep their texture
+BAND_BOOST = 2.6           # the brass band is drawn this much thicker than the model's, so it shows as a band
+ROD_BOOST = 1.35           # the rod is drawn this much stouter than the model's
+BIG_END = (2.9, 2.5)       # half the width and height of the rod's big end: wider than the crank pin, so it visibly clamps it
+EDGE_JUMP = 0.4            # how far in front (model pixels) a box of the same part must stand to get a dark edge
+PINHOLE = 150              # a gap in the silhouette smaller than this (output pixels) is shadow, not something to outline
 SATURATION = 1.28          # the parts' colours are pushed a little so they still read when the picture is small
 CONTRAST = 1.14
 WHITE = (244, 246, 250)
@@ -132,9 +131,9 @@ def shading(n):
 
 def parts():
     """(model, offset, point transform, normal transform), in the order they are loaded."""
-    crank = [("crank_throw/block", (0, 0, 0), crank_point, crank_normal)] if CRANK else []
-    return crank + [("cylinder/rod", (0, 0, 0), rod_point, rod_normal),
-                    ("cylinder/forged_piston", (0, GUDGEON[1] - 0.5, 0), identity, identity)]   # the pin is centred at y = 0.5
+    return [("crank_throw/block", (0, 0, 0), crank_point, crank_normal),
+            ("cylinder/rod", (0, 0, 0), rod_point, rod_normal),
+            ("cylinder/forged_piston", (0, GUDGEON[1] - 0.5, 0), identity, identity)]   # the pin is centred at y = 0.5
 
 
 def raw(p):
@@ -168,13 +167,19 @@ def create_root(out):
     return root
 
 
-def boxed(element, offset):
-    """An element's from and to with the part's offset, the brass rings thickened about their middle."""
+def boxed(path, element, offset):
+    """An element's from and to with the part's offset, the brass band and the rod drawn heavier about their middles."""
     f = [element["from"][i] + offset[i] for i in range(3)]
     t = [element["to"][i] + offset[i] for i in range(3)]
-    if all(spec["texture"] == "#ring" for spec in element["faces"].values()):
-        middle, half = (f[1] + t[1]) / 2, (t[1] - f[1]) / 2 * RING_BOOST
+    if all(spec["texture"] == "#band" for spec in element["faces"].values()):
+        middle, half = (f[1] + t[1]) / 2, (t[1] - f[1]) / 2 * BAND_BOOST
         f[1], t[1] = middle - half, middle + half
+    if path == "cylinder/rod":
+        if element["from"][1] < 0:   # the big end, the one box that reaches below the crank pin's centre
+            f[0], t[0], f[1], t[1] = 8 - BIG_END[0], 8 + BIG_END[0], -BIG_END[1], BIG_END[1]
+        else:
+            for i in (0, 2):
+                f[i], t[i] = 8 + (f[i] - 8) * ROD_BOOST, 8 + (t[i] - 8) * ROD_BOOST
     return f, t
 
 
@@ -195,7 +200,7 @@ def render_part(root, shift=(0.0, 0.0), reach=None):
     corners = []
     for path, offset, point, _ in parts():
         for element in load_model(path)["elements"]:
-            f, t = boxed(element, offset)
+            f, t = boxed(path, element, offset)
             for face in element["faces"]:
                 corners += [raw(point(c)) for c in quad(face, f, t)[0]]
     xs, ys = [c[0] for c in corners], [c[1] for c in corners]
@@ -218,7 +223,7 @@ def render_part(root, shift=(0.0, 0.0), reach=None):
         for element in data["elements"]:
             element_id += 1
             group_of[element_id] = group
-            f, t = boxed(element, offset)
+            f, t = boxed(path, element, offset)
             for face, spec in element["faces"].items():
                 pts = [project(point(p)) for p in quad(face, f, t)[0]]
                 area = (pts[1][0] - pts[0][0]) * (pts[3][1] - pts[0][1]) - (pts[1][1] - pts[0][1]) * (pts[3][0] - pts[0][0])
@@ -326,14 +331,19 @@ def contact_shadows(image, depth, ident):
 
 
 def seams(image, depth, ident, group_of):
-    """A dark line along the edge of a part where it passes in front of another part, so the parts read as separate shapes
-    even when the picture is small."""
-    reach = int(2.2 * SS)
+    """A dark line along the edge of a part where it passes in front of another part, and a thinner, fainter one where a box
+    of a part stands well in front of another box of it, so the shapes stay separate when the picture is small."""
+    reach, thin = int(2.2 * SS), int(1.4 * SS)
     for y in range(reach, W - reach):
         row, zrow, irow = image[y], depth[y], ident[y]
         for x in range(reach, W - reach):
-            if row[x] is None:
+            if row[x] is None or not irow[x]:   # nothing, or a filled pinhole, which belongs to no box
                 continue
+            for nx, ny in ((x + thin, y), (x - thin, y), (x, y + thin), (x, y - thin)):
+                other = ident[ny][nx]
+                if other and other != irow[x] and group_of[other] == group_of[irow[x]] and depth[ny][nx] > zrow[x] + EDGE_JUMP:
+                    row[x] = tuple(c * 0.45 for c in row[x])
+                    break
             for nx, ny in ((x + reach, y), (x - reach, y), (x, y + reach), (x, y - reach)):
                 other = ident[ny][nx]
                 if other and group_of[other] != group_of[irow[x]] and depth[ny][nx] > zrow[x] + 0.05:
@@ -353,53 +363,26 @@ def gloss(image, upward):
                     row[x] = tuple(min(255.0, c * k + (k - 1) * 70) for c in row[x])
 
 
-def inside(top, along, lateral, size):
-    """A particle's centre, in output pixels, pulled back down the axis until the whole square is inside the frame."""
-    ux, uy = math.sin(math.radians(TILT)), -math.cos(math.radians(TILT))
-    vx, vy = -uy, ux
-    pull = 0.66
-    while True:
-        cx = top[0] / SS + ux * along * pull + vx * lateral
-        cy = top[1] / SS + uy * along * pull + vy * lateral
-        if pull < 0.05 or math.hypot(cx - SIZE / 2, cy - SIZE / 2) + size * 0.7 + 4 <= LIMIT:
-            return cx, cy
-        pull -= 0.03
-
-
-def embers(image, project):
-    """Square embers rising from the piston crown along the part's axis, like the mod's flame particles: flat squares with a
-    hot core and a dark edge, smaller the further they rise."""
-    top = project((8, 6 + GUDGEON[1] - 0.5, 8))
-    ux, uy = math.sin(math.radians(TILT)), -math.cos(math.radians(TILT))
-    vx, vy = -uy, ux
-    seed = 7
-    for step, (along, lateral, size) in enumerate(((46, -8, 17), (74, 30, 13), (62, -40, 10), (104, 10, 10), (92, -26, 7), (128, 38, 7),
-                                                    (118, -14, 5), (146, 12, 5))):
-        cx, cy = inside(top, along, lateral, size * 1.35)
-        hot = (255, 236, 150) if step % 3 else (255, 206, 96)
-        half = size * 1.35 * SS / 2
-        for y in range(int(cy * SS - half) - 3, int(cy * SS + half) + 4):
-            for x in range(int(cx * SS - half) - 3, int(cx * SS + half) + 4):
-                if not (0 <= x < W and 0 <= y < W):
-                    continue
-                dx, dy = abs(x + 0.5 - cx * SS), abs(y + 0.5 - cy * SS)
-                if dx <= half and dy <= half:
-                    image[y][x] = hot if max(dx, dy) < half * 0.55 else (244, 150, 52)
-
-
-def smoke(image, project):
-    """Pale square puffs drifting up past the embers, like the mod's exhaust particles."""
-    top = project((8, 6 + GUDGEON[1] - 0.5, 8))
-    ux, uy = math.sin(math.radians(TILT)), -math.cos(math.radians(TILT))
-    vx, vy = -uy, ux
-    for along, lateral, size in ((70, 4, 30), (104, -20, 24), (134, 16, 19), (160, -6, 14)):
-        cx, cy = inside(top, along, lateral, size)
-        half = size * SS / 2
-        for y in range(int(cy * SS - half), int(cy * SS + half) + 1):
-            for x in range(int(cx * SS - half), int(cx * SS + half) + 1):
-                if 0 <= x < W and 0 <= y < W:
-                    edge = max(abs(x + 0.5 - cx * SS), abs(y + 0.5 - cy * SS)) > half * 0.78
-                    image[y][x] = (170, 182, 204) if edge else (226, 234, 246)
+def fill_pinholes(image):
+    """Fills the specks of background left between boxes with shadow; the outline would otherwise paint them white."""
+    seen = bytearray(W * W)
+    for start in range(W * W):
+        if seen[start] or image[start // W][start % W] is not None:
+            continue
+        seen[start] = 1
+        gap, open_ = [start], [start]
+        while open_:
+            at = open_.pop()
+            y, x = divmod(at, W)
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                to = ny * W + nx
+                if 0 <= nx < W and 0 <= ny < W and not seen[to] and image[ny][nx] is None:
+                    seen[to] = 1
+                    gap.append(to)
+                    open_.append(to)
+        if len(gap) < PINHOLE * SS * SS:
+            for at in gap:
+                image[at // W][at % W] = SEAM
 
 
 def row_masks(image):
@@ -472,37 +455,6 @@ def finish(image):
             x += 1
 
 
-BRASS_DARK, BRASS_LIGHT = (112, 64, 38), (255, 228, 132)
-
-
-def rim_colour(u, v, r):
-    """The disc's rim, between R_IN + 2 and R_OUT - 3."""
-    if RIM == "white":
-        return WHITE
-    angle = math.atan2(v - SIZE / 2, u - SIZE / 2)
-    # brass, lit from the top left like the parts
-    lit = 0.5 + 0.5 * math.cos(angle - math.radians(225))
-    base = tuple(BRASS_DARK[i] + (BRASS_LIGHT[i] - BRASS_DARK[i]) * (0.25 + 0.75 * lit) for i in range(3))
-    # twelve rivets
-    step = math.pi / 6
-    index = round(angle / step)
-    cx, cy = SIZE / 2 + (R_OUT - 9) * math.cos(index * step), SIZE / 2 + (R_OUT - 9) * math.sin(index * step)
-    d = math.hypot(u - cx, v - cy)
-    if d < 4.4:
-        if d > 3.3:
-            return (70, 38, 24)
-        bright = 0.5 - 0.5 * ((u - cx) + (v - cy)) / 6
-        return tuple(BRASS_DARK[i] + (BRASS_LIGHT[i] - BRASS_DARK[i]) * (0.55 + 0.45 * bright) for i in range(3))
-    return base
-
-
-def cogwheel(u, v, r):
-    """Whether a point is inside the cogwheel pressed into the blueprint."""
-    angle = math.atan2(v - SIZE / 2, u - SIZE / 2)
-    tooth = math.cos(14 * angle) > -0.2
-    return 74 < r < (198 if tooth else 176)
-
-
 def backdrop(x, y):
     """The blueprint disc at one supersampled position: RGB, or None outside the disc."""
     u, v = (x + 0.5) / SS, (y + 0.5) / SS
@@ -512,13 +464,11 @@ def backdrop(x, y):
     if r > R_OUT - 3:
         return EDGE
     if r > R_IN + 2:
-        return rim_colour(u, v, r)
+        return WHITE
     if r > R_IN:
         return (26, 66, 134)
     lift = SPOT * (1 - (r / R_IN) ** 1.6)    # a soft spotlight in the middle
     colour = tuple(c + (255 - c) * lift for c in BLUE)
-    if COG and cogwheel(u, v, r):
-        colour = tuple(c * 0.86 for c in colour)
     for coord in (u, v):   # a fine grid with a heavier line every fourth, lines centred on 32i - 16
         i = round((coord + 16) / 32)
         d = abs(coord - (i * 32 - 16))
@@ -587,17 +537,6 @@ def write_png(path, rows):
     print("wrote", path)
 
 
-VARIANTS = {
-    "01-classic": {},
-    "02-brass-rim": {"RIM": "brass", "SPOT": 0.22, "EMBERS": True},
-    "03-night-shift": {"BLUE": (14, 30, 72), "NAVY": (6, 12, 34), "SPOT": 0.3, "GRID": 1.5, "EMBERS": True, "GLOSS": 1.4},
-    "04-chunky": {"CORNER_RADIUS": 15, "OUTLINE": 2.8, "TILT": 26, "GLOSS": 1.5, "CRANK_DEGREES": 80},
-    "05-cog": {"COG": True, "CRANK_DEGREES": 125, "TILT": 40, "SPOT": 0.2},
-    "06-exhaust": {"EMBERS": True, "SMOKE": True, "CRANK_DEGREES": 140, "TILT": 24, "RIM": "brass"},
-}
-OPTIONS = ("VIGNETTE", "TILT", "CRANK_DEGREES", "CORNER_RADIUS", "EMBERS", "SMOKE", "OUTLINE", "GLOSS", "RIM", "COG", "SPOT", "GRID", "BLUE", "NAVY")
-
-
 def render(root):
     """The whole picture for the current options, at W x W."""
     mechanism()
@@ -605,6 +544,7 @@ def render(root):
     reach = REACH
     for _ in range(4):
         first = render_part(root, (0.0, 0.0), reach)[0]
+        fill_pinholes(first)
         round_corners(first)
         finish(first)
         cx, cy, far = frame(first)
@@ -613,58 +553,22 @@ def render(root):
             break
         reach /= need
     part, depth, ident, upward, project, group_of = render_part(root, (W / 2 - cx, W / 2 - cy), reach)
+    fill_pinholes(part)
     round_corners(part)
     contact_shadows(part, depth, ident)
     seams(part, depth, ident, group_of)
     gloss(part, upward)
-    if SMOKE:
-        smoke(part, project)
-    if EMBERS:
-        embers(part, project)
     finish(part)
     return compose(part)
 
 
-def sheet(pictures, path):
-    """A contact sheet of the variants at half size, three across, each labelled."""
-    from preview_models import label
-    half, columns = SIZE // 2, 3
-    rows = -(-len(pictures) // columns)
-    canvas = [[(34, 38, 44)] * (columns * half) for _ in range(rows * half)]
-    for index, (name, rgba) in enumerate(pictures):
-        ox, oy = (index % columns) * half, (index // columns) * half
-        for y in range(half):
-            for x in range(half):
-                px = [rgba[2 * y + dy][2 * x + dx] for dy in (0, 1) for dx in (0, 1)]
-                alpha = sum(p[3] for p in px) / 1020
-                colour = [sum(p[i] * p[3] for p in px) / max(1, sum(p[3] for p in px)) for i in range(3)]
-                canvas[oy + y][ox + x] = tuple(int(colour[i] * alpha + canvas[oy + y][ox + x][i] * (1 - alpha)) for i in range(3))
-        label(canvas, name.upper(), ox + 6, oy + 6)
-    write_png(path, [[p + (255,) for p in row] for row in canvas])
-
-
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    out = args[0] if args else "build/logo"
+    """Writes icon.png and logo.png into the folder given, or build/logo."""
+    out = sys.argv[1] if len(sys.argv) > 1 else "build/logo"
     os.makedirs(out, exist_ok=True)
-    root = create_root(out)
-    if "--variants" not in sys.argv:
-        image = render(root)
-        write_png(os.path.join(out, "icon.png"), downsample(image, SS))
-        write_png(os.path.join(out, "logo.png"), downsample(image, SS * 2))
-        return
-    folder = os.path.join(out, "variants")
-    os.makedirs(folder, exist_ok=True)
-    defaults = {name: globals()[name] for name in OPTIONS}
-    pictures = []
-    for name, options in VARIANTS.items():
-        globals().update(defaults)
-        globals().update(options)
-        rgba = downsample(render(root), SS)
-        write_png(os.path.join(folder, name + ".png"), rgba)
-        pictures.append((name, rgba))
-    globals().update(defaults)
-    sheet(pictures, os.path.join(folder, "sheet.png"))
+    image = render(create_root(out))
+    write_png(os.path.join(out, "icon.png"), downsample(image, SS))
+    write_png(os.path.join(out, "logo.png"), downsample(image, SS * 2))
 
 
 main()

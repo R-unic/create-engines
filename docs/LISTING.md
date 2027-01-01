@@ -551,6 +551,9 @@ changes how an existing engine behaves says so in its changelog. More on
   middle dips with each gulp of air, quicker as the engine turns faster. It moves in a Packed Engine's miniature and in the
   Benchtop Designer's test run too. Its outline is unchanged. Resource packs that replace its block model need the two new
   moving parts.
+- New look, **a redrawn mod icon**: the same piston, rod and crank throw, rendered again from the parts as they are now.
+  The rod's big end visibly clamps the crank pin, the crank's pieces are edged so they read when small, and the flames
+  and smoke on the piston are gone.
 
 ## Changelog for 2.10.0
 
