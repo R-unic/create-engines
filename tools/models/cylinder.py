@@ -5,10 +5,11 @@ from models.core import BRASS, CASING, GLASS, IRON, IRON_BLOCK, box, write
 
 # --- cylinder, rod -------------------------------------------------------------------------------------------------
 
-def glass_panels():
-    """A pane in each side, set between the corner posts and the rims, so the bore is enclosed but still visible."""
-    return [box((3, 2, 1), (13, 14, 2), "glass"), box((3, 2, 14), (13, 14, 15), "glass"),
-            box((1, 2, 3), (2, 14, 13), "glass"), box((14, 2, 3), (15, 14, 13), "glass")]
+def glass_panels(low=2):
+    """A pane in each side, set between the corner posts and the rims, so the bore is enclosed but still visible. low is
+    where the panes start: above the port collar of a Ported Cylinder."""
+    return [box((3, low, 1), (13, 14, 2), "glass"), box((3, low, 14), (13, 14, 15), "glass"),
+            box((1, low, 3), (2, 14, 13), "glass"), box((14, low, 3), (15, 14, 13), "glass")]
 
 
 def cylinder():

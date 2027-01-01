@@ -210,6 +210,31 @@ def painted(*pieces, metal=None):
     return rows
 
 
+def port_collar(metal, lit, shade, corner, floor):
+    """The collar of a Ported Cylinder: three upright ports with their corners rounded off. Only columns 3 to 12 of rows 9
+    to 12 show, between the posts and between the collar's lip and sill, so the rest is plain metal. lit, shade, corner
+    and floor are steps of the metal's ramp; a port is darker than any of them."""
+    steps = [OXIDE[0]] + metal
+
+    def row(between, port):
+        a, b = "%x" % (between + 1), "0" if port is None else "%x" % (port + 1)
+        return a + (b + b + a) * 3
+
+    rows = [[steps[lit + 1]] * SIZE for _ in range(SIZE)]
+    lines = (row(shade, corner), row(lit, None), row(lit, None), row(lit + 1, floor))
+    for y, line in enumerate(painted((3, 9, lines), metal=steps)[9:13]):
+        rows[9 + y][3:13] = line[3:13]
+    return rows
+
+
+def port_collar_iron():
+    return port_collar(IRON, 7, 5, 3, 2)
+
+
+def port_collar_brass():
+    return port_collar(BRASS, 8, 6, 3, 2)
+
+
 def intake_flange():
     """The bolted flange of an intake pipe. Top left, 9 by 9: its face, a lit rim and a rivet in each corner. Under it, 9
     by 2: its edge. The models say which patch each face shows."""
@@ -1106,7 +1131,8 @@ def main():
                           ("flywheel_enamel", flywheel_enamel), ("ceramic", ceramic), ("screen", screen), ("column_glow", column_glow), ("heat_wrap", heat_wrap),
                           ("grille", grille), ("pleats", pleats), ("filter_cloth", filter_cloth), ("filter_casing", filter_casing),
                           ("filter_casing_side", filter_casing_side),
-                          ("finned_core", finned_core), ("coil_can", coil_can)):
+                          ("finned_core", finned_core), ("coil_can", coil_can),
+                          ("port_collar", port_collar_iron), ("port_collar_brass", port_collar_brass)):
         write_png("block/" + name, painter())
     fluid("thin_still", thin_still, 16, 32, 2, THIN_LEVELS)
     fluid("thin_flow", thin_flow, 32, 32, 2, THIN_LEVELS)
