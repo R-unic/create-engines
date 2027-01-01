@@ -185,6 +185,11 @@ changes how an existing engine behaves says so in its changelog. More on
 - [Design notes](https://github.com/R-unic/create-engines/blob/master/docs/DESIGN.md): how the simulation works
 ```
 
+## Changelog for 3.0.1
+
+- Fix, **the Benchtop Designer could crash the game with Modern UI installed**: a problem too long for its row in the
+  list, ending in "...", stopped the game as soon as it was drawn. Longer translations, such as Russian, met it sooner.
+
 ## Changelog for 3.0.0
 
 - Change (creative tab only), **a tidier creative tab**: six sections become eight, each family of items starting a row of
