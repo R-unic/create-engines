@@ -19,7 +19,7 @@ FADERS = dict(kick=(3.5, 0.02), snare=(3.0, 0.12), toms=(2.5, 0.12), cymbals=(-3
               percussion=(-2.0, 0.14))
 # act: its loudness in LUFS
 ACTS = dict(intro=-19.5, build=-18.5, catch=-15.5, drive=-16.5, work=-14.5, bench=-20.5, packed=-15.0, train=-13.0,
-            title=-14.0, tag=-20.0)
+            title=-14.0, sting=-14.0, tag=-20.0)
 # channel: how much of it an echo gives back, each repeat softer and duller than the last
 ECHOES = dict(clean=0.38, solo_high=0.2, solo_low=0.2, alto=0.2)
 CEILING = 0.84

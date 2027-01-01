@@ -17,7 +17,7 @@ import org.junit.jupiter.api.Test;
 /**
  * The film's vertical teaser (tools/trailer/film/teaser.txt, cut by film_teaser.py) names shots the take films and asks no
  * more of one than it holds, and keeps the rules of a cut for a feed: on the beat, nothing under 3 s, words on every piece,
- * the end piece last, and short.
+ * the end piece last and long enough for its title card, and short.
  */
 class TrailerTeaserTest {
 
@@ -25,6 +25,8 @@ class TrailerTeaserTest {
 	/** A beat of the film's music, 96 a minute (score.py). */
 	private static final double BEAT = 0.625;
 	private static final double LONGEST = 45;
+	/** The tall title card runs this long before the cat has looked round (film_title_tall.py). */
+	private static final double END_CARD = 7.5;
 
 	@Test
 	void theTeaserFitsTheTakeAndKeepsItsRules() throws IOException {
@@ -57,6 +59,8 @@ class TrailerTeaserTest {
 			assertTrue(halves.length == 2 && !halves[1].isBlank(), "A piece of teaser.txt has no words: " + piece);
 			assertEquals(i == pieces.size() - 1, List.of(fields).contains("end"),
 					"The end piece of teaser.txt must be the last, and only the last: " + piece);
+			if (i == pieces.size() - 1)
+				assertTrue(seconds >= END_CARD, "The end piece of teaser.txt is too short for its title card: " + piece);
 			total += seconds;
 		}
 		assertTrue(total <= LONGEST, "The teaser runs " + total + " s, past " + LONGEST);

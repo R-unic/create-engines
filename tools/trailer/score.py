@@ -554,6 +554,31 @@ class Score:
         self.bass(last, max(4, steps - last), bass_note("D"), 0.8)
         self.drum("kick", last, 0.7)
 
+    def sting(self, steps):
+        """The title's hits again at twice the pace, for the teaser's end card (film_title_tall.py): a stab on beats one and
+        two, the big chord as "CREATE" lands on three, then a light beat under the running cylinders to a last chord."""
+        for i in range(4):
+            self.drum("snare", i, 0.2 + 0.1 * i)
+        self.bass(0, 3, bass_note("A"), 0.7)
+        self.stab(4, "A", 3, 0.8)
+        self.stab(8, "C", 3, 0.85)
+        self.swell(12, 6)
+        self.stab(12, "D", 12, 1.0)
+        self.solo(12, "A5:12", ("D", "D"), 12, 0.95)
+        self.desk.add("gong", self.when(12), self.band.gong.hit(0.9))
+        self.pad(12, max(4, steps - 12), "D", 0.8)
+        last = max(16, steps - 8)
+        for i in range(24, last, 4):
+            self.drum("kick", i, 0.5)
+            self.perc("clap", i + 2, 0.45)
+        for at, long, note in phrase("F#5:3 G5:3 A5:4"):
+            if 28 + at < last:
+                self.pick(28 + at, max(long, 4), note - 12, 0.75, 0.0)
+        for n, (interval, pan) in enumerate(((0, -0.4), (7, 0.1), (12, 0.4), (16, 0.0))):
+            self.pick(last + 0.12 * n, max(4, steps - last), 50 + interval, 0.8, pan)
+        self.bass(last, max(4, steps - last), bass_note("D"), 0.8)
+        self.drum("kick", last, 0.7)
+
     def tag(self, steps):
         """After the title: the riff on tiptoe, baritone and bass, while the engine is pushed too far, and one button to end on."""
         sly = "D3:1 r:2 D3:1 F3:1 F#3:1 r:2 A3:1 r:2 G3:1 F3:1 D3:1 r:2"
@@ -570,7 +595,7 @@ class Score:
         self.stab(steps - 8, "D", 4, 0.9)
 
     ACTS = dict(intro=intro, build=build, catch=catch, drive=drive, work=work, bench=bench, packed=packed, train=train,
-                title=title, tag=tag)
+                title=title, sting=sting, tag=tag)
 
 
 def sections(pieces):

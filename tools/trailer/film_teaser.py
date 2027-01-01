@@ -1,6 +1,7 @@
 """The film's vertical teaser (9:16, for YouTube Shorts and the like), cut from a film take (film_take.py) by the pieces of
 film/teaser.txt: each shot graded as the film is and cropped to a tall window, big words over it, the game's sound over the
-music (score.py), and an end piece with the title, the AI notice and an arrow to the full trailer.
+music (score.py), and an end piece where the film's title machine is put together again, tall (film_title_tall.py), with the
+AI notice and an arrow to the full trailer.
 
     python tools/trailer/film_teaser.py [--take DIR] [--no-music] [--music FILE]
 
@@ -16,13 +17,14 @@ import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
-import cards
 import film_cut
 import film_look
 import film_screen
+import film_thumbnail
+import film_title_tall
 import render
 import score
-from export import vertical_thumbnail, write_srt, write_vertical_description
+from export import write_srt, write_vertical_description
 from media import HERE, ffmpeg_command, find_ffmpeg
 from plan import Piece, Shot, Take, read_captions
 
@@ -32,7 +34,6 @@ SIZE = (1080, 1920)
 WINDOW = 608  # how wide the 9:16 window out of a 1920x1080 frame is
 # The engine in the Designer's preview in a 1920x1080 recording (x, y, width, height), and how far down the teaser it is laid
 PREVIEW, PREVIEW_Y = (601, 230, 460, 400), 170
-END_AT = 0.3  # seconds into the end piece its card comes in
 
 
 class Line(NamedTuple):
@@ -121,20 +122,18 @@ def footage(graph, raw, start, line):
 
 
 def piece_file(ffmpeg, work, index, line, raw, start, said):
-    """Renders one piece with its words, or for the end piece its card and pointer."""
+    """Renders one piece with its words, or for the end piece the title card over its footage."""
     out = work / f"teaser_{index:02d}.mp4"
     graph = render.FilterGraph(overlaid=":format=gbrp", finish=film_look.TO_YUV)
     footage(graph, raw, start, line)
-    end_cards = {}
     if line.end:
-        end_cards = {"end": work / "end.png", "pointer": work / "pointer.png"}
-        cards.card_image(line.words, "tall", end_cards["end"], notice=said["outro_notice"], docs=said["ai_docs"], overlay=True,
-                         shade=140)
-        cards.pointer(said["vertical_pointer"], end_cards["pointer"])
+        graph.chains.append("[v0]format=rgb24[card]")
+        picture = (*graph.inputs, "-filter_complex", ";".join(graph.chains), "-map", "[card]")
+        film_title_tall.render(ffmpeg, picture, line.seconds, line.words, said["vertical_pointer"], out)
+        return out
     # The words are on the first frame of the teaser, which a feed shows before it plays, and pop in on each cut after
-    piece = Piece(kind="shot", name=line.name, dur=line.seconds, mix="", big=None if line.end else line.words,
-                  hook=index == 0, punch=line.punch, end=line.end, end_at=END_AT if line.end else None, pointer=line.end)
-    render.dress(graph, "tall", piece, index, work, end_cards)
+    piece = Piece(kind="shot", name=line.name, dur=line.seconds, mix="", big=line.words, hook=index == 0, punch=line.punch)
+    render.dress(graph, "tall", piece, index, work, {})
     script = work / f"graph_{index:02d}.txt"
     script.write_text(";\n".join(graph.chains), encoding="utf-8")
     subprocess.run(ffmpeg_command(ffmpeg, *graph.inputs, "-/filter_complex", str(script), "-map", "[v]", "-frames:v",
@@ -149,10 +148,13 @@ def cut(ffmpeg, args, work):
     raw = args.take / "raw.mp4"
     take = Take(raw=str(raw), offset=meta["offset"], audio=None, audio_offset=0.0)
     shots = {name: Shot(name, begins, ends, take) for name, (begins, ends) in listed.items()}
+    if args.thumbnail:
+        film_thumbnail.thumbnail(ffmpeg, said, shots, work, args.take / "teaser_thumbnail.png")
+        return
     missing = sorted({line.name for line in lines} - shots.keys())
     if missing:
         sys.exit(f"teaser.txt: the take lacks {', '.join(missing)}")
-    files, heard, plan, captions = [], [], [], []
+    files, heard, plan, captions, extras = [], [], [], [], []
     length, act = 0.0, "drive"
     for index, line in enumerate(lines):
         begins = shots[line.name].start + starting(line, shots[line.name])
@@ -160,12 +162,14 @@ def cut(ffmpeg, args, work):
         seek = max(0.0, film_cut.frame(meta["offset"] + begins) / film_look.FPS - 0.002)
         files.append(piece_file(ffmpeg, work, index, line, raw, seek, said))
         act = line.act or act
-        heard.append((begins, line.seconds, line.level))
+        heard.append((begins, line.seconds, "title" if line.end else line.level))
+        if line.end:
+            extras = [(length + when, sound, gain) for when, sound, gain in film_title_tall.sounds(not args.no_music)]
         plan.append(score.Piece(length, line.seconds, act, line.level == "silent"))
         captions.append((length, length + line.seconds, line.words.replace(" / ", " ")))
         length += line.seconds
         print(f"  {length:6.2f} s  {line.name}", flush=True)
-    sound = film_cut.soundtrack(heard, plan, [], meta, length, args, ffmpeg, work)
+    sound = film_cut.soundtrack(heard, plan, extras, meta, length, args, ffmpeg, work)
     listing = work / "pieces.txt"
     listing.write_text("".join(f"file '{f.as_posix()}'\n" for f in files), encoding="utf-8")
     out = args.take / "teaser.mp4"
@@ -173,7 +177,7 @@ def cut(ffmpeg, args, work):
                                   "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", str(film_cut.RATE), "-t",
                                   f"{length:.3f}", "-movflags", "+faststart", str(out)), check=True)
     write_srt(out.with_suffix(".srt"), captions)
-    vertical_thumbnail(ffmpeg, said, shots, work, args.take / "teaser_thumbnail.png")
+    film_thumbnail.thumbnail(ffmpeg, said, shots, work, args.take / "teaser_thumbnail.png")
     description = args.take / "teaser_description.txt"
     write_vertical_description(description, said)
     # The music's makers, as credits.txt asks: everything under its rule
@@ -187,6 +191,7 @@ def main():
     parser.add_argument("--take", type=Path, default=film_cut.TAKE, help="the take's folder; the teaser goes there too")
     parser.add_argument("--no-music", action="store_true", help="the game's sound only")
     parser.add_argument("--music", help="a music file to use instead of the film's own")
+    parser.add_argument("--thumbnail", action="store_true", help="the thumbnail only")
     args = parser.parse_args()
     work = Path(tempfile.mkdtemp(prefix="film_teaser_"))
     try:

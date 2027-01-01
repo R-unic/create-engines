@@ -82,7 +82,7 @@ def write_vertical_description(path, words):
 
 # ---------------------------------------------------------------------------------------------------------------- thumbnails
 
-def _grab(ffmpeg, shot, after, filters, out):
+def grab(ffmpeg, shot, after, filters, out):
     """One frame of a shot, `after` seconds into it, through `filters`."""
     at = shot.take.offset + shot.start + after
     subprocess.run(ffmpeg_command(ffmpeg, "-ss", f"{at:.3f}", "-i", shot.take.raw, "-frames:v", "1", "-vf", filters, str(out)),
@@ -111,9 +111,9 @@ def thumbnail(ffmpeg, words, shots, work, path):
     shot = shot_named(shots, words["thumbnail"], "thumbnail")
     after = float(words.get("thumbnail_at", shot.length / 2))
     if words.get("thumbnail_title"):
-        _headline_thumbnail(_grab(ffmpeg, shot, after, wide_crop(words), work / "frame.png"), words, path)
+        _headline_thumbnail(grab(ffmpeg, shot, after, wide_crop(words), work / "frame.png"), words, path)
         return
-    image = _grab(ffmpeg, shot, after, "scale=1280:720:flags=lanczos", work / "frame.png").convert("RGBA")
+    image = grab(ffmpeg, shot, after, "scale=1280:720:flags=lanczos", work / "frame.png").convert("RGBA")
     half = image.height // 2
     image.alpha_composite(row_shade(image.size, (0, 0, 0), range(half, image.height),
                                     lambda y: 190 * (y - half) / (image.height / 2)))
@@ -200,7 +200,7 @@ def vertical_thumbnail(ffmpeg, words, shots, work, path):
     title, and the logo sits top left, where nothing is drawn."""
     shot = shot_named(shots, words["vertical_thumbnail"], "vertical_thumbnail")
     after = float(words.get("vertical_thumbnail_at", shot.length / 2))
-    image = _grab(ffmpeg, shot, after, tall_crop(words), work / "frame_tall.png").convert("RGB")
+    image = grab(ffmpeg, shot, after, tall_crop(words), work / "frame_tall.png").convert("RGB")
     image = ImageEnhance.Color(image).enhance(1.35)
     image = ImageEnhance.Contrast(image).enhance(1.12)
     image = image.filter(ImageFilter.UnsharpMask(radius=3, percent=70, threshold=2)).convert("RGBA")

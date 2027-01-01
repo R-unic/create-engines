@@ -186,12 +186,21 @@ For YouTube Shorts and the like, `tools/trailer/film_teaser.py` cuts a 9:16 teas
 `tools/trailer/film/teaser.txt`, whose header has the rules of a cut for a feed and what each option does. It is composed on
 its own, not trimmed from the film: it opens on the hero running under "In Create, build real engines", then the sawmill's
 two-stroke, an engine drawn up on the Benchtop Designer, the packed engine, the truck, the locomotive's engine and the train,
-and ends on the title over the hero at night, with an arrow to the full trailer. It runs 32.5 s and loops.
+and ends on the title card over the hero at dusk, with an arrow to the full trailer. It runs 35 s and loops.
+
+The end card (`tools/trailer/film_title_tall.py`) is the film's title machine laid out tall: the same letters, cylinders and
+cat, with the two cylinders standing clear under the title, their flywheels rolling in from either side, and the version, the
+download sites, the AI notice and the arrow between and under them. Until the cylinders catch it runs at twice the film's
+pace, which keeps each blow on a beat, with its own quicker hit in the music (`sting`, `score.py`). It moves from its first
+frame, since a still card loses a Short viewers.
 
 Each shot is cropped from the take's 1920x1080 picture (`x=` places the tall window), so nothing is filmed for it, at the
 price of a picture enlarged about 1.8 times; the Designer's preview is cut out of its window and enlarged more. It takes the
-film's grade and music, and the big words, end card, thumbnail and description of the vertical cuts before it
-([SMOKE.md](SMOKE.md), "The trailer"). The AI notice is `captions.txt`'s, and the description ends with the music credits.
+film's grade and music, and the big words and description of the vertical cuts before it ([SMOKE.md](SMOKE.md), "The
+trailer"). The AI notice is `captions.txt`'s, and the description ends with the music credits. The thumbnail
+(`tools/trailer/film_thumbnail.py`) is one frame of the locomotive coming at the camera with its lamps glowing, the title
+tilted across it, "for" with the mod's CREATE lettering under that and the version on a plate at the top; `--thumbnail` draws
+it alone.
 It writes `teaser.mp4`, `teaser.srt`, `teaser_thumbnail.png` and `teaser_description.txt` into the take's folder.
 `TrailerTeaserTest` holds the cut list to the take's shots and the rules.
 

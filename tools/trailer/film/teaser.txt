@@ -6,8 +6,9 @@
 # - no title card: it opens full frame on the hero running, with words on the first frame that say what the mod is;
 # - only shots whose subject holds up in the tall window, each showing something move;
 # - every word above the bottom 28% (y 1380 of 1920), where the app draws its description;
-# - the end piece lays the title and the AI notice over the hero at night, with an arrow down to the Short's related video,
-#   which is to be set to the full trailer on upload. No fade, so it loops back into the opening.
+# - the end piece is the film's title machine put together again, tall (film_title_tall.py), over the hero at dusk, with the
+#   AI notice and an arrow down to the Short's related video, which is to be set to the full trailer on upload. It moves from
+#   its first frame, as a still card loses viewers. No fade, so it loops back into the opening.
 #
 #   <shot> <seconds> [at=<s>] [x=<0..1>[><0..1>]] [zoom=<1..2>] [lift=<x>] [act=<a>] [engine|silent] [punch] [screen] [end] | WORDS
 #
@@ -19,7 +20,7 @@
 # engine   the music drops and the game's sound comes up; silent stops the music
 # punch    the shot comes in pushed in and settles
 # screen   the engine in the Benchtop Designer's preview, cut out of its window and laid over the shot gone soft
-# end      the end piece; its WORDS are the line under the title. Last, and only once
+# end      the end piece; its WORDS are the version line, "<version>, <news>". Last, only once, and at least 7.5 s
 # WORDS    on two lines, a small white one then a big gold one; a `/` says where the gold line starts
 
 catches       3.75  at=1.0  engine punch act=drive lift=1.25  | In Create, build / real engines
@@ -29,13 +30,15 @@ pack_control  3.75  at=0.75 x=0.4 act=packed lift=1.3         | Then pack it / i
 truck_off     3.75  at=1.5  engine punch                      | Small enough to / drive a truck
 loco_engine   3.75  at=1.0  x=0.48 engine act=train lift=1.35 | Supercharge / a two-stroke
 leaving       3.75  at=2.0  x=0.47>0.58 engine                | Haul a whole / train with it
-night_engine  5     at=0.5  x=0.62 lift=1.2 end               | 3.0, out now
+hero_dusk     7.5   at=1.0  x=0.45>0.55 lift=1.2 act=sting end | 3.0, out now
 
 # The words beside the footage. The AI notice, its docs line and the links are captions.txt's, shared with the full trailer.
 vertical_pointer: Watch the|full trailer
-vertical_thumbnail: loco_engine
-vertical_thumbnail_at: 1.0
-vertical_thumbnail_x: 0.48
+vertical_thumbnail: leaving
+vertical_thumbnail_at: 5.05
+vertical_thumbnail_x: 0.63
+vertical_thumbnail_y: 0.5
+vertical_thumbnail_zoom: 1.0
 vertical_title: TWO|STROKES
 vertical_sub: for Create
 vertical_badge: Update 3.0
