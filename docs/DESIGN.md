@@ -727,6 +727,12 @@ spec instead was rejected: config screens look for a `ModConfigSpec`. The table 
     engine (by 6 blocks) may take it. The room mix is untouched below 0.8 of full scale.
   - *Where it is heard.* From the middle of the engine's exhaust openings, each weighed by its run's muffling
     (`ExhaustCentre`; a cylinder's status syncs `ExhaustMuffle` when above zero), or the crankshaft until they are known.
+  - *Starts that are refused* (2027-01-01). `SoundEngine.play` refuses silently: no free channel, master volume at zero,
+    or a mod cancelling it (one culling far sounds goes by a cached camera, stale just after a teleport). A note or room
+    voice is taken if its stream was asked for at once; if not it is forgotten and tried again in 5 ticks, then 10, then
+    every 20 (`VoiceBudget.refused`). It used to be found dead 20 ticks later and rested 40. The room voice is placed
+    before it is played, never at the origin. A note is in range by its crankshaft or by where it is heard from, and one
+    that ends for being out of range does not rest.
   - *The room's own tick* works the scene out when no engine calls in (`EngineRoomScene`, `TickOnce`), so the shared voice
     falls silent once its engines are gone.
   - Tests: `NoteDeliveryTest`, `EngineNoteTimingTest`, `SoundSyncGameTests`.

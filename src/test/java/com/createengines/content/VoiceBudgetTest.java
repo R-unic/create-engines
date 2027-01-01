@@ -47,6 +47,52 @@ class VoiceBudgetTest {
 		assertTrue(budget.tryStart(silent, 500 + VoiceBudget.REST_TICKS, 0));
 	}
 
+	/**
+	 * A mod that culls far sounds refuses a note while it still goes by where the camera was before a teleport. Resting as
+	 * if a voice had finished, on top of the second it took to notice, left the engine silent for three.
+	 */
+	@Test
+	void aRefusedStartIsTriedAgainShortlyAndLaterWhileStillRefused() {
+		VoiceBudget budget = new VoiceBudget(10);
+		Object owner = new Object();
+		long now = 100;
+		for (int wait : new int[] {VoiceBudget.REFUSED_REST, 2 * VoiceBudget.REFUSED_REST, VoiceBudget.MOST_REFUSED_REST,
+			VoiceBudget.MOST_REFUSED_REST}) {
+			assertTrue(budget.tryStart(owner, now, 0));
+			budget.refused(owner, now);
+			assertFalse(budget.tryStart(owner, now + wait - 1, 0), "waits " + wait);
+			now += wait;
+		}
+		assertTrue(budget.tryStart(owner, now, 0));
+		budget.accepted(owner);
+		budget.refused(owner, now);
+		assertTrue(budget.tryStart(owner, now + VoiceBudget.REFUSED_REST, 0), "once taken, a refusal is a first one again");
+	}
+
+	/** However long it is refused (master volume at zero), an owner starts no more often than its longest wait. */
+	@Test
+	void anOwnerRefusedForeverDoesNotChurn() {
+		VoiceBudget budget = new VoiceBudget(10);
+		Object owner = new Object();
+		int starts = 0;
+		for (long tick = 0; tick < 12_000; tick++)
+			if (budget.tryStart(owner, tick, 0)) {
+				starts++;
+				budget.refused(owner, tick);
+			}
+		assertTrue(starts <= 12_000 / VoiceBudget.MOST_REFUSED_REST + 3, "starts " + starts);
+	}
+
+	@Test
+	void aRefusedStartDoesNotUseUpTheSecondsStarts() {
+		VoiceBudget budget = new VoiceBudget(1000);
+		for (int i = 0; i < 100; i++) {
+			Object owner = new Object();
+			assertTrue(budget.tryStart(owner, 500, 0), "start " + i);
+			budget.refused(owner, 500);
+		}
+	}
+
 	@Test
 	void startsInOneWindowAreCappedAcrossOwners() {
 		VoiceBudget budget = new VoiceBudget(1000);

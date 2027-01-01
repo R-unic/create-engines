@@ -211,14 +211,13 @@ final class EngineRoomScene {
 		if (rendered == 0 && (room == null || !room.alive()))
 			return;
 		if (room == null || !room.alive()) {
-			room = EngineNoteSound.Room.start();
+			Vec3 from = centre();
+			if (from == null)
+				return;
+			room = EngineNoteSound.Room.start(from);
 			if (room == null)
 				return;
 		}
-		double weight = 0;
-		double cx = 0;
-		double cy = 0;
-		double cz = 0;
 		for (int s = 0; s < EngineRoomMix.SLOTS; s++) {
 			Heard heard = SLOTS.get(s);
 			if (heard == null) {
@@ -237,8 +236,7 @@ final class EngineRoomScene {
 			heard.drive.drive(heard.synth, heard.crank, summary, heard.reportedPhase, heard.reportedAt);
 			heard.reportedPhase = Double.NaN;
 			heard.synth.setDistance((float) (heard.distance / EngineChorus.REACH));
-			BlockPos at = heard.crank.getBlockPos();
-			float handover = EngineNoteSound.isPlayingFor(at) ? EngineNoteSound.roomShare(at) : 1;
+			float handover = handover(heard);
 			// The heard level counts the mufflers, which the note already has in it
 			// The room's source plays at a muffled note's volume, so an open engine makes up the rest here
 			float lift = EngineNoteSound.sourceVolume(summary) / OpenExhaust.MUFFLED_VOLUME;
@@ -248,15 +246,36 @@ final class EngineRoomScene {
 			room.mix.setFaults(s, fading ? 0 : EngineChorus.reach(heard.distance) * EngineNoteSound.casingVolume(summary)
 				* CEClientConfig.mechanicalVolume() * handover * lift);
 			room.mix.setAir(s, NoteAir.cutoff(heard.distance));
+		}
+		Vec3 centre = centre();
+		if (centre != null)
+			room.moveTo(centre.x, centre.y, centre.z);
+	}
+
+	/** The share of an engine in a slot that the shared voice plays: all of it, unless its own note is coming or going. */
+	private static float handover(Heard heard) {
+		BlockPos at = heard.crank.getBlockPos();
+		return EngineNoteSound.isPlayingFor(at) ? EngineNoteSound.roomShare(at) : 1;
+	}
+
+	/** Where the shared voice is heard from: the middle of the engines in its slots, or null with none. */
+	private static @Nullable Vec3 centre() {
+		double weight = 0;
+		double cx = 0;
+		double cy = 0;
+		double cz = 0;
+		for (int s = 0; s < EngineRoomMix.SLOTS; s++) {
+			Heard heard = SLOTS.get(s);
+			if (heard == null)
+				continue;
 			// An engine on a moving structure is kept far from where it is, so the middle is taken of where they all really are
-			Vec3 from = SableCompat.worldPosition(heard.crank.getLevel(), source(at));
-			double w = Math.max(0.01, heard.level * handover);
+			Vec3 from = SableCompat.worldPosition(heard.crank.getLevel(), source(heard.crank.getBlockPos()));
+			double w = Math.max(0.01, heard.level * handover(heard));
 			weight += w;
 			cx += w * from.x;
 			cy += w * from.y;
 			cz += w * from.z;
 		}
-		if (weight > 0)
-			room.moveTo(cx / weight, cy / weight, cz / weight);
+		return weight > 0 ? new Vec3(cx / weight, cy / weight, cz / weight) : null;
 	}
 }

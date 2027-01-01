@@ -55,6 +55,8 @@ final class ThreadChurnAudit {
 	private static final long HITCH_MILLIS = 500;
 	/** Running ticks after the hitch at which the heard engine's voice must be the one it had before. */
 	private static final int HITCH_JUDGED = 30;
+	/** Once the churn is over and the engines run on their own, the engine voices are refused for a moment. */
+	private static final int REFUSAL = CHURN + 150;
 	/** Resource packs reload here (F3+T): models, textures and the sound engine, under the running engines. */
 	private static final int RESOURCE_RELOAD = 460;
 	private static final Pattern VOICES = Pattern.compile("(\\d+)/(\\d+) \\+ (\\d+)/(\\d+)");
@@ -77,6 +79,8 @@ final class ThreadChurnAudit {
 	private final int[] pausedSince = new int[SOUND_BREAKS.length];
 	/** The heard engine's voice when the client hitched, and how many starved voices had been played on before it. */
 	private Object voiceBeforeHitch;
+	private final VoiceRefusalProbe refusal = new VoiceRefusalProbe();
+	private boolean refusalJudged;
 	private int starvedBefore;
 	private int serverStart;
 	private int serverTicks = -1;
@@ -220,7 +224,11 @@ final class ThreadChurnAudit {
 		if (t == CHURN + 100)
 			serverTicks = minecraft.getSingleplayerServer()
 				.getTickCount() - serverStart;
-		if (t < END || (resources != null && !resources.isDone() || !allJudged()) && t < END + 600)
+		if (t == REFUSAL)
+			refusal.begin();
+		if (t > REFUSAL && refusal.tick(report, noteCount()))
+			refusalJudged = true;
+		if (t < END || !refusalJudged && t < END + 600 || (resources != null && !resources.isDone() || !allJudged()) && t < END + 600)
 			return false;
 		conclude(t);
 		NeoForge.EVENT_BUS.unregister(frameCounter);

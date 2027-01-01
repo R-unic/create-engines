@@ -381,6 +381,12 @@ changes how an existing engine behaves says so in its changelog. More on
   second with its own firings still standing out. They go as the engine takes up work, so a pull is as it was, and no flame or
   flash goes with them. Each engine's cylinders also differ in their own way at idle, the same every cycle, so two engines of
   one build do not sound quite alike. No ID, key or setting changed.
+- Fixed, **an engine's note cutting out**, most often on walking or teleporting back to it: a sound the game would not start
+  (a mod that skips far sounds still going by where you were, no free channel) left the engine silent for three seconds
+  each time, and is now tried again within a quarter of a second, then once a second. The shared voice of the engines past
+  the nearest three was started at the world's origin, so such a mod never let it play. A note also ended by how far you were
+  from its crankshaft alone, cutting out while its exhaust pipes' ends were still in earshot, and one that ended for being
+  out of range made you wait two seconds for it on the way back.
 - Fixed, **less crackle**: a fast or large engine's note could jump most of the way across its range from one sample to the
   next, heard as clicks and grit over the firings. Such jumps are now held, and very fast engines (packs and a raised
   `power.rpmScale`) lean their waves less steeply.

@@ -36,7 +36,9 @@ sound engine, stops and pauses its sounds, reloads the resource packs, stalls it
 away what it has drawn, while the server thread breaks and rebuilds two of the engines and runs `/reload`. An engine note
 has to come back within 100 ticks of each sound break, counted in ticks the game ran: the resource reload's loading screen
 pauses a singleplayer game, so no engine ticks under it, and on a busy machine it can outlast a break's whole window (which
-is what made this check flaky before 2.8.0). Through the stall the heard engine has to keep the very note it had, played on
+is what made this check flaky before 2.8.0). After the churn every sound is stopped and the
+engine voices are refused for half a second (`VoiceRefusalProbe`), as a mod that culls far sounds refuses them: a note has to
+be back within 40 ticks of the first refusal, and no engine voice may be started at the world's origin. Through the stall the heard engine has to keep the very note it had, played on
 by `StarvedStreamMixin` after its queue ran dry, not one started in its place; the stall waits for the game to be running,
 past the churn's end if need be. The server thread has to tick more than half as often as the client did while the game ran:
 paused ticks are left out, as the server is paused too. After the resource reload the audit drops Minecraft's cached font: a

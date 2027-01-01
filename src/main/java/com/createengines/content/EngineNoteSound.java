@@ -152,8 +152,7 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 			current.stop();
 			current = null;
 		}
-		// A new instance gets a moment to start; one the sound engine declined (master volume at zero, no free streaming
-		// channel) is only tried again after that, not every tick
+		// A new instance gets a moment to start before it counts as dropped
 		if (current != null && (!VoiceClock.settled(now, current.startedAt) || !current.isStopped() && MachineLoopSound.stillPlaying(sounds, current)))
 			return;
 		PLAYING.values()
@@ -184,12 +183,27 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 			LOGGER.warn("Engine note at {} could not start", at, e);
 			return;
 		}
+		// Refused: master volume at zero, no free streaming channel, or a mod cancelling it. Forgotten now and tried again
+		// shortly, not left to be found dead a second later
+		if (!taken(sounds, note, note.stream)) {
+			PLAYING.remove(at, note);
+			note.stop();
+			BUDGET.refused(at, now);
+			LOGGER.debug("Engine note at {} refused by the sound engine", at);
+			return;
+		}
+		BUDGET.accepted(at);
 		EngineSummary summary = crank.summary();
 		if (summary != null)
 			// What the note is made of, so a report that one engine sounds wrong can be read from the log
 			LOGGER.debug("Engine note started at {}: {} cylinders, {} firings listed, {} rpm (drawn {}), pipes {}, muffled {}",
 				at, summary.cylinders(), summary.firingAngles().length, summary.rpm(), crank.getTheoreticalSpeed(),
 				java.util.Arrays.toString(summary.sound().pipes()), java.util.Arrays.toString(summary.sound().muffles()));
+	}
+
+	/** Whether the sound engine took {@code sound}, asked straight after playing it: it then asks for its audio at once. */
+	private static boolean taken(SoundManager sounds, SoundInstance sound, @Nullable Stream asked) {
+		return asked != null || MachineLoopSound.stillPlaying(sounds, sound);
 	}
 
 	/**
@@ -418,8 +432,10 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 
 	private static boolean near(CrankshaftBlockEntity crank) {
 		Player player = Minecraft.getInstance().player;
-		return player != null && player.distanceToSqr(crank.getBlockPos()
-			.getCenter()) <= HEARING_RANGE * HEARING_RANGE;
+		// By its openings too: exhaust pipes run far from the crankshaft, and the note is heard from where they end
+		BlockPos at = crank.getBlockPos();
+		return player != null && (player.distanceToSqr(at.getCenter()) <= HEARING_RANGE * HEARING_RANGE
+			|| player.distanceToSqr(EngineRoomScene.source(at)) <= HEARING_RANGE * HEARING_RANGE);
 	}
 
 	/** The note fades in from nothing, which the sound engine would otherwise skip as inaudible. */
@@ -482,7 +498,8 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 			// Once per note, so cheap: says why an engine that was playing went quiet
 			LOGGER.debug("Engine note at {} ended: {}, rpm {}, combustion {}, in range {}", at,
 				summary == null ? "no summary" : "state " + summary.state(), wanted.rpm(), wanted.combustion(), near);
-			if (PLAYING.remove(at, this))
+			// No rest for one that ended for being out of range, so it is back as soon as the listener is
+			if (PLAYING.remove(at, this) && near)
 				BUDGET.finished(at, VoiceClock.now());
 			stop();
 			return;
@@ -559,6 +576,8 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 		private static final float LOUDEST = 0.9f;
 		/** Ticks with every slot empty and faded before the voice ends itself. */
 		private static final int IDLE_TICKS = 40;
+		/** Spaces out starts the sound engine refuses. */
+		private static final VoiceBudget STARTS = new VoiceBudget(1);
 
 		final EngineRoomMix mix = new EngineRoomMix();
 		private volatile Stream stream;
@@ -584,19 +603,34 @@ public class EngineNoteSound extends AbstractTickableSoundInstance {
 		 */
 		private static boolean ticking;
 
-		/** Starts the shared voice, or returns null if the sound engine would not take it. */
-		static @Nullable Room start() {
+		/**
+		 * Starts the shared voice at {@code from}, or returns null if the sound engine would not take it. It is placed before it
+		 * is played: a mod that culls far sounds judges it by where it is then, and refused it for ever at the world's origin.
+		 */
+		static @Nullable Room start(Vec3 from) {
+			long now = VoiceClock.now();
+			if (!STARTS.tryStart(STARTS, now, 0))
+				return null;
 			Room room = PymCompat.unscaledRoom();
 			if (room == null)
 				room = new Room();
+			room.moveTo(from.x, from.y, from.z);
 			try {
 				SoundManager sounds = Minecraft.getInstance()
 					.getSoundManager();
 				// From inside a sound's tick, queued: the sound engine plays it at the start of its next tick, before its loop
 				if (ticking)
 					sounds.queueTickingSound(room);
-				else
+				else {
 					sounds.play(room);
+					if (!taken(sounds, room, room.stream)) {
+						room.stop();
+						STARTS.refused(STARTS, now);
+						LOGGER.debug("Shared engine voice refused by the sound engine");
+						return null;
+					}
+					STARTS.accepted(STARTS);
+				}
 			} catch (RuntimeException e) {
 				LOGGER.warn("The shared engine voice could not start", e);
 				return null;
