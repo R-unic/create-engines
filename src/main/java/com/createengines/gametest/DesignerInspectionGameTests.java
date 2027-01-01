@@ -13,6 +13,7 @@ import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.cylinder.CylinderBlockEntity;
 import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
+import com.createengines.content.pack.SentDesign;
 import com.createengines.content.pack.designer.BenchtopDesignerBlockEntity;
 import com.createengines.content.pack.designer.DesignerBuild;
 import com.createengines.content.pack.designer.DesignerCommands;
@@ -109,7 +110,7 @@ public class DesignerInspectionGameTests {
 	private static Level view(GameTestHelper helper, BenchtopDesignerBlockEntity designer) {
 		CompoundTag tag = designer.getUpdateTag(helper.getLevel()
 			.registryAccess());
-		return DesignerBuild.view(tag.getCompound("Seen"), helper.getLevel());
+		return DesignerBuild.view(SentDesign.get(tag, "Seen"), helper.getLevel());
 	}
 
 	/** Every part of the view names its crank and cam where the view has them. */

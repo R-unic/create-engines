@@ -700,9 +700,9 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		boost = PackBoost.read(tag);
 		fittings.read(tag);
 		upkeep.read(tag);
-		if (tag.contains("Look", Tag.TAG_COMPOUND) && level != null)
+		if (tag.contains("Look", Tag.TAG_BYTE_ARRAY) && level != null)
 			try {
-				view = new PackView(PackedDesign.load(tag.getCompound("Look"), registries), level);
+				view = new PackView(PackedDesign.loadKept(SentDesign.get(tag, "Look"), registries), level);
 			} catch (IllegalArgumentException e) {
 				view = null;
 			}
@@ -767,7 +767,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 	private CompoundTag withLook(CompoundTag tag) {
 		PackView look = view();
 		if (look != null)
-			tag.put("Look", look.seen()
+			SentDesign.put(tag, "Look", look.seen()
 				.save());
 		return tag;
 	}

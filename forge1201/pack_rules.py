@@ -69,4 +69,13 @@ FILE_RULES = [
     (BASE + 'gametest/GameTestShards.java', r'\.testName\(\)', '.getTestName()'),
     (BASE + 'gametest/GameTestShards.java', r'\.batchName\(\)', '.getBatchName()'),
     (BASE + 'gametest/GameTestShards.java', r'\.maxTicks\(\)', '.getMaxTicks()'),
+    # 1.20.1 reads a compressed tag with no quota to name
+    (PACK + 'SentDesign.java', r'new ByteArrayInputStream\(bytes\), NbtAccounter\.unlimitedHeap\(\)',
+     'new ByteArrayInputStream(bytes)'),
+    # 1.20.1 writes a stack to a buffer itself, with no stream codec
+    (BASE + 'gametest/SentDesignGameTests.java', r'ItemStack\.STREAM_CODEC\.encode\(buffer, stack\)', 'buffer.writeItem(stack)'),
+    (BASE + 'gametest/SentDesignGameTests.java', r'ItemStack\.STREAM_CODEC\.decode\(buffer\)', 'buffer.readItem()'),
+    # the registries after the buffer: 1.20.1's buffer takes none
+    (BASE + 'gametest/SentDesignGameTests.java', r'Unpooled\.buffer\(\), helper\.getLevel\(\)\s*\.registryAccess\(\)\)',
+     'Unpooled.buffer())'),
 ]

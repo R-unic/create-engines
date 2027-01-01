@@ -15,5 +15,5 @@ ea78f136efb3d58b com/createengines/gametest/CompatStructure.java
 201e4dfe0f8da826 com/createengines/gametest/TestEnergySinks.java
 a93c6dd920532182 com/createengines/gametest/WatchingPlayer.java
 fce77ea8384e9390 com/createengines/mixin/GameTestStartMixin.java
-87314c722e7c9c5e com/createengines/registry/CEComponents.java
+334595d0bf6e8cd4 com/createengines/registry/CEComponents.java
 3121176bb2cec25b com/createengines/registry/CERecipes.java

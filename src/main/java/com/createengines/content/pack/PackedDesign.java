@@ -112,24 +112,21 @@ public final class PackedDesign {
 	 * @throws IllegalArgumentException if there are none, or more than {@link #MAX_BLOCKS}, or the saved data is over {@link #MAX_BYTES}
 	 */
 	public static PackedDesign capture(Level level, Collection<BlockPos> blocks) {
-		return capture(level, blocks, entity -> entity.saveWithFullMetadata(level.registryAccess()));
+		return capture(level, blocks, entity -> entity.saveWithFullMetadata(level.registryAccess()), MAX_BYTES);
 	}
 
 	/**
 	 * The same blocks as a client would be told of them: each block entity's update tag, not what it saves. This is what a pack
-	 * sends to be drawn and to have its outline made.
+	 * sends to be drawn and to have its outline made. No cap, since nothing of it is saved: a design over the cap, as a
+	 * designer's build may be, is still drawn.
 	 */
 	public static PackedDesign seen(Level level, Collection<BlockPos> blocks) {
-		return capture(level, blocks, entity -> entity.getUpdateTag(level.registryAccess()));
+		return capture(level, blocks, entity -> entity.getUpdateTag(level.registryAccess()), Integer.MAX_VALUE);
 	}
 
 	/** {@link #capture} with no cap on the saved data: what a benchtop designer keeps of its build, which the cap meets when packed. */
 	public static PackedDesign kept(Level level, Collection<BlockPos> blocks) {
 		return capture(level, blocks, entity -> entity.saveWithFullMetadata(level.registryAccess()), Integer.MAX_VALUE);
-	}
-
-	private static PackedDesign capture(Level level, Collection<BlockPos> blocks, Function<BlockEntity, CompoundTag> read) {
-		return capture(level, blocks, read, MAX_BYTES);
 	}
 
 	private static PackedDesign capture(Level level, Collection<BlockPos> blocks, Function<BlockEntity, CompoundTag> read, int cap) {

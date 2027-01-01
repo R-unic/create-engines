@@ -15,6 +15,7 @@ import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackTuning;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
+import com.createengines.content.pack.SentDesign;
 import net.minecraft.server.level.ServerPlayer;
 import com.createengines.engine.EngineController;
 import com.createengines.engine.sim.PlateFigures;
@@ -336,18 +337,19 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 	@Override
 	protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
 		super.write(tag, registries, clientPacket);
-		tag.put("Stash", stash.serializeNBT(registries));
 		if (!clientPacket) {
+			tag.put("Stash", stash.serializeNBT(registries));
 			tag.put("Build", saved);
 			return;
 		}
+		// A client has the stash's slots from the menu, and packs lying in it would make the chunk's tag too big to read
 		tag.put("Report", report().save());
 		tag.putInt("Undo", history.undos());
 		tag.putInt("Redo", history.redos());
 		// The build is laid out in a level of its own, which needs the world's: none before the block is in one
 		if (level == null)
 			return;
-		tag.put("Seen", inspected != null ? inspected : build().seen());
+		SentDesign.put(tag, "Seen", inspected != null ? inspected : build().seen());
 		long[] cells = build().links()
 			.cells()
 			.stream()
@@ -371,7 +373,7 @@ public class BenchtopDesignerBlockEntity extends SmartBlockEntity {
 			report = DesignerReport.load(tag.getCompound("Report"));
 			undos = tag.getInt("Undo");
 			redos = tag.getInt("Redo");
-			seen = tag.getCompound("Seen");
+			seen = SentDesign.get(tag, "Seen");
 			linked = LongStream.of(tag.getLongArray("Linked"))
 				.mapToObj(BlockPos::of)
 				.toList();

@@ -183,7 +183,7 @@ public final class ClientAudit {
 		design.setBlock(sump, com.createengines.registry.CEBlocks.SUMP.getDefaultState(), 3);
 		var seen = com.createengines.content.pack.PackedDesign.seen(design, List.of(battery, sump));
 		var tag = new net.minecraft.nbt.CompoundTag();
-		tag.put("Look", seen.save());
+		com.createengines.content.pack.SentDesign.put(tag, "Look", seen.save());
 		tag.put("Design", seen.save());
 		tag.putInt("PackSize", 0);
 		var level = client.level;

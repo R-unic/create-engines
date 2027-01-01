@@ -19,6 +19,7 @@ import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.content.pack.SentDesign;
 import com.createengines.registry.CEComponents;
 import com.createengines.registry.CEPackBlocks;
 
@@ -290,7 +291,7 @@ public class PackCasingGameTests {
 			var registries = helper.getLevel()
 				.registryAccess();
 			var tag = pack.getUpdateTag(registries);
-			PackView view = new PackView(PackedDesign.load(tag.getCompound("Look"), registries), helper.getLevel());
+			PackView view = new PackView(PackedDesign.loadKept(SentDesign.get(tag, "Look"), registries), helper.getLevel());
 			int cylinders = 0;
 			for (var entity : view.level()
 				.getBlockEntities())
@@ -315,8 +316,8 @@ public class PackCasingGameTests {
 		helper.runAfterDelay(20, () -> {
 			var registries = helper.getLevel()
 				.registryAccess();
-			var look = new PackView(PackedDesign.load(pack.getUpdateTag(registries)
-				.getCompound("Look"), registries), helper.getLevel()).level();
+			var look = new PackView(PackedDesign.loadKept(SentDesign.get(pack.getUpdateTag(registries), "Look"), registries),
+				helper.getLevel()).level();
 			// As Create's SchematicRenderer sets it while it makes the mesh
 			look.renderMode = true;
 			for (LightLayer layer : LightLayer.values())
