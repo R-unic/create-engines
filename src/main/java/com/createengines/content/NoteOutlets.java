@@ -72,9 +72,12 @@ final class NoteOutlets {
 			booms[o].tune(NotePitch.boomNote(voice.pipe(o)) * DETUNE[o] * revved);
 	}
 
-	/** Takes up how muffled each outlet is and how hard the engine works, and how sharply it cracks, 0 to 1. */
-	void follow(float[] muffled, float load, float sharpness, float dense) {
-		float worked = LEAN * Math.min(1f, IDLE_LEAN + (1.1f - IDLE_LEAN) * load)
+	/**
+	 * Takes up how muffled each outlet is and how hard the engine works, and how sharply it cracks, 0 to 1, and how far past
+	 * the redline its firings come ({@link NoteRedline}).
+	 */
+	void follow(float[] muffled, float load, float sharpness, float dense, float past) {
+		float worked = (1 - past) * LEAN * Math.min(1f, IDLE_LEAN + (1.1f - IDLE_LEAN) * load)
 			* (SOFT_LEAN + SHARP_LEAN * sharpness);
 		for (int o = 0; o < MOST; o++) {
 			pipes[o].muffle(muffled[o]);

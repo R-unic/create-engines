@@ -45,4 +45,10 @@ record NoteScatter(float jitterDegrees, float strength, float wanderDepth) {
 			* (1 - DENSE_STILLS * (1 - steady));
 		return new NoteScatter(jitter, strength, wander);
 	}
+
+	/** This with {@code share} of it taken away, 0 to 1. */
+	NoteScatter still(float share) {
+		float left = 1 - share;
+		return new NoteScatter(jitterDegrees * left, strength * left, wanderDepth * left);
+	}
 }

@@ -390,6 +390,10 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fixed, **less crackle**: a fast or large engine's note could jump most of the way across its range from one sample to the
   next, heard as clicks and grit over the firings. Such jumps are now held, and very fast engines (packs and a raised
   `power.rpmScale`) lean their waves less steeply.
+- Fixed, **a very fast engine sounding airy and clipped**, above all a Packed Engine with Create's speed limit raised far (at
+  12000 RPM a packed eight was mostly noise). Past about 420 firings a second the random scatter between firings, the rush of
+  gas and the leaning of the exhaust waves now fade out, leaving the firings' own tones, and the note no longer drops away in
+  level there. Slower engines sound as they did. No ID, key or setting changed.
 - Changed (existing engines sound different), **the note swells and dies away with the throttle**: a pressure plate or a lever
   on a Throttle used to turn the note up and down all at once, like a brake switching in. It now swells over about a second as
   the throttle opens and dies down over about two as it shuts, its crack and growl with it. A load coming onto or off the

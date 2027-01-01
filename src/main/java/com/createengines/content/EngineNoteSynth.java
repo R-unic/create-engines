@@ -697,8 +697,10 @@ public final class EngineNoteSynth {
 		float rate = eventsPerSecond * eventsPerSecond;
 		toneShare = rate / (rate + TONE_FROM * TONE_FROM);
 		toneLeft = 1 / (1 + rate / (TONE_FUSED_AT * TONE_FUSED_AT));
-		scale = LEVEL / (float) Math.pow(1 + 0.03f * eventsPerSecond, 0.7);
-		flowShare = Math.min(1f, BARE_BREATH + eventsPerSecond / BREATHS_COVERED_AT)
+				float past = NoteRedline.past(eventsPerSecond);
+		// Turned down no further past the redline: what is left there is quiet enough
+		scale = LEVEL / (float) Math.pow(1 + 0.03f * (eventsPerSecond - past * (eventsPerSecond - NoteRedline.FROM)), 0.7);
+		flowShare = (1 - past) * Math.min(1f, BARE_BREATH + eventsPerSecond / BREATHS_COVERED_AT)
 			/ (float) Math.sqrt(1 + eventsPerSecond / BREATHS_BEFORE_PILE_UP);
 		// The boom is there to carry from one firing to the next. Where they come close enough to carry themselves it goes,
 		// steeply, or it would ring on what differs between them and blur the engine's rhythm
@@ -708,7 +710,7 @@ public final class EngineNoteSynth {
 		// No two firings alike: a little apart in time and strength, more at idle, on a rough engine and with crude parts
 		Params p = prepared.params();
 		raps.ignition(p.voice().ignition() == Ignition.COMPRESSION);
-		NoteScatter scattered = NoteScatter.of(p, rpm, load, closestFirings, dense.steady());
+		NoteScatter scattered = NoteScatter.of(p, rpm, load, closestFirings, dense.steady()).still(past);
 		jitterDegrees = scattered.jitterDegrees();
 		strengthSpread = scattered.strength();
 		wanderDepth = scattered.wanderDepth();
@@ -717,7 +719,7 @@ public final class EngineNoteSynth {
 		listening.follow(p.voice().muffle(), p.voice().choke(), outlets);
 		brakes.follow(p.voice().choke(), listening.lined, outlets, p.combustion() > 0 && p.rpm() > 1);
 		exit.barks(NoteStraight.bark(listening.asked, outlets, p.voice()), dense.share());
-		exhaust.follow(listening.muffled, load, p.sharpness(), dense.share());
+		exhaust.follow(listening.muffled, load, p.sharpness(), dense.share(), past);
 		float clad = p.voice().enclosure();
 		highShare = (1 - 0.8f * listening.far) * (1 - 0.7f * clad);
 		exit.dulledBy(clad, listening.far);
