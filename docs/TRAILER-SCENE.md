@@ -1,7 +1,7 @@
 # The next trailer's scene
 
 The set and the cut for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
-chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and a second take of it has
+chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and seven takes of it have
 been recorded and rough cut (below). The cut ends on a title card and a small scene after it, and has its own music
 ("The music"); what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
 
@@ -137,13 +137,13 @@ The order, lengths and captions are `tools/trailer/film/cut.txt`, in chapters:
    and working engines built to power a factory (the author, 2026-12-30: going straight into building confused).
 2. Build it: the crank goes in, the Timing Tool sets the firing order, the Starter turns it, it runs.
 3. Tune it: governor, turbo, exhaust.
-4. Put it to work: the Create machines.
+4. Put it to work: the presses, the arm that feeds the crusher, and the plate going down the belt to the train.
 5. Two-strokes, new in 3.0: the sawmill's.
 6. The Benchtop Designer: the shop's engine drawn up on an empty one (crank, flywheel, cylinders, heads, camshaft, turbo,
    exhaust and intake), then its dyno and its test run.
 7. Packed engines: on a bench, worked by a Pack Controller, and in the truck: its engine in the open bay, the bonnet
    going on over it, and the truck driving off.
-8. Rail power: the donkey engine, and the blown two-stroke that hauls the train.
+8. Rail power: the donkey engine, the blown two-stroke with the sheets of its engine room off, and the train it hauls.
 9. The title card (`tools/trailer/film_title.py`), over the last shot as it runs on. It is put together as a machine: a bed
    of engine casings rolls in on two flywheels, the letters drop on to it hot and cool to gold, "ENGINE" in an inline six's
    firing order and "ENGINEER" in a V8's, and "CREATE" slams down on top. Then a cylinder is built on each flywheel's crank,
@@ -291,6 +291,21 @@ A sixth take was recorded with all of it on 2026-12-31, after one try that gave 
 nothing on one that sleeps. `record.py` now says so at once, and keeps the display on while it runs. The cut runs 125 s; the
 builder and the cat both look into the camera at its end. The fifth take and its cut are kept in `run/trailer/film/take5`. The author
 has not judged the sixth yet, and nobody has checked its sound by ear.
+
+## The seventh take
+
+The author, 2026-12-31: polish the trailer even more, and make the scene prettier. The set got its cherry trees, the lanterns over the yard, dark oak
+timbers, a brick loading bank and the light described above; the camera got its lens and goes round what it looks at. The cut gained
+the arm, the plate on the belt and the locomotive's own engine, and runs 131 s. The crusher's old piece is out of it.
+
+It was recorded the same evening, twice: in the first the builder stood before the packed engine in the shop. What was found on the way:
+
+- A branch of a cherry tree held the truck fast and pushed its driver about, so the trees are pruned out of its lane and from before the cameras.
+- The sheets of the locomotive's engine room come off only once the train is put together, so its shot comes after that.
+- A take on a display that had gone to sleep gave no file at all: `record.py` now wakes the display and keeps it on.
+- The game draws some 32 to 52 frames a second while it is recorded, as in the sixth take, and lighter shader settings hardly changed that.
+
+The author has not judged it yet, and nobody has checked its sound by ear.
 
 ## Running the set
 

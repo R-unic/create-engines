@@ -76,4 +76,4 @@ title           11.25  | 3.0, out now
 # After the title: black for a second, three gaskets close by, then the fourth and the joke, and the cat has the last word
 black           1.25
 breakdown       3.75   engine at=0.25 act=tag lift=1.15
-redline         7.5    engine at=0.5 say=2.5 lift=1.0 iris=790,848,638,940 | Good thing wear mode is optional
+redline         7.5    engine at=0.5 say=2.5 lift=1.0 iris=790,848,696,948 | Good thing wear mode is optional
