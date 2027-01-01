@@ -287,6 +287,141 @@ public class LegacyWorldGameTests {
 		loadAndCheck(helper, "engine_v2_6_0_rotary.snbt", "2.6.0");
 	}
 
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy270Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_7_0_diesel.snbt", "2.7.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy270Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_7_0_spark.snbt", "2.7.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy270Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_7_0_rotary.snbt", "2.7.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy271Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_7_1_diesel.snbt", "2.7.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy271Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_7_1_spark.snbt", "2.7.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy271Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_7_1_rotary.snbt", "2.7.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy280Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_8_0_diesel.snbt", "2.8.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy280Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_8_0_spark.snbt", "2.8.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy280Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_8_0_rotary.snbt", "2.8.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy281Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_8_1_diesel.snbt", "2.8.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy281Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_8_1_spark.snbt", "2.8.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy281Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_8_1_rotary.snbt", "2.8.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy290Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_0_diesel.snbt", "2.9.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy290Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_0_spark.snbt", "2.9.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy290Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_0_rotary.snbt", "2.9.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy291Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_1_diesel.snbt", "2.9.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy291Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_1_spark.snbt", "2.9.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy291Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_1_rotary.snbt", "2.9.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy292Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_2_diesel.snbt", "2.9.2");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy292Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_2_spark.snbt", "2.9.2");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy292Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_9_2_rotary.snbt", "2.9.2");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy2100Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_10_0_diesel.snbt", "2.10.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy2100Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_10_0_spark.snbt", "2.10.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy2100Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v2_10_0_rotary.snbt", "2.10.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy300Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v3_0_0_diesel.snbt", "3.0.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy300Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v3_0_0_spark.snbt", "3.0.0");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy300Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v3_0_0_rotary.snbt", "3.0.0");
+	}
+
 	private static void loadAndCheck(GameTestHelper helper, String fixture, String saver) {
 		Path file = fixtureDir().resolve(fixture);
 		if (!Files.exists(file)) {
