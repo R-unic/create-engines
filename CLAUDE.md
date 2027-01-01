@@ -117,6 +117,7 @@ code beside it, never inside it, and never edits `compat/behaviour.txt` or `comp
 - `tools/ce_lib.py` subcommands are `find`, `api`, `src`, `code`, `res` (there is no `source`): for one's options run `python tools/ce_lib.py src --help`.
 - Doc lines are long, so limit searches over `docs/` and `README.md`: list files with `grep -rlE` first, then `grep -nE PATTERN FILE | cut -c1-200 | head -60`.
 - Run one-off Java harnesses (classes built for Java 21) with `"$JAVA_HOME/bin/java"` from the first try; bare `java` here is Java 8 and fails with `UnsupportedClassVersionError`.
+- CI logs (compat runs): save `rtk proxy gh run view <id> --log-failed` to a file, `grep -nE` it for the failing task or error with `| cut -c1-200 | head -60`, then print at most 40 lines around a hit, never 150-line `sed -n` blocks.
 
 ## Forge port
 
