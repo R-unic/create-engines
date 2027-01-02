@@ -100,6 +100,13 @@ final class EngineRoomScene {
 				loudness, now);
 	}
 
+	/** The one place the exhaust of the engine at {@code at} comes out, for one whose cylinders are not in the world to report it. */
+	static void reportOpening(BlockPos at, Vec3 mouth, long now) {
+		Heard heard = HEARD.get(at);
+		if (heard != null)
+			heard.exhaust.report(at.asLong(), mouth.x, mouth.y, mouth.z, 1, now);
+	}
+
 	/** Where an engine the shared voice plays is in its cycle. */
 	static void reportPhase(BlockPos at, double cycleDegrees) {
 		Heard heard = HEARD.get(at);

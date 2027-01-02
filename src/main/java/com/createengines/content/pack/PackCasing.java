@@ -72,6 +72,22 @@ public record PackCasing(BlockPos cells, BlockPos shaft, @Nullable Direction fac
 	}
 
 	/**
+	 * Where the engine of a pack standing at {@code pack} is heard from: the middle of {@code exhausts}, its openings in the world,
+	 * or of the casing for a design with none. Not the pack's own block, which is at the shaft and can be across the engine from
+	 * its pipes.
+	 */
+	public Vec3 heardFrom(BlockPos pack, List<Vec3> exhausts) {
+		if (exhausts.isEmpty())
+			return Vec3.atLowerCornerOf(corner(pack))
+				.add(Vec3.atLowerCornerOf(cells)
+					.scale(0.5));
+		Vec3 sum = Vec3.ZERO;
+		for (Vec3 mouth : exhausts)
+			sum = sum.add(mouth);
+		return sum.scale(1.0 / exhausts.size());
+	}
+
+	/**
 	 * The casing's lowest corner for a pack put down at {@code clicked}: it stands on that block (or hangs from it, put against a
 	 * ceiling) and reaches away from a player looking {@code look}.
 	 */
