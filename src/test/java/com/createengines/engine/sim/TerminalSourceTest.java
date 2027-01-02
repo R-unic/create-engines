@@ -235,6 +235,7 @@ class TerminalSourceTest {
 		// One volt, one amp, one FE a watt: exactly one unit, which the store does not pay
 		source.step(0, 1, 1, 1, ledger);
 		assertEquals(1, ledger.asked);
+		assertFalse(closed(source), "a whole unit owed is already too much");
 		ledger.takes = false;
 		source.step(0, 1, 1, 1, ledger);
 		assertFalse(closed(source), "a unit is still owed");
