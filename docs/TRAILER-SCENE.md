@@ -1,8 +1,8 @@
 # The next trailer's scene
 
 The set and the cut for the 3.0 trailer, by the rules in [TRAILER.md](TRAILER.md). The author asked for it on 2026-12-28 and
-chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and seven takes of it have
-been recorded and rough cut (below). The cut ends on a title card and a small scene after it, and has its own music
+chose the hero: a **diesel inline six**, with a factory hooked up to it. The set is built and runs, and eleven takes of it have
+been recorded (below). The cut ends on a title card and a small scene after it, and has its own music
 ("The music"); what is missing is in [TRAILER.md](TRAILER.md), "What the harness needs first".
 
 **No story** (the author, 2026-12-29: "the story is stupid, focus on the mod"). Each piece of the cut shows one thing the
@@ -356,6 +356,24 @@ The author, on the eighth: the take is laggy, and the train stops for a second i
 
 A ninth take was recorded the same night. The train ran through without a stop, but the take is not used: the game drew 18 to 46 frames a
 second, and its sound has some 1600 gaps, two minutes in all.
+
+## The tenth and eleventh takes
+
+Recorded 2027-01-01, when the author asked for the final take. What was changed first:
+
+- **The train** was held at 175 blocks west, which it reaches as the shot from the air begins, so it coasted to a crawl through that
+  shot. It is held at 270.
+- **The picture** goes from the screen to NVIDIA's encoder without leaving the graphics card ([SMOKE.md](SMOKE.md), "The trailer").
+- **The sound's recorder** buffers half a second in place of 10 ms, and looks again before it fills a hole, as the sound bench's did.
+- **The game** runs without a shared Gradle daemon: one trial run died when another session closed.
+
+The tenth take drew 30 to 54 frames a second and its sound had short dropouts, of 40 to 170 ms, so it is not used. The eleventh is
+the cut: 38 to 60 frames a second, no dropout in a shot that the cut or the teaser uses, and 2% of the frames in the shot from the
+air a repeat of the one before, against 20% in the eighth. Shots inside the buildings still repeat up to 37% (the Designer's, where
+little moves, 60%). The train was stopped once, in `ahead`, which neither cut uses; why it is sometimes stopped is not known.
+
+Its cut runs 131 s and the teaser 35 s, both cut the same day. The eighth take's cuts are kept in `run/trailer/film/take8`. The
+author has not judged either yet, and nobody has checked the sound by ear.
 
 ## Running the set
 
