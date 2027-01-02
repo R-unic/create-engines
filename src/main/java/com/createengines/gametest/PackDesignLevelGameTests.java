@@ -11,9 +11,11 @@ import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackRules.Role;
 import com.createengines.content.pack.PackSize;
+import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.content.pack.designer.DesignerBuild;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.LoadedBlocks;
 import com.simibubi.create.AllBlocks;
@@ -24,10 +26,13 @@ import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.ChunkSource;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.Event;
 import net.neoforged.neoforge.common.NeoForge;
@@ -99,6 +104,25 @@ public class PackDesignLevelGameTests {
 		helper.assertTrue(!LoadedBlocks.isLoaded(design, above) && !design.isLoaded(above)
 			&& LoadedBlocks.blockEntity(design, above) == null, "Nothing is above the world");
 		helper.assertTrue(asked[0] == 0, "The chunk source was asked " + asked[0] + " times");
+		helper.succeed();
+	}
+
+	/**
+	 * Whatever asks a level's chunks, a renderer asking whether a cylinder's crank is loaded among them, gets the one chunk built
+	 * for it: a new one each time, with a level inside it, was most of what a running pack left for the garbage collector.
+	 */
+	@GameTest(template = "empty", batch = "pack-design-level")
+	public static void everyLevelADesignIsSeenInBuildsItsChunkOnce(GameTestHelper helper) {
+		PackedDesign design = PackedEngineGameTests.design(helper);
+		Level world = helper.getLevel();
+		List<SchematicLevel> levels = List.of(new DesignLevel(PackedEngine.CORNER, world), design.build(world, PackedEngine.CORNER),
+			design.buildSeen(world, PackedEngine.CORNER), new PackView(design, world).level(),
+			DesignerBuild.view(new CompoundTag(), world));
+		for (SchematicLevel level : levels) {
+			LevelChunk first = level.getChunk(0, 0);
+			helper.assertTrue(level.hasChunk(0, 0) && level.getChunk(7, -3) == first && level.getChunk(0, 0) == first,
+				"A new chunk was built for another question: " + level.getClass());
+		}
 		helper.succeed();
 	}
 

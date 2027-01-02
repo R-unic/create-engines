@@ -224,7 +224,7 @@ public final class PackedDesign {
 	 * level is a {@link SchematicLevel} over {@code template}, as the stage 0 spike's is.
 	 */
 	public SchematicLevel build(Level template, BlockPos corner) {
-		SchematicLevel design = new SchematicLevel(corner, template);
+		SchematicLevel design = new OneChunkLevel(corner, template);
 		fill(design, corner, template);
 		return design;
 	}
@@ -244,7 +244,7 @@ public final class PackedDesign {
 
 	/** {@link #build} for a design taken with {@link #seen}: each block entity is told its data as a client is. */
 	public SchematicLevel buildSeen(Level template, BlockPos corner) {
-		SchematicLevel design = new SchematicLevel(corner, template);
+		SchematicLevel design = new OneChunkLevel(corner, template);
 		fillSeen(design, corner, template);
 		return design;
 	}

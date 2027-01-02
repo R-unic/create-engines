@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.content.blueprint.BlueprintBuilder;
 import com.createengines.content.blueprint.BlueprintRecorder;
 import com.createengines.content.blueprint.PartPayment;
+import com.createengines.content.pack.OneChunkLevel;
 import com.createengines.content.pack.PackCasing;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackSize;
@@ -51,7 +52,7 @@ public final class DesignerAssembly {
 		if (!verdict.accepted())
 			return DesignerCommands.refuseDesign(player, verdict);
 
-		SchematicLevel fresh = new SchematicLevel(PackedEngine.CORNER, designer.getLevel());
+		SchematicLevel fresh = new OneChunkLevel(PackedEngine.CORNER, designer.getLevel());
 		PartPayment bill = asNew(player, designer, fresh);
 		if (bill == null)
 			return false;
@@ -85,7 +86,7 @@ public final class DesignerAssembly {
 		BlockPos corner = build.corner();
 		if (corner == null)
 			return false;
-		SchematicLevel fresh = new SchematicLevel(PackedEngine.CORNER, designer.getLevel());
+		SchematicLevel fresh = new OneChunkLevel(PackedEngine.CORNER, designer.getLevel());
 		PartPayment bill = asNew(player, designer, fresh);
 		if (bill == null)
 			return false;

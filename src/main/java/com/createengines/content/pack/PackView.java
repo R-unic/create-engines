@@ -58,7 +58,7 @@ public final class PackView {
 	 * A level whose mesh is made in the dark. A mesh keeps the light it is made in and is never drawn darker than that, and a
 	 * {@link SchematicLevel} is as bright as day, so without this a pack would glow in an unlit room. A block that shines still does.
 	 */
-	private static final class Unlit extends SchematicLevel {
+	private static final class Unlit extends OneChunkLevel {
 
 		private Unlit(Level template) {
 			super(BlockPos.ZERO, template);

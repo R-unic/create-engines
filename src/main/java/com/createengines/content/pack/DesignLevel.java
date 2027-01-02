@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * entity by its position in the level but clears it by its offset from the corner, so it never clears one: a tank put where a
  * pump was would keep the pump's block entity, join no pipe and count as loose.
  */
-public class DesignLevel extends SchematicLevel implements Wiring {
+public class DesignLevel extends OneChunkLevel implements Wiring {
 
 	/** Where its sounds and particles come out, or null for a level nobody is to notice, such as one only being measured. */
 	private @Nullable DesignOutlet outlet;
@@ -40,7 +40,7 @@ public class DesignLevel extends SchematicLevel implements Wiring {
 		super(corner, world);
 	}
 
-	/** All of a design is here. The inherited answer asks a chunk source that builds a new chunk for every question. */
+	/** All of a design is here. The inherited answer asks a chunk source, which knows of no cell more than another. */
 	@Override
 	public boolean isLoaded(BlockPos pos) {
 		return !isOutsideBuildHeight(pos);

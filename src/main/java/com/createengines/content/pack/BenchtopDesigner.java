@@ -81,7 +81,7 @@ public final class BenchtopDesigner {
 		}
 
 		// The design level is a SchematicLevel far from anything, as a running pack's is: final states first, then each block's dials
-		SchematicLevel design = new SchematicLevel(PackedEngine.CORNER, level);
+		SchematicLevel design = new OneChunkLevel(PackedEngine.CORNER, level);
 		List<BlockPos> blocks = new ArrayList<>();
 		for (Blueprint.Part part : blueprint.parts()) {
 			BlockState state = BlueprintBuilder.stateOf(part);

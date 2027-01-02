@@ -187,6 +187,9 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.1
 
+- Fix, **lag spikes from Packed Engines**: drawing a running pack built a throwaway chunk for every cylinder every frame,
+  and clearing that memory stuttered the game, worst in a large modpack. The chunk is now built once. In a test with a
+  packed V8, the memory the game filled each minute fell from about 9.2 GB to 1.7 GB.
 - Fix, **pipes and cased manifolds on the Benchtop Designer**: in the designer's view Create's fluid pipes came apart into
   loose stubs, and a run of cased manifold showed as separate boxes. Both are now drawn as they are in the world, casings
   joined and pipes with their rims, and so is the held block shown before it is put down.

@@ -8,6 +8,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.pack.DesignLevel;
 import com.createengines.content.pack.DesignOutlet;
+import com.createengines.content.pack.OneChunkLevel;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
 
@@ -170,7 +171,7 @@ public final class DesignerBuild {
 
 	/** On the client: a level holding what {@link #seen} told of. */
 	public static SchematicLevel view(CompoundTag seen, Level world) {
-		SchematicLevel view = new SchematicLevel(PackedEngine.CORNER, world);
+		SchematicLevel view = new OneChunkLevel(PackedEngine.CORNER, world);
 		if (!seen.contains(DESIGN))
 			return view;
 		int[] at = seen.getIntArray(AT);

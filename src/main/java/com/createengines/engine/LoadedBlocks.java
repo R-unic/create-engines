@@ -23,7 +23,7 @@ public final class LoadedBlocks {
 	 * answer goes through {@code ServerChunkCache.hasChunk}, which builds a {@code ChunkPos} (24 bytes) for every call: the JIT
 	 * drops it only when it inlines the whole chain, so a block asking each tick allocated or not as the compiler happened to
 	 * go (the alternator's allocation test failed now and then on it). A design level (a packed engine's) holds all of its blocks,
-	 * and its chunk source builds a whole new chunk for every question put to it, so it is never asked.
+	 * and its chunk source knows of no cell more than another, so it is never asked.
 	 */
 	public static boolean isLoaded(Level level, BlockPos pos) {
 		if (level.isOutsideBuildHeight(pos))
