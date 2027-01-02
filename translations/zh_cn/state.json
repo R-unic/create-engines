@@ -1538,10 +1538,6 @@
       "h": "adf6221f4653",
       "t": "手持蓝图以记录发动机"
     },
-    "create_engines.designer.refused.coupled_lines": {
-      "h": "7e9113b58977",
-      "t": "%1$s 为联动发动机，与另一条曲轴线保持 1:1 齿轮比：请单独封装每一条。另一条曲轴线的方块："
-    },
     "create_engines.designer.refused.loose_blocks": {
       "h": "ba1c67a64e83",
       "t": "%1$s 包含不属于任何发动机的方块："
@@ -1941,10 +1937,6 @@
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "以 %1$s 尺寸封装"
-    },
-    "create_engines.designer.status.coupled_lines": {
-      "h": "1f34f45920ed",
-      "t": "两条曲轴线已联动：请单独封装每一条"
     },
     "create_engines.designer.status.loose_blocks": {
       "h": "166584e49ea8",

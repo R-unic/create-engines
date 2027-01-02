@@ -1401,10 +1401,6 @@
       "h": "adf6221f4653",
       "t": "احمل مخططًا لتسجيل المحرك فيه"
     },
-    "create_engines.designer.refused.coupled_lines": {
-      "h": "7e9113b58977",
-      "t": "%1$s هو محرك مقترن، مزود بتروس 1:1 لخط مرفق آخر: اضغط كل خط بمفرده. كتل الخط الآخر:"
-    },
     "create_engines.designer.refused.loose_blocks": {
       "h": "ba1c67a64e83",
       "t": "%1$s يحتوي على كتل لا تنتمي لأي محرك:"
@@ -1804,10 +1800,6 @@
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "ينضغط بحجم %1$s"
-    },
-    "create_engines.designer.status.coupled_lines": {
-      "h": "1f34f45920ed",
-      "t": "خطا مرفق مقترنان: اضغط كل منهما بمفرده"
     },
     "create_engines.designer.status.loose_blocks": {
       "h": "166584e49ea8",

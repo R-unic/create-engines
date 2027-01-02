@@ -1538,10 +1538,6 @@
       "h": "adf6221f4653",
       "t": "Motoru içine kaydetmek için bir Tasarı tut"
     },
-    "create_engines.designer.refused.coupled_lines": {
-      "h": "7e9113b58977",
-      "t": "%1$s, başka bir krank hattına 1:1 dişli ile bağlı bir motordur: her hattı tek başına paketle. Diğer hattın blokları:"
-    },
     "create_engines.designer.refused.loose_blocks": {
       "h": "ba1c67a64e83",
       "t": "%1$s hiçbir motora ait olmayan bloklar içeriyor:"
@@ -1941,10 +1937,6 @@
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "%1$s boyutunda paketlenir"
-    },
-    "create_engines.designer.status.coupled_lines": {
-      "h": "1f34f45920ed",
-      "t": "İki krank hattı birbirine bağlı: her birini tek başına paketle"
     },
     "create_engines.designer.status.loose_blocks": {
       "h": "166584e49ea8",

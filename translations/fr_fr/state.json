@@ -1401,10 +1401,6 @@
       "h": "adf6221f4653",
       "t": "Tenez un Schéma pour y enregistrer le moteur"
     },
-    "create_engines.designer.refused.coupled_lines": {
-      "h": "7e9113b58977",
-      "t": "%1$s est un moteur couplé, engrené 1:1 à une autre ligne de vilebrequin : compactez chaque ligne séparément. Les blocs de l'autre ligne :"
-    },
     "create_engines.designer.refused.loose_blocks": {
       "h": "ba1c67a64e83",
       "t": "%1$s contient des blocs qui n'appartiennent à aucun moteur :"
@@ -1804,10 +1800,6 @@
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "Se compacte à la taille %1$s"
-    },
-    "create_engines.designer.status.coupled_lines": {
-      "h": "1f34f45920ed",
-      "t": "Deux lignes de vilebrequin sont couplées : compactez chacune séparément"
     },
     "create_engines.designer.status.loose_blocks": {
       "h": "166584e49ea8",

@@ -1401,10 +1401,6 @@
       "h": "adf6221f4653",
       "t": "Sostén un Plan de diseño para grabar el motor en él"
     },
-    "create_engines.designer.refused.coupled_lines": {
-      "h": "7e9113b58977",
-      "t": "%1$s es un motor acoplado, engranado 1:1 a otra línea de cigüeñales: empaqueta cada línea por separado. Bloques de la otra línea:"
-    },
     "create_engines.designer.refused.loose_blocks": {
       "h": "ba1c67a64e83",
       "t": "%1$s contiene bloques que no pertenecen a ningún motor:"
@@ -1804,10 +1800,6 @@
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "Se empaqueta a un tamaño de %1$s"
-    },
-    "create_engines.designer.status.coupled_lines": {
-      "h": "1f34f45920ed",
-      "t": "Dos líneas de cigüeñal están acopladas: empaqueta cada una por separado"
     },
     "create_engines.designer.status.loose_blocks": {
       "h": "166584e49ea8",

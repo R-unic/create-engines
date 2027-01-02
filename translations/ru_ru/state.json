@@ -1538,10 +1538,6 @@
       "h": "adf6221f4653",
       "t": "Удерживайте Чертеж, чтобы записать в него двигатель"
     },
-    "create_engines.designer.refused.coupled_lines": {
-      "h": "7e9113b58977",
-      "t": "%1$s — это соединённый двигатель, сцепленный 1:1 с другой линией валов: упаковывайте каждую линию отдельно. Блоки другой линии:"
-    },
     "create_engines.designer.refused.loose_blocks": {
       "h": "ba1c67a64e83",
       "t": "%1$s содержит блоки, не принадлежащие ни одному двигателю:"
@@ -1941,10 +1937,6 @@
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "Упаковывается в масштаб %1$s"
-    },
-    "create_engines.designer.status.coupled_lines": {
-      "h": "1f34f45920ed",
-      "t": "Две линии коленвала соединены: упакуйте каждую отдельно"
     },
     "create_engines.designer.status.loose_blocks": {
       "h": "166584e49ea8",

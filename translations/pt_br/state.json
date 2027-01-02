@@ -1401,10 +1401,6 @@
       "h": "adf6221f4653",
       "t": "Segure um Esquema para gravar o motor nele"
     },
-    "create_engines.designer.refused.coupled_lines": {
-      "h": "7e9113b58977",
-      "t": "%1$s é um motor acoplado, engrenado em 1:1 com outra linha de virabrequim: compacte cada linha individualmente. Blocos da outra linha:"
-    },
     "create_engines.designer.refused.loose_blocks": {
       "h": "ba1c67a64e83",
       "t": "%1$s contém blocos que não pertencem a nenhum motor:"
@@ -1804,10 +1800,6 @@
     "create_engines.designer.size": {
       "h": "69a64a1e2268",
       "t": "Compacta no tamanho %1$s"
-    },
-    "create_engines.designer.status.coupled_lines": {
-      "h": "1f34f45920ed",
-      "t": "Duas linhas de virabrequim estão acopladas: compacte cada uma separadamente"
     },
     "create_engines.designer.status.loose_blocks": {
       "h": "166584e49ea8",
