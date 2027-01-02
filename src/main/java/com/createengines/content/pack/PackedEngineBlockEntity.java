@@ -393,7 +393,7 @@ public class PackedEngineBlockEntity extends GeneratingKineticBlockEntity implem
 		if (upkeep.tick(engine, (ServerLevel) level))
 			changed = true;
 		governors = PackGovernors.of(governors, engine.level());
-		if (level.getGameTime() % PackTanks.LOOK_EVERY == 0 && governors.look())
+		if (governors.signalled() || level.getGameTime() % PackTanks.LOOK_EVERY == 0 && governors.look())
 			changed = true;
 		turbos = PackTurbos.of(turbos, engine.level());
 		PackBoost blowing = turbos.read();

@@ -8,6 +8,7 @@ import com.createengines.content.governor.GovernorBlockEntity;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngineBlockEntity;
+import com.createengines.content.pack.controller.ControlTarget;
 import com.createengines.registry.CEBlocks;
 import com.createengines.registry.CEControlBlocks;
 
@@ -15,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -57,5 +59,36 @@ public class PackGovernorGameTests {
 					.speed() > 1, "and turns by it");
 			}
 		});
+	}
+
+	/** The lever in the miniature follows a Pack Controller at once, not at the pack's next look at its readings. */
+	@GameTest(template = "empty", timeoutTicks = 200)
+	public static void aPacksMiniatureLeverIsToldEachSignalAtOnce(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		helper.setBlock(TestEngine.MOTOR, net.minecraft.world.level.block.Blocks.AIR);
+		helper.setBlock(new BlockPos(3, 3, 2), CEControlBlocks.VARIABLE_GOVERNOR.getDefaultState());
+		PackedDesign design = PackTurboGameTests.captured(helper);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, design, PackSize.THIRD);
+		BlockPos controller = PackSignalGameTests.controller(helper, pack, ControlTarget.GOVERNOR)
+			.getBlockPos();
+		int[] shown = {0};
+		EveryTick.run(helper, () -> {
+			if (!SentBlocks.marked(helper.getLevel(), pack.getBlockPos()))
+				return;
+			var sent = pack.getUpdateTag(helper.getLevel()
+				.registryAccess())
+				.getList("Governors", Tag.TAG_COMPOUND);
+			if (!sent.isEmpty())
+				shown[0] = sent.getCompound(0)
+					.getInt("Command");
+		});
+		for (int i = 0; i < 4; i++) {
+			boolean on = i % 2 == 0;
+			long at = 20 + i * 3;
+			helper.runAtTickTime(at, () -> PackSignalGameTests.lever(helper, controller, on));
+			helper.runAtTickTime(at + 2, () -> helper.assertTrue(shown[0] == (on ? 15 : 0),
+				"Two ticks after the lever went " + (on ? "on" : "off") + " the client has signal " + shown[0]));
+		}
+		helper.runAtTickTime(40, helper::succeed);
 	}
 }

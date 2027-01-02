@@ -71,7 +71,7 @@ public class PackSignalGameTests {
 	}
 
 	/** A controller against the casing's south side, set to {@code target}. */
-	private static PackControllerBlockEntity controller(GameTestHelper helper, PackedEngineBlockEntity pack, ControlTarget target) {
+	static PackControllerBlockEntity controller(GameTestHelper helper, PackedEngineBlockEntity pack, ControlTarget target) {
 		BlockPos at = south(pack);
 		helper.getLevel()
 			.setBlockAndUpdate(at, CEPackBlocks.PACK_CONTROLLER.getDefaultState()
@@ -91,7 +91,7 @@ public class PackSignalGameTests {
 	}
 
 	/** A lever on the controller's far face. */
-	private static void lever(GameTestHelper helper, BlockPos controller, boolean on) {
+	static void lever(GameTestHelper helper, BlockPos controller, boolean on) {
 		BlockState lever = Blocks.LEVER.defaultBlockState()
 			.setValue(LeverBlock.FACE, AttachFace.WALL)
 			.setValue(LeverBlock.FACING, Direction.SOUTH)

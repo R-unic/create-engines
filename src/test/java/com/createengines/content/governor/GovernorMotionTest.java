@@ -73,6 +73,8 @@ class GovernorMotionTest {
 		assertEquals(-GovernorMotion.LEVER_THROW, after(60, 0, 0, 99).leverAngle(1), 0.01);
 		float half = after(1, 0, 0, 15).leverAngle(1);
 		assertTrue(half < GovernorMotion.LEVER_THROW && half > -GovernorMotion.LEVER_THROW, "it throws over, not jumps");
+		float soon = after(3, 0, 0, 15).leverAngle(1);
+		assertTrue(soon < -0.8f * GovernorMotion.LEVER_THROW, "all but there in three ticks, it is at " + soon);
 	}
 
 	@Test

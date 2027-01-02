@@ -208,6 +208,8 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fix (looks only), **the turbochargers' wheels showed through their housings**: each wheel's back plate lay flush with
   the face of its housing, so it flickered through that face and its corners swept round in the gap between the two. Both
   plates now sit just inside.
+- Fix (looks only), **the Variable Governor's hand throttle lagged behind its redstone signal**, by most of a second at
+  worst. Its lever now follows at once, on a Packed Engine's miniature too.
 - Fix, **a Packed Engine is heard from its exhaust**: its note, and the bangs heard in place of it, came from the block
   that holds the shaft, which on a larger pack could be across the engine from its pipes. They now come from the middle of
   its open exhaust outlets, or the middle of the casing for a design with none.

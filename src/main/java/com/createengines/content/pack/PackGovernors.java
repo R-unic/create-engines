@@ -7,6 +7,7 @@ import org.jetbrains.annotations.Nullable;
 
 import com.createengines.content.SentReading;
 import com.createengines.content.governor.GovernorBlockEntity;
+import com.createengines.content.governor.VariableGovernorBlockEntity;
 
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
@@ -28,12 +29,15 @@ final class PackGovernors {
 	private final List<GovernorBlockEntity> governors;
 	/** The speed, the speed held and the signal each had when clients were last told. */
 	private final List<SentReading> told = new ArrayList<>();
+	/** The signal each lever was last seen at. */
+	private final int[] levers;
 
 	private PackGovernors(SchematicLevel level) {
 		this.level = level;
 		this.governors = in(level);
 		for (int i = 0; i < governors.size(); i++)
 			told.add(new SentReading(2, 2, 1));
+		this.levers = new int[governors.size()];
 	}
 
 	private static List<GovernorBlockEntity> in(SchematicLevel level) {
@@ -62,6 +66,19 @@ final class PackGovernors {
 				continue;
 			sent.sent(speed, held, command);
 			moved = true;
+		}
+		return moved;
+	}
+
+	/** On the server, each tick: whether a hand throttle's signal has changed, which its lever shows at once. */
+	boolean signalled() {
+		boolean moved = false;
+		for (int i = 0; i < governors.size(); i++) {
+			if (!(governors.get(i) instanceof VariableGovernorBlockEntity governor))
+				continue;
+			int command = governor.command();
+			moved |= command != levers[i];
+			levers[i] = command;
 		}
 		return moved;
 	}
