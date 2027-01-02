@@ -457,7 +457,9 @@ faces; and anything that needs doing regularly (an oil change) can be automated 
   fuel that autoignites at 2.0 or less, `CEDataMaps.isPilotFuel`). `fill` sorts a fluid into the right tank wherever it
   comes in; only Used Oil can be drained, by pipe or bucket, so a pump on the pan can never empty the oil or coolant. With
   Create: Pipes'n Physics a pipe gets it from underneath, or on another face only while a pump is sucking on that line
-  (`PumpedLine`: a turning Mechanical Pump by where it faces, another mod's by the suction it puts on the pipes), and pipes
+  (`PumpedLine`: a turning Mechanical Pump by where it faces, another mod's by the suction it puts on the pipes), a
+  sump's underside too needs that pump while a pipe joins another of its faces (`PipesNPhysicsCompat.pan`: else nothing
+  came out underneath), and pipes
   get nothing out of a Radiator, a head or a rotor housing (`PipesNPhysicsCompat`). An engine finds its pans through
   `layout.sumps()`, as before. Existing pans keep their oil tank and gain the rest.
 - **Pans in a line** (`SumpJoin`, `SumpLine`). Pans end to end along one horizontal axis, at most 16, carry their joins

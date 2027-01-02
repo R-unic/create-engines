@@ -42,7 +42,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 /**
  * Sumps and radiators standing in the world, on pipes under Create: Pipes'n Physics ({@code PipesNPhysicsCompat}): they fill
  * as any tank would, a sump's every tank however full its others are, and nothing comes back out of them but a sump's used oil,
- * underneath or to a sucking pump ({@code PumpedLine}). The tests named {@code underPipesPhysics...} with a tank in them only pass over without the mod; to run them, put
+ * underneath or to a sucking pump ({@code PumpedLine}), to the pump alone while the pan is piped beside. The tests named {@code underPipesPhysics...} with a tank in them only pass over without the mod; to run them, put
  * its jar (3.4.0 was run) in a GameTest run's mods folder.
  */
 @GameTestHolder(CreateEngines.MOD_ID)
@@ -443,6 +443,40 @@ public class SumpRadiatorPipesCompatGameTests {
 					.isEmpty() && sump.tank()
 						.getFluidAmount() == SumpBlockEntity.CAPACITY, "The row gave its used oil alone: " + held(sump)
 							+ ", tank " + inTank(tank));
+			helper.succeed();
+		});
+	}
+
+	/**
+	 * A pan with a line on its side as well: a pump under it still gets its used oil, whether the other line is being pumped full
+	 * or goes nowhere.
+	 */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 500)
+	public static void underPipesPhysicsAPumpDrawsFromUnderAPanPipedBeside(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		BlockPos filling = new BlockPos(8, 5, 8);
+		SumpBlockEntity filled = pan(helper, filling, 300);
+		tank(helper, filling.west(4), 0).getTankInventory()
+			.fill(oil(8000), FluidAction.EXECUTE);
+		pump(helper, filling.west(2), Direction.EAST);
+		BlockPos stub = new BlockPos(8, 5, 20);
+		SumpBlockEntity stubbed = pan(helper, stub, 300);
+		pipe(helper, stub.west(), Direction.Axis.X);
+		SumpBlockEntity[] pans = { filled, stubbed };
+		FluidTankBlockEntity[] drawn = new FluidTankBlockEntity[pans.length];
+		BlockPos[] at = { filling, stub };
+		for (int i = 0; i < at.length; i++) {
+			BlockPos under = at[i].below();
+			bend(helper, under, Direction.UP, Direction.EAST);
+			pump(helper, under.east(2), Direction.EAST);
+			drawn[i] = tank(helper, under.east(4), 0);
+		}
+		helper.runAfterDelay(300, () -> {
+			for (int i = 0; i < pans.length; i++)
+				helper.assertTrue(pans[i].usedTank()
+					.isEmpty() && holdsAll(pans[i], 0) && CEFluids.isUsedOil(drawn[i].getTankInventory()
+						.getFluid()), "The pump drew the used oil alone: " + held(pans[i]) + ", tank " + inTank(drawn[i]));
 			helper.succeed();
 		});
 	}

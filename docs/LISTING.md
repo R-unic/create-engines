@@ -222,6 +222,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fix, **text added in 3.0 read in English in the translated languages**: the Benchtop Designer's help and list of problems,
   the Packed Engine's and Pack Controller's readouts and the creative tab's section names are now in Russian, Simplified
   Chinese, Turkish, Brazilian Portuguese, Spanish, French and Arabic. They are machine translated and checked by Claude.
+- Fix, **used oil stuck in an Oil Sump with Create: Pipes'n Physics**: with a pipe on another face, such as the one
+  filling it, a pump underneath drew nothing, so one pan could be filled or emptied, not both. The pump now gets the used
+  oil. A sump with nothing else piped to it still drains underneath with no pump.
 
 ## Changelog for 3.0.0
 

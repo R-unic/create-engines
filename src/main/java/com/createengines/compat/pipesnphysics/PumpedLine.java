@@ -32,6 +32,19 @@ public final class PumpedLine {
 	/** A block of the line and the way the walk was going when it got there. */
 	private record Step(BlockPos pos, Direction going) {}
 
+	/** Whether a pipe, or a pump, joins any face of the block at {@code pos} but its underside. */
+	public static boolean pipedBeside(Level level, BlockPos pos) {
+		for (Direction side : Direction.values()) {
+			BlockPos beside = pos.relative(side);
+			if (side == Direction.DOWN || !level.isLoaded(beside))
+				continue;
+			FluidTransportBehaviour pipe = FluidPropagator.getPipe(level, beside);
+			if (pipe != null && pipe.canHaveFlowToward(level.getBlockState(beside), side.getOpposite()))
+				return true;
+		}
+		return false;
+	}
+
 	public static boolean sucksFrom(Level level, BlockPos from, Direction side) {
 		Queue<Step> open = new ArrayDeque<>();
 		Set<BlockPos> seen = new HashSet<>();

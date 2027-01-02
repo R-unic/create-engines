@@ -23,7 +23,9 @@ import net.neoforged.neoforge.fluids.capability.IFluidHandler;
  * runs out into an emptier tank;</li>
  * <li>a sump or a pack only ever gives its used oil. Its underside and a hand always get it, and any other face only while a
  * turning pump is sucking on the line there ({@link PumpedLine}): else used oil in the pan would stop a line filling it and
- * would sit in that line.</li>
+ * would sit in that line. A sump's underside, while a pipe joins another of its faces, gives it to a sucking pump alone as
+ * well: ungated beside a second line, nothing at all came out of it, to a pump or by gravity. A pack's underside needs no
+ * such care.</li>
  * </ul>
  * A hand, and anything else that names no side, gets what it gets without the mod. Nothing of that mod is named in code, so this
  * compiles and runs without it.
@@ -45,9 +47,15 @@ public final class PipesNPhysicsCompat {
 
 	/** A sump's tanks as {@code side} gets them: a pipe always fills them, and draws where and when {@link #drawsOn} says. */
 	public static IFluidHandler pan(IFluidHandler tanks, BlockEntity pan, @Nullable Direction side) {
-		if (side == null || side == Direction.DOWN || !loaded())
+		if (side == null || !loaded())
 			return tanks;
-		return new Gated(tanks, () -> drawsOn(pan.getLevel(), pan.getBlockPos(), side));
+		return new Gated(tanks, () -> panDrawsOn(pan.getLevel(), pan.getBlockPos(), side));
+	}
+
+	private static boolean panDrawsOn(@Nullable Level level, BlockPos pos, Direction side) {
+		if (side == Direction.DOWN && level != null && PumpedLine.pipedBeside(level, pos))
+			return PumpedLine.sucksFrom(level, pos, side);
+		return drawsOn(level, pos, side);
 	}
 
 	/** The tanks of a head, rotor housing or radiator as {@code side} gets them: under the mod a pipe only fills them. */
