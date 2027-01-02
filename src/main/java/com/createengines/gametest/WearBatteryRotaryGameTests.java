@@ -53,6 +53,7 @@ public class WearBatteryRotaryGameTests {
 		GameTestConfig.wearMode(false);
 	}
 
+	// The one place a batch's forced roll is undone: its tests run at once, so one that undid it itself left the others rolling
 	@AfterBatch(batch = APEX_ON)
 	public static void restoreTheModeAfterApex(ServerLevel level) {
 		GameTestConfig.wearMode(false);
@@ -286,7 +287,6 @@ public class WearBatteryRotaryGameTests {
 			housing(helper).fitSeals();
 			helper.assertTrue(!housing(helper).getUpdateTag(registries)
 				.contains("ApexFailed"), "and told again when a new set takes the wreck away");
-			WearKeeper.roller = null;
 			helper.succeed();
 		});
 	}

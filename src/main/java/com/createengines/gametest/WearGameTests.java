@@ -81,6 +81,7 @@ public class WearGameTests {
 		return player;
 	}
 
+	// The one place a batch's forced roll is undone: its tests run at once, so one that undid it itself left the others rolling
 	@AfterBatch(batch = ON)
 	public static void restoreTheModeAfterOn(ServerLevel level) {
 		GameTestConfig.wearMode(false);
@@ -163,7 +164,6 @@ public class WearGameTests {
 			helper.assertTrue(summary(helper).firing() == 0, "The cylinder misfires: " + summary(helper));
 			int faults = cylinder(helper).status().faults();
 			helper.assertTrue(CylinderFault.THROWN_ROD.in(faults) && CylinderFault.BROKEN_HEAD.in(faults), "and says why: " + faults);
-			WearKeeper.roller = null;
 			helper.succeed();
 		});
 	}
@@ -335,7 +335,6 @@ public class WearGameTests {
 			var state = helper.getBlockState(CYLINDER);
 			helper.assertTrue(state.getValue(CylinderBlock.HAS_ROD) && state.getValue(CylinderBlock.HAS_PISTON), "Under half worn, nothing fails");
 			helper.assertTrue(!head(helper).blown(), "and the gasket holds");
-			WearKeeper.roller = null;
 			helper.succeed();
 		});
 	}
@@ -353,7 +352,6 @@ public class WearGameTests {
 			helper.assertTrue(status != null && CylinderFault.BLOWN_GASKET.in(status.faults()), "The cylinder says why: " + status);
 			var state = helper.getBlockState(CYLINDER);
 			helper.assertTrue(state.getValue(CylinderBlock.HAS_ROD) && state.getValue(CylinderBlock.HAS_PISTON), "The piston and rod are untouched");
-			WearKeeper.roller = null;
 			helper.succeed();
 		});
 	}
@@ -651,7 +649,6 @@ public class WearGameTests {
 			var readout = recorder.readout();
 			helper.assertTrue(readout != null && readout.hasWear(), "The Black Box has it on its tape: " + readout);
 			helper.assertTrue(Math.abs(readout.wearNow() - 30) <= 3, "at about thirty percent: " + readout.wearNow());
-			WearKeeper.roller = null;
 			helper.succeed();
 		});
 	}
@@ -794,7 +791,6 @@ public class WearGameTests {
 			helper.assertTrue(readout != null && readout.events().stream()
 				.anyMatch(event -> event.cause() == com.createengines.engine.FlightRecorder.Cause.ROD_THROWN && event.from() == event.to()),
 				"The tape has the thrown rod as an event: " + (readout == null ? null : readout.events()));
-			WearKeeper.roller = null;
 			helper.succeed();
 		});
 	}
