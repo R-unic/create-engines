@@ -211,6 +211,8 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fix, **a Packed Engine is heard from its exhaust**: its note, and the bangs heard in place of it, came from the block
   that holds the shaft, which on a larger pack could be across the engine from its pipes. They now come from the middle of
   its open exhaust outlets, or the middle of the casing for a design with none.
+- Fix, **a bucket could not fill a Packed Engine's sump**: oil or fuel already in a head took the whole fill, so none reached
+  the oil pan or the fluid stores behind it. The pack's tanks now fill in turn.
 
 ## Changelog for 3.0.0
 
