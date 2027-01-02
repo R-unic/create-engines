@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.ToDoubleFunction;
 import java.util.function.ToIntFunction;
+import java.util.stream.Stream;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -197,10 +198,12 @@ public final class PackedEngine {
 			.fuel() > 0;
 	}
 
+	/** Every segment of the crank lines, the primary first: {@link GearRatios} counts each speed from it. */
 	private static List<BlockPos> crankLine(EngineLayout layout) {
-		return layout.segments()
+		return Stream.concat(Stream.of(layout.primary()), layout.segments()
 			.stream()
-			.map(EngineLayout.Segment::pos)
+			.map(EngineLayout.Segment::pos))
+			.distinct()
 			.toList();
 	}
 

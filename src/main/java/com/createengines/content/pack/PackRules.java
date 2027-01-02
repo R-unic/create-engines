@@ -68,8 +68,6 @@ public final class PackRules {
 		NO_ENGINE,
 		/** More than one engine: separate crank lines in the design, each of which would be packed alone. */
 		SEVERAL_ENGINES,
-		/** The engine's crank line is geared 1:1 to another: one coupled engine in the world, which is not packed together. */
-		COUPLED_LINES,
 		/** A block that may never be in a pack. */
 		REFUSED_BLOCKS,
 		/** A block that belongs to no engine. */
@@ -105,7 +103,7 @@ public final class PackRules {
 		for (BlockPos pos : blocks)
 			design.add(pos.immutable());
 
-		// One crank line or one rotor line: the scanner is asked from every crank, and must meet the same engine from each
+		// One engine, with every crank line geared 1:1 into it: the scanner is asked from every crank, and must meet it from each
 		EngineLayout layout = null;
 		Set<BlockPos> cranks = new LinkedHashSet<>();
 		for (BlockPos pos : design)
@@ -122,8 +120,6 @@ public final class PackRules {
 		}
 		if (layout == null)
 			return refused(Reason.NO_ENGINE, Set.of(), null, roles);
-		if (layout.lines() > 1)
-			return refused(Reason.COUPLED_LINES, Set.of(), layout, roles);
 
 		for (BlockPos pos : layout.members())
 			if (design.contains(pos))

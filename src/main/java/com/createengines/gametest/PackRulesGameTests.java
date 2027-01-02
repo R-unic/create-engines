@@ -7,6 +7,7 @@ import com.createengines.CreateEngines;
 import com.createengines.content.pack.PackRules;
 import com.createengines.content.pack.PackRules.Reason;
 import com.createengines.content.pack.PackRules.Role;
+import com.createengines.registry.CEBlocks;
 import com.simibubi.create.AllBlocks;
 import com.simibubi.create.content.kinetics.motor.CreativeMotorBlock;
 
@@ -19,9 +20,9 @@ import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Benchtop designer, stage 1 (docs/ROADMAP-3.0.md): what the designer accepts to pack. One engine and nothing else is accepted; a
- * design with no engine, a coupled pair, two engines, a motor or a loose block is refused with the reason and the blocks at
- * fault. The designs are built in the test area and read as a design level would be: every block that is not air.
+ * Benchtop designer, stage 1 (docs/ROADMAP-3.0.md): what the designer accepts to pack. One engine and nothing else is accepted,
+ * coupled crank lines being one engine; a design with no engine, two engines, a motor or a loose block is refused with the reason
+ * and the blocks at fault. The designs are built in the test area and read as a design level would be: every block that is not air.
  */
 @GameTestHolder(CreateEngines.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -132,11 +133,31 @@ public class PackRulesGameTests {
 	}
 
 	@GameTest(template = "empty", batch = "pack-rules")
-	public static void aCoupledPairIsRefused(GameTestHelper helper) {
+	public static void aCoupledPairIsAcceptedAsOneEngine(GameTestHelper helper) {
 		design(helper, BlockPos.ZERO);
 		TestEngine.addCoupledLine(helper.getLevel(), helper.absolutePos(BlockPos.ZERO));
 		PackRules.Result result = check(helper);
-		helper.assertTrue(result.reason() == Reason.COUPLED_LINES, "Two crank lines geared 1:1 are one coupled engine: " + result.reason());
+		helper.assertTrue(result.accepted(), "Two crank lines geared 1:1 are one engine: " + result.reason() + " " + result.offenders());
+		helper.assertTrue(result.layout() != null && result.layout()
+			.lines() == 2
+			&& result.layout()
+				.cylinders()
+				.size() == 2, "with both lines and both cylinders");
+		helper.assertTrue(result.roles()
+			.get(helper.absolutePos(TestEngine.THROW_2)) == Role.ENGINE, "The second line is the engine's own");
+		helper.succeed();
+	}
+
+	/** What a player sees as one crankshaft is two lines to the scanner when a shaft stands in the middle of it. */
+	@GameTest(template = "empty", batch = "pack-rules")
+	public static void aCrankshaftWithAShaftInItsMiddlePacks(GameTestHelper helper) {
+		design(helper, BlockPos.ZERO);
+		helper.setBlock(new BlockPos(3, 2, 2), TestEngine.axisX(AllBlocks.SHAFT.getDefaultState()));
+		helper.setBlock(new BlockPos(4, 2, 2), TestEngine.axisX(CEBlocks.CRANKSHAFT.getDefaultState()));
+		PackRules.Result result = check(helper);
+		helper.assertTrue(result.accepted(), "The shaft does not make it two engines: " + result.reason() + " " + result.offenders());
+		helper.assertTrue(result.layout() != null && result.layout()
+			.lines() == 2, "though the scanner counts two lines");
 		helper.succeed();
 	}
 

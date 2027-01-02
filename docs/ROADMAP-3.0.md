@@ -3693,6 +3693,8 @@ What a player sees:
   the designer, so an engine first built full size in the world can be packed too. This covers the thread's "save the schematic".
 - **One engine per casing:** one crank line or one rotor line. A design whose lines are geared 1:1 together (one coupled engine in
   the world) is refused, with the reason; each line is packed alone and coupled outside.
+  *2027-01-01: coupled lines now pack, as the one engine they are, after a player's twin-line build was refused. Still one engine
+  per casing: two engines, or a rotor line beside a crank line, are refused as before.*
 - **Only engines pack, and only at the designer.** The designer refuses a design in which the scanner finds no working engine, and every
   block in it must belong to that engine: one of its parts, on the drive line from the crank to the output shaft, on a fluid line
   to one of its feeds, or (carried blocks) touching one of those. A loose block, or a design that is really a storage box, a farm or

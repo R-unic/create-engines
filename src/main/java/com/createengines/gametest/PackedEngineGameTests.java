@@ -4,12 +4,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.createengines.CreateEngines;
+import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.head.CylinderHeadBlockEntity;
 import com.createengines.content.pack.PackSize;
 import com.createengines.content.pack.PackedDesign;
 import com.createengines.content.pack.PackedEngine;
+import com.createengines.content.tool.TimingToolItem;
 import com.createengines.engine.EngineState;
 import com.createengines.engine.EngineSummary;
+import com.createengines.engine.topology.FiringPlanner;
 
 import com.simibubi.create.AllBlocks;
 
@@ -81,6 +84,52 @@ public class PackedEngineGameTests {
 			previous = capacity;
 		}
 		helper.succeed();
+	}
+
+	/** Two coupled crank lines pack as the one engine they are, and both banks fire in the pack. */
+	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)
+	public static void aCoupledEngineRunsPacked(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		TestEngine.addCoupledLine(helper.getLevel(), helper.absolutePos(BlockPos.ZERO));
+		helper.runAtTickTime(2, () -> {
+			TimingToolItem.apply(helper.getLevel(), helper.absolutePos(TestEngine.PRIMARY), FiringPlanner.Style.SMOOTH);
+			PackedEngine pack = run(helper, capture(helper), PackSize.THIRD);
+			EngineSummary summary = pack.summary();
+			helper.assertTrue(summary != null && summary.state() == EngineState.RUNNING, "The coupled engine should run: " + summary);
+			helper.assertTrue(summary.lines() == 2 && summary.firing() == 2, "on both lines: " + summary);
+			secondLineTurns(helper, pack, 1);
+			helper.succeed();
+		});
+	}
+
+	/** A line geared to turn against the first does so in the pack too, where nothing but the pack's ratios turns it. */
+	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)
+	public static void aCounterRotatingLineTurnsBackwardsPacked(GameTestHelper helper) {
+		TestEngine.build(helper.getLevel(), helper.absolutePos(BlockPos.ZERO), true);
+		TestEngine.addCounterRotatingLine(helper.getLevel(), helper.absolutePos(BlockPos.ZERO));
+		helper.runAtTickTime(2, () -> {
+			secondLineTurns(helper, run(helper, capture(helper), PackSize.THIRD), -1);
+			helper.succeed();
+		});
+	}
+
+	/** That the four crank blocks off the primary's line turn at its speed, {@code sense} saying which way. */
+	private static void secondLineTurns(GameTestHelper helper, PackedEngine pack, int sense) {
+		float primary = pack.crank()
+			.getTheoreticalSpeed();
+		helper.assertTrue(primary != 0, "The pack should turn");
+		int cranks = 0;
+		for (var part : pack.level()
+			.getBlockEntities())
+			if (part instanceof CrankshaftBlockEntity crank && crank.getBlockPos()
+				.getZ() != pack.crank()
+					.getBlockPos()
+					.getZ()) {
+				cranks++;
+				helper.assertTrue(Math.abs(crank.getTheoreticalSpeed() - primary * sense) < 1e-3f,
+					"The second line should turn at " + primary * sense + ": " + crank.getTheoreticalSpeed());
+			}
+		helper.assertTrue(cranks == 4, "The second line has four crank blocks: " + cranks);
 	}
 
 	@GameTest(template = "empty", batch = "pack-engine", timeoutTicks = 600)

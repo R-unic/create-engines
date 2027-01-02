@@ -548,7 +548,6 @@ public final class CELang {
 		raw("designer.too_big", "That design is too big to pack");
 		raw("designer.refused.no_engine", "%1$s holds no working engine, so there is nothing to pack");
 		raw("designer.refused.several_engines", "%1$s holds more than one engine: pack each alone. The second one's blocks:");
-		raw("designer.refused.coupled_lines", "%1$s is a coupled engine, geared 1:1 to another crank line: pack each line alone. The other line's blocks:");
 		raw("designer.refused.refused_blocks", "%1$s holds blocks that cannot be packed (motors, other generators, contraptions, packed engines):");
 		raw("designer.refused.loose_blocks", "%1$s holds blocks that belong to no engine:");
 		raw("goggles.pack", "Packed engine, %1$s size");

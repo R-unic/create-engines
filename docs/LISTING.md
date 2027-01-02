@@ -187,6 +187,9 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.1
 
+- Fix, **"Two crank lines are coupled" on the Benchtop Designer**: it refused a design whose crank lines were geared one to
+  one, though they are one engine. A single crankshaft with a shaft, cogwheel or flywheel in its middle counted as two such
+  lines. Both now pack.
 - Fix, **lag spikes from Packed Engines**: drawing a running pack built a throwaway chunk for every cylinder every frame,
   and clearing that memory stuttered the game, worst in a large modpack. The chunk is now built once. In a test with a
   packed V8, the memory the game filled each minute fell from about 9.2 GB to 1.7 GB.

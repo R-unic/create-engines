@@ -56,7 +56,6 @@ final class CEDesignerLang {
 			"A Cylinder stands directly on a Crank Throw, its bore pointing away, on one line of crank");
 		raw("designer.issue.too_big.tip", "Pick a smaller size above, or build it smaller");
 		raw("designer.issue.several_engines.tip", "Keep one, or join their cranks into one line");
-		raw("designer.issue.coupled_lines.tip", "Take out the gearing between the two lines");
 		raw("designer.issue.refused_blocks.tip", "Take them off: motors, other engines and packed engines never pack");
 		raw("designer.issue.loose_blocks.tip", "Join them to the engine, or take them off");
 		issue("no_fuel", "No fuel", "Pour fuel into a head, or pipe a fuel tank to the engine");
@@ -145,7 +144,6 @@ final class CEDesignerLang {
 		raw("designer.status.none", "Ready to pack");
 		raw("designer.status.no_engine", "No working engine yet");
 		raw("designer.status.several_engines", "More than one engine: pack each alone");
-		raw("designer.status.coupled_lines", "Two crank lines are coupled: pack each alone");
 		raw("designer.status.refused_blocks", "The marked blocks cannot be packed");
 		raw("designer.status.loose_blocks", "The marked blocks belong to no engine");
 	}
