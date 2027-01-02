@@ -33,11 +33,13 @@ def blade_fan(slices, tex, thickness=0.55):
 
 def turbo_wheel():
     """Compressor wheel up (+Y), turbine wheel down, joined by the shaft. Each is a stepped, tapering hub on a back
-    plate with a fan of vanes whose outline steps in towards the nose; the turbine is the finer, heavier of the two."""
-    parts = [box((7.25, 6, 7.25), (8.75, 10, 8.75), "shaft")]
+    plate with a fan of vanes whose outline steps in towards the nose; the turbine is the finer, heavier of the two.
+    The back plates sit a hair inside their casings (which end at 6 and 10): flush with the end face they flickered
+    through it, and their corners showed in the gap as they turned."""
+    parts = [box((7.25, 5.7, 7.25), (8.75, 10.3, 8.75), "shaft")]
     # Compressor: back plate, tapering hub, nose nut, and vanes that shorten as they rise
     parts += [
-        box((4.6, 10, 4.6), (11.4, 10.5, 11.4), "blade"),
+        box((4.6, 10.1, 4.6), (11.4, 10.5, 11.4), "blade"),
         box((6.5, 10.5, 6.5), (9.5, 12.2, 9.5), "hub"),
         box((7, 12.2, 7), (9, 13.8, 9), "hub"),
         box((7.4, 13.8, 7.4), (8.6, 14.8, 8.6), "hub"),
@@ -46,7 +48,7 @@ def turbo_wheel():
     parts += blade_fan([(10.5, 11.9, 5.2), (11.9, 13.1, 4.4), (13.1, 14.1, 3.4), (14.1, 14.9, 2.4)], "blade")
     # Turbine: heavier back plate, a shorter, fatter hub, and a denser, shallower fan
     parts += [
-        box((4.2, 5.5, 4.2), (11.8, 6, 11.8), "hot"),
+        box((4.2, 5.5, 4.2), (11.8, 5.9, 11.8), "hot"),
         box((6.4, 3.8, 6.4), (9.6, 5.5, 9.6), "hub"),
         box((6.9, 2.4, 6.9), (9.1, 3.8, 9.1), "hub"),
         box((7.4, 1.4, 7.4), (8.6, 2.4, 8.6), "hub"),

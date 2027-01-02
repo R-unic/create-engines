@@ -190,6 +190,9 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fix, **pipes and cased manifolds on the Benchtop Designer**: in the designer's view Create's fluid pipes came apart into
   loose stubs, and a run of cased manifold showed as separate boxes. Both are now drawn as they are in the world, casings
   joined and pipes with their rims, and so is the held block shown before it is put down.
+- Fix (looks only), **the turbochargers' wheels showed through their housings**: each wheel's back plate lay flush with
+  the face of its housing, so it flickered through that face and its corners swept round in the gap between the two. Both
+  plates now sit just inside.
 
 ## Changelog for 3.0.0
 
