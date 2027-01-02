@@ -225,6 +225,10 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fix, **used oil stuck in an Oil Sump with Create: Pipes'n Physics**: with a pipe on another face, such as the one
   filling it, a pump underneath drew nothing, so one pan could be filled or emptied, not both. The pump now gets the used
   oil. A sump with nothing else piped to it still drains underneath with no pump.
+- Fix, **a rotary engine could leave its shaft behind**: the goggles' RPM climbed while the shaft stayed near the speed it
+  was at when the engine caught, so the network got only a fraction of its SU, again after every restart. It happened as the
+  rotor housings began to glow, above all on a line that starts with a Rotor Housing rather than a Crankshaft. The shaft now
+  follows the engine, and one already stuck comes right the next time the engine comes to a full stop.
 
 ## Changelog for 3.0.0
 

@@ -228,8 +228,11 @@ public class RotorHousingBlock extends CrankshaftBlock implements AirflowPort, S
 
 	@Override
 	public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
-		if (EngineGlow.onlyGlowChanged(state, oldState))
+		if (EngineGlow.onlyGlowChanged(state, oldState)) {
+			// Create must still hear of it, or the next shape update drops this shaft's source
+			keepKinetics(state, level, pos, oldState, isMoving);
 			return;
+		}
 		super.onPlace(state, level, pos, oldState, isMoving);
 		// Also when a wrench turns it: pipes beside its newly open faces join, as they do for a newly placed one
 		if (!oldState.is(this) || oldState.getValue(BlockStateProperties.AXIS) != state.getValue(BlockStateProperties.AXIS))

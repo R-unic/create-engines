@@ -106,6 +106,11 @@ public class CrankshaftBlock extends RotatedPillarKineticBlock implements IBE<Cr
 		EngineTopology.markDirty(level, pos);
 	}
 
+	/** Create's own placement without the engine scan, for a change of state the engine does not care about. */
+	protected final void keepKinetics(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
+		super.onPlace(state, level, pos, oldState, isMoving);
+	}
+
 	@Override
 	public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
 		Encasing.dropOnRemove(state, level, pos, newState, isMoving);
