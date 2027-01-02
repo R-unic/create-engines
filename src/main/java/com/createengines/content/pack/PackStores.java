@@ -182,6 +182,21 @@ final class PackStores {
 			this.pans = pans;
 		}
 
+		/**
+		 * Each tank in turn takes what it has room for. A combined tank stops at the first one that already holds the fluid, so a
+		 * head with oil in it kept a bucket, and a pipe, from the pan behind it.
+		 */
+		@Override
+		public int fill(FluidStack resource, FluidAction action) {
+			FluidStack rest = resource.copy();
+			for (IFluidHandler tank : itemHandler) {
+				if (rest.isEmpty())
+					break;
+				rest.shrink(tank.fill(rest, action));
+			}
+			return resource.getAmount() - rest.getAmount();
+		}
+
 		@Override
 		public FluidStack drain(FluidStack resource, FluidAction action) {
 			return pans.drain(resource, action);
