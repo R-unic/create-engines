@@ -219,6 +219,9 @@ changes how an existing engine behaves says so in its changelog. More on
   its open exhaust outlets, or the middle of the casing for a design with none.
 - Fix, **a bucket could not fill a Packed Engine's sump**: oil or fuel already in a head took the whole fill, so none reached
   the oil pan or the fluid stores behind it. The pack's tanks now fill in turn.
+- Fix, **used oil stuck in an Oil Sump with Create: Pipes'n Physics**: with a pipe on another face, such as the one
+  filling it, a pump underneath drew nothing, so one pan could be filled or emptied, not both. The pump now gets the used
+  oil. A sump with nothing else piped to it still drains underneath with no pump.
 
 ## Changelog for 3.0.0
 

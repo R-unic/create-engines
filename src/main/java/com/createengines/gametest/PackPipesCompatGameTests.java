@@ -252,6 +252,28 @@ public class PackPipesCompatGameTests {
 		});
 	}
 
+	/** Unlike a sump's, a pack's underside still drains with no pump while a fuel line joins another face. */
+	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 300)
+	public static void underPipesPhysicsUsedOilDrainsFromBelowAPackPipedBeside(GameTestHelper helper) {
+		if (CompatChecks.absent(helper, MOD))
+			return;
+		PackedEngineBlockEntity pack = packWithUsedOil(helper);
+		helper.runAfterDelay(10, () -> {
+			BlockPos cell = EAST.west();
+			tank(helper, cell.north(2), 8000);
+			pipe(helper, cell.north(), Direction.Axis.Z);
+			FluidTankBlockEntity below = tank(helper, cell.below(2), 0);
+			pipe(helper, cell.below(), Direction.Axis.Y);
+			helper.runAfterDelay(100, () -> {
+				helper.assertTrue(CEFluids.isUsedOil(below.getTankInventory()
+					.getFluid()) && below.getTankInventory()
+						.getFluidAmount() == 300, "The used oil ran out underneath: " + below.getTankInventory()
+							.getFluidAmount());
+				helper.succeed();
+			});
+		});
+	}
+
 	@GameTest(template = "empty_large", batch = "pack-pipes", timeoutTicks = 300)
 	public static void underPipesPhysicsAPumpDrawsNothingFromAPack(GameTestHelper helper) {
 		if (CompatChecks.absent(helper, MOD))
