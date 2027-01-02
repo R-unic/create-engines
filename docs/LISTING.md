@@ -193,6 +193,10 @@ changes how an existing engine behaves says so in its changelog. More on
 - Fix, **lag spikes from Packed Engines**: drawing a running pack built a throwaway chunk for every cylinder every frame,
   and clearing that memory stuttered the game, worst in a large modpack. The chunk is now built once. In a test with a
   packed V8, the memory the game filled each minute fell from about 9.2 GB to 1.7 GB.
+- Fix, **the Benchtop Designer could crash the game with Modern UI installed**: a problem too long for its row in the
+  list, ending in "...", stopped the game as soon as it was drawn. Longer translations, such as Russian, met it sooner.
+- Fix, **Create's Flywheel stood still on a packed engine**: its wheel now turns with its shaft on the miniature and in the
+  Benchtop Designer's view.
 - Fix, **pipes and cased manifolds on the Benchtop Designer**: in the designer's view Create's fluid pipes came apart into
   loose stubs, and a run of cased manifold showed as separate boxes. Both are now drawn as they are in the world, casings
   joined and pipes with their rims, and so is the held block shown before it is put down.

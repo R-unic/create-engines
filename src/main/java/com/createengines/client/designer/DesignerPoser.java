@@ -2,6 +2,7 @@ package com.createengines.client.designer;
 
 import java.util.Map;
 
+import com.createengines.client.FlywheelPose;
 import com.createengines.content.camshaft.CamshaftBlockEntity;
 import com.createengines.content.crankshaft.CrankshaftBlockEntity;
 import com.createengines.content.airflow.CarburetorBlockEntity;
@@ -52,6 +53,7 @@ final class DesignerPoser {
 			double degrees = angle * ratio;
 			part.setSpeed(part instanceof BeltBlockEntity ? DesignerSpin.exactSpeed(degrees, time)
 				: DesignerSpin.speed(degrees, rpm * ratio, time));
+			FlywheelPose.set(part);
 			// The engine's own parts keep an angle of their own, which would drift from the shafts': it is set outright
 			if (part instanceof CrankshaftBlockEntity crank)
 				crank.pose(time, degrees);

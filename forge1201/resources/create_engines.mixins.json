@@ -11,6 +11,7 @@
   "mixins": [
     "BlockItemCarriedDataMixin",
     "CreateSpeedToleranceMixin",
+    "FlywheelAngleAccess",
     "GameTestBatchMixin",
     "GameTestReportMixin",
     "GameTestStartMixin",

@@ -5,6 +5,7 @@ import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.createengines.content.CutLine;
 import com.createengines.registry.CELang;
 
 import net.minecraft.client.gui.Font;
@@ -133,7 +134,7 @@ final class DesignerIssueList {
 			for (int line = 0; line < lines; line++) {
 				// The last line of words that go on stops short, so the dots after it lie over none of them
 				boolean dotted = more && line == lines - 1;
-				int ends = graphics.drawString(font, dotted ? shortened(font, words.get(line), wide - BAR - font.width("..."))
+				int ends = graphics.drawString(font, dotted ? CutLine.to(words.get(line), font::width, wide - BAR - font.width("..."))
 					: words.get(line), x + BAR, at + line * LINE, colour, false);
 				if (dotted)
 					graphics.drawString(font, "...", ends, at + line * LINE, DesignerSkin.DIM, false);
@@ -147,17 +148,6 @@ final class DesignerIssueList {
 			at += LINE + 2;
 		}
 		return at;
-	}
-
-	/** A line of a row's words cut to {@code wide} pixels, in the order it is drawn in. */
-	private static FormattedCharSequence shortened(Font font, FormattedCharSequence line, int wide) {
-		return sink -> {
-			float[] taken = {0};
-			return line.accept((index, style, letter) -> {
-				taken[0] += font.width(FormattedCharSequence.codepoint(letter, style));
-				return taken[0] <= wide && sink.accept(index, style, letter);
-			});
-		};
 	}
 
 	/** What the row under the mouse says in full, or nothing off the rows. */
