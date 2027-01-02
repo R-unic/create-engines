@@ -127,7 +127,8 @@ def thumbnail(ffmpeg, words, shots, work, path):
 
 def _headline_thumbnail(frame, words, path):
     """The headline layout: the frame warmed and sharpened, a dark band down the right with the version's title in outlined
-    letters (`thumbnail_title`, lines split by |: the first gold and as big as fits, the rest white and smaller), under a
+    letters (`thumbnail_title`, lines split by |: the first gold and as big as fits, the rest white and smaller;
+    `thumbnail_scales`, split the same way, sets how big each line may get), under a
     copper rule the mod's CREATE lettering and wordmark, the `thumbnail_badge` on a copper plate, and the logo at the top
     left."""
     image = ImageEnhance.Color(frame.convert("RGB")).enhance(1.3)
@@ -154,7 +155,8 @@ def _headline_thumbnail(frame, words, path):
 
     # The title: its first line gold and as big as it goes, the second white and smaller
     lines = words["thumbnail_title"].upper().split("|")
-    arts = [fitted(line, GOLD if i == 0 else WHITE, 11 if i == 0 else 7) for i, line in enumerate(lines)]
+    tops = [int(top) for top in words.get("thumbnail_scales", "11|7").split("|")]
+    arts = [fitted(line, GOLD if i == 0 else WHITE, tops[min(i, len(tops) - 1)]) for i, line in enumerate(lines)]
     lettering_width = 230
     mark = wordmark(room - 40)
     badge = words.get("thumbnail_badge")

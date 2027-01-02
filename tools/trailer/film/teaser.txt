@@ -42,4 +42,13 @@ vertical_thumbnail_zoom: 1.0
 vertical_title: TWO|STROKES
 vertical_sub: for Create
 vertical_badge: Update 3.0
+# The full trailer's 16:9 thumbnail, in the headline layout of export.py: the locomotive head-on, its words down the right
+thumbnail: ahead
+thumbnail_at: 1.8
+thumbnail_zoom: 1.4
+thumbnail_x: 0.95
+thumbnail_y: 0.75
+thumbnail_title: TWO|STROKES
+thumbnail_scales: 14|11
+thumbnail_badge: Update 3.0
 vertical_description: Real combustion engines for Create, now with two-strokes: build them piece by piece, design one on the Benchtop Designer, pack it into one block and put it in a truck or a locomotive. Filmed with the server setting rpmScale at 3.

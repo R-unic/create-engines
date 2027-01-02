@@ -66,6 +66,18 @@ class TrailerTeaserTest {
 		assertTrue(total <= LONGEST, "The teaser runs " + total + " s, past " + LONGEST);
 	}
 
+	@Test
+	void bothThumbnailsAreOfShotsTheTakeFilms() throws IOException {
+		List<String> shots = lines("take.txt").stream().map(line -> line.split("\\s+"))
+				.filter(fields -> fields[0].equals("shot")).map(fields -> fields[1]).toList();
+		for (String key : List.of("thumbnail: ", "vertical_thumbnail: ")) {
+			List<String> named = lines("teaser.txt").stream().filter(line -> line.startsWith(key))
+					.map(line -> line.substring(key.length())).toList();
+			assertEquals(1, named.size(), "teaser.txt needs one " + key);
+			assertTrue(shots.contains(named.get(0)), "teaser.txt's " + key + "is not a shot of the take: " + named.get(0));
+		}
+	}
+
 	/** A file of the film's folder without its blank lines and comments. */
 	private static List<String> lines(String file) throws IOException {
 		return Files.readAllLines(FILM.resolve(file), StandardCharsets.UTF_8).stream()

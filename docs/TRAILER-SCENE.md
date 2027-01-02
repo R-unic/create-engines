@@ -199,9 +199,11 @@ price of a picture enlarged about 1.8 times; the Designer's preview is cut out o
 film's grade and music, and the big words and description of the vertical cuts before it ([SMOKE.md](SMOKE.md), "The
 trailer"). The AI notice is `captions.txt`'s, and the description ends with the music credits. The thumbnail
 (`tools/trailer/film_thumbnail.py`) is one frame of the locomotive coming at the camera with its lamps glowing, the title
-tilted across it, "for" with the mod's CREATE lettering under that and the version on a plate at the top; `--thumbnail` draws
-it alone.
-It writes `teaser.mp4`, `teaser.srt`, `teaser_thumbnail.png` and `teaser_description.txt` into the take's folder.
+tilted across it, "for" with the mod's CREATE lettering under that and the version on a plate at the top.
+It also draws the full trailer's 16:9 thumbnail, `thumbnail.png`: the locomotive head-on on the ice, with the same words down
+the right over the mod's name. `--thumbnail` draws the two thumbnails alone.
+It writes `teaser.mp4`, `teaser.srt`, `teaser_thumbnail.png`, `thumbnail.png` and `teaser_description.txt` into the take's
+folder.
 `TrailerTeaserTest` holds the cut list to the take's shots and the rules.
 
 ## The music

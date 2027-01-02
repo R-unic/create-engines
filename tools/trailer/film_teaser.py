@@ -5,7 +5,8 @@ AI notice and an arrow to the full trailer.
 
     python tools/trailer/film_teaser.py [--take DIR] [--no-music] [--music FILE]
 
-It writes teaser.mp4, teaser.srt, teaser_thumbnail.png and teaser_description.txt into the take's folder
+It writes teaser.mp4, teaser.srt, teaser_thumbnail.png and teaser_description.txt into the take's folder, and thumbnail.png,
+the full trailer's 16:9 thumbnail (teaser.txt's `thumbnail` lines), beside them
 (run/trailer/film unless --take names another).
 """
 import argparse
@@ -24,7 +25,7 @@ import film_thumbnail
 import film_title_tall
 import render
 import score
-from export import write_srt, write_vertical_description
+from export import thumbnail, write_srt, write_vertical_description
 from media import HERE, ffmpeg_command, find_ffmpeg
 from plan import Piece, Shot, Take, read_captions
 
@@ -141,6 +142,12 @@ def piece_file(ffmpeg, work, index, line, raw, start, said):
     return out
 
 
+def thumbnails(ffmpeg, said, shots, work, take):
+    """The teaser's tall thumbnail and the full trailer's wide one."""
+    film_thumbnail.thumbnail(ffmpeg, said, shots, work, take / "teaser_thumbnail.png")
+    thumbnail(ffmpeg, said, shots, work, take / "thumbnail.png")
+
+
 def cut(ffmpeg, args, work):
     lines, said = read_teaser()
     said = {**read_captions(), **said}
@@ -149,7 +156,7 @@ def cut(ffmpeg, args, work):
     take = Take(raw=str(raw), offset=meta["offset"], audio=None, audio_offset=0.0)
     shots = {name: Shot(name, begins, ends, take) for name, (begins, ends) in listed.items()}
     if args.thumbnail:
-        film_thumbnail.thumbnail(ffmpeg, said, shots, work, args.take / "teaser_thumbnail.png")
+        thumbnails(ffmpeg, said, shots, work, args.take)
         return
     missing = sorted({line.name for line in lines} - shots.keys())
     if missing:
@@ -177,7 +184,7 @@ def cut(ffmpeg, args, work):
                                   "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-ar", str(film_cut.RATE), "-t",
                                   f"{length:.3f}", "-movflags", "+faststart", str(out)), check=True)
     write_srt(out.with_suffix(".srt"), captions)
-    film_thumbnail.thumbnail(ffmpeg, said, shots, work, args.take / "teaser_thumbnail.png")
+    thumbnails(ffmpeg, said, shots, work, args.take)
     description = args.take / "teaser_description.txt"
     write_vertical_description(description, said)
     # The music's makers, as credits.txt asks: everything under its rule
@@ -191,7 +198,7 @@ def main():
     parser.add_argument("--take", type=Path, default=film_cut.TAKE, help="the take's folder; the teaser goes there too")
     parser.add_argument("--no-music", action="store_true", help="the game's sound only")
     parser.add_argument("--music", help="a music file to use instead of the film's own")
-    parser.add_argument("--thumbnail", action="store_true", help="the thumbnail only")
+    parser.add_argument("--thumbnail", action="store_true", help="the two thumbnails only")
     args = parser.parse_args()
     work = Path(tempfile.mkdtemp(prefix="film_teaser_"))
     try:
