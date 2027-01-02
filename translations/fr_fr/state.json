@@ -405,6 +405,10 @@
       "h": "227be2c43fa4",
       "t": "Puissance de poche"
     },
+    "advancement.create_engines.power.pocket_power.desc": {
+      "h": "999de2f04821",
+      "t": "Mettez en marche un Moteur compacté à l'échelle 1/9, en lui faisant supporter au moins la moitié de sa charge maximale."
+    },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
       "t": "Centrale électrique"
@@ -849,6 +853,10 @@
       "h": "e75f468e6ad4",
       "t": "Vaporisateur de protoxyde d'azote"
     },
+    "block.create_engines.pack_controller": {
+      "h": "77ade41ab597",
+      "t": "Contrôleur de moteur compacté"
+    },
     "block.create_engines.packed_engine": {
       "h": "086dda613864",
       "t": "Moteur compacté"
@@ -1245,6 +1253,14 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
+    "create_engines.designer.help.dial": {
+      "h": "ee68c30bd970",
+      "t": "Régler un cadran, Tab pour le suivant"
+    },
+    "create_engines.designer.help.dial.key": {
+      "h": "09ada43c2ece",
+      "t": "Ctrl + molette, Tab"
+    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "Construction"
@@ -1293,6 +1309,14 @@
       "h": "465c4dbf4b41",
       "t": "Glisser avec le clic droit, Maj + flèches"
     },
+    "create_engines.designer.help.nudge": {
+      "h": "1643e27478b5",
+      "t": "Déplacer la construction"
+    },
+    "create_engines.designer.help.nudge.key": {
+      "h": "fbbcbba73fe5",
+      "t": "Ctrl + flèches, Page Haut/Bas"
+    },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
       "t": "Obtenir plus de ce bloc"
@@ -1308,6 +1332,14 @@
     "create_engines.designer.help.place.key": {
       "h": "870ebb5b8dcd",
       "t": "Clic gauche"
+    },
+    "create_engines.designer.help.problems": {
+      "h": "2058484fa82c",
+      "t": "Trouver un problème"
+    },
+    "create_engines.designer.help.problems.key": {
+      "h": "80edd936a5d7",
+      "t": "N, ou cliquer sur l'un d'eux"
     },
     "create_engines.designer.help.row": {
       "h": "66c9ccf78bca",
@@ -1333,6 +1365,14 @@
       "h": "9f7c05b6d21f",
       "t": "Maj + clic droit"
     },
+    "create_engines.designer.help.turn": {
+      "h": "3760878f00b0",
+      "t": "Tourner un bloc, ou la construction"
+    },
+    "create_engines.designer.help.turn.key": {
+      "h": "30eaa1d817e9",
+      "t": "R, Ctrl + R"
+    },
     "create_engines.designer.help.undo": {
       "h": "79c1cc4152d8",
       "t": "Annuler et rétablir"
@@ -1349,13 +1389,85 @@
       "h": "2ba366c73a8b",
       "t": "Molette, + / -"
     },
+    "create_engines.designer.issue.find": {
+      "h": "257e42adc282",
+      "t": "Cliquer pour afficher, N passe au suivant"
+    },
+    "create_engines.designer.issue.hot": {
+      "h": "cd3892867b56",
+      "t": "Perd de la puissance à cause de la chaleur"
+    },
+    "create_engines.designer.issue.loose_blocks.tip": {
+      "h": "2ed9fd207eb5",
+      "t": "Raccordez-les au moteur, ou retirez-les"
+    },
+    "create_engines.designer.issue.more": {
+      "h": "249df0691ed0",
+      "t": "+%1$s de plus (N)"
+    },
+    "create_engines.designer.issue.no_cylinder": {
+      "h": "252b088bb34c",
+      "t": "Pas encore de cylindre"
+    },
+    "create_engines.designer.issue.no_cylinder.tip": {
+      "h": "3e1827975c61",
+      "t": "Placez un Cylindre sur un Maneton"
+    },
     "create_engines.designer.issue.no_fuel": {
       "h": "6d4c7562606a",
       "t": "Pas de carburant"
     },
+    "create_engines.designer.issue.no_fuel.tip": {
+      "h": "73ed65efebfd",
+      "t": "Versez du carburant dans une culasse, ou reliez un réservoir au moteur par un tuyau"
+    },
+    "create_engines.designer.issue.no_power": {
+      "h": "db48532fd648",
+      "t": "Ne produit aucune puissance"
+    },
+    "create_engines.designer.issue.no_power.tip": {
+      "h": "434b061513b0",
+      "t": "Vérifiez le calage des cames, l'arrivée de carburant, l'admission et l'échappement"
+    },
+    "create_engines.designer.issue.no_shaft": {
+      "h": "0c436b216064",
+      "t": "Pas de rotor de sortie"
+    },
+    "create_engines.designer.issue.no_shaft.tip": {
+      "h": "10ee3bf5a0fb",
+      "t": "Faites courir un rotor du vilebrequin jusqu'au bord de la construction : sans cela, il ne fait rien tourner"
+    },
+    "create_engines.designer.issue.no_throw": {
+      "h": "c984b3140085",
+      "t": "Pas encore de maneton"
+    },
+    "create_engines.designer.issue.no_throw.tip": {
+      "h": "daade4f3b635",
+      "t": "Posez un Maneton : chaque cylindre repose sur l'un d'eux"
+    },
     "create_engines.designer.issue.not_working": {
       "h": "02cd5632c12e",
       "t": "Pas encore de moteur fonctionnel"
+    },
+    "create_engines.designer.issue.not_working.tip": {
+      "h": "6fb63849ef62",
+      "t": "Un Cylindre repose directement sur un Maneton, son alésage pointant à l'opposé, sur une même ligne de vilebrequin"
+    },
+    "create_engines.designer.issue.refused_blocks.tip": {
+      "h": "393967e0dbe4",
+      "t": "Retirez-les : les moteurs électriques, les autres moteurs et moteurs compactés ne se compactent jamais"
+    },
+    "create_engines.designer.issue.several_engines.tip": {
+      "h": "515bcd932ad1",
+      "t": "Conservez-en un seul, ou joignez leurs vilebrequins sur une même ligne"
+    },
+    "create_engines.designer.issue.times": {
+      "h": "ecdd9342752c",
+      "t": "%1$s (x%2$s)"
+    },
+    "create_engines.designer.issue.too_big.tip": {
+      "h": "c0b7738dc728",
+      "t": "Choisissez une taille plus petite ci-dessus, ou construisez plus petit"
     },
     "create_engines.designer.issue.uneven": {
       "h": "e500179a0793",
@@ -1388,6 +1500,14 @@
     "create_engines.designer.not_empty": {
       "h": "d05074d07e0b",
       "t": "Videz le concepteur avant de charger dessus"
+    },
+    "create_engines.designer.nudge.edge": {
+      "h": "a15a97e21651",
+      "t": "La construction touche le bord du concepteur"
+    },
+    "create_engines.designer.nudge.floor": {
+      "h": "f4473b456209",
+      "t": "Quelque chose dans la construction repose sur le sol et ne peut pas être soulevé"
     },
     "create_engines.designer.packed": {
       "h": "810ec6056296",
@@ -1581,6 +1701,38 @@
       "h": "80dc21673e55",
       "t": "Compacter"
     },
+    "create_engines.designer.screen.pad.away": {
+      "h": "731fc92b31ee",
+      "t": "Éloigner la construction (Ctrl + Haut)"
+    },
+    "create_engines.designer.screen.pad.down": {
+      "h": "7e49b08f41df",
+      "t": "Abaisser la construction (Ctrl + Page Bas)"
+    },
+    "create_engines.designer.screen.pad.left": {
+      "h": "3005aec97c64",
+      "t": "Déplacer la construction vers la gauche (Ctrl + Gauche)"
+    },
+    "create_engines.designer.screen.pad.right": {
+      "h": "f571f1016ee8",
+      "t": "Déplacer la construction vers la droite (Ctrl + Droite)"
+    },
+    "create_engines.designer.screen.pad.toward": {
+      "h": "dd4d125289cb",
+      "t": "Rapprocher la construction (Ctrl + Bas)"
+    },
+    "create_engines.designer.screen.pad.turn_left": {
+      "h": "7f9958701698",
+      "t": "Tourner la construction en sens antihoraire (Ctrl + Shift + R)"
+    },
+    "create_engines.designer.screen.pad.turn_right": {
+      "h": "736903a17fc6",
+      "t": "Tourner la construction en sens horaire (Ctrl + R)"
+    },
+    "create_engines.designer.screen.pad.up": {
+      "h": "83c6fe4500fe",
+      "t": "Soulever la construction (Ctrl + Page Haut)"
+    },
     "create_engines.designer.screen.per_minute": {
       "h": "7ffb6eb82c29",
       "t": "%1$s mB/min"
@@ -1604,6 +1756,14 @@
     "create_engines.designer.screen.print": {
       "h": "df0fe79898ef",
       "t": "Imprimer"
+    },
+    "create_engines.designer.screen.problem": {
+      "h": "41ac3c60fa5b",
+      "t": "1 problème"
+    },
+    "create_engines.designer.screen.problems": {
+      "h": "b673243d20f2",
+      "t": "%1$s problèmes"
     },
     "create_engines.designer.screen.record": {
       "h": "bfdd510698ef",
@@ -2037,6 +2197,10 @@
       "h": "9f81742d2299",
       "t": "Couple %1$s SU/RPM"
     },
+    "create_engines.display.service.none": {
+      "h": "93e3f2a90255",
+      "t": "Rien n'a besoin d'entretien"
+    },
     "create_engines.display.sump.coolant": {
       "h": "c0b1571afcfe",
       "t": "Liquide de refroidissement %1$s mB"
@@ -2112,6 +2276,10 @@
     "create_engines.display_source.engine_power": {
       "h": "79b8e44db33f",
       "t": "Puissance du moteur"
+    },
+    "create_engines.display_source.engine_service": {
+      "h": "b91505602419",
+      "t": "Liste d'entretien du moteur"
     },
     "create_engines.display_source.engine_smoothness": {
       "h": "d4301b9c7c25",
@@ -3261,9 +3429,21 @@
       "h": "167b833bb0fb",
       "t": "Clic droit main vide : mode d'emploi"
     },
+    "create_engines.goggles.pack.part": {
+      "h": "ac46807f70d6",
+      "t": "Dans un Moteur compacté de taille %1$s"
+    },
     "create_engines.goggles.pack.refused": {
       "h": "0389ab426daa",
       "t": "La conception ne contient aucun moteur fonctionnel, elle reste donc à l'arrêt"
+    },
+    "create_engines.goggles.pack.service": {
+      "h": "ccf0cc5b74c4",
+      "t": "Nécessite un entretien :"
+    },
+    "create_engines.goggles.pack.service.more": {
+      "h": "2c4c48290495",
+      "t": "et %1$s de plus"
     },
     "create_engines.goggles.pack.stopped": {
       "h": "57abaadf0180",
@@ -3272,6 +3452,22 @@
     "create_engines.goggles.pack.unpack": {
       "h": "eb1249093a79",
       "t": "Accroupi + clé : décompacte à pleine taille, %1$s x %2$s x %3$s blocs"
+    },
+    "create_engines.goggles.pack_control": {
+      "h": "4091dffd71e0",
+      "t": "Contrôleur de moteur compacté : %1$s"
+    },
+    "create_engines.goggles.pack_control.no_pack": {
+      "h": "6ebf6d256107",
+      "t": "Pas collé à un Moteur compacté en marche"
+    },
+    "create_engines.goggles.pack_control.none": {
+      "h": "aa1fbbfb55bb",
+      "t": "Le moteur n'a pas cette pièce"
+    },
+    "create_engines.goggles.pack_control.parts": {
+      "h": "d39f1ccbeaf2",
+      "t": "Pièces : %1$s, signal %2$s"
     },
     "create_engines.goggles.part_of_engine": {
       "h": "daf36bf98a59",
@@ -3881,6 +4077,10 @@
       "h": "7fdde66685ef",
       "t": "%1$s  Chaud"
     },
+    "create_engines.goggles.terminals": {
+      "h": "d93c0d0ba129",
+      "t": "Bornes : %1$s V, %2$s A"
+    },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
       "t": "Papillon des gaz"
@@ -4221,6 +4421,18 @@
       "h": "bb69b0da1b1b",
       "t": "Entretenu : légère usure corrigée"
     },
+    "create_engines.pack.dial": {
+      "h": "5d0ab198fb19",
+      "t": "%1$s : %2$s (Ctrl + molette)"
+    },
+    "create_engines.pack.dial.more": {
+      "h": "76114a08f471",
+      "t": "%1$s : %2$s (Ctrl + molette, clic droit pour le suivant)"
+    },
+    "create_engines.pack.help.dials": {
+      "h": "b7a26ed4fde3",
+      "t": "Réglages : maintenez une Clé sur une pièce et tournez la molette avec Ctrl enfoncé ; utilisez la Clé pour son réglage suivant"
+    },
     "create_engines.pack.help.fluids": {
       "h": "6a9a4fadd617",
       "t": "Huile et liquide de refroidissement : reliez par tuyau ou versez sur n'importe quelle face"
@@ -4237,13 +4449,25 @@
       "h": "e5753c84206c",
       "t": "Carburant : reliez par tuyau là où les tuyaux de la conception atteignent le bord, ou sur n'importe quelle face si aucun ne l'atteint"
     },
+    "create_engines.pack.help.look": {
+      "h": "878173a0a738",
+      "t": "Lunettes : observez une pièce pour lire son état"
+    },
     "create_engines.pack.help.parts": {
       "h": "09e778f9dce3",
       "t": "Pas de place ? Cassez-le, chargez-le sur un Concepteur d'établi et appuyez sur Vider pour récupérer les pièces"
     },
+    "create_engines.pack.help.redstone": {
+      "h": "55c9beeab2f2",
+      "t": "Redstone : placez un Contrôleur de moteur compacté contre lui, réglez son cadran sur ce qu'il contrôle, et alimentez le contrôleur"
+    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "En marche. S'il cale, tourne à sec ou va sous l'eau, son Démarreur doit le relancer"
+    },
+    "create_engines.pack.help.service": {
+      "h": "8d03c08f09b8",
+      "t": "Usure : cliquez sur une pièce avec un Kit d'entretien ou une pièce neuve. Pas besoin de le décompacter"
     },
     "create_engines.pack.help.shaft": {
       "h": "92b98d39c799",
@@ -4265,6 +4489,14 @@
       "h": "6190984aa4a8",
       "t": "Décompacter : accroupissez-vous et utilisez une clé. Il nécessite %1$s x %2$s x %3$s blocs s'étendant à l'opposé de vous ; maintenez une clé dessus pour voir où"
     },
+    "create_engines.pack.need.no_piston": {
+      "h": "7a20cfed17ae",
+      "t": "Pas de piston"
+    },
+    "create_engines.pack.need.no_rod": {
+      "h": "860d971b0647",
+      "t": "Pas de bielle"
+    },
     "create_engines.pack.place.blocked": {
       "h": "4fea036d1f12",
       "t": "Le carter de ce moteur fait %1$s x %2$s x %3$s blocs et a besoin de cet espace libre"
@@ -4276,6 +4508,22 @@
     "create_engines.pack.preview.clear": {
       "h": "08df558d78c3",
       "t": "Accroupi + clé pour décompacter ici : %1$s x %2$s x %3$s"
+    },
+    "create_engines.pack.service.done": {
+      "h": "0884333cf479",
+      "t": "Révisé : rien d'autre n'a besoin de travaux"
+    },
+    "create_engines.pack.service.left": {
+      "h": "85b06087bc21",
+      "t": "Révisé : encore %1$s à faire"
+    },
+    "create_engines.pack.service.nothing": {
+      "h": "b76854bb3fe3",
+      "t": "Rien dans ce moteur n'a besoin de cela"
+    },
+    "create_engines.pack.service.seized": {
+      "h": "452dd4ed6f67",
+      "t": "Un piston grippé doit d'abord être dégagé avec un Kit d'entretien"
     },
     "create_engines.pack.unpack.blocked": {
       "h": "ffcf99422e12",
@@ -4305,13 +4553,29 @@
       "h": "01fe92377205",
       "t": "Frein sur échappement"
     },
+    "create_engines.pack_control.fuel_cut": {
+      "h": "2de6fdad2ba3",
+      "t": "Coupure de carburant"
+    },
     "create_engines.pack_control.governor": {
       "h": "061a401b2dc9",
       "t": "Régulateur"
     },
+    "create_engines.pack_control.nitrous": {
+      "h": "317e6c32017d",
+      "t": "Protoxyde d'azote"
+    },
+    "create_engines.pack_control.supercharger": {
+      "h": "91939b1800bb",
+      "t": "Bypass de compresseur volumétrique"
+    },
     "create_engines.pack_control.throttle": {
       "h": "289e3f2205c8",
       "t": "Papillon des gaz"
+    },
+    "create_engines.pack_control.turbo": {
+      "h": "a37208b7fa21",
+      "t": "Wastegate de turbo"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -4492,6 +4756,10 @@
     "create_engines.ponder.benchtop_designer.text_1": {
       "h": "b0b783ebd6e3",
       "t": "Le Concepteur d'établi est l'endroit où un moteur est compacté. Utilisez un Schéma enregistré dessus et il compactera ce moteur en un Moteur compacté, en vous prenant les pièces."
+    },
+    "create_engines.ponder.benchtop_designer.text_2": {
+      "h": "ed35f2d0e856",
+      "t": "Utilisez-le la main vide pour construire un moteur directement sur le concepteur, et accroupissez-vous pour changer la taille : un tiers, un cinquième ou un neuvième. Un seul moteur se compacte à la fois, et tout ce qui ne fait pas partie de ce moteur est refusé, blocs nommés à l'appui."
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -5617,6 +5885,10 @@
       "h": "0878dacb411c",
       "t": "Un petit moteur évacue lentement la chaleur : poussé à plein régime trop longtemps, il surchauffe et perd de la puissance, à moins que la conception ne comporte des radiateurs ou du liquide de refroidissement."
     },
+    "create_engines.ponder.packed_engine.text_5": {
+      "h": "99a751dddefe",
+      "t": "La Redstone entre par un Contrôleur de moteur compacté placé contre lui : son cadran choisit ce qu'il contrôle, dont un Papillon des gaz ou une coupure de carburant. Acheminez l'huile et le liquide de refroidissement par tuyau sur n'importe quelle face, le carburant là où les tuyaux du modèle atteignent son bord, ou n'importe où si aucun ne l'atteint."
+    },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
       "t": "Maintenez une clé dessus pour voir où se tiendrait le moteur complet, puis accroupissez-vous et utilisez la clé pour le poser. Faites un clic droit main vide pour voir comment l'utiliser."
@@ -6085,6 +6357,10 @@
       "h": "a3396a840d46",
       "t": "Il remplace un tronçon du circuit d'admission entre l'Admission d'air et les cylindres, et l'air le traverse comme n'importe quel collecteur. Seuls les cylindres en aval ressentent l'effet du papillon."
     },
+    "create_engines.ponder.throttle.text_3": {
+      "h": "f7ce41b7b8cd",
+      "t": "Sa butée de ralenti, réglée avec le panneau de configuration, indique l'ouverture de la soupape au repos sans signal : 0%% à 100%% par paliers de 5%%, 20%% pour commencer. Réglez-la haut pour un ralenti puissant, bas pour un ralenti faible, ou à 0%% pour faire caler le moteur lorsque le signal chute."
+    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "La redstone l'ouvre progressivement, de la butée de ralenti sans signal jusqu'à la pleine ouverture à puissance maximale. Un levier, un bouton ou une plaque de pression s'installe sur n'importe laquelle de ses faces et sert de pédale d'accélérateur."
@@ -6497,6 +6773,10 @@
       "h": "dfd0aff70603",
       "t": "Sur un diesel, un turbo usé peut fuir son huile dans l'admission. Le moteur la brûle et s'emballe au-delà de son régulateur : privez-le d'air avec un Papillon des gaz à sa butée la plus basse, ou cassez l'admission."
     },
+    "create_engines.ponder.wear_and_tear.text_16": {
+      "h": "4e734b98636e",
+      "t": "Les anciennes pièces peuvent être broyées sur des Roues de concassage pour récupérer certains matériaux. Lavez les Débris de moteur avec un ventilateur pour obtenir du fer. Une pièce usée en donne moins, et l'épave d'une bielle coulée ou une culasse au rebut peuvent aussi être broyées."
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "Les pistons, les bielles et les joints de culasse s'usent d'autant plus vite que le moteur tourne vite, qu'il chauffe et qu'il manque d'huile, et les joints s'usent encore plus sous pression. Le cliquetis, allumant prématurément le mélange sous suralimentation, use les pistons encore plus vite."
@@ -6596,6 +6876,14 @@
     "create_engines.recipe.refining.title": {
       "h": "e5b8d606b450",
       "t": "Colonne de raffinage"
+    },
+    "create_engines.terminal.negative": {
+      "h": "9f7bdabb344d",
+      "t": "Négatif"
+    },
+    "create_engines.terminal.positive": {
+      "h": "14e9f4e33cfe",
+      "t": "Positif"
     },
     "create_engines.tool.bank_builder.blocked": {
       "h": "9bd30fa2718a",
@@ -7069,6 +7357,10 @@
       "h": "130011756125",
       "t": "Activé"
     },
+    "create_engines.value.pack_control": {
+      "h": "799c26913574",
+      "t": "Commandes"
+    },
     "create_engines.value.replay": {
       "h": "c8dae6371b33",
       "t": "Rejouer"
@@ -7301,9 +7593,21 @@
       "h": "7cfdcdd0321c",
       "t": "Plan de moteur"
     },
+    "item.create_engines.engine_scrap": {
+      "h": "276e898b5cd4",
+      "t": "Débris de moteur"
+    },
+    "item.create_engines.engine_wreckage": {
+      "h": "2d466acbfd20",
+      "t": "Épave de moteur"
+    },
     "item.create_engines.ethanol_bucket": {
       "h": "4eb28809a377",
       "t": "Seau d'éthanol"
+    },
+    "item.create_engines.fifth_pack_casing": {
+      "h": "86635feb5d11",
+      "t": "Carter de moteur compacté 1/5"
     },
     "item.create_engines.forged_piston": {
       "h": "d5dd8cc7e52b",
@@ -7385,6 +7689,10 @@
       "h": "65a6b0c9d19c",
       "t": "Seau de méthanol"
     },
+    "item.create_engines.ninth_pack_casing": {
+      "h": "98ef93a17242",
+      "t": "Carter de moteur compacté 1/9"
+    },
     "item.create_engines.nitre": {
       "h": "6c69ae5be284",
       "t": "Nitre"
@@ -7433,6 +7741,10 @@
       "h": "7d7d65b39847",
       "t": "Joint en caoutchouc"
     },
+    "item.create_engines.scrapped_head": {
+      "h": "c0f58813664a",
+      "t": "Culasse au rebut"
+    },
     "item.create_engines.service_kit": {
       "h": "9809f15bd1bd",
       "t": "Kit d'entretien"
@@ -7456,6 +7768,10 @@
     "item.create_engines.sugar_mash_bucket": {
       "h": "faa36f836aed",
       "t": "Seau de moût de sucre"
+    },
+    "item.create_engines.third_pack_casing": {
+      "h": "5c84d90e3c86",
+      "t": "Carter de moteur compacté 1/3"
     },
     "item.create_engines.timing_tool": {
       "h": "9b0aa8cc1dee",
@@ -7507,7 +7823,7 @@
     },
     "itemGroup.create_engines.section.tools": {
       "h": "2a677689898b",
-      "t": "Outils et Packs"
+      "t": "Outils et moteurs compactés"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",
@@ -7576,6 +7892,10 @@
     "subtitles.create_engines.gasket_blow": {
       "h": "0bdc4f9f8c89",
       "t": "Joint de culasse claqué"
+    },
+    "subtitles.create_engines.governor_whirr": {
+      "h": "385f9747db9b",
+      "t": "Le régulateur ronronne"
     },
     "subtitles.create_engines.head_warp": {
       "h": "508e12c83141",

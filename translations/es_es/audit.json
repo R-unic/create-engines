@@ -619,8 +619,8 @@
   },
   "advancement.create_engines.power.pocket_power.desc": {
     "by": "claude",
-    "h": "5e423e626b90",
-    "t": "fca08a32c0ea",
+    "h": "999de2f04821",
+    "t": "c0cefb9bdde1",
     "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
@@ -1298,6 +1298,15 @@
     "t": "795b5eef7096",
     "verdict": "ok"
   },
+  "block.create_engines.pack_controller": {
+    "fix": "Controlador de motor empaquetado",
+    "h": "77ade41ab597",
+    "severity": "major",
+    "t": "daee330822c1",
+    "verdict": "fixed",
+    "was": "Controlador de empaquetado",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
+  },
   "block.create_engines.packed_engine": {
     "by": "claude",
     "h": "086dda613864",
@@ -1905,15 +1914,18 @@
     "verdict": "ok"
   },
   "create_engines.designer.help.dial": {
-    "by": "claude",
-    "h": "e59dafb58eb5",
-    "t": "db5eff6630c1",
-    "verdict": "ok"
+    "fix": "Ajustar un dial, Tab para el siguiente",
+    "h": "ee68c30bd970",
+    "severity": "minor",
+    "t": "60a9a9dae9ed",
+    "verdict": "fixed",
+    "was": "Ajustar selector, Tab para el siguiente",
+    "why": "The mod calls this setting by another word elsewhere."
   },
   "create_engines.designer.help.dial.key": {
     "by": "claude",
-    "h": "e2293163b5a7",
-    "t": "b4a81e1df0a7",
+    "h": "09ada43c2ece",
+    "t": "face2da1e5d1",
     "verdict": "ok"
   },
   "create_engines.designer.help.heading.building": {
@@ -2009,6 +2021,21 @@
     "t": "90ddf1963abb",
     "verdict": "ok"
   },
+  "create_engines.designer.help.nudge": {
+    "by": "claude",
+    "h": "1643e27478b5",
+    "t": "48fbd48736a7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.nudge.key": {
+    "fix": "Ctrl + flechas, RePág/AvPág",
+    "h": "fbbcbba73fe5",
+    "severity": "critical",
+    "t": "89581657743e",
+    "verdict": "fixed",
+    "was": "Ctrl + flechas, ÁgPag/RePag",
+    "why": "ÁgPag is not a key."
+  },
   "create_engines.designer.help.pick": {
     "by": "claude",
     "h": "d5669dddcaa3",
@@ -2031,6 +2058,18 @@
     "by": "claude",
     "h": "870ebb5b8dcd",
     "t": "56edc58aa656",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems": {
+    "by": "claude",
+    "h": "2058484fa82c",
+    "t": "02525523bb36",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems.key": {
+    "by": "claude",
+    "h": "80edd936a5d7",
+    "t": "f87721c10575",
     "verdict": "ok"
   },
   "create_engines.designer.help.row": {
@@ -2071,14 +2110,14 @@
   },
   "create_engines.designer.help.turn": {
     "by": "claude",
-    "h": "ce2a9c8e378d",
-    "t": "d1c0318789d0",
+    "h": "3760878f00b0",
+    "t": "70b48f77cd1c",
     "verdict": "ok"
   },
   "create_engines.designer.help.turn.key": {
     "by": "claude",
-    "h": "8c2574892063",
-    "t": "8c2574892063",
+    "h": "30eaa1d817e9",
+    "t": "30eaa1d817e9",
     "verdict": "ok"
   },
   "create_engines.designer.help.undo": {
@@ -2103,6 +2142,138 @@
     "by": "claude",
     "h": "2ba366c73a8b",
     "t": "22fd4c662b14",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.find": {
+    "by": "claude",
+    "h": "257e42adc282",
+    "t": "1568cb7738e1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.hot": {
+    "by": "claude",
+    "h": "cd3892867b56",
+    "t": "bdd320a81e24",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.loose_blocks.tip": {
+    "by": "claude",
+    "h": "2ed9fd207eb5",
+    "t": "6e4ff309fbca",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.more": {
+    "by": "claude",
+    "h": "249df0691ed0",
+    "t": "8a2c1966902a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder": {
+    "by": "claude",
+    "h": "252b088bb34c",
+    "t": "c4f7e141225b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder.tip": {
+    "by": "claude",
+    "h": "3e1827975c61",
+    "t": "c9563db9ed76",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel": {
+    "by": "claude",
+    "h": "6d4c7562606a",
+    "t": "52b2216e39ea",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel.tip": {
+    "by": "claude",
+    "h": "73ed65efebfd",
+    "t": "3c47b2cc4474",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power": {
+    "by": "claude",
+    "h": "db48532fd648",
+    "t": "12aec99fd022",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power.tip": {
+    "by": "claude",
+    "h": "434b061513b0",
+    "t": "530a08adc282",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft": {
+    "by": "claude",
+    "h": "0c436b216064",
+    "t": "66a99282e0bc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft.tip": {
+    "by": "claude",
+    "h": "10ee3bf5a0fb",
+    "t": "8e43c52c127e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw": {
+    "by": "claude",
+    "h": "c984b3140085",
+    "t": "2b8a0406b758",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw.tip": {
+    "by": "claude",
+    "h": "daade4f3b635",
+    "t": "134fda95baf2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "22a59d85ec22",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working.tip": {
+    "fix": "Un Cilindro se apoya directamente en una Muñequilla de cigüeñal, con la boca del cilindro hacia fuera, en una línea de cigüeñal",
+    "h": "6fb63849ef62",
+    "severity": "major",
+    "t": "6560f5a42f1a",
+    "verdict": "fixed",
+    "was": "Un Cilindro se apoya directamente en una Muñequilla de cigüeñal, con su calibre apuntando hacia afuera, en una línea de cigüeñal",
+    "why": "calibre is a diameter, not the opening."
+  },
+  "create_engines.designer.issue.refused_blocks.tip": {
+    "fix": "Quítalos: los motores eléctricos, otros motores y los motores empaquetados nunca se empaquetan",
+    "h": "393967e0dbe4",
+    "severity": "critical",
+    "t": "d3be55d35089",
+    "verdict": "fixed",
+    "was": "Quítalos: los motores, otros motores y los motores empaquetados nunca se empaquetan",
+    "why": "Motors and engines were both motores."
+  },
+  "create_engines.designer.issue.several_engines.tip": {
+    "by": "claude",
+    "h": "515bcd932ad1",
+    "t": "597fdf3325fc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.times": {
+    "by": "claude",
+    "h": "ecdd9342752c",
+    "t": "ecdd9342752c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.too_big.tip": {
+    "by": "claude",
+    "h": "c0b7738dc728",
+    "t": "9fd70cfa86ae",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.uneven": {
+    "by": "claude",
+    "h": "e500179a0793",
+    "t": "3ef89b648163",
     "verdict": "ok"
   },
   "create_engines.designer.link.no_belt": {
@@ -2148,6 +2319,18 @@
     "by": "claude",
     "h": "d05074d07e0b",
     "t": "72238b1d9df1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.edge": {
+    "by": "claude",
+    "h": "a15a97e21651",
+    "t": "a26bc039e810",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.floor": {
+    "by": "claude",
+    "h": "f4473b456209",
+    "t": "2e8b08c80b36",
     "verdict": "ok"
   },
   "create_engines.designer.packed": {
@@ -2477,6 +2660,66 @@
     "t": "0a34e6cada22",
     "verdict": "ok"
   },
+  "create_engines.designer.screen.pad.away": {
+    "by": "claude",
+    "h": "731fc92b31ee",
+    "t": "b56fc6b1b1d5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.down": {
+    "fix": "Bajar el diseño (Ctrl+AvPág)",
+    "h": "7e49b08f41df",
+    "severity": "critical",
+    "t": "636c7dfb9180",
+    "verdict": "fixed",
+    "was": "Bajar el diseño (Ctrl+RePag)",
+    "why": "Names Page Up for the Page Down key."
+  },
+  "create_engines.designer.screen.pad.left": {
+    "by": "claude",
+    "h": "3005aec97c64",
+    "t": "bc0460054fb9",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.right": {
+    "by": "claude",
+    "h": "f571f1016ee8",
+    "t": "0709f6363489",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.toward": {
+    "by": "claude",
+    "h": "dd4d125289cb",
+    "t": "a9a8d256d014",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_left": {
+    "fix": "Girar el diseño en sentido antihorario (Ctrl+Shift+R)",
+    "h": "7f9958701698",
+    "severity": "major",
+    "t": "e4b0d3a316b3",
+    "verdict": "fixed",
+    "was": "Girar el diseño a la izquierda (Ctrl+Shift+R)",
+    "why": "Anticlockwise is not \"to the left\"."
+  },
+  "create_engines.designer.screen.pad.turn_right": {
+    "fix": "Girar el diseño en sentido horario (Ctrl+R)",
+    "h": "736903a17fc6",
+    "severity": "major",
+    "t": "2ed4384df6a5",
+    "verdict": "fixed",
+    "was": "Girar el diseño a la derecha (Ctrl+R)",
+    "why": "Clockwise is not \"to the right\"."
+  },
+  "create_engines.designer.screen.pad.up": {
+    "fix": "Elevar el diseño (Ctrl+RePág)",
+    "h": "83c6fe4500fe",
+    "severity": "critical",
+    "t": "dc24425b492b",
+    "verdict": "fixed",
+    "was": "Elevar el diseño (Ctrl+ÁgPag)",
+    "why": "ÁgPag is not a key."
+  },
   "create_engines.designer.screen.per_minute": {
     "by": "claude",
     "h": "7ffb6eb82c29",
@@ -2511,6 +2754,18 @@
     "by": "claude",
     "h": "df0fe79898ef",
     "t": "17637813d50e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problem": {
+    "by": "claude",
+    "h": "41ac3c60fa5b",
+    "t": "73c52c4d191e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problems": {
+    "by": "claude",
+    "h": "b673243d20f2",
+    "t": "8b8fe8002be4",
     "verdict": "ok"
   },
   "create_engines.designer.screen.record": {
@@ -3191,6 +3446,12 @@
     "t": "9f81742d2299",
     "verdict": "ok"
   },
+  "create_engines.display.service.none": {
+    "by": "claude",
+    "h": "93e3f2a90255",
+    "t": "5536a53d119d",
+    "verdict": "ok"
+  },
   "create_engines.display.sump.coolant": {
     "by": "claude",
     "h": "c0b1571afcfe",
@@ -3303,6 +3564,12 @@
     "by": "claude",
     "h": "79b8e44db33f",
     "t": "be1569b4dc09",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.engine_service": {
+    "by": "claude",
+    "h": "b91505602419",
+    "t": "552b7a580133",
     "verdict": "ok"
   },
   "create_engines.display_source.engine_smoothness": {
@@ -5147,6 +5414,12 @@
     "t": "6d29be692814",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack.part": {
+    "by": "claude",
+    "h": "ac46807f70d6",
+    "t": "a6fc6af8dd0c",
+    "verdict": "ok"
+  },
   "create_engines.goggles.pack.refused": {
     "fix": "El diseño no contiene ningún motor en funcionamiento, por lo que no hace nada",
     "h": "0389ab426daa",
@@ -5155,6 +5428,18 @@
     "verdict": "fixed",
     "was": "El diseño no contiene ningún motor en funcionamiento, por lo que permanece al ralentí",
     "why": "Said the engine idles; it does nothing."
+  },
+  "create_engines.goggles.pack.service": {
+    "by": "claude",
+    "h": "ccf0cc5b74c4",
+    "t": "d04b817e98b3",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service.more": {
+    "by": "claude",
+    "h": "2c4c48290495",
+    "t": "f5a5c5965a18",
+    "verdict": "ok"
   },
   "create_engines.goggles.pack.stopped": {
     "by": "claude",
@@ -5166,6 +5451,36 @@
     "by": "claude",
     "h": "eb1249093a79",
     "t": "d3f3c77c37e7",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control": {
+    "fix": "Controlador de motor empaquetado: %1$s",
+    "h": "4091dffd71e0",
+    "severity": "major",
+    "t": "5f50d7b6be9e",
+    "verdict": "fixed",
+    "was": "Controlador de empaquetado: %1$s",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
+  },
+  "create_engines.goggles.pack_control.no_pack": {
+    "fix": "No está pegado a un Motor empaquetado en marcha",
+    "h": "6ebf6d256107",
+    "severity": "minor",
+    "t": "577b582ed2e3",
+    "verdict": "fixed",
+    "was": "No está contra un Motor empaquetado en marcha",
+    "why": "Unnatural wording for touching."
+  },
+  "create_engines.goggles.pack_control.none": {
+    "by": "claude",
+    "h": "aa1fbbfb55bb",
+    "t": "d6389bb05353",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.parts": {
+    "by": "claude",
+    "h": "d39f1ccbeaf2",
+    "t": "32581099d1fc",
     "verdict": "ok"
   },
   "create_engines.goggles.part_of_engine": {
@@ -6143,6 +6458,12 @@
     "t": "11a9092bbf5f",
     "verdict": "ok"
   },
+  "create_engines.goggles.terminals": {
+    "by": "claude",
+    "h": "d93c0d0ba129",
+    "t": "f80ce0e6ca2c",
+    "verdict": "ok"
+  },
   "create_engines.goggles.throttle": {
     "by": "claude",
     "h": "911004c06065",
@@ -6713,6 +7034,24 @@
     "t": "c5c8fe827724",
     "verdict": "ok"
   },
+  "create_engines.pack.dial": {
+    "by": "claude",
+    "h": "5d0ab198fb19",
+    "t": "4b146639251a",
+    "verdict": "ok"
+  },
+  "create_engines.pack.dial.more": {
+    "by": "claude",
+    "h": "76114a08f471",
+    "t": "4d3c1e6fc5a4",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.dials": {
+    "by": "claude",
+    "h": "b7a26ed4fde3",
+    "t": "15475f178eaa",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.fluids": {
     "by": "claude",
     "h": "6a9a4fadd617",
@@ -6737,6 +7076,12 @@
     "t": "8a20f9271e0b",
     "verdict": "ok"
   },
+  "create_engines.pack.help.look": {
+    "by": "claude",
+    "h": "878173a0a738",
+    "t": "6dcc0810a8ad",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.parts": {
     "by": "claude",
     "h": "09e778f9dce3",
@@ -6744,10 +7089,13 @@
     "verdict": "ok"
   },
   "create_engines.pack.help.redstone": {
-    "by": "claude",
-    "h": "b9c40b28bb62",
-    "t": "730a399f3679",
-    "verdict": "ok"
+    "fix": "Redstone: coloca un Controlador de motor empaquetado contra él, ajusta lo que controla en su dial y dale energía al controlador",
+    "h": "55c9beeab2f2",
+    "severity": "major",
+    "t": "8a5a6abd33f2",
+    "verdict": "fixed",
+    "was": "Redstone: coloca un Controlador de empaquetado contra él, ajusta lo que controla en su selector y dale energía al controlador",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
   },
   "create_engines.pack.help.running": {
     "fix": "En funcionamiento. Si se cala, se queda sin combustible o se sumerge en agua, su Arrancador debe hacerlo girar de nuevo",
@@ -6757,6 +7105,12 @@
     "verdict": "fixed",
     "was": "En funcionamiento. Si se cala, se queda sin líquido o se sumerge en agua, su Arrancador debe hacerlo girar de nuevo",
     "why": "Runs out of fuel, not of liquid."
+  },
+  "create_engines.pack.help.service": {
+    "by": "claude",
+    "h": "8d03c08f09b8",
+    "t": "b6688ec18200",
+    "verdict": "ok"
   },
   "create_engines.pack.help.shaft": {
     "by": "claude",
@@ -6791,6 +7145,18 @@
     "was": "Desempaquetar: agáchate y usa la llave inglesa. Requiere %1$s x %2$s x %3$s bloques de espacio libre proyectados desde tu posición; sostén una llave inglesa sobre él para visualizarlo",
     "why": "Unnatural phrase for reaching away from you."
   },
+  "create_engines.pack.need.no_piston": {
+    "by": "claude",
+    "h": "7a20cfed17ae",
+    "t": "089aa9acc90f",
+    "verdict": "ok"
+  },
+  "create_engines.pack.need.no_rod": {
+    "by": "claude",
+    "h": "860d971b0647",
+    "t": "ca2c6086aca9",
+    "verdict": "ok"
+  },
   "create_engines.pack.place.blocked": {
     "by": "claude",
     "h": "4fea036d1f12",
@@ -6807,6 +7173,36 @@
     "by": "claude",
     "h": "08df558d78c3",
     "t": "1cc5a7c6cd28",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.done": {
+    "fix": "Revisado: no queda nada pendiente",
+    "h": "0884333cf479",
+    "severity": "minor",
+    "t": "657f4e6709c0",
+    "verdict": "fixed",
+    "was": "Reparado: nada más necesita trabajo",
+    "why": "Serviced, not repaired."
+  },
+  "create_engines.pack.service.left": {
+    "fix": "Revisado: quedan %1$s por hacer",
+    "h": "85b06087bc21",
+    "severity": "minor",
+    "t": "6375fde7f5dc",
+    "verdict": "fixed",
+    "was": "Reparado: quedan %1$s por hacer",
+    "why": "Serviced, not repaired."
+  },
+  "create_engines.pack.service.nothing": {
+    "by": "claude",
+    "h": "b76854bb3fe3",
+    "t": "ad39b7748b3e",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.seized": {
+    "by": "claude",
+    "h": "452dd4ed6f67",
+    "t": "f0c3353695e1",
     "verdict": "ok"
   },
   "create_engines.pack.unpack.blocked": {
@@ -6841,6 +7237,57 @@
     "verdict": "fixed",
     "was": "Despliega el motor a su tamaño real: %1$s bloques",
     "why": "Shown after unpacking: it reports, it does not ask."
+  },
+  "create_engines.pack_control.compression_brake": {
+    "by": "claude",
+    "h": "144905a5379b",
+    "t": "4ee7a0a0c9b9",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.exhaust_brake": {
+    "by": "claude",
+    "h": "01fe92377205",
+    "t": "25d662f0629b",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.fuel_cut": {
+    "by": "claude",
+    "h": "2de6fdad2ba3",
+    "t": "cfd814d6ec06",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.governor": {
+    "by": "claude",
+    "h": "061a401b2dc9",
+    "t": "e78baa8ba4ec",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.nitrous": {
+    "fix": "Nitroso",
+    "h": "317e6c32017d",
+    "severity": "major",
+    "t": "d0077413f8fa",
+    "verdict": "fixed",
+    "was": "Nitro",
+    "why": "The mod calls this setting by another word elsewhere."
+  },
+  "create_engines.pack_control.supercharger": {
+    "by": "claude",
+    "h": "91939b1800bb",
+    "t": "07b262394289",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "e9f2fc82e5ea",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.turbo": {
+    "by": "claude",
+    "h": "a37208b7fa21",
+    "t": "9aa4b518a8f6",
+    "verdict": "ok"
   },
   "create_engines.part.needs_injector": {
     "by": "claude",
@@ -7123,8 +7570,8 @@
   },
   "create_engines.ponder.benchtop_designer.text_2": {
     "by": "claude",
-    "h": "6dd3bbf6a030",
-    "t": "a8acea41e3a3",
+    "h": "ed35f2d0e856",
+    "t": "7a9b43740861",
     "verdict": "ok"
   },
   "create_engines.ponder.black_box.header": {
@@ -8988,10 +9435,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.packed_engine.text_5": {
-    "by": "claude",
-    "h": "c071ff3544e4",
-    "t": "65372e7c0442",
-    "verdict": "ok"
+    "fix": "La redstone entra a través de un Controlador de motor empaquetado colocado contra él: su dial elige lo que controla, como un Acelerador o un corte de combustible. Introduce aceite y refrigerante por cualquier cara, y combustible por donde las tuberías del diseño lleguen a su borde, o por cualquier lugar si no hay ninguna.",
+    "h": "99a751dddefe",
+    "severity": "major",
+    "t": "b9ea4e0b8d31",
+    "verdict": "fixed",
+    "was": "La redstone entra a través de un Controlador de empaquetado colocado contra él: su selector elige lo que controla, como un Acelerador o un corte de combustible. Introduce aceite y refrigerante por cualquier cara, y combustible por donde las tuberías del diseño lleguen a su borde, o por cualquier lugar si no hay ninguna.",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
   },
   "create_engines.ponder.packed_engine.text_6": {
     "by": "claude",
@@ -9748,8 +10198,8 @@
   },
   "create_engines.ponder.throttle.text_3": {
     "by": "claude",
-    "h": "1654b76fa367",
-    "t": "8a23d04852c5",
+    "h": "f7ce41b7b8cd",
+    "t": "d1f962741ba1",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_4": {
@@ -10442,6 +10892,15 @@
     "was": "En un diésel, un turbo desgastado puede colar su aceite en la admisión. El motor lo quema y se acelera fuera de control por encima de su regulador: privalo de aire con una Toma de aire en su tope de ralentí más bajo, o rompe la admisión.",
     "why": "Typo 'privalo', and a Throttle Body is an 'Acelerador', not a 'Toma de aire'."
   },
+  "create_engines.ponder.wear_and_tear.text_16": {
+    "fix": "Las piezas viejas se pueden triturar en Ruedas trituradoras para recuperar parte de sus materiales. Lava la Chatarra de motor con un ventilador para obtener hierro. Una pieza desgastada da menos, y los restos de una biela rota o una culata desguazada también se pueden triturar.",
+    "h": "4e734b98636e",
+    "severity": "minor",
+    "t": "28e4e361df0a",
+    "verdict": "fixed",
+    "was": "Las piezas viejas se pueden triturar en ruedas trituradoras para recuperar parte de sus materiales. Lava la Chatarra de motor con un ventilador para obtener hierro. Una pieza desgastada da menos, y los restos de una biela rota o una culata desguazada también se pueden triturar.",
+    "why": "Create names the block Rueda trituradora."
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "fix": "Los pistones, bielas y juntas de culata se desgastan más rápido cuanto más rápido gira el motor, más caliente funciona y menos aceite tiene, desgastándose las juntas más rápido bajo sobrealimentación. La detonación, donde la sobrealimentación enciende prematuramente la carga en un motor de chispa, desgasta los pistones aún más rápido.",
     "h": "5cdd8fdcd658",
@@ -10602,6 +11061,18 @@
     "by": "claude",
     "h": "e5b8d606b450",
     "t": "6a404afc919d",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.negative": {
+    "by": "claude",
+    "h": "9f7bdabb344d",
+    "t": "4f45a05be9b3",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.positive": {
+    "by": "claude",
+    "h": "14e9f4e33cfe",
+    "t": "6d28db2d208a",
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.blocked": {
@@ -11348,6 +11819,12 @@
     "t": "0a0ca661486c",
     "verdict": "ok"
   },
+  "create_engines.value.pack_control": {
+    "by": "claude",
+    "h": "799c26913574",
+    "t": "80b26f920e37",
+    "verdict": "ok"
+  },
   "create_engines.value.replay": {
     "by": "claude",
     "h": "c8dae6371b33",
@@ -11708,11 +12185,32 @@
     "t": "36a0523b9901",
     "verdict": "ok"
   },
+  "item.create_engines.engine_scrap": {
+    "by": "claude",
+    "h": "276e898b5cd4",
+    "t": "8d6559181b38",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_wreckage": {
+    "by": "claude",
+    "h": "2d466acbfd20",
+    "t": "61880933fc57",
+    "verdict": "ok"
+  },
   "item.create_engines.ethanol_bucket": {
     "by": "claude",
     "h": "4eb28809a377",
     "t": "b0cc7589c56c",
     "verdict": "ok"
+  },
+  "item.create_engines.fifth_pack_casing": {
+    "fix": "Carcasa de motor empaquetado 1/5",
+    "h": "86635feb5d11",
+    "severity": "major",
+    "t": "ef680361dcc4",
+    "verdict": "fixed",
+    "was": "Carcasa empaquetada a 1/5",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
   },
   "item.create_engines.forged_piston": {
     "by": "claude",
@@ -11840,6 +12338,15 @@
     "t": "355a89be15e3",
     "verdict": "ok"
   },
+  "item.create_engines.ninth_pack_casing": {
+    "fix": "Carcasa de motor empaquetado 1/9",
+    "h": "98ef93a17242",
+    "severity": "major",
+    "t": "0a051d5e7547",
+    "verdict": "fixed",
+    "was": "Carcasa empaquetada a 1/9",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
+  },
   "item.create_engines.nitre": {
     "by": "claude",
     "h": "6c69ae5be284",
@@ -11918,6 +12425,12 @@
     "t": "3b190458dfc6",
     "verdict": "ok"
   },
+  "item.create_engines.scrapped_head": {
+    "by": "claude",
+    "h": "c0f58813664a",
+    "t": "4715a70cff71",
+    "verdict": "ok"
+  },
   "item.create_engines.service_kit": {
     "by": "claude",
     "h": "9809f15bd1bd",
@@ -11957,6 +12470,15 @@
     "was": "Cubo de masa de azúcar",
     "why": "A fermenting brewing mash is 'mosto', not 'masa'."
   },
+  "item.create_engines.third_pack_casing": {
+    "fix": "Carcasa de motor empaquetado 1/3",
+    "h": "5c84d90e3c86",
+    "severity": "major",
+    "t": "acf946e41dab",
+    "verdict": "fixed",
+    "was": "Carcasa empaquetada a 1/3",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
+  },
   "item.create_engines.timing_tool": {
     "by": "claude",
     "h": "9b0aa8cc1dee",
@@ -11983,8 +12505,8 @@
   },
   "itemGroup.create_engines.section.airflow": {
     "by": "claude",
-    "h": "2f183817f623",
-    "t": "522333a8ba2e",
+    "h": "e2a68c62e36b",
+    "t": "16093de4c7b8",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.casings": {
@@ -11997,6 +12519,12 @@
     "by": "claude",
     "h": "8e75ebbdb215",
     "t": "b25a14f2be99",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.exhaust": {
+    "by": "claude",
+    "h": "f34c07391a4e",
+    "t": "79eceda0c667",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.fuel": {
@@ -12017,11 +12545,20 @@
     "t": "0d6f8afba4ab",
     "verdict": "ok"
   },
-  "itemGroup.create_engines.section.tools": {
+  "itemGroup.create_engines.section.power": {
     "by": "claude",
-    "h": "c0e7836bfb62",
-    "t": "23bba3df3745",
+    "h": "8c350fbdb22d",
+    "t": "239d5e6aca6e",
     "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "fix": "Herramientas y motores empaquetados",
+    "h": "2a677689898b",
+    "severity": "critical",
+    "t": "20333fa33066",
+    "verdict": "fixed",
+    "was": "Herramientas y paquetes",
+    "why": "Packs here are Packed Engines, not parcels."
   },
   "plugin_create_engines": {
     "by": "claude",
@@ -12129,6 +12666,12 @@
     "by": "claude",
     "h": "0bdc4f9f8c89",
     "t": "ce915185d47e",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.governor_whirr": {
+    "by": "claude",
+    "h": "385f9747db9b",
+    "t": "8a36ec4c15a0",
     "verdict": "ok"
   },
   "subtitles.create_engines.head_warp": {

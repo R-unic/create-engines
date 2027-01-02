@@ -542,6 +542,10 @@
       "h": "227be2c43fa4",
       "t": "Карманная мощь"
     },
+    "advancement.create_engines.power.pocket_power.desc": {
+      "h": "999de2f04821",
+      "t": "Запустите в работу Компактный двигатель размером 1/9, нагрузив его не менее чем на половину его мощности."
+    },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
       "t": "Энергокомплекс"
@@ -986,6 +990,10 @@
       "h": "e75f468e6ad4",
       "t": "Испаритель закиси азота"
     },
+    "block.create_engines.pack_controller": {
+      "h": "77ade41ab597",
+      "t": "Контроллер компактного двигателя"
+    },
     "block.create_engines.packed_engine": {
       "h": "086dda613864",
       "t": "Компактный двигатель"
@@ -1382,6 +1390,14 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
+    "create_engines.designer.help.dial": {
+      "h": "ee68c30bd970",
+      "t": "Задать параметр, Tab — следующий"
+    },
+    "create_engines.designer.help.dial.key": {
+      "h": "09ada43c2ece",
+      "t": "Ctrl + колёсико, Tab"
+    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "Сборка"
@@ -1430,6 +1446,14 @@
       "h": "465c4dbf4b41",
       "t": "Зажать ПКМ, Shift + стрелки"
     },
+    "create_engines.designer.help.nudge": {
+      "h": "1643e27478b5",
+      "t": "Переместить сборку"
+    },
+    "create_engines.designer.help.nudge.key": {
+      "h": "fbbcbba73fe5",
+      "t": "Ctrl + стрелки, Page Up/Down"
+    },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
       "t": "Взять больше таких блоков"
@@ -1445,6 +1469,14 @@
     "create_engines.designer.help.place.key": {
       "h": "870ebb5b8dcd",
       "t": "Нажать ЛКМ"
+    },
+    "create_engines.designer.help.problems": {
+      "h": "2058484fa82c",
+      "t": "Найти проблему"
+    },
+    "create_engines.designer.help.problems.key": {
+      "h": "80edd936a5d7",
+      "t": "N или нажмите на один из них"
     },
     "create_engines.designer.help.row": {
       "h": "66c9ccf78bca",
@@ -1470,6 +1502,14 @@
       "h": "9f7c05b6d21f",
       "t": "Shift + ПКМ"
     },
+    "create_engines.designer.help.turn": {
+      "h": "3760878f00b0",
+      "t": "Повернуть блок или сборку"
+    },
+    "create_engines.designer.help.turn.key": {
+      "h": "30eaa1d817e9",
+      "t": "R, Ctrl + R"
+    },
     "create_engines.designer.help.undo": {
       "h": "79c1cc4152d8",
       "t": "Отменить и повторить"
@@ -1486,13 +1526,85 @@
       "h": "2ba366c73a8b",
       "t": "Колёсико, + / -"
     },
+    "create_engines.designer.issue.find": {
+      "h": "257e42adc282",
+      "t": "Нажмите, чтобы показать, N — к следующей"
+    },
+    "create_engines.designer.issue.hot": {
+      "h": "cd3892867b56",
+      "t": "Теряет мощность из-за перегрева"
+    },
+    "create_engines.designer.issue.loose_blocks.tip": {
+      "h": "2ed9fd207eb5",
+      "t": "Присоедините их к двигателю или снимите их"
+    },
+    "create_engines.designer.issue.more": {
+      "h": "249df0691ed0",
+      "t": "+ ещё %1$s (N)"
+    },
+    "create_engines.designer.issue.no_cylinder": {
+      "h": "252b088bb34c",
+      "t": "Ещё нет цилиндров"
+    },
+    "create_engines.designer.issue.no_cylinder.tip": {
+      "h": "3e1827975c61",
+      "t": "Установите Цилиндр на Колено коленчатого вала"
+    },
     "create_engines.designer.issue.no_fuel": {
       "h": "6d4c7562606a",
       "t": "Нет топлива"
     },
+    "create_engines.designer.issue.no_fuel.tip": {
+      "h": "73ed65efebfd",
+      "t": "Налейте топливо в головку или подведите топливный бак к двигателю"
+    },
+    "create_engines.designer.issue.no_power": {
+      "h": "db48532fd648",
+      "t": "Не вырабатывает мощность"
+    },
+    "create_engines.designer.issue.no_power.tip": {
+      "h": "434b061513b0",
+      "t": "Проверьте фазы кулачка, подачу топлива, впуск и выпуск"
+    },
+    "create_engines.designer.issue.no_shaft": {
+      "h": "0c436b216064",
+      "t": "Нет выходного вала"
+    },
+    "create_engines.designer.issue.no_shaft.tip": {
+      "h": "10ee3bf5a0fb",
+      "t": "Проведите Вал от коленчатого вала к краю сборки: без него двигатель ничего не вращает"
+    },
+    "create_engines.designer.issue.no_throw": {
+      "h": "c984b3140085",
+      "t": "Ещё нет колена коленчатого вала"
+    },
+    "create_engines.designer.issue.no_throw.tip": {
+      "h": "daade4f3b635",
+      "t": "Установите Колено коленчатого вала: каждый цилиндр стоит на одном из них"
+    },
     "create_engines.designer.issue.not_working": {
       "h": "02cd5632c12e",
       "t": "Рабочий двигатель ещё не собран"
+    },
+    "create_engines.designer.issue.not_working.tip": {
+      "h": "6fb63849ef62",
+      "t": "Цилиндр стоит непосредственно на Колене коленчатого вала, отверстием наружу, на одной линии коленвала"
+    },
+    "create_engines.designer.issue.refused_blocks.tip": {
+      "h": "393967e0dbe4",
+      "t": "Снимите их: моторы, другие двигатели и компактные двигатели не упаковываются"
+    },
+    "create_engines.designer.issue.several_engines.tip": {
+      "h": "515bcd932ad1",
+      "t": "Оставьте один или объедините их коленвалы в одну линию"
+    },
+    "create_engines.designer.issue.times": {
+      "h": "ecdd9342752c",
+      "t": "%1$s (x%2$s)"
+    },
+    "create_engines.designer.issue.too_big.tip": {
+      "h": "c0b7738dc728",
+      "t": "Выберите меньший размер выше или постройте двигатель меньшего размера"
     },
     "create_engines.designer.issue.uneven": {
       "h": "e500179a0793",
@@ -1525,6 +1637,14 @@
     "create_engines.designer.not_empty": {
       "h": "d05074d07e0b",
       "t": "Очистите конструктор перед загрузкой"
+    },
+    "create_engines.designer.nudge.edge": {
+      "h": "a15a97e21651",
+      "t": "Сборка находится на самом краю конструктора"
+    },
+    "create_engines.designer.nudge.floor": {
+      "h": "f4473b456209",
+      "t": "Что-то в сборке стоит на полу, поэтому её нельзя поднять"
     },
     "create_engines.designer.packed": {
       "h": "810ec6056296",
@@ -1718,6 +1838,38 @@
       "h": "80dc21673e55",
       "t": "Упаковать"
     },
+    "create_engines.designer.screen.pad.away": {
+      "h": "731fc92b31ee",
+      "t": "Переместить сборку от себя (Ctrl+Вверх)"
+    },
+    "create_engines.designer.screen.pad.down": {
+      "h": "7e49b08f41df",
+      "t": "Опустить сборку (Ctrl+Page Down)"
+    },
+    "create_engines.designer.screen.pad.left": {
+      "h": "3005aec97c64",
+      "t": "Переместить сборку влево (Ctrl+Влево)"
+    },
+    "create_engines.designer.screen.pad.right": {
+      "h": "f571f1016ee8",
+      "t": "Переместить сборку вправо (Ctrl+Вправо)"
+    },
+    "create_engines.designer.screen.pad.toward": {
+      "h": "dd4d125289cb",
+      "t": "Приблизить сборку (Ctrl+Вниз)"
+    },
+    "create_engines.designer.screen.pad.turn_left": {
+      "h": "7f9958701698",
+      "t": "Повернуть сборку против часовой стрелки (Ctrl+Shift+R)"
+    },
+    "create_engines.designer.screen.pad.turn_right": {
+      "h": "736903a17fc6",
+      "t": "Повернуть сборку по часовой стрелке (Ctrl+R)"
+    },
+    "create_engines.designer.screen.pad.up": {
+      "h": "83c6fe4500fe",
+      "t": "Поднять постройку (Ctrl+Page Up)"
+    },
     "create_engines.designer.screen.per_minute": {
       "h": "7ffb6eb82c29",
       "t": "%1$s mB/мин"
@@ -1741,6 +1893,14 @@
     "create_engines.designer.screen.print": {
       "h": "df0fe79898ef",
       "t": "Печать"
+    },
+    "create_engines.designer.screen.problem": {
+      "h": "41ac3c60fa5b",
+      "t": "1 проблема"
+    },
+    "create_engines.designer.screen.problems": {
+      "h": "b673243d20f2",
+      "t": "Проблем: %1$s"
     },
     "create_engines.designer.screen.record": {
       "h": "bfdd510698ef",
@@ -2174,6 +2334,10 @@
       "h": "9f81742d2299",
       "t": "%1$s SU/RPM"
     },
+    "create_engines.display.service.none": {
+      "h": "93e3f2a90255",
+      "t": "Обслуживание не требуется"
+    },
     "create_engines.display.sump.coolant": {
       "h": "c0b1571afcfe",
       "t": "Охлаждающая жидкость: %1$s mB"
@@ -2249,6 +2413,10 @@
     "create_engines.display_source.engine_power": {
       "h": "79b8e44db33f",
       "t": "Мощность двигателя"
+    },
+    "create_engines.display_source.engine_service": {
+      "h": "b91505602419",
+      "t": "Список обслуживания двигателя"
     },
     "create_engines.display_source.engine_smoothness": {
       "h": "d4301b9c7c25",
@@ -3398,9 +3566,21 @@
       "h": "167b833bb0fb",
       "t": "Нажмите ПКМ пустой рукой: инструкция по использованию"
     },
+    "create_engines.goggles.pack.part": {
+      "h": "ac46807f70d6",
+      "t": "В Компактном двигателе размера %1$s"
+    },
     "create_engines.goggles.pack.refused": {
       "h": "0389ab426daa",
       "t": "В проекте нет работающего двигателя, поэтому он бездействует"
+    },
+    "create_engines.goggles.pack.service": {
+      "h": "ccf0cc5b74c4",
+      "t": "Требуется обслуживание:"
+    },
+    "create_engines.goggles.pack.service.more": {
+      "h": "2c4c48290495",
+      "t": "и ещё %1$s"
     },
     "create_engines.goggles.pack.stopped": {
       "h": "57abaadf0180",
@@ -3409,6 +3589,22 @@
     "create_engines.goggles.pack.unpack": {
       "h": "eb1249093a79",
       "t": "Shift + гаечный ключ: разобрать до полного размера, %1$s x %2$s x %3$s блоков"
+    },
+    "create_engines.goggles.pack_control": {
+      "h": "4091dffd71e0",
+      "t": "Контроллер компактного двигателя: %1$s"
+    },
+    "create_engines.goggles.pack_control.no_pack": {
+      "h": "6ebf6d256107",
+      "t": "Не прилегает к работающему Компактному двигателю"
+    },
+    "create_engines.goggles.pack_control.none": {
+      "h": "aa1fbbfb55bb",
+      "t": "В двигателе нет такой детали"
+    },
+    "create_engines.goggles.pack_control.parts": {
+      "h": "d39f1ccbeaf2",
+      "t": "Детали: %1$s, сигнал %2$s"
     },
     "create_engines.goggles.part_of_engine": {
       "h": "daf36bf98a59",
@@ -4018,6 +4214,10 @@
       "h": "7fdde66685ef",
       "t": "%1$s  Прогретый"
     },
+    "create_engines.goggles.terminals": {
+      "h": "d93c0d0ba129",
+      "t": "Клеммы: %1$s В, %2$s А"
+    },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
       "t": "Дроссельный узел"
@@ -4358,6 +4558,18 @@
       "h": "bb69b0da1b1b",
       "t": "Обслужено: небольшой износ устранён"
     },
+    "create_engines.pack.dial": {
+      "h": "5d0ab198fb19",
+      "t": "%1$s: %2$s (Ctrl + колёсико)"
+    },
+    "create_engines.pack.dial.more": {
+      "h": "76114a08f471",
+      "t": "%1$s: %2$s (Ctrl + колёсико, ПКМ для следующего)"
+    },
+    "create_engines.pack.help.dials": {
+      "h": "b7a26ed4fde3",
+      "t": "Настройки: удерживайте Гаечный ключ на детали и крутите колёсико с зажатым Ctrl; нажмите ключом, чтобы перейти к следующей настройке"
+    },
     "create_engines.pack.help.fluids": {
       "h": "6a9a4fadd617",
       "t": "Масло и хладагент: подводите трубы или заливайте в любую грань"
@@ -4374,13 +4586,25 @@
       "h": "e5753c84206c",
       "t": "Топливо: подводите трубы туда, где трубки проекта выходят к краю, или к любой грани, если их нет"
     },
+    "create_engines.pack.help.look": {
+      "h": "878173a0a738",
+      "t": "Очки: посмотрите на деталь, чтобы увидеть её показатели"
+    },
     "create_engines.pack.help.parts": {
       "h": "09e778f9dce3",
       "t": "Нет места? Сломайте его, поместите на Настольный конструктор и нажмите «Очистить», чтобы вернуть детали"
     },
+    "create_engines.pack.help.redstone": {
+      "h": "55c9beeab2f2",
+      "t": "Редстоун: установите Контроллер компактного двигателя вплотную к нему, выберите в настройке, чем он управляет, и подайте на контроллер сигнал"
+    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "Работает. Если заглохнет, закончится топливо или погрузится в воду, Стартер должен завести его снова"
+    },
+    "create_engines.pack.help.service": {
+      "h": "8d03c08f09b8",
+      "t": "Износ: нажмите на деталь Ремонтным комплектом или новой деталью. Разбирать двигатель не требуется"
     },
     "create_engines.pack.help.shaft": {
       "h": "92b98d39c799",
@@ -4402,6 +4626,14 @@
       "h": "6190984aa4a8",
       "t": "Распаковка: нажмите Shift + гаечный ключ. Требуется пространство %1$s x %2$s x %3$s блоков в направлении от вас; удерживайте гаечный ключ, чтобы увидеть зону"
     },
+    "create_engines.pack.need.no_piston": {
+      "h": "7a20cfed17ae",
+      "t": "Нет поршня"
+    },
+    "create_engines.pack.need.no_rod": {
+      "h": "860d971b0647",
+      "t": "Нет шатуна"
+    },
     "create_engines.pack.place.blocked": {
       "h": "4fea036d1f12",
       "t": "Корпус этого двигателя имеет размер %1$s x %2$s x %3$s блоков и требует столько же свободного места"
@@ -4413,6 +4645,22 @@
     "create_engines.pack.preview.clear": {
       "h": "08df558d78c3",
       "t": "Shift + гаечный ключ для распаковки здесь: %1$s x %2$s x %3$s"
+    },
+    "create_engines.pack.service.done": {
+      "h": "0884333cf479",
+      "t": "Обслужено: больше ничего не требуется"
+    },
+    "create_engines.pack.service.left": {
+      "h": "85b06087bc21",
+      "t": "Обслужено: осталось сделать ещё %1$s"
+    },
+    "create_engines.pack.service.nothing": {
+      "h": "b76854bb3fe3",
+      "t": "Ничему в этом двигателе это не нужно"
+    },
+    "create_engines.pack.service.seized": {
+      "h": "452dd4ed6f67",
+      "t": "Заклинивший поршень сначала нужно выбить Ремонтным комплектом"
     },
     "create_engines.pack.unpack.blocked": {
       "h": "ffcf99422e12",
@@ -4442,13 +4690,29 @@
       "h": "01fe92377205",
       "t": "Выхлопной тормоз"
     },
+    "create_engines.pack_control.fuel_cut": {
+      "h": "2de6fdad2ba3",
+      "t": "Отсечка топлива"
+    },
     "create_engines.pack_control.governor": {
       "h": "061a401b2dc9",
       "t": "Регулятор"
     },
+    "create_engines.pack_control.nitrous": {
+      "h": "317e6c32017d",
+      "t": "Закись азота"
+    },
+    "create_engines.pack_control.supercharger": {
+      "h": "91939b1800bb",
+      "t": "Обход нагнетателя"
+    },
     "create_engines.pack_control.throttle": {
       "h": "289e3f2205c8",
       "t": "Дроссель"
+    },
+    "create_engines.pack_control.turbo": {
+      "h": "a37208b7fa21",
+      "t": "Перепускной клапан турбины"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -4629,6 +4893,10 @@
     "create_engines.ponder.benchtop_designer.text_1": {
       "h": "b0b783ebd6e3",
       "t": "Настольный конструктор используется для упаковки двигателя. Используйте записанный Чертеж на нём, и он упакует этот двигатель в Компактный двигатель, изъяв детали из вашего инвентаря."
+    },
+    "create_engines.ponder.benchtop_designer.text_2": {
+      "h": "ed35f2d0e856",
+      "t": "Используйте его пустой рукой, чтобы собрать двигатель прямо на конструкторе, и присядьте, чтобы изменить размер: треть, пятая или девятая часть. Одновременно собирается только один двигатель, а всё, что не является его частью, будет отклонено с указанием названий блоков."
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -5754,6 +6022,10 @@
       "h": "0878dacb411c",
       "t": "Маленький двигатель медленно отводит тепло: при длительной работе на полную мощность он перегревается и теряет мощность, если в проекте нет радиаторов или хладагента."
     },
+    "create_engines.ponder.packed_engine.text_5": {
+      "h": "99a751dddefe",
+      "t": "Редстоун-сигнал подаётся через Контроллер компактного двигателя, установленный вплотную к нему: настройка контроллера выбирает, чем он управляет, например Дросселем или отсечкой топлива. Подавайте масло и хладагент с любой стороны, а топливо — туда, где трубы конструкции доходят до края, или в любое место, если их нет."
+    },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
       "t": "Удерживайте гаечный ключ на нём, чтобы увидеть, где стоял бы полноразмерный двигатель, затем нажмите Shift + гаечный ключ, чтобы разместить его. Нажмите ПКМ пустой рукой, чтобы узнать, как им пользоваться."
@@ -6222,6 +6494,10 @@
       "h": "a3396a840d46",
       "t": "Он заменяет участок впускного тракта между впуском воздуха и цилиндрами, и воздух проходит через него, как через любой элемент коллектора. Заслонка влияет только на цилиндры за ней."
     },
+    "create_engines.ponder.throttle.text_3": {
+      "h": "f7ce41b7b8cd",
+      "t": "Его Упор холостого хода, настраиваемый на панели значений, определяет, насколько открыт клапан при отсутствии сигнала: от 0%% до 100%% с шагом 5%%, по умолчанию 20%%. Установите высокое значение для устойчивого холостого хода, низкое — для слабого, или 0%%, чтобы двигатель заглох при пропаже сигнала."
+    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "Редстоун открывает его равномерно: от холостого хода без сигнала до полного открытия при максимальном сигнале. Рычаг, кнопка или нажимная плита устанавливаются на любую грань и работают как педаль газа."
@@ -6634,6 +6910,10 @@
       "h": "dfd0aff70603",
       "t": "В дизельном двигателе изношенный турбокомпрессор может пропускать масло во впуск. Двигатель сжигает его и идёт вразнос, не слушаясь регулятора: перекройте ему воздух, закрыв дроссель до самого низкого упора холостого хода, или разберите впуск."
     },
+    "create_engines.ponder.wear_and_tear.text_16": {
+      "h": "4e734b98636e",
+      "t": "Старые детали можно раздробить на Дробильных колёсах для получения части материалов. Промойте Лом двигателя вентилятором, чтобы получить железо. Изношенная деталь даёт меньше ресурсов, а обломки оборванного шатуна или списанную головку также можно раздробить."
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "Поршни, шатуны и прокладки головки изнашиваются тем быстрее, чем быстрее вращается двигатель, чем горячее он работает и чем меньше в нём масла, а прокладки — еще быстрее под наддувом. Детонация — раннее воспламенение заряда под наддувом в бензиновом двигателе — изнашивает поршни ещё быстрее."
@@ -6733,6 +7013,14 @@
     "create_engines.recipe.refining.title": {
       "h": "e5b8d606b450",
       "t": "Ректификационная колонна"
+    },
+    "create_engines.terminal.negative": {
+      "h": "9f7bdabb344d",
+      "t": "Отрицательный"
+    },
+    "create_engines.terminal.positive": {
+      "h": "14e9f4e33cfe",
+      "t": "Положительный"
     },
     "create_engines.tool.bank_builder.blocked": {
       "h": "9bd30fa2718a",
@@ -7206,6 +7494,10 @@
       "h": "130011756125",
       "t": "Вкл."
     },
+    "create_engines.value.pack_control": {
+      "h": "799c26913574",
+      "t": "Управление"
+    },
     "create_engines.value.replay": {
       "h": "c8dae6371b33",
       "t": "Повтор"
@@ -7438,9 +7730,21 @@
       "h": "7cfdcdd0321c",
       "t": "Чертеж двигателя"
     },
+    "item.create_engines.engine_scrap": {
+      "h": "276e898b5cd4",
+      "t": "Лом двигателя"
+    },
+    "item.create_engines.engine_wreckage": {
+      "h": "2d466acbfd20",
+      "t": "Обломки двигателя"
+    },
     "item.create_engines.ethanol_bucket": {
       "h": "4eb28809a377",
       "t": "Ведро этанола"
+    },
+    "item.create_engines.fifth_pack_casing": {
+      "h": "86635feb5d11",
+      "t": "Корпус 1/5 компактного двигателя"
     },
     "item.create_engines.forged_piston": {
       "h": "d5dd8cc7e52b",
@@ -7522,6 +7826,10 @@
       "h": "65a6b0c9d19c",
       "t": "Ведро метанола"
     },
+    "item.create_engines.ninth_pack_casing": {
+      "h": "98ef93a17242",
+      "t": "Корпус 1/9 компактного двигателя"
+    },
     "item.create_engines.nitre": {
       "h": "6c69ae5be284",
       "t": "Селитра"
@@ -7570,6 +7878,10 @@
       "h": "7d7d65b39847",
       "t": "Резиновая прокладка"
     },
+    "item.create_engines.scrapped_head": {
+      "h": "c0f58813664a",
+      "t": "Списанная головка"
+    },
     "item.create_engines.service_kit": {
       "h": "9809f15bd1bd",
       "t": "Ремонтный комплект"
@@ -7593,6 +7905,10 @@
     "item.create_engines.sugar_mash_bucket": {
       "h": "faa36f836aed",
       "t": "Ведро сахарного сусла"
+    },
+    "item.create_engines.third_pack_casing": {
+      "h": "5c84d90e3c86",
+      "t": "Корпус 1/3 компактного двигателя"
     },
     "item.create_engines.timing_tool": {
       "h": "9b0aa8cc1dee",
@@ -7644,11 +7960,15 @@
     },
     "itemGroup.create_engines.section.tools": {
       "h": "2a677689898b",
-      "t": "Инструменты и наборы"
+      "t": "Инструменты и компактные двигатели"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
+    },
+    "subtitles.create_engines.governor_whirr": {
+      "h": "385f9747db9b",
+      "t": "Регулятор гудит"
     },
     "tag.block.create_engines.pack_refused": {
       "h": "b7932da0c712",

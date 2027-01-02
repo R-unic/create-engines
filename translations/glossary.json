@@ -58,7 +58,11 @@
     "hopper": "Minecraft's Hopper block, a different thing from Create's funnel",
     "split pin": "a split pin gives a crank throw two crank pins; a pin is never gasoline",
     "sits idle": "A packed engine that sits idle does nothing at all; it is not an engine idling.",
-    "drag with": "In the designer's controls, drag means moving the mouse with a button held, not friction."
+    "drag with": "In the designer's controls, drag means moving the mouse with a button held, not friction.",
+    "packs": "In 'Tools and Packs' and similar, a pack is a Packed Engine, not a parcel or a kit.",
+    "motors": "A motor is an electric motor, a different thing from an engine; keep the two words apart.",
+    "nitrous": "Nitrous is nitrous oxide (N2O), never a nitride.",
+    "the build": "The build is the structure of blocks being made in the Benchtop Designer, not a blueprint."
   },
   "terms": {
     "torque": {"ru_ru": "крутящий момент", "zh_cn": "扭矩"},

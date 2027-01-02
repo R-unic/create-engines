@@ -633,10 +633,13 @@
     "verdict": "ok"
   },
   "advancement.create_engines.power.pocket_power.desc": {
-    "by": "claude",
-    "h": "5e423e626b90",
-    "t": "d1601f6f138d",
-    "verdict": "ok"
+    "fix": "Mettez en marche un Moteur compacté à l'échelle 1/9, en lui faisant supporter au moins la moitié de sa charge maximale.",
+    "h": "999de2f04821",
+    "severity": "minor",
+    "t": "ba109fa287ef",
+    "verdict": "fixed",
+    "was": "Mettez en marche un Moteur compacté d'un neuvième, en lui faisant supporter au moins la moitié de sa charge maximale.",
+    "why": "Sizes are a scale."
   },
   "advancement.create_engines.power.power_plant": {
     "by": "claude",
@@ -1325,6 +1328,12 @@
     "t": "288cd7664290",
     "verdict": "ok"
   },
+  "block.create_engines.pack_controller": {
+    "by": "claude",
+    "h": "77ade41ab597",
+    "t": "f1af216ae7cf",
+    "verdict": "ok"
+  },
   "block.create_engines.packed_engine": {
     "by": "claude",
     "h": "086dda613864",
@@ -1939,14 +1948,14 @@
   },
   "create_engines.designer.help.dial": {
     "by": "claude",
-    "h": "e59dafb58eb5",
-    "t": "8090b15ca13a",
+    "h": "ee68c30bd970",
+    "t": "782d2b3a5013",
     "verdict": "ok"
   },
   "create_engines.designer.help.dial.key": {
     "by": "claude",
-    "h": "e2293163b5a7",
-    "t": "748e2ec81c1a",
+    "h": "09ada43c2ece",
+    "t": "476bf04a3f4d",
     "verdict": "ok"
   },
   "create_engines.designer.help.heading.building": {
@@ -2045,6 +2054,21 @@
     "t": "90ddf1963abb",
     "verdict": "ok"
   },
+  "create_engines.designer.help.nudge": {
+    "by": "claude",
+    "h": "1643e27478b5",
+    "t": "ef6d29584562",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.nudge.key": {
+    "fix": "Ctrl + flèches, Page Haut/Bas",
+    "h": "fbbcbba73fe5",
+    "severity": "minor",
+    "t": "be1948621a77",
+    "verdict": "fixed",
+    "was": "Ctrl + flèches, Touches Page",
+    "why": "Name the Page keys."
+  },
   "create_engines.designer.help.pick": {
     "by": "claude",
     "h": "d5669dddcaa3",
@@ -2067,6 +2091,18 @@
     "by": "claude",
     "h": "870ebb5b8dcd",
     "t": "8b7ac21cbbed",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems": {
+    "by": "claude",
+    "h": "2058484fa82c",
+    "t": "a8ec654c86c0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems.key": {
+    "by": "claude",
+    "h": "80edd936a5d7",
+    "t": "7b64b34396a8",
     "verdict": "ok"
   },
   "create_engines.designer.help.row": {
@@ -2107,14 +2143,14 @@
   },
   "create_engines.designer.help.turn": {
     "by": "claude",
-    "h": "ce2a9c8e378d",
-    "t": "e2fd4a25f69a",
+    "h": "3760878f00b0",
+    "t": "5fc860514795",
     "verdict": "ok"
   },
   "create_engines.designer.help.turn.key": {
     "by": "claude",
-    "h": "8c2574892063",
-    "t": "8c2574892063",
+    "h": "30eaa1d817e9",
+    "t": "30eaa1d817e9",
     "verdict": "ok"
   },
   "create_engines.designer.help.undo": {
@@ -2139,6 +2175,141 @@
     "by": "claude",
     "h": "2ba366c73a8b",
     "t": "e65b79a96f23",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.find": {
+    "by": "claude",
+    "h": "257e42adc282",
+    "t": "9af8cf71b2ec",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.hot": {
+    "fix": "Perd de la puissance à cause de la chaleur",
+    "h": "cd3892867b56",
+    "severity": "major",
+    "t": "937dd9e0aa8c",
+    "verdict": "fixed",
+    "was": "Perd de la puissance sous forme de chaleur",
+    "why": "Said power leaves as heat."
+  },
+  "create_engines.designer.issue.loose_blocks.tip": {
+    "by": "claude",
+    "h": "2ed9fd207eb5",
+    "t": "570184973729",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.more": {
+    "by": "claude",
+    "h": "249df0691ed0",
+    "t": "bb5ae27541e0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder": {
+    "by": "claude",
+    "h": "252b088bb34c",
+    "t": "3eeb5423ff89",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder.tip": {
+    "by": "claude",
+    "h": "3e1827975c61",
+    "t": "9d96e4cebd5c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel": {
+    "by": "claude",
+    "h": "6d4c7562606a",
+    "t": "a23bc61c3a36",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel.tip": {
+    "by": "claude",
+    "h": "73ed65efebfd",
+    "t": "00b6525c85a8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power": {
+    "by": "claude",
+    "h": "db48532fd648",
+    "t": "6baf1f576171",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power.tip": {
+    "by": "claude",
+    "h": "434b061513b0",
+    "t": "c2b71ff00e20",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft": {
+    "by": "claude",
+    "h": "0c436b216064",
+    "t": "683e59bfcf58",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft.tip": {
+    "fix": "Faites courir un rotor du vilebrequin jusqu'au bord de la construction : sans cela, il ne fait rien tourner",
+    "h": "10ee3bf5a0fb",
+    "severity": "critical",
+    "t": "843c69d7907d",
+    "verdict": "fixed",
+    "was": "Faites courir un rotor du vilebrequin jusqu'au bord de la construction : sans cela, il ne tourne rien",
+    "why": "il ne tourne rien is not French for turns nothing."
+  },
+  "create_engines.designer.issue.no_throw": {
+    "by": "claude",
+    "h": "c984b3140085",
+    "t": "df2f33b555db",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw.tip": {
+    "by": "claude",
+    "h": "daade4f3b635",
+    "t": "320305fb5106",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "0fad256bb8ce",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working.tip": {
+    "by": "claude",
+    "h": "6fb63849ef62",
+    "t": "5534d90004fc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.refused_blocks.tip": {
+    "fix": "Retirez-les : les moteurs électriques, les autres moteurs et moteurs compactés ne se compactent jamais",
+    "h": "393967e0dbe4",
+    "severity": "critical",
+    "t": "d440a5824e8e",
+    "verdict": "fixed",
+    "was": "Retirez-les : les moteurs, autres moteurs et moteurs compactés ne se compactent jamais",
+    "why": "Motors and engines were both moteurs."
+  },
+  "create_engines.designer.issue.several_engines.tip": {
+    "by": "claude",
+    "h": "515bcd932ad1",
+    "t": "8e080fc159f6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.times": {
+    "by": "claude",
+    "h": "ecdd9342752c",
+    "t": "ecdd9342752c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.too_big.tip": {
+    "by": "claude",
+    "h": "c0b7738dc728",
+    "t": "60e144842c42",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.uneven": {
+    "by": "claude",
+    "h": "e500179a0793",
+    "t": "8cf630abc503",
     "verdict": "ok"
   },
   "create_engines.designer.link.no_belt": {
@@ -2184,6 +2355,18 @@
     "by": "claude",
     "h": "d05074d07e0b",
     "t": "891fe7d23390",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.edge": {
+    "by": "claude",
+    "h": "a15a97e21651",
+    "t": "f82ec23d6ea4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.floor": {
+    "by": "claude",
+    "h": "f4473b456209",
+    "t": "7c681648e0dc",
     "verdict": "ok"
   },
   "create_engines.designer.packed": {
@@ -2510,6 +2693,54 @@
     "t": "899b86019f63",
     "verdict": "ok"
   },
+  "create_engines.designer.screen.pad.away": {
+    "by": "claude",
+    "h": "731fc92b31ee",
+    "t": "7608b0757e7a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.down": {
+    "by": "claude",
+    "h": "7e49b08f41df",
+    "t": "94e40cb677c7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.left": {
+    "by": "claude",
+    "h": "3005aec97c64",
+    "t": "f313a6d3333e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.right": {
+    "by": "claude",
+    "h": "f571f1016ee8",
+    "t": "d936028fb998",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.toward": {
+    "by": "claude",
+    "h": "dd4d125289cb",
+    "t": "cf8b07266693",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_left": {
+    "by": "claude",
+    "h": "7f9958701698",
+    "t": "c6f7b0c62639",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_right": {
+    "by": "claude",
+    "h": "736903a17fc6",
+    "t": "b95d8b1baa3d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.up": {
+    "by": "claude",
+    "h": "83c6fe4500fe",
+    "t": "d82b47f73967",
+    "verdict": "ok"
+  },
   "create_engines.designer.screen.per_minute": {
     "by": "claude",
     "h": "7ffb6eb82c29",
@@ -2544,6 +2775,18 @@
     "by": "claude",
     "h": "df0fe79898ef",
     "t": "d674258167f2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problem": {
+    "by": "claude",
+    "h": "41ac3c60fa5b",
+    "t": "ad7ad8a33308",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problems": {
+    "by": "claude",
+    "h": "b673243d20f2",
+    "t": "4be52812f6c9",
     "verdict": "ok"
   },
   "create_engines.designer.screen.record": {
@@ -3221,6 +3464,12 @@
     "was": "Torque %1$s SU/RPM",
     "why": "Torque is \"couple\" in French."
   },
+  "create_engines.display.service.none": {
+    "by": "claude",
+    "h": "93e3f2a90255",
+    "t": "0ca93502d4e2",
+    "verdict": "ok"
+  },
   "create_engines.display.sump.coolant": {
     "fix": "Liquide de refroidissement %1$s mB",
     "h": "c0b1571afcfe",
@@ -3340,6 +3589,15 @@
     "h": "79b8e44db33f",
     "t": "b00bc6b8393c",
     "verdict": "ok"
+  },
+  "create_engines.display_source.engine_service": {
+    "fix": "Liste d'entretien du moteur",
+    "h": "b91505602419",
+    "severity": "minor",
+    "t": "e8e1c4cfb42b",
+    "verdict": "fixed",
+    "was": "Liste d'entretien des moteurs",
+    "why": "One engine, not engines."
   },
   "create_engines.display_source.engine_smoothness": {
     "by": "claude",
@@ -5129,10 +5387,28 @@
     "t": "ef6254f99f7e",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack.part": {
+    "by": "claude",
+    "h": "ac46807f70d6",
+    "t": "0190a3b3db46",
+    "verdict": "ok"
+  },
   "create_engines.goggles.pack.refused": {
     "by": "claude",
     "h": "0389ab426daa",
     "t": "4ce49ab55503",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service": {
+    "by": "claude",
+    "h": "ccf0cc5b74c4",
+    "t": "1e0c4d017536",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service.more": {
+    "by": "claude",
+    "h": "2c4c48290495",
+    "t": "e05a45a2d872",
     "verdict": "ok"
   },
   "create_engines.goggles.pack.stopped": {
@@ -5145,6 +5421,33 @@
     "by": "claude",
     "h": "eb1249093a79",
     "t": "98267eaa902f",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control": {
+    "by": "claude",
+    "h": "4091dffd71e0",
+    "t": "32bfd3e9d8a6",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.no_pack": {
+    "fix": "Pas collé à un Moteur compacté en marche",
+    "h": "6ebf6d256107",
+    "severity": "minor",
+    "t": "8b68f1505323",
+    "verdict": "fixed",
+    "was": "Pas contre un Moteur compacté en marche",
+    "why": "Unnatural wording for touching."
+  },
+  "create_engines.goggles.pack_control.none": {
+    "by": "claude",
+    "h": "aa1fbbfb55bb",
+    "t": "eba5b3948ef9",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.parts": {
+    "by": "claude",
+    "h": "d39f1ccbeaf2",
+    "t": "f05d7b746e85",
     "verdict": "ok"
   },
   "create_engines.goggles.part_of_engine": {
@@ -6098,6 +6401,12 @@
     "t": "c977467cf98d",
     "verdict": "ok"
   },
+  "create_engines.goggles.terminals": {
+    "by": "claude",
+    "h": "d93c0d0ba129",
+    "t": "503c7a3fd61a",
+    "verdict": "ok"
+  },
   "create_engines.goggles.throttle": {
     "by": "claude",
     "h": "911004c06065",
@@ -6626,6 +6935,24 @@
     "t": "f59300668da5",
     "verdict": "ok"
   },
+  "create_engines.pack.dial": {
+    "by": "claude",
+    "h": "5d0ab198fb19",
+    "t": "70d42421b6a7",
+    "verdict": "ok"
+  },
+  "create_engines.pack.dial.more": {
+    "by": "claude",
+    "h": "76114a08f471",
+    "t": "e3362db81b89",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.dials": {
+    "by": "claude",
+    "h": "b7a26ed4fde3",
+    "t": "8dd32aa67b39",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.fluids": {
     "by": "claude",
     "h": "6a9a4fadd617",
@@ -6650,6 +6977,12 @@
     "t": "08fd4a2c00ac",
     "verdict": "ok"
   },
+  "create_engines.pack.help.look": {
+    "by": "claude",
+    "h": "878173a0a738",
+    "t": "1a40513d900d",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.parts": {
     "by": "claude",
     "h": "09e778f9dce3",
@@ -6658,14 +6991,20 @@
   },
   "create_engines.pack.help.redstone": {
     "by": "claude",
-    "h": "b9c40b28bb62",
-    "t": "79a5a36c179c",
+    "h": "55c9beeab2f2",
+    "t": "de1cc29f7e72",
     "verdict": "ok"
   },
   "create_engines.pack.help.running": {
     "by": "claude",
     "h": "b42b2b8585e2",
     "t": "8436d6218c5d",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.service": {
+    "by": "claude",
+    "h": "8d03c08f09b8",
+    "t": "3fd4747777c8",
     "verdict": "ok"
   },
   "create_engines.pack.help.shaft": {
@@ -6698,6 +7037,18 @@
     "t": "01771ae971f6",
     "verdict": "ok"
   },
+  "create_engines.pack.need.no_piston": {
+    "by": "claude",
+    "h": "7a20cfed17ae",
+    "t": "997ace07c06c",
+    "verdict": "ok"
+  },
+  "create_engines.pack.need.no_rod": {
+    "by": "claude",
+    "h": "860d971b0647",
+    "t": "8a6d472c2cde",
+    "verdict": "ok"
+  },
   "create_engines.pack.place.blocked": {
     "by": "claude",
     "h": "4fea036d1f12",
@@ -6714,6 +7065,33 @@
     "by": "claude",
     "h": "08df558d78c3",
     "t": "c5a0bc773e9c",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.done": {
+    "by": "claude",
+    "h": "0884333cf479",
+    "t": "bd57c4aa5aa6",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.left": {
+    "fix": "Révisé : encore %1$s à faire",
+    "h": "85b06087bc21",
+    "severity": "major",
+    "t": "0b3db02777bc",
+    "verdict": "fixed",
+    "was": "Révisé : %1$s de plus à faire",
+    "why": "Unnatural count."
+  },
+  "create_engines.pack.service.nothing": {
+    "by": "claude",
+    "h": "b76854bb3fe3",
+    "t": "f41792deef62",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.seized": {
+    "by": "claude",
+    "h": "452dd4ed6f67",
+    "t": "7275dea7ff53",
     "verdict": "ok"
   },
   "create_engines.pack.unpack.blocked": {
@@ -6748,6 +7126,57 @@
     "verdict": "fixed",
     "was": "Poser le moteur à pleine taille : %1$s blocs",
     "why": "Shown after unpacking: it reports, it does not ask."
+  },
+  "create_engines.pack_control.compression_brake": {
+    "by": "claude",
+    "h": "144905a5379b",
+    "t": "97d436f55cc4",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.exhaust_brake": {
+    "by": "claude",
+    "h": "01fe92377205",
+    "t": "ff8610c35916",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.fuel_cut": {
+    "by": "claude",
+    "h": "2de6fdad2ba3",
+    "t": "9ce965cd4329",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.governor": {
+    "by": "claude",
+    "h": "061a401b2dc9",
+    "t": "7c1b36e7114c",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.nitrous": {
+    "fix": "Protoxyde d'azote",
+    "h": "317e6c32017d",
+    "severity": "critical",
+    "t": "f30d85f91bf1",
+    "verdict": "fixed",
+    "was": "Nitrure d'azote",
+    "why": "Nitrure is a nitride, not nitrous oxide."
+  },
+  "create_engines.pack_control.supercharger": {
+    "by": "claude",
+    "h": "91939b1800bb",
+    "t": "01c34d868780",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "daff937fb832",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.turbo": {
+    "by": "claude",
+    "h": "a37208b7fa21",
+    "t": "b9ff01bb9298",
+    "verdict": "ok"
   },
   "create_engines.part.needs_injector": {
     "by": "claude",
@@ -7026,10 +7455,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.benchtop_designer.text_2": {
-    "by": "claude",
-    "h": "6dd3bbf6a030",
-    "t": "7c9a69f44dd0",
-    "verdict": "ok"
+    "fix": "Utilisez-le la main vide pour construire un moteur directement sur le concepteur, et accroupissez-vous pour changer la taille : un tiers, un cinquième ou un neuvième. Un seul moteur se compacte à la fois, et tout ce qui ne fait pas partie de ce moteur est refusé, blocs nommés à l'appui.",
+    "h": "ed35f2d0e856",
+    "severity": "critical",
+    "t": "63f71f24452f",
+    "verdict": "fixed",
+    "was": "Utilisez-le main vide pour construire un moteur directement sur le concepteur, et accroupissez-vous pour changer la taille : un troisième, un cinquième ou un neuvième. Un seul moteur se compacte à la fois, et tout ce qui ne fait pas partie de ce moteur est refusé, blocs nommés à l'appui.",
+    "why": "troisième is not a third."
   },
   "create_engines.ponder.black_box.header": {
     "by": "claude",
@@ -8755,8 +9187,8 @@
   },
   "create_engines.ponder.packed_engine.text_5": {
     "by": "claude",
-    "h": "c071ff3544e4",
-    "t": "85278ba3ec8b",
+    "h": "99a751dddefe",
+    "t": "34ac33d8e629",
     "verdict": "ok"
   },
   "create_engines.ponder.packed_engine.text_6": {
@@ -9487,8 +9919,8 @@
   },
   "create_engines.ponder.throttle.text_3": {
     "by": "claude",
-    "h": "1654b76fa367",
-    "t": "a4cebe0af67b",
+    "h": "f7ce41b7b8cd",
+    "t": "ffb0b1557967",
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_4": {
@@ -10124,6 +10556,12 @@
     "t": "1613f0a61e03",
     "verdict": "ok"
   },
+  "create_engines.ponder.wear_and_tear.text_16": {
+    "by": "claude",
+    "h": "4e734b98636e",
+    "t": "759734871a3d",
+    "verdict": "ok"
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "by": "claude",
     "h": "5cdd8fdcd658",
@@ -10275,6 +10713,18 @@
     "by": "claude",
     "h": "e5b8d606b450",
     "t": "fba4fc5386a0",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.negative": {
+    "by": "claude",
+    "h": "9f7bdabb344d",
+    "t": "98c16c47bf56",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.positive": {
+    "by": "claude",
+    "h": "14e9f4e33cfe",
+    "t": "595dfecb2b00",
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.blocked": {
@@ -10991,6 +11441,12 @@
     "t": "df16db5ac698",
     "verdict": "ok"
   },
+  "create_engines.value.pack_control": {
+    "by": "claude",
+    "h": "799c26913574",
+    "t": "0e3118a24b9f",
+    "verdict": "ok"
+  },
   "create_engines.value.replay": {
     "by": "claude",
     "h": "c8dae6371b33",
@@ -11369,11 +11825,32 @@
     "t": "59525b11fa07",
     "verdict": "ok"
   },
+  "item.create_engines.engine_scrap": {
+    "by": "claude",
+    "h": "276e898b5cd4",
+    "t": "84e31b1e1eb8",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_wreckage": {
+    "by": "claude",
+    "h": "2d466acbfd20",
+    "t": "c3f914110dfe",
+    "verdict": "ok"
+  },
   "item.create_engines.ethanol_bucket": {
     "by": "claude",
     "h": "4eb28809a377",
     "t": "74ed22cefb5f",
     "verdict": "ok"
+  },
+  "item.create_engines.fifth_pack_casing": {
+    "fix": "Carter de moteur compacté 1/5",
+    "h": "86635feb5d11",
+    "severity": "critical",
+    "t": "7fd8425a2eff",
+    "verdict": "fixed",
+    "was": "Carter d'un cinquième",
+    "why": "troisième is not a third, and the casing must say what it packs."
   },
   "item.create_engines.forged_piston": {
     "by": "claude",
@@ -11501,6 +11978,15 @@
     "t": "2596ac97fe11",
     "verdict": "ok"
   },
+  "item.create_engines.ninth_pack_casing": {
+    "fix": "Carter de moteur compacté 1/9",
+    "h": "98ef93a17242",
+    "severity": "critical",
+    "t": "9c6d21c91ace",
+    "verdict": "fixed",
+    "was": "Carter d'un neuvième",
+    "why": "troisième is not a third, and the casing must say what it packs."
+  },
   "item.create_engines.nitre": {
     "by": "claude",
     "h": "6c69ae5be284",
@@ -11579,6 +12065,12 @@
     "t": "652172b7f1c9",
     "verdict": "ok"
   },
+  "item.create_engines.scrapped_head": {
+    "by": "claude",
+    "h": "c0f58813664a",
+    "t": "4c181e85de2f",
+    "verdict": "ok"
+  },
   "item.create_engines.service_kit": {
     "by": "claude",
     "h": "9809f15bd1bd",
@@ -11615,6 +12107,15 @@
     "t": "dfbe7a07430b",
     "verdict": "ok"
   },
+  "item.create_engines.third_pack_casing": {
+    "fix": "Carter de moteur compacté 1/3",
+    "h": "5c84d90e3c86",
+    "severity": "critical",
+    "t": "f826f6a47651",
+    "verdict": "fixed",
+    "was": "Carter d'un troisième",
+    "why": "troisième is not a third, and the casing must say what it packs."
+  },
   "item.create_engines.timing_tool": {
     "by": "claude",
     "h": "9b0aa8cc1dee",
@@ -11644,8 +12145,8 @@
   },
   "itemGroup.create_engines.section.airflow": {
     "by": "claude",
-    "h": "2f183817f623",
-    "t": "e44fccdcb9c6",
+    "h": "e2a68c62e36b",
+    "t": "b08dff74e3e0",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.casings": {
@@ -11661,6 +12162,12 @@
     "by": "claude",
     "h": "8e75ebbdb215",
     "t": "36e82f4d0b82",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.exhaust": {
+    "by": "claude",
+    "h": "f34c07391a4e",
+    "t": "056c8bbbe8c3",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.fuel": {
@@ -11681,11 +12188,20 @@
     "t": "b05290cbca49",
     "verdict": "ok"
   },
-  "itemGroup.create_engines.section.tools": {
+  "itemGroup.create_engines.section.power": {
     "by": "claude",
-    "h": "c0e7836bfb62",
-    "t": "ceab7188e7f0",
+    "h": "8c350fbdb22d",
+    "t": "9c6cef64d712",
     "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "fix": "Outils et moteurs compactés",
+    "h": "2a677689898b",
+    "severity": "major",
+    "t": "bd210a8e4b64",
+    "verdict": "fixed",
+    "was": "Outils et Packs",
+    "why": "Packs here are Packed Engines, not parcels."
   },
   "plugin_create_engines": {
     "by": "claude",
@@ -11794,6 +12310,15 @@
     "h": "0bdc4f9f8c89",
     "t": "c7b3626154a5",
     "verdict": "ok"
+  },
+  "subtitles.create_engines.governor_whirr": {
+    "fix": "Le régulateur ronronne",
+    "h": "385f9747db9b",
+    "severity": "major",
+    "t": "b2b49df9f659",
+    "verdict": "fixed",
+    "was": "Le régulateur brromme",
+    "why": "brromme is not a word."
   },
   "subtitles.create_engines.head_warp": {
     "by": "claude",

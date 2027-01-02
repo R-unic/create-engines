@@ -219,6 +219,9 @@ changes how an existing engine behaves says so in its changelog. More on
   its open exhaust outlets, or the middle of the casing for a design with none.
 - Fix, **a bucket could not fill a Packed Engine's sump**: oil or fuel already in a head took the whole fill, so none reached
   the oil pan or the fluid stores behind it. The pack's tanks now fill in turn.
+- Fix, **text added in 3.0 read in English in the translated languages**: the Benchtop Designer's help and list of problems,
+  the Packed Engine's and Pack Controller's readouts and the creative tab's section names are now in Russian, Simplified
+  Chinese, Turkish, Brazilian Portuguese, Spanish, French and Arabic. They are machine translated and checked by Claude.
 
 ## Changelog for 3.0.0
 

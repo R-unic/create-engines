@@ -625,8 +625,8 @@
   },
   "advancement.create_engines.power.pocket_power.desc": {
     "by": "claude",
-    "h": "5e423e626b90",
-    "t": "13ff5f2a2f6e",
+    "h": "999de2f04821",
+    "t": "b5071796a7e1",
     "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
@@ -1313,6 +1313,15 @@
     "t": "e21da488d669",
     "verdict": "ok"
   },
+  "block.create_engines.pack_controller": {
+    "fix": "وحدة تحكم المحرك المضغوط",
+    "h": "77ade41ab597",
+    "severity": "major",
+    "t": "0404b1cbf3d9",
+    "verdict": "fixed",
+    "was": "وحدة تحكم الحزمة",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
+  },
   "block.create_engines.packed_engine": {
     "by": "claude",
     "h": "086dda613864",
@@ -1914,18 +1923,18 @@
     "verdict": "ok"
   },
   "create_engines.designer.help.dial": {
-    "fix": "ضبط قرص الضبط للكتلة",
-    "h": "e59dafb58eb5",
+    "fix": "ضبط قرص ضبط، Tab للتالي",
+    "h": "ee68c30bd970",
     "severity": "minor",
-    "t": "1dcd979808ec",
+    "t": "f807db7d1318",
     "verdict": "fixed",
-    "was": "ضبط قرص الكتلة",
-    "why": "A dial is a setting, not a disc of the block."
+    "was": "ضبط قرص الضبط للكتلة، Tab للتالي",
+    "why": "The words \"for the block\" are not in the English."
   },
   "create_engines.designer.help.dial.key": {
     "by": "claude",
-    "h": "e2293163b5a7",
-    "t": "3039814e3869",
+    "h": "09ada43c2ece",
+    "t": "d1bf32432bd8",
     "verdict": "ok"
   },
   "create_engines.designer.help.heading.building": {
@@ -2021,6 +2030,18 @@
     "t": "90ddf1963abb",
     "verdict": "ok"
   },
+  "create_engines.designer.help.nudge": {
+    "by": "claude",
+    "h": "1643e27478b5",
+    "t": "4905a5bad0f3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.nudge.key": {
+    "by": "claude",
+    "h": "fbbcbba73fe5",
+    "t": "3ce46388c6a0",
+    "verdict": "ok"
+  },
   "create_engines.designer.help.pick": {
     "by": "claude",
     "h": "d5669dddcaa3",
@@ -2043,6 +2064,18 @@
     "by": "claude",
     "h": "870ebb5b8dcd",
     "t": "c9af5138a8ca",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems": {
+    "by": "claude",
+    "h": "2058484fa82c",
+    "t": "ffa5f696e678",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems.key": {
+    "by": "claude",
+    "h": "80edd936a5d7",
+    "t": "9f8a21de403f",
     "verdict": "ok"
   },
   "create_engines.designer.help.row": {
@@ -2083,14 +2116,14 @@
   },
   "create_engines.designer.help.turn": {
     "by": "claude",
-    "h": "ce2a9c8e378d",
-    "t": "bc2c0a5978db",
+    "h": "3760878f00b0",
+    "t": "fc1e920ada73",
     "verdict": "ok"
   },
   "create_engines.designer.help.turn.key": {
     "by": "claude",
-    "h": "8c2574892063",
-    "t": "8c2574892063",
+    "h": "30eaa1d817e9",
+    "t": "323c31161e47",
     "verdict": "ok"
   },
   "create_engines.designer.help.undo": {
@@ -2115,6 +2148,144 @@
     "by": "claude",
     "h": "2ba366c73a8b",
     "t": "7cf734a9c7a1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.find": {
+    "by": "claude",
+    "h": "257e42adc282",
+    "t": "a6864b1ba28d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.hot": {
+    "by": "claude",
+    "h": "cd3892867b56",
+    "t": "a99232bcfe57",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.loose_blocks.tip": {
+    "by": "claude",
+    "h": "2ed9fd207eb5",
+    "t": "b16d63cdaf32",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.more": {
+    "by": "claude",
+    "h": "249df0691ed0",
+    "t": "d9dcd9ffb524",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder": {
+    "by": "claude",
+    "h": "252b088bb34c",
+    "t": "195879814cc3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder.tip": {
+    "by": "claude",
+    "h": "3e1827975c61",
+    "t": "b91abddb2af8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel": {
+    "by": "claude",
+    "h": "6d4c7562606a",
+    "t": "82ba045de73d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel.tip": {
+    "by": "claude",
+    "h": "73ed65efebfd",
+    "t": "d5382a2d9167",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power": {
+    "by": "claude",
+    "h": "db48532fd648",
+    "t": "10b7a14da2e6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power.tip": {
+    "by": "claude",
+    "h": "434b061513b0",
+    "t": "0a0b142a1c86",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft": {
+    "by": "claude",
+    "h": "0c436b216064",
+    "t": "e350660bf22e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft.tip": {
+    "by": "claude",
+    "h": "10ee3bf5a0fb",
+    "t": "86f76eab872c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw": {
+    "by": "claude",
+    "h": "c984b3140085",
+    "t": "a2818a4d088e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw.tip": {
+    "fix": "ضع ذراع مرفق: كل أسطوانة تقف على واحدة منها",
+    "h": "daade4f3b635",
+    "severity": "minor",
+    "t": "0bc0ed2ae1df",
+    "verdict": "fixed",
+    "was": "ضع ذراع المرفق: كل أسطوانة تقف على واحد",
+    "why": "Agreement with ذراع."
+  },
+  "create_engines.designer.issue.not_working": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "4d5a4dd8ecb3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working.tip": {
+    "fix": "تقف الأسطوانة مباشرة على ذراع المرفق، وفتحتها متجهة بعيداً عنه، على خط مرفق واحد",
+    "h": "6fb63849ef62",
+    "severity": "major",
+    "t": "f7e1a5dc6bce",
+    "verdict": "fixed",
+    "was": "تقف الأسطوانة مباشرة على ذراع المرفق، وفتحتها تشير للأعلى بعيداً، على خط مرفق واحد",
+    "why": "Says the bore points upwards."
+  },
+  "create_engines.designer.issue.refused_blocks.tip": {
+    "fix": "اخلعها: المحركات الكهربائية، والمحركات الأخرى، والمحركات المضغوطة لا تُضغط أبداً",
+    "h": "393967e0dbe4",
+    "severity": "critical",
+    "t": "432ae8721528",
+    "verdict": "fixed",
+    "was": "اخلعها: المحركات، والمحركات الأخرى والمحركات المضغوطة لا تُحزم أبداً",
+    "why": "Motors and engines were the same word."
+  },
+  "create_engines.designer.issue.several_engines.tip": {
+    "fix": "احتفظ بمحرك واحد، أو صل أعمدة المرفق في خط واحد",
+    "h": "515bcd932ad1",
+    "severity": "major",
+    "t": "24bce8d03087",
+    "verdict": "fixed",
+    "was": "احتفظ بواحد، أو صل مرافقهما في خط واحد",
+    "why": "مرافقهما reads as their facilities and assumes two."
+  },
+  "create_engines.designer.issue.times": {
+    "by": "claude",
+    "h": "ecdd9342752c",
+    "t": "ecdd9342752c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.too_big.tip": {
+    "by": "claude",
+    "h": "c0b7738dc728",
+    "t": "addafbdb6a5c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.uneven": {
+    "by": "claude",
+    "h": "e500179a0793",
+    "t": "5ffa1570acf1",
     "verdict": "ok"
   },
   "create_engines.designer.link.no_belt": {
@@ -2160,6 +2331,21 @@
     "by": "claude",
     "h": "d05074d07e0b",
     "t": "81c8ecc30720",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.edge": {
+    "fix": "البناء عند حافة مصمم المنضدة",
+    "h": "a15a97e21651",
+    "severity": "major",
+    "t": "b96e3fbe62f7",
+    "verdict": "fixed",
+    "was": "البناء عند حافة مصمم المحركات",
+    "why": "The block is مصمم المنضدة."
+  },
+  "create_engines.designer.nudge.floor": {
+    "by": "claude",
+    "h": "f4473b456209",
+    "t": "31b12c8794ac",
     "verdict": "ok"
   },
   "create_engines.designer.packed": {
@@ -2501,6 +2687,54 @@
     "t": "c89f3895a355",
     "verdict": "ok"
   },
+  "create_engines.designer.screen.pad.away": {
+    "by": "claude",
+    "h": "731fc92b31ee",
+    "t": "8969c85cbb40",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.down": {
+    "by": "claude",
+    "h": "7e49b08f41df",
+    "t": "570638f20d90",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.left": {
+    "by": "claude",
+    "h": "3005aec97c64",
+    "t": "8f5fbe687445",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.right": {
+    "by": "claude",
+    "h": "f571f1016ee8",
+    "t": "d663d057277f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.toward": {
+    "by": "claude",
+    "h": "dd4d125289cb",
+    "t": "ffedf43e243c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_left": {
+    "by": "claude",
+    "h": "7f9958701698",
+    "t": "3fc98b6ea95d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_right": {
+    "by": "claude",
+    "h": "736903a17fc6",
+    "t": "4bf31a8eeb45",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.up": {
+    "by": "claude",
+    "h": "83c6fe4500fe",
+    "t": "159e02517251",
+    "verdict": "ok"
+  },
   "create_engines.designer.screen.per_minute": {
     "by": "claude",
     "h": "7ffb6eb82c29",
@@ -2535,6 +2769,18 @@
     "by": "claude",
     "h": "df0fe79898ef",
     "t": "2e00e00acffe",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problem": {
+    "by": "claude",
+    "h": "41ac3c60fa5b",
+    "t": "9b739d46177f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problems": {
+    "by": "claude",
+    "h": "b673243d20f2",
+    "t": "89800d7f1220",
     "verdict": "ok"
   },
   "create_engines.designer.screen.record": {
@@ -3227,6 +3473,12 @@
     "t": "9f81742d2299",
     "verdict": "ok"
   },
+  "create_engines.display.service.none": {
+    "by": "claude",
+    "h": "93e3f2a90255",
+    "t": "4e6de410e87e",
+    "verdict": "ok"
+  },
   "create_engines.display.sump.coolant": {
     "by": "claude",
     "h": "c0b1571afcfe",
@@ -3339,6 +3591,12 @@
     "by": "claude",
     "h": "79b8e44db33f",
     "t": "8ce53f22d667",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.engine_service": {
+    "by": "claude",
+    "h": "b91505602419",
+    "t": "6fbd4868c84a",
     "verdict": "ok"
   },
   "create_engines.display_source.engine_smoothness": {
@@ -5090,6 +5348,12 @@
     "was": "انقر بالزر الأيمن بظاهر اليد: كيفية استخدامه",
     "why": "Said the back of the hand instead of an empty hand."
   },
+  "create_engines.goggles.pack.part": {
+    "by": "claude",
+    "h": "ac46807f70d6",
+    "t": "97d17fa7252d",
+    "verdict": "ok"
+  },
   "create_engines.goggles.pack.refused": {
     "fix": "التصميم لا يحتوي على محرك يعمل، لذا يبقى دون عمل",
     "h": "0389ab426daa",
@@ -5098,6 +5362,18 @@
     "verdict": "fixed",
     "was": "التصميم لا يحتوي على محرك يعمل، لذا يبقي متوقفًا في حالة الخمول",
     "why": "Said the engine idles, with a grammar fault; it does nothing."
+  },
+  "create_engines.goggles.pack.service": {
+    "by": "claude",
+    "h": "ccf0cc5b74c4",
+    "t": "288405c79d87",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service.more": {
+    "by": "claude",
+    "h": "2c4c48290495",
+    "t": "2885aab69806",
+    "verdict": "ok"
   },
   "create_engines.goggles.pack.stopped": {
     "by": "claude",
@@ -5109,6 +5385,36 @@
     "by": "claude",
     "h": "eb1249093a79",
     "t": "e4f603e153fb",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control": {
+    "fix": "وحدة تحكم المحرك المضغوط: %1$s",
+    "h": "4091dffd71e0",
+    "severity": "critical",
+    "t": "8f6491139797",
+    "verdict": "fixed",
+    "was": "وحدة تحكم الضغط: %1$s",
+    "why": "Says pressure control unit."
+  },
+  "create_engines.goggles.pack_control.no_pack": {
+    "fix": "غير ملاصق لمحرك مضغوط يعمل",
+    "h": "6ebf6d256107",
+    "severity": "critical",
+    "t": "8f9c26d2afb6",
+    "verdict": "fixed",
+    "was": "ليس مواجهًا لمحرك مضغوط يعمل",
+    "why": "Says not facing instead of not touching."
+  },
+  "create_engines.goggles.pack_control.none": {
+    "by": "claude",
+    "h": "aa1fbbfb55bb",
+    "t": "1e910751fd6b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.parts": {
+    "by": "claude",
+    "h": "d39f1ccbeaf2",
+    "t": "bc62bffee51d",
     "verdict": "ok"
   },
   "create_engines.goggles.part_of_engine": {
@@ -6029,6 +6335,15 @@
     "t": "1ab7776ec34d",
     "verdict": "ok"
   },
+  "create_engines.goggles.terminals": {
+    "fix": "الأقطاب: %1$s فولت، %2$s أمبير",
+    "h": "d93c0d0ba129",
+    "severity": "critical",
+    "t": "95d6b3d7c799",
+    "verdict": "fixed",
+    "was": "المحطات: %1$s فولت، %2$s أمبير",
+    "why": "المحطات is stations, not battery terminals."
+  },
   "create_engines.goggles.throttle": {
     "by": "claude",
     "h": "911004c06065",
@@ -6554,6 +6869,24 @@
     "t": "e1b49a89e0d4",
     "verdict": "ok"
   },
+  "create_engines.pack.dial": {
+    "by": "claude",
+    "h": "5d0ab198fb19",
+    "t": "6eaabbae7587",
+    "verdict": "ok"
+  },
+  "create_engines.pack.dial.more": {
+    "by": "claude",
+    "h": "76114a08f471",
+    "t": "3fc328ad01ee",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.dials": {
+    "by": "claude",
+    "h": "b7a26ed4fde3",
+    "t": "3208e61ac851",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.fluids": {
     "fix": "الزيت وسائل التبريد: أوصلهما بأنبوب أو اسكبهما في أي وجه",
     "h": "6a9a4fadd617",
@@ -6590,6 +6923,12 @@
     "was": "الوقود: ضعه بالأنابيب حيث تصل أنابيب التصميم إلى الحافة، أو في أي وجه إذا لم يكن هناك أنبوب يصل",
     "why": "Said put it with pipes; it means pipe it in."
   },
+  "create_engines.pack.help.look": {
+    "by": "claude",
+    "h": "878173a0a738",
+    "t": "45a825c034db",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.parts": {
     "by": "claude",
     "h": "09e778f9dce3",
@@ -6597,15 +6936,24 @@
     "verdict": "ok"
   },
   "create_engines.pack.help.redstone": {
-    "by": "claude",
-    "h": "b9c40b28bb62",
-    "t": "423aa419d54d",
-    "verdict": "ok"
+    "fix": "الريدستون: ضع وحدة تحكم المحرك المضغوط ملاصقة له، واضبط ما تتحكم به على قرص الضبط الخاص بها، ثم زود وحدة التحكم بالطاقة",
+    "h": "55c9beeab2f2",
+    "severity": "critical",
+    "t": "adb88f7f9acc",
+    "verdict": "fixed",
+    "was": "الريدستون: ضع وحدة تحكم الضغط مواجهة له، واضبط ما تتحكم به على قرص الضبط الخاص بها، ثم زود وحدة التحكم بالطاقة",
+    "why": "Says pressure control unit, placed facing rather than touching."
   },
   "create_engines.pack.help.running": {
     "by": "claude",
     "h": "b42b2b8585e2",
     "t": "c07f251cd7e9",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.service": {
+    "by": "claude",
+    "h": "8d03c08f09b8",
+    "t": "86c2bf112f32",
     "verdict": "ok"
   },
   "create_engines.pack.help.shaft": {
@@ -6641,6 +6989,18 @@
     "t": "ce5efa23b72a",
     "verdict": "ok"
   },
+  "create_engines.pack.need.no_piston": {
+    "by": "claude",
+    "h": "7a20cfed17ae",
+    "t": "1582c54852a6",
+    "verdict": "ok"
+  },
+  "create_engines.pack.need.no_rod": {
+    "by": "claude",
+    "h": "860d971b0647",
+    "t": "b4daf5bcc3d4",
+    "verdict": "ok"
+  },
   "create_engines.pack.place.blocked": {
     "by": "claude",
     "h": "4fea036d1f12",
@@ -6660,6 +7020,30 @@
     "by": "claude",
     "h": "08df558d78c3",
     "t": "2f927c0223c7",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.done": {
+    "by": "claude",
+    "h": "0884333cf479",
+    "t": "0bf7e6a0aac0",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.left": {
+    "by": "claude",
+    "h": "85b06087bc21",
+    "t": "fd22f3bd35f4",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.nothing": {
+    "by": "claude",
+    "h": "b76854bb3fe3",
+    "t": "19f23f918a91",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.seized": {
+    "by": "claude",
+    "h": "452dd4ed6f67",
+    "t": "126245985974",
     "verdict": "ok"
   },
   "create_engines.pack.unpack.blocked": {
@@ -6697,6 +7081,60 @@
     "verdict": "fixed",
     "was": "ضع المحرك بالحجم الكامل: %1$s كتل",
     "why": "Shown after unpacking: it reports, it does not ask."
+  },
+  "create_engines.pack_control.compression_brake": {
+    "by": "claude",
+    "h": "144905a5379b",
+    "t": "333d27d02f15",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.exhaust_brake": {
+    "by": "claude",
+    "h": "01fe92377205",
+    "t": "e5c0dc6d92e7",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.fuel_cut": {
+    "by": "claude",
+    "h": "2de6fdad2ba3",
+    "t": "72ceffa067b0",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.governor": {
+    "by": "claude",
+    "h": "061a401b2dc9",
+    "t": "f01971f7a83a",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.nitrous": {
+    "fix": "نيتروز",
+    "h": "317e6c32017d",
+    "severity": "major",
+    "t": "726e28d2bb5e",
+    "verdict": "fixed",
+    "was": "نيتروس",
+    "why": "The mod calls this setting by another word elsewhere."
+  },
+  "create_engines.pack_control.supercharger": {
+    "fix": "تجاوز الشاحن الفائق",
+    "h": "91939b1800bb",
+    "severity": "minor",
+    "t": "f3a3359bdefa",
+    "verdict": "fixed",
+    "was": "التفاف الشاحن الفائق",
+    "why": "التفاف reads as turning around, not a bypass."
+  },
+  "create_engines.pack_control.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "beafb1569ec4",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.turbo": {
+    "by": "claude",
+    "h": "a37208b7fa21",
+    "t": "b570fd5e1c84",
+    "verdict": "ok"
   },
   "create_engines.part.needs_injector": {
     "by": "claude",
@@ -6981,13 +7419,10 @@
     "verdict": "ok"
   },
   "create_engines.ponder.benchtop_designer.text_2": {
-    "fix": "استخدمه بيد فارغة لبناء محرك مباشرة على المصمم، واضغط Shift لتغيير الحجم: نصف، ربع، أو ثمن. يتم ضغط محرك واحد فقط في كل مرة، وأي شيء ليس جزءًا من هذا المحرك يتم رفضه، مع تسمية الكتل.",
-    "h": "6dd3bbf6a030",
-    "severity": "critical",
-    "t": "6719d7216445",
-    "verdict": "fixed",
-    "was": "استخدمه بظاهر اليد لبناء محرك مباشرة على المصمم، واضغط Shift لتغيير الحجم: نصف، ربع، أو ثمن. يتم ضغط محرك واحد فقط في كل مرة، وأي شيء ليس جزءًا من هذا المحرك يتم رفضه، مع تسمية الكتل.",
-    "why": "Said the back of the hand instead of an empty hand."
+    "by": "claude",
+    "h": "ed35f2d0e856",
+    "t": "2047dd3286fc",
+    "verdict": "ok"
   },
   "create_engines.ponder.black_box.header": {
     "by": "claude",
@@ -8745,13 +9180,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.packed_engine.text_5": {
-    "fix": "الحجر الأحمر على أحد الوجوه يصل إلى الكتل الموجودة على ذلك الوجه، لذا فإن صمام الخانق المدمج يظل يستجيب للعتلة. ضخ الزيت وسائل التبريد في أي وجه، والوقود حيث تصل أنابيب التصميم إلى حافته، أو في أي مكان إذا لم يكن هناك أنبوب يصل.",
-    "h": "c071ff3544e4",
-    "severity": "major",
-    "t": "ebf5abe206cd",
+    "fix": "يدخل الريدستون عبر وحدة تحكم المحرك المضغوط الملاصقة له: يحدد قرص الضبط الخاص بها ما تتحكم فيه، من بينها صمام الخانق أو قطع الوقود. أوصل الزيت وسائل التبريد بأنبوب في أي وجه، والوقود حيث تصل أنابيب التصميم إلى حافته، أو في أي مكان إذا لم تكن هناك أنابيب تصله.",
+    "h": "99a751dddefe",
+    "severity": "critical",
+    "t": "7d1743c4497c",
     "verdict": "fixed",
-    "was": "الحجر الأحمر على أحد الوجوه يصل إلى الكتل الموجودة على ذلك الوجه، لذا فإن صمام الخانق المدمج يظل يأخذ مقبضًا. ضخ الزيت وسائل التبريد في أي وجه، والوقود حيث تصل أنابيب التصميم إلى حافته، أو في أي مكان إذا لم يكن هناك أنبوب يصل.",
-    "why": "'Takes a lever' was translated as 'takes a handle'."
+    "was": "يدخل الريدستون عبر وحدة تحكم الضغط الموضوعة بمواجهته: يحدد قرص الضبط الخاص بها ما تتحكم فيه، من بينها صمام الخانق أو قطع الوقود. أوصل الزيت وسائل التبريد بأنبوب في أي وجه، والوقود حيث تصل أنابيب التصميم إلى حافته، أو في أي مكان إذا لم تكن هناك أنابيب تصله.",
+    "why": "Says pressure control unit, placed facing rather than touching."
   },
   "create_engines.ponder.packed_engine.text_6": {
     "fix": "احمل مفتاح الربط عليه لرؤية المكان الذي سيقف فيه المحرك الكامل، ثم اضغط Shift ومفتاح الربط عليه لوضعه. انقر بالزر الأيمن عليه بيد فارغة لرؤية كيفية استخدامه.",
@@ -9504,10 +9939,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_3": {
-    "by": "claude",
-    "h": "1654b76fa367",
-    "t": "5b5fe76bc7b8",
-    "verdict": "ok"
+    "fix": "مصد التباطؤ الخاص به، والمضبوط عبر لوحة القيم، هو مدى اتساع فتح الصمام في حالة عدم وجود إشارة: من 0%% إلى 100%% بزيادات قدرها 5%%، وتبدأ بـ 20%%. اضبطه على قيمة عالية للحصول على خمول قوي، أو منخفضة للحصول على خمول ضعيف، أو 0%% لإيقاف المحرك عند انخفاض الإشارة.",
+    "h": "f7ce41b7b8cd",
+    "severity": "major",
+    "t": "6f042b4ca77c",
+    "verdict": "fixed",
+    "was": "مصد الخمول الخاص به، والمضبوط عبر لوحة القيم، هو مدى اتساع فتح الصمام في حالة عدم وجود إشارة: من 0%% إلى 100%% بزيادات قدرها 5%%، وتبدأ بـ 20%%. اضبطه على قيمة عالية للحصول على خمول قوي، أو منخفضة للحصول على خمول ضعيف، أو 0%% لإيقاف المحرك عند انخفاض الإشارة.",
+    "why": "Idle Stop must match its label."
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
@@ -10154,6 +10592,12 @@
     "t": "99ca9e933a56",
     "verdict": "ok"
   },
+  "create_engines.ponder.wear_and_tear.text_16": {
+    "by": "claude",
+    "h": "4e734b98636e",
+    "t": "7fe9c9417b53",
+    "verdict": "ok"
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "by": "claude",
     "h": "5cdd8fdcd658",
@@ -10305,6 +10749,18 @@
     "by": "claude",
     "h": "e5b8d606b450",
     "t": "99f871f55841",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.negative": {
+    "by": "claude",
+    "h": "9f7bdabb344d",
+    "t": "61f4442e82ef",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.positive": {
+    "by": "claude",
+    "h": "14e9f4e33cfe",
+    "t": "af827582aee2",
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.blocked": {
@@ -11027,6 +11483,12 @@
     "was": "تشغيل",
     "why": "Said 'running' instead of 'on'."
   },
+  "create_engines.value.pack_control": {
+    "by": "claude",
+    "h": "799c26913574",
+    "t": "083668adc7ca",
+    "verdict": "ok"
+  },
   "create_engines.value.replay": {
     "by": "claude",
     "h": "c8dae6371b33",
@@ -11390,11 +11852,32 @@
     "t": "69fbc1f74aa7",
     "verdict": "ok"
   },
+  "item.create_engines.engine_scrap": {
+    "by": "claude",
+    "h": "276e898b5cd4",
+    "t": "f1f9ad726bf8",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_wreckage": {
+    "by": "claude",
+    "h": "2d466acbfd20",
+    "t": "a0e529383399",
+    "verdict": "ok"
+  },
   "item.create_engines.ethanol_bucket": {
     "by": "claude",
     "h": "4eb28809a377",
     "t": "f0ea0c8ad28a",
     "verdict": "ok"
+  },
+  "item.create_engines.fifth_pack_casing": {
+    "fix": "غلاف محرك مضغوط بحجم الخُمس",
+    "h": "86635feb5d11",
+    "severity": "major",
+    "t": "da4e3770342c",
+    "verdict": "fixed",
+    "was": "غلاف حزمة بحجم الخُمس",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
   },
   "item.create_engines.forged_piston": {
     "by": "claude",
@@ -11522,6 +12005,15 @@
     "t": "36ceff196768",
     "verdict": "ok"
   },
+  "item.create_engines.ninth_pack_casing": {
+    "fix": "غلاف محرك مضغوط بحجم التُسع",
+    "h": "98ef93a17242",
+    "severity": "major",
+    "t": "b56eac10b2a3",
+    "verdict": "fixed",
+    "was": "غلاف حزمة بحجم التُسع",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
+  },
   "item.create_engines.nitre": {
     "by": "claude",
     "h": "6c69ae5be284",
@@ -11600,6 +12092,12 @@
     "t": "3542e3b08153",
     "verdict": "ok"
   },
+  "item.create_engines.scrapped_head": {
+    "by": "claude",
+    "h": "c0f58813664a",
+    "t": "32fdc13036ce",
+    "verdict": "ok"
+  },
   "item.create_engines.service_kit": {
     "by": "claude",
     "h": "9809f15bd1bd",
@@ -11636,6 +12134,15 @@
     "t": "b99bca2d6caa",
     "verdict": "ok"
   },
+  "item.create_engines.third_pack_casing": {
+    "fix": "غلاف محرك مضغوط بحجم الثُلث",
+    "h": "5c84d90e3c86",
+    "severity": "major",
+    "t": "5b474f455cb1",
+    "verdict": "fixed",
+    "was": "غلاف حزمة بحجم الثُلث",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
+  },
   "item.create_engines.timing_tool": {
     "by": "claude",
     "h": "9b0aa8cc1dee",
@@ -11662,8 +12169,8 @@
   },
   "itemGroup.create_engines.section.airflow": {
     "by": "claude",
-    "h": "2f183817f623",
-    "t": "c9441904971b",
+    "h": "e2a68c62e36b",
+    "t": "950fb38baa9a",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.casings": {
@@ -11676,6 +12183,12 @@
     "by": "claude",
     "h": "8e75ebbdb215",
     "t": "ee029e3b1b1d",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.exhaust": {
+    "by": "claude",
+    "h": "f34c07391a4e",
+    "t": "1bbe7cf51633",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.fuel": {
@@ -11696,11 +12209,20 @@
     "t": "7cc42a7dd230",
     "verdict": "ok"
   },
-  "itemGroup.create_engines.section.tools": {
+  "itemGroup.create_engines.section.power": {
     "by": "claude",
-    "h": "c0e7836bfb62",
-    "t": "e269f3645f79",
+    "h": "8c350fbdb22d",
+    "t": "d2b5c021ac18",
     "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "fix": "الأدوات والمحركات المضغوطة",
+    "h": "2a677689898b",
+    "severity": "critical",
+    "t": "2fdd4054b337",
+    "verdict": "fixed",
+    "was": "الأدوات والحزم",
+    "why": "Packs here are Packed Engines, not parcels."
   },
   "plugin_create_engines": {
     "by": "claude",
@@ -11802,6 +12324,12 @@
     "by": "claude",
     "h": "0bdc4f9f8c89",
     "t": "773033f03dae",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.governor_whirr": {
+    "by": "claude",
+    "h": "385f9747db9b",
+    "t": "5f6fff261302",
     "verdict": "ok"
   },
   "subtitles.create_engines.head_warp": {

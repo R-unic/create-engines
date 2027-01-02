@@ -405,6 +405,10 @@
       "h": "227be2c43fa4",
       "t": "Potência de Bolso"
     },
+    "advancement.create_engines.power.pocket_power.desc": {
+      "h": "999de2f04821",
+      "t": "Coloque um Motor Compactado de um nono para funcionar, suportando pelo menos metade da carga máxima."
+    },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
       "t": "Usina de Energia"
@@ -849,6 +853,10 @@
       "h": "e75f468e6ad4",
       "t": "Vaporizador de Nitroso"
     },
+    "block.create_engines.pack_controller": {
+      "h": "77ade41ab597",
+      "t": "Controlador de Motor Compactado"
+    },
     "block.create_engines.packed_engine": {
       "h": "086dda613864",
       "t": "Motor Compactado"
@@ -1245,6 +1253,14 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
+    "create_engines.designer.help.dial": {
+      "h": "ee68c30bd970",
+      "t": "Ajuste um mostrador, Tab para o próximo"
+    },
+    "create_engines.designer.help.dial.key": {
+      "h": "09ada43c2ece",
+      "t": "Ctrl + roleta, Tab"
+    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "Construção"
@@ -1293,6 +1309,14 @@
       "h": "465c4dbf4b41",
       "t": "Arrastar com o botão direito, Shift + setas"
     },
+    "create_engines.designer.help.nudge": {
+      "h": "1643e27478b5",
+      "t": "Mover a estrutura"
+    },
+    "create_engines.designer.help.nudge.key": {
+      "h": "fbbcbba73fe5",
+      "t": "Ctrl + setas, Page Up/Down"
+    },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
       "t": "Obter mais desse bloco"
@@ -1308,6 +1332,14 @@
     "create_engines.designer.help.place.key": {
       "h": "870ebb5b8dcd",
       "t": "Clique com o botão esquerdo"
+    },
+    "create_engines.designer.help.problems": {
+      "h": "2058484fa82c",
+      "t": "Encontrar um problema"
+    },
+    "create_engines.designer.help.problems.key": {
+      "h": "80edd936a5d7",
+      "t": "N ou clique em um"
     },
     "create_engines.designer.help.row": {
       "h": "66c9ccf78bca",
@@ -1333,6 +1365,14 @@
       "h": "9f7c05b6d21f",
       "t": "Shift + clique com o botão direito"
     },
+    "create_engines.designer.help.turn": {
+      "h": "3760878f00b0",
+      "t": "Girar um bloco ou a estrutura"
+    },
+    "create_engines.designer.help.turn.key": {
+      "h": "30eaa1d817e9",
+      "t": "R, Ctrl + R"
+    },
     "create_engines.designer.help.undo": {
       "h": "79c1cc4152d8",
       "t": "Desfazer e refazer"
@@ -1349,13 +1389,85 @@
       "h": "2ba366c73a8b",
       "t": "Roda do mouse, + / -"
     },
+    "create_engines.designer.issue.find": {
+      "h": "257e42adc282",
+      "t": "Clique para exibir, N vai para o próximo"
+    },
+    "create_engines.designer.issue.hot": {
+      "h": "cd3892867b56",
+      "t": "Perde potência por causa do calor"
+    },
+    "create_engines.designer.issue.loose_blocks.tip": {
+      "h": "2ed9fd207eb5",
+      "t": "Conecte-os ao motor ou remova-os"
+    },
+    "create_engines.designer.issue.more": {
+      "h": "249df0691ed0",
+      "t": "+%1$s mais (N)"
+    },
+    "create_engines.designer.issue.no_cylinder": {
+      "h": "252b088bb34c",
+      "t": "Nenhum cilindro ainda"
+    },
+    "create_engines.designer.issue.no_cylinder.tip": {
+      "h": "3e1827975c61",
+      "t": "Coloque um Cilindro sobre um Braço de Virabrequim"
+    },
     "create_engines.designer.issue.no_fuel": {
       "h": "6d4c7562606a",
       "t": "Sem combustível"
     },
+    "create_engines.designer.issue.no_fuel.tip": {
+      "h": "73ed65efebfd",
+      "t": "Despeje combustível no cabeçote ou conecte um tanque ao motor por tubos"
+    },
+    "create_engines.designer.issue.no_power": {
+      "h": "db48532fd648",
+      "t": "Não gera potência"
+    },
+    "create_engines.designer.issue.no_power.tip": {
+      "h": "434b061513b0",
+      "t": "Verifique o tempo do comando de válvulas, a alimentação de combustível, a admissão e o escapamento"
+    },
+    "create_engines.designer.issue.no_shaft": {
+      "h": "0c436b216064",
+      "t": "Sem eixo de saída"
+    },
+    "create_engines.designer.issue.no_shaft.tip": {
+      "h": "10ee3bf5a0fb",
+      "t": "Passe um eixo do virabrequim até a borda da estrutura: sem ele nada gira"
+    },
+    "create_engines.designer.issue.no_throw": {
+      "h": "c984b3140085",
+      "t": "Nenhum braço de virabrequim ainda"
+    },
+    "create_engines.designer.issue.no_throw.tip": {
+      "h": "daade4f3b635",
+      "t": "Coloque um Braço de Virabrequim: cada cilindro fica sobre um"
+    },
     "create_engines.designer.issue.not_working": {
       "h": "02cd5632c12e",
       "t": "Nenhum motor funcional ainda"
+    },
+    "create_engines.designer.issue.not_working.tip": {
+      "h": "6fb63849ef62",
+      "t": "Um Cilindro fica diretamente sobre um Braço de Virabrequim, com a abertura voltada para fora, na mesma linha do virabrequim"
+    },
+    "create_engines.designer.issue.refused_blocks.tip": {
+      "h": "393967e0dbe4",
+      "t": "Remova-os: motores elétricos, outros motores e motores compactados nunca se compactam"
+    },
+    "create_engines.designer.issue.several_engines.tip": {
+      "h": "515bcd932ad1",
+      "t": "Mantenha um ou una seus virabrequins em uma única linha"
+    },
+    "create_engines.designer.issue.times": {
+      "h": "ecdd9342752c",
+      "t": "%1$s (x%2$s)"
+    },
+    "create_engines.designer.issue.too_big.tip": {
+      "h": "c0b7738dc728",
+      "t": "Escolha um tamanho menor acima ou construa menor"
     },
     "create_engines.designer.issue.uneven": {
       "h": "e500179a0793",
@@ -1388,6 +1500,14 @@
     "create_engines.designer.not_empty": {
       "h": "d05074d07e0b",
       "t": "Limpe o projetista antes de carregar nele"
+    },
+    "create_engines.designer.nudge.edge": {
+      "h": "a15a97e21651",
+      "t": "A estrutura está na borda do projetista"
+    },
+    "create_engines.designer.nudge.floor": {
+      "h": "f4473b456209",
+      "t": "Algo na estrutura está no chão, portanto não pode ser levantado"
     },
     "create_engines.designer.packed": {
       "h": "810ec6056296",
@@ -1581,6 +1701,38 @@
       "h": "80dc21673e55",
       "t": "Compactar"
     },
+    "create_engines.designer.screen.pad.away": {
+      "h": "731fc92b31ee",
+      "t": "Afastar a estrutura (Ctrl+Cima)"
+    },
+    "create_engines.designer.screen.pad.down": {
+      "h": "7e49b08f41df",
+      "t": "Abaixar a estrutura (Ctrl+Page Down)"
+    },
+    "create_engines.designer.screen.pad.left": {
+      "h": "3005aec97c64",
+      "t": "Mover a estrutura para a esquerda (Ctrl+Esquerda)"
+    },
+    "create_engines.designer.screen.pad.right": {
+      "h": "f571f1016ee8",
+      "t": "Mover a estrutura para a direita (Ctrl+Direita)"
+    },
+    "create_engines.designer.screen.pad.toward": {
+      "h": "dd4d125289cb",
+      "t": "Aproximar a estrutura (Ctrl+Baixo)"
+    },
+    "create_engines.designer.screen.pad.turn_left": {
+      "h": "7f9958701698",
+      "t": "Girar a estrutura no sentido anti-horário (Ctrl+Shift+R)"
+    },
+    "create_engines.designer.screen.pad.turn_right": {
+      "h": "736903a17fc6",
+      "t": "Girar a estrutura no sentido horário (Ctrl+R)"
+    },
+    "create_engines.designer.screen.pad.up": {
+      "h": "83c6fe4500fe",
+      "t": "Levantar a estrutura (Ctrl+Page Up)"
+    },
     "create_engines.designer.screen.per_minute": {
       "h": "7ffb6eb82c29",
       "t": "%1$s mB/min"
@@ -1604,6 +1756,14 @@
     "create_engines.designer.screen.print": {
       "h": "df0fe79898ef",
       "t": "Imprimir"
+    },
+    "create_engines.designer.screen.problem": {
+      "h": "41ac3c60fa5b",
+      "t": "1 problema"
+    },
+    "create_engines.designer.screen.problems": {
+      "h": "b673243d20f2",
+      "t": "%1$s problemas"
     },
     "create_engines.designer.screen.record": {
       "h": "bfdd510698ef",
@@ -2037,6 +2197,10 @@
       "h": "9f81742d2299",
       "t": "%1$s SU/RPM"
     },
+    "create_engines.display.service.none": {
+      "h": "93e3f2a90255",
+      "t": "Nada precisa de manutenção"
+    },
     "create_engines.display.sump.coolant": {
       "h": "c0b1571afcfe",
       "t": "Arrefecimento %1$s mB"
@@ -2112,6 +2276,10 @@
     "create_engines.display_source.engine_power": {
       "h": "79b8e44db33f",
       "t": "Potência do Motor"
+    },
+    "create_engines.display_source.engine_service": {
+      "h": "b91505602419",
+      "t": "Lista de Manutenção do Motor"
     },
     "create_engines.display_source.engine_smoothness": {
       "h": "d4301b9c7c25",
@@ -3261,9 +3429,21 @@
       "h": "167b833bb0fb",
       "t": "Clique com o botão direito com a mão vazia: como usar"
     },
+    "create_engines.goggles.pack.part": {
+      "h": "ac46807f70d6",
+      "t": "Em um Motor Compactado de tamanho %1$s"
+    },
     "create_engines.goggles.pack.refused": {
       "h": "0389ab426daa",
       "t": "O projeto não contém um motor funcional, portanto fica sem funcionar"
+    },
+    "create_engines.goggles.pack.service": {
+      "h": "ccf0cc5b74c4",
+      "t": "Precisa de manutenção:"
+    },
+    "create_engines.goggles.pack.service.more": {
+      "h": "2c4c48290495",
+      "t": "e mais %1$s"
     },
     "create_engines.goggles.pack.stopped": {
       "h": "57abaadf0180",
@@ -3272,6 +3452,22 @@
     "create_engines.goggles.pack.unpack": {
       "h": "eb1249093a79",
       "t": "Agachar e usar a chave-inglesa: descompactar para o tamanho total, %1$s x %2$s x %3$s blocos"
+    },
+    "create_engines.goggles.pack_control": {
+      "h": "4091dffd71e0",
+      "t": "Controlador de Motor Compactado: %1$s"
+    },
+    "create_engines.goggles.pack_control.no_pack": {
+      "h": "6ebf6d256107",
+      "t": "Não está encostado em um Motor Compactado em funcionamento"
+    },
+    "create_engines.goggles.pack_control.none": {
+      "h": "aa1fbbfb55bb",
+      "t": "O motor não possui essa peça"
+    },
+    "create_engines.goggles.pack_control.parts": {
+      "h": "d39f1ccbeaf2",
+      "t": "Peças: %1$s, sinal %2$s"
     },
     "create_engines.goggles.part_of_engine": {
       "h": "daf36bf98a59",
@@ -3881,6 +4077,10 @@
       "h": "7fdde66685ef",
       "t": "%1$s  Aquecido"
     },
+    "create_engines.goggles.terminals": {
+      "h": "d93c0d0ba129",
+      "t": "Terminais: %1$s V, %2$s A"
+    },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
       "t": "Corpo de Borboleta"
@@ -4221,6 +4421,18 @@
       "h": "bb69b0da1b1b",
       "t": "Manutenção feita: desgaste leve corrigido"
     },
+    "create_engines.pack.dial": {
+      "h": "5d0ab198fb19",
+      "t": "%1$s: %2$s (Ctrl + roleta)"
+    },
+    "create_engines.pack.dial.more": {
+      "h": "76114a08f471",
+      "t": "%1$s: %2$s (Ctrl + roleta, clique direito para o próximo)"
+    },
+    "create_engines.pack.help.dials": {
+      "h": "b7a26ed4fde3",
+      "t": "Configurações: segure uma chave-inglesa na peça e gire a roleta com Ctrl pressionado; use a chave-inglesa para a próxima configuração"
+    },
     "create_engines.pack.help.fluids": {
       "h": "6a9a4fadd617",
       "t": "Óleo e líquido de arrefecimento: conecte tubos ou despeje em qualquer face"
@@ -4237,13 +4449,25 @@
       "h": "e5753c84206c",
       "t": "Combustível: conecte tubos onde os tubos do projeto atingem a borda, ou em qualquer face se nenhum atingir"
     },
+    "create_engines.pack.help.look": {
+      "h": "878173a0a738",
+      "t": "Óculos: olhe para uma peça para lê-la"
+    },
     "create_engines.pack.help.parts": {
       "h": "09e778f9dce3",
       "t": "Sem espaço? Quebre-o, carregue-o em um Projetista de Bancada e pressione Limpar para recuperar as peças"
     },
+    "create_engines.pack.help.redstone": {
+      "h": "55c9beeab2f2",
+      "t": "Redstone: coloque um Controlador de Motor Compactado encostado nele, defina o que ele controla no mostrador e energize o controlador"
+    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "Em funcionamento. Se apagar, ficar sem combustível ou afundar na água, seu Motor de Partida precisará acioná-lo novamente"
+    },
+    "create_engines.pack.help.service": {
+      "h": "8d03c08f09b8",
+      "t": "Desgaste: clique em uma peça com um Kit de Manutenção ou peça nova. Não precisa descompactar"
     },
     "create_engines.pack.help.shaft": {
       "h": "92b98d39c799",
@@ -4265,6 +4489,14 @@
       "h": "6190984aa4a8",
       "t": "Descompactar: agache e use a chave-inglesa. Ele precisa de %1$s x %2$s x %3$s blocos se estendendo para longe de você; segure uma chave-inglesa nele para ver onde"
     },
+    "create_engines.pack.need.no_piston": {
+      "h": "7a20cfed17ae",
+      "t": "Sem pistão"
+    },
+    "create_engines.pack.need.no_rod": {
+      "h": "860d971b0647",
+      "t": "Sem biela"
+    },
     "create_engines.pack.place.blocked": {
       "h": "4fea036d1f12",
       "t": "O revestimento deste motor ocupa %1$s x %2$s x %3$s blocos e precisa dessa quantidade de espaço livre"
@@ -4276,6 +4508,22 @@
     "create_engines.pack.preview.clear": {
       "h": "08df558d78c3",
       "t": "Agache e use a chave-inglesa para descompactar aqui: %1$s x %2$s x %3$s"
+    },
+    "create_engines.pack.service.done": {
+      "h": "0884333cf479",
+      "t": "Revisado: nada mais precisa de reparo"
+    },
+    "create_engines.pack.service.left": {
+      "h": "85b06087bc21",
+      "t": "Revisado: faltam %1$s"
+    },
+    "create_engines.pack.service.nothing": {
+      "h": "b76854bb3fe3",
+      "t": "Nada neste motor precisa disso"
+    },
+    "create_engines.pack.service.seized": {
+      "h": "452dd4ed6f67",
+      "t": "Um pistão travado deve ser removido primeiro com um Kit de Manutenção"
     },
     "create_engines.pack.unpack.blocked": {
       "h": "ffcf99422e12",
@@ -4305,13 +4553,29 @@
       "h": "01fe92377205",
       "t": "Freio de Escapamento"
     },
+    "create_engines.pack_control.fuel_cut": {
+      "h": "2de6fdad2ba3",
+      "t": "Corte de Combustível"
+    },
     "create_engines.pack_control.governor": {
       "h": "061a401b2dc9",
       "t": "Regulador"
     },
+    "create_engines.pack_control.nitrous": {
+      "h": "317e6c32017d",
+      "t": "Nitroso"
+    },
+    "create_engines.pack_control.supercharger": {
+      "h": "91939b1800bb",
+      "t": "Bypass do Compressor"
+    },
     "create_engines.pack_control.throttle": {
       "h": "289e3f2205c8",
       "t": "Corpo de Borboleta"
+    },
+    "create_engines.pack_control.turbo": {
+      "h": "a37208b7fa21",
+      "t": "Wastegate do Turbo"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -4492,6 +4756,10 @@
     "create_engines.ponder.benchtop_designer.text_1": {
       "h": "b0b783ebd6e3",
       "t": "O Projetista de Bancada é onde um motor é compactado. Use um Esquema gravado nele para compactar esse motor em um Motor Compactado, retirando as peças do seu inventário."
+    },
+    "create_engines.ponder.benchtop_designer.text_2": {
+      "h": "ed35f2d0e856",
+      "t": "Use-o com a mão vazia para construir um motor diretamente no projetista, e agache para mudar o tamanho: um terço, um quinto ou um nono. Apenas um motor é compactado por vez, e qualquer coisa que não faça parte dele é recusada, com os blocos listados."
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -5617,6 +5885,10 @@
       "h": "0878dacb411c",
       "t": "Um motor pequeno dissipa calor lentamente: operar na potência máxima por muito tempo causa superaquecimento e perda de potência, a menos que o projeto inclua radiadores ou líquido de arrefecimento."
     },
+    "create_engines.ponder.packed_engine.text_5": {
+      "h": "99a751dddefe",
+      "t": "Redstone entra por um Controlador de Motor Compactado encostado nele: seu mostrador escolhe o que ele controla, como um Corpo de Borboleta ou corte de combustível. Injete óleo e líquido de arrefecimento em qualquer face, e combustível onde os tubos do projeto alcançarem a borda (ou em qualquer lugar se nenhum alcançar)."
+    },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
       "t": "Segure uma chave-inglesa nele para visualizar onde o motor completo ficaria e, em seguida, agache e use a chave-inglesa para descompactá-lo. Clique com o botão direito com a mão vazia para ver como usá-lo."
@@ -6085,6 +6357,10 @@
       "h": "a3396a840d46",
       "t": "Ele substitui um pedaço da linha de admissão entre a Admissão de Ar e os cilindros, e o ar passa por ele como em qualquer peça de coletor. Apenas os cilindros atrás dele sentem a ação da válvula."
     },
+    "create_engines.ponder.throttle.text_3": {
+      "h": "f7ce41b7b8cd",
+      "t": "Seu limite de Marcha Lenta, ajustado no painel de valores, é o quanto a válvula fica aberta sem sinal: 0%% a 100%% em passos de 5%%, começando em 20%%. Defina alto para uma marcha lenta forte, baixo para uma fraca, ou 0%% para apagar o motor quando o sinal cair."
+    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "A redstone a abre, de forma uniforme, desde a posição de marcha lenta sem sinal até a abertura máxima com força total. Uma alavanca, botão ou placa de pressão podem ser colocados em qualquer face dela, e funcionam como um acelerador."
@@ -6497,6 +6773,10 @@
       "h": "dfd0aff70603",
       "t": "Em um diesel, um turbo gasto pode vazar seu óleo para a admissão. O motor o queima e dispara além do seu regulador: prive-o de ar com um Corpo de Borboleta em sua menor marcha lenta, ou quebre a admissão."
     },
+    "create_engines.ponder.wear_and_tear.text_16": {
+      "h": "4e734b98636e",
+      "t": "Peças antigas podem ser moídas em Rodas Moedoras para recuperar materiais. Lave a Sucata de Motor com um ventilador para obter ferro. Uma peça gasta rende menos, e os destroços de uma biela quebrada ou um cabeçote descartado também podem ser moídos."
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "Pistões, bielas e juntas do cabeçote se desgastam mais rápido quanto mais rápido o motor gira, quanto mais quente opera e quanto menos óleo possui, e as juntas mais rápido sob sobrepressão. A detonação, quando a sobrepressão acende a mistura de um motor por centelha precocemente, desgasta os pistões ainda mais rápido."
@@ -6596,6 +6876,14 @@
     "create_engines.recipe.refining.title": {
       "h": "e5b8d606b450",
       "t": "Coluna de Refino"
+    },
+    "create_engines.terminal.negative": {
+      "h": "9f7bdabb344d",
+      "t": "Negativo"
+    },
+    "create_engines.terminal.positive": {
+      "h": "14e9f4e33cfe",
+      "t": "Positivo"
     },
     "create_engines.tool.bank_builder.blocked": {
       "h": "9bd30fa2718a",
@@ -7069,6 +7357,10 @@
       "h": "130011756125",
       "t": "Ligado"
     },
+    "create_engines.value.pack_control": {
+      "h": "799c26913574",
+      "t": "Controles"
+    },
     "create_engines.value.replay": {
       "h": "c8dae6371b33",
       "t": "Repetição"
@@ -7301,9 +7593,21 @@
       "h": "7cfdcdd0321c",
       "t": "Plano de Motor"
     },
+    "item.create_engines.engine_scrap": {
+      "h": "276e898b5cd4",
+      "t": "Sucata de Motor"
+    },
+    "item.create_engines.engine_wreckage": {
+      "h": "2d466acbfd20",
+      "t": "Destroços de Motor"
+    },
     "item.create_engines.ethanol_bucket": {
       "h": "4eb28809a377",
       "t": "Balde de Etanol"
+    },
+    "item.create_engines.fifth_pack_casing": {
+      "h": "86635feb5d11",
+      "t": "Revestimento de Motor Compactado 1/5"
     },
     "item.create_engines.forged_piston": {
       "h": "d5dd8cc7e52b",
@@ -7385,6 +7689,10 @@
       "h": "65a6b0c9d19c",
       "t": "Balde de Metanol"
     },
+    "item.create_engines.ninth_pack_casing": {
+      "h": "98ef93a17242",
+      "t": "Revestimento de Motor Compactado 1/9"
+    },
     "item.create_engines.nitre": {
       "h": "6c69ae5be284",
       "t": "Salitre"
@@ -7433,6 +7741,10 @@
       "h": "7d7d65b39847",
       "t": "Junta de Borracha"
     },
+    "item.create_engines.scrapped_head": {
+      "h": "c0f58813664a",
+      "t": "Cabeçote Descartado"
+    },
     "item.create_engines.service_kit": {
       "h": "9809f15bd1bd",
       "t": "Kit de Manutenção"
@@ -7456,6 +7768,10 @@
     "item.create_engines.sugar_mash_bucket": {
       "h": "faa36f836aed",
       "t": "Balde de Mosto de Açúcar"
+    },
+    "item.create_engines.third_pack_casing": {
+      "h": "5c84d90e3c86",
+      "t": "Revestimento de Motor Compactado 1/3"
     },
     "item.create_engines.timing_tool": {
       "h": "9b0aa8cc1dee",
@@ -7507,7 +7823,7 @@
     },
     "itemGroup.create_engines.section.tools": {
       "h": "2a677689898b",
-      "t": "Ferramentas e Pacotes"
+      "t": "Ferramentas e Motores Compactados"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",
@@ -7576,6 +7892,10 @@
     "subtitles.create_engines.gasket_blow": {
       "h": "0bdc4f9f8c89",
       "t": "Junta queima"
+    },
+    "subtitles.create_engines.governor_whirr": {
+      "h": "385f9747db9b",
+      "t": "Zumbido do regulador"
     },
     "subtitles.create_engines.head_warp": {
       "h": "508e12c83141",

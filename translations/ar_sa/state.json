@@ -405,6 +405,10 @@
       "h": "227be2c43fa4",
       "t": "طاقة في الجيب"
     },
+    "advancement.create_engines.power.pocket_power.desc": {
+      "h": "999de2f04821",
+      "t": "شغّل محركاً مضغوطاً بحجم التُسع، بحيث يحمل نصف الحمولة التي يستطيع تحملها على الأقل."
+    },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
       "t": "محطة توليد قدرة"
@@ -849,6 +853,10 @@
       "h": "e75f468e6ad4",
       "t": "مبخر النيتروز"
     },
+    "block.create_engines.pack_controller": {
+      "h": "77ade41ab597",
+      "t": "وحدة تحكم المحرك المضغوط"
+    },
     "block.create_engines.packed_engine": {
       "h": "086dda613864",
       "t": "محرك مضغوط"
@@ -1245,6 +1253,14 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
+    "create_engines.designer.help.dial": {
+      "h": "ee68c30bd970",
+      "t": "ضبط قرص ضبط، Tab للتالي"
+    },
+    "create_engines.designer.help.dial.key": {
+      "h": "09ada43c2ece",
+      "t": "Ctrl + عجلة الماوس، Tab"
+    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "البناء"
@@ -1293,6 +1309,14 @@
       "h": "465c4dbf4b41",
       "t": "سحب بالزر الأيمن، Shift + الأسهم"
     },
+    "create_engines.designer.help.nudge": {
+      "h": "1643e27478b5",
+      "t": "تحريك البناء"
+    },
+    "create_engines.designer.help.nudge.key": {
+      "h": "fbbcbba73fe5",
+      "t": "Ctrl + الأسهم، مفاتيح Page"
+    },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
       "t": "الحصول على المزيد من هذه الكتلة"
@@ -1308,6 +1332,14 @@
     "create_engines.designer.help.place.key": {
       "h": "870ebb5b8dcd",
       "t": "نقرة بالزر الأيسر"
+    },
+    "create_engines.designer.help.problems": {
+      "h": "2058484fa82c",
+      "t": "العثور على مشكلة"
+    },
+    "create_engines.designer.help.problems.key": {
+      "h": "80edd936a5d7",
+      "t": "N، أو انقر على واحدة"
     },
     "create_engines.designer.help.row": {
       "h": "66c9ccf78bca",
@@ -1333,6 +1365,14 @@
       "h": "9f7c05b6d21f",
       "t": "Shift + نقرة بالزر الأيمن"
     },
+    "create_engines.designer.help.turn": {
+      "h": "3760878f00b0",
+      "t": "تدوير كتلة، أو البناء بأكمله"
+    },
+    "create_engines.designer.help.turn.key": {
+      "h": "30eaa1d817e9",
+      "t": "R، Ctrl + R"
+    },
     "create_engines.designer.help.undo": {
       "h": "79c1cc4152d8",
       "t": "التراجع والإعادة"
@@ -1349,13 +1389,85 @@
       "h": "2ba366c73a8b",
       "t": "العجلة، + / -"
     },
+    "create_engines.designer.issue.find": {
+      "h": "257e42adc282",
+      "t": "انقر لإظهارها، N للانتقال للتالي"
+    },
+    "create_engines.designer.issue.hot": {
+      "h": "cd3892867b56",
+      "t": "يفقد القدرة بسبب الحرارة"
+    },
+    "create_engines.designer.issue.loose_blocks.tip": {
+      "h": "2ed9fd207eb5",
+      "t": "صلها بالمحرك، أو اخلعها"
+    },
+    "create_engines.designer.issue.more": {
+      "h": "249df0691ed0",
+      "t": "+%1$s إضافية (N)"
+    },
+    "create_engines.designer.issue.no_cylinder": {
+      "h": "252b088bb34c",
+      "t": "لا توجد أسطوانة بعد"
+    },
+    "create_engines.designer.issue.no_cylinder.tip": {
+      "h": "3e1827975c61",
+      "t": "ضع أسطوانة على ذراع المرفق"
+    },
     "create_engines.designer.issue.no_fuel": {
       "h": "6d4c7562606a",
       "t": "لا يوجد وقود"
     },
+    "create_engines.designer.issue.no_fuel.tip": {
+      "h": "73ed65efebfd",
+      "t": "اسكب الوقود في رأس أسطوانة، أو صل خزان وقود بالمحرك بأنابيب"
+    },
+    "create_engines.designer.issue.no_power": {
+      "h": "db48532fd648",
+      "t": "لا ينتج قدرة"
+    },
+    "create_engines.designer.issue.no_power.tip": {
+      "h": "434b061513b0",
+      "t": "تحقق من توقيت الكام، وتغذية الوقود، وسحب الهواء والعادم"
+    },
+    "create_engines.designer.issue.no_shaft": {
+      "h": "0c436b216064",
+      "t": "لا يوجد عمود دوران مخرج"
+    },
+    "create_engines.designer.issue.no_shaft.tip": {
+      "h": "10ee3bf5a0fb",
+      "t": "مُد عمود دوران من المرفق إلى حافة البناء: بدونه لن يدير أي شيء"
+    },
+    "create_engines.designer.issue.no_throw": {
+      "h": "c984b3140085",
+      "t": "لا يوجد ذراع مرفق بعد"
+    },
+    "create_engines.designer.issue.no_throw.tip": {
+      "h": "daade4f3b635",
+      "t": "ضع ذراع مرفق: كل أسطوانة تقف على واحدة منها"
+    },
     "create_engines.designer.issue.not_working": {
       "h": "02cd5632c12e",
       "t": "لا يوجد محرك يعمل بعد"
+    },
+    "create_engines.designer.issue.not_working.tip": {
+      "h": "6fb63849ef62",
+      "t": "تقف الأسطوانة مباشرة على ذراع المرفق، وفتحتها متجهة بعيداً عنه، على خط مرفق واحد"
+    },
+    "create_engines.designer.issue.refused_blocks.tip": {
+      "h": "393967e0dbe4",
+      "t": "اخلعها: المحركات الكهربائية، والمحركات الأخرى، والمحركات المضغوطة لا تُضغط أبداً"
+    },
+    "create_engines.designer.issue.several_engines.tip": {
+      "h": "515bcd932ad1",
+      "t": "احتفظ بمحرك واحد، أو صل أعمدة المرفق في خط واحد"
+    },
+    "create_engines.designer.issue.times": {
+      "h": "ecdd9342752c",
+      "t": "%1$s (x%2$s)"
+    },
+    "create_engines.designer.issue.too_big.tip": {
+      "h": "c0b7738dc728",
+      "t": "اختر حجماً أصغر أعلاه، أو ابنِه بحجم أصغر"
     },
     "create_engines.designer.issue.uneven": {
       "h": "e500179a0793",
@@ -1388,6 +1500,14 @@
     "create_engines.designer.not_empty": {
       "h": "d05074d07e0b",
       "t": "أفرغ المصمم قبل التحميل عليه"
+    },
+    "create_engines.designer.nudge.edge": {
+      "h": "a15a97e21651",
+      "t": "البناء عند حافة مصمم المنضدة"
+    },
+    "create_engines.designer.nudge.floor": {
+      "h": "f4473b456209",
+      "t": "هناك شيء في البناء يقف على الأرض، لذا لا يمكن رفعه"
     },
     "create_engines.designer.packed": {
       "h": "810ec6056296",
@@ -1581,6 +1701,38 @@
       "h": "80dc21673e55",
       "t": "ضغط"
     },
+    "create_engines.designer.screen.pad.away": {
+      "h": "731fc92b31ee",
+      "t": "حرك البناء بعيداً (Ctrl+أعلى)"
+    },
+    "create_engines.designer.screen.pad.down": {
+      "h": "7e49b08f41df",
+      "t": "اخفض البناء (Ctrl+Page Down)"
+    },
+    "create_engines.designer.screen.pad.left": {
+      "h": "3005aec97c64",
+      "t": "حرك البناء يساراً (Ctrl+يسار)"
+    },
+    "create_engines.designer.screen.pad.right": {
+      "h": "f571f1016ee8",
+      "t": "حرك البناء يميناً (Ctrl+يمين)"
+    },
+    "create_engines.designer.screen.pad.toward": {
+      "h": "dd4d125289cb",
+      "t": "تقريب البناء (Ctrl+أسفل)"
+    },
+    "create_engines.designer.screen.pad.turn_left": {
+      "h": "7f9958701698",
+      "t": "تدوير البناء عكس اتجاه عقارب الساعة (Ctrl+Shift+R)"
+    },
+    "create_engines.designer.screen.pad.turn_right": {
+      "h": "736903a17fc6",
+      "t": "تدوير البناء باتجاه عقارب الساعة (Ctrl+R)"
+    },
+    "create_engines.designer.screen.pad.up": {
+      "h": "83c6fe4500fe",
+      "t": "رفع البناء (Ctrl+Page Up)"
+    },
     "create_engines.designer.screen.per_minute": {
       "h": "7ffb6eb82c29",
       "t": "%1$s mB/دقيقة"
@@ -1604,6 +1756,14 @@
     "create_engines.designer.screen.print": {
       "h": "df0fe79898ef",
       "t": "طباعة"
+    },
+    "create_engines.designer.screen.problem": {
+      "h": "41ac3c60fa5b",
+      "t": "مشكلة واحدة"
+    },
+    "create_engines.designer.screen.problems": {
+      "h": "b673243d20f2",
+      "t": "%1$s من المشاكل"
     },
     "create_engines.designer.screen.record": {
       "h": "bfdd510698ef",
@@ -2037,6 +2197,10 @@
       "h": "9f81742d2299",
       "t": "%1$s SU/RPM"
     },
+    "create_engines.display.service.none": {
+      "h": "93e3f2a90255",
+      "t": "لا شيء يحتاج إلى صيانة"
+    },
     "create_engines.display.sump.coolant": {
       "h": "c0b1571afcfe",
       "t": "سائل تبريد %1$s mB"
@@ -2112,6 +2276,10 @@
     "create_engines.display_source.engine_power": {
       "h": "79b8e44db33f",
       "t": "القدرة الحصانية للمحرك"
+    },
+    "create_engines.display_source.engine_service": {
+      "h": "b91505602419",
+      "t": "قائمة صيانة المحرك"
     },
     "create_engines.display_source.engine_smoothness": {
       "h": "d4301b9c7c25",
@@ -3261,9 +3429,21 @@
       "h": "167b833bb0fb",
       "t": "انقر بالزر الأيمن بيد فارغة: كيفية استخدامه"
     },
+    "create_engines.goggles.pack.part": {
+      "h": "ac46807f70d6",
+      "t": "في محرك مضغوط بحجم %1$s"
+    },
     "create_engines.goggles.pack.refused": {
       "h": "0389ab426daa",
       "t": "التصميم لا يحتوي على محرك يعمل، لذا يبقى دون عمل"
+    },
+    "create_engines.goggles.pack.service": {
+      "h": "ccf0cc5b74c4",
+      "t": "يحتاج صيانة:"
+    },
+    "create_engines.goggles.pack.service.more": {
+      "h": "2c4c48290495",
+      "t": "و%1$s إضافية"
     },
     "create_engines.goggles.pack.stopped": {
       "h": "57abaadf0180",
@@ -3272,6 +3452,22 @@
     "create_engines.goggles.pack.unpack": {
       "h": "eb1249093a79",
       "t": "Shift ونقرة بمفتاح الربط: التفكيك إلى الحجم الكامل، %1$s × %2$s × %3$s كتل"
+    },
+    "create_engines.goggles.pack_control": {
+      "h": "4091dffd71e0",
+      "t": "وحدة تحكم المحرك المضغوط: %1$s"
+    },
+    "create_engines.goggles.pack_control.no_pack": {
+      "h": "6ebf6d256107",
+      "t": "غير ملاصق لمحرك مضغوط يعمل"
+    },
+    "create_engines.goggles.pack_control.none": {
+      "h": "aa1fbbfb55bb",
+      "t": "لا يحتوي المحرك على هذا الجزء"
+    },
+    "create_engines.goggles.pack_control.parts": {
+      "h": "d39f1ccbeaf2",
+      "t": "الأجزاء: %1$s، الإشارة %2$s"
     },
     "create_engines.goggles.part_of_engine": {
       "h": "daf36bf98a59",
@@ -3881,6 +4077,10 @@
       "h": "7fdde66685ef",
       "t": "%1$s  دافئ"
     },
+    "create_engines.goggles.terminals": {
+      "h": "d93c0d0ba129",
+      "t": "الأقطاب: %1$s فولت، %2$s أمبير"
+    },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
       "t": "جسم صمام الخانق"
@@ -4221,6 +4421,18 @@
       "h": "bb69b0da1b1b",
       "t": "تمت الصيانة: تم إصلاح التآكل الخفيف"
     },
+    "create_engines.pack.dial": {
+      "h": "5d0ab198fb19",
+      "t": "%1$s: %2$s (Ctrl + عجلة الماوس)"
+    },
+    "create_engines.pack.dial.more": {
+      "h": "76114a08f471",
+      "t": "%1$s: %2$s (Ctrl + عجلة الماوس، انقر بزر الماوس الأيمن للتالي)"
+    },
+    "create_engines.pack.help.dials": {
+      "h": "b7a26ed4fde3",
+      "t": "الإعدادات: امسك مفتاح الربط على جزء وقم بتدوير عجلة الماوس أثناء الضغط على Ctrl؛ استخدم مفتاح الربط للانتقال للإعداد التالي"
+    },
     "create_engines.pack.help.fluids": {
       "h": "6a9a4fadd617",
       "t": "الزيت وسائل التبريد: أوصلهما بأنبوب أو اسكبهما في أي وجه"
@@ -4237,13 +4449,25 @@
       "h": "e5753c84206c",
       "t": "الوقود: أوصله بأنبوب حيث تصل أنابيب التصميم إلى الحافة، أو إلى أي وجه إذا لم يصل أي أنبوب"
     },
+    "create_engines.pack.help.look": {
+      "h": "878173a0a738",
+      "t": "نظارات المهندس: انظر إلى جزء منه لقراءة بيانات ذلك الجزء"
+    },
     "create_engines.pack.help.parts": {
       "h": "09e778f9dce3",
       "t": "لا توجد مساحة؟ اكسره، وحمّله على مصمم المنضدة واضغط على إفراغ لاستعادة القطع"
     },
+    "create_engines.pack.help.redstone": {
+      "h": "55c9beeab2f2",
+      "t": "الريدستون: ضع وحدة تحكم المحرك المضغوط ملاصقة له، واضبط ما تتحكم به على قرص الضبط الخاص بها، ثم زود وحدة التحكم بالطاقة"
+    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "يعمل. إذا توقف، أو جف من الوقود، أو أصبح تحت الماء، فيجب على بادئ التشغيل إدارته مرة أخرى"
+    },
+    "create_engines.pack.help.service": {
+      "h": "8d03c08f09b8",
+      "t": "البلى: انقر على الجزء باستخدام حقيبة صيانة أو جزء جديد. لا حاجة لفك ضغطه"
     },
     "create_engines.pack.help.shaft": {
       "h": "92b98d39c799",
@@ -4265,6 +4489,14 @@
       "h": "6190984aa4a8",
       "t": "التفكيك: اضغط Shift ومفتاح الربط عليه. يتطلب %1$s × %2$s × %3$s كتل، ممتدة بعيدًا عنك؛ احمل مفتاح الربط عليه لرؤية المساحة"
     },
+    "create_engines.pack.need.no_piston": {
+      "h": "7a20cfed17ae",
+      "t": "بدون مكبس"
+    },
+    "create_engines.pack.need.no_rod": {
+      "h": "860d971b0647",
+      "t": "بدون ذراع توصيل"
+    },
     "create_engines.pack.place.blocked": {
       "h": "4fea036d1f12",
       "t": "غلاف هذا المحرك هو %1$s × %2$s × %3$s كتل ويحتاج إلى هذه المساحة الفارغة"
@@ -4276,6 +4508,22 @@
     "create_engines.pack.preview.clear": {
       "h": "08df558d78c3",
       "t": "اضغط Shift ومفتاح الربط للتفكيك هنا: %1$s × %2$s × %3$s"
+    },
+    "create_engines.pack.service.done": {
+      "h": "0884333cf479",
+      "t": "تمت الصيانة: لا شيء آخر يحتاج إلى عمل"
+    },
+    "create_engines.pack.service.left": {
+      "h": "85b06087bc21",
+      "t": "تمت الصيانة: يتبقى %1$s للقيام به"
+    },
+    "create_engines.pack.service.nothing": {
+      "h": "b76854bb3fe3",
+      "t": "لا شيء في هذا المحرك يحتاج إلى ذلك"
+    },
+    "create_engines.pack.service.seized": {
+      "h": "452dd4ed6f67",
+      "t": "يجب إخراج المكبس العالق أولاً باستخدام حقيبة صيانة"
     },
     "create_engines.pack.unpack.blocked": {
       "h": "ffcf99422e12",
@@ -4305,13 +4553,29 @@
       "h": "01fe92377205",
       "t": "مكبح العادم"
     },
+    "create_engines.pack_control.fuel_cut": {
+      "h": "2de6fdad2ba3",
+      "t": "قطع الوقود"
+    },
     "create_engines.pack_control.governor": {
       "h": "061a401b2dc9",
       "t": "ضابط السرعة"
     },
+    "create_engines.pack_control.nitrous": {
+      "h": "317e6c32017d",
+      "t": "نيتروز"
+    },
+    "create_engines.pack_control.supercharger": {
+      "h": "91939b1800bb",
+      "t": "تجاوز الشاحن الفائق"
+    },
     "create_engines.pack_control.throttle": {
       "h": "289e3f2205c8",
       "t": "صمام الخانق"
+    },
+    "create_engines.pack_control.turbo": {
+      "h": "a37208b7fa21",
+      "t": "بوابة الفائض للتوربو"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -4492,6 +4756,10 @@
     "create_engines.ponder.benchtop_designer.text_1": {
       "h": "b0b783ebd6e3",
       "t": "مصمم المنضدة هو المكان الذي يُضغط فيه المحرك. استخدم مخططًا مسجلاً عليه وسيقوم بضغط ذلك المحرك في محرك مضغوط، آخذًا القطع منك."
+    },
+    "create_engines.ponder.benchtop_designer.text_2": {
+      "h": "ed35f2d0e856",
+      "t": "استخدمه بيد فارغة لبناء محرك مباشرة على المصمم، واضغط على زر التسلل لتغيير الحجم: ثلث، أو خمس، أو تسع. يتم ضغط محرك واحد فقط في كل مرة، ويتم رفض أي شيء ليس جزءًا من ذلك المحرك، مع تسمية الكتل."
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -5617,6 +5885,10 @@
       "h": "0878dacb411c",
       "t": "المحرك الصغير يطرد الحرارة ببطء: تشغيله بأقصى قوة لفترة طويلة يؤدي إلى سخونته الزائدة وفقدان الطاقة، ما لم يحمل التصميم مبردات رادياتير أو سائل تبريد."
     },
+    "create_engines.ponder.packed_engine.text_5": {
+      "h": "99a751dddefe",
+      "t": "يدخل الريدستون عبر وحدة تحكم المحرك المضغوط الملاصقة له: يحدد قرص الضبط الخاص بها ما تتحكم فيه، من بينها صمام الخانق أو قطع الوقود. أوصل الزيت وسائل التبريد بأنبوب في أي وجه، والوقود حيث تصل أنابيب التصميم إلى حافته، أو في أي مكان إذا لم تكن هناك أنابيب تصله."
+    },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
       "t": "احمل مفتاح الربط عليه لرؤية المكان الذي سيقف فيه المحرك الكامل، ثم اضغط Shift ومفتاح الربط عليه لوضعه. انقر بالزر الأيمن عليه بيد فارغة لرؤية كيفية استخدامه."
@@ -6085,6 +6357,10 @@
       "h": "a3396a840d46",
       "t": "يحل محل جزء من خط السحب بين مدخل الهواء والأسطوانات، ويتدفق الهواء عبره كأي جزء من المشعب. وتتأثر بالصمام فقط الأسطوانات الواقعة خلفه."
     },
+    "create_engines.ponder.throttle.text_3": {
+      "h": "f7ce41b7b8cd",
+      "t": "مصد التباطؤ الخاص به، والمضبوط عبر لوحة القيم، هو مدى اتساع فتح الصمام في حالة عدم وجود إشارة: من 0%% إلى 100%% بزيادات قدرها 5%%، وتبدأ بـ 20%%. اضبطه على قيمة عالية للحصول على خمول قوي، أو منخفضة للحصول على خمول ضعيف، أو 0%% لإيقاف المحرك عند انخفاض الإشارة."
+    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "يفتحه الريدستون تدريجيًا بالتساوي من مصد التباطؤ عند انعدام الإشارة إلى الانفتاح الكامل عند أقصى قوة. يمكن تركيب رافعة أو زر أو لوح ضغط على أي وجه منه ليعمل كدواسة وقود."
@@ -6497,6 +6773,10 @@
       "h": "dfd0aff70603",
       "t": "في محركات الديزل، قد يسرب التوربو المهترئ زيته إلى السحب. فيحرقه المحرك وينفلت مسرعًا متجاوزًا ضابط سرعته: احرمه من الهواء باستخدام صمام الخانق عند أدنى مصد تباطؤ له، أو اكسر مجرى السحب."
     },
+    "create_engines.ponder.wear_and_tear.text_16": {
+      "h": "4e734b98636e",
+      "t": "يمكن سحق الأجزاء القديمة على عجلات السحق للحصول على بعض موادها. اغسل خردة المحرك بمروحة للحصول على الحديد. الجزء البالي يعطي كمية أقل، ويمكن أيضًا سحق حطام ذراع التوصيل المكسور أو رأس الأسطوانة التالف."
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "تبلى المكابس وأذرع التوصيل وحشوات الرأس بشكل أسرع كلما دار المحرك أسرع، وكلما زادت حرارته وقل زيته، وتبلى الحشوات أسرع تحت تعزيز الضغط. والقرقعة، وهي إشعال ضغط التعزيز لشحنة محرك الشرارة مبكرًا، تبلي المكابس بسرعة أكبر."
@@ -6596,6 +6876,14 @@
     "create_engines.recipe.refining.title": {
       "h": "e5b8d606b450",
       "t": "عمود التكرير"
+    },
+    "create_engines.terminal.negative": {
+      "h": "9f7bdabb344d",
+      "t": "سالب"
+    },
+    "create_engines.terminal.positive": {
+      "h": "14e9f4e33cfe",
+      "t": "موجب"
     },
     "create_engines.tool.bank_builder.blocked": {
       "h": "9bd30fa2718a",
@@ -7069,6 +7357,10 @@
       "h": "130011756125",
       "t": "مفعّل"
     },
+    "create_engines.value.pack_control": {
+      "h": "799c26913574",
+      "t": "عناصر التحكم"
+    },
     "create_engines.value.replay": {
       "h": "c8dae6371b33",
       "t": "إعادة العرض"
@@ -7301,9 +7593,21 @@
       "h": "7cfdcdd0321c",
       "t": "مخطط بناء المحرك"
     },
+    "item.create_engines.engine_scrap": {
+      "h": "276e898b5cd4",
+      "t": "خردة المحرك"
+    },
+    "item.create_engines.engine_wreckage": {
+      "h": "2d466acbfd20",
+      "t": "حطام المحرك"
+    },
     "item.create_engines.ethanol_bucket": {
       "h": "4eb28809a377",
       "t": "دلو إيثانول"
+    },
+    "item.create_engines.fifth_pack_casing": {
+      "h": "86635feb5d11",
+      "t": "غلاف محرك مضغوط بحجم الخُمس"
     },
     "item.create_engines.forged_piston": {
       "h": "d5dd8cc7e52b",
@@ -7385,6 +7689,10 @@
       "h": "65a6b0c9d19c",
       "t": "دلو ميثانول"
     },
+    "item.create_engines.ninth_pack_casing": {
+      "h": "98ef93a17242",
+      "t": "غلاف محرك مضغوط بحجم التُسع"
+    },
     "item.create_engines.nitre": {
       "h": "6c69ae5be284",
       "t": "ملح البارود"
@@ -7433,6 +7741,10 @@
       "h": "7d7d65b39847",
       "t": "حشية مطاطية"
     },
+    "item.create_engines.scrapped_head": {
+      "h": "c0f58813664a",
+      "t": "رأس أسطوانة خردة"
+    },
     "item.create_engines.service_kit": {
       "h": "9809f15bd1bd",
       "t": "حقيبة صيانة"
@@ -7456,6 +7768,10 @@
     "item.create_engines.sugar_mash_bucket": {
       "h": "faa36f836aed",
       "t": "دلو هريس السكر"
+    },
+    "item.create_engines.third_pack_casing": {
+      "h": "5c84d90e3c86",
+      "t": "غلاف محرك مضغوط بحجم الثُلث"
     },
     "item.create_engines.timing_tool": {
       "h": "9b0aa8cc1dee",
@@ -7507,7 +7823,7 @@
     },
     "itemGroup.create_engines.section.tools": {
       "h": "2a677689898b",
-      "t": "الأدوات والحزم"
+      "t": "الأدوات والمحركات المضغوطة"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",
@@ -7576,6 +7892,10 @@
     "subtitles.create_engines.gasket_blow": {
       "h": "0bdc4f9f8c89",
       "t": "انفجار الحشوة"
+    },
+    "subtitles.create_engines.governor_whirr": {
+      "h": "385f9747db9b",
+      "t": "طنين ضابط السرعة"
     },
     "subtitles.create_engines.head_warp": {
       "h": "508e12c83141",

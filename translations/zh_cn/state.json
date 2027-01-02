@@ -542,6 +542,10 @@
       "h": "227be2c43fa4",
       "t": "口袋动力"
     },
+    "advancement.create_engines.power.pocket_power.desc": {
+      "h": "999de2f04821",
+      "t": "使1/9尺寸的封装发动机运转，并承担至少一半的输出负载。"
+    },
     "advancement.create_engines.power.power_plant": {
       "h": "96d21700ecc1",
       "t": "动力之巅"
@@ -986,6 +990,10 @@
       "h": "e75f468e6ad4",
       "t": "一氧化二氮汽化器"
     },
+    "block.create_engines.pack_controller": {
+      "h": "77ade41ab597",
+      "t": "封装控制器"
+    },
     "block.create_engines.packed_engine": {
       "h": "086dda613864",
       "t": "封装发动机"
@@ -1382,6 +1390,14 @@
       "h": "6b23c0d5f35d",
       "t": "C"
     },
+    "create_engines.designer.help.dial": {
+      "h": "ee68c30bd970",
+      "t": "设定旋钮，按Tab切换至下一个"
+    },
+    "create_engines.designer.help.dial.key": {
+      "h": "09ada43c2ece",
+      "t": "Ctrl + 滚轮，Tab"
+    },
     "create_engines.designer.help.heading.building": {
       "h": "87c5912f2cef",
       "t": "建造中"
@@ -1430,6 +1446,14 @@
       "h": "465c4dbf4b41",
       "t": "右键拖动，Shift + 方向键"
     },
+    "create_engines.designer.help.nudge": {
+      "h": "1643e27478b5",
+      "t": "移动结构"
+    },
+    "create_engines.designer.help.nudge.key": {
+      "h": "fbbcbba73fe5",
+      "t": "Ctrl + 方向键，Page Up/Down键"
+    },
     "create_engines.designer.help.pick": {
       "h": "d5669dddcaa3",
       "t": "获取更多该方块"
@@ -1445,6 +1469,14 @@
     "create_engines.designer.help.place.key": {
       "h": "870ebb5b8dcd",
       "t": "左键点击"
+    },
+    "create_engines.designer.help.problems": {
+      "h": "2058484fa82c",
+      "t": "查找问题"
+    },
+    "create_engines.designer.help.problems.key": {
+      "h": "80edd936a5d7",
+      "t": "N，或点击一个"
     },
     "create_engines.designer.help.row": {
       "h": "66c9ccf78bca",
@@ -1470,6 +1502,14 @@
       "h": "9f7c05b6d21f",
       "t": "Shift + 右键点击"
     },
+    "create_engines.designer.help.turn": {
+      "h": "3760878f00b0",
+      "t": "旋转方块或结构"
+    },
+    "create_engines.designer.help.turn.key": {
+      "h": "30eaa1d817e9",
+      "t": "R，Ctrl + R"
+    },
     "create_engines.designer.help.undo": {
       "h": "79c1cc4152d8",
       "t": "撤销与重做"
@@ -1486,13 +1526,85 @@
       "h": "2ba366c73a8b",
       "t": "滚轮，+ / -"
     },
+    "create_engines.designer.issue.find": {
+      "h": "257e42adc282",
+      "t": "点击显示，按N跳转至下一个"
+    },
+    "create_engines.designer.issue.hot": {
+      "h": "cd3892867b56",
+      "t": "因发热损失动力"
+    },
+    "create_engines.designer.issue.loose_blocks.tip": {
+      "h": "2ed9fd207eb5",
+      "t": "将其连接至发动机，或拆下它们"
+    },
+    "create_engines.designer.issue.more": {
+      "h": "249df0691ed0",
+      "t": "另有 %1$s 个 (N)"
+    },
+    "create_engines.designer.issue.no_cylinder": {
+      "h": "252b088bb34c",
+      "t": "尚未安装气缸"
+    },
+    "create_engines.designer.issue.no_cylinder.tip": {
+      "h": "3e1827975c61",
+      "t": "将气缸放置在曲拐上"
+    },
     "create_engines.designer.issue.no_fuel": {
       "h": "6d4c7562606a",
       "t": "无燃油"
     },
+    "create_engines.designer.issue.no_fuel.tip": {
+      "h": "73ed65efebfd",
+      "t": "向缸盖注入燃料，或用管道将油箱连接至发动机"
+    },
+    "create_engines.designer.issue.no_power": {
+      "h": "db48532fd648",
+      "t": "不产生动力"
+    },
+    "create_engines.designer.issue.no_power.tip": {
+      "h": "434b061513b0",
+      "t": "检查凸轮配气正时、燃料供应、进气和排气"
+    },
+    "create_engines.designer.issue.no_shaft": {
+      "h": "0c436b216064",
+      "t": "无输出传动杆"
+    },
+    "create_engines.designer.issue.no_shaft.tip": {
+      "h": "10ee3bf5a0fb",
+      "t": "从曲轴引出一根传动杆至结构边缘：没有传动杆则无法带动任何设备"
+    },
+    "create_engines.designer.issue.no_throw": {
+      "h": "c984b3140085",
+      "t": "尚未安装曲拐"
+    },
+    "create_engines.designer.issue.no_throw.tip": {
+      "h": "daade4f3b635",
+      "t": "放置一个曲拐：每个气缸都需要立在一个曲拐上"
+    },
     "create_engines.designer.issue.not_working": {
       "h": "02cd5632c12e",
       "t": "尚未构建正常运转的发动机"
+    },
+    "create_engines.designer.issue.not_working.tip": {
+      "h": "6fb63849ef62",
+      "t": "气缸直接立在曲拐上，缸径朝外，排在同一条曲轴线上"
+    },
+    "create_engines.designer.issue.refused_blocks.tip": {
+      "h": "393967e0dbe4",
+      "t": "将其拆下：电动机、其他发动机和封装发动机无法被封装"
+    },
+    "create_engines.designer.issue.several_engines.tip": {
+      "h": "515bcd932ad1",
+      "t": "仅保留一台，或将它们的曲轴连成一条直线"
+    },
+    "create_engines.designer.issue.times": {
+      "h": "ecdd9342752c",
+      "t": "%1$s (x%2$s)"
+    },
+    "create_engines.designer.issue.too_big.tip": {
+      "h": "c0b7738dc728",
+      "t": "在上方选择较小的尺寸，或将其建得更小"
     },
     "create_engines.designer.issue.uneven": {
       "h": "e500179a0793",
@@ -1525,6 +1637,14 @@
     "create_engines.designer.not_empty": {
       "h": "d05074d07e0b",
       "t": "在加载前请先清空设计台"
+    },
+    "create_engines.designer.nudge.edge": {
+      "h": "a15a97e21651",
+      "t": "结构已到达设计台边缘"
+    },
+    "create_engines.designer.nudge.floor": {
+      "h": "f4473b456209",
+      "t": "结构中有方块立在地面上，因此无法抬升"
     },
     "create_engines.designer.packed": {
       "h": "810ec6056296",
@@ -1718,6 +1838,38 @@
       "h": "80dc21673e55",
       "t": "封装"
     },
+    "create_engines.designer.screen.pad.away": {
+      "h": "731fc92b31ee",
+      "t": "向远处移动结构 (Ctrl+上)"
+    },
+    "create_engines.designer.screen.pad.down": {
+      "h": "7e49b08f41df",
+      "t": "降低结构 (Ctrl+Page Down)"
+    },
+    "create_engines.designer.screen.pad.left": {
+      "h": "3005aec97c64",
+      "t": "向左移动结构 (Ctrl+左)"
+    },
+    "create_engines.designer.screen.pad.right": {
+      "h": "f571f1016ee8",
+      "t": "向右移动结构 (Ctrl+右)"
+    },
+    "create_engines.designer.screen.pad.toward": {
+      "h": "dd4d125289cb",
+      "t": "向近处移动结构 (Ctrl+下)"
+    },
+    "create_engines.designer.screen.pad.turn_left": {
+      "h": "7f9958701698",
+      "t": "逆时针旋转结构 (Ctrl+Shift+R)"
+    },
+    "create_engines.designer.screen.pad.turn_right": {
+      "h": "736903a17fc6",
+      "t": "顺时针旋转结构 (Ctrl+R)"
+    },
+    "create_engines.designer.screen.pad.up": {
+      "h": "83c6fe4500fe",
+      "t": "抬升结构 (Ctrl+Page Up)"
+    },
     "create_engines.designer.screen.per_minute": {
       "h": "7ffb6eb82c29",
       "t": "%1$s mB/min"
@@ -1741,6 +1893,14 @@
     "create_engines.designer.screen.print": {
       "h": "df0fe79898ef",
       "t": "打印"
+    },
+    "create_engines.designer.screen.problem": {
+      "h": "41ac3c60fa5b",
+      "t": "1个问题"
+    },
+    "create_engines.designer.screen.problems": {
+      "h": "b673243d20f2",
+      "t": "%1$s 个问题"
     },
     "create_engines.designer.screen.record": {
       "h": "bfdd510698ef",
@@ -2174,6 +2334,10 @@
       "h": "9f81742d2299",
       "t": "%1$s SU/RPM"
     },
+    "create_engines.display.service.none": {
+      "h": "93e3f2a90255",
+      "t": "无需检修"
+    },
     "create_engines.display.sump.coolant": {
       "h": "c0b1571afcfe",
       "t": "冷却液 %1$s mB"
@@ -2249,6 +2413,10 @@
     "create_engines.display_source.engine_power": {
       "h": "79b8e44db33f",
       "t": "发动机马力"
+    },
+    "create_engines.display_source.engine_service": {
+      "h": "b91505602419",
+      "t": "发动机检修清单"
     },
     "create_engines.display_source.engine_smoothness": {
       "h": "d4301b9c7c25",
@@ -3398,9 +3566,21 @@
       "h": "167b833bb0fb",
       "t": "空手右键点击：查看使用说明"
     },
+    "create_engines.goggles.pack.part": {
+      "h": "ac46807f70d6",
+      "t": "位于 %1$s 尺寸的封装发动机中"
+    },
     "create_engines.goggles.pack.refused": {
       "h": "0389ab426daa",
       "t": "该设计未包含正常运转的发动机，因此闲置不工作"
+    },
+    "create_engines.goggles.pack.service": {
+      "h": "ccf0cc5b74c4",
+      "t": "需要检修："
+    },
+    "create_engines.goggles.pack.service.more": {
+      "h": "2c4c48290495",
+      "t": "以及另外 %1$s 项"
     },
     "create_engines.goggles.pack.stopped": {
       "h": "57abaadf0180",
@@ -3409,6 +3589,22 @@
     "create_engines.goggles.pack.unpack": {
       "h": "eb1249093a79",
       "t": "潜行并使用扳手：解封至完整尺寸，占据 %1$s x %2$s x %3$s 方块"
+    },
+    "create_engines.goggles.pack_control": {
+      "h": "4091dffd71e0",
+      "t": "封装控制器：%1$s"
+    },
+    "create_engines.goggles.pack_control.no_pack": {
+      "h": "6ebf6d256107",
+      "t": "未贴合正在运转的封装发动机"
+    },
+    "create_engines.goggles.pack_control.none": {
+      "h": "aa1fbbfb55bb",
+      "t": "发动机无此部件"
+    },
+    "create_engines.goggles.pack_control.parts": {
+      "h": "d39f1ccbeaf2",
+      "t": "部件：%1$s，信号 %2$s"
     },
     "create_engines.goggles.part_of_engine": {
       "h": "daf36bf98a59",
@@ -4018,6 +4214,10 @@
       "h": "7fdde66685ef",
       "t": "%1$s  适温"
     },
+    "create_engines.goggles.terminals": {
+      "h": "d93c0d0ba129",
+      "t": "接线端：%1$s V，%2$s A"
+    },
     "create_engines.goggles.throttle": {
       "h": "911004c06065",
       "t": "节气门体"
@@ -4358,6 +4558,18 @@
       "h": "bb69b0da1b1b",
       "t": "已维护：轻度磨损已修复"
     },
+    "create_engines.pack.dial": {
+      "h": "5d0ab198fb19",
+      "t": "%1$s：%2$s (Ctrl + 滚轮)"
+    },
+    "create_engines.pack.dial.more": {
+      "h": "76114a08f471",
+      "t": "%1$s：%2$s (Ctrl + 滚轮，右键切换下一个)"
+    },
+    "create_engines.pack.help.dials": {
+      "h": "b7a26ed4fde3",
+      "t": "设置：手持扳手对着部件按住 Ctrl 滚动滚轮；直接使用扳手可切换至下一项设置"
+    },
     "create_engines.pack.help.fluids": {
       "h": "6a9a4fadd617",
       "t": "机油与冷却液：可从任意面通过管道输送或倒入"
@@ -4374,13 +4586,25 @@
       "h": "e5753c84206c",
       "t": "燃料：若设计中有管道延伸至边缘则从该处接入，若没有则可从任意面接入"
     },
+    "create_engines.pack.help.look": {
+      "h": "878173a0a738",
+      "t": "工程师护目镜：佩戴时看向部件即可读取其信息"
+    },
     "create_engines.pack.help.parts": {
       "h": "09e778f9dce3",
       "t": "空间不足？将其打碎，加载至台式设计台上并按清空以取回部件"
     },
+    "create_engines.pack.help.redstone": {
+      "h": "55c9beeab2f2",
+      "t": "红石：将封装控制器贴合发动机放置，用其旋钮设定要控制的项目，并向控制器供电"
+    },
     "create_engines.pack.help.running": {
       "h": "b42b2b8585e2",
       "t": "运转中。若熄火、燃料耗尽或沉入水中，需要使用起动机重新摇转启动"
+    },
+    "create_engines.pack.help.service": {
+      "h": "8d03c08f09b8",
+      "t": "磨损：手持检修套件或新部件点击部件即可。无需解封发动机"
     },
     "create_engines.pack.help.shaft": {
       "h": "92b98d39c799",
@@ -4402,6 +4626,14 @@
       "h": "6190984aa4a8",
       "t": "解封：潜行并对其使用扳手。需要占用背向你延伸的 %1$s x %2$s x %3$s 方块空间；对准其手持扳手可查看空间区域"
     },
+    "create_engines.pack.need.no_piston": {
+      "h": "7a20cfed17ae",
+      "t": "无活塞"
+    },
+    "create_engines.pack.need.no_rod": {
+      "h": "860d971b0647",
+      "t": "无连杆"
+    },
     "create_engines.pack.place.blocked": {
       "h": "4fea036d1f12",
       "t": "此发动机壳体尺寸为 %1$s x %2$s x %3$s 方块，需要相应大小的空置空间"
@@ -4413,6 +4645,22 @@
     "create_engines.pack.preview.clear": {
       "h": "08df558d78c3",
       "t": "潜行并使用扳手在此解封：%1$s x %2$s x %3$s"
+    },
+    "create_engines.pack.service.done": {
+      "h": "0884333cf479",
+      "t": "已检修：无其他需要检修的项目"
+    },
+    "create_engines.pack.service.left": {
+      "h": "85b06087bc21",
+      "t": "已检修：还有 %1$s 项待完成"
+    },
+    "create_engines.pack.service.nothing": {
+      "h": "b76854bb3fe3",
+      "t": "发动机中没有部件需要此操作"
+    },
+    "create_engines.pack.service.seized": {
+      "h": "452dd4ed6f67",
+      "t": "卡死的活塞必须先用检修套件敲出"
     },
     "create_engines.pack.unpack.blocked": {
       "h": "ffcf99422e12",
@@ -4442,13 +4690,29 @@
       "h": "01fe92377205",
       "t": "排气制动器"
     },
+    "create_engines.pack_control.fuel_cut": {
+      "h": "2de6fdad2ba3",
+      "t": "断油"
+    },
     "create_engines.pack_control.governor": {
       "h": "061a401b2dc9",
       "t": "调速器"
     },
+    "create_engines.pack_control.nitrous": {
+      "h": "317e6c32017d",
+      "t": "一氧化二氮"
+    },
+    "create_engines.pack_control.supercharger": {
+      "h": "91939b1800bb",
+      "t": "机械增压器旁通阀"
+    },
     "create_engines.pack_control.throttle": {
       "h": "289e3f2205c8",
       "t": "节气门"
+    },
+    "create_engines.pack_control.turbo": {
+      "h": "a37208b7fa21",
+      "t": "涡轮废气旁通阀"
     },
     "create_engines.part.needs_injector": {
       "h": "05cecd9033d2",
@@ -4629,6 +4893,10 @@
     "create_engines.ponder.benchtop_designer.text_1": {
       "h": "b0b783ebd6e3",
       "t": "台式设计台是封装发动机的地方。在其上使用已记录的蓝图，即可消耗你手头上的部件，将该发动机打包为封装发动机。"
+    },
+    "create_engines.ponder.benchtop_designer.text_2": {
+      "h": "ed35f2d0e856",
+      "t": "空手点击即可直接在设计台上构建发动机，潜行可切换尺寸：1/3、1/5 或 1/9。每次只能封装一台发动机，任何不属于该发动机的方块都会被拒绝并提示其名称。"
     },
     "create_engines.ponder.black_box.header": {
       "h": "e2a5d5020183",
@@ -5754,6 +6022,10 @@
       "h": "0878dacb411c",
       "t": "小型发动机散热缓慢：长时间全油门运转会导致过热并损失功率，除非设计中包含了散热器或冷却液。"
     },
+    "create_engines.ponder.packed_engine.text_5": {
+      "h": "99a751dddefe",
+      "t": "红石信号通过贴合放置的封装控制器输入：用其旋钮选择要控制的项目，例如节气门或断油。机油和冷却液可从任意面注入；燃料从设计中管道延伸至边缘的位置注入，若无管道则可从任意位置注入。"
+    },
     "create_engines.ponder.packed_engine.text_6": {
       "h": "2e49947ed344",
       "t": "手持扳手看向它可查看完整发动机摆放时的占用空间，潜行并使用扳手即可将其解封展开。空手右键点击可查看使用说明。"
@@ -6222,6 +6494,10 @@
       "h": "a3396a840d46",
       "t": "它替换了进气口与气缸之间的一段进气管路，空气像流经普通歧管部件一样流经它。只有位于其后方的气缸会受到该阀门的影响。"
     },
+    "create_engines.ponder.throttle.text_3": {
+      "h": "f7ce41b7b8cd",
+      "t": "通过数值面板设置的怠速限位，决定了无信号时节气门保持的开度：从 0%% 到 100%%，步长为 5%%，初始为 20%%。调高可获得强劲怠速，调低则较弱，设为 0%% 会在无信号时使发动机熄火。"
+    },
     "create_engines.ponder.throttle.text_4": {
       "h": "1ae7da35cb58",
       "t": "红石信号会将其打开，无信号时处于怠速止动状态，满信号强度时完全打开。拉杆、按钮或压力板可以安装在它的任意面上，作用类似于油门踏板。"
@@ -6634,6 +6910,10 @@
       "h": "dfd0aff70603",
       "t": "在柴油发动机上，磨损的涡轮可能将机油漏进进气管路。发动机会烧掉机油并突破调速器的限制飞车：将节气门关到最低怠速限位切断空气，或拆断进气管路。"
     },
+    "create_engines.ponder.wear_and_tear.text_16": {
+      "h": "4e734b98636e",
+      "t": "旧部件可在粉碎轮上粉碎以回收部分材料。用鼓风机清洗发动机废料可获得铁。磨损的部件回收产出较少，断裂连杆的残骸或报废缸盖同样可以被粉碎。"
+    },
     "create_engines.ponder.wear_and_tear.text_2": {
       "h": "5cdd8fdcd658",
       "t": "发动机转速越高、温度越高、机油越少，活塞、连杆和气缸盖垫片的磨损就越快，而在增压下垫片磨损尤甚。爆震（增压导致火花塞点火式发动机的混合气提前自燃）会使活塞磨损更加剧烈。"
@@ -6733,6 +7013,14 @@
     "create_engines.recipe.refining.title": {
       "h": "e5b8d606b450",
       "t": "精馏塔"
+    },
+    "create_engines.terminal.negative": {
+      "h": "9f7bdabb344d",
+      "t": "负极"
+    },
+    "create_engines.terminal.positive": {
+      "h": "14e9f4e33cfe",
+      "t": "正极"
     },
     "create_engines.tool.bank_builder.blocked": {
       "h": "9bd30fa2718a",
@@ -7206,6 +7494,10 @@
       "h": "130011756125",
       "t": "开启"
     },
+    "create_engines.value.pack_control": {
+      "h": "799c26913574",
+      "t": "控制"
+    },
     "create_engines.value.replay": {
       "h": "c8dae6371b33",
       "t": "回放"
@@ -7438,9 +7730,21 @@
       "h": "7cfdcdd0321c",
       "t": "发动机蓝图图纸"
     },
+    "item.create_engines.engine_scrap": {
+      "h": "276e898b5cd4",
+      "t": "发动机废料"
+    },
+    "item.create_engines.engine_wreckage": {
+      "h": "2d466acbfd20",
+      "t": "发动机残骸"
+    },
     "item.create_engines.ethanol_bucket": {
       "h": "4eb28809a377",
       "t": "乙醇桶"
+    },
+    "item.create_engines.fifth_pack_casing": {
+      "h": "86635feb5d11",
+      "t": "1/5尺寸封装外壳"
     },
     "item.create_engines.forged_piston": {
       "h": "d5dd8cc7e52b",
@@ -7522,6 +7826,10 @@
       "h": "65a6b0c9d19c",
       "t": "甲醇桶"
     },
+    "item.create_engines.ninth_pack_casing": {
+      "h": "98ef93a17242",
+      "t": "1/9尺寸封装外壳"
+    },
     "item.create_engines.nitre": {
       "h": "6c69ae5be284",
       "t": "硝石"
@@ -7570,6 +7878,10 @@
       "h": "7d7d65b39847",
       "t": "橡胶垫片"
     },
+    "item.create_engines.scrapped_head": {
+      "h": "c0f58813664a",
+      "t": "报废缸盖"
+    },
     "item.create_engines.service_kit": {
       "h": "9809f15bd1bd",
       "t": "检修套件"
@@ -7593,6 +7905,10 @@
     "item.create_engines.sugar_mash_bucket": {
       "h": "faa36f836aed",
       "t": "糖醪桶"
+    },
+    "item.create_engines.third_pack_casing": {
+      "h": "5c84d90e3c86",
+      "t": "1/3尺寸封装外壳"
     },
     "item.create_engines.timing_tool": {
       "h": "9b0aa8cc1dee",
@@ -7644,11 +7960,15 @@
     },
     "itemGroup.create_engines.section.tools": {
       "h": "2a677689898b",
-      "t": "工具与组件"
+      "t": "工具与封装发动机"
     },
     "plugin_create_engines": {
       "h": "a8ba83051549",
       "t": "Create: Engine Engineer"
+    },
+    "subtitles.create_engines.governor_whirr": {
+      "h": "385f9747db9b",
+      "t": "调速器嗡嗡作响"
     },
     "tag.block.create_engines.pack_refused": {
       "h": "b7932da0c712",

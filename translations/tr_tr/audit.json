@@ -625,8 +625,8 @@
   },
   "advancement.create_engines.power.pocket_power.desc": {
     "by": "claude",
-    "h": "5e423e626b90",
-    "t": "a6aa733efb9f",
+    "h": "999de2f04821",
+    "t": "30cc13c8fe2d",
     "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
@@ -1310,6 +1310,12 @@
     "t": "c2933a6b356f",
     "verdict": "ok"
   },
+  "block.create_engines.pack_controller": {
+    "by": "claude",
+    "h": "77ade41ab597",
+    "t": "49424d8c4ca2",
+    "verdict": "ok"
+  },
   "block.create_engines.packed_engine": {
     "by": "claude",
     "h": "086dda613864",
@@ -1923,15 +1929,18 @@
     "verdict": "ok"
   },
   "create_engines.designer.help.dial": {
-    "by": "claude",
-    "h": "e59dafb58eb5",
-    "t": "ede6b8d8cb9c",
-    "verdict": "ok"
+    "fix": "Bir ayarı değiştir, sonraki için Tab",
+    "h": "ee68c30bd970",
+    "severity": "major",
+    "t": "02bc191ed7d7",
+    "verdict": "fixed",
+    "was": "Diyali ayarla, sonraki için Tab",
+    "why": "Diyal is not what the mod calls a setting."
   },
   "create_engines.designer.help.dial.key": {
     "by": "claude",
-    "h": "e2293163b5a7",
-    "t": "4e665622c25c",
+    "h": "09ada43c2ece",
+    "t": "ad0d32afcd82",
     "verdict": "ok"
   },
   "create_engines.designer.help.heading.building": {
@@ -2033,6 +2042,21 @@
     "t": "90ddf1963abb",
     "verdict": "ok"
   },
+  "create_engines.designer.help.nudge": {
+    "by": "claude",
+    "h": "1643e27478b5",
+    "t": "617316de4fc5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.nudge.key": {
+    "fix": "Ctrl + oklar, Page Up/Down",
+    "h": "fbbcbba73fe5",
+    "severity": "minor",
+    "t": "fb3f13c19f30",
+    "verdict": "fixed",
+    "was": "Ctrl + oklar, Sayfa tuşları",
+    "why": "The keys are labelled Page Up and Page Down."
+  },
   "create_engines.designer.help.pick": {
     "by": "claude",
     "h": "d5669dddcaa3",
@@ -2055,6 +2079,18 @@
     "by": "claude",
     "h": "870ebb5b8dcd",
     "t": "16782e4568e0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems": {
+    "by": "claude",
+    "h": "2058484fa82c",
+    "t": "4c0eb89a9d48",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems.key": {
+    "by": "claude",
+    "h": "80edd936a5d7",
+    "t": "6ecfb594163d",
     "verdict": "ok"
   },
   "create_engines.designer.help.row": {
@@ -2098,14 +2134,14 @@
   },
   "create_engines.designer.help.turn": {
     "by": "claude",
-    "h": "ce2a9c8e378d",
-    "t": "8b80bf328166",
+    "h": "3760878f00b0",
+    "t": "0a4344e95ce8",
     "verdict": "ok"
   },
   "create_engines.designer.help.turn.key": {
     "by": "claude",
-    "h": "8c2574892063",
-    "t": "8c2574892063",
+    "h": "30eaa1d817e9",
+    "t": "30eaa1d817e9",
     "verdict": "ok"
   },
   "create_engines.designer.help.undo": {
@@ -2130,6 +2166,138 @@
     "by": "claude",
     "h": "2ba366c73a8b",
     "t": "d93e48060c77",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.find": {
+    "by": "claude",
+    "h": "257e42adc282",
+    "t": "90ffec9ffe32",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.hot": {
+    "by": "claude",
+    "h": "cd3892867b56",
+    "t": "83336b4214da",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.loose_blocks.tip": {
+    "by": "claude",
+    "h": "2ed9fd207eb5",
+    "t": "a59c8baab428",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.more": {
+    "by": "claude",
+    "h": "249df0691ed0",
+    "t": "599963b8d7e2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder": {
+    "by": "claude",
+    "h": "252b088bb34c",
+    "t": "60b6257aa440",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder.tip": {
+    "by": "claude",
+    "h": "3e1827975c61",
+    "t": "7a4ac22800c7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel": {
+    "by": "claude",
+    "h": "6d4c7562606a",
+    "t": "4fccb1ca7eae",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel.tip": {
+    "by": "claude",
+    "h": "73ed65efebfd",
+    "t": "a8e41aac3ade",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power": {
+    "by": "claude",
+    "h": "db48532fd648",
+    "t": "b33af7adf158",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power.tip": {
+    "by": "claude",
+    "h": "434b061513b0",
+    "t": "6b342e3a193c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft": {
+    "by": "claude",
+    "h": "0c436b216064",
+    "t": "78ed3fdaf393",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft.tip": {
+    "by": "claude",
+    "h": "10ee3bf5a0fb",
+    "t": "92fc033c672c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw": {
+    "by": "claude",
+    "h": "c984b3140085",
+    "t": "77fd45346c57",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw.tip": {
+    "by": "claude",
+    "h": "daade4f3b635",
+    "t": "49e38559f921",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "d7ef6e4ec941",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working.tip": {
+    "by": "claude",
+    "h": "6fb63849ef62",
+    "t": "a67e50a77c1f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.refused_blocks.tip": {
+    "fix": "Onları çıkar: elektrik motorları, başka motorlar ve paketlenmiş motorlar asla paketlenmez",
+    "h": "393967e0dbe4",
+    "severity": "critical",
+    "t": "dc1a651c739a",
+    "verdict": "fixed",
+    "was": "Onları çıkar: motorlar, diğer motorlar ve paketlenmiş motorlar asla paketlenmez",
+    "why": "motor means both motor and engine, so the line said motors, other engines as one thing twice."
+  },
+  "create_engines.designer.issue.several_engines.tip": {
+    "fix": "Yalnızca birini bırak veya kranklarını tek bir hatta bağla",
+    "h": "515bcd932ad1",
+    "severity": "major",
+    "t": "a3c2c1425509",
+    "verdict": "fixed",
+    "was": "Birini tut veya kranklarını tek bir hatta bağla",
+    "why": "Birini tut means hold one."
+  },
+  "create_engines.designer.issue.times": {
+    "by": "claude",
+    "h": "ecdd9342752c",
+    "t": "ecdd9342752c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.too_big.tip": {
+    "by": "claude",
+    "h": "c0b7738dc728",
+    "t": "e484169d3f24",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.uneven": {
+    "by": "claude",
+    "h": "e500179a0793",
+    "t": "0bd7a9c1f9f5",
     "verdict": "ok"
   },
   "create_engines.designer.link.no_belt": {
@@ -2172,6 +2340,18 @@
     "by": "claude",
     "h": "d05074d07e0b",
     "t": "369b4c47dfa0",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.edge": {
+    "by": "claude",
+    "h": "a15a97e21651",
+    "t": "f4530d81cd40",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.floor": {
+    "by": "claude",
+    "h": "f4473b456209",
+    "t": "79149196b2ec",
     "verdict": "ok"
   },
   "create_engines.designer.packed": {
@@ -2510,6 +2690,54 @@
     "t": "a83663097c3c",
     "verdict": "ok"
   },
+  "create_engines.designer.screen.pad.away": {
+    "by": "claude",
+    "h": "731fc92b31ee",
+    "t": "c5d0adc191b5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.down": {
+    "by": "claude",
+    "h": "7e49b08f41df",
+    "t": "3c2a4ac03ebe",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.left": {
+    "by": "claude",
+    "h": "3005aec97c64",
+    "t": "08d28e2edc86",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.right": {
+    "by": "claude",
+    "h": "f571f1016ee8",
+    "t": "611d0496ea14",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.toward": {
+    "by": "claude",
+    "h": "dd4d125289cb",
+    "t": "5b114d58ba4a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_left": {
+    "by": "claude",
+    "h": "7f9958701698",
+    "t": "777e2b2421b7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_right": {
+    "by": "claude",
+    "h": "736903a17fc6",
+    "t": "e75c88d0831d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.up": {
+    "by": "claude",
+    "h": "83c6fe4500fe",
+    "t": "69f97167b764",
+    "verdict": "ok"
+  },
   "create_engines.designer.screen.per_minute": {
     "by": "claude",
     "h": "7ffb6eb82c29",
@@ -2544,6 +2772,18 @@
     "by": "claude",
     "h": "df0fe79898ef",
     "t": "9b13de85b6c1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problem": {
+    "by": "claude",
+    "h": "41ac3c60fa5b",
+    "t": "2659baeadfd4",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problems": {
+    "by": "claude",
+    "h": "b673243d20f2",
+    "t": "4f1aa2b5ee36",
     "verdict": "ok"
   },
   "create_engines.designer.screen.record": {
@@ -3227,6 +3467,12 @@
     "t": "9f81742d2299",
     "verdict": "ok"
   },
+  "create_engines.display.service.none": {
+    "by": "claude",
+    "h": "93e3f2a90255",
+    "t": "5af8e50a6dd2",
+    "verdict": "ok"
+  },
   "create_engines.display.sump.coolant": {
     "by": "claude",
     "h": "c0b1571afcfe",
@@ -3339,6 +3585,12 @@
     "by": "claude",
     "h": "79b8e44db33f",
     "t": "bc50a5c9662a",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.engine_service": {
+    "by": "claude",
+    "h": "b91505602419",
+    "t": "a636074266f2",
     "verdict": "ok"
   },
   "create_engines.display_source.engine_smoothness": {
@@ -5162,6 +5414,12 @@
     "t": "60b1ea22cddf",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack.part": {
+    "by": "claude",
+    "h": "ac46807f70d6",
+    "t": "c3421395b03c",
+    "verdict": "ok"
+  },
   "create_engines.goggles.pack.refused": {
     "fix": "Tasarım çalışan bir motor içermiyor, bu yüzden hiçbir şey yapmadan duruyor",
     "h": "0389ab426daa",
@@ -5170,6 +5428,18 @@
     "verdict": "fixed",
     "was": "Tasarım çalışan bir motor içermiyor, bu yüzden boşta duruyor",
     "why": "'Boşta' reads as idling; it does nothing."
+  },
+  "create_engines.goggles.pack.service": {
+    "by": "claude",
+    "h": "ccf0cc5b74c4",
+    "t": "a2eee72fb53a",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service.more": {
+    "by": "claude",
+    "h": "2c4c48290495",
+    "t": "b30eba133474",
+    "verdict": "ok"
   },
   "create_engines.goggles.pack.stopped": {
     "by": "claude",
@@ -5181,6 +5451,33 @@
     "by": "claude",
     "h": "eb1249093a79",
     "t": "50c2112cac0b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control": {
+    "by": "claude",
+    "h": "4091dffd71e0",
+    "t": "19ebfdd7334a",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.no_pack": {
+    "fix": "Çalışan bir Paketlenmiş Motora bitişik değil",
+    "h": "6ebf6d256107",
+    "severity": "critical",
+    "t": "489e2610c8dd",
+    "verdict": "fixed",
+    "was": "Çalışan bir Paketlenmiş Motorun karşısında değil",
+    "why": "karşısında means opposite, not touching."
+  },
+  "create_engines.goggles.pack_control.none": {
+    "by": "claude",
+    "h": "aa1fbbfb55bb",
+    "t": "014f7be0f350",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.parts": {
+    "by": "claude",
+    "h": "d39f1ccbeaf2",
+    "t": "cb13b8adc1e6",
     "verdict": "ok"
   },
   "create_engines.goggles.part_of_engine": {
@@ -6137,6 +6434,12 @@
     "t": "baa36ea3f96f",
     "verdict": "ok"
   },
+  "create_engines.goggles.terminals": {
+    "by": "claude",
+    "h": "d93c0d0ba129",
+    "t": "2bb5f9a68065",
+    "verdict": "ok"
+  },
   "create_engines.goggles.throttle": {
     "by": "claude",
     "h": "911004c06065",
@@ -6674,6 +6977,24 @@
     "t": "61bb463ef1f9",
     "verdict": "ok"
   },
+  "create_engines.pack.dial": {
+    "by": "claude",
+    "h": "5d0ab198fb19",
+    "t": "72108f4649aa",
+    "verdict": "ok"
+  },
+  "create_engines.pack.dial.more": {
+    "by": "claude",
+    "h": "76114a08f471",
+    "t": "239681395866",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.dials": {
+    "by": "claude",
+    "h": "b7a26ed4fde3",
+    "t": "2902b011153a",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.fluids": {
     "by": "claude",
     "h": "6a9a4fadd617",
@@ -6698,6 +7019,15 @@
     "t": "ce8d1c1cf358",
     "verdict": "ok"
   },
+  "create_engines.pack.help.look": {
+    "fix": "Gözlük: bir parçasının bilgilerini okumak için o parçaya bak",
+    "h": "878173a0a738",
+    "severity": "major",
+    "t": "deb65a863def",
+    "verdict": "fixed",
+    "was": "Gözlük: o parçayı okumak için parçasına bak",
+    "why": "The sentence was tangled."
+  },
   "create_engines.pack.help.parts": {
     "by": "claude",
     "h": "09e778f9dce3",
@@ -6705,10 +7035,13 @@
     "verdict": "ok"
   },
   "create_engines.pack.help.redstone": {
-    "by": "claude",
-    "h": "b9c40b28bb62",
-    "t": "844a0df0b6b8",
-    "verdict": "ok"
+    "fix": "Kızıltaş: yanına bitişik bir Paket Denetleyicisi koy, ayarından neyi denetleyeceğini seç ve denetleyiciye güç ver",
+    "h": "55c9beeab2f2",
+    "severity": "critical",
+    "t": "48120277c0a8",
+    "verdict": "fixed",
+    "was": "Kızıltaş: karşısına bir Paket Denetleyicisi koy, diyalinde neyi denetleyeceğini ayarla ve denetleyiciye güç ver",
+    "why": "Puts the controller opposite the engine instead of against it."
   },
   "create_engines.pack.help.running": {
     "fix": "Çalışıyor. Stop ederse, yakıtı biterse veya su altına girerse Marş Motorunun onu tekrar çalıştırması gerekir",
@@ -6718,6 +7051,12 @@
     "verdict": "fixed",
     "was": "Çalışıyor. Stall olursa, kurursa veya su altına girerse, Marş Motorunun onu tekrar çalıştırması gerekir",
     "why": "The mod's word for stalling is 'stop etmek'."
+  },
+  "create_engines.pack.help.service": {
+    "by": "claude",
+    "h": "8d03c08f09b8",
+    "t": "49b414778a05",
+    "verdict": "ok"
   },
   "create_engines.pack.help.shaft": {
     "by": "claude",
@@ -6752,6 +7091,18 @@
     "t": "678f5c34f36f",
     "verdict": "ok"
   },
+  "create_engines.pack.need.no_piston": {
+    "by": "claude",
+    "h": "7a20cfed17ae",
+    "t": "2b6baf39b2ce",
+    "verdict": "ok"
+  },
+  "create_engines.pack.need.no_rod": {
+    "by": "claude",
+    "h": "860d971b0647",
+    "t": "d60bcadf4db1",
+    "verdict": "ok"
+  },
   "create_engines.pack.place.blocked": {
     "by": "claude",
     "h": "4fea036d1f12",
@@ -6768,6 +7119,30 @@
     "by": "claude",
     "h": "08df558d78c3",
     "t": "69f3566faf0a",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.done": {
+    "by": "claude",
+    "h": "0884333cf479",
+    "t": "4f1696b023f9",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.left": {
+    "by": "claude",
+    "h": "85b06087bc21",
+    "t": "4970d17e1f80",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.nothing": {
+    "by": "claude",
+    "h": "b76854bb3fe3",
+    "t": "d07693c0be74",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.seized": {
+    "by": "claude",
+    "h": "452dd4ed6f67",
+    "t": "d8e4ec9104cd",
     "verdict": "ok"
   },
   "create_engines.pack.unpack.blocked": {
@@ -6802,6 +7177,60 @@
     "verdict": "fixed",
     "was": "Motoru tam boyutta indir: %1$s blok",
     "why": "Shown after unpacking: it reports, it does not ask."
+  },
+  "create_engines.pack_control.compression_brake": {
+    "by": "claude",
+    "h": "144905a5379b",
+    "t": "66c8a099731d",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.exhaust_brake": {
+    "by": "claude",
+    "h": "01fe92377205",
+    "t": "5efa714fd993",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.fuel_cut": {
+    "by": "claude",
+    "h": "2de6fdad2ba3",
+    "t": "cb9c4d9d22f6",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.governor": {
+    "by": "claude",
+    "h": "061a401b2dc9",
+    "t": "641c96347328",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.nitrous": {
+    "fix": "Azot Oksit",
+    "h": "317e6c32017d",
+    "severity": "major",
+    "t": "dae961dd253d",
+    "verdict": "fixed",
+    "was": "Nİtro",
+    "why": "Typo with a capital İ, and the mod calls nitrous Azot Oksit."
+  },
+  "create_engines.pack_control.supercharger": {
+    "by": "claude",
+    "h": "91939b1800bb",
+    "t": "5c630661bfe6",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "47f1dd37caf7",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.turbo": {
+    "fix": "Turbo Wastegate Supabı",
+    "h": "a37208b7fa21",
+    "severity": "minor",
+    "t": "ed607fa4f2ef",
+    "verdict": "fixed",
+    "was": "Turbo Wastegate'i",
+    "why": "The possessive suffix hangs with nothing to possess."
   },
   "create_engines.part.needs_injector": {
     "by": "claude",
@@ -7092,10 +7521,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.benchtop_designer.text_2": {
-    "by": "claude",
-    "h": "6dd3bbf6a030",
-    "t": "b8781320e685",
-    "verdict": "ok"
+    "fix": "Doğrudan tasarımcı üzerinde bir motor inşa etmek için boş elle kullanın, boyutu değiştirmek için çömelin: üçte bir, beşte bir veya dokuzda bir. Aynı anda yalnızca bir motor paketlenir; o motorun parçası olmayan her şey reddedilir ve bu bloklar adlarıyla belirtilir.",
+    "h": "ed35f2d0e856",
+    "severity": "major",
+    "t": "c4aac875dab9",
+    "verdict": "fixed",
+    "was": "doğrudan tasarımcı üzerinde bir motor inşa etmek için boş bir elle kullanın ve boyutu değiştirmek için çömelin: üçte bir, beşte bir veya dokuzda bir. Aynı anda yalnızca bir motor paketlenir ve belirtilen bloklarla bu motorun parçası olmayan her şey reddedilir.",
+    "why": "Starts in lower case and garbles that refused blocks are named."
   },
   "create_engines.ponder.black_box.header": {
     "by": "claude",
@@ -8946,13 +9378,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.packed_engine.text_5": {
-    "fix": "Bir yüzeydeki redstone o yüzeydeki bloklara ulaşır, bu yüzden içine kurulu bir Gaz Kelebeği yine kolla kontrol edilebilir. Yağ ve soğutucuyu herhangi bir yüzeye, yakıtı ise tasarımın borularının kenara ulaştığı yere veya hiçbiri ulaşmıyorsa herhangi bir yere boruyla bağlayın.",
-    "h": "c071ff3544e4",
+    "fix": "Kızıltaş, bitişik yerleştirilen bir Paket Denetleyicisi üzerinden girer: denetleyicinin ayarı, aralarında Gaz Kelebeği veya yakıt kesici de olmak üzere neyi denetleyeceğini seçer. Yağı ve soğutma sıvısını herhangi bir yüzeyden borulayın; yakıtı ise tasarımın borularının kenara ulaştığı yerden, hiçbiri ulaşmıyorsa herhangi bir yerden verin.",
+    "h": "99a751dddefe",
     "severity": "major",
-    "t": "c284fc331bf4",
+    "t": "94d9c8bab37b",
     "verdict": "fixed",
-    "was": "Bir yüzeydeki redstone o yüzeydeki bloklara ulaşır, bu nedenle yerleşik bir Gaz Kelebeği yine de bir kol alır. Yağ ve soğutucuyu herhangi bir yüzeye, yakıtı ise tasarımın borularının kenara ulaştığı yere veya hiçbiri ulaşmıyorsa herhangi bir yere boruyla bağlayın.",
-    "why": "'Takes a lever' was translated as 'receives an arm'."
+    "was": "Kızıltaş, dayanan bir Paket Denetleyicisi aracılığıyla girer: diyali, aralarında bir Gaz Kelebeği veya bir yakıt kesintisi de olmak üzere neyi denetleyeceğini seçer. Herhangi bir yüzeye yağ ve soğutucu sıvı, tasarımın borularının kenarına ulaştığı yere yakıt verin, hiçbiri ulaşmıyorsa her yere verin.",
+    "why": "Unreadable sentence order, and diyal is not what the mod calls a setting."
   },
   "create_engines.ponder.packed_engine.text_6": {
     "by": "claude",
@@ -9720,10 +10152,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_3": {
-    "by": "claude",
-    "h": "1654b76fa367",
-    "t": "bd5aa9cca422",
-    "verdict": "ok"
+    "fix": "Değer paneliyle ayarlanan Rölanti Stopu, supabın sinyal olmadan ne kadar açık kalacağını belirler: %%5'lik adımlarla %%0 ila %%100, başlangıçta %%20. Güçlü bir rölanti için yüksek, zayıf bir rölanti için düşük ayarlayın veya sinyal düştüğünde motoru stop ettirmek için %%0 yapın.",
+    "h": "f7ce41b7b8cd",
+    "severity": "major",
+    "t": "3117082f4814",
+    "verdict": "fixed",
+    "was": "Değer paneliyle ayarlanan Boşta Durma noktası, supabın sinyal olmadan ne kadar açık kalacağını belirler: %%5'lik adımlarla %%0 ila %%100, başlangıçta %%20. Güçlü bir rölanti için yüksek, zayıf bir rölanti için düşük ayarlayın veya sinyal düştüğünde motoru stop ettirmek için %%0 yapın.",
+    "why": "Idle Stop must match the label on the value panel."
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
@@ -10415,6 +10850,15 @@
     "was": "Bir dizelde, aşınmış bir turbo, yağını emişe kaçırabilir. Motor bunu yakar ve regülatörünün ötesine geçer: bir Gaz Kelebeğini en düşük rölanti konumuna getirerek veya emişi kapatarak hava akışını kesin.",
     "why": "break the intake; runaway"
   },
+  "create_engines.ponder.wear_and_tear.text_16": {
+    "fix": "Eski parçalar, bazı malzemelerini almak için Kırma Çarklarında kırılabilir. Demir elde etmek için Motor Hurdasını bir fanla yıkayın. Aşınmış bir parça daha az verir; fırlayan bir biyel kolunun enkazı veya hurdaya çıkarılmış bir silindir kapağı da kırılabilir.",
+    "h": "4e734b98636e",
+    "severity": "minor",
+    "t": "b84d9911695c",
+    "verdict": "fixed",
+    "was": "Eski parçalar, bazı malzemelerini almak için Kırma Çarklarında kırılabilir. Demir elde etmek için Motor Hurdasını bir vantilatörle yıkayın. Aşınmış bir parça daha az verir ve fırlamış bir biyel enkazı veya hurdaya çıkarılmış bir silindir kapağı da kırılabilir.",
+    "why": "Thrown-rod wreckage was ungrammatical."
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "fix": "Pistonlar, kollar ve kapak contaları motor ne kadar hızlı dönerse, ne kadar sıcak çalışırsa ve ne kadar az yağı varsa o kadar hızlı aşınır, contalar da boost altında daha hızlı aşınır. Vuruntu, yani boost yüzünden bir bujili motorun şarjının erken tutuşması, pistonları daha da hızlı aşındırır.",
     "h": "5cdd8fdcd658",
@@ -10581,6 +11025,18 @@
     "by": "claude",
     "h": "e5b8d606b450",
     "t": "cd20983fbfda",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.negative": {
+    "by": "claude",
+    "h": "9f7bdabb344d",
+    "t": "9471e97fcb25",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.positive": {
+    "by": "claude",
+    "h": "14e9f4e33cfe",
+    "t": "c80da0962b02",
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.blocked": {
@@ -11312,6 +11768,15 @@
     "t": "bbb1132f30f1",
     "verdict": "ok"
   },
+  "create_engines.value.pack_control": {
+    "fix": "Denetim",
+    "h": "799c26913574",
+    "severity": "minor",
+    "t": "e9e3fbb6ee26",
+    "verdict": "fixed",
+    "was": "Kontroller",
+    "why": "Kontroller reads as checks."
+  },
   "create_engines.value.replay": {
     "by": "claude",
     "h": "c8dae6371b33",
@@ -11669,11 +12134,32 @@
     "t": "33a285a9d075",
     "verdict": "ok"
   },
+  "item.create_engines.engine_scrap": {
+    "by": "claude",
+    "h": "276e898b5cd4",
+    "t": "cc9f189f1082",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_wreckage": {
+    "by": "claude",
+    "h": "2d466acbfd20",
+    "t": "7ccae3a844f3",
+    "verdict": "ok"
+  },
   "item.create_engines.ethanol_bucket": {
     "by": "claude",
     "h": "4eb28809a377",
     "t": "0051bd006acb",
     "verdict": "ok"
+  },
+  "item.create_engines.fifth_pack_casing": {
+    "fix": "Beşte Bir Boy Paket Kaplaması",
+    "h": "86635feb5d11",
+    "severity": "major",
+    "t": "eb92ef61c39c",
+    "verdict": "fixed",
+    "was": "Beşte Bir Boyutunda Paketlenmiş Kaplama",
+    "why": "Reads as a casing that was packed, not the casing of a pack."
   },
   "item.create_engines.forged_piston": {
     "by": "claude",
@@ -11801,6 +12287,15 @@
     "t": "7297eca9bcac",
     "verdict": "ok"
   },
+  "item.create_engines.ninth_pack_casing": {
+    "fix": "Dokuzda Bir Boy Paket Kaplaması",
+    "h": "98ef93a17242",
+    "severity": "major",
+    "t": "43e8f6967120",
+    "verdict": "fixed",
+    "was": "Dokuzda Bir Boyutunda Paketlenmiş Kaplama",
+    "why": "Reads as a casing that was packed, not the casing of a pack."
+  },
   "item.create_engines.nitre": {
     "by": "claude",
     "h": "6c69ae5be284",
@@ -11879,6 +12374,12 @@
     "t": "822ca0c394b0",
     "verdict": "ok"
   },
+  "item.create_engines.scrapped_head": {
+    "by": "claude",
+    "h": "c0f58813664a",
+    "t": "0a173456b3c6",
+    "verdict": "ok"
+  },
   "item.create_engines.service_kit": {
     "by": "claude",
     "h": "9809f15bd1bd",
@@ -11915,6 +12416,15 @@
     "t": "9b312218c155",
     "verdict": "ok"
   },
+  "item.create_engines.third_pack_casing": {
+    "fix": "Üçte Bir Boy Paket Kaplaması",
+    "h": "5c84d90e3c86",
+    "severity": "major",
+    "t": "710eb36b7bc5",
+    "verdict": "fixed",
+    "was": "Üçte Bir Boyutunda Paketlenmiş Kaplama",
+    "why": "Reads as a casing that was packed, not the casing of a pack."
+  },
   "item.create_engines.timing_tool": {
     "by": "claude",
     "h": "9b0aa8cc1dee",
@@ -11940,10 +12450,13 @@
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.airflow": {
-    "by": "claude",
-    "h": "2f183817f623",
-    "t": "921588731e56",
-    "verdict": "ok"
+    "fix": "Emiş ve Takviye",
+    "h": "e2a68c62e36b",
+    "severity": "major",
+    "t": "a28e989b7e5a",
+    "verdict": "fixed",
+    "was": "Emiş ve Boost",
+    "why": "The mod calls boost takviye."
   },
   "itemGroup.create_engines.section.casings": {
     "by": "claude",
@@ -11955,6 +12468,12 @@
     "by": "claude",
     "h": "8e75ebbdb215",
     "t": "b25a14f2be99",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.exhaust": {
+    "by": "claude",
+    "h": "f34c07391a4e",
+    "t": "c503cd440e20",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.fuel": {
@@ -11975,10 +12494,16 @@
     "t": "5d890a9923b8",
     "verdict": "ok"
   },
+  "itemGroup.create_engines.section.power": {
+    "by": "claude",
+    "h": "8c350fbdb22d",
+    "t": "fef7d25f74ec",
+    "verdict": "ok"
+  },
   "itemGroup.create_engines.section.tools": {
     "by": "claude",
-    "h": "c0e7836bfb62",
-    "t": "9d246f877b96",
+    "h": "2a677689898b",
+    "t": "ed56732a04cd",
     "verdict": "ok"
   },
   "plugin_create_engines": {
@@ -12081,6 +12606,12 @@
     "by": "claude",
     "h": "0bdc4f9f8c89",
     "t": "86330a8201c5",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.governor_whirr": {
+    "by": "claude",
+    "h": "385f9747db9b",
+    "t": "77102037113b",
     "verdict": "ok"
   },
   "subtitles.create_engines.head_warp": {

@@ -703,8 +703,8 @@
   },
   "advancement.create_engines.power.pocket_power.desc": {
     "by": "claude",
-    "h": "5e423e626b90",
-    "t": "f375a64ee237",
+    "h": "999de2f04821",
+    "t": "1e87fba13a53",
     "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
@@ -1421,6 +1421,12 @@
     "t": "57896627e5f4",
     "verdict": "ok"
   },
+  "block.create_engines.pack_controller": {
+    "by": "claude",
+    "h": "77ade41ab597",
+    "t": "21cf92dfd9f9",
+    "verdict": "ok"
+  },
   "block.create_engines.packed_engine": {
     "by": "claude",
     "h": "086dda613864",
@@ -2040,15 +2046,18 @@
     "verdict": "ok"
   },
   "create_engines.designer.help.dial": {
-    "by": "claude",
-    "h": "e59dafb58eb5",
-    "t": "5676f4e10dbf",
-    "verdict": "ok"
+    "fix": "设定旋钮，按Tab切换至下一个",
+    "h": "ee68c30bd970",
+    "severity": "major",
+    "t": "6aa4305654a9",
+    "verdict": "fixed",
+    "was": "设置数值，按Tab切换至下一个",
+    "why": "The mod calls a dial 旋钮."
   },
   "create_engines.designer.help.dial.key": {
     "by": "claude",
-    "h": "e2293163b5a7",
-    "t": "520c7b94b1a2",
+    "h": "09ada43c2ece",
+    "t": "ce14355138d3",
     "verdict": "ok"
   },
   "create_engines.designer.help.heading.building": {
@@ -2138,6 +2147,24 @@
     "t": "90ddf1963abb",
     "verdict": "ok"
   },
+  "create_engines.designer.help.nudge": {
+    "fix": "移动结构",
+    "h": "1643e27478b5",
+    "severity": "major",
+    "t": "fbe8be999e18",
+    "verdict": "fixed",
+    "was": "移动蓝图",
+    "why": "The build in the designer is 结构; 蓝图 is a blueprint."
+  },
+  "create_engines.designer.help.nudge.key": {
+    "fix": "Ctrl + 方向键，Page Up/Down键",
+    "h": "fbbcbba73fe5",
+    "severity": "minor",
+    "t": "acab83b2d7fa",
+    "verdict": "fixed",
+    "was": "Ctrl + 箭头键，Page键",
+    "why": "Name the Page Up and Page Down keys."
+  },
   "create_engines.designer.help.pick": {
     "by": "claude",
     "h": "d5669dddcaa3",
@@ -2160,6 +2187,18 @@
     "by": "claude",
     "h": "870ebb5b8dcd",
     "t": "071f4e13eb8c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems": {
+    "by": "claude",
+    "h": "2058484fa82c",
+    "t": "416bf0ef103c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems.key": {
+    "by": "claude",
+    "h": "80edd936a5d7",
+    "t": "beb060409b72",
     "verdict": "ok"
   },
   "create_engines.designer.help.row": {
@@ -2199,15 +2238,18 @@
     "verdict": "ok"
   },
   "create_engines.designer.help.turn": {
-    "by": "claude",
-    "h": "ce2a9c8e378d",
-    "t": "cedf21cb74b0",
-    "verdict": "ok"
+    "fix": "旋转方块或结构",
+    "h": "3760878f00b0",
+    "severity": "major",
+    "t": "8d065f030a0c",
+    "verdict": "fixed",
+    "was": "旋转方块或蓝图",
+    "why": "The build is 结构, not a blueprint."
   },
   "create_engines.designer.help.turn.key": {
     "by": "claude",
-    "h": "8c2574892063",
-    "t": "8c2574892063",
+    "h": "30eaa1d817e9",
+    "t": "e6830491eb32",
     "verdict": "ok"
   },
   "create_engines.designer.help.undo": {
@@ -2232,6 +2274,141 @@
     "by": "claude",
     "h": "2ba366c73a8b",
     "t": "9e8cd80132e2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.find": {
+    "by": "claude",
+    "h": "257e42adc282",
+    "t": "c9344f2a4360",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.hot": {
+    "by": "claude",
+    "h": "cd3892867b56",
+    "t": "f0f6ab2545a5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.loose_blocks.tip": {
+    "by": "claude",
+    "h": "2ed9fd207eb5",
+    "t": "f03713641272",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.more": {
+    "fix": "另有 %1$s 个 (N)",
+    "h": "249df0691ed0",
+    "severity": "major",
+    "t": "6186fa97d769",
+    "verdict": "fixed",
+    "was": "+%1$s 个更多 (N)",
+    "why": "The count phrase was unnatural."
+  },
+  "create_engines.designer.issue.no_cylinder": {
+    "by": "claude",
+    "h": "252b088bb34c",
+    "t": "4ca89a93a55f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder.tip": {
+    "by": "claude",
+    "h": "3e1827975c61",
+    "t": "47616631272e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel": {
+    "by": "claude",
+    "h": "6d4c7562606a",
+    "t": "af6a2c6dc68c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel.tip": {
+    "by": "claude",
+    "h": "73ed65efebfd",
+    "t": "24aa95e2c42c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power": {
+    "by": "claude",
+    "h": "db48532fd648",
+    "t": "84f65fedfa0d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power.tip": {
+    "by": "claude",
+    "h": "434b061513b0",
+    "t": "781185145595",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft": {
+    "by": "claude",
+    "h": "0c436b216064",
+    "t": "b4ce7cd0944e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft.tip": {
+    "fix": "从曲轴引出一根传动杆至结构边缘：没有传动杆则无法带动任何设备",
+    "h": "10ee3bf5a0fb",
+    "severity": "major",
+    "t": "f179c3a9436d",
+    "verdict": "fixed",
+    "was": "从曲轴引出一根传动杆至蓝图边缘：没有传动杆则无法带动任何设备",
+    "why": "The build is 结构, not a blueprint."
+  },
+  "create_engines.designer.issue.no_throw": {
+    "by": "claude",
+    "h": "c984b3140085",
+    "t": "80385c998fe2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw.tip": {
+    "by": "claude",
+    "h": "daade4f3b635",
+    "t": "77a9f821bd2e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "e0c374e3b64b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working.tip": {
+    "by": "claude",
+    "h": "6fb63849ef62",
+    "t": "46a78be20f48",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.refused_blocks.tip": {
+    "by": "claude",
+    "h": "393967e0dbe4",
+    "t": "74f970dd8b18",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.several_engines.tip": {
+    "fix": "仅保留一台，或将它们的曲轴连成一条直线",
+    "h": "515bcd932ad1",
+    "severity": "major",
+    "t": "ce5518315746",
+    "verdict": "fixed",
+    "was": "仅保留一条，或将其曲轴连接为同一直线",
+    "why": "Wrong measure word for an engine."
+  },
+  "create_engines.designer.issue.times": {
+    "by": "claude",
+    "h": "ecdd9342752c",
+    "t": "ecdd9342752c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.too_big.tip": {
+    "by": "claude",
+    "h": "c0b7738dc728",
+    "t": "356022e65a83",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.uneven": {
+    "by": "claude",
+    "h": "e500179a0793",
+    "t": "c7037d89e6ee",
     "verdict": "ok"
   },
   "create_engines.designer.link.no_belt": {
@@ -2278,6 +2455,24 @@
     "h": "d05074d07e0b",
     "t": "f5c61cb336c4",
     "verdict": "ok"
+  },
+  "create_engines.designer.nudge.edge": {
+    "fix": "结构已到达设计台边缘",
+    "h": "a15a97e21651",
+    "severity": "critical",
+    "t": "09e9a8df3ebb",
+    "verdict": "fixed",
+    "was": "蓝图已超出设计台边缘",
+    "why": "Says the build is beyond the edge; it is at the edge."
+  },
+  "create_engines.designer.nudge.floor": {
+    "fix": "结构中有方块立在地面上，因此无法抬升",
+    "h": "f4473b456209",
+    "severity": "major",
+    "t": "3f630435e446",
+    "verdict": "fixed",
+    "was": "蓝图中存在处于地面上的结构，因此无法抬升",
+    "why": "The build is 结构, not a blueprint."
   },
   "create_engines.designer.packed": {
     "by": "claude",
@@ -2618,6 +2813,78 @@
     "t": "998280cadf36",
     "verdict": "ok"
   },
+  "create_engines.designer.screen.pad.away": {
+    "fix": "向远处移动结构 (Ctrl+上)",
+    "h": "731fc92b31ee",
+    "severity": "critical",
+    "t": "1f08c43a559e",
+    "verdict": "fixed",
+    "was": "远离蓝图 (Ctrl+上)",
+    "why": "Says to move away from the blueprint instead of moving the build away."
+  },
+  "create_engines.designer.screen.pad.down": {
+    "fix": "降低结构 (Ctrl+Page Down)",
+    "h": "7e49b08f41df",
+    "severity": "major",
+    "t": "54a922f15163",
+    "verdict": "fixed",
+    "was": "降低蓝图 (Ctrl+Page Down)",
+    "why": "The build is 结构, not a blueprint."
+  },
+  "create_engines.designer.screen.pad.left": {
+    "fix": "向左移动结构 (Ctrl+左)",
+    "h": "3005aec97c64",
+    "severity": "major",
+    "t": "6087f30d3881",
+    "verdict": "fixed",
+    "was": "向左移动蓝图 (Ctrl+左)",
+    "why": "The build is 结构, not a blueprint."
+  },
+  "create_engines.designer.screen.pad.right": {
+    "fix": "向右移动结构 (Ctrl+右)",
+    "h": "f571f1016ee8",
+    "severity": "major",
+    "t": "63bb6e126768",
+    "verdict": "fixed",
+    "was": "向右移动蓝图 (Ctrl+右)",
+    "why": "The build is 结构, not a blueprint."
+  },
+  "create_engines.designer.screen.pad.toward": {
+    "fix": "向近处移动结构 (Ctrl+下)",
+    "h": "dd4d125289cb",
+    "severity": "critical",
+    "t": "97ca10936f3d",
+    "verdict": "fixed",
+    "was": "靠近蓝图 (Ctrl+下)",
+    "why": "Says to approach the blueprint instead of moving the build closer."
+  },
+  "create_engines.designer.screen.pad.turn_left": {
+    "fix": "逆时针旋转结构 (Ctrl+Shift+R)",
+    "h": "7f9958701698",
+    "severity": "major",
+    "t": "25d535e24b7b",
+    "verdict": "fixed",
+    "was": "逆时针旋转蓝图 (Ctrl+Shift+R)",
+    "why": "The build is 结构, not a blueprint."
+  },
+  "create_engines.designer.screen.pad.turn_right": {
+    "fix": "顺时针旋转结构 (Ctrl+R)",
+    "h": "736903a17fc6",
+    "severity": "major",
+    "t": "c3c03213efb0",
+    "verdict": "fixed",
+    "was": "顺时针旋转蓝图 (Ctrl+R)",
+    "why": "The build is 结构, not a blueprint."
+  },
+  "create_engines.designer.screen.pad.up": {
+    "fix": "抬升结构 (Ctrl+Page Up)",
+    "h": "83c6fe4500fe",
+    "severity": "major",
+    "t": "87bd52945133",
+    "verdict": "fixed",
+    "was": "抬升蓝图 (Ctrl+Page Up)",
+    "why": "The build is 结构, not a blueprint."
+  },
   "create_engines.designer.screen.per_minute": {
     "by": "claude",
     "h": "7ffb6eb82c29",
@@ -2652,6 +2919,18 @@
     "by": "claude",
     "h": "df0fe79898ef",
     "t": "d7bfe7b5055c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problem": {
+    "by": "claude",
+    "h": "41ac3c60fa5b",
+    "t": "bf1fcb2eea1c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problems": {
+    "by": "claude",
+    "h": "b673243d20f2",
+    "t": "22192ecca43b",
     "verdict": "ok"
   },
   "create_engines.designer.screen.record": {
@@ -3341,6 +3620,12 @@
     "t": "9f81742d2299",
     "verdict": "ok"
   },
+  "create_engines.display.service.none": {
+    "by": "claude",
+    "h": "93e3f2a90255",
+    "t": "2514e05b04ce",
+    "verdict": "ok"
+  },
   "create_engines.display.sump.coolant": {
     "by": "claude",
     "h": "c0b1571afcfe",
@@ -3469,6 +3754,12 @@
     "verdict": "fixed",
     "was": "引擎马力",
     "why": "Engine is 发动机 in most lines; 引擎 is inconsistent."
+  },
+  "create_engines.display_source.engine_service": {
+    "by": "claude",
+    "h": "b91505602419",
+    "t": "3145b1dc0943",
+    "verdict": "ok"
   },
   "create_engines.display_source.engine_smoothness": {
     "fix": "发动机平顺度",
@@ -5276,6 +5567,12 @@
     "t": "7af92a1999e4",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack.part": {
+    "by": "claude",
+    "h": "ac46807f70d6",
+    "t": "7beeeb8586c8",
+    "verdict": "ok"
+  },
   "create_engines.goggles.pack.refused": {
     "fix": "该设计未包含正常运转的发动机，因此闲置不工作",
     "h": "0389ab426daa",
@@ -5284,6 +5581,18 @@
     "verdict": "fixed",
     "was": "该设计未包含正常运转的发动机，处于怠速状态",
     "why": "Said the engine idles; it does nothing."
+  },
+  "create_engines.goggles.pack.service": {
+    "by": "claude",
+    "h": "ccf0cc5b74c4",
+    "t": "dbe279993943",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service.more": {
+    "by": "claude",
+    "h": "2c4c48290495",
+    "t": "12aadddca8a7",
+    "verdict": "ok"
   },
   "create_engines.goggles.pack.stopped": {
     "by": "claude",
@@ -5295,6 +5604,30 @@
     "by": "claude",
     "h": "eb1249093a79",
     "t": "c74314aca01c",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control": {
+    "by": "claude",
+    "h": "4091dffd71e0",
+    "t": "5c70fa33fd09",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.no_pack": {
+    "by": "claude",
+    "h": "6ebf6d256107",
+    "t": "0f0664f4f577",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.none": {
+    "by": "claude",
+    "h": "aa1fbbfb55bb",
+    "t": "668efb1752a3",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.parts": {
+    "by": "claude",
+    "h": "d39f1ccbeaf2",
+    "t": "18627924dc3b",
     "verdict": "ok"
   },
   "create_engines.goggles.part_of_engine": {
@@ -6251,6 +6584,12 @@
     "was": "%1$s  温度较高",
     "why": "the earlier reading was more accurate"
   },
+  "create_engines.goggles.terminals": {
+    "by": "claude",
+    "h": "d93c0d0ba129",
+    "t": "c7681aeb9aa8",
+    "verdict": "ok"
+  },
   "create_engines.goggles.throttle": {
     "by": "claude",
     "h": "911004c06065",
@@ -6782,6 +7121,24 @@
     "t": "bc67a3e0f77e",
     "verdict": "ok"
   },
+  "create_engines.pack.dial": {
+    "by": "claude",
+    "h": "5d0ab198fb19",
+    "t": "f7aad491e8e9",
+    "verdict": "ok"
+  },
+  "create_engines.pack.dial.more": {
+    "by": "claude",
+    "h": "76114a08f471",
+    "t": "d7318c50e9ea",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.dials": {
+    "by": "claude",
+    "h": "b7a26ed4fde3",
+    "t": "bd566afd883a",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.fluids": {
     "by": "claude",
     "h": "6a9a4fadd617",
@@ -6806,6 +7163,15 @@
     "t": "24f2aa1bdc23",
     "verdict": "ok"
   },
+  "create_engines.pack.help.look": {
+    "fix": "工程师护目镜：佩戴时看向部件即可读取其信息",
+    "h": "878173a0a738",
+    "severity": "major",
+    "t": "84b4f5b99633",
+    "verdict": "fixed",
+    "was": "工程师眼镜：佩戴时看向部件即可读取其信息",
+    "why": "Create calls them 工程师护目镜."
+  },
   "create_engines.pack.help.parts": {
     "by": "claude",
     "h": "09e778f9dce3",
@@ -6813,15 +7179,24 @@
     "verdict": "ok"
   },
   "create_engines.pack.help.redstone": {
-    "by": "claude",
-    "h": "b9c40b28bb62",
-    "t": "f22142027fc6",
-    "verdict": "ok"
+    "fix": "红石：将封装控制器贴合发动机放置，用其旋钮设定要控制的项目，并向控制器供电",
+    "h": "55c9beeab2f2",
+    "severity": "major",
+    "t": "65a948de7188",
+    "verdict": "fixed",
+    "was": "红石：将封装控制器贴合发动机放置，在其仪表盘上设置要控制的项目，并向控制器供电",
+    "why": "The dial is a 旋钮, not a dashboard."
   },
   "create_engines.pack.help.running": {
     "by": "claude",
     "h": "b42b2b8585e2",
     "t": "b58f6cf30169",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.service": {
+    "by": "claude",
+    "h": "8d03c08f09b8",
+    "t": "a26a0bedfb2a",
     "verdict": "ok"
   },
   "create_engines.pack.help.shaft": {
@@ -6854,6 +7229,18 @@
     "t": "668f5949ea35",
     "verdict": "ok"
   },
+  "create_engines.pack.need.no_piston": {
+    "by": "claude",
+    "h": "7a20cfed17ae",
+    "t": "63ca02881d2a",
+    "verdict": "ok"
+  },
+  "create_engines.pack.need.no_rod": {
+    "by": "claude",
+    "h": "860d971b0647",
+    "t": "2c875db6945f",
+    "verdict": "ok"
+  },
   "create_engines.pack.place.blocked": {
     "by": "claude",
     "h": "4fea036d1f12",
@@ -6871,6 +7258,33 @@
     "h": "08df558d78c3",
     "t": "771f39a90840",
     "verdict": "ok"
+  },
+  "create_engines.pack.service.done": {
+    "by": "claude",
+    "h": "0884333cf479",
+    "t": "6c90b4722be7",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.left": {
+    "by": "claude",
+    "h": "85b06087bc21",
+    "t": "a7ea368b3232",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.nothing": {
+    "by": "claude",
+    "h": "b76854bb3fe3",
+    "t": "c47d11b905a0",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.seized": {
+    "fix": "卡死的活塞必须先用检修套件敲出",
+    "h": "452dd4ed6f67",
+    "severity": "major",
+    "t": "bbf1a789e13e",
+    "verdict": "fixed",
+    "was": "卡死抱轴的活塞必须先用检修套件敲出",
+    "why": "抱轴 is a seized bearing, not a seized piston."
   },
   "create_engines.pack.unpack.blocked": {
     "by": "claude",
@@ -6904,6 +7318,57 @@
     "verdict": "fixed",
     "was": "以完整尺寸放置发动机：%1$s 个方块",
     "why": "Shown after unpacking: it reports, it does not ask."
+  },
+  "create_engines.pack_control.compression_brake": {
+    "by": "claude",
+    "h": "144905a5379b",
+    "t": "7af1a8cab698",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.exhaust_brake": {
+    "by": "claude",
+    "h": "01fe92377205",
+    "t": "e280bf84284c",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.fuel_cut": {
+    "fix": "断油",
+    "h": "2de6fdad2ba3",
+    "severity": "minor",
+    "t": "085ed800b5a3",
+    "verdict": "fixed",
+    "was": "切断燃料",
+    "why": "The goggles already call a fuel cut 断油."
+  },
+  "create_engines.pack_control.governor": {
+    "by": "claude",
+    "h": "061a401b2dc9",
+    "t": "fa82210ccf0d",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.nitrous": {
+    "by": "claude",
+    "h": "317e6c32017d",
+    "t": "f2549b33d0ec",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.supercharger": {
+    "by": "claude",
+    "h": "91939b1800bb",
+    "t": "a464812d6bd6",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "d7a7deddf3af",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.turbo": {
+    "by": "claude",
+    "h": "a37208b7fa21",
+    "t": "c046f52bf6f4",
+    "verdict": "ok"
   },
   "create_engines.part.needs_injector": {
     "by": "claude",
@@ -7183,8 +7648,8 @@
   },
   "create_engines.ponder.benchtop_designer.text_2": {
     "by": "claude",
-    "h": "6dd3bbf6a030",
-    "t": "c82ebee4c64e",
+    "h": "ed35f2d0e856",
+    "t": "619c324a43e3",
     "verdict": "ok"
   },
   "create_engines.ponder.black_box.header": {
@@ -9060,10 +9525,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.packed_engine.text_5": {
-    "by": "claude",
-    "h": "c071ff3544e4",
-    "t": "5dcfccef092e",
-    "verdict": "ok"
+    "fix": "红石信号通过贴合放置的封装控制器输入：用其旋钮选择要控制的项目，例如节气门或断油。机油和冷却液可从任意面注入；燃料从设计中管道延伸至边缘的位置注入，若无管道则可从任意位置注入。",
+    "h": "99a751dddefe",
+    "severity": "major",
+    "t": "a7e5025eab84",
+    "verdict": "fixed",
+    "was": "红石信号通过贴合放置的封装控制器输入：其仪表盘可选择要控制的项目，包括节气门或切断燃料。油和冷却液可从任意面注入；燃料从设计图中管道延伸至边缘的位置注入，若无管道则可从任意位置注入。",
+    "why": "The dial is a 旋钮 and a fuel cut is 断油."
   },
   "create_engines.ponder.packed_engine.text_6": {
     "by": "claude",
@@ -9888,10 +10356,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_3": {
-    "by": "claude",
-    "h": "1654b76fa367",
-    "t": "7817581e8f48",
-    "verdict": "ok"
+    "fix": "通过数值面板设置的怠速限位，决定了无信号时节气门保持的开度：从 0%% 到 100%%，步长为 5%%，初始为 20%%。调高可获得强劲怠速，调低则较弱，设为 0%% 会在无信号时使发动机熄火。",
+    "h": "f7ce41b7b8cd",
+    "severity": "major",
+    "t": "23532bf337d9",
+    "verdict": "fixed",
+    "was": "通过数值面板设置的怠速止动位，决定了无信号时节气门保持的开度：从 0%% 到 100%%，步长为 5%%，初始为 20%%。调高可获得强劲怠速，调低则较弱，设为 0%% 会在无信号时使发动机熄火。",
+    "why": "Idle Stop must match the label on the value panel."
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
@@ -10553,6 +11024,15 @@
     "was": "在柴油发动机上，磨损的涡轮可能将机油泄漏到进气口。发动机燃烧机油，导致转速超过调速器的限制：通过将节气门调整到最低怠速位置或破坏进气口来减少进气。",
     "why": "take the intake apart"
   },
+  "create_engines.ponder.wear_and_tear.text_16": {
+    "fix": "旧部件可在粉碎轮上粉碎以回收部分材料。用鼓风机清洗发动机废料可获得铁。磨损的部件回收产出较少，断裂连杆的残骸或报废缸盖同样可以被粉碎。",
+    "h": "4e734b98636e",
+    "severity": "major",
+    "t": "cffed04a94bd",
+    "verdict": "fixed",
+    "was": "旧部件可在粉碎轮上粉碎以回收部分材料。用风扇冲洗发动机废料可获得铁。磨损的部件回收产出较少，断裂连杆的残骸或报废缸盖同样可以被粉碎。",
+    "why": "Create calls the Encased Fan 鼓风机."
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "by": "claude",
     "h": "5cdd8fdcd658",
@@ -10716,6 +11196,18 @@
     "by": "claude",
     "h": "e5b8d606b450",
     "t": "44432f7034a3",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.negative": {
+    "by": "claude",
+    "h": "9f7bdabb344d",
+    "t": "58198d7807c1",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.positive": {
+    "by": "claude",
+    "h": "14e9f4e33cfe",
+    "t": "e4c3f4aa15c0",
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.blocked": {
@@ -11456,6 +11948,12 @@
     "t": "8da97ddda990",
     "verdict": "ok"
   },
+  "create_engines.value.pack_control": {
+    "by": "claude",
+    "h": "799c26913574",
+    "t": "4f51d0285e88",
+    "verdict": "ok"
+  },
   "create_engines.value.replay": {
     "by": "claude",
     "h": "c8dae6371b33",
@@ -11816,10 +12314,28 @@
     "t": "5ae6da453f3f",
     "verdict": "ok"
   },
+  "item.create_engines.engine_scrap": {
+    "by": "claude",
+    "h": "276e898b5cd4",
+    "t": "cb2d084fe71d",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_wreckage": {
+    "by": "claude",
+    "h": "2d466acbfd20",
+    "t": "d4e6fff2617a",
+    "verdict": "ok"
+  },
   "item.create_engines.ethanol_bucket": {
     "by": "claude",
     "h": "4eb28809a377",
     "t": "a584da676c38",
+    "verdict": "ok"
+  },
+  "item.create_engines.fifth_pack_casing": {
+    "by": "claude",
+    "h": "86635feb5d11",
+    "t": "32ee2c052fdf",
     "verdict": "ok"
   },
   "item.create_engines.forged_piston": {
@@ -11948,6 +12464,12 @@
     "t": "56f6231fc9f4",
     "verdict": "ok"
   },
+  "item.create_engines.ninth_pack_casing": {
+    "by": "claude",
+    "h": "98ef93a17242",
+    "t": "5df0a4e8d91b",
+    "verdict": "ok"
+  },
   "item.create_engines.nitre": {
     "by": "claude",
     "h": "6c69ae5be284",
@@ -12026,6 +12548,12 @@
     "t": "6611ce0bb134",
     "verdict": "ok"
   },
+  "item.create_engines.scrapped_head": {
+    "by": "claude",
+    "h": "c0f58813664a",
+    "t": "1267c713eb76",
+    "verdict": "ok"
+  },
   "item.create_engines.service_kit": {
     "by": "claude",
     "h": "9809f15bd1bd",
@@ -12062,6 +12590,12 @@
     "t": "f19746e4c16d",
     "verdict": "ok"
   },
+  "item.create_engines.third_pack_casing": {
+    "by": "claude",
+    "h": "5c84d90e3c86",
+    "t": "d25315de19e9",
+    "verdict": "ok"
+  },
   "item.create_engines.timing_tool": {
     "by": "claude",
     "h": "9b0aa8cc1dee",
@@ -12088,8 +12622,8 @@
   },
   "itemGroup.create_engines.section.airflow": {
     "by": "claude",
-    "h": "2f183817f623",
-    "t": "ffbe1e9cda0b",
+    "h": "e2a68c62e36b",
+    "t": "4fd8ebc9a059",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.casings": {
@@ -12102,6 +12636,12 @@
     "by": "claude",
     "h": "8e75ebbdb215",
     "t": "5a0d47438ef5",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.exhaust": {
+    "by": "claude",
+    "h": "f34c07391a4e",
+    "t": "c5db6f351451",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.fuel": {
@@ -12122,11 +12662,20 @@
     "t": "794ad48cc8e4",
     "verdict": "ok"
   },
-  "itemGroup.create_engines.section.tools": {
+  "itemGroup.create_engines.section.power": {
     "by": "claude",
-    "h": "c0e7836bfb62",
-    "t": "94ff0461c8ee",
+    "h": "8c350fbdb22d",
+    "t": "f7aed964fe29",
     "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "fix": "工具与封装发动机",
+    "h": "2a677689898b",
+    "severity": "critical",
+    "t": "4e26dceed5b8",
+    "verdict": "fixed",
+    "was": "工具与组件",
+    "why": "Packs are Packed Engines, not components."
   },
   "plugin_create_engines": {
     "by": "claude",
@@ -12228,6 +12777,12 @@
     "by": "claude",
     "h": "0bdc4f9f8c89",
     "t": "858584ee3186",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.governor_whirr": {
+    "by": "claude",
+    "h": "385f9747db9b",
+    "t": "6591fd17382f",
     "verdict": "ok"
   },
   "subtitles.create_engines.head_warp": {

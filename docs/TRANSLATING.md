@@ -277,17 +277,17 @@ Seven languages ship, all machine translated, mostly with Gemini (`gemini-3.5-fl
 
 | Language | Shipped lines | Judged right | Corrected by the audit | Waiting |
 |---|---|---|---|---|
-| Russian (`ru_ru`) | 1921 | 1717 | 204 | none |
-| Simplified Chinese (`zh_cn`) | 1921 | 1662 | 259 | none |
-| Turkish (`tr_tr`) | 1921 | 1711 | 210 | none |
-| Brazilian Portuguese (`pt_br`) | 1921 | 1741 | 180 | none |
-| Spanish (`es_es`) | 1921 | 1689 | 232 | none |
-| French (`fr_fr`) | 1921 | 1804 | 117 | none |
-| Arabic (`ar_sa`) | 1921 | 1804 | 117 | none |
+| Russian (`ru_ru`) | 2014 | 1782 | 232 | none |
+| Simplified Chinese (`zh_cn`) | 2014 | 1728 | 286 | none |
+| Turkish (`tr_tr`) | 2014 | 1786 | 228 | none |
+| Brazilian Portuguese (`pt_br`) | 2014 | 1818 | 196 | none |
+| Spanish (`es_es`) | 2014 | 1761 | 253 | none |
+| French (`fr_fr`) | 2014 | 1882 | 132 | none |
+| Arabic (`ar_sa`) | 2014 | 1876 | 138 | none |
 
 The counts come from `python tools/translate.py --audit report`; run it for today's figures. Lines added since the first
-Gemini run were translated by a local `translategemma:12b` (2026-12-11) or by `gemini-3.5-flash` (2026-12-27), and audited the
-same way.
+Gemini run were translated by a local `translategemma:12b` (2026-12-11) or by `gemini-3.5-flash` (2026-12-27 and 2027-01-02),
+and audited the same way.
 
 What the audits taught the harness is in `translations/glossary.json` (for example Turkish "sneak" is always `çömel`, friction
 "drag" is `sürtünme`, "valve" is `supap`; Russian "Wood Liquor" is `щелок`). The faults found most

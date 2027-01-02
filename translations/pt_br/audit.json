@@ -634,8 +634,8 @@
   },
   "advancement.create_engines.power.pocket_power.desc": {
     "by": "claude",
-    "h": "5e423e626b90",
-    "t": "8c598abed2c1",
+    "h": "999de2f04821",
+    "t": "9feaa5246100",
     "verdict": "ok"
   },
   "advancement.create_engines.power.power_plant": {
@@ -1346,6 +1346,15 @@
     "t": "18f31b427394",
     "verdict": "ok"
   },
+  "block.create_engines.pack_controller": {
+    "fix": "Controlador de Motor Compactado",
+    "h": "77ade41ab597",
+    "severity": "major",
+    "t": "5abd19ba32af",
+    "verdict": "fixed",
+    "was": "Controlador do Bloco",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
+  },
   "block.create_engines.packed_engine": {
     "by": "claude",
     "h": "086dda613864",
@@ -1959,15 +1968,18 @@
     "verdict": "ok"
   },
   "create_engines.designer.help.dial": {
-    "by": "claude",
-    "h": "e59dafb58eb5",
-    "t": "b16cf399a2e3",
-    "verdict": "ok"
+    "fix": "Ajuste um mostrador, Tab para o próximo",
+    "h": "ee68c30bd970",
+    "severity": "minor",
+    "t": "67a1d5297fc8",
+    "verdict": "fixed",
+    "was": "Ajuste um seletor, Tab para o próximo",
+    "why": "The mod calls this setting by another word elsewhere."
   },
   "create_engines.designer.help.dial.key": {
     "by": "claude",
-    "h": "e2293163b5a7",
-    "t": "4be4b9cd00ec",
+    "h": "09ada43c2ece",
+    "t": "fb28a5a3cb91",
     "verdict": "ok"
   },
   "create_engines.designer.help.heading.building": {
@@ -2063,6 +2075,18 @@
     "t": "90ddf1963abb",
     "verdict": "ok"
   },
+  "create_engines.designer.help.nudge": {
+    "by": "claude",
+    "h": "1643e27478b5",
+    "t": "13bab45d0593",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.nudge.key": {
+    "by": "claude",
+    "h": "fbbcbba73fe5",
+    "t": "46f19e00e40d",
+    "verdict": "ok"
+  },
   "create_engines.designer.help.pick": {
     "by": "claude",
     "h": "d5669dddcaa3",
@@ -2085,6 +2109,18 @@
     "by": "claude",
     "h": "870ebb5b8dcd",
     "t": "95faec3ad31a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems": {
+    "by": "claude",
+    "h": "2058484fa82c",
+    "t": "402fc7fe958e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems.key": {
+    "by": "claude",
+    "h": "80edd936a5d7",
+    "t": "e9906fa2e071",
     "verdict": "ok"
   },
   "create_engines.designer.help.row": {
@@ -2125,14 +2161,14 @@
   },
   "create_engines.designer.help.turn": {
     "by": "claude",
-    "h": "ce2a9c8e378d",
-    "t": "243e84868740",
+    "h": "3760878f00b0",
+    "t": "2de74a52d533",
     "verdict": "ok"
   },
   "create_engines.designer.help.turn.key": {
     "by": "claude",
-    "h": "8c2574892063",
-    "t": "8c2574892063",
+    "h": "30eaa1d817e9",
+    "t": "30eaa1d817e9",
     "verdict": "ok"
   },
   "create_engines.designer.help.undo": {
@@ -2157,6 +2193,138 @@
     "by": "claude",
     "h": "2ba366c73a8b",
     "t": "7190701d66e5",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.find": {
+    "by": "claude",
+    "h": "257e42adc282",
+    "t": "9db24b2caf14",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.hot": {
+    "fix": "Perde potência por causa do calor",
+    "h": "cd3892867b56",
+    "severity": "major",
+    "t": "760ad744c3d1",
+    "verdict": "fixed",
+    "was": "Perde potência para o calor",
+    "why": "Said the power is lost to the heat, not because of it."
+  },
+  "create_engines.designer.issue.loose_blocks.tip": {
+    "by": "claude",
+    "h": "2ed9fd207eb5",
+    "t": "2d07ee8dd1c1",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.more": {
+    "by": "claude",
+    "h": "249df0691ed0",
+    "t": "ade73f9ec116",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder": {
+    "by": "claude",
+    "h": "252b088bb34c",
+    "t": "bf51a89f9caa",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder.tip": {
+    "by": "claude",
+    "h": "3e1827975c61",
+    "t": "a5ab5ba7130c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel": {
+    "by": "claude",
+    "h": "6d4c7562606a",
+    "t": "81148159811b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel.tip": {
+    "by": "claude",
+    "h": "73ed65efebfd",
+    "t": "0e9e2a61cf58",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power": {
+    "by": "claude",
+    "h": "db48532fd648",
+    "t": "fe3289adca98",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power.tip": {
+    "by": "claude",
+    "h": "434b061513b0",
+    "t": "2ade797e9735",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft": {
+    "by": "claude",
+    "h": "0c436b216064",
+    "t": "2c99de46464a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft.tip": {
+    "by": "claude",
+    "h": "10ee3bf5a0fb",
+    "t": "49f24dc01f73",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw": {
+    "by": "claude",
+    "h": "c984b3140085",
+    "t": "8cbb5a57da0e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw.tip": {
+    "by": "claude",
+    "h": "daade4f3b635",
+    "t": "31fd7a64469e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "2f7f382bca37",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working.tip": {
+    "fix": "Um Cilindro fica diretamente sobre um Braço de Virabrequim, com a abertura voltada para fora, na mesma linha do virabrequim",
+    "h": "6fb63849ef62",
+    "severity": "major",
+    "t": "7de8f33bc760",
+    "verdict": "fixed",
+    "was": "Um Cilindro fica diretamente sobre um Braço de Virabrequim, com o diâmetro apontado para longe, na mesma linha do virabrequim",
+    "why": "Bore is the cylinder opening, not a diameter."
+  },
+  "create_engines.designer.issue.refused_blocks.tip": {
+    "by": "claude",
+    "h": "393967e0dbe4",
+    "t": "7b27397f74bd",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.several_engines.tip": {
+    "by": "claude",
+    "h": "515bcd932ad1",
+    "t": "954d8303ea6b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.times": {
+    "by": "claude",
+    "h": "ecdd9342752c",
+    "t": "ecdd9342752c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.too_big.tip": {
+    "by": "claude",
+    "h": "c0b7738dc728",
+    "t": "c929645b7692",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.uneven": {
+    "by": "claude",
+    "h": "e500179a0793",
+    "t": "4a78d7d23b50",
     "verdict": "ok"
   },
   "create_engines.designer.link.no_belt": {
@@ -2199,6 +2367,21 @@
     "by": "claude",
     "h": "d05074d07e0b",
     "t": "29a29fb43524",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.edge": {
+    "fix": "A estrutura está na borda do projetista",
+    "h": "a15a97e21651",
+    "severity": "critical",
+    "t": "f9b402449a2c",
+    "verdict": "fixed",
+    "was": "A estrutura está na borda do projetor",
+    "why": "projetor is a projector; the block is the Projetista."
+  },
+  "create_engines.designer.nudge.floor": {
+    "by": "claude",
+    "h": "f4473b456209",
+    "t": "bf001c0addc0",
     "verdict": "ok"
   },
   "create_engines.designer.packed": {
@@ -2528,6 +2711,54 @@
     "t": "60be7a7e126c",
     "verdict": "ok"
   },
+  "create_engines.designer.screen.pad.away": {
+    "by": "claude",
+    "h": "731fc92b31ee",
+    "t": "f3b08e5f2136",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.down": {
+    "by": "claude",
+    "h": "7e49b08f41df",
+    "t": "fb996211a96f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.left": {
+    "by": "claude",
+    "h": "3005aec97c64",
+    "t": "7605265f089d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.right": {
+    "by": "claude",
+    "h": "f571f1016ee8",
+    "t": "5b0eee184aff",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.toward": {
+    "by": "claude",
+    "h": "dd4d125289cb",
+    "t": "773df7ca5a51",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_left": {
+    "by": "claude",
+    "h": "7f9958701698",
+    "t": "f767620efa04",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.turn_right": {
+    "by": "claude",
+    "h": "736903a17fc6",
+    "t": "c93f5069bc53",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.pad.up": {
+    "by": "claude",
+    "h": "83c6fe4500fe",
+    "t": "b1a1b60b8d4b",
+    "verdict": "ok"
+  },
   "create_engines.designer.screen.per_minute": {
     "by": "claude",
     "h": "7ffb6eb82c29",
@@ -2562,6 +2793,18 @@
     "by": "claude",
     "h": "df0fe79898ef",
     "t": "17637813d50e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problem": {
+    "by": "claude",
+    "h": "41ac3c60fa5b",
+    "t": "73c52c4d191e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problems": {
+    "by": "claude",
+    "h": "b673243d20f2",
+    "t": "8b8fe8002be4",
     "verdict": "ok"
   },
   "create_engines.designer.screen.record": {
@@ -3248,6 +3491,12 @@
     "t": "9f81742d2299",
     "verdict": "ok"
   },
+  "create_engines.display.service.none": {
+    "by": "claude",
+    "h": "93e3f2a90255",
+    "t": "99e5028a2a87",
+    "verdict": "ok"
+  },
   "create_engines.display.sump.coolant": {
     "fix": "Arrefecimento %1$s mB",
     "h": "c0b1571afcfe",
@@ -3363,6 +3612,12 @@
     "by": "claude",
     "h": "79b8e44db33f",
     "t": "df557a873dbe",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.engine_service": {
+    "by": "claude",
+    "h": "b91505602419",
+    "t": "845b4744eafe",
     "verdict": "ok"
   },
   "create_engines.display_source.engine_smoothness": {
@@ -5129,6 +5384,12 @@
     "t": "6b161d7c4f1b",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack.part": {
+    "by": "claude",
+    "h": "ac46807f70d6",
+    "t": "f0e2ab565bc4",
+    "verdict": "ok"
+  },
   "create_engines.goggles.pack.refused": {
     "fix": "O projeto não contém um motor funcional, portanto fica sem funcionar",
     "h": "0389ab426daa",
@@ -5137,6 +5398,18 @@
     "verdict": "fixed",
     "was": "O projeto não contém um motor funcional, portanto permanece em marcha lenta",
     "why": "Said the engine idles; it does nothing."
+  },
+  "create_engines.goggles.pack.service": {
+    "by": "claude",
+    "h": "ccf0cc5b74c4",
+    "t": "04cf0f3fcb7b",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service.more": {
+    "by": "claude",
+    "h": "2c4c48290495",
+    "t": "032d6a3f8467",
+    "verdict": "ok"
   },
   "create_engines.goggles.pack.stopped": {
     "by": "claude",
@@ -5148,6 +5421,33 @@
     "by": "claude",
     "h": "eb1249093a79",
     "t": "7ae75474be78",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control": {
+    "fix": "Controlador de Motor Compactado: %1$s",
+    "h": "4091dffd71e0",
+    "severity": "major",
+    "t": "b40957263c81",
+    "verdict": "fixed",
+    "was": "Controlador do Bloco: %1$s",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
+  },
+  "create_engines.goggles.pack_control.no_pack": {
+    "by": "claude",
+    "h": "6ebf6d256107",
+    "t": "64f59085038e",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.none": {
+    "by": "claude",
+    "h": "aa1fbbfb55bb",
+    "t": "d3206e0dcfca",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.parts": {
+    "by": "claude",
+    "h": "d39f1ccbeaf2",
+    "t": "1e060ab727af",
     "verdict": "ok"
   },
   "create_engines.goggles.part_of_engine": {
@@ -6104,6 +6404,12 @@
     "t": "a49effdf315c",
     "verdict": "ok"
   },
+  "create_engines.goggles.terminals": {
+    "by": "claude",
+    "h": "d93c0d0ba129",
+    "t": "8cf1bbbcf8f7",
+    "verdict": "ok"
+  },
   "create_engines.goggles.throttle": {
     "fix": "Corpo de Borboleta",
     "h": "911004c06065",
@@ -6629,6 +6935,24 @@
     "t": "1c96c9b90e00",
     "verdict": "ok"
   },
+  "create_engines.pack.dial": {
+    "by": "claude",
+    "h": "5d0ab198fb19",
+    "t": "55e4e275b3e1",
+    "verdict": "ok"
+  },
+  "create_engines.pack.dial.more": {
+    "by": "claude",
+    "h": "76114a08f471",
+    "t": "1a6b736b1c83",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.dials": {
+    "by": "claude",
+    "h": "b7a26ed4fde3",
+    "t": "067dec34f637",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.fluids": {
     "by": "claude",
     "h": "6a9a4fadd617",
@@ -6653,6 +6977,12 @@
     "t": "562df9e366d7",
     "verdict": "ok"
   },
+  "create_engines.pack.help.look": {
+    "by": "claude",
+    "h": "878173a0a738",
+    "t": "7a7ad35dd1bf",
+    "verdict": "ok"
+  },
   "create_engines.pack.help.parts": {
     "by": "claude",
     "h": "09e778f9dce3",
@@ -6660,10 +6990,13 @@
     "verdict": "ok"
   },
   "create_engines.pack.help.redstone": {
-    "by": "claude",
-    "h": "b9c40b28bb62",
-    "t": "2d7b404294cb",
-    "verdict": "ok"
+    "fix": "Redstone: coloque um Controlador de Motor Compactado encostado nele, defina o que ele controla no mostrador e energize o controlador",
+    "h": "55c9beeab2f2",
+    "severity": "major",
+    "t": "8824d1fdf0ad",
+    "verdict": "fixed",
+    "was": "Redstone: coloque um Controlador do Bloco encostado nele, defina o que ele controla no seletor e energize o controlador",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
   },
   "create_engines.pack.help.running": {
     "fix": "Em funcionamento. Se apagar, ficar sem combustível ou afundar na água, seu Motor de Partida precisará acioná-lo novamente",
@@ -6673,6 +7006,12 @@
     "verdict": "fixed",
     "was": "Em funcionamento. Se parar, ficar sem combustível ou afundar na água, seu Motor de Partida precisará acioná-lo novamente",
     "why": "The mod's word for stalling is 'apagar'."
+  },
+  "create_engines.pack.help.service": {
+    "by": "claude",
+    "h": "8d03c08f09b8",
+    "t": "7c055494d846",
+    "verdict": "ok"
   },
   "create_engines.pack.help.shaft": {
     "by": "claude",
@@ -6707,6 +7046,18 @@
     "was": "Descompactar: agache e use a chave-inglesa. Ele precisa de %1$s x %2$s x %3$s blocos se estendendo a partir de você; segure uma chave-inglesa nele para ver onde",
     "why": "'Away from you', not 'starting at you'."
   },
+  "create_engines.pack.need.no_piston": {
+    "by": "claude",
+    "h": "7a20cfed17ae",
+    "t": "00cbf2b0d8bf",
+    "verdict": "ok"
+  },
+  "create_engines.pack.need.no_rod": {
+    "by": "claude",
+    "h": "860d971b0647",
+    "t": "7e970d0012f4",
+    "verdict": "ok"
+  },
   "create_engines.pack.place.blocked": {
     "by": "claude",
     "h": "4fea036d1f12",
@@ -6723,6 +7074,30 @@
     "by": "claude",
     "h": "08df558d78c3",
     "t": "5e4ebc383e6e",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.done": {
+    "by": "claude",
+    "h": "0884333cf479",
+    "t": "2e02ae75c2bc",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.left": {
+    "by": "claude",
+    "h": "85b06087bc21",
+    "t": "490aaf76c4c7",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.nothing": {
+    "by": "claude",
+    "h": "b76854bb3fe3",
+    "t": "bd3991fe963a",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.seized": {
+    "by": "claude",
+    "h": "452dd4ed6f67",
+    "t": "98f9c6212b36",
     "verdict": "ok"
   },
   "create_engines.pack.unpack.blocked": {
@@ -6757,6 +7132,57 @@
     "verdict": "fixed",
     "was": "Posicione o motor em seu tamanho completo: %1$s blocos",
     "why": "Shown after unpacking: it reports, it does not ask."
+  },
+  "create_engines.pack_control.compression_brake": {
+    "by": "claude",
+    "h": "144905a5379b",
+    "t": "6a7d0a2e6ddb",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.exhaust_brake": {
+    "by": "claude",
+    "h": "01fe92377205",
+    "t": "fa41c7ec49e2",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.fuel_cut": {
+    "by": "claude",
+    "h": "2de6fdad2ba3",
+    "t": "80ebc4f9472d",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.governor": {
+    "by": "claude",
+    "h": "061a401b2dc9",
+    "t": "e78baa8ba4ec",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.nitrous": {
+    "fix": "Nitroso",
+    "h": "317e6c32017d",
+    "severity": "major",
+    "t": "d0077413f8fa",
+    "verdict": "fixed",
+    "was": "Nitro",
+    "why": "The mod calls this setting by another word elsewhere."
+  },
+  "create_engines.pack_control.supercharger": {
+    "by": "claude",
+    "h": "91939b1800bb",
+    "t": "c529ef783fcb",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "9c16117ecfb7",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.turbo": {
+    "by": "claude",
+    "h": "a37208b7fa21",
+    "t": "b1fdf1ece0be",
+    "verdict": "ok"
   },
   "create_engines.part.needs_injector": {
     "by": "claude",
@@ -7044,10 +7470,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.benchtop_designer.text_2": {
-    "by": "claude",
-    "h": "6dd3bbf6a030",
-    "t": "6a8231a781ff",
-    "verdict": "ok"
+    "fix": "Use-o com a mão vazia para construir um motor diretamente no projetista, e agache para mudar o tamanho: um terço, um quinto ou um nono. Apenas um motor é compactado por vez, e qualquer coisa que não faça parte dele é recusada, com os blocos listados.",
+    "h": "ed35f2d0e856",
+    "severity": "critical",
+    "t": "9d0a74301ea6",
+    "verdict": "fixed",
+    "was": "Use-o com a mão vazia para construir um motor diretamente no projetor, e agache para mudar o tamanho: um terço, um quinto ou um nono. Apenas um motor é compactado por vez, e qualquer coisa que não faça parte dele é recusada, com os blocos listados.",
+    "why": "projetor is a projector; the block is the Projetista."
   },
   "create_engines.ponder.black_box.header": {
     "by": "claude",
@@ -8874,10 +9303,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.packed_engine.text_5": {
-    "by": "claude",
-    "h": "c071ff3544e4",
-    "t": "bfc74795f2db",
-    "verdict": "ok"
+    "fix": "Redstone entra por um Controlador de Motor Compactado encostado nele: seu mostrador escolhe o que ele controla, como um Corpo de Borboleta ou corte de combustível. Injete óleo e líquido de arrefecimento em qualquer face, e combustível onde os tubos do projeto alcançarem a borda (ou em qualquer lugar se nenhum alcançar).",
+    "h": "99a751dddefe",
+    "severity": "major",
+    "t": "986d53476585",
+    "verdict": "fixed",
+    "was": "Redstone entra por um Controlador do Bloco encostado nele: seu seletor escolhe o que ele controla, como um Corpo de Borboleta ou corte de combustível. Injete óleo e líquido de arrefecimento em qualquer face, e combustível onde os tubos do projeto alcançarem a borda (ou em qualquer lugar se nenhum alcançar).",
+    "why": "The Pack Controller must be named for the Packed Engine it controls, the same everywhere."
   },
   "create_engines.ponder.packed_engine.text_6": {
     "by": "claude",
@@ -9618,10 +10050,13 @@
     "why": "The Throttle block is a throttle body (Corpo de Borboleta); Válvula de Borboleta is the Butterfly Valve item."
   },
   "create_engines.ponder.throttle.text_3": {
-    "by": "claude",
-    "h": "1654b76fa367",
-    "t": "8e7272a8e3c6",
-    "verdict": "ok"
+    "fix": "Seu limite de Marcha Lenta, ajustado no painel de valores, é o quanto a válvula fica aberta sem sinal: 0%% a 100%% em passos de 5%%, começando em 20%%. Defina alto para uma marcha lenta forte, baixo para uma fraca, ou 0%% para apagar o motor quando o sinal cair.",
+    "h": "f7ce41b7b8cd",
+    "severity": "major",
+    "t": "daefe7370c03",
+    "verdict": "fixed",
+    "was": "Sua Batente de Marcha Lenta, ajustada no painel de valores, é o quanto a válvula fica aberta sem sinal: 0%% a 100%% em passos de 5%%, começando em 20%%. Defina alto para uma marcha lenta forte, baixo para uma fraca, ou 0%% para apagar o motor quando o sinal cair.",
+    "why": "Wrong gender and it did not match the Idle Stop label."
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
@@ -10280,6 +10715,15 @@
     "was": "Em um diesel, um turbo gasto pode vazar seu óleo para a admissão. O motor o queima e dispara além do seu regulador: prive-o de ar com uma Válvula de Borboleta em sua menor marcha lenta, ou quebre a admissão.",
     "why": "The Throttle block is a throttle body (Corpo de Borboleta); Válvula de Borboleta is the Butterfly Valve item."
   },
+  "create_engines.ponder.wear_and_tear.text_16": {
+    "fix": "Peças antigas podem ser moídas em Rodas Moedoras para recuperar materiais. Lave a Sucata de Motor com um ventilador para obter ferro. Uma peça gasta rende menos, e os destroços de uma biela quebrada ou um cabeçote descartado também podem ser moídos.",
+    "h": "4e734b98636e",
+    "severity": "major",
+    "t": "ca1dff27d32a",
+    "verdict": "fixed",
+    "was": "Peças antigas podem ser moídas em Rodas de Esmerilhamento para recuperar materiais. Lave a Sucata de Motor com um ventilador para obter ferro. Uma peça gasta rende menos, e os destroços de uma biela quebrada ou um cabeçote descartado também podem ser moídos.",
+    "why": "Create calls the Crushing Wheel Roda Moedora."
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "by": "claude",
     "h": "5cdd8fdcd658",
@@ -10431,6 +10875,18 @@
     "by": "claude",
     "h": "e5b8d606b450",
     "t": "90759e8b031a",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.negative": {
+    "by": "claude",
+    "h": "9f7bdabb344d",
+    "t": "4f45a05be9b3",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.positive": {
+    "by": "claude",
+    "h": "14e9f4e33cfe",
+    "t": "6d28db2d208a",
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.blocked": {
@@ -11162,6 +11618,12 @@
     "t": "ba2e4f095b95",
     "verdict": "ok"
   },
+  "create_engines.value.pack_control": {
+    "by": "claude",
+    "h": "799c26913574",
+    "t": "80b26f920e37",
+    "verdict": "ok"
+  },
   "create_engines.value.replay": {
     "by": "claude",
     "h": "c8dae6371b33",
@@ -11540,11 +12002,32 @@
     "t": "1df99f952564",
     "verdict": "ok"
   },
+  "item.create_engines.engine_scrap": {
+    "by": "claude",
+    "h": "276e898b5cd4",
+    "t": "57ace8f2ac59",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_wreckage": {
+    "by": "claude",
+    "h": "2d466acbfd20",
+    "t": "8bd15a36c9b4",
+    "verdict": "ok"
+  },
   "item.create_engines.ethanol_bucket": {
     "by": "claude",
     "h": "4eb28809a377",
     "t": "e536cb2c4afa",
     "verdict": "ok"
+  },
+  "item.create_engines.fifth_pack_casing": {
+    "fix": "Revestimento de Motor Compactado 1/5",
+    "h": "86635feb5d11",
+    "severity": "major",
+    "t": "772b5a626050",
+    "verdict": "fixed",
+    "was": "Revestimento de Bloco de 1/5",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
   },
   "item.create_engines.forged_piston": {
     "by": "claude",
@@ -11672,6 +12155,15 @@
     "t": "2a5d80de795d",
     "verdict": "ok"
   },
+  "item.create_engines.ninth_pack_casing": {
+    "fix": "Revestimento de Motor Compactado 1/9",
+    "h": "98ef93a17242",
+    "severity": "major",
+    "t": "103d6916d269",
+    "verdict": "fixed",
+    "was": "Revestimento de Bloco de 1/9",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
+  },
   "item.create_engines.nitre": {
     "fix": "Salitre",
     "h": "6c69ae5be284",
@@ -11756,6 +12248,12 @@
     "t": "681b220dc9be",
     "verdict": "ok"
   },
+  "item.create_engines.scrapped_head": {
+    "by": "claude",
+    "h": "c0f58813664a",
+    "t": "95e352f9dfbd",
+    "verdict": "ok"
+  },
   "item.create_engines.service_kit": {
     "by": "claude",
     "h": "9809f15bd1bd",
@@ -11792,6 +12290,15 @@
     "t": "8b49a9cd93d1",
     "verdict": "ok"
   },
+  "item.create_engines.third_pack_casing": {
+    "fix": "Revestimento de Motor Compactado 1/3",
+    "h": "5c84d90e3c86",
+    "severity": "major",
+    "t": "a861a5003627",
+    "verdict": "fixed",
+    "was": "Revestimento de Bloco de 1/3",
+    "why": "Read as a packed casing, not the casing of a Packed Engine."
+  },
   "item.create_engines.timing_tool": {
     "by": "claude",
     "h": "9b0aa8cc1dee",
@@ -11821,8 +12328,8 @@
   },
   "itemGroup.create_engines.section.airflow": {
     "by": "claude",
-    "h": "2f183817f623",
-    "t": "3179cc7aec41",
+    "h": "e2a68c62e36b",
+    "t": "66009ce4fa43",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.casings": {
@@ -11835,6 +12342,12 @@
     "by": "claude",
     "h": "8e75ebbdb215",
     "t": "b25a14f2be99",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.exhaust": {
+    "by": "claude",
+    "h": "f34c07391a4e",
+    "t": "f2171cfb6012",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.fuel": {
@@ -11855,11 +12368,20 @@
     "t": "af1fbbeddc94",
     "verdict": "ok"
   },
-  "itemGroup.create_engines.section.tools": {
+  "itemGroup.create_engines.section.power": {
     "by": "claude",
-    "h": "c0e7836bfb62",
-    "t": "a46e892c7d6f",
+    "h": "8c350fbdb22d",
+    "t": "59e7addad4a2",
     "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "fix": "Ferramentas e Motores Compactados",
+    "h": "2a677689898b",
+    "severity": "critical",
+    "t": "52e4da9d97a8",
+    "verdict": "fixed",
+    "was": "Ferramentas e Pacotes",
+    "why": "Packs here are Packed Engines, not parcels."
   },
   "plugin_create_engines": {
     "by": "claude",
@@ -11967,6 +12489,12 @@
     "by": "claude",
     "h": "0bdc4f9f8c89",
     "t": "6d969e627e0c",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.governor_whirr": {
+    "by": "claude",
+    "h": "385f9747db9b",
+    "t": "93565cd9a9b4",
     "verdict": "ok"
   },
   "subtitles.create_engines.head_warp": {

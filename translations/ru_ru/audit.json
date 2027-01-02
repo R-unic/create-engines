@@ -624,10 +624,13 @@
     "verdict": "ok"
   },
   "advancement.create_engines.power.pocket_power.desc": {
-    "by": "claude",
-    "h": "5e423e626b90",
-    "t": "eb3ffdedb004",
-    "verdict": "ok"
+    "fix": "Запустите в работу Компактный двигатель размером 1/9, нагрузив его не менее чем на половину его мощности.",
+    "h": "999de2f04821",
+    "severity": "major",
+    "t": "86f346fe6eea",
+    "verdict": "fixed",
+    "was": "Заставьте работать 1/9 Компактный двигатель, нагрузив его хотя бы наполовину от максимальной мощности.",
+    "why": "The name with its size was ungrammatical and capitalised mid-phrase."
   },
   "advancement.create_engines.power.power_plant": {
     "by": "claude",
@@ -1301,6 +1304,12 @@
     "t": "4d57791b8347",
     "verdict": "ok"
   },
+  "block.create_engines.pack_controller": {
+    "by": "claude",
+    "h": "77ade41ab597",
+    "t": "b202acd1b016",
+    "verdict": "ok"
+  },
   "block.create_engines.packed_engine": {
     "by": "claude",
     "h": "086dda613864",
@@ -1929,18 +1938,18 @@
     "verdict": "ok"
   },
   "create_engines.designer.help.dial": {
-    "fix": "Настроить регулятор блока",
-    "h": "e59dafb58eb5",
-    "severity": "major",
-    "t": "789f32071f2d",
+    "fix": "Задать параметр, Tab — следующий",
+    "h": "ee68c30bd970",
+    "severity": "critical",
+    "t": "9b5462240668",
     "verdict": "fixed",
-    "was": "Настроить циферблат блока",
-    "why": "A dial is a setting on a value panel, not a clock face."
+    "was": "Настроить регулятор блока, Tab — следующий",
+    "why": "регулятор is the governor here; a dial is a setting."
   },
   "create_engines.designer.help.dial.key": {
     "by": "claude",
-    "h": "e2293163b5a7",
-    "t": "27be89ba6d87",
+    "h": "09ada43c2ece",
+    "t": "3105fb343c46",
     "verdict": "ok"
   },
   "create_engines.designer.help.heading.building": {
@@ -2039,6 +2048,18 @@
     "t": "90ddf1963abb",
     "verdict": "ok"
   },
+  "create_engines.designer.help.nudge": {
+    "by": "claude",
+    "h": "1643e27478b5",
+    "t": "27f29a2a678b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.nudge.key": {
+    "by": "claude",
+    "h": "fbbcbba73fe5",
+    "t": "73facddeb99c",
+    "verdict": "ok"
+  },
   "create_engines.designer.help.pick": {
     "by": "claude",
     "h": "d5669dddcaa3",
@@ -2061,6 +2082,18 @@
     "by": "claude",
     "h": "870ebb5b8dcd",
     "t": "d9a10c109d51",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems": {
+    "by": "claude",
+    "h": "2058484fa82c",
+    "t": "c1f9855d4585",
+    "verdict": "ok"
+  },
+  "create_engines.designer.help.problems.key": {
+    "by": "claude",
+    "h": "80edd936a5d7",
+    "t": "e8393ce69c3f",
     "verdict": "ok"
   },
   "create_engines.designer.help.row": {
@@ -2104,14 +2137,14 @@
   },
   "create_engines.designer.help.turn": {
     "by": "claude",
-    "h": "ce2a9c8e378d",
-    "t": "75480fd8b994",
+    "h": "3760878f00b0",
+    "t": "cc8006e7530b",
     "verdict": "ok"
   },
   "create_engines.designer.help.turn.key": {
     "by": "claude",
-    "h": "8c2574892063",
-    "t": "8c2574892063",
+    "h": "30eaa1d817e9",
+    "t": "30eaa1d817e9",
     "verdict": "ok"
   },
   "create_engines.designer.help.undo": {
@@ -2136,6 +2169,135 @@
     "by": "claude",
     "h": "2ba366c73a8b",
     "t": "a85421f1643d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.find": {
+    "by": "claude",
+    "h": "257e42adc282",
+    "t": "29d10f271926",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.hot": {
+    "by": "claude",
+    "h": "cd3892867b56",
+    "t": "ca88f18ddc43",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.loose_blocks.tip": {
+    "by": "claude",
+    "h": "2ed9fd207eb5",
+    "t": "e4a3c4a33a02",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.more": {
+    "by": "claude",
+    "h": "249df0691ed0",
+    "t": "719bc6c67ce8",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder": {
+    "by": "claude",
+    "h": "252b088bb34c",
+    "t": "92a6d4e0d1d6",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_cylinder.tip": {
+    "by": "claude",
+    "h": "3e1827975c61",
+    "t": "c0a66dd669f2",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel": {
+    "by": "claude",
+    "h": "6d4c7562606a",
+    "t": "ed58168ae70a",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_fuel.tip": {
+    "by": "claude",
+    "h": "73ed65efebfd",
+    "t": "e58087a62d7f",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power": {
+    "by": "claude",
+    "h": "db48532fd648",
+    "t": "1ae160bfe5a7",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_power.tip": {
+    "by": "claude",
+    "h": "434b061513b0",
+    "t": "0896af71ca35",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft": {
+    "by": "claude",
+    "h": "0c436b216064",
+    "t": "58f26ca0ab95",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_shaft.tip": {
+    "fix": "Проведите Вал от коленчатого вала к краю сборки: без него двигатель ничего не вращает",
+    "h": "10ee3bf5a0fb",
+    "severity": "major",
+    "t": "420adfaed36e",
+    "verdict": "fixed",
+    "was": "Проведите Вал от коленчатого вала к краю сборки: без него двигатель ничем не вращает",
+    "why": "ничем не вращает means it does not rotate by anything, not that it turns nothing."
+  },
+  "create_engines.designer.issue.no_throw": {
+    "by": "claude",
+    "h": "c984b3140085",
+    "t": "520d335e133b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.no_throw.tip": {
+    "by": "claude",
+    "h": "daade4f3b635",
+    "t": "928fd4b444ae",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working": {
+    "by": "claude",
+    "h": "02cd5632c12e",
+    "t": "2e7d2ff08642",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.not_working.tip": {
+    "by": "claude",
+    "h": "6fb63849ef62",
+    "t": "be61ec6c4dfc",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.refused_blocks.tip": {
+    "by": "claude",
+    "h": "393967e0dbe4",
+    "t": "9f64dcca60d3",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.several_engines.tip": {
+    "by": "claude",
+    "h": "515bcd932ad1",
+    "t": "b080413c0740",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.times": {
+    "by": "claude",
+    "h": "ecdd9342752c",
+    "t": "ecdd9342752c",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.too_big.tip": {
+    "by": "claude",
+    "h": "c0b7738dc728",
+    "t": "8963022fcf2b",
+    "verdict": "ok"
+  },
+  "create_engines.designer.issue.uneven": {
+    "by": "claude",
+    "h": "e500179a0793",
+    "t": "da7d70d59260",
     "verdict": "ok"
   },
   "create_engines.designer.link.no_belt": {
@@ -2178,6 +2340,18 @@
     "by": "claude",
     "h": "d05074d07e0b",
     "t": "ff7fbdca8276",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.edge": {
+    "by": "claude",
+    "h": "a15a97e21651",
+    "t": "9a363810f25e",
+    "verdict": "ok"
+  },
+  "create_engines.designer.nudge.floor": {
+    "by": "claude",
+    "h": "f4473b456209",
+    "t": "95c32cd9590c",
     "verdict": "ok"
   },
   "create_engines.designer.packed": {
@@ -2516,6 +2690,75 @@
     "t": "c99dc680356c",
     "verdict": "ok"
   },
+  "create_engines.designer.screen.pad.away": {
+    "fix": "Переместить сборку от себя (Ctrl+Вверх)",
+    "h": "731fc92b31ee",
+    "severity": "minor",
+    "t": "0f1e67542a1e",
+    "verdict": "fixed",
+    "was": "Переместите сборку от себя (Ctrl+Вверх)",
+    "why": "Button tips use the infinitive like the other help lines."
+  },
+  "create_engines.designer.screen.pad.down": {
+    "fix": "Опустить сборку (Ctrl+Page Down)",
+    "h": "7e49b08f41df",
+    "severity": "minor",
+    "t": "0eceb61f80cc",
+    "verdict": "fixed",
+    "was": "Опустите сборку (Ctrl+Page Down)",
+    "why": "Button tips use the infinitive like the other help lines."
+  },
+  "create_engines.designer.screen.pad.left": {
+    "fix": "Переместить сборку влево (Ctrl+Влево)",
+    "h": "3005aec97c64",
+    "severity": "minor",
+    "t": "9e50c03f3cc5",
+    "verdict": "fixed",
+    "was": "Переместите сборку влево (Ctrl+Влево)",
+    "why": "Button tips use the infinitive like the other help lines."
+  },
+  "create_engines.designer.screen.pad.right": {
+    "fix": "Переместить сборку вправо (Ctrl+Вправо)",
+    "h": "f571f1016ee8",
+    "severity": "minor",
+    "t": "d2852defc2ac",
+    "verdict": "fixed",
+    "was": "Переместите сборку вправо (Ctrl+Вправо)",
+    "why": "Button tips use the infinitive like the other help lines."
+  },
+  "create_engines.designer.screen.pad.toward": {
+    "fix": "Приблизить сборку (Ctrl+Вниз)",
+    "h": "dd4d125289cb",
+    "severity": "minor",
+    "t": "c0dd1ced6152",
+    "verdict": "fixed",
+    "was": "Приблизить постройку (Ctrl+Вниз)",
+    "why": "One word for the build: сборка."
+  },
+  "create_engines.designer.screen.pad.turn_left": {
+    "fix": "Повернуть сборку против часовой стрелки (Ctrl+Shift+R)",
+    "h": "7f9958701698",
+    "severity": "minor",
+    "t": "eb7c5fb77d91",
+    "verdict": "fixed",
+    "was": "Повернуть постройку против часовой стрелки (Ctrl+Shift+R)",
+    "why": "One word for the build: сборка."
+  },
+  "create_engines.designer.screen.pad.turn_right": {
+    "fix": "Повернуть сборку по часовой стрелке (Ctrl+R)",
+    "h": "736903a17fc6",
+    "severity": "minor",
+    "t": "d133c9df0305",
+    "verdict": "fixed",
+    "was": "Повернуть постройку по часовой стрелке (Ctrl+R)",
+    "why": "One word for the build: сборка."
+  },
+  "create_engines.designer.screen.pad.up": {
+    "by": "claude",
+    "h": "83c6fe4500fe",
+    "t": "6a7c1d06efdc",
+    "verdict": "ok"
+  },
   "create_engines.designer.screen.per_minute": {
     "by": "claude",
     "h": "7ffb6eb82c29",
@@ -2550,6 +2793,18 @@
     "by": "claude",
     "h": "df0fe79898ef",
     "t": "e922cbb35803",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problem": {
+    "by": "claude",
+    "h": "41ac3c60fa5b",
+    "t": "daca2a0f993d",
+    "verdict": "ok"
+  },
+  "create_engines.designer.screen.problems": {
+    "by": "claude",
+    "h": "b673243d20f2",
+    "t": "ea8ee6b7e35a",
     "verdict": "ok"
   },
   "create_engines.designer.screen.record": {
@@ -3251,6 +3506,12 @@
     "t": "9f81742d2299",
     "verdict": "ok"
   },
+  "create_engines.display.service.none": {
+    "by": "claude",
+    "h": "93e3f2a90255",
+    "t": "b8a7f10f6980",
+    "verdict": "ok"
+  },
   "create_engines.display.sump.coolant": {
     "by": "claude",
     "h": "c0b1571afcfe",
@@ -3363,6 +3624,12 @@
     "by": "claude",
     "h": "79b8e44db33f",
     "t": "4bef71784d62",
+    "verdict": "ok"
+  },
+  "create_engines.display_source.engine_service": {
+    "by": "claude",
+    "h": "b91505602419",
+    "t": "82a759549a21",
     "verdict": "ok"
   },
   "create_engines.display_source.engine_smoothness": {
@@ -5159,6 +5426,12 @@
     "t": "b0bff6386f0f",
     "verdict": "ok"
   },
+  "create_engines.goggles.pack.part": {
+    "by": "claude",
+    "h": "ac46807f70d6",
+    "t": "d07507224f12",
+    "verdict": "ok"
+  },
   "create_engines.goggles.pack.refused": {
     "fix": "В проекте нет работающего двигателя, поэтому он бездействует",
     "h": "0389ab426daa",
@@ -5167,6 +5440,18 @@
     "verdict": "fixed",
     "was": "Проект не содержит работающего двигателя, поэтому он работает на холостом ходу",
     "why": "Said the engine idles; it does nothing."
+  },
+  "create_engines.goggles.pack.service": {
+    "by": "claude",
+    "h": "ccf0cc5b74c4",
+    "t": "9d30b6de5ac0",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack.service.more": {
+    "by": "claude",
+    "h": "2c4c48290495",
+    "t": "41b5ac590408",
+    "verdict": "ok"
   },
   "create_engines.goggles.pack.stopped": {
     "by": "claude",
@@ -5178,6 +5463,36 @@
     "by": "claude",
     "h": "eb1249093a79",
     "t": "ca6d645bd7ad",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control": {
+    "fix": "Контроллер компактного двигателя: %1$s",
+    "h": "4091dffd71e0",
+    "severity": "major",
+    "t": "e6a60b627a55",
+    "verdict": "fixed",
+    "was": "Контроллер блока: %1$s",
+    "why": "The Pack Controller must be called what its name line calls it."
+  },
+  "create_engines.goggles.pack_control.no_pack": {
+    "fix": "Не прилегает к работающему Компактному двигателю",
+    "h": "6ebf6d256107",
+    "severity": "major",
+    "t": "8a270683a483",
+    "verdict": "fixed",
+    "was": "Не у работающего Компактного двигателя",
+    "why": "Not against means not touching."
+  },
+  "create_engines.goggles.pack_control.none": {
+    "by": "claude",
+    "h": "aa1fbbfb55bb",
+    "t": "43017b0911c0",
+    "verdict": "ok"
+  },
+  "create_engines.goggles.pack_control.parts": {
+    "by": "claude",
+    "h": "d39f1ccbeaf2",
+    "t": "7a9e014c8946",
     "verdict": "ok"
   },
   "create_engines.goggles.part_of_engine": {
@@ -6167,6 +6482,12 @@
     "was": "%1$s  Тепло",
     "why": "the earlier reading was more accurate"
   },
+  "create_engines.goggles.terminals": {
+    "by": "claude",
+    "h": "d93c0d0ba129",
+    "t": "71d7a4143b99",
+    "verdict": "ok"
+  },
   "create_engines.goggles.throttle": {
     "by": "claude",
     "h": "911004c06065",
@@ -6716,6 +7037,27 @@
     "t": "bc5acf8d8d76",
     "verdict": "ok"
   },
+  "create_engines.pack.dial": {
+    "by": "claude",
+    "h": "5d0ab198fb19",
+    "t": "71be786dfb22",
+    "verdict": "ok"
+  },
+  "create_engines.pack.dial.more": {
+    "by": "claude",
+    "h": "76114a08f471",
+    "t": "322911ff090e",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.dials": {
+    "fix": "Настройки: удерживайте Гаечный ключ на детали и крутите колёсико с зажатым Ctrl; нажмите ключом, чтобы перейти к следующей настройке",
+    "h": "b7a26ed4fde3",
+    "severity": "minor",
+    "t": "4fb99e74e53d",
+    "verdict": "fixed",
+    "was": "Настройки: удерживайте Гаечный ключ на детали и крутите колёсико с зажатым Ctrl; используйте Гаечный ключ для переключения настроек",
+    "why": "The second half read unnaturally."
+  },
   "create_engines.pack.help.fluids": {
     "by": "claude",
     "h": "6a9a4fadd617",
@@ -6740,6 +7082,15 @@
     "t": "209531bc2e9d",
     "verdict": "ok"
   },
+  "create_engines.pack.help.look": {
+    "fix": "Очки: посмотрите на деталь, чтобы увидеть её показатели",
+    "h": "878173a0a738",
+    "severity": "minor",
+    "t": "0470249b5302",
+    "verdict": "fixed",
+    "was": "Очки: посмотрите на деталь, чтобы узнать её состояние",
+    "why": "Reading a part shows its readout, not only its condition."
+  },
   "create_engines.pack.help.parts": {
     "by": "claude",
     "h": "09e778f9dce3",
@@ -6747,15 +7098,24 @@
     "verdict": "ok"
   },
   "create_engines.pack.help.redstone": {
-    "by": "claude",
-    "h": "b9c40b28bb62",
-    "t": "e21369111269",
-    "verdict": "ok"
+    "fix": "Редстоун: установите Контроллер компактного двигателя вплотную к нему, выберите в настройке, чем он управляет, и подайте на контроллер сигнал",
+    "h": "55c9beeab2f2",
+    "severity": "critical",
+    "t": "bb12b4452bbb",
+    "verdict": "fixed",
+    "was": "Редстоун: установите Контроллер блока вплотную к нему, выберите параметр на регуляторе и подайте редстоун-сигнал",
+    "why": "Calls the dial регулятор (the governor) and misnames the controller."
   },
   "create_engines.pack.help.running": {
     "by": "claude",
     "h": "b42b2b8585e2",
     "t": "29f1ddebc2a4",
+    "verdict": "ok"
+  },
+  "create_engines.pack.help.service": {
+    "by": "claude",
+    "h": "8d03c08f09b8",
+    "t": "a2dfb3135cd2",
     "verdict": "ok"
   },
   "create_engines.pack.help.shaft": {
@@ -6788,6 +7148,18 @@
     "t": "3ca5d45daedb",
     "verdict": "ok"
   },
+  "create_engines.pack.need.no_piston": {
+    "by": "claude",
+    "h": "7a20cfed17ae",
+    "t": "c1032a13ea9b",
+    "verdict": "ok"
+  },
+  "create_engines.pack.need.no_rod": {
+    "by": "claude",
+    "h": "860d971b0647",
+    "t": "208888437b36",
+    "verdict": "ok"
+  },
   "create_engines.pack.place.blocked": {
     "by": "claude",
     "h": "4fea036d1f12",
@@ -6804,6 +7176,33 @@
     "by": "claude",
     "h": "08df558d78c3",
     "t": "e65835b2a287",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.done": {
+    "by": "claude",
+    "h": "0884333cf479",
+    "t": "baf3730c4a8b",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.left": {
+    "by": "claude",
+    "h": "85b06087bc21",
+    "t": "4ff5d87de3fa",
+    "verdict": "ok"
+  },
+  "create_engines.pack.service.nothing": {
+    "fix": "Ничему в этом двигателе это не нужно",
+    "h": "b76854bb3fe3",
+    "severity": "major",
+    "t": "a530f62b91b8",
+    "verdict": "fixed",
+    "was": "Ничего из этого в двигателе не требует этого",
+    "why": "The sentence was broken."
+  },
+  "create_engines.pack.service.seized": {
+    "by": "claude",
+    "h": "452dd4ed6f67",
+    "t": "a758db37cbfe",
     "verdict": "ok"
   },
   "create_engines.pack.unpack.blocked": {
@@ -6844,6 +7243,54 @@
     "verdict": "fixed",
     "was": "Разместите двигатель в полном размере: %1$s блоков",
     "why": "Shown after unpacking: it reports, it does not ask."
+  },
+  "create_engines.pack_control.compression_brake": {
+    "by": "claude",
+    "h": "144905a5379b",
+    "t": "4ad776aa6358",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.exhaust_brake": {
+    "by": "claude",
+    "h": "01fe92377205",
+    "t": "b42dc180da8b",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.fuel_cut": {
+    "by": "claude",
+    "h": "2de6fdad2ba3",
+    "t": "2f5d3c1436ba",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.governor": {
+    "by": "claude",
+    "h": "061a401b2dc9",
+    "t": "fe915604411b",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.nitrous": {
+    "by": "claude",
+    "h": "317e6c32017d",
+    "t": "ddd9dd7e3744",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.supercharger": {
+    "by": "claude",
+    "h": "91939b1800bb",
+    "t": "1bb610987730",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.throttle": {
+    "by": "claude",
+    "h": "289e3f2205c8",
+    "t": "7e38eb1edd0f",
+    "verdict": "ok"
+  },
+  "create_engines.pack_control.turbo": {
+    "by": "claude",
+    "h": "a37208b7fa21",
+    "t": "562e73848da6",
+    "verdict": "ok"
   },
   "create_engines.part.needs_injector": {
     "by": "claude",
@@ -7135,8 +7582,8 @@
   },
   "create_engines.ponder.benchtop_designer.text_2": {
     "by": "claude",
-    "h": "6dd3bbf6a030",
-    "t": "42b4c7607817",
+    "h": "ed35f2d0e856",
+    "t": "15a3009159fa",
     "verdict": "ok"
   },
   "create_engines.ponder.black_box.header": {
@@ -8940,10 +9387,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.packed_engine.text_5": {
-    "by": "claude",
-    "h": "c071ff3544e4",
-    "t": "43a783612c79",
-    "verdict": "ok"
+    "fix": "Редстоун-сигнал подаётся через Контроллер компактного двигателя, установленный вплотную к нему: настройка контроллера выбирает, чем он управляет, например Дросселем или отсечкой топлива. Подавайте масло и хладагент с любой стороны, а топливо — туда, где трубы конструкции доходят до края, или в любое место, если их нет.",
+    "h": "99a751dddefe",
+    "severity": "major",
+    "t": "616aac54f203",
+    "verdict": "fixed",
+    "was": "Редстоун-сигнал подаётся через Контроллер блока, установленный вплотную к нему: его регулятор выбирает, чем он управляет, например Дросселем или отсечкой топлива. Подавайте масло и хладагент с любой стороны, а топливо — туда, где трубы схемы доходят до края, или в любое место, если их нет.",
+    "why": "Misnames the controller and calls its dial the governor."
   },
   "create_engines.ponder.packed_engine.text_6": {
     "by": "claude",
@@ -9704,10 +10154,13 @@
     "verdict": "ok"
   },
   "create_engines.ponder.throttle.text_3": {
-    "by": "claude",
-    "h": "1654b76fa367",
-    "t": "fec68f436312",
-    "verdict": "ok"
+    "fix": "Его Упор холостого хода, настраиваемый на панели значений, определяет, насколько открыт клапан при отсутствии сигнала: от 0%% до 100%% с шагом 5%%, по умолчанию 20%%. Установите высокое значение для устойчивого холостого хода, низкое — для слабого, или 0%%, чтобы двигатель заглох при пропаже сигнала.",
+    "h": "f7ce41b7b8cd",
+    "severity": "major",
+    "t": "ed5de259c49e",
+    "verdict": "fixed",
+    "was": "Его Ограничитель холостого хода, настраиваемый на панели значений, определяет, насколько открыт клапан при отсутствии сигнала: от 0%% до 100%% с шагом 5%%, по умолчанию 20%%. Установите высокое значение для устойчивого холостого хода, низкое — для слабого, или 0%%, чтобы двигатель заглох при пропаже сигнала.",
+    "why": "Idle Stop must match the label on the value panel."
   },
   "create_engines.ponder.throttle.text_4": {
     "by": "claude",
@@ -10387,6 +10840,15 @@
     "was": "В дизельном двигателе изношенный турбокомпрессор может пропускать масло во впуск. Двигатель сжигает его и выходит из-под контроля регулятора: ограничьте подачу воздуха, закрыв дроссель до минимальной позиции холостого хода, или отключите впуск.",
     "why": "break the intake means take it apart"
   },
+  "create_engines.ponder.wear_and_tear.text_16": {
+    "fix": "Старые детали можно раздробить на Дробильных колёсах для получения части материалов. Промойте Лом двигателя вентилятором, чтобы получить железо. Изношенная деталь даёт меньше ресурсов, а обломки оборванного шатуна или списанную головку также можно раздробить.",
+    "h": "4e734b98636e",
+    "severity": "critical",
+    "t": "05ac5db28d90",
+    "verdict": "fixed",
+    "was": "Старые детали можно раздробить на Дробильных колёсах для получения части материалов. Промойте Запчасти двигателя веером для получения железа. Изношенная деталь даёт меньше ресурсов, а обломки оборванного шатуна или списанную головку также можно раздробить.",
+    "why": "Washes with a hand fan and calls Engine Scrap engine spare parts."
+  },
   "create_engines.ponder.wear_and_tear.text_2": {
     "by": "claude",
     "h": "5cdd8fdcd658",
@@ -10556,6 +11018,18 @@
     "by": "claude",
     "h": "e5b8d606b450",
     "t": "1e3b98da63e9",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.negative": {
+    "by": "claude",
+    "h": "9f7bdabb344d",
+    "t": "78fee911a813",
+    "verdict": "ok"
+  },
+  "create_engines.terminal.positive": {
+    "by": "claude",
+    "h": "14e9f4e33cfe",
+    "t": "d9267a615751",
     "verdict": "ok"
   },
   "create_engines.tool.bank_builder.blocked": {
@@ -11296,6 +11770,12 @@
     "t": "e27b7a6dbd22",
     "verdict": "ok"
   },
+  "create_engines.value.pack_control": {
+    "by": "claude",
+    "h": "799c26913574",
+    "t": "a4bba03c40fd",
+    "verdict": "ok"
+  },
   "create_engines.value.replay": {
     "by": "claude",
     "h": "c8dae6371b33",
@@ -11656,10 +12136,31 @@
     "t": "3335fac9a722",
     "verdict": "ok"
   },
+  "item.create_engines.engine_scrap": {
+    "by": "claude",
+    "h": "276e898b5cd4",
+    "t": "0650f961556a",
+    "verdict": "ok"
+  },
+  "item.create_engines.engine_wreckage": {
+    "fix": "Обломки двигателя",
+    "h": "2d466acbfd20",
+    "severity": "critical",
+    "t": "1e5618262f84",
+    "verdict": "fixed",
+    "was": "Ообломки двигателя",
+    "why": "The name starts with a doubled letter, a typo."
+  },
   "item.create_engines.ethanol_bucket": {
     "by": "claude",
     "h": "4eb28809a377",
     "t": "fdb4f7ba6053",
+    "verdict": "ok"
+  },
+  "item.create_engines.fifth_pack_casing": {
+    "by": "claude",
+    "h": "86635feb5d11",
+    "t": "1ec39dac3c86",
     "verdict": "ok"
   },
   "item.create_engines.forged_piston": {
@@ -11797,6 +12298,12 @@
     "t": "493e56d95898",
     "verdict": "ok"
   },
+  "item.create_engines.ninth_pack_casing": {
+    "by": "claude",
+    "h": "98ef93a17242",
+    "t": "8f54ab061a02",
+    "verdict": "ok"
+  },
   "item.create_engines.nitre": {
     "by": "claude",
     "h": "6c69ae5be284",
@@ -11875,6 +12382,15 @@
     "t": "0af68153ddf3",
     "verdict": "ok"
   },
+  "item.create_engines.scrapped_head": {
+    "fix": "Списанная головка",
+    "h": "c0f58813664a",
+    "severity": "major",
+    "t": "109c2023b182",
+    "verdict": "fixed",
+    "was": "Сломанная головка",
+    "why": "The head is scrapped, not just broken, and the Ponder text calls it списанная."
+  },
   "item.create_engines.service_kit": {
     "by": "claude",
     "h": "9809f15bd1bd",
@@ -11914,6 +12430,12 @@
     "was": "Ведро сахарной заторной смеси",
     "why": "Follows the sugar mash name: \"заторная смесь\" is clumsy."
   },
+  "item.create_engines.third_pack_casing": {
+    "by": "claude",
+    "h": "5c84d90e3c86",
+    "t": "a3ad0957c38b",
+    "verdict": "ok"
+  },
   "item.create_engines.timing_tool": {
     "by": "claude",
     "h": "9b0aa8cc1dee",
@@ -11940,8 +12462,8 @@
   },
   "itemGroup.create_engines.section.airflow": {
     "by": "claude",
-    "h": "2f183817f623",
-    "t": "a4cfc4c4cfad",
+    "h": "e2a68c62e36b",
+    "t": "05be0dadc286",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.casings": {
@@ -11954,6 +12476,12 @@
     "by": "claude",
     "h": "8e75ebbdb215",
     "t": "c0160cd5159c",
+    "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.exhaust": {
+    "by": "claude",
+    "h": "f34c07391a4e",
+    "t": "24153de2245c",
     "verdict": "ok"
   },
   "itemGroup.create_engines.section.fuel": {
@@ -11974,11 +12502,20 @@
     "t": "1ec255473c81",
     "verdict": "ok"
   },
-  "itemGroup.create_engines.section.tools": {
+  "itemGroup.create_engines.section.power": {
     "by": "claude",
-    "h": "c0e7836bfb62",
-    "t": "2f5a4d7889d9",
+    "h": "8c350fbdb22d",
+    "t": "ac9f952879c3",
     "verdict": "ok"
+  },
+  "itemGroup.create_engines.section.tools": {
+    "fix": "Инструменты и компактные двигатели",
+    "h": "2a677689898b",
+    "severity": "critical",
+    "t": "feadd136b402",
+    "verdict": "fixed",
+    "was": "Инструменты и наборы",
+    "why": "Packs are Packed Engines, not kits or sets."
   },
   "plugin_create_engines": {
     "by": "claude",
@@ -12080,6 +12617,12 @@
     "by": "claude",
     "h": "0bdc4f9f8c89",
     "t": "3cdce896d5dd",
+    "verdict": "ok"
+  },
+  "subtitles.create_engines.governor_whirr": {
+    "by": "claude",
+    "h": "385f9747db9b",
+    "t": "03007d8140b7",
     "verdict": "ok"
   },
   "subtitles.create_engines.head_warp": {
