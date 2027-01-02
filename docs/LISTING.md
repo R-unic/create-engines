@@ -192,6 +192,10 @@ changes how an existing engine behaves says so in its changelog. More on
   wired block's volts and amps. No bridge block needed ([INTEGRATIONS.md](INTEGRATIONS.md)).
 - **Changed, with Power Grid installed (existing builds are affected):** a Battery touching the input face of its FE Inverter
   now feeds it; before, nothing moved. A reserve battery does not, and `electrical.batteryFeedsInverters` turns it off.
+- Fix, **pointing at a part of a Packed Engine was finicky**, worst at the smallest sizes: goggles, a wrench on a dial and a
+  part used on it took the part from the pack's outline, which is rounded out to whole pixels, and so often got the block
+  beside the one under the crosshair, or none. They now take the part you are actually looking at, and a look that only
+  clips the outline gets the nearest one. The outline and collision are unchanged.
 - Fix, **"Two crank lines are coupled" on the Benchtop Designer**: it refused a design whose crank lines were geared one to
   one, though they are one engine. A single crankshaft with a shaft, cogwheel or flywheel in its middle counted as two such
   lines. Both now pack.

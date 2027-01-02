@@ -5,7 +5,7 @@ e2bb3f2eabb7f4e5 com/createengines/client/designer/DesignerScreens.java
 4088ef90352b9ddf com/createengines/client/mixin/GoggleOverlayMixin.java
 9b563f2dc419e5b0 com/createengines/compat/computercraft/ComputerCraftCompat.java
 c3f2579a09b2e2cb com/createengines/compat/pym/PymCompat.java
-95608d35f236d2d6 com/createengines/compat/sable/SableCompat.java
+244408da31cb7b43 com/createengines/compat/sable/SableCompat.java
 2f35d43f1fdf89a8 com/createengines/content/NewPartIngredient.java
 b20098d4cd8ddb82 com/createengines/content/WornPartIngredient.java
 133128567f78b2f2 com/createengines/content/pack/designer/DesignerHands.java

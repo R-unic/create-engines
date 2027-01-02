@@ -51,6 +51,19 @@ public final class SableCompat {
 		}
 	}
 
+	/** The world point {@code at} as the moving structure holding {@code pos} counts it: itself, unless one holds it. */
+	public static Vec3 structurePosition(Level level, BlockPos pos, Vec3 at) {
+		if (!installed())
+			return at;
+		try {
+			return SableBridge.unproject(level, pos, at);
+		} catch (LinkageError | RuntimeException e) {
+			broken = true;
+			LOGGER.warn("Sable did not answer where a point is on a moving structure; engines will use points as they are this session", e);
+			return at;
+		}
+	}
+
 	/**
 	 * The block cell of the world that the block at {@code pos} is in right now: {@code pos} itself unless a moving structure holds
 	 * it. Used for what the world around an engine decides (the biome's cold, the rain, where the exhaust goes), none of which

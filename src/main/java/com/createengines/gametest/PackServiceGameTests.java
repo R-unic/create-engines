@@ -1,6 +1,8 @@
 package com.createengines.gametest;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import com.createengines.CreateEngines;
 import com.createengines.api.EngineApi;
@@ -30,11 +32,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -93,6 +98,8 @@ public class PackServiceGameTests {
 				.divisor(), cell);
 		Vec3 point = new Vec3(box.getCenter().x, box.maxY, box.getCenter().z);
 		BlockPos at = BlockPos.containing(box.getCenter());
+		// Looking straight down at it, which is how a pack tells the part meant
+		player.setPos(point.x, point.y + 1 - player.getEyeHeight(), point.z);
 		helper.getLevel()
 			.getBlockState(at)
 			.useItemOn(player.getMainHandItem(), helper.getLevel(), player, InteractionHand.MAIN_HAND,
@@ -118,6 +125,58 @@ public class PackServiceGameTests {
 	private static boolean running(PackedEngineBlockEntity pack) {
 		return pack.engine() != null && pack.summary() != null && pack.summary()
 			.state() == EngineState.RUNNING;
+	}
+
+	/** A pack's outline is rounded out to pixels, over half a block of the design at a ninth: a look still reads its part. */
+	@GameTest(template = "empty_large", batch = OFF, timeoutTicks = 600)
+	public static void aLookDownOnAPartOfAMiniatureReadsThatPart(GameTestHelper helper) {
+		GameTestConfig.wearRate(0);
+		PackedEngineBlockEntity pack = PackUnpackGameTests.runningPack(helper, PackedEngineGameTests.design(helper),
+			PackSize.NINTH);
+		helper.runAfterDelay(20, () -> {
+			Level built = pack.design()
+				.build(helper.getLevel(), PackedEngine.CORNER);
+			// The highest block of each column of the design, which nothing of it hides from above
+			Map<BlockPos, BlockPos> tops = new HashMap<>();
+			for (PackedDesign.Entry entry : pack.design()
+				.entries())
+				if (!shape(built, entry.offset()).isEmpty())
+					tops.merge(entry.offset()
+						.atY(0), entry.offset(), (one, other) -> one.getY() > other.getY() ? one : other);
+			int read = 0;
+			for (BlockPos top : tops.values()) {
+				if (shape(built, top).toAabbs()
+					.stream()
+					.noneMatch(box -> box.minX < 0.5 && box.maxX > 0.5 && box.minZ < 0.5 && box.maxZ > 0.5))
+					continue;
+				Vec3 middle = PackAim.box(pack.casing()
+					.origin(pack.getBlockPos(), pack.size()), pack.size()
+						.divisor(), top)
+					.getCenter();
+				// From just inside the casing's roof, under whatever the rig has standing on the pack
+				Vec3 eye = new Vec3(middle.x, pack.casing()
+					.corner(pack.getBlockPos())
+					.getY() + pack.casing()
+						.cells()
+						.getY() - 1e-3, middle.z);
+				BlockHitResult hit = helper.getLevel()
+					.clip(new ClipContext(eye, middle.add(0, -1, 0), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE,
+						player(helper, ItemStack.EMPTY)));
+				helper.assertTrue(hit.getBlockPos()
+					.equals(pack.getBlockPos()) || pack.isPart(hit.getBlockPos()), "The look on " + top + " lands on the pack");
+				BlockPos cell = PackAim.cell(pack, eye, hit.getLocation(), hit.getDirection());
+				helper.assertTrue(top.equals(cell), "A look down on " + top + " reads " + cell);
+				read++;
+			}
+			helper.assertTrue(read > 2, "Parts seen from above: " + read);
+			helper.succeed();
+		});
+	}
+
+	private static VoxelShape shape(Level built, BlockPos offset) {
+		BlockPos pos = PackedEngine.CORNER.offset(offset);
+		return built.getBlockState(pos)
+			.getShape(built, pos);
 	}
 
 	@GameTest(template = "empty_large", batch = ON, timeoutTicks = 600)

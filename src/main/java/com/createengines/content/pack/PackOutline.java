@@ -12,7 +12,7 @@ import java.util.List;
 public final class PackOutline {
 
 	/** A cell's boxes are snapped outwards to this many to a block, so a small design does not make a shape of slivers. */
-	private static final double GRID = 16;
+	static final double GRID = 16;
 
 	private PackOutline() {
 	}

@@ -24,6 +24,10 @@ public final class SableCompat {
 		return centre;
 	}
 
+	public static Vec3 structurePosition(Level level, BlockPos pos, Vec3 at) {
+		return at;
+	}
+
 	public static BlockPos worldBlockPos(Level level, BlockPos pos) {
 		return pos;
 	}
