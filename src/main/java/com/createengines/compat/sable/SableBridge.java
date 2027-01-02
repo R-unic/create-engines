@@ -32,6 +32,12 @@ final class SableBridge {
 		return SableCompanion.INSTANCE.projectOutOfSubLevel(level, position);
 	}
 
+	static Vec3 unproject(Level level, BlockPos pos, Vec3 position) {
+		var structure = SableCompanion.INSTANCE.getContaining(level, pos);
+		return structure == null ? position : structure.logicalPose()
+			.transformPositionInverse(position);
+	}
+
 	/** Whether {@code pos} lies in the plot grid, where moving structures are kept, and so is not where it is drawn. */
 	static boolean inPlot(Level level, BlockPos pos) {
 		return SableCompanion.INSTANCE.isInPlotGrid(level, pos);

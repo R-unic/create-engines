@@ -5,7 +5,6 @@ import org.jetbrains.annotations.Nullable;
 import com.createengines.content.pack.PackAim;
 import com.createengines.content.pack.PackNeed;
 import com.createengines.content.pack.PackService;
-import com.createengines.content.pack.PackView;
 import com.createengines.content.pack.PackedEngineBlockEntity;
 import com.createengines.content.pack.PackedPartBlockEntity;
 import com.simibubi.create.AllItems;
@@ -54,8 +53,7 @@ public final class PackAimPreview {
 		boolean service = PackService.isServiceItem(held);
 		boolean wrench = AllItems.WRENCH.isIn(held);
 		boolean goggles = GogglesItem.isWearingGoggles(minecraft.player);
-		PackView view = pack.view();
-		if (view == null || pack.casing() == null || !service && !wrench && !goggles) {
+		if (pack.view() == null || pack.casing() == null || !service && !wrench && !goggles) {
 			pack.lookAt(null);
 			PackDialControl.aim(null, null);
 			return;
@@ -65,11 +63,8 @@ public final class PackAimPreview {
 			.origin(pack.getBlockPos(), pack.size());
 		int divisor = pack.size()
 			.divisor();
-		BlockPos cell = PackAim.cell(origin, divisor, hit.getLocation(), hit.getDirection());
-		if (view.level()
-			.getBlockState(cell)
-			.isAir())
-			cell = null;
+		// The crosshair's hit was taken as the tick began, before the player moved
+		BlockPos cell = PackAim.cell(pack, minecraft.player.getEyePosition(0), hit.getLocation(), hit.getDirection());
 		pack.lookAt(cell);
 		boolean dialled = PackDialControl.aim(wrench ? pack : null, cell);
 		if (cell != null && (service || goggles || dialled))

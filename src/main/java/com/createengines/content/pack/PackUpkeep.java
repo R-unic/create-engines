@@ -94,8 +94,7 @@ final class PackUpkeep {
 
 	/** Has the figures of each part a player in goggles is looking at sent with the next update. */
 	private boolean watch(PackedEngine engine, ServerLevel level) {
-		PackCasing casing = pack.casing();
-		if (casing == null)
+		if (pack.casing() == null)
 			return false;
 		boolean told = false;
 		for (ServerPlayer player : level.players()) {
@@ -106,8 +105,10 @@ final class PackUpkeep {
 				|| !hit.getBlockPos()
 					.equals(pack.getBlockPos()) && !pack.isPart(hit.getBlockPos()))
 				continue;
-			BlockPos at = PackedEngine.CORNER.offset(PackAim.cell(casing.origin(pack.getBlockPos(), pack.size()), pack.size()
-				.divisor(), hit.getLocation(), hit.getDirection()));
+			BlockPos cell = PackAim.cell(pack, player.getEyePosition(), hit.getLocation(), hit.getDirection());
+			if (cell == null)
+				continue;
+			BlockPos at = PackedEngine.CORNER.offset(cell);
 			if (engine.level()
 				.getBlockEntity(at) == null)
 				continue;

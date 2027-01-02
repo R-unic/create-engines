@@ -1456,7 +1456,9 @@ Variable-Drive Supercharger = Variable-Geometry Turbocharger.**
   more power alone is no quicker and no rougher. A running pack looks at its figures each second and starts again from what it
   has run when they have changed (`PackTuningTest`, `PackTuningGameTests`).
 - **Looking after a placed pack** (`content.pack`). The pack's outline is its design's own block shapes scaled, so the spot a
-  player clicks or looks at names a block of the design with no new packet (`PackAim`). A Service Kit or a new part used on
+  player clicks or looks at names a block of the design with no new packet (`PackAim`). The outline is rounded out to
+  pixels, over half a design block at a ninth, so the block is not read off that spot: it is the one whose own shape the line
+  of sight goes into from there, or, where it only clips the rounding, the nearest (`PackSight`). A Service Kit or a new part used on
   the pack goes to that block, or to the worst one it would help (`PackService`), works on the engine's private level with the
   same calls a full engine's blocks get (`PartSwap` fits a part and hands the old one back in one step), and the engine is
   rebuilt from the snapshot with its motion kept. The server takes the list of wants once a second and sends it when it

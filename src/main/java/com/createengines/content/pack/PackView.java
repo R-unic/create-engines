@@ -31,6 +31,8 @@ public final class PackView {
 	private final Level template;
 	private @Nullable SchematicLevel level;
 	private @Nullable List<double[]> boxes;
+	/** The design's block each of {@link #boxes} is of. */
+	private List<BlockPos> owners = List.of();
 	private @Nullable Map<BlockPos, Float> ratios;
 	/** Asked for from any thread: a client meshes the blocks round a pack on several at once, and each asks for its outline. */
 	private final Map<BlockPos, VoxelShape> cells = new ConcurrentHashMap<>();
@@ -118,6 +120,7 @@ public final class PackView {
 	synchronized List<double[]> boxes() {
 		if (boxes == null) {
 			List<double[]> found = new ArrayList<>();
+			List<BlockPos> of = new ArrayList<>();
 			BlockPos corner = PackedEngine.CORNER;
 			SchematicLevel shaped = seen.buildSeen(template, corner);
 			for (PackedDesign.Entry entry : seen.entries()) {
@@ -128,10 +131,18 @@ public final class PackView {
 					BlockPos in = entry.offset();
 					found.add(new double[] {in.getX() + box.minX, in.getY() + box.minY, in.getZ() + box.minZ, in.getX() + box.maxX,
 						in.getY() + box.maxY, in.getZ() + box.maxZ});
+					of.add(in);
 				}
 			}
+			owners = of;
 			boxes = found;
 		}
 		return boxes;
+	}
+
+	/** The design's block a line of sight is on ({@link PackSight#first}), in full-size blocks from its lowest corner. */
+	@Nullable BlockPos seenAt(double[] from, double[] toward, double slack) {
+		int box = PackSight.first(boxes(), from, toward, slack);
+		return box < 0 ? null : owners.get(box);
 	}
 }

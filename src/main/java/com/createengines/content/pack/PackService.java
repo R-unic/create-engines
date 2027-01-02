@@ -145,9 +145,7 @@ public final class PackService {
 		Level bench = idle != null ? idle : engine.level();
 		List<BlockPos> blocks = blocks(design);
 		try {
-			BlockPos aimed = PackAim.cell(pack.casing()
-				.origin(pack.getBlockPos(), pack.size()), pack.size()
-					.divisor(), hit.getLocation(), hit.getDirection());
+			BlockPos aimed = PackAim.cell(pack, player.getEyePosition(), hit.getLocation(), hit.getDirection());
 			List<PackNeed> needs = PackNeed.of(bench, blocks, PackedEngine.CORNER);
 			BlockPos target = target(job, stack, bench, needs, aimed);
 			if (target == null) {
@@ -181,10 +179,11 @@ public final class PackService {
 	}
 
 	/** The block the held part goes to: the one aimed at if it has a use for it, else the worst that has, else none. */
-	private static @Nullable BlockPos target(Job job, ItemStack stack, Level bench, List<PackNeed> needs, BlockPos aimed) {
+	private static @Nullable BlockPos target(Job job, ItemStack stack, Level bench, List<PackNeed> needs,
+		@Nullable BlockPos aimed) {
 		// A ring is no repair to seek a home for: it goes where it is aimed, as on a full engine
 		if (job == Job.RING)
-			return takesRing(bench, PackedEngine.CORNER.offset(aimed)) ? aimed : null;
+			return aimed != null && takesRing(bench, PackedEngine.CORNER.offset(aimed)) ? aimed : null;
 		BlockPos first = null;
 		for (PackNeed need : needs) {
 			if (!job.does(need) || !fits(job, stack, bench, PackedEngine.CORNER.offset(need.cell()), need))
