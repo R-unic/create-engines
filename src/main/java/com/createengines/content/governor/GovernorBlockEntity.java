@@ -78,6 +78,8 @@ public class GovernorBlockEntity extends SmartBlockEntity
 	private final SentReading sent = new SentReading(1, 0.02f, 1);
 	private int sinceSync = SYNC_INTERVAL;
 	private boolean unsent;
+	/** Something the client draws as it happens has changed, which does not wait for the next sync. */
+	private boolean urgent;
 	private boolean released;
 
 	public GovernorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -181,9 +183,9 @@ public class GovernorBlockEntity extends SmartBlockEntity
 		unsent = true;
 	}
 
-	/** Has the client told of a change a subclass keeps, with the next sync. */
-	protected final void resend() {
-		unsent = true;
+	/** Has the client told of a change a subclass keeps, on the block's next tick. */
+	protected final void resendNow() {
+		urgent = true;
 	}
 
 	private void updateSignal(int next) {
@@ -208,9 +210,12 @@ public class GovernorBlockEntity extends SmartBlockEntity
 		}
 		if (sinceSync < SYNC_INTERVAL)
 			sinceSync++;
-		if (unsent && sinceSync >= SYNC_INTERVAL) {
-			unsent = false;
-			sinceSync = 0;
+		boolean due = unsent && sinceSync >= SYNC_INTERVAL;
+		if (due || urgent) {
+			// An urgent send leaves the readings their own turn: the speed held for a new signal is not read yet
+			if (due)
+				sinceSync = 0;
+			unsent = urgent = false;
 			sent.sent(rpm, position, held);
 			sendData();
 		}

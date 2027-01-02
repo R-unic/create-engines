@@ -28,7 +28,8 @@ public final class GovernorMotion {
 	private static final float SPIN_UP = 0.12f;
 	private static final float SPIN_DOWN = 0.04f;
 	private static final float SWING = 0.15f;
-	private static final float LEVER_EASE = 0.35f;
+	/** The share of its way left that the lever covers in a tick: nearly there in three, a hand's quick push. */
+	private static final float LEVER_EASE = 0.6f;
 	/** Under this many degrees a tick a spindle with nothing driving it has stopped. */
 	private static final float STILL = 0.5f;
 

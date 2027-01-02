@@ -133,6 +133,27 @@ public class VariableGovernorGameTests {
 		});
 	}
 
+	/** Signals that change faster than a reading is sent: the lever is told each one without waiting its turn. */
+	@GameTest(template = "empty")
+	public static void theLeverIsToldEachSignalAtOnce(GameTestHelper helper) {
+		VariableGovernorBlockEntity governor = place(helper, AT);
+		int[] shown = {0};
+		EveryTick.run(helper, () -> {
+			if (SentBlocks.marked(helper.getLevel(), helper.absolutePos(AT)))
+				shown[0] = governor.getUpdateTag(helper.getLevel()
+					.registryAccess())
+					.getInt("Command");
+		});
+		for (int i = 0; i < 4; i++) {
+			int power = i % 2 == 0 ? 12 : 3;
+			long at = 20 + i * 3;
+			helper.runAtTickTime(at, () -> signal(helper, SIGNAL, power));
+			helper.runAtTickTime(at + 2, () -> helper.assertTrue(shown[0] == power,
+				"Two ticks on, the client should have signal " + power + ", it has " + shown[0]));
+		}
+		helper.runAtTickTime(40, helper::succeed);
+	}
+
 	@GameTest(template = "empty")
 	public static void eachValuePanelSetsItsOwnDial(GameTestHelper helper) {
 		VariableGovernorBlockEntity governor = place(helper, AT);
