@@ -64,6 +64,7 @@ record ConfigKnob(String name, net.neoforged.neoforge.common.ModConfigSpec.Confi
 		// Not numbers, so no knobs: the sweep gives each a variant of its own
 		covered.add(com.createengines.config.CEConfig.POLLUTED_INTAKE);
 		covered.add(com.createengines.config.CEConfig.MELT_SNOW);
+		covered.add(com.createengines.config.CEConfig.BATTERY_FEEDS_INVERTERS);
 		TreeSet<String> tuningNames = new TreeSet<>();
 		for (var field : Tuning.class.getDeclaredFields())
 			tuningNames.add(field.getName()
@@ -108,8 +109,16 @@ record ConfigKnob(String name, net.neoforged.neoforge.common.ModConfigSpec.Confi
 			restore(originals);
 			com.createengines.config.CEConfig.MELT_SNOW.set(false);
 		});
+		names.add("batteryFeedsInverters off");
+		mayLose.add(false);
+		variants.add(() -> {
+			restore(originals);
+			com.createengines.config.CEConfig.BATTERY_FEEDS_INVERTERS.set(false);
+		});
 		boolean meltSnow = com.createengines.config.CEConfig.MELT_SNOW.get();
+		boolean feeds = com.createengines.config.CEConfig.BATTERY_FEEDS_INVERTERS.get();
 		return () -> {
+			com.createengines.config.CEConfig.BATTERY_FEEDS_INVERTERS.set(feeds);
 			com.createengines.config.CEConfig.MELT_SNOW.set(meltSnow);
 			com.createengines.config.CEConfig.POLLUTED_INTAKE.set(false);
 			com.createengines.compat.pollution.PollutionCompat.standInForTests(null);

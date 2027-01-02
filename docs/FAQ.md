@@ -38,7 +38,7 @@ FAQ:
 
 *Aeronautics?* Yes, with thin air up high. Still early.
 
-*Power Grid / FE?* Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2, both ways.
+*Power Grid / FE?* Batteries and the Alternator use Forge Energy. Power Grid and Electro Energetics wires clip straight onto both.
 
 *1.20.1 / Bedrock?* NeoForge 1.21.1 and Java only, for now.
 
@@ -78,7 +78,7 @@ FAQ:
 
 **Aeronautics?** Yes, with thin air up high. Still early.
 
-**Power Grid / FE?** Batteries and the Alternator use Forge Energy. Tested with Create: Power Grid 0.6.2, both ways.
+**Power Grid / FE?** Batteries and the Alternator use Forge Energy. Power Grid and Electro Energetics wires clip straight onto both.
 
 **1.20.1 / Bedrock?** NeoForge 1.21.1 and Java only, for now.
 

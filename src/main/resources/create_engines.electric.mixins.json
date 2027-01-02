@@ -1,0 +1,23 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.createengines.compat.electric.mixin",
+  "plugin": "com.createengines.compat.electric.ElectricMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "TerminalGoggleMixin",
+    "powergrid.AlternatorBlockMixin",
+    "powergrid.AlternatorEntityMixin",
+    "powergrid.BatteryBlockMixin",
+    "powergrid.BatteryEntityMixin",
+    "powergrid.ConnectorFeedMixin",
+    "powergrid.ConnectorProxyMixin",
+    "electroenergetics.AlternatorBlockMixin",
+    "electroenergetics.AlternatorEntityMixin",
+    "electroenergetics.BatteryBlockMixin",
+    "electroenergetics.BatteryEntityMixin"
+  ]
+}

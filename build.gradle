@@ -523,6 +523,10 @@ dependencies {
     // Jade: compiled against for the overlay (compat/jade), never shipped; the Jade row loads it
     compileOnly("maven.modrinth:jade:${jade_version}") { transitive = false }
     compileOnly("maven.modrinth:copycats:${copycats_version}") { transitive = false }
+    // Power Grid and Electro Energetics: compiled against for the wire terminals (compat/electric), never shipped
+    compileOnly("maven.modrinth:power-grid:${powergrid_version}") { transitive = false }
+    compileOnly("maven.modrinth:architectury-api:${architectury_version}") { transitive = false }
+    compileOnly("maven.modrinth:create-electro-energetics:${electro_energetics_version}") { transitive = false }
     copycatsRuntime("maven.modrinth:copycats:${copycats_version}") { transitive = false }
     jadeRuntime("maven.modrinth:jade:${jade_version}") { transitive = false }
     irisRuntime("maven.modrinth:iris:${iris_version}") { transitive = false }

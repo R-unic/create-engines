@@ -36,7 +36,7 @@ just stop doing that job.
 | [`[induction]`](#induction) | Turbochargers, superchargers and intercoolers. | `forcedInduction`, `boostStrength`, `turboResponse`, `turboBackPressure`, `antiLagFuel`, `intercooling`, `superchargerStress`, `nitrousGain`, `nitrousUse` |
 | [`[heat]`](#heat) | Warming up, cooling, overheating, radiators and the Exhaust Heat Exchanger. | `engineTemperature`, `heatPerFuel`, `coldFriction`, `coolingBonus`, `overheatPenalty`, `coolantUse`, `radiatorStrength`, `propWash`, `meltSnow`, `heatRecovery`, `heatRecoveryOutput` |
 | [`[oil]`](#oil) | Engine oil: how fast it is used, ages and thins, and what running short of it costs. | `oilUse`, `dryFriction`, `oilAgeing`, `oilAgeRate`, `oilDilution`, `oilDilutionRate` |
-| [`[electrical]`](#electrical) | Spark plugs, batteries, starting and alternators. | `sparkFouling`, `sparkFoulingRate`, `sparkCost`, `batteryCold`, `batteryColdLoss`, `crankingDraw`, `crankingDrawRate`, `electricStarterSpeed`, `starterStress`, `alternatorCharge`, `alternatorStress`, `alternatorEnergy` |
+| [`[electrical]`](#electrical) | Spark plugs, batteries, starting and alternators. | `sparkFouling`, `sparkFoulingRate`, `sparkCost`, `batteryCold`, `batteryColdLoss`, `crankingDraw`, `crankingDrawRate`, `electricStarterSpeed`, `starterStress`, `alternatorCharge`, `alternatorStress`, `alternatorEnergy`, `batteryFeedsInverters` |
 | [`[exhaust]`](#exhaust) | What leaves the exhaust: soot, and air pollution with Pollution of the Realms installed. | `sootYield`, `pollution`, `pollutionRate`, `carbonRate`, `sulfurRate`, `pollutionAreaCap`, `pollutionEngineCeiling`, `pollutedIntake` |
 | [`[altitude]`](#altitude) | The thinner air high up. | `altitudeThinning`, `sableAirPressure`, `altitudeStart`, `altitudeScale`, `altitudeFloor`, `biomeIntakeAir` |
 | [`[wear]`](#wear) | The opt-in wear and tear mode (wearMode). Nothing else in this section does anything while the mode is off. | `wearMode`, `wearRate`, `pistonWear`, `rodWear`, `gasketWear`, `sealWear`, `turboWear`, `plugWear`, `knockWear`, `batteryWear`, `failureChance`, `seizeRate` |
@@ -158,6 +158,7 @@ Spark plugs, batteries, starting and alternators.
 | `alternatorCharge` | `1.0` | 0.0 to 10.0 | Battery charge an Alternator makes at the same shaft speed. Forge Energy output is set by alternatorEnergy. |
 | `alternatorStress` | `1.0` | 0.0 to 10.0 | Stress an Alternator puts on its shaft while it charges or supplies. |
 | `alternatorEnergy` | `2.0` | 0.0 to 100.0 | Forge Energy an Alternator makes each tick for every RPM of its shaft, while something is drawing it. It puts 2 stress units on the shaft for each RPM while it does, so the default of 2 makes one stress unit worth about one FE a tick. 0 turns FE output off; spark charging is unaffected. |
+| `batteryFeedsInverters` | `true` | on or off | With Create: Power Grid installed, a Battery touching the input face of its FE Inverter feeds it. A battery set to reserve gives nothing. Off, the inverter takes only what is pushed by others, as before. |
 
 ### `[exhaust]`
 

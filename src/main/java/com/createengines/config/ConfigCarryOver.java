@@ -37,7 +37,7 @@ public final class ConfigCarryOver {
 		"power.smoothRoughness", "transmission.firstGearRatio", "transmission.reverseRatio", "crankshaft.quickThrottle",
 		"crankshaft.liftOffBraking", "fuel.fuelFireLeavesFire", "heat.meltSnow", "packed.packedOutput", "packed.thirdOutput",
 		"packed.fifthOutput", "packed.ninthOutput", "packed.packedFuelPenalty", "packed.packedCooling", "packed.packedSpinUp",
-		"packed.sizeFalloff");
+		"packed.sizeFalloff", "electrical.batteryFeedsInverters");
 
 	/** Under {@code [meta]}: the major version whose changed defaults a server file has had. */
 	public static final String DEFAULTS_KEY = "defaults";

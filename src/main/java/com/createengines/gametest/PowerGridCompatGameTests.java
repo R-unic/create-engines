@@ -45,7 +45,7 @@ public class PowerGridCompatGameTests {
 	/** What is put into the inverter by hand where no Alternator runs. */
 	private static final int PUT = 2000;
 
-	private static boolean absent(GameTestHelper helper) {
+	static boolean absent(GameTestHelper helper) {
 		if (ModList.get()
 			.isLoaded(MOD))
 			return false;
@@ -71,7 +71,12 @@ public class PowerGridCompatGameTests {
 		throw new IllegalStateException(state + " has no facing");
 	}
 
-	private static void alternator(GameTestHelper helper) {
+	/** An FE Inverter whose input face is toward the west. */
+	static void inverter(GameTestHelper helper, BlockPos at) {
+		helper.setBlock(at, block(helper, "fe_inverter", Direction.WEST));
+	}
+
+	static void alternator(GameTestHelper helper) {
 		helper.setBlock(MOTOR, com.simibubi.create.AllBlocks.CREATIVE_MOTOR.getDefaultState()
 			.setValue(CreativeMotorBlock.FACING, Direction.EAST));
 		CreativeMotorBlockEntity drive = helper.getBlockEntity(MOTOR);
@@ -89,6 +94,11 @@ public class PowerGridCompatGameTests {
 
 	/** Runs a wire from each of the inverter's two output terminals to the matching terminal of the connector. */
 	private static void wire(GameTestHelper helper) {
+		wire(helper, INVERTER, CONNECTOR);
+	}
+
+	/** Runs a wire from each of the two terminals at {@code from} to the matching terminal at {@code to}. */
+	static void wire(GameTestHelper helper, BlockPos from, BlockPos to) {
 		Item item = BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath(MOD, "wire"))
 			.orElse(null);
 		helper.assertTrue(item != null, "Power Grid has no wire item");
@@ -98,8 +108,8 @@ public class PowerGridCompatGameTests {
 			var create = Class.forName(ELECTRICITY + "HangingWireEntity")
 				.getMethod("create", Level.class, endpoint, endpoint, ItemStack.class, Float.class);
 			for (int terminal = 0; terminal < 2; terminal++) {
-				Object wire = create.invoke(null, helper.getLevel(), at.newInstance(helper.absolutePos(INVERTER), terminal),
-					at.newInstance(helper.absolutePos(CONNECTOR), terminal), new ItemStack(item, 8), null);
+				Object wire = create.invoke(null, helper.getLevel(), at.newInstance(helper.absolutePos(from), terminal),
+					at.newInstance(helper.absolutePos(to), terminal), new ItemStack(item, 8), null);
 				helper.assertTrue(helper.getLevel()
 					.addFreshEntity((Entity) wire), "The wire did not join the world");
 			}

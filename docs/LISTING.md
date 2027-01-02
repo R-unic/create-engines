@@ -187,6 +187,11 @@ changes how an existing engine behaves says so in its changelog. More on
 
 ## Changelog for 3.0.1
 
+- New, **Create: Power Grid and Electro Energetics wires clip straight onto the Battery and the Alternator** (NeoForge 1.21.1):
+  a Battery is a real 12 V source that charges from their circuits, the Alternator a regulated 14.4 V one, and goggles show a
+  wired block's volts and amps. No bridge block needed ([INTEGRATIONS.md](INTEGRATIONS.md)).
+- **Changed, with Power Grid installed (existing builds are affected):** a Battery touching the input face of its FE Inverter
+  now feeds it; before, nothing moved. A reserve battery does not, and `electrical.batteryFeedsInverters` turns it off.
 - Fix, **"Two crank lines are coupled" on the Benchtop Designer**: it refused a design whose crank lines were geared one to
   one, though they are one engine. A single crankshaft with a shaft, cogwheel or flywheel in its middle counted as two such
   lines. Both now pack.

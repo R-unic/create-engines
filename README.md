@@ -149,7 +149,7 @@ back a network that something else is turning.
   move as the engine breathes.
 - MAF sensors and governors, including a Variable Governor that takes redstone as a hand throttle. Governors can be seen
   and heard working.
-- Starters, batteries (which join into banks) and alternators, with Forge Energy in and out.
+- Starters, batteries (which join into banks) and alternators, with Forge Energy in and out, and terminals for Power Grid and Electro Energetics wires.
 
 Above y 128 the air thins, to about 0.85 of sea level at the build limit, so naturally aspirated engines lose power as they
 climb. This matters mostly on Create Aeronautics aircraft, where Sable's air pressure is used. `altitude.altitudeThinning`

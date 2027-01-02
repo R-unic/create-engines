@@ -4830,6 +4830,25 @@ nothing differs. The compile-only dependencies are optional, and no mod's jar is
 3. Which rows join `compatMatrix` and the gate? Cold Sweat (already in), Tough As Nails and Serene Seasons; the other three
    are run by hand.
 
+### Power Grid and Electro Energetics wires on the terminals (author, 2026-12-30; built, in 3.0)
+
+The author asked for more proper compatibility with both mods and chose: their own wires on this mod's Battery and Alternator
+first, then the bridge gaps and guide text; real voltages; both mods together. Built in `compat/electric` (NeoForge only):
+mixins applied only where the mod is installed, one two-terminal source a block, the numbers in
+[INTEGRATIONS.md](INTEGRATIONS.md). A Battery on the input face of Power Grid's FE Inverter now feeds it
+(`electrical.batteryFeedsInverters`), and its Device Connector keeps pushing Forge Energy into this mod's blocks instead of
+joining their terminals. Not done: a pass in a world (clip points, rendering of the wires, a lamp and a motor), and the port,
+which has neither mod's terminals.
+
+With both mods installed at once (tried by hand on 2026-12-30; no test row does it) every compatibility check passes, and two
+performance budgets run over: a watched one-cylinder engine's packets (1383 bytes against 1378) and 16 engines' allocations
+on the server thread. Both do so with the terminals switched off too, so it is the pair of mods, not this work.
+
+*2027-01-01: merged after the `v3.0.0` tag, so this ships in 3.0.1, not 3.0.0. With Power Grid installed it changes what an
+existing Battery beside an FE Inverter does (author's choice, 2026-12-30; no guard file moved). The next sign-off needs this
+hands-on item: clip each mod's wire onto a Battery's posts and onto an Alternator, run a lamp or motor from them, charge a
+Battery from their circuit, read the goggles, and say whether the clip points look right.*
+
 ## Not on this roadmap
 
 The Declined list in [ROADMAP.md](ROADMAP.md) stands, less two-strokes (reopened 2026-12-25). Nothing new is added to it. Two things to *not* assume from this draft:
