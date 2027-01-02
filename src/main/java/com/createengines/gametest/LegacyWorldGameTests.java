@@ -422,6 +422,21 @@ public class LegacyWorldGameTests {
 		loadAndCheck(helper, "engine_v3_0_0_rotary.snbt", "3.0.0");
 	}
 
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aDieselEngineSavedBy301Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v3_0_1_diesel.snbt", "3.0.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aSparkEngineSavedBy301Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v3_0_1_spark.snbt", "3.0.1");
+	}
+
+	@GameTest(template = "empty_large", timeoutTicks = 400)
+	public static void aRotaryEngineSavedBy301Loads(GameTestHelper helper) {
+		loadAndCheck(helper, "engine_v3_0_1_rotary.snbt", "3.0.1");
+	}
+
 	private static void loadAndCheck(GameTestHelper helper, String fixture, String saver) {
 		Path file = fixtureDir().resolve(fixture);
 		if (!Files.exists(file)) {
